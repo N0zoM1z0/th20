@@ -4,8 +4,7 @@
 // relocations (28 E8, 78 body HIGHLOW, five after-RET pointer fields).
 // Original 1378B setup, 25B depth, 3159B quad submit are separate exact
 // callees; the enclosing 5993B Draw dispatcher remains NONEXACT.
-#include "AnimationDrawDetailedOwner.hpp"
-#include "AnimationRendererStorage.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "AnimationDepthMath.hpp"
 #include "Graphics.hpp"
@@ -29,10 +28,10 @@ static_assert(sizeof(Mode6PackedColor)==4);
 // Native pixel arithmetic uses four actual independent B/G/R/A channel
 // calls; keep their ordinary channel order instead of byte-swizzle helpers.
 #define ANM6_TINT(value) { \
-    (value).lanes.red=multiply_color_128_saturating((value).lanes.red,static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->draw_color.channels.red); \
-    (value).lanes.green=multiply_color_128_saturating((value).lanes.green,static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->draw_color.channels.green); \
-    (value).lanes.blue=multiply_color_128_saturating((value).lanes.blue,static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->draw_color.channels.blue); \
-    (value).lanes.alpha=multiply_color_128_saturating((value).lanes.alpha,static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->draw_color.channels.alpha); \
+    (value).lanes.red=multiply_color_128_saturating((value).lanes.red,static_cast<SprtCtrlInf*>(this)->draw_color.channels.red); \
+    (value).lanes.green=multiply_color_128_saturating((value).lanes.green,static_cast<SprtCtrlInf*>(this)->draw_color.channels.green); \
+    (value).lanes.blue=multiply_color_128_saturating((value).lanes.blue,static_cast<SprtCtrlInf*>(this)->draw_color.channels.blue); \
+    (value).lanes.alpha=multiply_color_128_saturating((value).lanes.alpha,static_cast<SprtCtrlInf*>(this)->draw_color.channels.alpha); \
 }
 #define ANM6_BLEND_COLOR(value,other) { \
     (value).lanes.red=multiply_color_255((value).lanes.red,(other).lanes.red); \
@@ -41,7 +40,7 @@ static_assert(sizeof(Mode6PackedColor)==4);
     (value).lanes.alpha=multiply_color_255((value).lanes.alpha,(other).lanes.alpha); \
 }
 
-std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(SprtInf* animation) {
+std::int32_t SprtCtrlInf::draw_complex_mode6(SprtInf* animation) {
     if (prepare_complex_mode6(animation)) return -1;
 
     FVector camera_vector;
@@ -62,7 +61,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(SprtInf* animation) 
     case 1: {
         float fade;
         main_color.word=(animation->base.flags.bits_09.color_mode==0)?animation->base.color_490:animation->base.color_494;
-        if (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->color_override!=0) { ANM6_TINT(main_color); }
+        if (static_cast<SprtCtrlInf*>(this)->color_override!=0) { ANM6_TINT(main_color); }
         if (depth > process_graphics.current_viewport->fog.near_distance) {
             fade=(process_graphics.current_viewport->fog.near_distance-depth)/fog_span;
             if (fade>=1.0f) return -1;
@@ -106,7 +105,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(SprtInf* animation) 
     case 3: {
         main_color.word=animation->base.color_490;
         other_color.word=animation->base.color_494;
-        if (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->color_override!=0) { ANM6_TINT(main_color); ANM6_TINT(other_color); }
+        if (static_cast<SprtCtrlInf*>(this)->color_override!=0) { ANM6_TINT(main_color); ANM6_TINT(other_color); }
         if (depth > process_graphics.current_viewport->fog.near_distance) {
             depth=(process_graphics.current_viewport->fog.near_distance-depth)/fog_span;
             if (depth>=1.0f) return -1;
@@ -159,7 +158,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(SprtInf* animation) 
         main_color.word=animation->base.color_490;
         other_color.word=animation->base.color_494;
         ANM6_BLEND_COLOR(main_color,other_color);
-        if (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->color_override!=0) { ANM6_TINT(main_color); }
+        if (static_cast<SprtCtrlInf*>(this)->color_override!=0) { ANM6_TINT(main_color); }
         if (depth > process_graphics.current_viewport->fog.near_distance) {
             depth=(process_graphics.current_viewport->fog.near_distance-depth)/fog_span;
             if (depth>=1.0f) return -1;

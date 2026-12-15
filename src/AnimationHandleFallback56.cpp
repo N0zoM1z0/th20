@@ -1,6 +1,6 @@
 // Physical original 56B Handle resolution with resident pool SprtInf fallback.
 #include "AnimationHandle.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include <cstdint>
 namespace th20 {

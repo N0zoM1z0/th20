@@ -2,7 +2,7 @@
 // publication boss. Iterator lifetime, true reference-return node access,
 // live GameInf pause flag and shared draw-path jumps are preserved.
 #include "Bullet.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "GameController.hpp"
 
 namespace th20 {

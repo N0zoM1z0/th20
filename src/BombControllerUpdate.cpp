@@ -1,5 +1,5 @@
 #include "Bomb.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "EnemyController.hpp"
 
 namespace th20 {

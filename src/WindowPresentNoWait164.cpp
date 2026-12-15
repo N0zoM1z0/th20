@@ -2,7 +2,7 @@
 // Genuine scoped IDirect3DDevice9::Present and separately acquired
 // Reset device lifetime naturally reproduce native MSVC compiler NOP.
 // Borrowed original Graphics/Renderer process globals, not new objects.
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "WindowState.hpp"
 #include "Graphics.hpp"
 #include <cstdint>

@@ -1,17 +1,17 @@
-// Complete native-exact 192-byte AnimationPoolOwner submission-queue
+// Complete native-exact 192-byte SprtCtrlInf submission-queue
 // flush at original 0x004455C0. Original D3D9 DrawPrimitiveUP evaluates
 // the true virtual call receiver before the source argument temporaries;
 // both named arguments are written during the original call expression.
 // Confirmed with all four independently PE-attested relocation operands.
 // Keep unknown multi-megabyte owner fields as separately native-attested
 // offsets instead of inventing a padded 130-MiB Renderer layout.
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 #include "SpriteVertices.hpp"
 #include <cstdint>
 
 namespace th20 {
-void AnimationPoolOwner::flush_draws() {
+void SprtCtrlInf::flush_draws() {
     if (*reinterpret_cast<std::uint32_t*>(
             reinterpret_cast<std::uint8_t*>(this) + 0x6000E70) != 0) {
         graphics_api::Device* device = process_graphics.get_device();

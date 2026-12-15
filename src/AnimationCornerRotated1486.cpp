@@ -3,6 +3,7 @@
 // +0x41 compiler NOP naturally; no machine padding, asm or PE edits.
 // Original 96-byte corner axis table is owned by AnimationCornerAxisTable.
 #include "AnimationCornerProjectionOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "AnimationFile.hpp"
 #include "WindowState.hpp"
 #include "Angle.hpp"
@@ -12,7 +13,7 @@
 namespace th20 {
 void __cdecl animation_shape_xy(FVector&,float,float,float,float,float,float);
 
-void NativeAnimationCornerProjector::project_rotated_corners_43ef20(
+void SprtCtrlInf::project_rotated_corners_43ef20(
         SprtInf* animation, FVector* a, FVector* b, FVector* c, FVector* d) {
     SprtDataInf* const sprite=animation->sprite_data();
     Angle angle(animation->rotation_sum().z+sprite->field_34);

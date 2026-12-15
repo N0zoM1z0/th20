@@ -2,7 +2,7 @@
 // Original D3DX transform, x87-returned vector depth, per-lane fog color
 // interpolation and the existing strict quad submit are ordinary natural C++.
 // All seven genuine E8 and 29 PE HIGHLOW source fields replay exactly.
-#include "AnimationDrawDetailedOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "AnimationDepthMath.hpp"
 #include "Animation.hpp"
 #include "EnemyState.hpp"
@@ -32,7 +32,7 @@ union Mode7PackedColor {
 };
 static_assert(sizeof(Mode7PackedColor)==4);
 
-std::int32_t AnimationDrawDetailedOwner::draw_simple_mode7(SprtInf* animation) {
+std::int32_t SprtCtrlInf::draw_simple_mode7(SprtInf* animation) {
     // This is the actual original 0x00441430 owner-member call, not a
     // fabricated free function or an alternate renderer instance.
     prepare_simple_mode7(animation);

@@ -1,15 +1,14 @@
 #include "AnimationFile.hpp"
 #include "Animation.hpp"
-#include "AnimationRuntimeOwner.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticAllocator.hpp"
 #include <cstdint>
 namespace th20 {
 void SprtGroupInf::clear() {
     if (bytes != nullptr) {
-        reinterpret_cast<NativeFileClearPoolView*>(current_animation_pool)->detach_file_44fd30(this,0);
+        current_animation_pool->detach_file_44fd30(this,0);
         for (std::int32_t index=0;index<texture_count;++index) {
-            reinterpret_cast<NativeFileClearPoolView*>(current_animation_pool)->cleanup_texture_44c510(&textures[index]);
+            current_animation_pool->cleanup_texture_44c510(&textures[index]);
         }
         process_allocator->release_array(reinterpret_cast<std::uint8_t*>(textures));
         textures=nullptr;

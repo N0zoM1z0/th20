@@ -12,7 +12,4 @@ public:
 struct NativeAnimationPositionRelayView {
     void set_position_forward_450320(const FVector& position);
 };
-struct NativeAnimationPoolPositionView {
-    void set_animation_position_4502f0(SprtInf* animation,const FVector& position);
-};
 }

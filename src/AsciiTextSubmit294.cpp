@@ -1,6 +1,7 @@
 // Native two-path text submission with a by-value callback and hidden 8B result.
 // The native aggregate return preserves the original callback cleanup paths.
 #include "NativeAsciiTextDrawView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "NativeGlyphTextCore.hpp"
 #include <cstdint>
 #include <functional>
@@ -10,7 +11,7 @@ namespace th20 {
 #if defined(_M_IX86)
 static_assert(sizeof(NativeTextDrawResult8) == sizeof(std::uint64_t));
 #endif
-NativeTextDrawResult8 NativeTextSubmitOwner::submit_text_44fff0(
+NativeTextDrawResult8 SprtCtrlInf::submit_text_44fff0(
     IDirect3DBaseTexture9* texture, SprtDataInf* sprite,
     std::int32_t horizontal_offset, std::int32_t layer,
     std::uint32_t color, const char* formatted,

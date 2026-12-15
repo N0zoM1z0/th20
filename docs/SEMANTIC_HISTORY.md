@@ -320,3 +320,34 @@ SprtID.hpp now forwards to it, and the duplicate word assignment and
 equality definitions in SprtID.cpp were removed.
 
 Oracles: 697 stale objects rebuilt; all 3815 units exact; PI unchanged.
+
+### SprtCtrlInf sprite manager — 2026-12-15
+
+Question: are `AnimationPoolOwner`, `AnimationRendererStorage`,
+`NativeAnimationResetHooks` and the eighteen pool views one object?
+
+Observed: every view was reached by casting `current_animation_pool`, or by
+casting `this` inside another pool method. The method names do not collide.
+The allocation label `core\main.cpp:173 SprtCtrlInf` and the RTTI scope
+`SprtCtrlInf::getSprt(SprtID)` name the owner. The capture view's
+`pending[4]` overlay at +0x18 is the same storage as the constructor's ten-word
+`records_18[4]`. The constructor marks each record free with -1 in the first
+word; the window frame queues texture-to-texture copies there.
+
+Result:
+- One `class SprtCtrlInf` in SprtCtrlInf.hpp holds the layout and all 113
+  methods, grouped as pool/handles, device-loss resets, files and
+  textures, surface copies, text, quads, and detailed modes and shapes.
+- `current_animation_pool` is a `SprtCtrlInf*`. The handle lookup
+  takes its original name `getSprt`.
+- The copy records became `SurfaceCaptureRequest capture_requests[4]`.
+- Thirteen view headers were removed, along with every cast of
+  `current_animation_pool` and of `this` to a view type.
+
+Profile: EffectLineStone, EffectLineStone2 and EffectShortLine now need the
+full class, whose `Worker` member uses `std::jthread`. Their units had
+`/std:c++17`; with `/std:c++20` all 19 units stay exact, so the profile
+follows the rest of the game.
+
+Oracles: all stale objects rebuilt; all 3815 units exact; PI unchanged; a
+headless run reaches gameplay. View-overlay uses fell from 582 to 364.

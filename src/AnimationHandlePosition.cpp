@@ -3,7 +3,7 @@
 // Uses the real four-byte handle, external Renderer handle resolution and
 // the original full SprtInf FVector position value owner at +0x5BC.
 #include "AnimationHandle.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "Vector3.hpp"
 namespace th20 {
@@ -19,8 +19,8 @@ void SprtID::set_position(const FVector& position) {
 // handle exits before iterator construction. Each child receives the
 // original integer interruption event; the 456B handle resolver is
 // independently WHOLE STRICT EXACT, not an unresolved helper.
-void AnimationPoolOwner::interrupt_handle(std::uint32_t index, std::int32_t event) {
-    SprtInf* animation = resolve_handle(index);
+void SprtCtrlInf::interrupt_handle(std::uint32_t index, std::int32_t event) {
+    SprtInf* animation = getSprt(index);
     if (!animation) return;
     {
         auto& children = animation->child_links[1];
@@ -33,8 +33,8 @@ void AnimationPoolOwner::interrupt_handle(std::uint32_t index, std::int32_t even
     }
 }
 
-void AnimationPoolOwner::set_handle_position(std::uint32_t index,const FVector& position) {
-    SprtInf* animation = resolve_handle(index);
+void SprtCtrlInf::set_handle_position(std::uint32_t index,const FVector& position) {
+    SprtInf* animation = getSprt(index);
     if (animation == nullptr) return;
     animation->vector_5bc = position;
 }

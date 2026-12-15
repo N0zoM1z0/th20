@@ -282,13 +282,13 @@ address,name,module,confidence,evidence
 0x00474880,th20::BackGroundInf::draw_objects_for_layer,StageResource,high,CORE/RECON-1306; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x00477520,th20::NativeGraphicsModeAction::select_view_477520,Graphics,high,CORE/RECON-1307; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x004D9F60,th20::NativeGraphicsModeAction::recompute_view_4d9f60,Graphics,high,CORE/RECON-1307; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
-0x00477770,th20::NativeAnimationResetHooks::set_draw_mode_477770,Animation,medium,CORE/RECON-1306; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x00477770,th20::SprtCtrlInf::set_draw_mode_477770,Animation,medium,CORE/RECON-1306; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x00473B20,th20::StageResourceObjectRecord::is_outside_viewport,StageResource,high,GPTWEB/STAGE-CULL; original object-layer draw consumer and D3DX import thunks; complete locked compiler replay
 0x00473140,th20::FogInterpolation::stop,Interpolation,high,EXACT-046; docs/EXACT_INTERPOLATION_RECONSTRUCTION.md
 0x00474CE0,th20::FogInterpolation::factor,Interpolation,high,EXACT-046; docs/EXACT_INTERPOLATION_RECONSTRUCTION.md
-0x004750A0,th20::NativeAnimationResetHooks::reset_after_stage_draw_4750a0,Animation,high,CORE/RECON-1304; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
-0x00475120,th20::NativeAnimationResetHooks::reset_draw_cache_475120,Animation,high,CORE/RECON-1304; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
-0x00475150,th20::NativeAnimationResetHooks::invalidate_draw_owner_475150,Animation,high,CORE/RECON-1304; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x004750A0,th20::SprtCtrlInf::reset_after_stage_draw_4750a0,Animation,high,CORE/RECON-1304; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x00475120,th20::SprtCtrlInf::reset_draw_cache_475120,Animation,high,CORE/RECON-1304; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x00475150,th20::SprtCtrlInf::invalidate_draw_owner_475150,Animation,high,CORE/RECON-1304; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x00475170,CMFCPropertyPage::CommonInit,MFC,high,Visual Studio 2010 MFC CommonInit library body called by 0x004750A0
 0x0042A980,th20::Vector2Interpolation::sample,Interpolation,high,EXACT-046; docs/EXACT_INTERPOLATION_RECONSTRUCTION.md
 0x004299B0,th20::Vector2Interpolation::stop,Interpolation,high,EXACT-046; docs/EXACT_INTERPOLATION_RECONSTRUCTION.md
@@ -887,15 +887,15 @@ address,name,module,confidence,evidence
 0x00498B80,th20::EnemyState::writable_shot,EnemyState,high,"CORE/EXACT-200; docs/ENEMY_QUEUED_SELECTORS_EXACT_RECONSTRUCTION.md; complete native typed queue selection body, symbol spelling inferred"
 0x0049C740,th20::BulletInf::set_scalar_48,BulletController,high,"CORE/EXACT-203; docs/ENEMY_BULLET_SCALAR_601_DEPENDENCY.md; native +0x48 float view, full body exact, spelling inferred"
 0x0048BC00,th20::EnemyQueuedRecord::operator=,EnemyQueuedRecord,high,"CORE/EXACT-206; docs/ENEMY_QUEUED_RECORD_ASSIGNMENT_EXACT_RECONSTRUCTION.md; 119B full native typed record assignment and original 0x48BA20 shared_ptr copy, original handwritten/implicit authorship unresolved"
-0x0044AC20,th20::NativeRendererFormattedTextView::draw_formatted_text_44ac20,AnimationText,high,CORE/RECON-1104; docs/ANIMATION_RENDERER_FORMATTED_TEXT_417_STRICT_EXACT.md; original whole native and owner ABI exact; maintained symbol spelling inferred
-0x0044ADD0,th20::NativeRendererFormattedTextView::draw_centered_text_44add0,AnimationText,medium,"CORE/RECON-1105; docs/ANIMATION_RENDERER_CENTERED_TEXT_586_NATIVE_FRONTIER.md; physical native 586B control flow and caller ABI; maintained symbol spelling inferred, whole source not exact"
+0x0044AC20,th20::SprtCtrlInf::draw_formatted_text_44ac20,AnimationText,high,CORE/RECON-1104; docs/ANIMATION_RENDERER_FORMATTED_TEXT_417_STRICT_EXACT.md; original whole native and owner ABI exact; maintained symbol spelling inferred
+0x0044ADD0,th20::SprtCtrlInf::draw_centered_text_44add0,AnimationText,medium,"CORE/RECON-1105; docs/ANIMATION_RENDERER_CENTERED_TEXT_586_NATIVE_FRONTIER.md; physical native 586B control flow and caller ABI; maintained symbol spelling inferred, whole source not exact"
 0x00437520,th20::particle_effect_info_for_session_437520,ParticleResource,high,"CORE/RECON-1106; docs/PARTICLE_EFFECT_INFO_LOOKUP26_STRICT_EXACT.md; exact original body, inferred maintained method spelling"
 0x0045C360,th20::EffectChargePointInf::update,AnimationParticle,high,"GPTWEB/PARTICLE-GRID-EXACT; native virtual slot, independent 99 call and 25 data roles; complete locked compiler replay"
 0x0045D060,th20::EffectChargePointInf::interrupt,AnimationParticle,high,CORE/RECON-1108; docs/ANIMATION_PARTICLE_GRID_EVENT51_AGGREGATE_TIMER_STRICT_EXACT.md; original event vtable and strict native body; maintained class name supported by group ctor
 0x00449870,th20::animation_list_update_449870,AnimationPool,high,CORE/RECON-1110; docs/ANIMATION_RENDERER_LIST_508_511_STRICT_EXACT.md; whole relocated original class-key ABI and two-pass source
 0x00449B20,th20::animation_list_update_secondary_449b20,AnimationPool,high,CORE/RECON-1110; docs/ANIMATION_RENDERER_LIST_508_511_STRICT_EXACT.md; whole relocated original class-key ABI and two-pass source
 0x004107A0,th20::game_file_exists_4107a0,GameFileIo,high,CORE/RECON-1114; docs/GAME_FILE_EXISTS157_NATIVE_FRONTIER.md; native original source signature inferred char const* from push-format=0 and address of incoming parameter slot
-0x00445A40,th20::NativeAnimationPoolStagingView::reset_staging_buffers_445a40,Animation,high,CORE/RECON-1115; docs/ANIMATION_POOL_STAGING_RESET111_STRICT_EXACT.md
+0x00445A40,th20::SprtCtrlInf::reset_staging_buffers_445a40,Animation,high,CORE/RECON-1115; docs/ANIMATION_POOL_STAGING_RESET111_STRICT_EXACT.md
 0x0044C650,th20::NativeAnimationReadView::color_alpha_44c650,Animation,high,CORE/RECON-1116; docs/ANIMATION_FIELD_READ_LEAVES_21_19_STRICT_EXACT.md
 0x0044CB00,th20::NativeAnimationReadView::vector_484_44cb00,Animation,high,CORE/RECON-1116; docs/ANIMATION_FIELD_READ_LEAVES_21_19_STRICT_EXACT.md
 0x004888A0,th20::NativeCardBit8GetterView::flag8_value_4888a0,CardSpell,high,CORE/RECON-1117; docs/CARD_FLAG8_GETTER23_STRICT_EXACT.md
@@ -923,7 +923,7 @@ address,name,module,confidence,evidence
 0x0041CA50,th20::WindowState::active_present_sleep,WindowState,high,CORE/RECON-1129; docs/WINDOW_ACTIVE_REPEAT31_STRICT_EXACT.md
 0x004193E0,th20::WindowState::present_scheduled,WindowState,high,CORE/RECON-1130; docs/WINDOW_FRAME_SCHEDULER884_FULL_SOURCE_FRONTIER.md
 0x00419760,th20::WindowState::prepare_present,WindowState,high,CORE/RECON-1131; docs/WINDOW_SNAPSHOT_SCENE574_FULL_SOURCE_FRONTIER.md
-0x0041BFC0,th20::NativeWindowCaptureRenderer::prepare_frame_41bfc0,AnimationTextureResources,high,CORE/RECON-1132; docs/WINDOW_CAPTURE_PENDING88_STRICT_EXACT.md
+0x0041BFC0,th20::SprtCtrlInf::prepare_frame_41bfc0,AnimationTextureResources,high,CORE/RECON-1132; docs/WINDOW_CAPTURE_PENDING88_STRICT_EXACT.md
 0x004199A0,th20::WindowState::present_immediately,WindowState,high,CORE/RECON-1133; docs/WINDOW_PRESENT_NO_WAIT164_STRICT_EXACT.md
 0x00419A50,th20::WindowState::present_paced,WindowState,high,CORE/RECON-1134; docs/WINDOW_PACED_PRESENT385_STRICT_EXACT.md
 0x00419C20,th20::WindowState::run_frame_scheduled,WindowState,high,CORE/RECON-1136; docs/WINDOW_FRAME_CONTROLLER_BOSS433_STRICT_EXACT.md
@@ -936,11 +936,11 @@ address,name,module,confidence,evidence
 0x00439850,th20::native_tan_439850,Math,medium,CORE/RECON-1143; docs/GRAPHICS_CAMERA_TAN_ADAPTER35_SOURCE_EXACT_ORIGIN_REVIEW.md
 0x004DD840,th20::Graphics::release_surface_targets,Graphics,high,CORE/RECON-1145; docs/GRAPHICS_D3D_RESOURCE_RELEASE136_STRICT_EXACT.md
 0x0041A2C0,th20::window_frame_initialize_41a2c0,WindowState,high,CORE/RECON-1146; docs/WINDOW_DEVICE_RESET_STATES_BOSS1954_FULL_SOURCE_FRONTIER.md
-0x0041DB40,th20::NativeAnimationResetHooks::restart_state_41db40,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
-0x0041DB60,th20::NativeAnimationResetHooks::restart_state_41db60,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
-0x0041DB80,th20::NativeAnimationResetHooks::restart_state_41db80,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
-0x0041DBA0,th20::NativeAnimationResetHooks::restart_state_41dba0,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
-0x0041DBC0,th20::NativeAnimationResetHooks::restart_state_41dbc0,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
+0x0041DB40,th20::SprtCtrlInf::restart_state_41db40,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
+0x0041DB60,th20::SprtCtrlInf::restart_state_41db60,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
+0x0041DB80,th20::SprtCtrlInf::restart_state_41db80,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
+0x0041DBA0,th20::SprtCtrlInf::restart_state_41dba0,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
+0x0041DBC0,th20::SprtCtrlInf::restart_state_41dbc0,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
 0x00438C60,th20::NativeAnimationFadeConfig86::interpolate_channel_438c60,Animation,high,CORE/RECON-1148; docs/ANIMATION_FADE_CONFIG86_STRICT_EXACT.md
 0x00438DB0,th20::NativeAnimationVector2ConfigView::interpolate_secondary_scale_438db0,Animation,high,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md
 0x00438DF0,th20::NativeAnimationVector2ConfigView::interpolate_primary_scale_438df0,Animation,high,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md
@@ -977,7 +977,7 @@ address,name,module,confidence,evidence
 0x00478380,th20::bomb_pulse_animation_callback_478380,BombAnimation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00478610,th20::NativeBombPulseAnimationDelegate::update_478610,BombAnimation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00450320,th20::NativeAnimationPositionRelayView::set_position_forward_450320,Animation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
-0x004502F0,th20::NativeAnimationPoolPositionView::set_animation_position_4502f0,AnimationPool,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
+0x004502F0,th20::SprtCtrlInf::set_animation_position_4502f0,AnimationPool,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00423BF0,ScreenInf::initialize_423bf0,Screen,high,CORE/RECON-1124; docs/SCREEN_INITIALIZE_BOSS637_STRICT_EXACT.md
 0x00425090,th20::screen_effect_default_425090,Screen,high,CORE/RECON-1125; docs/SCREEN_EFFECT_FACTORY_37_81_STRICT_EXACT.md
 0x004250F0,th20::screen_factory_4250f0,Screen,high,CORE/RECON-1125; docs/SCREEN_EFFECT_FACTORY_37_81_STRICT_EXACT.md
@@ -1004,8 +1004,8 @@ address,name,module,confidence,evidence
 0x00424FA0,th20::screen_draw_flash_424fa0,Screen,high,CORE/RECON-1134; docs/SCREEN_DRAW_FLASH_202_STRICT_EXACT.md
 0x005B6758,th20::window_state,Window,medium,Original ScreenInf flash draw uses the process WindowState object as ECX receiver for six physical getter calls; four fields are pinned by native getter bodies and static_assert offsets
 0x0040BC20,th20::native_construct_array_40bc20,Runtime,medium,CORE/RECON-1135; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md
-0x00424080,th20::NativeAnimationResetHooks::reset_sprite_cache_424080,Graphics,high,CORE/RECON-1136; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md
-0x004240A0,th20::NativeAnimationResetHooks::reset_color_cache_4240a0,Graphics,high,CORE/RECON-1137; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md
+0x00424080,th20::SprtCtrlInf::reset_sprite_cache_424080,Graphics,high,CORE/RECON-1136; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md
+0x004240A0,th20::SprtCtrlInf::reset_color_cache_4240a0,Graphics,high,CORE/RECON-1137; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md
 0x00423650,th20::screen_draw_rect_423650,Graphics,high,CORE/RECON-1138; docs/SCREEN_DRAW_RECTANGLE_1407_STRICT_EXACT.md
 0x004C4940,PlayerInf::motion_parameter_00_value,Player,high,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
 0x004C4920,PlayerInf::motion_parameter_04_value,Player,high,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
@@ -1025,8 +1025,8 @@ address,name,module,confidence,evidence
 0x004C4960,th20::item_award_reward_type_1,Item,medium,CORE/RECON-1145
 0x004C4B90,th20::item_award_reward_type_0,Item,medium,CORE/RECON-1145
 0x004C4DA0,th20::item_award_reward_type_2,Item,high,CORE/RECON-1145
-0x004776A0,th20::AnimationPoolOwner::select_view,NativeViewIndexOwner,high,CORE/RECON-1146; docs/NATIVE_VIEW_INDEX_OWNER_EXACT.md
-0x005C0028,th20::current_animation_pool,AnimationPoolOwner,high,Native main publishes and clears the shared animation pool pointer
+0x004776A0,th20::SprtCtrlInf::select_view,NativeViewIndexOwner,high,CORE/RECON-1146; docs/NATIVE_VIEW_INDEX_OWNER_EXACT.md
+0x005C0028,th20::current_animation_pool,SprtCtrlInf,high,Native main publishes and clears the shared animation pool pointer
 0x004C46F0,th20::ItemInf::update_callback,ItemInf,high,CORE/RECON-1147
 0x004B80B0,th20::PlayerRecord::clamped_field_b8,PlayerRecord,high,CORE/RECON-1150; docs/PLAYER_RECORD_ITEM_PROGRESS_ACCESSORS_EXACT.md
 0x004B8100,th20::PlayerRecord::clamped_field_bc,PlayerRecord,high,CORE/RECON-1150; docs/PLAYER_RECORD_ITEM_PROGRESS_ACCESSORS_EXACT.md
@@ -1246,7 +1246,7 @@ address,name,module,confidence,evidence
 0x00428810,th20::SoundEffectChannel::stop,SoundEffects,high,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
 0x004BD960,th20::SoundInf::clear_queued_track,SoundInf,high,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
 0x004BA440,th20::SoundInf::clear_effect_requests,SoundInf,high,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
-0x00443880,th20::AnimationPoolOwner::draw,Animation,high,"CORE/RECON-1162; docs/ANIMATION_DRAW_BOSS_5993_MODE45_MODE46_RETURN_FRONTIER.md; pinned MSVC /Od /Ob1 canonical replay exact: 5,993/5,993 function bytes, 6,316/6,316 complete contribution bytes and 235/235 relocations; 123 ordered E8 roles, 80 switch-table pointers and independent native CFG audit."
+0x00443880,th20::SprtCtrlInf::draw,Animation,high,"CORE/RECON-1162; docs/ANIMATION_DRAW_BOSS_5993_MODE45_MODE46_RETURN_FRONTIER.md; pinned MSVC /Od /Ob1 canonical replay exact: 5,993/5,993 function bytes, 6,316/6,316 complete contribution bytes and 235/235 relocations; 123 ordered E8 roles, 80 switch-table pointers and independent native CFG audit."
 0x00485690,th20::BulletInf::get_cancel_handle,BulletController,high,GPTWEB/BULLET-CANCEL-HANDLES; docs/RE_HANDOFF.md; native Bullet::cancel call sites and full strict relocation replay
 0x00486390,th20::BulletInf::store_cancel_handle,BulletController,high,GPTWEB/BULLET-CANCEL-HANDLES; docs/RE_HANDOFF.md; native Bullet::cancel call sites and full strict relocation replay
 0x00484850,th20::PlayerRecord::add_bullet_graze,PlayerRecord,high,GPTWEB/BULLET-GRAZE; docs/RE_HANDOFF.md; native Bullet::process_collision call roles and complete locked compiler replay
@@ -1259,7 +1259,7 @@ address,name,module,confidence,evidence
 0x004D9DB0,th20::NativeGraphicsModeAction::set_render_state_4d9db0,Graphics,high,GPTWEB/RENDER-STATE; original device vtable +0xE4 and independent flush_draws target; complete locked compiler replay
 0x00472A30,th20::BackGroundInf::draw_background_late,StageResource,high,GPTWEB/STAGE-RENDER-LATE; native FunctionChain callback registration and full locked compiler replay
 0x00474860,th20::stage_background_late_callback,StageResource,high,GPTWEB/STAGE-RENDER-LATE; native FunctionChain callback registration and full locked compiler replay
-0x00477640,th20::AnimationRendererStorage::set_draw_tint,AnimationPool,high,GPTWEB/STAGE-RENDER-EARLY; native FunctionChain callback and draw-state consumers; locked compiler replay and complete instruction correspondence
+0x00477640,th20::SprtCtrlInf::set_draw_tint,AnimationPool,high,GPTWEB/STAGE-RENDER-EARLY; native FunctionChain callback and draw-state consumers; locked compiler replay and complete instruction correspondence
 0x00474870,th20::stage_background_early_callback,StageResource,high,GPTWEB/STAGE-RENDER-EARLY; native FunctionChain callback and draw-state consumers; locked compiler replay and complete instruction correspondence
 0x00472D10,th20::BackGroundInf::draw_background_early,StageResource,high,GPTWEB/STAGE-RENDER-EARLY; native FunctionChain callback and draw-state consumers; locked compiler replay and complete instruction correspondence
 0x004395D0,th20::Interpolation<Vector3>::begin,Interpolation,high,GPTWEB/INTERPOLATION-BEGIN; independent Animation position and color callers and five existing native setter targets; complete locked compiler replay
@@ -1288,7 +1288,7 @@ address,name,module,confidence,evidence
 0x004780A0,th20::BombInf::can_start,Bomb,high,GPTWEB/BOMB-CAN-START; original Player state callers and HUD receiver; full locked compiler replay
 0x0047A4A0,th20::HitInf::enable_flag4,DamageRegion,high,GPTWEB/PLAYER-DAMAGE-FLAG4; native Player state and DamageHandle resolution chain; complete locked compiler replay
 0x004C1C10,th20::DamageHandle::enable_damage_flag4,DamageRegion,high,GPTWEB/PLAYER-DAMAGE-FLAG4; native Player state and DamageHandle resolution chain; complete locked compiler replay
-0x00450670,th20::AnimationPoolOwner::set_handle_scale,Animation,high,GPTWEB/ANIMATION-HANDLE-SCALE; independent handle consumers and native pool resolver; complete locked compiler replay
+0x00450670,th20::SprtCtrlInf::set_handle_scale,Animation,high,GPTWEB/ANIMATION-HANDLE-SCALE; independent handle consumers and native pool resolver; complete locked compiler replay
 0x004506B0,th20::SprtID::set_scale,Animation,high,GPTWEB/ANIMATION-HANDLE-SCALE; independent handle consumers and native pool resolver; complete locked compiler replay
 0x004F7210,th20::PlayerFeedback::update,PlayerFeedback,high,GPTWEB/PLAYER-FEEDBACK-UPDATE; native Player state frame receiver and actual feedback draw/storage consumers; complete source probe
 0x00477E30,th20::BombInf::start_bomb,Bomb,high,"GPTWEB/BOMB-START; native Player state callers, character factory table and HUD inventory update; complete locked compiler replay"
@@ -1354,8 +1354,8 @@ address,name,module,confidence,evidence
 0x00453220,th20::DiagnosticLog::show_errors,DiagnosticLog,high,"GPTWEB/STARTUP-DIAGNOSTICS; native main callers, PMR string contributions, SDK imports and literal identities"
 0x0041AA70,th20::Configuration::save,Configuration,high,"GPTWEB/CONFIGURATION-SAVE; native startup caller, path/string SDK contributions, configuration file name and EH ownership"
 0x004DC1C0,th20::Graphics::load_configuration,Graphics,high,"GPTWEB/CONFIGURATION-LOAD; native main caller, original configuration validation branches, SDK path/string roles, CP932 literals and owned EH"
-0x0041DBE0,th20::NativeAnimationResetHooks::frame_lost_41dbe0,AnimationTextureResources,high,"GPTWEB/DEVICE-RESET-TEXTURES; original reset callers, shared 42-slot file array and independently compared STL begin/end bodies, SDK COM release and known texture creators"
-0x0041D9F0,th20::NativeAnimationResetHooks::frame_restored_41d9f0,AnimationTextureResources,high,"GPTWEB/DEVICE-RESET-TEXTURES; original reset callers, shared 42-slot file array and independently compared STL begin/end bodies, SDK COM release and known texture creators"
+0x0041DBE0,th20::SprtCtrlInf::frame_lost_41dbe0,AnimationTextureResources,high,"GPTWEB/DEVICE-RESET-TEXTURES; original reset callers, shared 42-slot file array and independently compared STL begin/end bodies, SDK COM release and known texture creators"
+0x0041D9F0,th20::SprtCtrlInf::frame_restored_41d9f0,AnimationTextureResources,high,"GPTWEB/DEVICE-RESET-TEXTURES; original reset callers, shared 42-slot file array and independently compared STL begin/end bodies, SDK COM release and known texture creators"
 0x00416D20,th20::initialize_glyph_fonts,FontDetection,high,"GPTWEB/GLYPH-FONT-INIT; native startup caller, 41 GDI CreateFontW calls, exact array index helper, original font face literals and availability storage"
 0x004125B0,th20::FuncCtrlInf::shutdown,FunctionChainController,high,"GPTWEB/FUNCTION-CHAIN-LIFETIME; native main allocation/retirement, typed controller and actual iterator/allocator contributions"
 0x00418E40,th20::FuncCtrlInf::~FunctionChainController,FunctionChainController,high,"GPTWEB/FUNCTION-CHAIN-LIFETIME; native main allocation/retirement, typed controller and actual iterator/allocator contributions"
@@ -1434,25 +1434,25 @@ address,name,module,confidence,evidence
 0x004DD910,th20::Graphics::save_configuration,Graphics,high,"GPTWEB/GRAPHICS-SAVE-CONFIG; original CP932 error literal, shared configuration owner, filesystem and EH contributions"
 0x0041E7D0,WinMain,Startup,high,"GPTWEB/MAIN-STARTUP; native WinMain four-argument ABI, real window/graphics globals and native game call sequence"
 0x004D9710,th20::SoundInf::update_streams,SoundStream,high,GPTWEB/STREAM-FADE-DISPATCH; native Graphics update caller and four independently established fade routines
-0x00447D40,th20::RendererRecord::RendererRecord,AnimationPool,high,"GPTWEB/RENDERER-OWNER-CONSTRUCTION; original typed arrays, all native member offsets, exact callback registration, real quad templates and EH"
+0x00447D40,th20::SurfaceCaptureRequest::RendererRecord,AnimationPool,high,"GPTWEB/RENDERER-OWNER-CONSTRUCTION; original typed arrays, all native member offsets, exact callback registration, real quad templates and EH"
 0x00448D40,th20::RendererGroup::RendererGroup,AnimationPool,high,"GPTWEB/RENDERER-OWNER-CONSTRUCTION; original typed arrays, all native member offsets, exact callback registration, real quad templates and EH"
-0x00447E00,th20::AnimationRendererStorage::AnimationRendererStorage,AnimationPool,high,"GPTWEB/RENDERER-OWNER-CONSTRUCTION; original typed arrays, all native member offsets, exact callback registration, real quad templates and EH"
-0x00418830,th20::DiagnosticAllocator::allocate_object<AnimationRendererStorage>,DiagnosticAllocator,high,"GPTWEB/RENDERER-OWNER-LIFETIME; complete 0x7D40E94 storage, original constructor/destructor, sized delete and typed destroy_at support"
-0x00418730,th20::DiagnosticAllocator::release_object<AnimationRendererStorage>,DiagnosticAllocator,high,"GPTWEB/RENDERER-OWNER-LIFETIME; complete 0x7D40E94 storage, original constructor/destructor, sized delete and typed destroy_at support"
+0x00447E00,th20::SprtCtrlInf::SprtCtrlInf,AnimationPool,high,"GPTWEB/RENDERER-OWNER-CONSTRUCTION; original typed arrays, all native member offsets, exact callback registration, real quad templates and EH"
+0x00418830,th20::DiagnosticAllocator::allocate_object<SprtCtrlInf>,DiagnosticAllocator,high,"GPTWEB/RENDERER-OWNER-LIFETIME; complete 0x7D40E94 storage, original constructor/destructor, sized delete and typed destroy_at support"
+0x00418730,th20::DiagnosticAllocator::release_object<SprtCtrlInf>,DiagnosticAllocator,high,"GPTWEB/RENDERER-OWNER-LIFETIME; complete 0x7D40E94 storage, original constructor/destructor, sized delete and typed destroy_at support"
 0x004D9680,th20::cross_vector3,Graphics,high,"GPTWEB/VIEWPORT-CAMERA; actual native eye/target and direction temporaries, global device getter, cross/normalization destination and viewport publication order"
-0x0044D020,th20::AnimationRendererStorage::load_resources_44d020,AnimationPool,high,"GPTWEB/RENDERER-RESOURCE-GRID; native corner and world vertex layouts, original nine quad copy destinations, SDK COM slots, initialized template and locked compiler"
-0x0044D9D0,th20::NativeRendererTextureMemoryView::create_embedded_texture,AnimationTextureResources,high,"GPTWEB/ANM-EMBEDDED-TEXTURE; original embedded header fields, D3DX import thunks, renderer texture tables and signed scale conversion"
-0x0044DC20,th20::NativeRendererTextureMemoryView::refresh_texture,AnimationTextureResources,high,"GPTWEB/ANM-EMBEDDED-TEXTURE; original embedded header fields, D3DX import thunks, renderer texture tables and signed scale conversion"
+0x0044D020,th20::SprtCtrlInf::load_resources_44d020,AnimationPool,high,"GPTWEB/RENDERER-RESOURCE-GRID; native corner and world vertex layouts, original nine quad copy destinations, SDK COM slots, initialized template and locked compiler"
+0x0044D9D0,th20::SprtCtrlInf::create_embedded_texture,AnimationTextureResources,high,"GPTWEB/ANM-EMBEDDED-TEXTURE; original embedded header fields, D3DX import thunks, renderer texture tables and signed scale conversion"
+0x0044DC20,th20::SprtCtrlInf::refresh_texture,AnimationTextureResources,high,"GPTWEB/ANM-EMBEDDED-TEXTURE; original embedded header fields, D3DX import thunks, renderer texture tables and signed scale conversion"
 0x00438940,th20::SprtGroupInf::prepare_template,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
-0x0044E150,th20::AnimationRendererStorage::postload_file,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
-0x0044D880,th20::AnimationRendererStorage::files_ready,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
-0x0044E350,th20::AnimationRendererStorage::postload_group,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
+0x0044E150,th20::SprtCtrlInf::postload_file,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
+0x0044D880,th20::SprtCtrlInf::files_ready,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
+0x0044E350,th20::SprtCtrlInf::postload_group,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
 0x00451520,FPSInf::reset_time_slot,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
 0x004515E0,FPSInf::sample_time_slot,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
 0x0044CF50,FPSInf::elapsed_time_slot,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
-0x0044DFB0,th20::AnimationRendererStorage::update_44dfb0,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
-0x004DAB40,th20::AnimationRendererStorage::release_vertex_buffer_4dab40,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
-0x0044EBF0,th20::NativeRendererAnmGroupView::parse_group_44ebf0,AnimationFile,high,"GPTWEB/ANM-PRELOAD-GROUP; native entry initialization, actual resource-size output and verified CP932 strings"
+0x0044DFB0,th20::SprtCtrlInf::update_44dfb0,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
+0x004DAB40,th20::SprtCtrlInf::release_vertex_buffer_4dab40,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
+0x0044EBF0,th20::SprtCtrlInf::parse_group_44ebf0,AnimationFile,high,"GPTWEB/ANM-PRELOAD-GROUP; native entry initialization, actual resource-size output and verified CP932 strings"
 0x004D7EF0,th20::LoadingInf::LoadingInf,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH"
 0x004D7FD0,th20::LoadingInf::~LoadingInf,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH"
 0x004D7EA0,th20::DiagnosticAllocator::allocate_object<LoadingInf>,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH"
@@ -1620,7 +1620,7 @@ address,name,module,confidence,evidence
 0x004BD4E0,th20::Session::select_ending,EndingMessage,high,docs/ENDING_SCENE_LIFETIME.md
 0x0044CCC0,th20::SprtID::scale_y,AnimationHandle,high,docs/EFFECT_PYRAMID_DRAW.md
 0x0044CCE0,th20::SprtID::scale_x,AnimationHandle,high,docs/EFFECT_PYRAMID_DRAW.md
-0x004505F0,th20::AnimationPoolOwner::set_handle_scale_58,Animation,high,docs/EFFECT_PYRAMID_DRAW.md
+0x004505F0,th20::SprtCtrlInf::set_handle_scale_58,Animation,high,docs/EFFECT_PYRAMID_DRAW.md
 0x00450630,th20::SprtID::set_scale_58,AnimationHandle,high,docs/EFFECT_PYRAMID_DRAW.md
 0x00461B80,EffectPyramidInf::draw,SpriteEffect,high,docs/EFFECT_PYRAMID_DRAW.md
 0x004632B0,th20::PackedColor::average_rgb,EffectParameters,high,docs/EFFECT_PYRAMID_DRAW.md
@@ -1788,8 +1788,8 @@ address,name,module,confidence,evidence
 0x004E5D60,PauseInf::open_pause_menu,PauseInf,high,docs/PAUSE_RESULT_TRANSITIONS.md
 0x004E59E0,PauseInf::open_practice_result,PauseInf,high,docs/PAUSE_RESULT_TRANSITIONS.md
 0x004B8430,PauseInf::hud_hidden_value,PauseInf,high,docs/PAUSE_RESULT_TRANSITIONS.md
-0x004E6600,th20::NativeWindowCaptureRenderer::queue_sprite_capture,NativeWindowCaptureRenderer,high,docs/PAUSE_RESULT_TRANSITIONS.md
-0x004E6530,th20::NativeWindowCaptureRenderer::queue_capture,NativeWindowCaptureRenderer,high,docs/PAUSE_RESULT_TRANSITIONS.md
+0x004E6600,th20::SprtCtrlInf::queue_sprite_capture,SprtCtrlInf,high,docs/PAUSE_RESULT_TRANSITIONS.md
+0x004E6530,th20::SprtCtrlInf::queue_capture,SprtCtrlInf,high,docs/PAUSE_RESULT_TRANSITIONS.md
 0x004E1CE0,PauseInf::PauseInf,PauseInf,high,docs/PAUSE_TASK_LIFETIME.md
 0x004E1E90,PauseInf::~PauseInf,PauseInf,high,docs/PAUSE_TASK_LIFETIME.md
 0x004E1BA0,th20::DiagnosticAllocator::allocate_object<PauseInf>,DiagnosticAllocator,high,docs/PAUSE_TASK_LIFETIME.md
@@ -1897,7 +1897,7 @@ address,name,module,confidence,evidence
 0x004A28C0,th20::DiagnosticAllocator::allocate_object<EnemyCtrlInf>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_LIFETIME.md
 0x00504E90,th20::ShotInf::initialize,PlayerShot,high,docs/PLAYER_SHOT_INITIALIZATION_SOURCE.md
 0x004A5BE0,th20::EclResourceInf::include_resources,EclFileLoader,high,docs/ECL_INCLUDE_RESOURCES.md
-0x004AAEB0,th20::AnimationRendererStorage::find_file,AnimationRendererStorage,high,docs/ECL_INCLUDE_RESOURCES.md
+0x004AAEB0,th20::SprtCtrlInf::find_file,SprtCtrlInf,high,docs/ECL_INCLUDE_RESOURCES.md
 0x004AB880,EnemyCtrlInf::set_animation_file,EnemyCtrlInf,high,docs/ECL_INCLUDE_RESOURCES.md
 0x004672E0,EffectStoneGaugeLineInf::EffectStoneGaugeLineInf,EffectStoneGaugeLineInf,high,docs/EFFECT_STONE_GAUGE_LINE.md
 0x0044F130,th20::SprtID::clear_flag_4b4_recursively,AnimationHandle,high,docs/STONE_GREEN_SECOND_PHASE.md

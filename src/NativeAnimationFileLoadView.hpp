@@ -2,7 +2,7 @@
 // Borrowed game SprtGroupInf: no independent Renderer or SprtGroupInf
 // instance. The physical 0x70B owner is already defined by SprtGroupInf.
 #include "AnimationFile.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include <cstdint>
 namespace th20 {
 struct NativeAnmGroupHeader {
@@ -32,8 +32,4 @@ struct NativeAnimationFileLoadView : SprtGroupInf {
 // The original game global 0x005C0028 is the Renderer manager, not
 // an extra member in SprtGroupInf. Original 1022B parent has
 // a genuine PE HIGHLOW +0x32E to this manager before 336B group parse.
-struct NativeRendererAnmGroupView : AnimationPoolOwner {
-    std::int32_t parse_group_44ebf0(NativeAnimationFileLoadView* file,
-        std::int32_t index,const NativeAnmGroupHeader* header);
-};
 }

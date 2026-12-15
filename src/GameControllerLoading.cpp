@@ -6,7 +6,7 @@
 #include "StageDefinition.hpp"
 #include "Graphics.hpp"
 #include "GraphicsPasses.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "NativeWindowFrameClockView.hpp"
 #include "NativeCardFinishViews.hpp"
 #include "NativeSoundCommandArrayView.hpp"

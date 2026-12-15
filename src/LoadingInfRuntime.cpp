@@ -1,6 +1,5 @@
 #include "LoadingInf.hpp"
-#include "AnimationRendererStorage.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "NativeWindowFrameClockView.hpp"
 #include "Graphics.hpp"
 #include "WindowState.hpp"
@@ -69,12 +68,12 @@ std::int32_t loading_thread(LoadingInf* loading) {
     Sleep(2000);
     ecl_diagnostic_hint("LoadThread 1\n");
     loading = current_loading;
-    if (!(loading->signal_file = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->find_or_load_file_44eb30(1, "sig.anm")))
+    if (!(loading->signal_file = current_animation_pool->find_or_load_file_44eb30(1, "sig.anm")))
         goto failed;
     loading->draw_node->enable();
     loading->signal_stage = 1;
     ecl_diagnostic_hint("LoadThread 2\n");
-    process_graphics.text_anm = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->find_or_load_file_44eb30(0, "text.anm");
+    process_graphics.text_anm = current_animation_pool->find_or_load_file_44eb30(0, "text.anm");
     if (!process_graphics.text_anm)
         goto failed;
     ecl_diagnostic_hint("LoadThread 3\n");
@@ -99,7 +98,7 @@ std::int32_t loading_thread(LoadingInf* loading) {
     }
     ecl_diagnostic_hint("LoadThread 7\n");
     initialize_shared_scene_resources();
-    while (!static_cast<AnimationRendererStorage*>(current_animation_pool)->files_ready())
+    while (!current_animation_pool->files_ready())
         Sleep(1);
     ecl_diagnostic_hint("loading finish\n");
     loading->update_node->enable();

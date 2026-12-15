@@ -28,7 +28,7 @@ shared_ptr<EtamaArgInf>::operator=(shared_ptr<EtamaArgInf>&&) noexcept;
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
 #include "AnimationCallback.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "GameRandom.hpp"
 #include "MotionMath.hpp"
 #include "ScalarMath.hpp"

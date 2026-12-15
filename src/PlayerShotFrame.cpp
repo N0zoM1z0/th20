@@ -1,7 +1,7 @@
 #include "Player.hpp"
 #include "PlayerShotRecord.hpp"
 #include "PlayerShotFrame.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DamageRegion.hpp"
 #include "ScalarMath.hpp"
 namespace th20 {
@@ -24,7 +24,7 @@ std::int32_t ShotInf::update() {
         motion.accelerate(record->acceleration);
     }
     motion.update();
-    auto* animation=current_animation_pool->resolve_handle(handle_18.value);
+    auto* animation=current_animation_pool->getSprt(handle_18.value);
     if (!animation) {
         retire();
         return -1;

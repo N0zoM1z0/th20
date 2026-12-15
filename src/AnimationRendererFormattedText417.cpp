@@ -1,8 +1,7 @@
 // Original Renderer formatted sprite-text call. Format under lock slot nine,
 // then submit using the live animation transform and a by-value callback.
-#include "NativeRendererFormattedTextView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "AnimationTextFormat.hpp"
-#include "AnimationQuadSubmitOwner.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
 #include "LockRegistry.hpp"
@@ -12,7 +11,7 @@
 #include <cstdint>
 
 namespace th20 {
-NativeTextDrawResult8 __cdecl NativeRendererFormattedTextView::draw_formatted_text_44ac20(
+NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_formatted_text_44ac20(
     SprtInf* animation, std::int32_t layer, std::uint32_t color,
     std::int32_t font, std::int32_t horizontal, std::int32_t align,
     std::int32_t mode, std::function<void()> callback,
@@ -30,8 +29,7 @@ NativeTextDrawResult8 __cdecl NativeRendererFormattedTextView::draw_formatted_te
     };
     animation->base.flags.bits_02.bit_10 = 1;
     std::uint32_t bit10 = (animation->base.flags.word_04 >> 10) & 1;
-    auto* texture = reinterpret_cast<AnimationQuadSubmitOwner*>(this)
-        ->texture_for_sprite(sprite->texture_id);
+    auto* texture = this->texture_for_sprite(sprite->texture_id);
     return submit_text_44fff0(texture, sprite, horizontal << 1, layer, color,
         formatted, bit10, font, align << 1,
         &transform, mode, callback);

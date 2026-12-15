@@ -3,7 +3,7 @@
 // calls/21 actual PE HIGHLOW sites with genuine 2x3x4 coordinate tensor.
 // The separate 2769B Mode6 renderer caller is also WHOLE STRICT EXACT.
 // The enclosing 5993B SprtInf Draw dispatcher still remains NONEXACT.
-#include "AnimationDrawDetailedOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "AnimationProjectionMath.hpp"
 #include "Animation.hpp"
 #include "Graphics.hpp"
@@ -17,7 +17,7 @@ namespace th20 {
 extern const TransformMatrix native_projection_identity;
 extern const float projection_mode_offsets[2][3][4];
 
-std::int32_t AnimationDrawDetailedOwner::prepare_complex_mode6(SprtInf* animation) {
+std::int32_t SprtCtrlInf::prepare_complex_mode6(SprtInf* animation) {
     const float angle=animation->rotation_sum().z;
     const float sine=scalar_math::sine(angle);
     const float cosine=scalar_math::cosine(angle);

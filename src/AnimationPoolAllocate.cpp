@@ -8,8 +8,7 @@
 // its real +0x5FC index into SprtInf+0x4C4, not SprtID+0x4C0.
 // Two original physical list-head/front calls intentionally stay distinct;
 // the second result feeds node_value() directly as in the original PE.
-#include "AnimationRuntimeOwner.hpp"
-#include "AnimationRendererStorage.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "IntrusiveLink.hpp"
@@ -26,9 +25,9 @@ extern template SprtInf* DiagnosticAllocator::allocate_object<SprtInf>(const cha
 // an extra helper call; it is a folded *source role*, not another 17B game
 // exact credit or a fabricated trampoline into the Timer implementation.
 
-SprtInf* AnimationPoolOwner::allocate_animation() {
-    if (static_cast<AnimationRendererStorage*>(this)->free_head.next_value() != nullptr) {
-        SprtInf* animation = static_cast<AnimationRendererStorage*>(this)->free_head.next_value()->node_value();
+SprtInf* SprtCtrlInf::allocate_animation() {
+    if (this->free_head.next_value() != nullptr) {
+        SprtInf* animation = this->free_head.next_value()->node_value();
         reinterpret_cast<PooledAnimation*>(animation)->free_link.detach();
         animation->index = reinterpret_cast<PooledAnimation*>(animation)->index;
         reinterpret_cast<PooledAnimation*>(animation)->active = 1;

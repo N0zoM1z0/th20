@@ -1,5 +1,5 @@
 #include "NativeGraphicsModeAction.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Vector3.hpp"
 
 #include <d3dx9math.h>

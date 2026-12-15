@@ -3,8 +3,7 @@
 #include "DiagnosticAllocator.hpp"
 #include "DiagnosticLog.hpp"
 #include "GameResourceIo.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "SceneResources.hpp"
 
 #include <algorithm>
@@ -41,7 +40,7 @@ void release_scene_task_4217c0(void* task);
 
 int scene_resources::initialize_trophies() {
     using namespace trophy_text;
-    if (!static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->load_file(20, "trophy.anm")) {
+    if (!current_animation_pool->load_file(20, "trophy.anm")) {
         report_log_message(&diagnostic_log, trophy_load_failure);
         return -1;
     }
@@ -87,7 +86,7 @@ int scene_resources::initialize_trophies() {
 }
 int scene_resources::release_trophies() {
     release_scene_task_4217c0(current_trophy);
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(20);
+    current_animation_pool->release_file_slot_44c430(20);
     TH20_RELEASE_ARRAY_AND_RESET(trophy_text::messages);
     return 0;
 }

@@ -1,7 +1,7 @@
 #include "LaserCurveInf.hpp"
 #include "LaserInfiniteInf.hpp"
 #include "LaserLineInf.hpp"
-#include "AnimationDrawDetailedOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "MotionMath.hpp"
 #include "SpriteVertices.hpp"
 #include "WindowState.hpp"
@@ -54,7 +54,7 @@ std::int32_t LaserCurveInf::draw() {
             static_cast<float>(static_cast<std::int32_t>(parameters.count) - 1) + u;
     }
     animation_0.base.flags.word_04 |= 0x200000u;
-    reinterpret_cast<AnimationDrawDetailedOwner*>(current_animation_pool)->draw_strip_mode9(
+    current_animation_pool->draw_strip_mode9(
         &animation_0, field_132c, parameters.count * 2);
     if (static_cast<std::int32_t>(parameters.count) >= static_cast<std::int32_t>(timer_48)) {
         animation_1.set_base_position(point_data[parameters.count - 1].position);

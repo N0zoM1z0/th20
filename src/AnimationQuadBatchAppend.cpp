@@ -3,7 +3,7 @@
 // rep movsd, with capacity checked against the actual original pool tail.
 // All field offsets are original game owner byte offsets: no padded owner
 // or separate render manager is allocated, and no assembler is involved.
-#include "AnimationQuadSubmitOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "SpriteVertices.hpp"
 #include <cstdint>
 namespace th20 {
@@ -15,7 +15,7 @@ namespace th20 {
     reinterpret_cast<std::uint8_t*>(this) + 0x6000E74)
 #define DRAW_QUEUED_COUNT (*reinterpret_cast<std::uint32_t*>( \
     reinterpret_cast<std::uint8_t*>(this) + 0x6000E70))
-std::int32_t AnimationQuadSubmitOwner::append_quad(sprtVERTEXC* source) {
+std::int32_t SprtCtrlInf::append_quad(sprtVERTEXC* source) {
     // Six vertices must fit before the native fixed-capacity pool tail.
     if (!(&DRAW_CURSOR[0] < &DRAW_CAPACITY_POOL[0xFFFFA])) return 1;
     DRAW_CURSOR[0] = source[0];

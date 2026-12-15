@@ -2,8 +2,7 @@
 // Native 28B vertex updates, D3D FVF/texture stage and real ten E8/six
 // HIGHLOW fields are independently attested and 534/534 bytes replay exact.
 // The original enclosing 5993B Draw dispatcher remains independently NONEXACT.
-#include "AnimationDrawDetailedOwner.hpp"
-#include "AnimationQuadSubmitOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
 #include "Graphics.hpp"
@@ -14,7 +13,7 @@
 namespace th20 {
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
-std::int32_t AnimationDrawDetailedOwner::draw_strip_mode11(SprtInf* animation,
+std::int32_t SprtCtrlInf::draw_strip_mode11(SprtInf* animation,
         void* stream, std::int32_t vertex_count) {
     if (vertex_count<3) return -1;
     if (*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E70))
@@ -32,12 +31,12 @@ std::int32_t AnimationDrawDetailedOwner::draw_strip_mode11(SprtInf* animation,
         process_graphics.get_device()->SetFVF(0x144);
         *reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E)=3;
     }
-    reinterpret_cast<AnimationQuadSubmitOwner*>(this)->prepare_texture_states(animation);
+    this->prepare_texture_states(animation);
     SprtDataInf* sprite=animation->sprite_data();
     if (*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08)!=sprite->texture_id) {
         *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08)=sprite->texture_id;
         process_graphics.get_device()->SetTexture(0,
-            reinterpret_cast<AnimationQuadSubmitOwner*>(this)->texture_for_sprite(
+            this->texture_for_sprite(
                 *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08)));
     }
     graphics_disable_depth_writes(&process_graphics);

@@ -1,5 +1,5 @@
 #include "Graphics.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 
 namespace th20 {
 

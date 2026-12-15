@@ -5,9 +5,8 @@
 // A meaningful nested D3D9 acquired-surface scope after draw-flush
 // naturally makes pinned MSVC emit the genuine native flush-boundary NOP.
 // No source padding, assembly or fake side effects are needed.
-#include "NativeRendererSurfaceBlitView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "AnimationFile.hpp"
-#include "AnimationRendererStorage.hpp"
 #include "NativeRendererRandomPulse.hpp"
 #include "EffectParameters.hpp"
 #include <d3d9.h>
@@ -16,18 +15,18 @@
 #include <cstdint>
 namespace th20 {
 extern NativeRendererRandomPulse native_renderer_pulse_5ba4c4;
-void NativeRendererSurfaceBlitView::blit_surface_effect_44be40(
+void SprtCtrlInf::blit_surface_effect_44be40(
         std::int32_t file_index,std::int32_t texture_index,
         IDirect3DSurface9* source,const RECT* dest_rect,
         const RECT* source_rect,std::int32_t effect) {
-    auto& files=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files;
+    auto& files=static_cast<SprtCtrlInf*>(this)->files;
     if (files[file_index]->textures[texture_index].texture==nullptr)
         return;
     flush_draws();
     // The acquired D3D9 surface and its optional locked pixel storage
     // belong to a single nested lifetime scope after the draw flush.
     {
-        auto& second_files=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files;
+        auto& second_files=static_cast<SprtCtrlInf*>(this)->files;
         IDirect3DSurface9* dest_surface;
         if (second_files[file_index]->textures[texture_index].texture
                 ->GetSurfaceLevel(0,&dest_surface)!=D3D_OK)

@@ -5,7 +5,7 @@
 // A distinct D3D9 Reset device scope naturally reproduces the native
 // 0x004193E0 code and the compiler-generated NOP after device loss.
 // No handmade instructions, padding, or synthetic object allocation.
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "WindowState.hpp"
 #include "Graphics.hpp"
 #include "NativeGlyphCanvasView.hpp"

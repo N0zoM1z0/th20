@@ -1,6 +1,6 @@
 #include "Bullet.hpp"
 #include "Session.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 
 namespace th20 {
 // The real animation-owner pointer and method ABI share one narrow declaration.

@@ -2,8 +2,7 @@
 #include "GameResourceIo.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "DiagnosticLog.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include <cstring>
 
 namespace th20 {
@@ -35,7 +34,7 @@ std::int32_t BackGroundInf::load_background_file(const char* filename) {
     file = static_cast<StageResourceFileHeader*>(process_allocator->allocate_bytes(
         data_size, "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\background.cpp:601 StageFileHeaderInf"));
     std::memmove(file, original_data, data_size);
-    SprtGroupInf* loaded = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)
+    SprtGroupInf* loaded = current_animation_pool
         ->find_or_load_file_44eb30((stage_id & 1) + 3, file->animation_name);
     animation_file_value = loaded;
     if (!loaded) {

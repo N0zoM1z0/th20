@@ -1,7 +1,6 @@
 #include "StageResource.hpp"
 #include "Graphics.hpp"
-#include "AnimationRuntimeOwner.hpp"
-#include "AnimationRendererStorage.hpp"
+#include "SprtCtrlInf.hpp"
 #include "NativeScreenEffect.hpp"
 
 namespace th20 {
@@ -26,9 +25,9 @@ std::int32_t BackGroundInf::draw_background_late() {
         graphics_disable_fog(&process_graphics);
         graphics_disable_depth_writes(&process_graphics);
         process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_ALWAYS);
-        static_cast<AnimationRendererStorage*>(current_animation_pool)->select_renderer_group_449e40(0x27);
+        current_animation_pool->select_renderer_group_449e40(0x27);
         process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
-        static_cast<AnimationRendererStorage*>(current_animation_pool)->select_renderer_group_449e40(0x28);
+        current_animation_pool->select_renderer_group_449e40(0x28);
         process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
         process_graphics.set_render_state_4d9db0(D3DRS_FOGCOLOR, script_state.camera.fog.packed);
         process_graphics.set_render_state_4d9db0(D3DRS_FOGSTART,
@@ -74,7 +73,7 @@ std::int32_t BackGroundInf::draw_background_late() {
 
 // The original tint operation enables the same packed color consumed by
 // the quad and mesh drawing paths. reset_draw_cache clears this state.
-void AnimationRendererStorage::set_draw_tint(std::uint32_t color) {
+void SprtCtrlInf::set_draw_tint(std::uint32_t color) {
     color_override = 1;
     draw_color.value = color;
 }
@@ -130,7 +129,7 @@ std::int32_t BackGroundInf::draw_background_early() {
         }
     }
     if (script_state.overlay.channels.alpha != 0) {
-        static_cast<AnimationRendererStorage*>(current_animation_pool)->set_draw_tint(script_state.overlay.value);
+        current_animation_pool->set_draw_tint(script_state.overlay.value);
         script_state.overlay.channels.alpha = 0;
     }
     render_counts.visible_objects = 0;

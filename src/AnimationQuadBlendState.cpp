@@ -6,12 +6,12 @@
 // D3D9 device state method is SetTextureStageState (vtable +0x10C).
 // This is a distinct exact child of the separately WHOLE STRICT EXACT
 // 3159B quad submit Boss; neither native body is recredited twice.
-#include "AnimationQuadSubmitOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 #include <cstdint>
 
 namespace th20 {
-void AnimationQuadSubmitOwner::select_render_color_mode(std::uint8_t mode) {
+void SprtCtrlInf::select_render_color_mode(std::uint8_t mode) {
     // Direct byte-lvalue expression is required for the native stack slots:
     // storing an arbitrary receiver-reference local adds 12 real code bytes.
     if (mode != *reinterpret_cast<std::uint8_t*>(this)) {

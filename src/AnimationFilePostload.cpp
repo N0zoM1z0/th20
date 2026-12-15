@@ -1,7 +1,6 @@
-#include "AnimationRendererStorage.hpp"
+#include "SprtCtrlInf.hpp"
 #include "NativeAnimationFileLoadView.hpp"
 #include "NativeRendererTextureCreate.hpp"
-#include "NativeRendererTextureMemoryView.hpp"
 #include "DiagnosticLog.hpp"
 #include "EclDiagnostic.hpp"
 #include "WindowState.hpp"
@@ -27,7 +26,7 @@ struct AnmSpriteRecord {
     float field_14, field_18, field_1c, scale_x, scale_y;
 };
 
-std::int32_t AnimationRendererStorage::postload_group(SprtGroupInf* file,
+std::int32_t SprtCtrlInf::postload_group(SprtGroupInf* file,
     std::uint32_t group_index, std::int32_t sprite_index, std::int32_t script_index,
     NativeAnmGroupHeader* group) {
     [[maybe_unused]] int result = 0;
@@ -54,7 +53,7 @@ std::int32_t AnimationRendererStorage::postload_group(SprtGroupInf* file,
                     &file->textures[group_index], header->texture_width, header->texture_height, header->texture_format);
             }
         } else {
-            int bytes = reinterpret_cast<NativeRendererTextureMemoryView*>(this)->create_uploaded_texture_44e8f0(
+            int bytes = this->create_uploaded_texture_44e8f0(
                 &file->textures[group_index], header->texture_format, 0,
                 header->texture_width, header->texture_height,
                 header->texture_x, header->texture_y,
@@ -67,7 +66,7 @@ std::int32_t AnimationRendererStorage::postload_group(SprtGroupInf* file,
             }
         }
     } else {
-        int bytes = reinterpret_cast<NativeRendererTextureMemoryView*>(this)->create_embedded_texture(
+        int bytes = this->create_embedded_texture(
             &file->textures[group_index],
             reinterpret_cast<const EmbeddedTextureHeader*>(reinterpret_cast<std::uint8_t*>(header) + header->field_1c),
             header->texture_format, header->texture_width, header->texture_height);
@@ -111,7 +110,7 @@ std::int32_t AnimationRendererStorage::postload_group(SprtGroupInf* file,
     return 1;
 }
 
-SprtGroupInf* AnimationRendererStorage::postload_file(SprtGroupInf* file) {
+SprtGroupInf* SprtCtrlInf::postload_file(SprtGroupInf* file) {
     ecl_diagnostic_hint("::postloadAnim : %d\n", file->id);
     auto* first = reinterpret_cast<NativeAnmGroupHeader*>(file->bytes);
     int stage_index = 0;
@@ -154,7 +153,7 @@ SprtGroupInf* AnimationRendererStorage::postload_file(SprtGroupInf* file) {
     return file;
 }
 
-bool AnimationRendererStorage::files_ready() {
+bool SprtCtrlInf::files_ready() {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(17));
     if (process_graphics.flags.shutdown_request)
         return true;

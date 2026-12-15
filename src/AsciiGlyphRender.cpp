@@ -1,8 +1,8 @@
 #include "TextLine.hpp"
 #include "WindowState.hpp"
 #include "AnimationFile.hpp"
-#include "AnimationDrawModeOwner.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
+#include "SprtCtrlInf.hpp"
 #include "MotionMath.hpp"
 #include "AsciiFontMetrics.hpp"
 #include <cstring>
@@ -316,17 +316,17 @@ void AsciiInf::draw_text_line(TextLine* line) {
                 else
                     animation_10.base.flags.bits_08.other_2_3 = 0;
                 if (line->rotation == 0.0f)
-                    static_cast<AnimationDrawModeOwner*>(current_animation_pool)->draw_quad_mode0(&animation_10);
+                    current_animation_pool->draw_quad_mode0(&animation_10);
                 else
-                    static_cast<AnimationDrawModeOwner*>(current_animation_pool)->draw_quad_mode1(&animation_10);
+                    current_animation_pool->draw_quad_mode1(&animation_10);
             }
             animation_10.set_base_position_x(draw_position.x);
             animation_10.set_base_position_y(draw_position.y);
             animation_10.set_packed_color(line->color);
             if (line->rotation == 0.0f)
-                static_cast<AnimationDrawModeOwner*>(current_animation_pool)->draw_quad_mode0(&animation_10);
+                current_animation_pool->draw_quad_mode0(&animation_10);
             else
-                static_cast<AnimationDrawModeOwner*>(current_animation_pool)->draw_quad_mode1(&animation_10);
+                current_animation_pool->draw_quad_mode1(&animation_10);
             offset.x += width * window_state.scale;
         }
         ++ch;

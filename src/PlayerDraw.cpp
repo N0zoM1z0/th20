@@ -1,5 +1,5 @@
 #include "Player.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 
 using namespace th20;
 

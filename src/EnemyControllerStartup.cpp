@@ -2,7 +2,7 @@
 #include "EclFileLoader.hpp"
 #include "Context.hpp"
 #include "Session.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "FunctionChainController.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "GameController.hpp"

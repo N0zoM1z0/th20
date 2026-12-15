@@ -1,8 +1,6 @@
 #include "NoticeInf.hpp"
 #include "AnimationFile.hpp"
-#include "NativeRendererFormattedTextView.hpp"
-#include "NativeRendererTextureMemoryView.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "ItemResourceOwners.hpp"
 #include "SoundInf.hpp"
 #include "InputState.hpp"
@@ -43,23 +41,23 @@ std::int32_t NoticeInf::Calc() {
             spawn_notice(5);
             spawn_notice(6);
             if (cursor.at_least(1) && cursor.at_most(8)) {
-                reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_centered_text_44add0(
+                current_animation_pool->draw_centered_text_44add0(
                     animations[5].resolve(), 0xffd080, 0, 7, 0, 0, [] {},
                     notice_text[cursor.current_value()][0].c_str(), stone_menu_info()->stone_name(cursor.minus(1)));
             } else if (cursor.at_least(9) && cursor.at_most(16)) {
-                reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_centered_text_44add0(
+                current_animation_pool->draw_centered_text_44add0(
                     animations[5].resolve(), 0xffd080, 0, 7, 0, 0, [] {},
                     notice_text[cursor.current_value()][0].c_str(), stone_menu_info()->stone_name(cursor.minus(9)));
             } else if (cursor.at_least(17) && cursor.at_most(24)) {
-                reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_centered_text_44add0(
+                current_animation_pool->draw_centered_text_44add0(
                     animations[5].resolve(), 0xffd080, 0, 7, 0, 0, [] {},
                     notice_text[cursor.current_value()][0].c_str(), stone_menu_info()->stone_name(cursor.minus(17)));
             } else {
-                reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_centered_text_44add0(
+                current_animation_pool->draw_centered_text_44add0(
                     animations[5].resolve(), 0xffd080, 0, 7, 0, 0, [] {},
                     notice_text[cursor.current_value()][0].c_str());
             }
-            reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_centered_text_44add0(
+            current_animation_pool->draw_centered_text_44add0(
                 animations[6].resolve(), 0xffd080, 0, 8, 0, 0, [] {},
                 notice_text[cursor.current_value()][1].c_str());
             timer = 0;
@@ -67,7 +65,7 @@ std::int32_t NoticeInf::Calc() {
             goto phase_done;
             break;
         case 3: {
-            { reinterpret_cast<NativeRendererTextureMemoryView*>(current_animation_pool)->refresh_texture(
+            { current_animation_pool->refresh_texture(
                 notice_file->texture_record(1), image_bytes, image_size, 1, 0, 0); }
             if (image_bytes) {
                 process_allocator->release_bytes(image_bytes);

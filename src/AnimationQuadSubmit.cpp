@@ -3,7 +3,7 @@
 // exact, including the original NOP and five relocated switch table pointers
 // (3,180B total). All 41 original E8 and 101 DIR32 roles are independently
 // source-identified. Strict credit is only for the full 3,159B game body.
-#include "AnimationQuadSubmitOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
 #include "SpriteVertices.hpp"
@@ -52,7 +52,7 @@ static_assert(sizeof(SourcePackedColor) == 4);
 #define ANM_TEXTURE_CACHE (*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08))
 #define ANM_TEXTURE_READY (*reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E))
 
-std::int32_t AnimationDrawModeOwner::render_quad(SprtInf* animation,
+std::int32_t SprtCtrlInf::render_quad(SprtInf* animation,
                                                 std::int32_t options) {
     // The original body offsets are owner +C8/+D0, +CC/+D4. They are not
     // SprtInf offsets, nor Renderer global coordinates.
@@ -128,7 +128,7 @@ std::int32_t AnimationDrawModeOwner::render_quad(SprtInf* animation,
             ANM_TEXTURE_CACHE=sprite->texture_id;
             flush_draws();
             process_graphics.get_device()->SetTexture(
-                0,reinterpret_cast<AnimationQuadSubmitOwner*>(this)->texture_for_sprite(ANM_TEXTURE_CACHE));
+                0,this->texture_for_sprite(ANM_TEXTURE_CACHE));
         }
         if (ANM_TEXTURE_READY!=1) { flush_draws();ANM_TEXTURE_READY=1; }
         if ((options&2)==0) {
@@ -196,8 +196,8 @@ std::int32_t AnimationDrawModeOwner::render_quad(SprtInf* animation,
             }
             }
         }
-        reinterpret_cast<AnimationQuadSubmitOwner*>(this)->prepare_texture_states(animation);
-        reinterpret_cast<AnimationQuadSubmitOwner*>(this)->select_render_color_mode(
+        this->prepare_texture_states(animation);
+        this->select_render_color_mode(
             animation->base.flags.bits_08.field_4_5 != 3 ? std::uint8_t{0} : std::uint8_t{3});
 
         // Original U uses base UV indices 0 and 2; V uses 0 and 1.
@@ -213,7 +213,7 @@ std::int32_t AnimationDrawModeOwner::render_quad(SprtInf* animation,
         native_quad_vertices[2].v=native_quad_vertices[0].v+animation->base.vector_398.y*animation->base.vector_68.y;
         native_quad_vertices[1].v=animation->base.vectors_378[1].y+animation->base.field_7c;
         native_quad_vertices[3].v=native_quad_vertices[1].v+animation->base.vector_398.y*animation->base.vector_68.y;
-        reinterpret_cast<AnimationQuadSubmitOwner*>(this)->append_quad(native_quad_vertices);
+        this->append_quad(native_quad_vertices);
     return 0;
 }
 

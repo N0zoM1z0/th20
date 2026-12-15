@@ -3,7 +3,7 @@
 #include "RenderMesh.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "EclDiagnostic.hpp"
 
 namespace th20 {
@@ -21,7 +21,7 @@ WeaponStoneInf::~WeaponStoneInf() {
     ecl_diagnostic_hint("shitdown WeaponStoneInf\n");
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)
+    current_animation_pool
         ->release_file_slot_44c430(23);
 }
 }

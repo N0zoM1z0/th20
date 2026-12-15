@@ -5,7 +5,7 @@
 // original renderer matrix write. The final return is EAX=0 / RET 4.
 // The original corner constructors and assignments are real native
 // operations, not compiler padding or a fabricated ABI shape.
-#include "AnimationDrawDetailedOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "Viewport.hpp"
 #include "WindowState.hpp"
@@ -14,7 +14,7 @@
 
 namespace th20 {
 extern const float native_screen_height_448_56d7c0;
-std::int32_t AnimationDrawDetailedOwner::prepare_simple_mode7(SprtInf* animation) {
+std::int32_t SprtCtrlInf::prepare_simple_mode7(SprtInf* animation) {
     // Original order constructs the projection value at [ebp-0x80]
     // before the 64B rotation matrix at [ebp-0xC0].
     TransformMatrix transformed;

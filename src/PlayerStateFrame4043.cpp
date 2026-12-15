@@ -1,7 +1,7 @@
 // Complete native Player state frame and seven-state protocol at 0x004F7430.
 // The 4072-byte contribution includes one NOP and seven switch pointers.
 // Complete body and switch table pass strict ordinary COFF replay.
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Player.hpp"
 #include "InputInf.hpp"
 #include "AnimationFile.hpp"

@@ -3,12 +3,11 @@
 // Actual 57B native IntrusiveList append is the physical 0x411EA0 call;
 // do not conflate with the distinct 76B native insert_after 0x411EE0.
 #include "Animation.hpp"
-#include "AnimationRuntimeOwner.hpp"
-#include "NativeAnimationRetirePoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "IntrusiveLink.hpp"
 #include <cstdint>
 namespace th20 {
-void NativeAnimationRetirePoolView::queue_retired_animation_44f840(SprtInf* animation,IntrusiveList<SprtInf>* pending) {
+void SprtCtrlInf::queue_retired_animation_44f840(SprtInf* animation,IntrusiveList<SprtInf>* pending) {
     if(animation->child_links[1].next_value()) {
         IntrusiveLink<SprtInf>* first=animation->child_links[1].next_value();
         IntrusiveIterator<SprtInf> iterator=first->begin();

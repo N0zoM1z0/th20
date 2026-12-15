@@ -5,13 +5,10 @@
 #include "WindowState.hpp"
 #include "Graphics.hpp"
 #include "FunctionChainController.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include <d3d9.h>
 #include <cstdint>
 namespace th20 {
-struct NativeAnimationPoolStagingView:AnimationPoolOwner {
-    void reset_staging_buffers_445a40();
-};
 extern const double native_sched_one_56c468;
 extern const double native_sched_sixty_56c470;
 std::int32_t __fastcall graphics_disable_fog(Graphics* graphics);
@@ -36,7 +33,7 @@ std::int32_t WindowState::run_frame_scheduled() {
     ++draw_counter;
     if (static_cast<int>(process_graphics.configuration.frame_skip)+1 <= draw_counter) {
         process_graphics.get_device()->BeginScene();
-        reinterpret_cast<NativeAnimationPoolStagingView*>(current_animation_pool)->reset_staging_buffers_445a40();
+        current_animation_pool->reset_staging_buffers_445a40();
         process_graphics.fog_enable_state=0xff;
         graphics_disable_fog(&process_graphics);
         process_chain->draw();

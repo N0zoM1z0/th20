@@ -1,5 +1,5 @@
 #include "Graphics.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "ClockScalar.hpp"
 #include "SoundInf.hpp"
 

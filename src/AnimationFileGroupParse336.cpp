@@ -15,7 +15,7 @@ namespace th20 {
 extern const char native_anm_err_corrupt_56e428[] = "\x83""A\x83""j\x83""\x81""\x82""\xaa""\x93""\xc7""\x82""\xdd""\x8d""\x9e""\x82""\xdf""\x82""\xdc""\x82""\xb9""\x82""\xf1""\x81""B\x83""f\x81""[\x83""^\x82""\xaa""\x8e""\xb8""\x82""\xed""\x82""\xea""\x82""\xc4""\x82""\xe9""\x82""\xa9""\x89""\xf3""\x82""\xea""\x82""\xc4""\x82""\xa2""\x82""\xdc""\x82""\xb7""\r\n";
 extern const char native_anm_err_version_56e464[] = "\x83""A\x83""j\x83""\x81""\x82""\xcc""\x83""o\x81""[\x83""W\x83""\x87""\x83""\x93""\x82""\xaa""\x88""\xe1""\x82""\xa2""\x82""\xdc""\x82""\xb7""\r\n";
 extern const char native_anm_err_texture_56e488[] = "\x83""e\x83""N\x83""X\x83""`\x83""\x83"" %s \x82""\xaa""\x93""\xc7""\x82""\xdd""\x8d""\x9e""\x82""\xdf""\x82""\xdc""\x82""\xb9""\x82""\xf1""\x81""B\x83""f\x81""[\x83""^\x82""\xaa""\x8e""\xb8""\x82""\xed""\x82""\xea""\x82""\xc4""\x82""\xe9""\x82""\xa9""\x89""\xf3""\x82""\xea""\x82""\xc4""\x82""\xa2""\x82""\xdc""\x82""\xb7""\r\n";
-std::int32_t NativeRendererAnmGroupView::parse_group_44ebf0(
+std::int32_t SprtCtrlInf::parse_group_44ebf0(
     NativeAnimationFileLoadView* file, std::int32_t index,
     const NativeAnmGroupHeader* group) {
     // Native initialization precedes all header validation.

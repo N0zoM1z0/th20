@@ -2,7 +2,7 @@
 #include "GameController.hpp"
 #include "Session.hpp"
 #include "Graphics.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "StageResource.hpp"
 #include "FrontInfDialogueCommand626.hpp"
 #include "NativeScreenEffect.hpp"

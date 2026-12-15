@@ -3,7 +3,7 @@
 // Request+8 is the optional live SprtInf* (not a strategy number).
 #include "ItemResourceOwners.hpp"
 #include "EffectScriptTable.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include <cstring>
 

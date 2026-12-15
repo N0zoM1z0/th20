@@ -1,8 +1,7 @@
 #include "EclFileLoader.hpp"
 #include "EnemyController.hpp"
 #include "Context.hpp"
-#include "AnimationRendererStorage.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticLog.hpp"
 #include "EclDiagnostic.hpp"
 #include <cstring>
@@ -16,7 +15,7 @@ SprtGroupInf* EnemyCtrlInf::set_animation_file(std::uint32_t index, SprtGroupInf
 
 namespace th20 {
 
-SprtGroupInf* AnimationRendererStorage::find_file(std::string_view filename) {
+SprtGroupInf* SprtCtrlInf::find_file(std::string_view filename) {
     for (auto& file : files) {
         if (file && filename == static_cast<std::string_view>(file->filename)) return file;
     }
@@ -36,13 +35,13 @@ std::int32_t EclResourceInf::include_resources(std::uint8_t* block) {
     for (std::uint32_t index = 0; index < header->count; ++index) {
         const auto file_index = player_index + index * 2;
         if (!context->enemy_controller()->animation_file(index + 2)) {
-            auto* file = static_cast<AnimationRendererStorage*>(current_animation_pool)->find_file(name);
+            auto* file = current_animation_pool->find_file(name);
             if (file) {
                 context->enemy_controller()->set_animation_file(index + 2, file);
                 ecl_diagnostic_hint("%s is skiped\n", name);
             } else {
                 if (!context->enemy_controller()->set_animation_file(index + 2,
-                    static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->find_or_load_file_44eb30(file_index + 25, name))) {
+                    current_animation_pool->find_or_load_file_44eb30(file_index + 25, name))) {
                     report_log_message(&diagnostic_log, native_front_resource_error_56f610);
                     return -1;
                 }

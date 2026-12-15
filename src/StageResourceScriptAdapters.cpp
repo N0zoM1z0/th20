@@ -1,4 +1,4 @@
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "StageResourceScriptAdapters.hpp"
 #include "AnimationFile.hpp"
 #include "DiagnosticAllocator.hpp"

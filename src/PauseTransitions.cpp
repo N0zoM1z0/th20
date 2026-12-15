@@ -7,7 +7,7 @@
 #include "GameController.hpp"
 #include "Graphics.hpp"
 #include "HudGauge.hpp"
-#include "NativeWindowCaptureRenderer.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Session.hpp"
 #include "SoundInf.hpp"
 #include "SoundStream.hpp"
@@ -124,7 +124,7 @@ void PauseInf::open_practice_result() {
         if (session.field_70_is_two()) change_substate(5);
         if (!session.field_70_nonzero() && !session.field_70_is_two()) {
             secondary_animation = current_ascii->text_animation_file()->spawn_flag4("text", 87, nullptr);
-            reinterpret_cast<NativeWindowCaptureRenderer*>(current_animation_pool)->queue_sprite_capture(
+            current_animation_pool->queue_sprite_capture(
                 secondary_animation, static_cast<std::int32_t>(32.0f * window_state.scale),
                 static_cast<std::int32_t>(16.0f * window_state.scale),
                 static_cast<std::int32_t>(384.0f * window_state.scale),
@@ -146,7 +146,7 @@ std::int32_t PauseInf::hud_hidden_value() { return mode; }
 
 namespace th20 {
 
-std::int32_t NativeWindowCaptureRenderer::queue_sprite_capture(SprtID handle, std::int32_t x,
+std::int32_t SprtCtrlInf::queue_sprite_capture(SprtID handle, std::int32_t x,
     std::int32_t y, std::int32_t width, std::int32_t height) {
     auto* animation = handle.resolve();
     auto* sprite = animation->sprite_data();
@@ -158,22 +158,22 @@ std::int32_t NativeWindowCaptureRenderer::queue_sprite_capture(SprtID handle, st
         dest_x, dest_y, dest_width, dest_height);
 }
 
-std::int32_t NativeWindowCaptureRenderer::queue_capture(std::int32_t file, std::int32_t texture,
+std::int32_t SprtCtrlInf::queue_capture(std::int32_t file, std::int32_t texture,
     std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height,
     std::int32_t dest_x, std::int32_t dest_y, std::int32_t dest_width, std::int32_t dest_height) {
     for (std::int32_t i = 0; i < 4; ++i) {
-        if (pending[i].file_index >= 0) continue;
+        if (capture_requests[i].file_index >= 0) continue;
         {
-            pending[i].file_index = file;
-            pending[i].texture_index = texture;
-            pending[i].src_left = x;
-            pending[i].src_top = y;
-            pending[i].src_width = width;
-            pending[i].src_height = height;
-            pending[i].dest_left = dest_x;
-            pending[i].dest_top = dest_y;
-            pending[i].dest_width = dest_width;
-            pending[i].dest_height = dest_height;
+            capture_requests[i].file_index = file;
+            capture_requests[i].texture_index = texture;
+            capture_requests[i].src_left = x;
+            capture_requests[i].src_top = y;
+            capture_requests[i].src_width = width;
+            capture_requests[i].src_height = height;
+            capture_requests[i].dest_left = dest_x;
+            capture_requests[i].dest_top = dest_y;
+            capture_requests[i].dest_width = dest_width;
+            capture_requests[i].dest_height = dest_height;
             break;
         }
     }

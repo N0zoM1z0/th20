@@ -3,7 +3,7 @@
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 
 namespace th20 {
 extern PlayerShotData* carried_shot_data;
@@ -21,14 +21,14 @@ PlayerInf::~PlayerInf() {
     shots.reset_all();
     if (session.flag0_value()) {
         if (((entity_flags.bits >> 8) & 3) == 0) {
-            static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(view_index + 9, 0);
-            static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(view_index + 10, 0);
+            current_animation_pool->retire_file_animations(view_index + 9, 0);
+            current_animation_pool->retire_file_animations(view_index + 10, 0);
             if (shot_data) TH20_RELEASE_BYTES_AND_RESET(shot_data);
             carried_shot_data = nullptr;
         }
     } else if (((entity_flags.bits >> 8) & 3) == 0) {
-        static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(view_index + 9);
-        static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(view_index + 10);
+        current_animation_pool->release_file_slot_44c430(view_index + 9);
+        current_animation_pool->release_file_slot_44c430(view_index + 10);
         if (shot_data) TH20_RELEASE_BYTES_AND_RESET(shot_data);
         carried_shot_data = nullptr;
     }

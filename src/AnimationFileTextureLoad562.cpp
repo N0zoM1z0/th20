@@ -5,7 +5,7 @@
 // temporary, padding, assembly or shortened target comparison.
 // The separate 2745B native texture finalizer is now WHOLE STRICT EXACT
 // (CORE/RECON-1103), including the real post-return 53B data comparison.
-#include "NativeRendererTextureMemoryView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "WindowState.hpp"
 #include "AnimationFile.hpp"
 #include "Graphics.hpp"
@@ -18,7 +18,7 @@ extern const std::uint32_t texture_byte_sizes[9];
 // Existing Renderer owner, non-allocating view; actual Renderer layout
 // is not reconstructed by this texture code.
 
-std::int32_t NativeRendererTextureMemoryView::create_uploaded_texture_44e8f0(
+std::int32_t SprtCtrlInf::create_uploaded_texture_44e8f0(
     SprtGroupTexInf* record, std::int32_t native_format,
     std::int32_t /*original_parameter_10*/,
     std::int32_t width, std::int32_t height,

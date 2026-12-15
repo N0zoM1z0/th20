@@ -9,7 +9,7 @@
 #include "PlayerRecord.hpp"
 #include "WeaponStoneInfo.hpp"
 #include "ShotData.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Session.hpp"
 #include <utility>
 

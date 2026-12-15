@@ -5,7 +5,7 @@
 // truncation to byte channels, aggregate zeros and chain resets produce
 // the actual native code and all original relocation site/destinations.
 // No truncation of either code or data comparison, assembly or fake pads.
-#include "NativeRendererTextureMemoryView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "AnimationFile.hpp"
 #include "TextureTexels.hpp"
 #include <d3d9.h>
@@ -14,7 +14,7 @@ namespace th20 {
 // The 562B exact upload and this large finalizer share ONE non-owning
 // Renderer ABI declaration; there is no second conflicting class body.
 
-void NativeRendererTextureMemoryView::finalize_uploaded_texture_451910(
+void SprtCtrlInf::finalize_uploaded_texture_451910(
         IDirect3DTexture9* texture) {
     IDirect3DSurface9* surface=nullptr;
     texture->GetSurfaceLevel(0,&surface);

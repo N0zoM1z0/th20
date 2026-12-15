@@ -3,8 +3,7 @@
 #include "TextLine.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "AnimationFile.hpp"
-#include "AnimationRuntimeOwner.hpp"
-#include "NativeRendererFormattedTextView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "NativeCardAsciiTaskQueueView.hpp"
 #include "SecureCrt.hpp"
 
@@ -40,7 +39,7 @@ void TextJobTask::operator()() const {
         process_allocator->release_object(job);
         return;
     }
-    reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
+    current_animation_pool->draw_formatted_text_44ac20(
         &job->animation, job->field_650, job->shadow_color, job->font,
         0, job->spacing, reinterpret_cast<std::int32_t>(&job->ready),
         // The upload job publishes ready itself; the native notification is empty.

@@ -7,7 +7,7 @@
 #include <cstdio>
 
 #include "Animation.hpp"
-#include "AnimationRendererStorage.hpp"
+#include "SprtCtrlInf.hpp"
 #include "AnimationFile.hpp"
 #include "ArchiveOwner.hpp"
 #include "ClockScalar.hpp"
@@ -50,7 +50,7 @@ void Graphics::apply_render_offset() {
     process_graphics.set_view_offset(static_cast<std::int32_t>(x), static_cast<std::int32_t>(y));
 }
 
-void AnimationRendererStorage::reset_layer_marker_4dd820() {
+void SprtCtrlInf::reset_layer_marker_4dd820() {
     field_6000e12 = 0xff;
 }
 
@@ -77,7 +77,7 @@ std::int32_t __cdecl graphics_begin_frame_4dc5f0(void* graphics) {
     current_animation_pool->reset_color_cache_4240a0();
     current_animation_pool->restart_state_41dbc0();
     current_animation_pool->reset_draw_cache_475120();
-    static_cast<AnimationRendererStorage*>(current_animation_pool)->reset_layer_marker_4dd820();
+    current_animation_pool->reset_layer_marker_4dd820();
     current_animation_pool->invalidate_draw_owner_475150();
     *reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(current_animation_pool) + 0xCC) = 0.0f;
     *reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(current_animation_pool) + 0xC8) = 0.0f;
@@ -159,7 +159,7 @@ std::int32_t __cdecl graphics_startup_4dd600(void*) {
     native_random_5ba4fc.seed(process_graphics.startup_seed / 3);
     create_fps_task();
     create_input_422b00();
-    static_cast<AnimationRendererStorage*>(current_animation_pool)->load_resources_44d020();
+    current_animation_pool->load_resources_44d020();
     process_graphics.surface_sprite_0 = process_allocator->allocate_object<SprtInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\mother.cpp:233 SprtInf");
     process_graphics.surface_sprite_1 = process_allocator->allocate_object<SprtInf>(
@@ -220,7 +220,7 @@ std::int32_t __cdecl graphics_draw_scene_4d9120(void*) {
             process_graphics.set_clip_41dce0(3);
             process_graphics.surface_sprite_0->submit_draw();
             process_graphics.surface_sprite_0->set_packed_color(0xFFFFFFFF);
-            static_cast<AnimationRendererStorage*>(current_animation_pool)->select_renderer_group_449e40(0x29);
+            current_animation_pool->select_renderer_group_449e40(0x29);
             current_animation_pool->flush_draws();
             process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, TRUE);
         } else {

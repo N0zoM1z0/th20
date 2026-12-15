@@ -4,8 +4,7 @@
 #include "AnimationTextFormat.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
-#include "AnimationRuntimeOwner.hpp"
-#include "AnimationQuadSubmitOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "LockRegistry.hpp"
 #include <cstdarg>
 #include <cstring>
@@ -14,7 +13,7 @@
 #include <mutex>
 namespace th20 {
 extern const float native_text_sizes_56c768[];
-NativeTextDrawResult8 __cdecl NativeTextSubmitOwner::draw_44b020(
+NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_44b020(
  SprtInf* animation,
  std::int32_t layer,std::uint32_t color,std::int32_t font,
  std::int32_t align,std::int32_t mode,std::function<void()> callback,
@@ -40,7 +39,7 @@ NativeTextDrawResult8 __cdecl NativeTextSubmitOwner::draw_44b020(
         sprite->extent_4c -
         ((glyph_width*2.0f-1.0f) *
          static_cast<float>(std::strlen(formatted))) / 2.0f);
-    auto* texture=reinterpret_cast<AnimationQuadSubmitOwner*>(this)->texture_for_sprite(sprite->texture_id);
+    auto* texture=this->texture_for_sprite(sprite->texture_id);
     return this->submit_text_44fff0(
        texture,sprite,x,layer,color,formatted,
        shadow,font,align<<1,&transform,mode,callback);

@@ -2,7 +2,7 @@
 #include "NativeScreenEffect.hpp"
 #include "WindowState.hpp"
 #include "NativeGraphicsModeAction.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 #include <cstdint>
 namespace th20 {

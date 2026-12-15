@@ -1,4 +1,4 @@
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "GameRandom.hpp"
 #include "LockRegistry.hpp"
 #include "Vector3.hpp"
@@ -10,7 +10,7 @@ class GameInf;
 GameInf* current_game_controller = nullptr;
 // Main startup publishes this pointer at 0x0041E99A and clears it on
 // shutdown at 0x0041EF7A. Preserve null storage until publication.
-AnimationPoolOwner* current_animation_pool = nullptr;
+SprtCtrlInf* current_animation_pool = nullptr;
 
 // Original startup initializer constructs stream zero at 0x005BA4A8.
 // ECL, Bullet aiming/emission and player-shot effects share this same state.

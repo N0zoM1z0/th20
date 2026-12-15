@@ -5,7 +5,7 @@
 // original 32-bit after-RET mode table pointers. The parent 3,159-byte quad
 // submit is also WHOLE STRICT EXACT; only the separate 5,993-byte
 // SprtInf Draw dispatcher remains NONEXACT. Keep independent coverage.
-#include "AnimationQuadSubmitOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "Graphics.hpp"
 #include "GraphicsApi.hpp"
@@ -27,7 +27,7 @@ static_assert(sizeof(NativeRenderByteA1)==1 && sizeof(NativeRenderByteA2)==1);
 #define D3D_SET_SAMPLER(state, value) (process_graphics.get_device()->SetSamplerState( \
     0, static_cast<D3DSAMPLERSTATETYPE>(state), value))
 
-void AnimationQuadSubmitOwner::bind_native_texture_state(SprtInf* animation) {
+void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
     // Real original owner offsets +6000E0C/+6000E12/13/14 are byte-sized
     // state caches; source macros re-evaluate actual pointer expressions.
     if (NATIVE_DRAW_CACHE(0x6000E0C) != animation->base.flags.bytes_00.flag_byte_01) {

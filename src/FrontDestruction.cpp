@@ -1,7 +1,7 @@
 #include "HudGauge.hpp"
 #include "ItemResourceOwners.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "EclDiagnostic.hpp"
 
 using namespace th20;
@@ -36,7 +36,7 @@ FrontInf::~FrontInf() {
     }
     handles_48[0].retire();
     handles_48[1].retire();
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(5, 0);
+    current_animation_pool->retire_file_animations(5, 0);
     current_front = nullptr;
 }
 }

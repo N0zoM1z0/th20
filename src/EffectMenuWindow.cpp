@@ -2,9 +2,7 @@
 // effect-table factory (original effmenuwindow.cpp).
 #include "EffectMenuWindow.hpp"
 #include "Animation.hpp"
-#include "AnimationDrawDetailedOwner.hpp"
-#include "AnimationQuadSubmitOwner.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "Vector2.hpp"
 #include "WindowState.hpp"
@@ -32,12 +30,12 @@ std::int32_t EffectMenuWindowInf::draw() {
     const float height =
         size.y * animation->scale_y_value() * (window_state.scale_value() * 0.5f);
     FVector origin;
-    reinterpret_cast<AnimationQuadSubmitOwner*>(current_animation_pool)
+    current_animation_pool
         ->bind_native_texture_state(animation);
     animation->position(origin);
-    reinterpret_cast<AnimationDrawDetailedOwner*>(current_animation_pool)->draw_shape_43a2b0(
+    current_animation_pool->draw_shape_43a2b0(
         origin.x, origin.y, width, height, 8.0f, 0.0f, 64, color.get(), color.get());
-    reinterpret_cast<AnimationDrawDetailedOwner*>(current_animation_pool)->draw_shape_43ab20(
+    current_animation_pool->draw_shape_43ab20(
         origin.x, origin.y, width - 8.0f, height - 8.0f, 8.0f, 6.0f, 0.0f, 32,
         0xFF808080u, 0xFFC0C0C0u);
     return 0;

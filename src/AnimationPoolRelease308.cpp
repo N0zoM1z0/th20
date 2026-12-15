@@ -5,7 +5,7 @@
 // Native physical insert_after has a whole exact 76B folded original body;
 // no second 76B game credit and no invented 96MB owner allocation.
 #include "NativeAnimationPoolReleaseViews.hpp"
-#include "AnimationRendererStorage.hpp"
+#include "SprtCtrlInf.hpp"
 #include "AnimationCallback.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "Animation.hpp"
@@ -13,7 +13,7 @@
 #include <array>
 #include <cstdint>
 namespace th20 {
-std::int32_t AnimationPoolOwner::release_animation(SprtInf* animation) {
+std::int32_t SprtCtrlInf::release_animation(SprtInf* animation) {
     if(animation->callback) {
         animation->callback->slot_0c();
         process_allocator->release_object(animation->callback);
@@ -24,11 +24,11 @@ std::int32_t AnimationPoolOwner::release_animation(SprtInf* animation) {
     animation->link_53c.detach();
     animation->parent_558=nullptr;
     animation->parent_55c=nullptr;
-    if(reinterpret_cast<NativeAnimationPoolRecordView*>(this)->belongs_to_pool_44d970(animation)) {
-        auto& pool=static_cast<AnimationRendererStorage*>(this)->pool;
+    if(this->belongs_to_pool_44d970(animation)) {
+        auto& pool=this->pool;
         pool[animation->index].active=0;
-        auto* free_list = &static_cast<AnimationRendererStorage*>(this)->free_head;
-        auto& separate_records = static_cast<AnimationRendererStorage*>(this)->pool;
+        auto* free_list = &this->free_head;
+        auto& separate_records = this->pool;
         free_list->insert_after(&separate_records[animation->index].free_link);
         animation->release_resources();
         animation->handle=0;

@@ -1,10 +1,9 @@
 // Complete original centered Renderer text path; current natural
 // C++20 source remains NONEXACT in the SSE width/offset expression.
-#include "NativeRendererFormattedTextView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "AnimationTextFormat.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
-#include "AnimationQuadSubmitOwner.hpp"
 #include "LockRegistry.hpp"
 #include <cstdarg>
 #include <cstring>
@@ -16,7 +15,7 @@ namespace th20 {
 extern const float native_text_sizes_56c768[];
 extern const float native_one;
 
-NativeTextDrawResult8 __cdecl NativeRendererFormattedTextView::draw_centered_text_44add0(
+NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_centered_text_44add0(
     SprtInf* animation, std::int32_t layer, std::uint32_t color,
     std::int32_t font, std::int32_t align, std::int32_t mode,
     std::function<void()> callback, const char* format, ...) {
@@ -39,8 +38,7 @@ NativeTextDrawResult8 __cdecl NativeRendererFormattedTextView::draw_centered_tex
         sprite->extent_4c / 2.0f -
         ((static_cast<float>(std::strlen(formatted)) *
           (glyph_width * 2.0f - native_one)) / 4.0f));
-    auto* texture = reinterpret_cast<AnimationQuadSubmitOwner*>(this)
-        ->texture_for_sprite(sprite->texture_id);
+    auto* texture = this->texture_for_sprite(sprite->texture_id);
     return submit_text_44fff0(texture, sprite, offset, layer, color,
         formatted, bit10, font, align << 1,
         &transform, mode, callback);

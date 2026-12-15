@@ -2,7 +2,7 @@
 // The original Graphics+0xDBC cache is set to one, only after flushing the
 // game animation pool. The device's true vtable +0xE4 sets render state 14.
 #include "Graphics.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 
 namespace th20 {
 #if defined(_M_IX86)

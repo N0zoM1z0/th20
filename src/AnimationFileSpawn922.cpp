@@ -5,8 +5,7 @@
 // strict exactness is established against the original PE call targets.
 #include "AnimationFile.hpp"
 #include "Animation.hpp"
-#include "AnimationRuntimeOwner.hpp"
-#include "AnimationRendererStorage.hpp"
+#include "SprtCtrlInf.hpp"
 #include "LockRegistry.hpp"
 #include "EclDiagnostic.hpp"
 #include "NativeAnimationSpawnStem.hpp"
@@ -24,11 +23,11 @@ SprtID SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
     if (output) *output=anim;
     if (expected_stem && !native_spawn_stem_equals_446de0(&stem,expected_stem))
         ecl_diagnostic_hint(native_spawn_bad_name_hint);
-    auto* renderer=static_cast<AnimationRendererStorage*>(current_animation_pool)->choose_renderer_44c8c0(0);
+    auto* renderer=current_animation_pool->choose_renderer_44c8c0(0);
     int secondary=0;
-    if ((flags&16u) || static_cast<AnimationRendererStorage*>(current_animation_pool)->prefer_alternate_44c8a0()) {
+    if ((flags&16u) || current_animation_pool->prefer_alternate_44c8a0()) {
         secondary=1;
-        renderer=static_cast<AnimationRendererStorage*>(current_animation_pool)->choose_renderer_44c8c0(1);
+        renderer=current_animation_pool->choose_renderer_44c8c0(1);
     }
     apply_template(anim,script);
     anim->field_4e8=reinterpret_cast<std::uintptr_t>(renderer);

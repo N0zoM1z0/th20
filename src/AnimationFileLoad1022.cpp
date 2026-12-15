@@ -59,7 +59,7 @@ std::int32_t NativeAnimationFileLoadView::load_resource_44a700(const char* reque
         // the complete generated original has a distinct early-return
         // destructor path BEFORE the successful-final-group tail.
         const std::int32_t result=
-            reinterpret_cast<NativeRendererAnmGroupView*>(current_animation_pool)
+            current_animation_pool
                 ->parse_group_44ebf0(this,index,group);
         if (result<0) return 0;
         ++index;

@@ -3,7 +3,7 @@
 // The direct nested link_500.initialize(node_access()) expression preserves
 // the actual original native receiver/argument evaluation order; no fake NOP.
 #include "Animation.hpp"
-#include "AnimationRendererStorage.hpp"
+#include "SprtCtrlInf.hpp"
 #include "IntrusiveLink.hpp"
 #include <cstdint>
 namespace th20 {

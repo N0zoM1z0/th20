@@ -3,16 +3,16 @@
 // The original E8 targets the now independently whole-exact 508B
 // Renderer list update; this 150B wrapper remains independently exact.
 #include "Animation.hpp"
-#include "AnimationRendererStorage.hpp"
+#include "SprtCtrlInf.hpp"
 #include "NativeAnimationRendererUpdate.hpp"
 #include "IntrusiveLink.hpp"
 #include "LockRegistry.hpp"
 #include <cstdint>
 #include <mutex>
 namespace th20 {
-int __fastcall animation_renderer_update_4497d0(AnimationPoolOwner* pool) {
+int __fastcall animation_renderer_update_4497d0(SprtCtrlInf* pool) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));
-    animation_list_update_449870(&static_cast<AnimationRendererStorage*>(pool)->renderers[0].main);
+    animation_list_update_449870(&static_cast<SprtCtrlInf*>(pool)->renderers[0].main);
     return 1;
 }
 }

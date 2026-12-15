@@ -1,13 +1,12 @@
 #include "IntrusiveListAnimation.hpp"
 // CORE/RECON-989: entire original 261B child event+VM update traversal.
 // Original VM callee 0x0042B5D0 /39470B remains NONEXACT.
-#include "AnimationRuntimeOwner.hpp"
-#include "NativeEventDescendantPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "IntrusiveLink.hpp"
 namespace th20 {
-void NativeEventDescendantPoolView::update_descendants_44efc0(std::uint32_t handle, std::int32_t event) {
-    SprtInf* animation=resolve_handle(handle);
+void SprtCtrlInf::update_descendants_44efc0(std::uint32_t handle, std::int32_t event) {
+    SprtInf* animation=getSprt(handle);
     if (animation == nullptr) { } else {
         IntrusiveLink<SprtInf>* children=&animation->child_links[1];
         IntrusiveIterator<SprtInf> iter=children->begin();

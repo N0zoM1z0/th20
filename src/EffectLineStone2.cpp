@@ -1,8 +1,6 @@
 #include "EffectLineStone2.hpp"
 #include "Animation.hpp"
-#include "AnimationDrawDetailedOwner.hpp"
-#include "AnimationQuadSubmitOwner.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "GameRandom.hpp"
 #include "NativeRendererRandomPulse.hpp"
@@ -43,10 +41,10 @@ std::int32_t EffectLineStone2Inf::update() {
 }
 
 std::int32_t EffectLineStone2Inf::draw() {
-    reinterpret_cast<AnimationQuadSubmitOwner*>(current_animation_pool)->bind_native_texture_state(animation);
+    current_animation_pool->bind_native_texture_state(animation);
     FVector position;
     animation->position(position);
-    reinterpret_cast<AnimationDrawDetailedOwner*>(current_animation_pool)->draw_vertex_line_43d1a0(
+    current_animation_pool->draw_vertex_line_43d1a0(
         timer, reinterpret_cast<const Vector2*>(&position), points.data(), &colors[0].value);
     return 0;
 }

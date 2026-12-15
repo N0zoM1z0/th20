@@ -6,7 +6,7 @@
 #include "FunctionChainController.hpp"
 #include "Graphics.hpp"
 #include "InputState.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "TextLine.hpp"
 
 namespace th20 {
@@ -46,7 +46,7 @@ std::uint32_t EndingMsgInf::waiting_for_file() { return (command_flags.bits >> 2
 std::uint32_t EndingMsgInf::fast_forward_allowed() { return (command_flags.bits >> 1) & 1u; }
 
 extern std::int32_t native_screen_stopped_5ba518;
-extern AnimationPoolOwner* current_animation_pool;
+extern SprtCtrlInf* current_animation_pool;
 extern InputButtonState* process_input_views[4];
 
 } // namespace th20
@@ -69,10 +69,10 @@ EndingInf::~EndingInf() {
     process_chain->remove(draw_node);
     (process_allocator->release_object(message), message = nullptr);
     message = nullptr;
-    reinterpret_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(15);
-    reinterpret_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(16);
-    reinterpret_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(17);
-    reinterpret_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(18);
+    current_animation_pool->release_file_slot_44c430(15);
+    current_animation_pool->release_file_slot_44c430(16);
+    current_animation_pool->release_file_slot_44c430(17);
+    current_animation_pool->release_file_slot_44c430(18);
     TH20_RELEASE_BYTES_AND_RESET(script_resource);
     script_resource = nullptr;
     current_ending = nullptr;

@@ -1,5 +1,5 @@
 #include "StageResource.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 
 namespace th20 {

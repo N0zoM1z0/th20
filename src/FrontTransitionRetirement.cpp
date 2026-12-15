@@ -2,16 +2,16 @@
 #include "Session.hpp"
 #include "DialogueText.hpp"
 #include "DiagnosticAllocator.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 
 namespace th20 {
 extern std::uint8_t* prefetched_front_message;
 
 void FrontInf::retire_for_transition() {
     if (!session.flag0_value() && !session.flag4_value()) {
-        static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(6);
+        current_animation_pool->release_file_slot_44c430(6);
     } else {
-        static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(6, 0);
+        current_animation_pool->retire_file_animations(6, 0);
     }
     message_file = nullptr;
     if (has_dialogue()) {

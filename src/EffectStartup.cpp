@@ -1,6 +1,6 @@
 #include "ItemResourceOwners.hpp"
 #include "Session.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "FunctionChainController.hpp"
 #include "DiagnosticLog.hpp"
@@ -22,19 +22,19 @@ void EffectInf::select_context(std::int32_t index) {
 
 
 std::int32_t EffectInf::load_files() {
-    auto* bullet = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->load_file(7, "bullet.anm");
+    auto* bullet = current_animation_pool->load_file(7, "bullet.anm");
     files[1] = bullet;
     if (!bullet) {
         report_log_message(&diagnostic_log, native_front_resource_error_56f610);
         return -1;
     }
-    auto* effect = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->load_file(8, "effect.anm");
+    auto* effect = current_animation_pool->load_file(8, "effect.anm");
     files[0] = effect;
     if (!effect) {
         report_log_message(&diagnostic_log, native_front_resource_error_56f610);
         return -1;
     }
-    auto* screen = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->load_file(21, "screenswitch.anm");
+    auto* screen = current_animation_pool->load_file(21, "screenswitch.anm");
     files[2] = screen;
     if (!screen) {
         report_log_message(&diagnostic_log, native_front_resource_error_56f610);

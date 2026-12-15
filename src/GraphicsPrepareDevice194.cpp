@@ -3,7 +3,7 @@
 // actual process-global Graphics device, and propagate the native
 // first point into Renderer. No fake allocations or padding.
 #include "NativeGraphicsModeAction.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include <d3d9.h>
 #include <cstdint>
 namespace th20 {

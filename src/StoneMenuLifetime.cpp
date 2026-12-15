@@ -2,7 +2,7 @@
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include <cstring>
 
 using namespace th20;
@@ -24,7 +24,7 @@ StoneMenuInf::~StoneMenuInf() {
     handle_cc.retire();
     handle_d0.retire();
     handle_c8.retire();
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(24);
+    current_animation_pool->release_file_slot_44c430(24);
 }
 
 th20::StoneMenuInfo* th20::process_stone_menu = nullptr;

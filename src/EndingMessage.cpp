@@ -2,7 +2,7 @@
 #include "EndingMessage.hpp"
 
 #include "AnimationFile.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "DialogueText.hpp"
 #include "GameResourceIo.hpp"
@@ -10,9 +10,6 @@
 #include "InputState.hpp"
 #include "NativeCardAsciiTaskQueueView.hpp"
 #include "NativeCardHudAnimationView.hpp"
-#include "NativeFileClearPoolView.hpp"
-#include "NativeRendererFormattedTextView.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
 #include "NativeScreenEffect.hpp"
 #include "PauseAnimationEvents.hpp"
 #include "Session.hpp"
@@ -158,7 +155,7 @@ int EndingMsgInf::execute_frame() {
             goto next_frame;
         case 7:
             current_ascii->create_transition_animation(480.0f, 392.0f);
-            static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(
+            current_animation_pool->release_file_slot_44c430(
                 ENDING_ARGUMENT(std::int32_t, 0) + 15);
             command_flags.bits |= 4u;
             pending_filename = &reinterpret_cast<const char*>(cursor->arguments)[4];
@@ -287,7 +284,7 @@ void EndingRubyText::operator()() const {
     const int x = horizontal;
     const auto style = owner->text_color;
     SprtInf* const target = animation;
-    reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
+    current_animation_pool->draw_formatted_text_44ac20(
         target, style, 0x20ffffffu, 18, x, align, 0,
         std::function<void()>(EndingTextReady<true>(animation)), contents);
 }
@@ -296,7 +293,7 @@ void EndingText::operator()() const {
     const auto color = owner->text_color;
     const auto style = owner->text_style;
     SprtInf* const target = animation;
-    reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
+    current_animation_pool->draw_formatted_text_44ac20(
         target, style, color, 4, 0, 0, 0,
         std::function<void()>(EndingTextReady<false>(animation)), contents);
 }
@@ -325,7 +322,7 @@ EndingResource* EndingInf::read_script(const char* path) {
 
 namespace th20 {
 int EndingMsgInf::load_pending_file() {
-    files[pending_file_index] = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->
+    files[pending_file_index] = current_animation_pool->
         find_or_load_file_44eb30(pending_file_index + 15, pending_filename);
     command_flags.bits &= ~4u;
     current_ascii->clear_loading_animation();

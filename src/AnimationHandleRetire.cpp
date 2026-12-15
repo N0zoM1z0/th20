@@ -2,12 +2,12 @@
 // Native SprtID retirement and recursive pool-owned subtree marking.
 // Original handle index and pool owner have distinct, observed lifetimes.
 #include "AnimationHandle.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 
 namespace th20 {
 
-void AnimationPoolOwner::mark_animation_tree_for_retirement(SprtInf* animation) {
+void SprtCtrlInf::mark_animation_tree_for_retirement(SprtInf* animation) {
     if (!animation) return;
     animation->retirement_state = 1;
     if (animation->child_links[1].next_value()) {
@@ -21,8 +21,8 @@ void AnimationPoolOwner::mark_animation_tree_for_retirement(SprtInf* animation) 
     }
 }
 
-void AnimationPoolOwner::retire_handle(std::uint32_t index) {
-    SprtInf* animation = resolve_handle(index);
+void SprtCtrlInf::retire_handle(std::uint32_t index) {
+    SprtInf* animation = getSprt(index);
     mark_animation_tree_for_retirement(animation);
 }
 

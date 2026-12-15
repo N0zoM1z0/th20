@@ -1,12 +1,12 @@
 // Entire original native animation-handle resolver and integer validity
 // forwarding wrapper, used by the 2018-byte Bullet collision state machine.
 #include "BulletCollisionHandle.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 
 namespace th20 {
 SprtInf* SprtID::resolve() {
-    SprtInf* animation = current_animation_pool->resolve_handle(value);
+    SprtInf* animation = current_animation_pool->getSprt(value);
     if (animation == nullptr) value = 0;
     return animation;
 }

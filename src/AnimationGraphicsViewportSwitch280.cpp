@@ -4,7 +4,7 @@
 // Research original full 280B viewport switching (noncanonical until replay).
 #include "Graphics.hpp"
 #include "NativeGraphicsModeAction.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Viewport.hpp"
 #include <cstdint>
 #include <d3d9.h>

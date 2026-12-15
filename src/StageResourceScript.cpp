@@ -1,7 +1,7 @@
 #include "StageResource.hpp"
 #include "StageResourceCursor.hpp"
 #include "AnimationFile.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "Graphics.hpp"
 #include "RenderMesh.hpp"

@@ -2,7 +2,7 @@
 #include "GraphicsPasses.hpp"
 #include "WindowState.hpp"
 #include "NativeGlyphFontResources.hpp"
-#include "AnimationRendererStorage.hpp"
+#include "SprtCtrlInf.hpp"
 #include "FunctionChainController.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "DiagnosticLog.hpp"
@@ -29,8 +29,8 @@ void window_frame_initialize_41a2c0();
 std::int32_t shutdown_graphics_4dd490(Graphics*);
 
 // These specializations own the complete native renderer, not the borrowed view.
-extern template AnimationRendererStorage* DiagnosticAllocator::allocate_object<AnimationRendererStorage>(const char*);
-extern template void DiagnosticAllocator::release_object<AnimationRendererStorage>(AnimationRendererStorage*);
+extern template SprtCtrlInf* DiagnosticAllocator::allocate_object<SprtCtrlInf>(const char*);
+extern template void DiagnosticAllocator::release_object<SprtCtrlInf>(SprtCtrlInf*);
 extern template void DiagnosticAllocator::release_object<FuncCtrlInf>(FuncCtrlInf*);
 
 } // namespace th20
@@ -84,7 +84,7 @@ restart:
         goto cleanup;
     process_chain = process_allocator->allocate_object<FuncCtrlInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\main.cpp:172 FuncCtrlInf");
-    current_animation_pool = process_allocator->allocate_object<AnimationRendererStorage>(
+    current_animation_pool = process_allocator->allocate_object<SprtCtrlInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\main.cpp:173 SprtCtrlInf");
     if (!process_graphics.windowed() || process_graphics.uses_desktop_display_mode()) {
         WINNLSEnableIME(nullptr, FALSE);
@@ -215,7 +215,7 @@ retire:
     process_chain = nullptr;
 cleanup:
     process_sound.shutdown();
-    process_allocator->release_object(static_cast<AnimationRendererStorage*>(current_animation_pool));
+    process_allocator->release_object(current_animation_pool);
     current_animation_pool = nullptr;
     if (process_graphics.scene_target) {
         process_graphics.scene_target->Release();

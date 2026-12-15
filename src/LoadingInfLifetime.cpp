@@ -2,7 +2,7 @@
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "SceneResources.hpp"
 #include "TextLine.hpp"
 
@@ -25,10 +25,10 @@ LoadingInf::~LoadingInf() {
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
     release_shared_scene_resources();
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(1);
+    current_animation_pool->release_file_slot_44c430(1);
     current_loading = nullptr;
     release_scene_task_4217c0(current_ascii);
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(0);
+    current_animation_pool->release_file_slot_44c430(0);
     release_progress_save_manager();
 }
 

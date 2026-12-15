@@ -1,6 +1,6 @@
 #include "StageResource.hpp"
 
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "AnimationFile.hpp"
 #include "Angle.hpp"
 #include "Graphics.hpp"
@@ -40,7 +40,7 @@ std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
     graphics_enable_fog(&process_graphics);
     reinterpret_cast<NativeGraphicsModeAction&>(process_graphics)
         .select_view_477520(3);
-    reinterpret_cast<NativeAnimationResetHooks*>(current_animation_pool)
+    current_animation_pool
         ->set_draw_mode_477770(1);
 
     while (cursor.instance->object_index >= 0) {
@@ -154,7 +154,7 @@ next_instance:
     }
 
     graphics_disable_depth_writes(&process_graphics);
-    reinterpret_cast<NativeAnimationResetHooks*>(current_animation_pool)
+    current_animation_pool
         ->reset_after_stage_draw_4750a0();
     current_animation_pool->flush_draws();
     return 0;

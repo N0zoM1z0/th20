@@ -1,5 +1,5 @@
 #include "Bullet.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include <cstring>
 #include <ranges>
 using BulletIterator = th20::BulletPool::iterator;
@@ -12,7 +12,7 @@ template __declspec(noinline) std::default_sentinel_t&& std::move<std::default_s
 template __declspec(noinline) th20::SprtID*& std::forward<th20::SprtID*&>(th20::SprtID*&) noexcept;
 namespace th20 {
 void BulletInf::reset_for_stage() {
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(7, 0);
+    current_animation_pool->retire_file_animations(7, 0);
     std::memset(pool.data(), 0, sizeof(pool));
     next_bullet = pool.data();
     pool[2000].state = 5;

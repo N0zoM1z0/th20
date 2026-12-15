@@ -3,6 +3,7 @@
 // 6 E8 and 13 PE HIGHLOW physical roles and full 985/985 original bytes.
 // Original saved ECX receiver is unused; source class name is provisional.
 #include "AnimationCornerProjectionOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "AnimationFile.hpp"
 #include "WindowState.hpp"
 #include "Vector3.hpp"
@@ -10,7 +11,7 @@
 
 namespace th20 {
 
-void NativeAnimationCornerProjector::project_corners_43eb40(
+void SprtCtrlInf::project_corners_43eb40(
         SprtInf* animation, FVector* a, FVector* b, FVector* c, FVector* d) {
     const float* x_offsets=native_quad_axis_layout[0].corners[animation->base.flags.horizontal_anchor];
     const float* y_offsets=native_quad_axis_layout[1].corners[animation->base.flags.vertical_anchor];

@@ -1,7 +1,7 @@
 #include "Bullet.hpp"
 #include "Session.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "EclDiagnostic.hpp"
 
 #include <utility>
@@ -23,6 +23,6 @@ BulletInf::~BulletInf() {
     ecl_diagnostic_hint("shutdown BulletInf\n");
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(7, 0);
+    current_animation_pool->retire_file_animations(7, 0);
 }
 }

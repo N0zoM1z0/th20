@@ -1,8 +1,8 @@
 // Original native 269B game Renderer ANM file preload and registration.
 // One real owner: the live Renderer, with 42 indexed SprtGroupInf slots.
 // The full original C++/EH byte matching is independently verified.
-#include "AnimationRendererStorage.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
+#include "SprtCtrlInf.hpp"
+#include "NativeAnimationFileLoadView.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "DiagnosticLog.hpp"
 #include "EclDiagnostic.hpp"
@@ -13,7 +13,7 @@
 namespace th20 {
 extern const char native_anm_preload_format_56e378[];
 extern const char native_anm_slots_error_56e38c[];
-NativeAnimationFileLoadView* NativeRendererAnmPreloadView::preload_anm_44ed40(
+NativeAnimationFileLoadView* SprtCtrlInf::preload_anm_44ed40(
         std::uint32_t index,const char* filename) {
     ecl_diagnostic_hint(native_anm_preload_format_56e378,filename);
     if (static_cast<std::int32_t>(index)>=42) {
@@ -25,7 +25,7 @@ NativeAnimationFileLoadView* NativeRendererAnmPreloadView::preload_anm_44ed40(
         std::lock_guard<std::recursive_mutex> guard(process_locks.slot(0x11));
         SprtGroupInf* file=process_allocator->allocate_object<SprtGroupInf>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\sprtlib.cpp:950 SprtGroupInf");
-        auto& files=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files;
+        auto& files=static_cast<SprtCtrlInf*>(this)->files;
         files.at(index)=file;
         result=static_cast<NativeAnimationFileLoadView*>(file);
         result->id=index;

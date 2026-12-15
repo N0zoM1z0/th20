@@ -1,8 +1,7 @@
 // Original polygon group draw, tick, configuration and registration.
 // The actual three-segment std::array supplies its native accessors.
 #include "NativePolygonSegmentSlot.hpp"
-#include "AnimationQuadSubmitOwner.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "Vector3.hpp"
 #include "Vector2.hpp"
@@ -35,7 +34,7 @@ std::int32_t EffectLineSpark2Inf::update() {
 }
 
 std::int32_t EffectLineSpark2Inf::draw() {
-    reinterpret_cast<AnimationQuadSubmitOwner*>(current_animation_pool)->bind_native_texture_state(animation);
+    current_animation_pool->bind_native_texture_state(animation);
     FVector position;
     if (use_animation_position_ba8 != 0) {
         animation->position(position);

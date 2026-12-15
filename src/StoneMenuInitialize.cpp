@@ -4,7 +4,7 @@
 #include "EclDiagnostic.hpp"
 #include "FunctionChainController.hpp"
 #include "GameResourceIo.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Session.hpp"
 #include <algorithm>
 #include <cstring>
@@ -128,7 +128,7 @@ std::int32_t StoneMenuInf::initialize(std::int32_t view) {
         select_context(view);
         current_animation_pool->select_view(view);
     }
-    if (!(file = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->load_file(24, stone_menu_animation_asset))) {
+    if (!(file = current_animation_pool->load_file(24, stone_menu_animation_asset))) {
         report_log_message(&diagnostic_log, native_front_resource_error_56f610);
         return -1;
     }

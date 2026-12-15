@@ -4,7 +4,7 @@
 #include "ItemResourceOwners.hpp"
 #include "DiagnosticLog.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
+#include "SprtCtrlInf.hpp"
 #include <format>
 
 namespace th20 {
@@ -61,7 +61,7 @@ std::int32_t PlayerInf::initialize(std::int32_t view) {
         std::pmr::string filename;
         filename.resize(std::formatted_size("pl00.sht") + 1, '\0');
         std::format_to(filename.begin(), "pl{:02}.anm", context->player_record()->field_08_value())[0] = '\0';
-        if (!(animation_file = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->
+        if (!(animation_file = current_animation_pool->
             find_or_load_file_44eb30(view + 9, filename.c_str()))) goto failed;
         std::format_to(filename.begin(), "pl{:02}.sht", context->player_record()->field_08_value())[0] = '\0';
         if (load_shot_data(&shot_data, filename.c_str()) != 0) {

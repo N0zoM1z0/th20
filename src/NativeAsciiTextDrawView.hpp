@@ -17,19 +17,6 @@ struct NativeTextTransform4 {
 // This is a borrowed Renderer/AnimationPool ABI. The format method is a
 // variadic __cdecl MEMBER, so its 'this' is passed on the stack, before
 // the implicit 8B return buffer; submit is ordinary __thiscall (this ECX).
-struct NativeTextSubmitOwner {
-    NativeTextDrawResult8 submit_text_44fff0(
-        IDirect3DBaseTexture9* texture, SprtDataInf* sprite,
-        std::int32_t horizontal_offset, std::int32_t layer,
-        std::uint32_t color, const char* formatted,
-        std::int32_t bit10, std::int32_t font, std::int32_t align,
-        const NativeTextTransform4* transform, std::int32_t mode,
-        std::function<void()> callback);
-    NativeTextDrawResult8 __cdecl draw_44b020(
-        SprtInf* animation, std::int32_t layer, std::uint32_t color,
-        std::int32_t font, std::int32_t align, std::int32_t mode,
-        std::function<void()> callback, const char* format, ...);
-};
 #if defined(_M_IX86)
 static_assert(sizeof(NativeTextDrawResult8)==8);
 static_assert(sizeof(NativeTextTransform4)==16);

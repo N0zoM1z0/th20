@@ -1,13 +1,13 @@
 #include "AnimationHandle.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 
 namespace th20 {
 
 // The handle operation updates the scale lanes without setting the
 // dirty-state bit used by the separate direct SprtInf setter.
-void AnimationPoolOwner::set_handle_scale(std::uint32_t index, float x, float y) {
-    SprtInf* animation = resolve_handle(index);
+void SprtCtrlInf::set_handle_scale(std::uint32_t index, float x, float y) {
+    SprtInf* animation = getSprt(index);
     if (animation == nullptr) return;
     animation->base.vector_50.x = x;
     animation->base.vector_50.y = y;
@@ -17,8 +17,8 @@ void SprtID::set_scale(float x, float y) {
     current_animation_pool->set_handle_scale(value, x, y);
 }
 
-void AnimationPoolOwner::set_handle_scale_58(std::uint32_t index, float x, float y) {
-    SprtInf* animation = resolve_handle(index);
+void SprtCtrlInf::set_handle_scale_58(std::uint32_t index, float x, float y) {
+    SprtInf* animation = getSprt(index);
     if (animation == nullptr) return;
     animation->base.vector_58.x = x;
     animation->base.vector_58.y = y;

@@ -2,12 +2,11 @@
 // Scoped C++ traversal naturally emits the real NOP after position update.
 #include "NativeRibbonSoloGroup.hpp"
 #include "Animation.hpp"
-#include "AnimationQuadSubmitOwner.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Vector3.hpp"
 namespace th20 {
 std::int32_t EffectFanSparkInf::draw() {
-    reinterpret_cast<AnimationQuadSubmitOwner*>(current_animation_pool)->bind_native_texture_state(animation);
+    current_animation_pool->bind_native_texture_state(animation);
     FVector position;
     animation->position(position);
     {

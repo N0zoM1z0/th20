@@ -1,16 +1,15 @@
 // TH20 original 439B Renderer D3D9 sprite-rectangle surface copy Boss.
 // CORE/RECON-1091: WHOLE STRICT EXACT 439/439 native i386 game Boss.
-#include "NativeRendererSurfaceBlitView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 #include "AnimationFile.hpp"
-#include "AnimationRendererStorage.hpp"
 #include <d3d9.h>
 #include <d3dx9tex.h>
 #include <array>
 #include <cstdint>
 namespace th20 {
-void NativeRendererSurfaceBlitView::blit_surface_rect_44bb10(const NativeSurfaceBlitCommand* command) {
-    auto& files=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files;
+void SprtCtrlInf::blit_surface_rect_44bb10(const SurfaceCaptureRequest* command) {
+    auto& files=static_cast<SprtCtrlInf*>(this)->files;
     if (files[command->file_index]->textures[command->texture_index].texture == nullptr)
         return;
     flush_draws();
@@ -19,7 +18,7 @@ void NativeRendererSurfaceBlitView::blit_surface_rect_44bb10(const NativeSurface
     // This genuine surface-owner scope also restores the native /Od NOP
     // after the flush call; do not substitute a synthetic empty statement.
     {
-        auto& second_files=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files;
+        auto& second_files=static_cast<SprtCtrlInf*>(this)->files;
         IDirect3DSurface9* surface;
         if (second_files[command->file_index]->textures[command->texture_index].texture
                 ->GetSurfaceLevel(0,&surface)!=D3D_OK)
@@ -33,7 +32,7 @@ void NativeRendererSurfaceBlitView::blit_surface_rect_44bb10(const NativeSurface
             surface->Release();
             return;
         }
-        auto& third_files=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files;
+        auto& third_files=static_cast<SprtCtrlInf*>(this)->files;
         third_files[command->file_index]->textures[command->texture_index].texture->AddDirtyRect(nullptr);
         surface->Release();
     }

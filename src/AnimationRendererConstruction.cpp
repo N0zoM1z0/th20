@@ -1,5 +1,5 @@
-#include "AnimationRendererStorage.hpp"
-#include "AnimationDrawModeOwner.hpp"
+#include "SprtCtrlInf.hpp"
+#include "SprtCtrlInf.hpp"
 #include "NativeAnimationRendererUpdate.hpp"
 #include "FunctionChainController.hpp"
 #include "Graphics.hpp"
@@ -13,59 +13,59 @@ static_assert(sizeof(UncoloredTexturedVertex)==24);
 UncoloredTexturedVertex native_world_quad_vertices[4];
 sprtVERTEXC native_quad_vertices[4];
 
-int __cdecl update_secondary_renderers_4508c0(AnimationPoolOwner*);
-int __cdecl draw_renderer_group_0_4508d0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_1_4508e0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_4_4508f0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_15_450900(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_2_450910(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_18_450920(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_7_450930(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_8_450940(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_9_450950(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_10_450960(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_16_450970(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_17_450980(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_32_450990(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_33_4509a0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_37_4509b0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_38_4509c0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_34_4509d0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_35_4509e0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_36_4509f0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_29_450a00(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_26_450a10(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_30_450a30(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_31_450a40(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_3_450a50(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_5_450a70(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_11_450a80(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_6_450a90(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_19_450ab0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_12_450ac0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_25_450ae0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_24_450af0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_22_450b10(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_23_450b20(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_21_450b30(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_20_450b40(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_28_450b60(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_27_450b70(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_49_450b90(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_50_450ba0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_54_450bb0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_55_450bc0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_51_450bd0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_52_450be0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_53_450bf0(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_46_450c00(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_45_450c10(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_47_450c30(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_48_450c40(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_14_450c50(AnimationRendererStorage*);
-int __cdecl draw_renderer_group_13_450c60(AnimationRendererStorage*);
+int __cdecl update_secondary_renderers_4508c0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_0_4508d0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_1_4508e0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_4_4508f0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_15_450900(SprtCtrlInf*);
+int __cdecl draw_renderer_group_2_450910(SprtCtrlInf*);
+int __cdecl draw_renderer_group_18_450920(SprtCtrlInf*);
+int __cdecl draw_renderer_group_7_450930(SprtCtrlInf*);
+int __cdecl draw_renderer_group_8_450940(SprtCtrlInf*);
+int __cdecl draw_renderer_group_9_450950(SprtCtrlInf*);
+int __cdecl draw_renderer_group_10_450960(SprtCtrlInf*);
+int __cdecl draw_renderer_group_16_450970(SprtCtrlInf*);
+int __cdecl draw_renderer_group_17_450980(SprtCtrlInf*);
+int __cdecl draw_renderer_group_32_450990(SprtCtrlInf*);
+int __cdecl draw_renderer_group_33_4509a0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_37_4509b0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_38_4509c0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_34_4509d0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_35_4509e0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_36_4509f0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_29_450a00(SprtCtrlInf*);
+int __cdecl draw_renderer_group_26_450a10(SprtCtrlInf*);
+int __cdecl draw_renderer_group_30_450a30(SprtCtrlInf*);
+int __cdecl draw_renderer_group_31_450a40(SprtCtrlInf*);
+int __cdecl draw_renderer_group_3_450a50(SprtCtrlInf*);
+int __cdecl draw_renderer_group_5_450a70(SprtCtrlInf*);
+int __cdecl draw_renderer_group_11_450a80(SprtCtrlInf*);
+int __cdecl draw_renderer_group_6_450a90(SprtCtrlInf*);
+int __cdecl draw_renderer_group_19_450ab0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_12_450ac0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_25_450ae0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_24_450af0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_22_450b10(SprtCtrlInf*);
+int __cdecl draw_renderer_group_23_450b20(SprtCtrlInf*);
+int __cdecl draw_renderer_group_21_450b30(SprtCtrlInf*);
+int __cdecl draw_renderer_group_20_450b40(SprtCtrlInf*);
+int __cdecl draw_renderer_group_28_450b60(SprtCtrlInf*);
+int __cdecl draw_renderer_group_27_450b70(SprtCtrlInf*);
+int __cdecl draw_renderer_group_49_450b90(SprtCtrlInf*);
+int __cdecl draw_renderer_group_50_450ba0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_54_450bb0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_55_450bc0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_51_450bd0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_52_450be0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_53_450bf0(SprtCtrlInf*);
+int __cdecl draw_renderer_group_46_450c00(SprtCtrlInf*);
+int __cdecl draw_renderer_group_45_450c10(SprtCtrlInf*);
+int __cdecl draw_renderer_group_47_450c30(SprtCtrlInf*);
+int __cdecl draw_renderer_group_48_450c40(SprtCtrlInf*);
+int __cdecl draw_renderer_group_14_450c50(SprtCtrlInf*);
+int __cdecl draw_renderer_group_13_450c60(SprtCtrlInf*);
 
-AnimationRendererStorage::AnimationRendererStorage() noexcept : records_18() {
+SprtCtrlInf::SprtCtrlInf() noexcept : capture_requests() {
     native_world_quad_vertices[3].reciprocal_w = 1.0f;
     native_world_quad_vertices[2].reciprocal_w = 1.0f;
     native_world_quad_vertices[1].reciprocal_w = 1.0f;
@@ -100,7 +100,7 @@ AnimationRendererStorage::AnimationRendererStorage() noexcept : records_18() {
     field_6000e10 = 0xff;
     field_6000e0f = 0;
     for (int i = 0; i < 4; ++i)
-        records_18[i].field_00 = 0xffffffff;
+        capture_requests[i].file_index = -1;
     free_head.initialize(nullptr);
     for (auto& record : pool) {
         if (&record - &(pool)[0] < 0xffff) {

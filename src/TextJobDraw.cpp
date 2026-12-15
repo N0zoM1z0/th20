@@ -2,7 +2,7 @@
 #include "WindowState.hpp"
 #include "TextLine.hpp"
 #include "DiagnosticAllocator.hpp"
-#include "AnimationDrawModeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "LockRegistry.hpp"
 
 namespace th20 {
@@ -73,9 +73,9 @@ std::int32_t AsciiInf::draw_text_jobs(std::int32_t selected_layer) {
                                 link->node_access()->animation.set_packed_color(0xc0000000u);
                             }
                             if (static_cast<float>(link->node_access()->rotation) == 0.0f) {
-                                static_cast<AnimationDrawModeOwner*>(current_animation_pool)->draw_quad_mode0(&link->node_access()->animation);
+                                current_animation_pool->draw_quad_mode0(&link->node_access()->animation);
                             } else {
-                                static_cast<AnimationDrawModeOwner*>(current_animation_pool)->draw_quad_mode1(&link->node_access()->animation);
+                                current_animation_pool->draw_quad_mode1(&link->node_access()->animation);
                             }
                         }
                         {
@@ -83,9 +83,9 @@ std::int32_t AsciiInf::draw_text_jobs(std::int32_t selected_layer) {
                             link->node_access()->animation.set_packed_color(link->node_access()->color);
                         }
                         if (static_cast<float>(link->node_access()->rotation) == 0.0f) {
-                            static_cast<AnimationDrawModeOwner*>(current_animation_pool)->draw_quad_mode0(&link->node_access()->animation);
+                            current_animation_pool->draw_quad_mode0(&link->node_access()->animation);
                         } else {
-                            static_cast<AnimationDrawModeOwner*>(current_animation_pool)->draw_quad_mode1(&link->node_access()->animation);
+                            current_animation_pool->draw_quad_mode1(&link->node_access()->animation);
                         }
                     }
                     --link->node_access()->frames;

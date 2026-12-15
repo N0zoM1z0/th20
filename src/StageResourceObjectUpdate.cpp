@@ -1,6 +1,6 @@
 #include "StageResource.hpp"
 #include "StageResourceCursor.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Angle.hpp"
 #include <cstddef>
 #include <cstdint>

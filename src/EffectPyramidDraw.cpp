@@ -1,8 +1,6 @@
 #include "EffectPyramid.hpp"
 
-#include "AnimationDrawDetailedOwner.hpp"
-#include "AnimationQuadSubmitOwner.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "MotionMath.hpp"
 #include "NativeAnimationReadView.hpp"
 #include "WindowState.hpp"
@@ -13,12 +11,12 @@ std::uint32_t __fastcall animation_draw_color_490(SprtInf* animation);
 
 using namespace th20;
 
-#define PYRAMID_DRAW static_cast<AnimationDrawDetailedOwner*>(current_animation_pool)
+#define PYRAMID_DRAW current_animation_pool
 #define PYRAMID_ALPHA(a) static_cast<NativeAnimationReadView*>(a)->color_alpha_44c650()
 
 std::int32_t EffectPyramidInf::draw() {
     auto* facing = driver.resolve();
-    static_cast<AnimationQuadSubmitOwner*>(current_animation_pool)->bind_native_texture_state(facing);
+    current_animation_pool->bind_native_texture_state(facing);
     center_marker.set_scale(driver.scale_x(), driver.scale_y());
     FVector offset, origin;
     facing->position(offset);

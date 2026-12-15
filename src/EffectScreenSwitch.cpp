@@ -2,7 +2,7 @@
 #include "WindowState.hpp"
 #include "AnimationCallback.hpp"
 #include "AnimationFile.hpp"
-#include "AnimationRendererStorage.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "Graphics.hpp"
 #include "ItemResourceOwners.hpp"
@@ -84,14 +84,14 @@ std::int32_t EffectScreenSwitchInf::draw() {
         process_graphics.get_device()->SetRenderState(D3DRS_DESTBLENDALPHA, D3DBLEND_ZERO);
         process_graphics.get_device()->SetRenderState(D3DRS_BLENDOPALPHA, D3DBLENDOP_ADD);
         SpriteColoredVertex quad[4];
-        quad[0].position = FVector(static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
-                                  static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d4, 0.0f);
-        quad[1].position = FVector(window_state.scaled_width + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
-                                  static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d4, 0.0f);
-        quad[2].position = FVector(static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
-                                  window_state.scaled_height + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d4, 0.0f);
-        quad[3].position = FVector(window_state.scaled_width + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
-                                  window_state.scaled_height + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d4, 0.0f);
+        quad[0].position = FVector(current_animation_pool->field_d0,
+                                  current_animation_pool->field_d4, 0.0f);
+        quad[1].position = FVector(window_state.scaled_width + current_animation_pool->field_d0,
+                                  current_animation_pool->field_d4, 0.0f);
+        quad[2].position = FVector(current_animation_pool->field_d0,
+                                  window_state.scaled_height + current_animation_pool->field_d4, 0.0f);
+        quad[3].position = FVector(window_state.scaled_width + current_animation_pool->field_d0,
+                                  window_state.scaled_height + current_animation_pool->field_d4, 0.0f);
         quad[3].reciprocal_w = 1.0f;
         quad[2].reciprocal_w = 1.0f;
         quad[1].reciprocal_w = 1.0f;

@@ -1,10 +1,10 @@
 // Original 1407B Graphics rectangle submission routine at 0x00423650.
 // Four genuine ColoredVertex records are built and submitted as a D3D9
-// triangle strip. The Graphics and AnimationPoolOwner objects are the real
+// triangle strip. The Graphics and SprtCtrlInf objects are the real
 // process globals; no replacement device/cache storage is introduced.
 #include "NativeArrayConstruct.hpp"
 #include "NativeAnimationResetHooksView.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "ColoredVertex.hpp"
 #include "Graphics.hpp"
 #include "Vector3.hpp"
@@ -48,12 +48,12 @@ void __cdecl screen_draw_rect_423650(const float* rectangle,std::uint32_t color)
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,2,vertex_storage,sizeof(ColoredVertex));
 
-    reinterpret_cast<NativeAnimationResetHooks*>(current_animation_pool)->restart_state_41db80();
-    reinterpret_cast<NativeAnimationResetHooks*>(current_animation_pool)->reset_sprite_cache_424080();
-    reinterpret_cast<NativeAnimationResetHooks*>(current_animation_pool)->restart_state_41dba0();
-    reinterpret_cast<NativeAnimationResetHooks*>(current_animation_pool)->restart_state_41db60();
-    reinterpret_cast<NativeAnimationResetHooks*>(current_animation_pool)->restart_state_41db40();
-    reinterpret_cast<NativeAnimationResetHooks*>(current_animation_pool)->reset_color_cache_4240a0();
+    current_animation_pool->restart_state_41db80();
+    current_animation_pool->reset_sprite_cache_424080();
+    current_animation_pool->restart_state_41dba0();
+    current_animation_pool->restart_state_41db60();
+    current_animation_pool->restart_state_41db40();
+    current_animation_pool->reset_color_cache_4240a0();
 
     process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(4),4);
     process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(1),4);

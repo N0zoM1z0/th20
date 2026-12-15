@@ -2,7 +2,7 @@
 // 0x00419A50. Uses true WindowState clock fields, actual 1/60 timing,
 // Win32 Sleep, screenshot scene and genuine Direct3D9 COM methods.
 // Original 0x00419A50 Window per-frame D3D9 present with pacing branch.
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "WindowState.hpp"
 #include "Graphics.hpp"
 #include <windows.h>

@@ -1,10 +1,10 @@
 #include "ItemRewardPopupQueue.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "ClockScalar.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "Session.hpp"
 #include "AnimationFile.hpp"
-#include "AnimationDrawModeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "FunctionChainController.hpp"
 #include "Graphics.hpp"
 #include "Player.hpp"
@@ -101,7 +101,7 @@ std::int32_t SmallScoreInf::draw() {
                 animation_1c.set_alpha(alpha);
             } else goto next_digit;
             animation_1c.set_width(animation_1c.sprite_data()->extent_4c);
-            static_cast<AnimationDrawModeOwner*>(current_animation_pool)->draw_quad_mode0(&animation_1c);
+            current_animation_pool->draw_quad_mode0(&animation_1c);
         next_digit:
             animation_1c.vector_5bc_ref().x += spacing;
             --digit;

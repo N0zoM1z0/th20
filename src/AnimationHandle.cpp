@@ -1,6 +1,6 @@
 #include "AnimationHandle.hpp"
 #include "Animation.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 
 namespace th20 {
 

@@ -6,7 +6,7 @@
 #include "OptionTaskInf.hpp"
 #include "HelpInf.hpp"
 #include "AnimationFile.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "BulletCollisionHandle.hpp"
 #include "DiagnosticLog.hpp"
 #include "FunctionChainController.hpp"
@@ -18,7 +18,6 @@
 #include "ScalarMath.hpp"
 #include "SpriteVertices.hpp"
 #include <mutex>
-#include "NativeRendererAnmFindOrLoadView.hpp"
 #include "ProgressRanges.hpp"
 #include "ProgressSaveManager.hpp"
 #include "InputState.hpp"
@@ -35,8 +34,6 @@
 #include "FunctionChain.hpp"
 #include "InputInf.hpp"
 #include "NativeAnimationChildHandleLookup.hpp"
-#include "NativeEventDescendantPoolView.hpp"
-#include "NativeFileClearPoolView.hpp"
 #include "NativeScreenEffect.hpp"
 #include "ReplayRecords.hpp"
 #include <random>
@@ -121,15 +118,13 @@ using namespace th20;
 std::int32_t TitleInf::load() {
     update_node = register_update_disabled(11, title_update_callback, this);
     draw_node = register_draw_disabled(89, title_draw_callback, this);
-    SprtGroupInf* const file = static_cast<NativeRendererAnmFindOrLoadView*>(
-        current_animation_pool)->load_file(11, "title.anm");
+    SprtGroupInf* const file = current_animation_pool->load_file(11, "title.anm");
     animation_file = file;
     if (!file) {
         report_log_message(&diagnostic_log, native_front_resource_error_56f610);
         return -1;
     }
-    SprtGroupInf* const file_v = static_cast<NativeRendererAnmFindOrLoadView*>(
-        current_animation_pool)->load_file(12, "title_v.anm");
+    SprtGroupInf* const file_v = current_animation_pool->load_file(12, "title_v.anm");
     animation_file_v = file_v;
     if (!file_v) {
         report_log_message(&diagnostic_log, native_front_resource_error_56f610);
@@ -2105,10 +2100,10 @@ std::int32_t TitleInf::update_frame() {
         }
         process_allocator->release_object(background_mesh);
         background_mesh = nullptr;
-        static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(5, 0);
-        static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(7, 0);
-        static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(2, 0);
-        static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(0, 0);
+        current_animation_pool->retire_file_animations(5, 0);
+        current_animation_pool->retire_file_animations(7, 0);
+        current_animation_pool->retire_file_animations(2, 0);
+        current_animation_pool->retire_file_animations(0, 0);
         current_ascii->clear_loading_animation();
         create_background_mesh();
         if (native_stage_entry_mode_5c6128 == 3) {
@@ -2358,22 +2353,22 @@ void TitleInf::retire_handle(std::int32_t slot) {
 }
 
 void TitleInf::send_event_2(std::int32_t slot) {
-    static_cast<NativeEventDescendantPoolView*>(current_animation_pool)
+    current_animation_pool
         ->update_descendants_44efc0(handles[slot].value, 2);
 }
 
 void TitleInf::send_event_3(std::int32_t slot) {
-    static_cast<NativeEventDescendantPoolView*>(current_animation_pool)
+    current_animation_pool
         ->update_descendants_44efc0(handles[slot].value, 3);
 }
 
 void TitleInf::send_event(std::int32_t slot, std::int32_t event) {
-    static_cast<NativeEventDescendantPoolView*>(current_animation_pool)
+    current_animation_pool
         ->update_descendants_44efc0(handles[slot].value, event);
 }
 
 std::int32_t TitleInf::handle_alive(std::int32_t slot) {
-    return current_animation_pool->resolve_handle(handles[slot].value) != nullptr;
+    return current_animation_pool->getSprt(handles[slot].value) != nullptr;
 }
 
 SprtID TitleInf::find_child(std::int32_t slot, std::int32_t identifier) {
@@ -2382,7 +2377,7 @@ SprtID TitleInf::find_child(std::int32_t slot, std::int32_t identifier) {
 }
 
 void TitleInf::release_title_file() {
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(1);
+    current_animation_pool->release_file_slot_44c430(1);
 }
 
 namespace th20 {

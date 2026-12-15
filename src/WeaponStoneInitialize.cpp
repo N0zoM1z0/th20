@@ -1,7 +1,7 @@
 #include "WeaponStoneInfo.hpp"
 #include "Session.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticLog.hpp"
 #include "EclDiagnostic.hpp"
 
@@ -32,8 +32,7 @@ std::int32_t WeaponStoneInf::initialize(std::int32_t index) {
         selected_context.set_weapon_stone_info(this);
         current_animation_pool->select_view(index);
     }
-    auto* loaded_file=static_cast<NativeRendererAnmFindOrLoadView*>(
-        current_animation_pool)->load_file(0x17,"aura.anm");
+    auto* loaded_file=current_animation_pool->load_file(0x17,"aura.anm");
     animation_file=loaded_file;
     if (loaded_file==nullptr) {
         report_log_message(&diagnostic_log,native_front_resource_error_56f610);

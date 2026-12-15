@@ -1,11 +1,10 @@
 // Original full 94B IDirect3DTexture9 Release and buffer cleanup.
 #include "AnimationFile.hpp"
-#include "AnimationRuntimeOwner.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticAllocator.hpp"
 #include <d3d9.h>
 namespace th20 {
-void NativeFileClearPoolView::cleanup_texture_44c510(SprtGroupTexInf* record) {
+void SprtCtrlInf::cleanup_texture_44c510(SprtGroupTexInf* record) {
     if(record->texture){
         record->texture->Release();
         record->texture=nullptr;

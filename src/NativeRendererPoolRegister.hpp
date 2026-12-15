@@ -1,6 +1,5 @@
 #pragma once
 // The renderer storage owns this four-byte generation counter at +0x07D40E88.
-#include "AnimationRuntimeOwner.hpp"
 #include "AnimationHandle.hpp"
 #include <cstdint>
 #include <cstddef>

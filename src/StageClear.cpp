@@ -1,6 +1,6 @@
 #include "AnimationHandle.hpp"
 #include "AnimationHandleSetFlag0Recursive.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
 #include "FunctionChainController.hpp"
@@ -8,7 +8,6 @@
 #include "Graphics.hpp"
 #include "InputState.hpp"
 #include "NativeParticleAnimationAccess.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
 #include "NativeScreenShakeChannels.hpp"
 #include "PlayerRecord.hpp"
 #include "Session.hpp"
@@ -86,7 +85,7 @@ std::int32_t stage_clear_draw_callback(void* task) {
 }
 
 std::int32_t StageClearInf::initialize(std::int32_t selected_kind) {
-    auto* loaded_file = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)
+    auto* loaded_file = current_animation_pool
         ->find_or_load_file_44eb30(5, "fronttr.anm");
     file = loaded_file;
     if (!loaded_file) {

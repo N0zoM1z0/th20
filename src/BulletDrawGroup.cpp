@@ -7,7 +7,7 @@
 #include "Bullet.hpp"
 #include "Angle.hpp"
 #include "Animation.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 namespace th20 {
 std::int32_t BulletInf::draw_group(std::int32_t group) {
     Bullet* current = draw_heads[group];

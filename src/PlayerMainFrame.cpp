@@ -4,7 +4,7 @@
 #include "Player.hpp"
 #include "InputInf.hpp"
 #include "EnemyController.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "AnimationFile.hpp"
 #include "ItemResourceOwners.hpp"
 #include "Context.hpp"

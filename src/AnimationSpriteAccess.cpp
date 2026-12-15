@@ -1,6 +1,6 @@
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 
 namespace th20 {
 // Original SprtInf+0x1C file identity goes through the real Renderer

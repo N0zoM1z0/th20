@@ -1,14 +1,15 @@
 // Original 182B Renderer SprtGroupInf find/preload and completion wait.
 // Source-present: genuine game-owned file lookup, 269B preload, and stage
 // atomic operations. This borrowed class has no separate Renderer storage.
-#include "NativeRendererAnmFindOrLoadView.hpp"
+#include "SprtCtrlInf.hpp"
+#include "NativeAnimationFileLoadView.hpp"
 #include "Graphics.hpp"
 #include "EclDiagnostic.hpp"
 #include "Win32FileApi.hpp"
 #include <atomic>
 #include <cstdint>
 namespace th20 {
-SprtGroupInf* NativeRendererAnmFindOrLoadView::find_or_load_file_44eb30(
+SprtGroupInf* SprtCtrlInf::find_or_load_file_44eb30(
         std::int32_t index, const char* filename) {
     if (file_by_index(index) != nullptr) {
         ecl_diagnostic_hint("::preloadAnim already : %s\n", filename);

@@ -3,7 +3,7 @@
 // original five direct calls, three PE HIGHLOW global fields and mode bits.
 // Distinct from the earlier strictly exact 32B bind_animation wrapper.
 #include "AnimationFile.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include <cstring>
 

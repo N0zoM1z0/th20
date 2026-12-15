@@ -2,12 +2,12 @@
 // Two physical original rectangle E8 calls, original half-alpha packed RGB
 // colors and two PE HIGHLOW 1.0f fields are independently attested;
 // entire native game function replays zero-difference 240/240 bytes.
-#include "AnimationDrawDetailedOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include <cstdint>
 
 namespace th20 {
 
-std::int32_t AnimationDrawDetailedOwner::draw_shape_43a1c0(
+std::int32_t SprtCtrlInf::draw_shape_43a1c0(
     float x, float y, float width, float height, float angle,
     std::uint32_t color_first, std::uint32_t color_second,
     std::int32_t horizontal_anchor, std::int32_t vertical_anchor) {

@@ -1,5 +1,5 @@
 #include "AnimationCornerProjectionOwner.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 
 namespace th20 {
 
@@ -11,7 +11,7 @@ static_assert(sizeof(FVector) == 12);
 void SprtInf::project_corners(FVector* corners) {
     switch (base.flags.bytes_00.animation_mode) {
     case 0:
-        reinterpret_cast<NativeAnimationCornerProjector*>(current_animation_pool)->project_corners_43eb40(
+        current_animation_pool->project_corners_43eb40(
             this,
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[0],
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[1],
@@ -19,7 +19,7 @@ void SprtInf::project_corners(FVector* corners) {
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[3]);
         break;
     case 1:
-        reinterpret_cast<NativeAnimationCornerProjector*>(current_animation_pool)->project_rotated_corners_43ef20(
+        current_animation_pool->project_rotated_corners_43ef20(
             this,
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[0],
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[1],
@@ -28,7 +28,7 @@ void SprtInf::project_corners(FVector* corners) {
         break;
     case 2:
     case 3:
-        reinterpret_cast<NativeAnimationCornerProjector*>(current_animation_pool)->project_corners_43eb40(
+        current_animation_pool->project_corners_43eb40(
             this,
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[0],
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[1],

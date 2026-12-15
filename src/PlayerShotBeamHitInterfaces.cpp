@@ -1,11 +1,11 @@
 #include "Animation.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DamageRegion.hpp"
 #include "CollisionGeometry.hpp"
 namespace th20 {
 float HitInf::width_value() const { return dimensions.y; }
-void AnimationPoolOwner::set_handle_rotation(std::uint32_t index,float value) {
-    auto* animation=resolve_handle(index);
+void SprtCtrlInf::set_handle_rotation(std::uint32_t index,float value) {
+    auto* animation=getSprt(index);
     if (!animation) return;
     animation->set_rotation_z(value);
 }

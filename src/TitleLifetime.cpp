@@ -3,10 +3,9 @@
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "RenderMesh.hpp"
 #include "InputInf.hpp"
-#include "AnimationRendererStorage.hpp"
 #include "LoadingInf.hpp"
 #include "Graphics.hpp"
 #include <windows.h>
@@ -38,8 +37,8 @@ TitleInf::~TitleInf() {
     music_loader.close_and_join();
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(11);
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(12);
+    current_animation_pool->release_file_slot_44c430(11);
+    current_animation_pool->release_file_slot_44c430(12);
     for (auto& replay : replay_records) {
         release_scene_task_4217c0(replay);
     }
@@ -56,12 +55,12 @@ namespace th20 {
 std::int32_t LoadingInf::elapsed_frames() { return frame_count; }
 
 void LoadingInf::release_signal_file() {
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(1);
+    current_animation_pool->release_file_slot_44c430(1);
 }
 
 std::int32_t __stdcall title_load_thread(TitleInf*) {
     if (current_title->load() != 0) goto failed;
-    while (!static_cast<AnimationRendererStorage*>(current_animation_pool)->files_ready()) {
+    while (!current_animation_pool->files_ready()) {
         Sleep(1);
     }
     if (current_loading) {

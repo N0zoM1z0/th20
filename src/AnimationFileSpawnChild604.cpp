@@ -1,8 +1,7 @@
 #include "AnimationFile.hpp"
 #include "Animation.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "LockRegistry.hpp"
-#include "AnimationRendererStorage.hpp"
 #include <mutex>
 
 namespace th20 {

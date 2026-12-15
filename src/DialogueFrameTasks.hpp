@@ -1,9 +1,8 @@
 #pragma once
 
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DialogueText.hpp"
 #include "LockRegistry.hpp"
-#include "NativeRendererFormattedTextView.hpp"
 #include "TextOutline.hpp"
 
 #include <functional>
@@ -66,7 +65,7 @@ struct WriteLiveText {
             reinterpret_cast<const unsigned char*>(dialogue) +
             (offsetof(MsgInf, fields_118) + dialogue->field_114 * sizeof(std::int32_t)));
         SprtInf* const target = animation;
-        reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
+        current_animation_pool->draw_formatted_text_44ac20(
             target, color, 0, font, 0, 0, 0,
             std::function<void()>(NotifyTextReady<Slot, false>(dialogue)), text);
     }
@@ -84,11 +83,11 @@ struct ClearText {
         if constexpr (KeepColor) {
             const int color = dialogue->fields_118[dialogue->field_114];
             SprtInf* const target = animation;
-            reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
+            current_animation_pool->draw_formatted_text_44ac20(
                 target, color, 0x20ffffffu, Font, 0, 0, 0, [] {}, text_clear_spaces);
         } else {
             SprtInf* const target = animation;
-            reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
+            current_animation_pool->draw_formatted_text_44ac20(
                 target, 0, 0x20ffffffu, Font, 0, 0, 0, [] {}, text_clear_spaces);
         }
     }
@@ -116,7 +115,7 @@ struct WriteTextCopy {
             reinterpret_cast<const unsigned char*>(dialogue) +
             (offsetof(MsgInf, fields_118) + dialogue->field_114 * sizeof(std::int32_t)));
         SprtInf* const target = animation;
-        reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
+        current_animation_pool->draw_formatted_text_44ac20(
             target, color, 0x20000000u, font, 0, 0, 0,
             std::function<void()>(NotifyTextReady<Slot, true, Reset>(dialogue)), contents);
     }
@@ -140,7 +139,7 @@ struct WriteRubyText {
         const int align = spacing;
         const int x = horizontal;
         SprtInf* const target = animation;
-        reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
+        current_animation_pool->draw_formatted_text_44ac20(
             target, 0, 0x20ffffffu, 18, x, align, 0,
             std::function<void()>(NotifyTextReady<Slot, true>(dialogue)), contents);
         std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));

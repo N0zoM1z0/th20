@@ -1,7 +1,6 @@
 #include "HelpInf.hpp"
 #include "AnimationFile.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
-#include "NativeEventDescendantPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 #include "GameResourceIo.hpp"
 #include "FunctionChainController.hpp"
@@ -21,7 +20,7 @@ void load_help_image(void*) {
     process_graphics.worker_0.close_and_detach();
 }
 void load_help_resources(void*) {
-    if (!(current_help->file = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->find_or_load_file_44eb30(14, "help.anm")))
+    if (!(current_help->file = current_animation_pool->find_or_load_file_44eb30(14, "help.anm")))
         return;
     {
         process_graphics.worker_0.close_and_detach();
@@ -38,13 +37,13 @@ std::int32_t HelpInf::initialize() {
     return 0;
 }
 void HelpInf::select_entry(std::int32_t index) {
-    static_cast<NativeEventDescendantPoolView*>(current_animation_pool)->update_descendants_44efc0(animations[index].value,2);
+    current_animation_pool->update_descendants_44efc0(animations[index].value,2);
 }
 void HelpInf::interrupt_entry(std::int32_t index) {
     current_animation_pool->interrupt_handle(animations[index].value,1);
 }
 void HelpInf::deselect_entry(std::int32_t index) {
-    static_cast<NativeEventDescendantPoolView*>(current_animation_pool)->update_descendants_44efc0(animations[index].value,3);
+    current_animation_pool->update_descendants_44efc0(animations[index].value,3);
 }
 void HelpInf::page_transition(std::int32_t index,std::int16_t event) {
     animations[index].update_descendants_event_44f0d0(event);

@@ -1,6 +1,6 @@
 #include "StageResourceDrawAdapters.hpp"
 
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 #include "NativeGraphicsModeAction.hpp"
 

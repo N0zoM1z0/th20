@@ -3,7 +3,7 @@
 // but its native preparation uses the unadjusted viewport and point index 2.
 #include "Graphics.hpp"
 #include "NativeGraphicsModeAction.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Viewport.hpp"
 #include <cstdint>
 #include <d3d9.h>

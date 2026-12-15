@@ -1,7 +1,6 @@
 #include "HelpInf.hpp"
 #include "AnimationFile.hpp"
-#include "NativeRendererTextureMemoryView.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 #include "InputState.hpp"
 #include "SoundInf.hpp"
@@ -81,7 +80,7 @@ std::int32_t HelpInf::update() {
             }
             break;
         case 3: {
-            reinterpret_cast<NativeRendererTextureMemoryView*>(current_animation_pool)->refresh_texture(
+            current_animation_pool->refresh_texture(
                 file->texture_record(1),image_bytes,image_size,1,0,0);
             if (image_bytes) {
                 process_allocator->release_bytes(image_bytes);

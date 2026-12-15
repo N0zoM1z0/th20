@@ -5,10 +5,9 @@
 // Screenshot binding id 4 is an even native input channel; the original
 // /Od emits the false mode test before testing the input table's +8B
 // (third 32-bit pointer) and falls back to zero if either rejects it.
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 #include "WindowState.hpp"
-#include "NativeWindowCaptureRenderer.hpp"
 #include "InputState.hpp"
 #include "GameFileIo.hpp"
 #include <filesystem>
@@ -24,7 +23,7 @@ int __cdecl native_snapshot_format_41f220(char* out, std::size_t capacity,
                                            const char* pattern, std::int32_t number);
 
 void WindowState::prepare_present() {
-    reinterpret_cast<NativeWindowCaptureRenderer*>(current_animation_pool)->prepare_frame_41bfc0();
+    current_animation_pool->prepare_frame_41bfc0();
     // The original x86 shifts index 4 left once as a BYTE offset (+8),
     // selecting the third four-byte input pointer, not array entry 8.
     std::uint32_t snapshot_trigger;

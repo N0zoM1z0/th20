@@ -4,17 +4,16 @@
 // Renderer slot at pool+0x6C8; mark affected SprtInf records at +0x570.
 // The original /Od branches have an intentional empty null-file arm.
 // All native 29 E8 and two PE HIGHLOW fields are original-target checked.
-#include "NativeFileClearPoolView.hpp"
-#include "AnimationRendererStorage.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "IntrusiveLink.hpp"
 #include <cstdint>
 namespace th20 {
 struct NativeAnimationFlagByte4b0 { std::uint8_t bit0 : 1; std::uint8_t bit1 : 1; std::uint8_t other : 6; };
-void NativeFileClearPoolView::detach_file_44fd30(SprtGroupInf* file,char flag) {
+void SprtCtrlInf::detach_file_44fd30(SprtGroupInf* file,char flag) {
     if(file == nullptr) { } else {
         for(std::int32_t view=0;view<1;++view) {
-            auto* renderer = &static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->renderers[view];
+            auto* renderer = &static_cast<SprtCtrlInf*>(this)->renderers[view];
             {
                 IntrusiveIterator<SprtInf> iterator=reinterpret_cast<IntrusiveList<SprtInf>*>(renderer)->begin();
                 IntrusiveIterator<SprtInf>* end=renderer->main.end();
@@ -30,7 +29,7 @@ void NativeFileClearPoolView::detach_file_44fd30(SprtGroupInf* file,char flag) {
                 }
             }
             {
-                auto* secondary = &static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->renderers[view].secondary;
+                auto* secondary = &static_cast<SprtCtrlInf*>(this)->renderers[view].secondary;
                 IntrusiveIterator<SprtInf> iterator=secondary->begin();
                 IntrusiveIterator<SprtInf>* end=secondary->end();
                 for(;iterator.differs(end);iterator.advance()) {

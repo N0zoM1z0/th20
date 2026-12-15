@@ -4,7 +4,7 @@
 #include "Bullet.hpp"
 #include "Animation.hpp"
 #include "ItemResourceOwners.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "ClockScalar.hpp"
 #include "SoundInf.hpp"
 

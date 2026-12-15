@@ -1,5 +1,5 @@
 #include "EnemyController.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "HudGauge.hpp"
 #include "Player.hpp"

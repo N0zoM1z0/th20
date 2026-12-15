@@ -2,8 +2,7 @@
 #include "HudGauge.hpp"
 #include "StageDefinition.hpp"
 #include "Session.hpp"
-#include "AnimationRuntimeOwner.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticLog.hpp"
 #include "GameResourceIo.hpp"
 #include "EclDiagnostic.hpp"
@@ -14,8 +13,7 @@ extern const char native_front_resource_error_56f610[];
 std::uint8_t* prefetched_front_message;
 
 std::int32_t FrontInf::load_stage_resources() {
-    SprtGroupInf* loaded_file = static_cast<NativeRendererAnmFindOrLoadView*>(
-        current_animation_pool)->find_or_load_file_44eb30(6, current_stage_definition->logo_file);
+    SprtGroupInf* loaded_file = current_animation_pool->find_or_load_file_44eb30(6, current_stage_definition->logo_file);
     message_file = loaded_file;
     if (!loaded_file) {
         report_log_message(&diagnostic_log, native_front_resource_error_56f610);

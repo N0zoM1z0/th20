@@ -1,6 +1,6 @@
 #include "TextLine.hpp"
 #include "Graphics.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "NativeGlyphTaskQueue.hpp"
 #include <ranges>
 #include <cstring>

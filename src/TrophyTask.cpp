@@ -3,8 +3,7 @@
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
-#include "NativeRendererFormattedTextView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "AnimationFile.hpp"
 #include "ProgressSaveManager.hpp"
 #include "DiagnosticLog.hpp"
@@ -88,7 +87,7 @@ void TrophyInf::set_mode(std::int32_t next) {
 }
 
 std::int32_t TrophyInf::initialize(std::int32_t id) {
-    auto* loaded = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->find_or_load_file_44eb30(20, "trophy.anm");
+    auto* loaded = current_animation_pool->find_or_load_file_44eb30(20, "trophy.anm");
     file = loaded;
     if (!loaded) {
         report_log_message(&diagnostic_log, trophy_load_failure);
@@ -110,10 +109,10 @@ std::int32_t TrophyInf::Calc() {
             panel = file->spawn_flag4("trophy", 0, nullptr);
             title = file->spawn_flag4("trophy", 7, nullptr);
             caption = file->spawn_flag4("trophy", 8, nullptr);
-            reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_centered_text_44add0(
+            current_animation_pool->draw_centered_text_44add0(
                 title.resolve(), 0x80c0c0, 0, 2, 0, 0, [] {}, "『%s』",
                 trophy_text::decode(trophy_text::messages[id].title));
-            reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_centered_text_44add0(
+            current_animation_pool->draw_centered_text_44add0(
                 caption.resolve(), 0x80c0c0, 0, 2, 0, 0, [] {}, trophy_unlocked_caption);
             process_sound.request_effect(79, 0);
         }

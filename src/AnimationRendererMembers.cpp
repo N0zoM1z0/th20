@@ -1,4 +1,4 @@
-#include "AnimationRendererStorage.hpp"
+#include "SprtCtrlInf.hpp"
 
 namespace th20 {
 RendererGroup::RendererGroup() = default;

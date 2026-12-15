@@ -3,7 +3,7 @@
 #include "Session.hpp"
 #include "GameController.hpp"
 #include "ClockScalar.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "DiagnosticLog.hpp"
 #include "FunctionChainController.hpp"
@@ -26,7 +26,7 @@ cleanup:
 }
 
 std::int32_t LaserInf::initialize(std::int32_t index) {
-    SprtGroupInf* loaded_file = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->
+    SprtGroupInf* loaded_file = current_animation_pool->
         find_or_load_file_44eb30(7, "bullet.anm");
     file = loaded_file;
     if (!loaded_file) {

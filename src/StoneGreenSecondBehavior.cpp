@@ -1,6 +1,6 @@
 #include "StoneGreenSecond.hpp"
 #include "Animation.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
 #include "Session.hpp"
@@ -13,7 +13,7 @@ namespace th20 {
 std::uint8_t weapon_shooting_suppressed();
 
 void SprtID::set_flag_4b4_recursively() {
-    auto* animation = current_animation_pool->resolve_handle(value);
+    auto* animation = current_animation_pool->getSprt(value);
     if (!animation) return;
     animation->set_flag_4b4_recursively();
 }
