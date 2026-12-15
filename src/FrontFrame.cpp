@@ -67,18 +67,18 @@ std::int32_t FrontInf::update() {
         (*animations_88.slot(0))->set_flag0_recursively();
         (*animations_88.slot(1))->set_flag0_recursively();
         if (front_flags.fields.field_9==0) {
-            if ((reinterpret_cast<NativeCardBit8GetterView*>(card(0))->flag8_value_4888a0()==0 &&
+            if ((card(0)->flag8_value_4888a0()==0 &&
                  player(0)->position_ref().y<native_card_y_edge_128_56cd98) ||
-                (reinterpret_cast<NativeCardBit8GetterView*>(card(0))->flag8_value_4888a0()!=0 &&
+                (card(0)->flag8_value_4888a0()!=0 &&
                  player(0)->position_ref().y>native_screen_height_448_56d7c0-native_card_y_edge_128_56cd98)) {
                 front_flags.fields.field_9=1;
                 interrupt_animation_mode5(*animations_88.slot(0));
                 interrupt_animation_mode5(*animations_88.slot(1));
             }
         } else if (front_flags.fields.field_9==1) {
-            if ((reinterpret_cast<NativeCardBit8GetterView*>(card(0))->flag8_value_4888a0()==0 &&
+            if ((card(0)->flag8_value_4888a0()==0 &&
                  player(0)->position_ref().y<front_hide_y_56fb80) ||
-                (reinterpret_cast<NativeCardBit8GetterView*>(card(0))->flag8_value_4888a0()!=0 &&
+                (card(0)->flag8_value_4888a0()!=0 &&
                  player(0)->position_ref().y>native_screen_height_448_56d7c0-front_hide_y_56fb80)) {
                 interrupt_animation_mode4(*animations_88.slot(0));
                 interrupt_animation_mode4(*animations_88.slot(1));
@@ -86,11 +86,11 @@ std::int32_t FrontInf::update() {
             }
         } else {
             if (card(0)->active()) {
-                reinterpret_cast<NativeHudAnimationView*>(*animations_88.slot(0))->start_stage_4888e0();
-                reinterpret_cast<NativeHudAnimationView*>(*animations_88.slot(1))->start_stage_4888e0();
+                (*animations_88.slot(0))->start_stage_4888e0();
+                (*animations_88.slot(1))->start_stage_4888e0();
             } else {
-                reinterpret_cast<NativeHudAnimationView*>(*animations_88.slot(0))->finish_stage_488900();
-                reinterpret_cast<NativeHudAnimationView*>(*animations_88.slot(1))->finish_stage_488900();
+                (*animations_88.slot(0))->finish_stage_488900();
+                (*animations_88.slot(1))->finish_stage_488900();
             }
             restart_hud_animation(*animations_88.slot(0));
             restart_hud_animation(*animations_88.slot(1));

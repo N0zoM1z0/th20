@@ -139,6 +139,8 @@ public:
     void update_progress_handles_6c(std::int32_t active_count,
                                     std::int32_t script_index,
                                     std::int32_t filled_count);
+    void start_spell_effects_488a60();
+    void clear_spell_effects_488ab0();
 };
 
 extern FrontInf* current_front;

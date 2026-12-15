@@ -2,7 +2,7 @@
 // both pixel-format branches and their exception cleanup strictly replay.
 // The PMR backend is independently exact; the public 35B emplace wrapper
 // still omits its original compiler NOP and is not credited as exact.
-#include "NativeGlyphCanvasView.hpp"
+#include "NativeGlyphCanvasStorage.hpp"
 #include "NativeGlyphMaskOffsets.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "EffectParameters.hpp"
@@ -206,7 +206,7 @@ struct NativeGlyphColor4444 {
     };
     NativeGlyphColor4444() : packed(0) {}
 };
-bool NativeGlyphCanvasView::composite_glyph_mask_416420(
+bool AflDIB::composite_glyph_mask_416420(
     std::int32_t rows,std::int32_t start,std::int32_t end,
     std::uint32_t color,float radius) {
     // Snapshot the original DIB extent before changing any live pixel data.

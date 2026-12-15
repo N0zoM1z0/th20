@@ -3,9 +3,10 @@
 // while the CardInf+0x78 bit9 is clear. The large HUD owner is borrowed;
 // no fabricated 0x3344-byte aggregate is allocated.
 #include "NativeCardTickViews.hpp"
+#include "StageResource.hpp"
 #include <cstdint>
 namespace th20 {
-void NativeCardTickUiView::clear_ui_flag0_487b90() {
+void BackGroundInf::clear_ui_flag0_487b90() {
     *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x3344)&=~1u;
 }
 }

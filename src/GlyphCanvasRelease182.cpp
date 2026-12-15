@@ -2,11 +2,11 @@
 // This is a native boolean return, not the old speculative void method.
 // The receiver itself is read directly at every real native field access:
 // caching a duplicate bytes pointer would add a false compiler stack slot.
-#include "NativeGlyphCanvasView.hpp"
+#include "NativeGlyphCanvasStorage.hpp"
 #include <windows.h>
 #include <cstdint>
 namespace th20 {
-bool NativeGlyphCanvasView::release_surface_416360() {
+bool AflDIB::release_surface_416360() {
     if (*reinterpret_cast<HDC*>(reinterpret_cast<std::uint8_t*>(this)+0x114)!=nullptr) {
         SelectObject(
             *reinterpret_cast<HDC*>(reinterpret_cast<std::uint8_t*>(this)+0x114),

@@ -723,37 +723,37 @@ address,name,size,status,match_percent,unit,evidence
 0x0044CF10,th20::SprtID::resolve_or_resident_44cf10,56,matching,100.00,animation_handle_resolve_resident_56,CORE/RECON-992; docs/ANIMATION_HANDLE_RESOLVE_RESIDENT56_CALLBACK39_STRICT_EXACT.md
 0x0044F100,th20::SprtID::set_entry_callback_forward_44f100,39,matching,100.00,animation_handle_entry_callback_forward_39,CORE/RECON-992; docs/ANIMATION_HANDLE_RESOLVE_RESIDENT56_CALLBACK39_STRICT_EXACT.md
 0x0044C150,th20::NativeRendererTextureOwner::create_render_target_44c150,139,matching,100.00,animation_render_target_139,CORE/RECON-997; docs/ANIMATION_RENDER_TARGET_139_STRICT_EXACT.md
-0x004883A0,th20::NativeCardUiDirtyView::mark_finished_4883a0,32,matching,100.00,card_finished_ui_mark_32,CORE/RECON-999; docs/CARD_SPELL_FINISH_FOUR_LEAVES_STRICT_EXACT.md
+0x004883A0,th20::BackGroundInf::mark_finished_4883a0,32,matching,100.00,card_finished_ui_mark_32,CORE/RECON-999; docs/CARD_SPELL_FINISH_FOUR_LEAVES_STRICT_EXACT.md
 0x00488510,th20::ProgressSpell::increment_capture,61,matching,100.00,card_spell_capture_counter_61,CORE/RECON-999; docs/CARD_SPELL_FINISH_FOUR_LEAVES_STRICT_EXACT.md
-0x00488880,th20::NativeCardEndFlagView::requires_extra_sound_488880,23,matching,100.00,card_extra_sound_flag_23,CORE/RECON-1000; docs/CARD_FINISH_602_TYPED_SOURCE_AND_41_23_EXACT.md
+0x00488880,th20::CardInf::requires_extra_sound_488880,23,matching,100.00,card_extra_sound_flag_23,CORE/RECON-1000; docs/CARD_FINISH_602_TYPED_SOURCE_AND_41_23_EXACT.md
 0x00477450,th20::SprtInf::activate_display,34,matching,100.00,card_hud_animation_vm_event_34,CORE/RECON-1001; docs/CARD_HUD_CLEANUP_71_22_34_STRICT_EXACT.md
-0x00488900,th20::NativeHudAnimationView::finish_stage_488900,22,matching,100.00,card_hud_finish_event_bridge_22,CORE/RECON-1001; docs/CARD_HUD_CLEANUP_71_22_34_STRICT_EXACT.md
-0x00488AB0,th20::NativeCardHudView::clear_spell_effects_488ab0,71,matching,100.00,card_hud_spell_cleanup_71,CORE/RECON-1001; docs/CARD_HUD_CLEANUP_71_22_34_STRICT_EXACT.md
+0x00488900,th20::SprtInf::finish_stage_488900,22,matching,100.00,card_hud_finish_event_bridge_22,CORE/RECON-1001; docs/CARD_HUD_CLEANUP_71_22_34_STRICT_EXACT.md
+0x00488AB0,th20::FrontInf::clear_spell_effects_488ab0,71,matching,100.00,card_hud_spell_cleanup_71,CORE/RECON-1001; docs/CARD_HUD_CLEANUP_71_22_34_STRICT_EXACT.md
 0x004878B0,th20::CardInf::finish_spell,602,matching,100.00,card_finish_spell_602,CORE/RECON-1002; docs/CARD_FINISH_602_STRICT_EXACT.md
-0x004888C0,th20::NativeCardStartFlagsView::clear_capture_effect_flag_4888c0,29,matching,100.00,card_start_flags_clear_29,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
-0x00488960,th20::NativeCardStartFlagsView::set_spell_flag9_488960,42,matching,100.00,card_start_bit9_42,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
+0x004888C0,th20::CardInf::clear_capture_effect_flag_4888c0,29,matching,100.00,card_start_flags_clear_29,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
+0x00488960,th20::CardInf::set_spell_flag9_488960,42,matching,100.00,card_start_bit9_42,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
 0x00488590,th20::ProgressSpell::increment_attempt,61,matching,100.00,card_start_attempt_counter_61,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
-0x004888E0,th20::NativeHudAnimationView::start_stage_4888e0,22,matching,100.00,card_start_vm_start_22,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
-0x00488A60,th20::NativeCardHudView::start_spell_effects_488a60,71,matching,100.00,card_start_hud_start_71,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
+0x004888E0,th20::SprtInf::start_stage_4888e0,22,matching,100.00,card_start_vm_start_22,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
+0x00488A60,th20::FrontInf::start_spell_effects_488a60,71,matching,100.00,card_start_hud_start_71,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
 0x004B90E0,th20::FrontInf::report_spell_result_4b90e0,1522,matching,100.00,card_hud_spell_result_boss_1522,CORE/RECON-1004; docs/CARD_HUD_RESULT_BOSS_1522_STRICT_EXACT.md
 0x00478130,th20::BombInf::active,42,matching,100.00,card_start_bomb_active_42,CORE/RECON-1006; docs/CARD_START_BOMB_ACTIVE42_STRICT_EXACT.md
-0x00470180,th20::NativeCardAsciiTaskQueueView::enqueue_470180,153,matching,100.00,card_ascii_task_queue_153,CORE/RECON-1027; docs/CARD_ASCII_TASK_QUEUE153_STRICT_EXACT.md
+0x00470180,th20::AsciiInf::enqueue_470180,153,matching,100.00,card_ascii_task_queue_153,CORE/RECON-1027; docs/CARD_ASCII_TASK_QUEUE153_STRICT_EXACT.md
 0x0044C0B0,th20::NativeRendererTextureOwner::create_dynamic_texture_44c0b0,155,matching,100.00,animation_dynamic_texture_155,CORE/RECON-1032; docs/ANIMATION_DYNAMIC_TEXTURE_155_STRICT_EXACT.md
 0x00486E80,th20::NativeCardTextPayload::operator(),111,matching,100.00,card_text_callback_111,CORE/RECON-1037; docs/CARD_TEXT_CALLBACK111_STRICT_EXACT.md
-0x004153D0,th20::NativeGlyphCanvasView::ensure_format_4153d0,104,matching,100.00,glyph_canvas_format_fallback_104,CORE/RECON-1042; docs/GLYPH_CANVAS_FORMAT104_STRICT_EXACT.md
-0x00415620,th20::NativeGlyphCanvasView::device_context_415620,20,matching,100.00,glyph_canvas_device_context_20,CORE/RECON-1043; docs/GLYPH_CANVAS_ACCESSORS_20_20_20_STRICT_EXACT.md
-0x004156A0,th20::NativeGlyphCanvasView::bitmap_pixels_4156a0,20,matching,100.00,glyph_canvas_bitmap_pixels_20,CORE/RECON-1043; docs/GLYPH_CANVAS_ACCESSORS_20_20_20_STRICT_EXACT.md
-0x004156C0,th20::NativeGlyphCanvasView::pixel_stride_4156c0,20,matching,100.00,glyph_canvas_pixel_stride_20,CORE/RECON-1043; docs/GLYPH_CANVAS_ACCESSORS_20_20_20_STRICT_EXACT.md
-0x00415640,th20::NativeGlyphCanvasView::pixel_format_415640,82,matching,100.00,glyph_pixel_format_lookup_82,CORE/RECON-1045; docs/GLYPH_PIXEL_FORMAT_LOOKUP82_STRICT_EXACT.md
-0x00416360,th20::NativeGlyphCanvasView::release_surface_416360,182,matching,100.00,glyph_canvas_release_182,CORE/RECON-1046; docs/GLYPH_CANVAS_RELEASE182_STRICT_EXACT.md
+0x004153D0,th20::AflDIB::ensure_format_4153d0,104,matching,100.00,glyph_canvas_format_fallback_104,CORE/RECON-1042; docs/GLYPH_CANVAS_FORMAT104_STRICT_EXACT.md
+0x00415620,th20::AflDIB::device_context_415620,20,matching,100.00,glyph_canvas_device_context_20,CORE/RECON-1043; docs/GLYPH_CANVAS_ACCESSORS_20_20_20_STRICT_EXACT.md
+0x004156A0,th20::AflDIB::bitmap_pixels_4156a0,20,matching,100.00,glyph_canvas_bitmap_pixels_20,CORE/RECON-1043; docs/GLYPH_CANVAS_ACCESSORS_20_20_20_STRICT_EXACT.md
+0x004156C0,th20::AflDIB::pixel_stride_4156c0,20,matching,100.00,glyph_canvas_pixel_stride_20,CORE/RECON-1043; docs/GLYPH_CANVAS_ACCESSORS_20_20_20_STRICT_EXACT.md
+0x00415640,th20::AflDIB::pixel_format_415640,82,matching,100.00,glyph_pixel_format_lookup_82,CORE/RECON-1045; docs/GLYPH_PIXEL_FORMAT_LOOKUP82_STRICT_EXACT.md
+0x00416360,th20::AflDIB::release_surface_416360,182,matching,100.00,glyph_canvas_release_182,CORE/RECON-1046; docs/GLYPH_CANVAS_RELEASE182_STRICT_EXACT.md
 0x00414200,th20::AflDIB::NativeGlyphCanvasStorage,124,matching,100.00,glyph_canvas_constructor_124,CORE/RECON-1047; docs/GLYPH_CANVAS_CONSTRUCTOR124_STRICT_EXACT.md
-0x00415120,th20::NativeGlyphCanvasView::create_gdi_surface_415120,681,matching,100.00,glyph_canvas_create_681,CORE/RECON-1050; docs/GLYPH_CANVAS_CREATE681_STRICT_EXACT.md
-0x00415800,th20::NativeGlyphCanvasView::canvas_width_415800,20,matching,100.00,glyph_canvas_width_20,CORE/RECON-1051; docs/GLYPH_CANVAS_WIDTH20_STRICT_EXACT.md
+0x00415120,th20::AflDIB::create_gdi_surface_415120,681,matching,100.00,glyph_canvas_create_681,CORE/RECON-1050; docs/GLYPH_CANVAS_CREATE681_STRICT_EXACT.md
+0x00415800,th20::AflDIB::canvas_width_415800,20,matching,100.00,glyph_canvas_width_20,CORE/RECON-1051; docs/GLYPH_CANVAS_WIDTH20_STRICT_EXACT.md
 0x00414280,th20::NativeGlyphColor4444::NativeGlyphColor4444,22,matching,100.00,glyph_packed_color4444_ctor_22,CORE/RECON-1053; docs/GLYPH_PACKED_COLOR4444_CTOR22_STRICT_EXACT.md
 0x00413EC0,th20::NativeGlyphRenderJob::NativeGlyphRenderJob,132,matching,100.00,glyph_text_job_capture_132,CORE/RECON-1059; docs/GLYPH_TEXT_JOB_CAPTURE132_STRICT_EXACT.md
 0x004162F0,th20::NativeGlyphQueueView::submit_4162f0,56,matching,100.00,glyph_text_queue_submit_56,CORE/RECON-1060; docs/GLYPH_TEXT_QUEUE_SUBMIT56_STRICT_EXACT.md
 0x004142C0,th20::NativeGlyphRenderJob::~NativeGlyphRenderJob,23,matching,100.00,glyph_text_job_dtor_23,CORE/RECON-1062; docs/GLYPH_TEXT_JOB_DTOR23_STRICT_EXACT.md
-0x00417AB0,th20::NativeGlyphCanvasView::invert_alpha_417ab0,542,matching,100.00,glyph_canvas_alpha_invert_542,CORE/RECON-1065; docs/GLYPH_CANVAS_ALPHA542_STRICT_EXACT.md
+0x00417AB0,th20::AflDIB::invert_alpha_417ab0,542,matching,100.00,glyph_canvas_alpha_invert_542,CORE/RECON-1065; docs/GLYPH_CANVAS_ALPHA542_STRICT_EXACT.md
 0x004155B0,th20::release_glyph_fonts_4155b0,79,matching,100.00,glyph_font_release_79,CORE/RECON-1066; docs/GLYPH_FONT_ARRAY22_RELEASE79_STRICT_EXACT.md
 0x004156E0,th20::measure_glyph_text_4156e0,274,matching,100.00,glyph_text_measure_274,CORE/RECON-1067; docs/GLYPH_TEXT_MEASURE274_STRICT_EXACT.md
 0x004145D0,th20::NativeGlyphRenderJob::operator() const,360,matching,100.00,glyph_texture_upload_360,CORE/RECON-1068; docs/GLYPH_TEXTURE_UPLOAD360_STRICT_EXACT.md
@@ -788,20 +788,20 @@ address,name,size,status,match_percent,unit,evidence
 0x00445A40,th20::SprtCtrlInf::reset_staging_buffers_445a40,111,matching,100.00,animation_pool_staging_reset_111,CORE/RECON-1115; docs/ANIMATION_POOL_STAGING_RESET111_STRICT_EXACT.md; complete physical 111/111 original and zero relocations
 0x0044C650,th20::SprtInf::color_alpha_44c650,21,matching,100.00,animation_color_alpha_21,CORE/RECON-1116; docs/ANIMATION_FIELD_READ_LEAVES_21_19_STRICT_EXACT.md; whole original native body exact with zero relocations
 0x0044CB00,th20::SprtInf::vector_484_44cb00,19,matching,100.00,animation_vector_484_19,CORE/RECON-1116; docs/ANIMATION_FIELD_READ_LEAVES_21_19_STRICT_EXACT.md; whole original native body exact with zero relocations
-0x004888A0,th20::NativeCardBit8GetterView::flag8_value_4888a0,23,matching,100.00,card_flag8_getter_23,CORE/RECON-1117; docs/CARD_FLAG8_GETTER23_STRICT_EXACT.md; entire native original 23B / 11 i386 and zero PE HIGHLOW or E8 and exact 23/23
-0x00486F60,th20::NativeCardTickView::update_486f60,875,matching,100.00,card_tick_boss_875,CORE/RECON-1118; docs/CARD_TICK_BOSS875_AND_UI32_STRICT_EXACT.md; entire original matching game source
-0x00487B90,th20::NativeCardTickUiView::clear_ui_flag0_487b90,32,matching,100.00,card_tick_ui_clear_32,CORE/RECON-1118; docs/CARD_TICK_BOSS875_AND_UI32_STRICT_EXACT.md; entire original matching game source
+0x004888A0,th20::CardInf::flag8_value_4888a0,23,matching,100.00,card_flag8_getter_23,CORE/RECON-1117; docs/CARD_FLAG8_GETTER23_STRICT_EXACT.md; entire native original 23B / 11 i386 and zero PE HIGHLOW or E8 and exact 23/23
+0x00486F60,th20::CardInf::update_486f60,875,matching,100.00,card_tick_boss_875,CORE/RECON-1118; docs/CARD_TICK_BOSS875_AND_UI32_STRICT_EXACT.md; entire original matching game source
+0x00487B90,th20::BackGroundInf::clear_ui_flag0_487b90,32,matching,100.00,card_tick_ui_clear_32,CORE/RECON-1118; docs/CARD_TICK_BOSS875_AND_UI32_STRICT_EXACT.md; entire original matching game source
 0x00487B10,th20::CardInf::initialize,121,matching,100.00,card_registration_121,GPT61/EXACT-CARD-CREATION-01; docs/CARD_CREATION_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x004885D0,th20::card_tick_callback_4885d0,13,matching,100.00,card_tick_callback_13,GPT61/EXACT-CARD-CREATION-01; docs/CARD_CREATION_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x00488680,th20::card_draw_callback_488680,13,matching,100.00,card_draw_callback_13,GPT61/EXACT-CARD-CREATION-01; docs/CARD_CREATION_EXACT.md; locked MSVC cold build and complete canonical relocation replay
-0x00487590,th20::NativeCardDrawView::draw_487590,797,matching,100.00,card_draw_boss_797,CORE/RECON-1120; docs/CARD_DRAW_BOSS797_AND_ASCII_SETTERS75_STRICT_EXACT.md; full original SHA and whole function native exact
+0x00487590,th20::CardInf::draw_487590,797,matching,100.00,card_draw_boss_797,CORE/RECON-1120; docs/CARD_DRAW_BOSS797_AND_ASCII_SETTERS75_STRICT_EXACT.md; full original SHA and whole function native exact
 0x00488B00,th20::AsciiInf::set_font,25,matching,100.00,card_draw_ascii_font_25,CORE/RECON-1120; docs/CARD_DRAW_BOSS797_AND_ASCII_SETTERS75_STRICT_EXACT.md; full original SHA and whole function native exact
 0x00488A00,th20::AsciiInf::set_layer,25,matching,100.00,card_draw_ascii_layer_25,CORE/RECON-1120; docs/CARD_DRAW_BOSS797_AND_ASCII_SETTERS75_STRICT_EXACT.md; full original SHA and whole function native exact
 0x00488940,th20::AsciiInf::set_alpha,25,matching,100.00,card_draw_ascii_alpha_25,CORE/RECON-1120; docs/CARD_DRAW_BOSS797_AND_ASCII_SETTERS75_STRICT_EXACT.md; full original SHA and whole function native exact
-0x004872D0,th20::NativeCardClockView::process_clock_4872d0,645,matching,100.00,card_clock_boss_645,CORE/RECON-1121; docs/CARD_CLOCK_BOSS645_CALLBACK37_STRICT_EXACT.md; complete original function with true E8 and data targets and independent exact build receipt
+0x004872D0,th20::CardInf::process_clock_4872d0,645,matching,100.00,card_clock_boss_645,CORE/RECON-1121; docs/CARD_CLOCK_BOSS645_CALLBACK37_STRICT_EXACT.md; complete original function with true E8 and data targets and independent exact build receipt
 0x00487560,th20::card_clock_update_487560,37,matching,100.00,card_clock_callback_37,CORE/RECON-1121; docs/CARD_CLOCK_BOSS645_CALLBACK37_STRICT_EXACT.md; complete original function with true E8 and data targets and independent exact build receipt
-0x00488740,th20::NativeCardTimeSaveArchiveView::primary_record_488740,38,matching,100.00,card_time_primary_archive_38,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md; whole native original exact; raw stride helper origin held review
-0x00488770,th20::NativeCardTimeSaveArchiveView::alternate_record_488770,41,matching,100.00,card_time_alternate_archive_41,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md; whole native original exact; raw stride helper origin held review
+0x00488740,th20::ReplayInf::primary_record_488740,38,matching,100.00,card_time_primary_archive_38,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md; whole native original exact; raw stride helper origin held review
+0x00488770,th20::ReplayInf::alternate_record_488770,41,matching,100.00,card_time_alternate_archive_41,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md; whole native original exact; raw stride helper origin held review
 0x0041CB10,th20::WindowState::current_seconds,346,matching,100.00,window_seconds_clock_boss_346,CORE/RECON-1123; docs/WINDOW_SECONDS_CLOCK346_STRICT_EXACT.md; true original 8 E8 19 HIGHLOW and all complete original 346 byte code
 0x004193C0,th20::window_frame_clock_dispatch_4193c0,32,matching,100.00,window_frame_clock_dispatch_32,CORE/RECON-1124; docs/WINDOW_FRAME_CLOCK_DISPATCH32_STRICT_EXACT.md; native complete 2 E8 2 HIGHLOW and 16 ordinary bytes exact
 0x004ABD50,FPSInf::sample_frame_rate,437,matching,100.00,window_frame_device_clock_boss_437,CORE/RECON-1125; docs/WINDOW_FRAME_DEVICE_CLOCK437_STRICT_EXACT.md; 437B exact original with 2 native E8 and 14 HIGHLOW and 373 ordinary bytes
@@ -844,12 +844,12 @@ address,name,size,status,match_percent,unit,evidence
 0x004394B0,th20::Interpolation<Angle>::set_tangent_start,24,matching,100.00,animation_vm_angle_set_tangent_start_4394b0,CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; complete original native body strict exact
 0x00439280,th20::SprtInf::set_rotation_speed,76,matching,100.00,animation_vm_set_rotation_speed_39280,CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; complete original native body strict exact
 0x00439390,th20::SprtInf::set_scale_speed,62,matching,100.00,animation_vm_set_scale_speed_39390,CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; complete original native body strict exact
-0x004887D0,th20::NativeCardCaptureTimeoutView::elapsed_4887d0,35,matching,100.00,card_capture_timeout_35,CORE/RECON-1120; docs/CARD_CAPTURE_TIMEOUT35_STRICT_EXACT.md
-0x00487BB0,th20::NativeCardCaptureRefreshView::refresh_487bb0,123,matching,100.00,card_capture_refresh_123,CORE/RECON-1121; docs/CARD_CAPTURE_REFRESH123_STRICT_EXACT.md
+0x004887D0,th20::CardInf::elapsed_4887d0,35,matching,100.00,card_capture_timeout_35,CORE/RECON-1120; docs/CARD_CAPTURE_TIMEOUT35_STRICT_EXACT.md
+0x00487BB0,th20::CardInf::refresh_487bb0,123,matching,100.00,card_capture_refresh_123,CORE/RECON-1121; docs/CARD_CAPTURE_REFRESH123_STRICT_EXACT.md
 0x00450850,th20::SprtID::bind_owner_450850,30,matching,100.00,bomb_pulse_handle_owner_30,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
-0x00479060,th20::NativeBombPlayerView::set_invulnerability_479060,32,matching,100.00,bomb_pulse_invulnerability_32,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
-0x004790A0,th20::NativeBombPlayerView::mark_bomb_used_4790a0,26,matching,100.00,bomb_pulse_flag2_26,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
-0x00477F40,th20::NativeBombEnemyCounterView::advance_477f40,28,matching,100.00,bomb_pulse_enemy_counter_28,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
+0x00479060,th20::PlayerInf::set_invulnerability_479060,32,matching,100.00,bomb_pulse_invulnerability_32,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
+0x004790A0,th20::PlayerInf::mark_bomb_used_4790a0,26,matching,100.00,bomb_pulse_flag2_26,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
+0x00477F40,th20::EnemyCtrlInf::advance_477f40,28,matching,100.00,bomb_pulse_enemy_counter_28,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
 0x00478380,th20::bomb_pulse_animation_callback_478380,20,matching,100.00,bomb_pulse_callback_20,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00478610,th20::NativeBombPulseAnimationDelegate::update_478610,39,matching,100.00,bomb_pulse_animation_update_39,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00450320,th20::SprtInf::set_position_forward_450320,33,matching,100.00,bomb_pulse_animation_position_relay_33,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
@@ -958,7 +958,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004371F0,th20::SprtInf::copy_base,34,matching,100.00,animation_copy_base,docs/ANIMATION_BINDING_LEAF_FUNCTIONS_EXACT.md; original 0x4c0-byte AnimationBase memcpy wrapper called by template loader
 0x004388F0,th20::SprtInf::interrupt,79,matching,100.00,animation_interrupt,docs/ANIMATION_CALLBACK_RECONSTRUCTION.md; original virtual callback +0x10 and AnimationBase+0x438 event publication
 0x00446BF0,th20::SprtInf::set_callback,28,matching,100.00,animation_set_callback,docs/ANIMATION_CALLBACK_RECONSTRUCTION.md; original Animation+0x568 callback publication and pointer return
-0x00416420,th20::NativeGlyphCanvasView::composite_glyph_mask_416420,2245,matching,100.00,glyph_composite_mask_2245,docs/GLYPH_MASK_COMPOSITE2245_STRICT_EXACT.md
+0x00416420,th20::AflDIB::composite_glyph_mask_416420,2245,matching,100.00,glyph_composite_mask_2245,docs/GLYPH_MASK_COMPOSITE2245_STRICT_EXACT.md
 0x00487C30,th20::CardInf::Start,1896,matching,100.00,card_start_spell_1896,docs/CARD_START1896_STRICT_EXACT.md
 0x00415830,th20::native_text_core_415830,2227,matching,100.00,glyph_text_core_2227,docs/GLYPH_TEXT_CORE2227_STRICT_EXACT.md
 0x004FFA10,PlayerInf::apply_move_delta,555,matching,100.00,player_apply_move_delta_555,docs/PLAYER_MOVEMENT555_STRICT_EXACT.md; locked MSVC cold build and complete canonical relocation replay
@@ -1754,7 +1754,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00488700,th20::ScoreInf::fallback_profile,19,matching,100.00,progress_fallback_profile,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00488720,th20::PlayerTable::player,23,matching,100.00,player_table_player,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_SESSION_STATE_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004887A0,th20::CardInf::active,44,matching,100.00,card_active,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
-0x00488800,th20::NativeCardPlayView::is_paused_488800,41,matching,100.00,card_play_pause_41,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
+0x00488800,th20::ReplayInf::is_paused_488800,41,matching,100.00,card_play_pause_41,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00488830,th20::GameInf::restart,20,matching,100.00,game_restart,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00488850,th20::Session::field_70_is_two,42,matching,100.00,session_field_70_is_two,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_SESSION_STATE_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00488990,th20::CardInf::encode_time,105,matching,100.00,card_encode_time,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay

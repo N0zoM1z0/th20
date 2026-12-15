@@ -45,7 +45,7 @@ extern const char text_clear_spaces[] =
     (!((((index) & 1) == 1) || !process_input_views[index]) \
         ? process_input_views[index]->query(argument) : 0u)
 #define DIALOGUE_ARGUMENT(type, index) reinterpret_cast<const type*>(script + 4)[index]
-#define DIALOGUE_TEXT_QUEUE reinterpret_cast<NativeCardAsciiTaskQueueView*>(current_ascii)
+#define DIALOGUE_TEXT_QUEUE current_ascii
 
 namespace {
 struct DialogueCommand {

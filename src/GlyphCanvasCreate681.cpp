@@ -3,7 +3,7 @@
 // bytes alias; after publication the code switches on the committed format.
 // In each alpha-fill arm the pixel pointer is acquired before constructing
 // its meaningful 32-bit or 16-bit alpha value, as in native machine code.
-#include "NativeGlyphCanvasView.hpp"
+#include "NativeGlyphCanvasStorage.hpp"
 #include "NativeGlyphPixelFormat.hpp"
 #include <windows.h>
 #include <cstdint>
@@ -13,7 +13,7 @@ static_assert(sizeof(BITMAPV4HEADER)==0x6C);
 #endif
 namespace th20 {
 
-bool NativeGlyphCanvasView::create_gdi_surface_415120(
+bool AflDIB::create_gdi_surface_415120(
     std::int32_t width,std::int32_t height,std::int32_t format) {
  release_surface_416360();
  BITMAPV4HEADER info;

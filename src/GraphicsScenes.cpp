@@ -1,4 +1,5 @@
 #include "NativeWindowFrameClockView.hpp"
+#include "ReplayRecords.hpp"
 // Scene transitions of the Graphics owner (original game/mother.cpp).
 #include <mutex>
 
@@ -33,7 +34,6 @@ namespace th20 {
 extern GameInf* current_game_controller;
 
 // Scene task owners released when the game returns to the title or quits.
-extern void* native_scene_task_5c60fc;
 extern void* native_scene_task_5c6114;
 extern std::int32_t native_stage_entry_mode_5c6128;
 
@@ -61,7 +61,7 @@ void Graphics::release_scenes_4dd730() {
     release_scene_task_4217c0(current_title);
     release_scene_task_4217c0(current_loading);
     release_scene_task_4217c0(current_ending);
-    release_scene_task_4217c0(native_scene_task_5c60fc);
+    release_scene_task_4217c0(current_replay_record);
     scene_resources::release_effects(0);
     scene_resources::release_weapon_stone(0);
     release_scene_task_4217c0(current_help);

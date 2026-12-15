@@ -7,7 +7,7 @@
 #include <mutex>
 #include <utility>
 namespace th20 {
-void NativeCardAsciiTaskQueueView::enqueue_470180(std::function<void()> task) {
+void AsciiInf::enqueue_470180(std::function<void()> task) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(18));
     reinterpret_cast<AsciiInf*>(this)->pending_tasks.push_back(std::move(task));
 }

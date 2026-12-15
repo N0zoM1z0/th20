@@ -159,7 +159,7 @@ public:
     th20::IntrusiveLink<th20::ReplayRecDataInf>* append_chunk(std::int32_t stage_index);
     th20::ReplayInfo* info() const;
     // State recorded at the start of stage INDEX, or nullptr. Bound by address:
-    // NativeCardTimeSaveArchiveView::alternate_record_488770 owns 0x00488770.
+    // ReplayInf::alternate_record_488770 owns 0x00488770.
     th20::ReplayStageDataHeaderInf* stage(std::int32_t index);
     // The four characters at +0x267, as a NUL-terminated shared buffer.
     char* version_text();
@@ -179,6 +179,10 @@ public:
     std::int32_t draw_overlay();
     std::int32_t capture_session(std::int32_t stage_code);
     std::int32_t save(const char* path, const char* name, std::int32_t slot, std::int32_t overwrite);
+    std::int32_t is_paused_488800() const;
+    std::uint8_t* saved_state_bytes() const;
+    std::uint8_t* primary_record_488740(std::int32_t index);
+    std::uint8_t* alternate_record_488770(std::int32_t index);
 };
 namespace th20 {
 using ReplayRecord = ::ReplayInf;

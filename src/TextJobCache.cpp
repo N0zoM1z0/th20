@@ -115,7 +115,7 @@ void __cdecl AsciiInf::JPrintf(const FVector& position, std::string_view format,
         job->ready = false;
         job->cancelled = false;
         job->text = text;
-        reinterpret_cast<NativeCardAsciiTaskQueueView*>(this)->enqueue_470180(
+        this->enqueue_470180(
             std::function<void()>(TextJobTask(job, text)));
     }
 }

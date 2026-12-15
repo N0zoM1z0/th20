@@ -87,6 +87,7 @@ public:
     std::uint32_t generation() const;
     std::uint32_t previous_generation() const;
     std::uint32_t advance_generation();
+    void advance_477f40(std::int32_t delta);
 };
 
 namespace th20 {

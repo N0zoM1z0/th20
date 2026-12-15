@@ -18,7 +18,7 @@ namespace th20 {
 #define CARD_CAPTURE() CARD_RECORD().captures[which]
 #define CARD_ATTEMPT() CARD_RECORD().attempts[which]
 
-std::int32_t NativeCardDrawView::draw_487590() {
+std::int32_t CardInf::draw_487590() {
     if ((reinterpret_cast<CardInf*>(this)->spell_flags.bits&1u)!=0) {
         SprtInf* animation=reinterpret_cast<CardInf*>(this)->info_handles[2].resolve();
         if (animation!=nullptr) {

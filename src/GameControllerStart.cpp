@@ -1,4 +1,5 @@
 #include "PauseInf.hpp"
+#include "ReplayRecords.hpp"
 #include "GameController.hpp"
 #include "Graphics.hpp"
 #include "StageResource.hpp"
@@ -24,7 +25,6 @@
 
 namespace th20 {
 
-extern void* native_scene_task_5c60fc;
 extern void* native_scene_task_5c06a0;
 TaskInf* front_task();
 TaskInf* pause_task_4bd590();
@@ -53,8 +53,8 @@ std::int32_t GameInf::initialize_first_frame() {
             player_table().set_field_1ec(0);
             player_table().set_field_1f0(0);
         }
-        if (native_scene_task_5c60fc)
-            static_cast<TaskInf*>(native_scene_task_5c60fc)->enable();
+        if (current_replay_record)
+            static_cast<TaskInf*>(current_replay_record)->enable();
         EnemySpawn spawn;
         {
             const char* entry_name="main";
@@ -95,7 +95,7 @@ std::int32_t GameInf::prepare_stage_frame() {
         item_controller(0)->initialize_pool();
         enemy_controller(0)->retire_for_transition();
         laser_controller(0)->destroy_lasers();
-        static_cast<TaskInf*>(native_scene_task_5c60fc)->enable();
+        static_cast<TaskInf*>(current_replay_record)->enable();
         EnemySpawn spawn;
         enemy_controller(0)->create("main",spawn,nullptr);
         front_task()->enable();

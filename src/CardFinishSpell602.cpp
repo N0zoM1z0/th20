@@ -4,6 +4,8 @@
 // Record counts are genuine two-element 32-bit arrays, and each original
 // record access performs its own lookup. The whole body is C++20 native exact.
 #include "TrophyInf.hpp"
+#include "StageResource.hpp"
+#include "ReplayRecords.hpp"
 #include "Card.hpp"
 #include "NativeCardFinishViews.hpp"
 #include "HudGauge.hpp"
@@ -15,19 +17,19 @@
 namespace th20 {
 void CardInf::finish_spell() {
     if ((spell_flags.bits&1u)==0) return;
-    native_card_ui_5c069c->mark_finished_4883a0();
+    process_stage_resource->mark_finished_4883a0();
     cancel_animation_handle(info_handles[0]);
     cancel_animation_handle(info_handles[1]);
     cancel_animation_handle(info_handles[2]);
     spell_flags.bits &= ~1u;
     background_handle.retire();
     spell_flags.bits &= ~0x20u;
-    native_card_hud_5c06a4->clear_spell_effects_488ab0();
+    current_front->clear_spell_effects_488ab0();
     effect_handle.retire();
     if (((spell_flags.bits>>1)&1u)!=0) {
         session.add_score(static_cast<std::uint32_t>(bonus));
         current_front->report_spell_result_4b90e0(0,bonus);
-        if (!native_card_play_5c60fc->is_paused_488800()) {
+        if (!current_replay_record->is_paused_488800()) {
             // Capture kind is consumed before the same local is recycled for
             // the 113-record completion count, as observed in original x86.
             std::int32_t capture_progress = session.field_70_is_two()?1:0;
@@ -50,7 +52,7 @@ void CardInf::finish_spell() {
     } else {
         current_front->report_spell_result_4b90e0(1,0);
     }
-    if (reinterpret_cast<NativeCardEndFlagView*>(this)->requires_extra_sound_488880()) {
+    if (this->requires_extra_sound_488880()) {
         process_sound.request_effect(0x45,0);
     }
 }

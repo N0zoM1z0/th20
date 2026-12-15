@@ -4,6 +4,7 @@
 // ordinary __ftol2_sse; there are no inserted NOPs or hand opcodes.
 // Every original E8 / PE HIGHLOW target and physical offset is preserved.
 #include "Card.hpp"
+#include "ReplayRecords.hpp"
 #include "Session.hpp"
 #include "GameController.hpp"
 #include "WindowState.hpp"
@@ -14,7 +15,7 @@ namespace th20 {
 extern GameInf* current_game_controller;
 #pragma float_control(push)
 #pragma float_control(except, on)
-void NativeCardClockView::process_clock_4872d0() {
+void CardInf::process_clock_4872d0() {
     if ((reinterpret_cast<CardInf*>(this)->spell_flags.bits & 1u) != 0) {
         if (((reinterpret_cast<CardInf*>(this)->spell_flags.bits>>6)&1u)==0) {
             reinterpret_cast<CardInf*>(this)->start_time=window_state.current_seconds();
@@ -37,12 +38,12 @@ void NativeCardClockView::process_clock_4872d0() {
         if (current_game_controller->restart()==0) {
             const std::int32_t encoded=reinterpret_cast<CardInf*>(this)->encoded_time;
             std::int32_t diff=session.clamped_field_1f4();
-            auto* record=native_card_play_5c60fc->primary_record_488740(diff)+0x1c;
+            auto* record=current_replay_record->primary_record_488740(diff)+0x1c;
             const std::uint32_t offset=reinterpret_cast<CardInf*>(this)->capture_index*4;
             *reinterpret_cast<std::int32_t*>(record+offset)=encoded;
         } else {
             std::int32_t diff=session.clamped_field_1f4();
-            auto* record=native_card_play_5c60fc->alternate_record_488770(diff)+0x1c;
+            auto* record=current_replay_record->alternate_record_488770(diff)+0x1c;
             const std::uint32_t offset=reinterpret_cast<CardInf*>(this)->capture_index*4;
             reinterpret_cast<CardInf*>(this)->encoded_time=*reinterpret_cast<std::int32_t*>(record+offset);
             if(reinterpret_cast<CardInf*>(this)->invalid_encoded_time()) reinterpret_cast<CardInf*>(this)->encode_time(999,99);

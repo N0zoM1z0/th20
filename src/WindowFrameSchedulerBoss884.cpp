@@ -8,7 +8,6 @@
 #include "SprtCtrlInf.hpp"
 #include "WindowState.hpp"
 #include "Graphics.hpp"
-#include "NativeGlyphCanvasView.hpp"
 #include <windows.h>
 #include <mmsystem.h>
 #include <d3d9.h>
@@ -53,7 +52,7 @@ void WindowState::present_scheduled() {
     if (now < current_draw_time)
         current_draw_time=now;
     if (now-current_draw_time < native_scheduler_refresh_56cd60) {
-        if (reinterpret_cast<NativeGlyphCanvasView*>(&process_graphics)->canvas_width_415800()==0) {
+        if (process_graphics.windowed()==0) {
             std::uint32_t captured_scanline=0;
             while (current_seconds()-current_draw_time < native_scheduler_poll_56cd58)
                 Sleep(1);

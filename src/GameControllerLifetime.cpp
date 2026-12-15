@@ -1,4 +1,5 @@
 #include "PauseInf.hpp"
+#include "ReplayRecords.hpp"
 #include "GameController.hpp"
 #include "Session.hpp"
 #include "ClockScalar.hpp"
@@ -21,7 +22,6 @@
 #include "SoundInf.hpp"
 
 namespace th20 {
-extern void* native_scene_task_5c60fc;
 extern void* native_scene_task_5c06a0;
 extern void* native_scene_task_5c6114;
 void release_scene_task_4217c0(void* task);
@@ -58,7 +58,7 @@ GameInf::~GameInf() {
     }
     if (!session.flag2_value()) {
         if (process_graphics.field_b0c_value() != 15 && process_graphics.field_b0c_value() != 16)
-            release_scene_task_4217c0(native_scene_task_5c60fc);
+            release_scene_task_4217c0(current_replay_record);
         release_scene_task_4217c0(process_stage_resource);
         release_scene_task_4217c0(native_scene_task_5c06a0);
         release_scene_task_4217c0(current_pause);
@@ -77,7 +77,7 @@ GameInf::~GameInf() {
         pause->disable();
         TaskInf* bullets = bullet_controller(0);
         bullets->disable();
-        static_cast<TaskInf*>(native_scene_task_5c60fc)->disable();
+        static_cast<TaskInf*>(current_replay_record)->disable();
         item_controller(0)->initialize_pool();
     }
     if (!session.flag0_value() && !session.flag4_value()) {

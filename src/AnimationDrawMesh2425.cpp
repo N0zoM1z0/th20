@@ -24,9 +24,6 @@ struct NativeMeshWindowGetter {
 // Genuine 14B ECX-returning-this matrix view method alias. The physical
 // head is folded with the existing constructor; both calls before each
 // D3DX matrix multiply are real original E8, not duplicate code credit.
-struct NativeMeshMatrixView {
-    D3DXMATRIX* data();
-};
 
 std::int32_t SprtCtrlInf::draw_mesh_2425(
         SprtInf* animation, void* stream, std::int32_t vertex_count) {
@@ -52,20 +49,20 @@ std::int32_t SprtCtrlInf::draw_mesh_2425(
     animation->base.flags.word_04 &= ~4u;
     if (static_cast<double>(animation->base.vector_38.x)!=0.0) {
         D3DXMatrixRotationX(reinterpret_cast<D3DXMATRIX*>(&rotation),animation->base.vector_38.x);
-        D3DXMatrixMultiply(reinterpret_cast<NativeMeshMatrixView*>(&animation->matrix_57c)->data(),
-            reinterpret_cast<NativeMeshMatrixView*>(&animation->matrix_57c)->data(),
+        D3DXMatrixMultiply(animation->matrix_57c.as_d3dx(),
+            animation->matrix_57c.as_d3dx(),
             reinterpret_cast<const D3DXMATRIX*>(&rotation));
     }
     if (static_cast<double>(animation->base.vector_38.y)!=0.0) {
         D3DXMatrixRotationY(reinterpret_cast<D3DXMATRIX*>(&rotation),animation->base.vector_38.y);
-        D3DXMatrixMultiply(reinterpret_cast<NativeMeshMatrixView*>(&animation->matrix_57c)->data(),
-            reinterpret_cast<NativeMeshMatrixView*>(&animation->matrix_57c)->data(),
+        D3DXMatrixMultiply(animation->matrix_57c.as_d3dx(),
+            animation->matrix_57c.as_d3dx(),
             reinterpret_cast<const D3DXMATRIX*>(&rotation));
     }
     if (static_cast<double>(animation->base.vector_38.z)!=0.0) {
         D3DXMatrixRotationZ(reinterpret_cast<D3DXMATRIX*>(&rotation),animation->base.vector_38.z);
-        D3DXMatrixMultiply(reinterpret_cast<NativeMeshMatrixView*>(&animation->matrix_57c)->data(),
-            reinterpret_cast<NativeMeshMatrixView*>(&animation->matrix_57c)->data(),
+        D3DXMatrixMultiply(animation->matrix_57c.as_d3dx(),
+            animation->matrix_57c.as_d3dx(),
             reinterpret_cast<const D3DXMATRIX*>(&rotation));
     }
     animation->base.flags.word_04 &= ~2u;

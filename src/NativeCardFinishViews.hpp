@@ -6,19 +6,5 @@
 #include <cstdint>
 namespace th20 {
 struct SprtID;
-struct NativeCardHudView {
-    void start_spell_effects_488a60();
-    void clear_spell_effects_488ab0();
-};
-struct NativeCardPlayView {
-    std::int32_t is_paused_488800() const;
-    std::uint8_t* saved_state_bytes() const;
-};
-struct NativeCardEndFlagView {
-    std::uint32_t requires_extra_sound_488880();
-};
-extern NativeCardUiDirtyView* native_card_ui_5c069c;
-extern NativeCardHudView* native_card_hud_5c06a4;
-extern NativeCardPlayView* native_card_play_5c60fc;
 void __fastcall cancel_animation_handle(const SprtID& handle);
 }

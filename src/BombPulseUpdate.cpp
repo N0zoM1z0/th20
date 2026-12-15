@@ -13,7 +13,7 @@ extern const float native_stage_offset_1200;
 
 std::int32_t BombMarisaAInf::update() {
     SprtInf* animation = pulse_handle.resolve();
-    auto* owner = reinterpret_cast<NativeBombPlayerView*>(player(0));
+    auto* owner = player(0);
     owner->set_invulnerability_479060(40);
     std::int32_t duration = 300;
     if (!animation) {

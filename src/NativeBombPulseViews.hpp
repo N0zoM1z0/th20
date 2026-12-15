@@ -8,13 +8,6 @@
 namespace th20 {
 class SprtInf;
 std::int32_t __cdecl bomb_pulse_animation_callback_478380(SprtInf* animation);
-struct NativeBombPlayerView {
-    void set_invulnerability_479060(std::int32_t frames);
-    void mark_bomb_used_4790a0();
-};
-struct NativeBombEnemyCounterView {
-    void advance_477f40(std::int32_t delta);
-};
 class BombMarisaAInf : public BombBaseInf {
 public:
     FVector spawn_position;

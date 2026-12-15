@@ -49,7 +49,7 @@ struct EndingTextReady {
     SprtInf* animation;
     explicit EndingTextReady(SprtInf* const& target) : animation(target) {}
     void operator()() const {
-        reinterpret_cast<NativeHudAnimationView*>(animation)->start_stage_4888e0();
+        animation->start_stage_4888e0();
     }
 };
 struct EndingText {
@@ -75,7 +75,7 @@ struct EndingRubyText {
     (!((((index) & 1) == 1) || !process_input_views[index]) \
         ? process_input_views[index]->query(value) : 0u)
 #define ENDING_TASK current_ending
-#define ENDING_TEXT_QUEUE reinterpret_cast<NativeCardAsciiTaskQueueView*>(current_ascii)
+#define ENDING_TEXT_QUEUE current_ascii
 
 int EndingMsgInf::execute_frame() {
     if ((command_flags.bits >> 2) & 1u) return 0;

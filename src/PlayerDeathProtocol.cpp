@@ -1,4 +1,5 @@
 #include "Player.hpp"
+#include "Card.hpp"
 #include "EnemyController.hpp"
 #include "PlayerRecord.hpp"
 #include "Session.hpp"
@@ -6,7 +7,6 @@
 #include "HudGauge.hpp"
 #include <algorithm>
 namespace th20 {
-struct NativeCardCaptureRefreshView { void refresh_487bb0(); };
 void __fastcall cancel_animation_handle(const SprtID& handle);
 } // namespace th20
 
@@ -117,7 +117,7 @@ void PlayerInf::enter_death_state() {
             cancel_animation_handle(option->handle_e0);
         }
     }
-    reinterpret_cast<NativeCardCaptureRefreshView*>(context->card())->refresh_487bb0();
+    context->card()->refresh_487bb0();
     context->enemy_controller()->add_field_48(1);
     context->enemy_controller()->set_field_50(0);
     player_table().add_field_208_clamped(1);

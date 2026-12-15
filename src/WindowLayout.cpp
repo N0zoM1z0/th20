@@ -8,6 +8,8 @@ std::int32_t WindowState::nominal_width_value() { return nominal_width; }
 std::int32_t WindowState::nominal_height_value() { return nominal_height; }
 std::int32_t WindowState::offset_x_value() { return offset_x; }
 std::int32_t WindowState::offset_y_value() { return offset_y; }
+std::int32_t WindowState::playfield_width_value() { return playfield_width; }
+std::int32_t WindowState::playfield_height_value() { return playfield_height; }
 
 void WindowState::set_nominal_width(std::int32_t value) { nominal_width = value; }
 void WindowState::set_nominal_height(std::int32_t value) { nominal_height = value; }

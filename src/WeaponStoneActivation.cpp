@@ -1,4 +1,5 @@
 #include "WeaponStoneInfo.hpp"
+#include "ReplayRecords.hpp"
 #include "PlayerRecord.hpp"
 #include "Session.hpp"
 #include "GameController.hpp"
@@ -38,7 +39,7 @@ void WeaponStoneInf::enable() {
     if (current_game_controller->restart()) {
         for (auto component : ProgressComponents::all)
             player_record(0)->set_component_state(component,
-                native_card_play_5c60fc->saved_state_bytes()[0xec+component]);
+                current_replay_record->saved_state_bytes()[0xec+component]);
     }
     weapon_stone_info(0)->reset_for_stage();
 }

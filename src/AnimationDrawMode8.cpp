@@ -17,15 +17,14 @@ std::uint32_t __fastcall animation_draw_enabled(SprtInf*);
 std::int32_t __fastcall graphics_enable_depth_writes(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 std::uint8_t __cdecl multiply_color_128_saturating(std::uint8_t,std::uint8_t);
-struct NativeMode8MatrixView { D3DXMATRIX* data(); };
 struct NativeMode8RotationBits { std::uint8_t low2:2; std::uint8_t mode:3; std::uint8_t high3:3; };
 union Mode8PackedColor { std::uint32_t word; AnimationColorChannels lanes; };
 static_assert(sizeof(Mode8PackedColor)==4);
 #define MODE8_ROTATE(axis, angle) { \
     if (static_cast<double>(angle)!=0.0) { \
         D3DXMatrixRotation##axis(reinterpret_cast<D3DXMATRIX*>(&rotation),angle); \
-        D3DXMatrixMultiply(reinterpret_cast<NativeMode8MatrixView*>(&animation->matrix_57c)->data(), \
-            reinterpret_cast<NativeMode8MatrixView*>(&animation->matrix_57c)->data(), \
+        D3DXMatrixMultiply(animation->matrix_57c.as_d3dx(), \
+            animation->matrix_57c.as_d3dx(), \
             reinterpret_cast<const D3DXMATRIX*>(&rotation)); \
     } \
 }
@@ -92,7 +91,7 @@ std::int32_t SprtCtrlInf::draw_simple_mode8(SprtInf* animation) {
         }
         animation->base.flags.word_04 &= ~2u;
     }
-    world=*reinterpret_cast<const Matrix4*>(reinterpret_cast<NativeMode8MatrixView*>(&animation->matrix_57c)->data());
+    world=*reinterpret_cast<const Matrix4*>(animation->matrix_57c.as_d3dx());
     world.elements[3][0]=animation->base.vector_2c.x+animation->vector_5bc.x+
         animation->base.vector_484.x-animation->base.vector_80.x*
         animation->base.vector_50.x*animation->base.vector_58.x;
@@ -132,7 +131,7 @@ std::int32_t SprtCtrlInf::draw_simple_mode8(SprtInf* animation) {
         animation->base.field_7c!=0.0f ||
         animation->base.vector_68.x!=1.0f || animation->base.vector_68.y!=1.0f) {
         (static_cast<SprtCtrlInf*>(this)->cached_sprite)=sprite;
-        texture=*reinterpret_cast<const Matrix4*>(reinterpret_cast<NativeMode8MatrixView*>(&animation->base.matrix_3f8)->data());
+        texture=*reinterpret_cast<const Matrix4*>(animation->base.matrix_3f8.as_d3dx());
         texture.elements[2][0]=animation->base.vectors_378[0].x+animation->base.field_78;
         texture.elements[2][1]=animation->base.vectors_378[0].y+animation->base.field_7c;
         texture.elements[0][0]*=animation->base.vector_68.x;

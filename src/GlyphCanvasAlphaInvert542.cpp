@@ -3,7 +3,7 @@
 // the nonzero-alpha branch preserving real RGB channels, and the separate
 // row-pointer lifetime of the ARGB4444 path. The fourth native argument is
 // observed on the original stack but its purpose remains unidentified.
-#include "NativeGlyphCanvasView.hpp"
+#include "NativeGlyphCanvasStorage.hpp"
 #include <cstdint>
 namespace th20 {
 struct NativeGlyphAlpha4444 { std::uint16_t rgb:12;std::uint16_t alpha:4; };
@@ -14,7 +14,7 @@ static_assert(sizeof(NativeGlyphAlpha1555)==2);
 static_assert(sizeof(NativeGlyphAlpha4444)==2);
 static_assert(sizeof(BGRA32GlyphPixel)==4);
 #endif
-bool NativeGlyphCanvasView::invert_alpha_417ab0(
+bool AflDIB::invert_alpha_417ab0(
     std::int32_t rows,std::int32_t start,
     std::int32_t span,std::int32_t unknown_flag) {
     const std::int32_t count=pixel_stride_4156c0()*rows;

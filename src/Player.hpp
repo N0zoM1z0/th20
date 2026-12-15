@@ -143,6 +143,8 @@ public:
     float clock_scale_value() const;
     th20::FVector& position_ref();
     float direction_to(const th20::FVector& target);
+    void set_invulnerability_479060(std::int32_t frames);
+    void mark_bomb_used_4790a0();
 };
 
 namespace th20 {

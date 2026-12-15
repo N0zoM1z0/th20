@@ -374,3 +374,40 @@ Result:
 
 Oracles: all 3815 units exact after one back-reference name was taken from
 the rebuilt object; PI unchanged.
+
+### Card, front, replay, stage and glyph views; folded getters — 2026-12-15
+
+Question: which classes receive the seventeen Card-named views, the glyph
+canvas view, the bomb player and enemy views, and the window/matrix getter
+views?
+
+Observed:
+- The card views are called on `card(0)`, `context->card()` or `this` inside
+  CardInf.
+- The address globals 0x005C06A4, 0x005C60FC and 0x005C069C are the named
+  globals `current_front`, `current_replay_record` and
+  `process_stage_resource`. The "card" HUD, play and UI views are therefore
+  FrontInf, ReplayInf and BackGroundInf methods: header inline bodies
+  emitted beside card.cpp code.
+- The HUD animation view is SprtInf; the queue view is AsciiInf; the canvas
+  view is the AflDIB allocated in the glyph text core.
+- Ghidra shows the window draw getters return WindowState +0x20 (0x0041CAD0),
+  +0x24 (0x0041CAF0), +0x18 (0x00424010) and +0x1C (0x00421810), that is
+  offset_x, offset_y, playfield_width and playfield_height. The old view
+  labels had y and height swapped, so ScreenDrawFlash202's rectangle is
+  (offset_x, offset_y, offset_x+width, offset_y+height).
+- The canvas width getter 0x00415800 applied to `process_graphics` reads
+  +0x104, which is `presentation.Windowed`. It is the same address as
+  `Graphics::windowed()`, so present_scheduled waits for vertical blank only
+  in full screen.
+- The matrix `data()` getter returns `this`.
+
+Result:
+- All these views are folded into their owners.
+- WindowState gained `playfield_width_value()` and `playfield_height_value()`.
+- Matrix4 gained `as_d3dx()` for the original call before each D3DX multiply.
+- The four address globals were removed.
+- Methods of global classes (ReplayInf, PlayerInf, EnemyCtrlInf) are now
+  defined outside namespace th20.
+
+Oracles: all 3815 units exact; PI unchanged; link aliases 120 to 109.

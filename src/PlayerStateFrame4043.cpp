@@ -2,6 +2,7 @@
 // The 4072-byte contribution includes one NOP and seven switch pointers.
 // Complete body and switch table pass strict ordinary COFF replay.
 #include "SprtCtrlInf.hpp"
+#include "ReplayRecords.hpp"
 #include "Player.hpp"
 #include "InputInf.hpp"
 #include "AnimationFile.hpp"
@@ -133,7 +134,7 @@ death_state:
                 context->bullet_controller()->cancel_near(position_ref(), 80.0f, 0);
             if (player_record(0)->clamped_field_b8() < 0) {
                 if (timer_644.equals(30)) {
-                    if (!native_card_play_5c60fc->is_paused_488800())
+                    if (!current_replay_record->is_paused_488800())
                         current_pause->open_stage_result();
                     timer_644++;
                     break;

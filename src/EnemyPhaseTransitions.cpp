@@ -6,7 +6,6 @@
 #include "Session.hpp"
 
 namespace th20 {
-struct NativeCardCaptureRefreshView { void refresh_487bb0(); };
 
 } // namespace th20
 
@@ -27,7 +26,7 @@ const char* EnemyInf::check_timed_phase() {
                 state.flags.word_04 |= 0x100u;
                 if (!context->card()->flag_3_value()) {
                     context->card()->request_phase_timeout();
-                    reinterpret_cast<NativeCardCaptureRefreshView*>(context->card())->refresh_487bb0();
+                    context->card()->refresh_487bb0();
                     context->enemy_controller()->set_field_50(0);
                 } else if (context->card()->flag_3_value() && context->card()->active()) {
                     state.flags.word_04 &= ~0x100u;

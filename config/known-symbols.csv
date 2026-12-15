@@ -898,20 +898,20 @@ address,name,module,confidence,evidence
 0x00445A40,th20::SprtCtrlInf::reset_staging_buffers_445a40,Animation,high,CORE/RECON-1115; docs/ANIMATION_POOL_STAGING_RESET111_STRICT_EXACT.md
 0x0044C650,th20::SprtInf::color_alpha_44c650,Animation,high,CORE/RECON-1116; docs/ANIMATION_FIELD_READ_LEAVES_21_19_STRICT_EXACT.md
 0x0044CB00,th20::SprtInf::vector_484_44cb00,Animation,high,CORE/RECON-1116; docs/ANIMATION_FIELD_READ_LEAVES_21_19_STRICT_EXACT.md
-0x004888A0,th20::NativeCardBit8GetterView::flag8_value_4888a0,CardSpell,high,CORE/RECON-1117; docs/CARD_FLAG8_GETTER23_STRICT_EXACT.md
-0x00486F60,th20::NativeCardTickView::update_486f60,CardSpell,high,CORE/RECON-1118; docs/CARD_TICK_BOSS875_AND_UI32_STRICT_EXACT.md
-0x00487B90,th20::NativeCardTickUiView::clear_ui_flag0_487b90,CardSpell,high,CORE/RECON-1118; docs/CARD_TICK_BOSS875_AND_UI32_STRICT_EXACT.md
+0x004888A0,th20::CardInf::flag8_value_4888a0,CardSpell,high,CORE/RECON-1117; docs/CARD_FLAG8_GETTER23_STRICT_EXACT.md
+0x00486F60,th20::CardInf::update_486f60,CardSpell,high,CORE/RECON-1118; docs/CARD_TICK_BOSS875_AND_UI32_STRICT_EXACT.md
+0x00487B90,th20::BackGroundInf::clear_ui_flag0_487b90,CardSpell,high,CORE/RECON-1118; docs/CARD_TICK_BOSS875_AND_UI32_STRICT_EXACT.md
 0x00487B10,th20::NativeCardSetupView::register_callbacks_487b10,CardSpell,high,CORE/RECON-1119; docs/CARD_REGISTRATION121_CALLBACK_BRIDGES13_STRICT_EXACT.md
 0x004885D0,th20::card_tick_callback_4885d0,CardSpell,high,CORE/RECON-1119; docs/CARD_REGISTRATION121_CALLBACK_BRIDGES13_STRICT_EXACT.md
 0x00488680,th20::card_draw_callback_488680,CardSpell,high,CORE/RECON-1119; docs/CARD_REGISTRATION121_CALLBACK_BRIDGES13_STRICT_EXACT.md
-0x00487590,th20::NativeCardDrawView::draw_487590,CardSpell,high,CORE/RECON-1120; docs/CARD_DRAW_BOSS797_AND_ASCII_SETTERS75_STRICT_EXACT.md
+0x00487590,th20::CardInf::draw_487590,CardSpell,high,CORE/RECON-1120; docs/CARD_DRAW_BOSS797_AND_ASCII_SETTERS75_STRICT_EXACT.md
 0x00488B00,th20::NativeCardAsciiDrawView::set_font_488b00,AsciiInf,high,CORE/RECON-1120; docs/CARD_DRAW_BOSS797_AND_ASCII_SETTERS75_STRICT_EXACT.md
 0x00488A00,th20::NativeCardAsciiDrawView::set_layer_488a00,AsciiInf,high,CORE/RECON-1120; docs/CARD_DRAW_BOSS797_AND_ASCII_SETTERS75_STRICT_EXACT.md
 0x00488940,th20::NativeCardAsciiDrawView::set_color_alpha_488940,AsciiInf,high,CORE/RECON-1120; docs/CARD_DRAW_BOSS797_AND_ASCII_SETTERS75_STRICT_EXACT.md
-0x004872D0,th20::NativeCardClockView::process_clock_4872d0,CardSpell,high,CORE/RECON-1121; docs/CARD_CLOCK_BOSS645_CALLBACK37_STRICT_EXACT.md
+0x004872D0,th20::CardInf::process_clock_4872d0,CardSpell,high,CORE/RECON-1121; docs/CARD_CLOCK_BOSS645_CALLBACK37_STRICT_EXACT.md
 0x00487560,th20::card_clock_update_487560,CardSpell,high,CORE/RECON-1121; docs/CARD_CLOCK_BOSS645_CALLBACK37_STRICT_EXACT.md
-0x00488740,th20::NativeCardTimeSaveArchiveView::primary_record_488740,CardSpell,high,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md
-0x00488770,th20::NativeCardTimeSaveArchiveView::alternate_record_488770,CardSpell,high,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md
+0x00488740,th20::ReplayInf::primary_record_488740,CardSpell,high,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md
+0x00488770,th20::ReplayInf::alternate_record_488770,CardSpell,high,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md
 0x00486E30,th20::NativeCardRawRecordArray::at,CardSpell,medium,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md
 0x0041CB10,th20::WindowState::current_seconds,WindowState,high,CORE/RECON-1123; docs/WINDOW_SECONDS_CLOCK346_STRICT_EXACT.md
 0x004193C0,th20::window_frame_clock_dispatch_4193c0,WindowState,high,CORE/RECON-1124; docs/WINDOW_FRAME_CLOCK_DISPATCH32_STRICT_EXACT.md
@@ -967,12 +967,12 @@ address,name,module,confidence,evidence
 0x00439280,th20::SprtInf::set_rotation_speed,Animation,high,"CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; Original VM opcode 0x57 sets the three-lane angular-rate vector_44 and native dirty flag 0x80000; full 76/76 bytes, RET 0x0C."
 0x00439390,th20::SprtInf::set_scale_speed,Animation,high,"CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; Original VM opcode 0x58 sets the two-lane scale-rate vector_60 and native dirty flag 0x80000; full 62/62 bytes, RET 8."
 0x0042B5D0,th20::SprtInf::update,Animation,high,"CORE/RECON-1161; docs/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; complete natural C++ VM dispatcher; pinned MSVC strict replay exact for 39,470/39,470 function bytes, 40,752/40,752 complete contribution bytes and all 721 relocations."
-0x004887D0,th20::NativeCardCaptureTimeoutView::elapsed_4887d0,Card,high,CORE/RECON-1120; docs/CARD_CAPTURE_TIMEOUT35_STRICT_EXACT.md
-0x00487BB0,th20::NativeCardCaptureRefreshView::refresh_487bb0,Card,high,CORE/RECON-1121; docs/CARD_CAPTURE_REFRESH123_STRICT_EXACT.md
+0x004887D0,th20::CardInf::elapsed_4887d0,Card,high,CORE/RECON-1120; docs/CARD_CAPTURE_TIMEOUT35_STRICT_EXACT.md
+0x00487BB0,th20::CardInf::refresh_487bb0,Card,high,CORE/RECON-1121; docs/CARD_CAPTURE_REFRESH123_STRICT_EXACT.md
 0x00450850,th20::SprtID::bind_owner_450850,AnimationHandle,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
-0x00479060,th20::NativeBombPlayerView::set_invulnerability_479060,Player,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
-0x004790A0,th20::NativeBombPlayerView::mark_bomb_used_4790a0,Player,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
-0x00477F40,th20::NativeBombEnemyCounterView::advance_477f40,Enemy,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
+0x00479060,th20::PlayerInf::set_invulnerability_479060,Player,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
+0x004790A0,th20::PlayerInf::mark_bomb_used_4790a0,Player,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
+0x00477F40,th20::EnemyCtrlInf::advance_477f40,Enemy,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
 0x00478C00,th20::BombMarisaAInf::start,Bomb,high,"GPTWEB/MARISA-BOMB-START; original second virtual slot, two scoped Animation resource callbacks and unique native pl01 literal; complete locked compiler replay"
 0x00478380,th20::bomb_pulse_animation_callback_478380,BombAnimation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00478610,th20::NativeBombPulseAnimationDelegate::update_478610,BombAnimation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md

@@ -111,6 +111,8 @@ struct WindowState {
     std::int32_t nominal_height_value();
     std::int32_t offset_x_value();
     std::int32_t offset_y_value();
+    std::int32_t playfield_width_value();
+    std::int32_t playfield_height_value();
     void set_nominal_width(std::int32_t value);
     void set_nominal_height(std::int32_t value);
     void set_playfield_width(std::int32_t value);

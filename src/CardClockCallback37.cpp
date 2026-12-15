@@ -7,6 +7,6 @@
 namespace th20 {
 void __cdecl card_clock_update_487560() {
     if (card(0))
-        reinterpret_cast<NativeCardClockView*>(card(0))->process_clock_4872d0();
+        card(0)->process_clock_4872d0();
 }
 }

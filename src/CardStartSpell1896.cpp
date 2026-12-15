@@ -2,6 +2,8 @@
 // HIGHLOW fields. Preserve the temporary capture/zero-position lifetimes,
 // live script-table reads and their indexed three-word descriptors.
 #include "Card.hpp"
+#include "ReplayRecords.hpp"
+#include "HudGauge.hpp"
 #include "StageDefinition.hpp"
 #include "NativeCardStartFlagsView.hpp"
 #include "NativeCardFinishViews.hpp"
@@ -58,9 +60,9 @@ void CardInf::Start(std::int32_t index, const char* spell_name,
     spell_flags.bits &= ~8u;
     spell_flags.bits &= ~16u;
     spell_flags.bits |= 0x200u;
-    reinterpret_cast<NativeCardStartFlagsView*>(this)->clear_capture_effect_flag_4888c0();
+    this->clear_capture_effect_flag_4888c0();
 
-    if (!native_card_play_5c60fc->is_paused_488800()) {
+    if (!current_replay_record->is_paused_488800()) {
         const std::int32_t attempt_kind = session.field_70_is_two() ? 1 : 0;
         strcpy_s(progress_save_manager_5c6108->primary_profile()->spells[index].name,
                  0xC0,spell_name);
@@ -74,7 +76,7 @@ void CardInf::Start(std::int32_t index, const char* spell_name,
 
     }
 
-    native_card_hud_5c06a4->start_spell_effects_488a60();
+    current_front->start_spell_effects_488a60();
     spell_flags.bits &= ~0x20u;
     if (bomb_controller(0)->active())
         spell_flags.bits |= 0x20u;
@@ -98,7 +100,7 @@ void CardInf::Start(std::int32_t index, const char* spell_name,
     // is a temporary consumed by std::function; it is destroyed immediately
     // after enqueue, before sound and effect operations.
     std::pmr::string display_name(spell_name);
-    reinterpret_cast<NativeCardAsciiTaskQueueView*>(current_ascii)->
+    current_ascii->
         enqueue_470180(std::function<void()>(NativeCardTextPayload(
             this,display_name,info_handles[1].resolve())));
     process_sound.request_effect(0x21,0);
@@ -148,7 +150,7 @@ void CardInf::Start(std::int32_t index, const char* spell_name,
         background_handle = file->spawn(nullptr, script, -1, nullptr);
     }
 
-    reinterpret_cast<NativeCardStartFlagsView*>(this)->set_spell_flag9_488960(
+    this->set_spell_flag9_488960(
         static_cast<std::uint32_t>(CARD_SCRIPT_ENTRY(table_stage, script_variant)[2]));
 
     if (CARD_SCRIPT_ENTRY(group, 2)[0] != -1) {

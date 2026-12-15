@@ -363,6 +363,8 @@ public:
     SprtID find_child_handle_44c830(int identifier, int ordinal);
     void release_geometry_44c5f0();
     void set_position_forward_450320(const FVector& position);
+    void start_stage_4888e0();
+    void finish_stage_488900();
 };
 // Actual pooled storage; its constructor retains the shared child contracts.
 // The whole fixed-capacity owner follows the native array lifetime protocol.
