@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Report source locations that still encode layout or addresses instead of meaning.
+
+A read-only work selector after TH08's scanner, not a completion metric: a
+match can be a legitimate wire format, an intentional unknown, or a name the
+target does not yet support. Review the evidence before changing source.
+
+Categories:
+  anonymous-member   offset-named members and locals (field_24, value_3a8, ...)
+  address-name       identifiers carrying an original address (draw_44b020)
+  view-overlay       Native*View overlay types that reinterpret another object
+  raw-offset         byte-pointer arithmetic with a constant offset
+  absolute-address   casts of a numeric address to a pointer
+  link-binding       names the game link still binds by address (bindings.json)
+
+usage: scripts/repo-python scripts/report-semantic-debt.py [--category C] [--path P]
+       [--top N] [--details] [--json]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CATEGORIES = ("anonymous-member", "address-name", "view-overlay", "raw-offset",
+              "absolute-address", "link-binding")
+WORDS = ("field|unk|unknown|value|object|point|vector|timer|word|byte|dword|flag|flags|pointer|"
+         "scalar|handle|resource|counter|bits|state|data|float|int|matrix|callback|node|list|array")
+PATTERNS = {
+    "anonymous-member": re.compile(rf"\b(?:{WORDS})_[0-9a-f]{{2,4}}\b"),
+    "address-name": re.compile(r"\b[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)*_(?:00)?[45][0-9a-f]{5}\b"),
+    "view-overlay": re.compile(r"\bNative[A-Za-z0-9]*View\b"),
+    "raw-offset": re.compile(r"reinterpret_cast\s*<\s*(?:const\s+)?(?:std::)?u?int8_t\s*\*\s*>[^;]*?\+\s*0x[0-9a-f]+",
+                             re.IGNORECASE),
+    "absolute-address": re.compile(r"reinterpret_cast\s*<[^>\n]+\*>\s*\(\s*0x[0-9a-f]+", re.IGNORECASE),
+}
+COMMENT = re.compile(r"//.*?$|/\*.*?\*/", re.DOTALL | re.MULTILINE)
+
+
+def strip_comments(text: str) -> str:
+    return COMMENT.sub(lambda m: "\n" * m.group(0).count("\n"), text)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--category", choices=CATEGORIES, action="append")
+    parser.add_argument("--path", default="src")
+    parser.add_argument("--top", type=int, default=15)
+    parser.add_argument("--details", action="store_true")
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+    selected = args.category or list(CATEGORIES)
+    base = (ROOT / args.path).resolve()
+    files = [base] if base.is_file() else sorted(p for p in base.rglob("*") if p.suffix in (".cpp", ".hpp", ".h", ".inl"))
+    findings: list[dict] = []
+    for path in files:
+        text = strip_comments(path.read_text(errors="replace"))
+        for category in selected:
+            pattern = PATTERNS.get(category)
+            if pattern is None:
+                continue
+            for match in pattern.finditer(text):
+                findings.append({"category": category, "path": str(path.relative_to(ROOT)),
+                                 "line": text.count("\n", 0, match.start()) + 1, "match": match.group(0)[:80]})
+    if "link-binding" in selected:
+        bindings = ROOT / "build/game/bindings.json"
+        if bindings.is_file():
+            data = json.loads(bindings.read_text())
+            for name, (base_symbol, offset) in data["member_views"].items():
+                findings.append({"category": "link-binding", "path": "build/game/bindings.json", "line": 0,
+                                 "match": f"member view {name} = {base_symbol}+{offset}"})
+            for name, target in data["aliases"].items():
+                findings.append({"category": "link-binding", "path": "build/game/bindings.json", "line": 0,
+                                 "match": f"alias {name} -> {target}"})
+    totals = Counter(f["category"] for f in findings)
+    distinct = {c: len({f["match"] for f in findings if f["category"] == c}) for c in selected}
+    per_file = Counter(f["path"] for f in findings if f["path"] != "build/game/bindings.json")
+    if args.json:
+        print(json.dumps({"totals": totals, "distinct": distinct, "findings": findings}, indent=1))
+        return 0
+    print(f"{len(files)} source files")
+    for category in selected:
+        print(f"{category:18} {totals.get(category, 0):6} occurrences  {distinct.get(category, 0):5} distinct")
+    print(f"\ntop {args.top} files")
+    for path, count in per_file.most_common(args.top):
+        print(f"{count:6}  {path}")
+    if args.details:
+        for f in findings:
+            print(f"{f['category']}\t{f['path']}:{f['line']}\t{f['match']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

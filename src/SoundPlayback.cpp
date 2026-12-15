@@ -6,8 +6,6 @@
 namespace th20 {
 
 // Both settings are written from the configuration at 0x004E0FC0.
-std::int32_t music_volume;
-std::int32_t effect_volume;
 
 TrackFormat* WaveReader::get_format() const {
     return format;
@@ -124,8 +122,8 @@ HRESULT CSound::resume() {
 }
 
 HRESULT CSound::set_volume(std::int32_t volume) {
-    float scale = static_cast<float>(music_volume) / 100.0f;
-    if (music_volume) {
+    float scale = static_cast<float>(process_sound.music_level) / 100.0f;
+    if (process_sound.music_level) {
         scale = 1.0f - scale;
         scale *= scale;
         scale = 1.0f - scale;
@@ -173,8 +171,8 @@ void SoundEffectChannel::play(std::int32_t value) {
     buffer->SetCurrentPosition(0);
     buffer->SetPan(value);
     pan = value;
-    float scale = static_cast<float>(effect_volume) / 100.0f;
-    if (effect_volume) {
+    float scale = static_cast<float>(process_sound.effect_level) / 100.0f;
+    if (process_sound.effect_level) {
         scale = 1.0f - scale;
         scale = scale * scale * scale;
         scale = 1.0f - scale;

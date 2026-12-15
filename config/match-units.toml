@@ -60696,9 +60696,9 @@ symbol = "?set_volume@CSound@th20@@QAEJH@Z"
 target_address = 0x0045B9B0
 size = 241
 relocations = [
-  { offset = 0xD, type = "DIR32", symbol = "?music_volume@th20@@3HA", target = 0x005C000C },
+  { offset = 0xD, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x15, type = "DIR32", symbol = "__real@42c80000", target = 0x0056E04C },
-  { offset = 0x20, type = "DIR32", symbol = "?music_volume@th20@@3HA", target = 0x005C000C },
+  { offset = 0x20, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x2F, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
   { offset = 0x50, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
 ]
@@ -60732,9 +60732,9 @@ symbol = "?play@SoundEffectChannel@th20@@QAEXH@Z"
 target_address = 0x00426EF0
 size = 346
 relocations = [
-  { offset = 0x73, type = "DIR32", symbol = "?effect_volume@th20@@3HA", target = 0x005C0010 },
+  { offset = 0x73, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x7B, type = "DIR32", symbol = "__real@42c80000", target = 0x0056E04C },
-  { offset = 0x86, type = "DIR32", symbol = "?effect_volume@th20@@3HA", target = 0x005C0010 },
+  { offset = 0x86, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x91, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
   { offset = 0xB7, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
 ]
@@ -61526,9 +61526,9 @@ symbol = "?reset@WaveReader@th20@@QAEJ_NK@Z"
 target_address = 0x0045B5F0
 size = 396
 relocations = [
-  { offset = 0xCA, type = "DIR32", symbol = "?wave_file_base_offset@th20@@3KA", target = 0x005C0004 },
+  { offset = 0xCA, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0xEA, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x0056C140 },
-  { offset = 0x151, type = "DIR32", symbol = "?wave_file_base_offset@th20@@3KA", target = 0x005C0004 },
+  { offset = 0x151, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x168, type = "DIR32", symbol = "__imp__SetFilePointer@16", target = 0x0056C140 },
 ]
 
@@ -64491,19 +64491,19 @@ target_address = 0x004E0FC0
 size = 185
 relocations = [
   { offset = 0xC, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x11, type = "DIR32", symbol = "?music_volume@th20@@3HA", target = 0x005C000C },
+  { offset = 0x11, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x16, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x1B, type = "REL32", symbol = "?queue_volume_update@SoundInf@th20@@QAEXXZ", target = 0x004E0F40 },
   { offset = 0x22, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x28, type = "DIR32", symbol = "?effect_volume@th20@@3HA", target = 0x005C0010 },
-  { offset = 0x30, type = "DIR32", symbol = "?music_volume@th20@@3HA", target = 0x005C000C },
+  { offset = 0x28, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0x30, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x38, type = "DIR32", symbol = "__real@42c80000", target = 0x0056E04C },
-  { offset = 0x43, type = "DIR32", symbol = "?effect_volume@th20@@3HA", target = 0x005C0010 },
+  { offset = 0x43, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x4E, type = "DIR32", symbol = "?native_one@th20@@3MB", target = 0x0056C8CC },
   { offset = 0x7E, type = "DIR32", symbol = "?native_one@th20@@3MB", target = 0x0056C8CC },
   { offset = 0x90, type = "DIR32", symbol = "__real@459c4000", target = 0x0056CDB8 },
-  { offset = 0xA5, type = "DIR32", symbol = "?option_music_attenuation_5c0014@th20@@3HA", target = 0x005C0014 },
-  { offset = 0xAD, type = "DIR32", symbol = "?option_music_attenuation_5c0014@th20@@3HA", target = 0x005C0014 },
+  { offset = 0xA5, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
+  { offset = 0xAD, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
 ]
 
 [units.option_state_update]

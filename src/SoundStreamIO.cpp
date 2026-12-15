@@ -6,7 +6,6 @@ namespace th20 {
 
 // Native file reset reads the zero-initialized BSS word at 0x005C0004.
 // Both direct PE references are reads; a separate producing owner is not established.
-DWORD wave_file_base_offset = 0;
 
 HRESULT WaveReader::open_file(const char* path, TrackFormat* track, DWORD flags) {
     mode = flags;
@@ -75,12 +74,12 @@ HRESULT WaveReader::reset(bool loop, DWORD offset) {
             return CO_E_NOTINITIALIZED;
         [[maybe_unused]] DWORD position;
         if (loop && static_cast<LONG>(format->loop_start) > 0) {
-            position = SetFilePointer(file, wave_file_base_offset + format->loop_start + format->file_offset, nullptr, FILE_BEGIN);
+            position = SetFilePointer(file, process_sound.wave_file_base_offset + format->loop_start + format->file_offset, nullptr, FILE_BEGIN);
             chunk.cksize = format->total_bytes - format->loop_start;
         } else {
             if (offset >= format->total_bytes)
                 offset -= format->total_bytes - format->loop_start;
-            position = SetFilePointer(file, wave_file_base_offset + format->file_offset + offset, nullptr, FILE_BEGIN);
+            position = SetFilePointer(file, process_sound.wave_file_base_offset + format->file_offset + offset, nullptr, FILE_BEGIN);
             chunk.cksize = format->total_bytes - offset;
         }
     }

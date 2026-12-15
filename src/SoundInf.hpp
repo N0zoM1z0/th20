@@ -48,9 +48,17 @@ struct SoundInf {
     StreamingSound* stream = nullptr;
     std::uint32_t field_57c8 = 0;
     HANDLE notification = nullptr;
-    std::uint32_t field_57d0 = 0, field_57d4 = 0, field_57d8 = 0;
+    std::uint32_t field_57d0 = 0;
+    // Base added to every streamed wave file position; cleared at construction
+    // and not otherwise written in this build.
+    std::uint32_t wave_file_base_offset = 0;
+    std::uint32_t field_57d8 = 0;
+    // Configured music and effect levels (0-100), from Configuration
+    // value_7e and value_7f; CSound applies them to music and effect buffers.
     std::int32_t music_level = 0, effect_level = 0;
-    std::uint32_t field_57e4 = 0;
+    // Music level converted to a DirectSound volume (hundredths of a decibel,
+    // -10000 when muted) and scaled by 9/10. No reader is known in this build.
+    std::int32_t music_directsound_volume = 0;
     SoundInf() noexcept;
     ~SoundInf();
     void set_effect_pan_at(std::int32_t id,float position);
@@ -94,5 +102,9 @@ static_assert(offsetof(SoundInf, preloaded) == 0x187c);
 static_assert(offsetof(SoundInf, effects) == 0x1994);
 static_assert(offsetof(SoundInf, commands) == 0x2544);
 static_assert(offsetof(SoundInf, stream) == 0x57c4);
+static_assert(offsetof(SoundInf, wave_file_base_offset) == 0x57d4);
+static_assert(offsetof(SoundInf, music_level) == 0x57dc);
+static_assert(offsetof(SoundInf, effect_level) == 0x57e0);
+static_assert(offsetof(SoundInf, music_directsound_volume) == 0x57e4);
 #endif
 }

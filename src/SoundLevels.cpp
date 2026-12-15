@@ -18,11 +18,11 @@ std::int32_t SoundInf::update_levels() {
         scale *= scale;
         scale *= scale;
         scale = 1.0f - scale;
-        field_57e4 = static_cast<int>(5000.0f * scale) - 5000;
+        music_directsound_volume = static_cast<int>(5000.0f * scale) - 5000;
     } else {
-        field_57e4 = -10000;
+        music_directsound_volume = -10000;
     }
-    field_57e4 = (static_cast<std::int32_t>(field_57e4) * 9) / 10;
+    music_directsound_volume = (music_directsound_volume * 9) / 10;
     return 0;
 }
 

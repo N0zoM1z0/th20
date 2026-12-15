@@ -94,9 +94,9 @@ address,name,module,confidence,evidence
 0x005B66F0,th20::native_glyph_fonts_5b66f0,FontDetection,high,"GPTWEB/GLYPH-FONT-INIT; native initializer, callback and table consumers"
 0x005B6748,th20::current_font_probe,FontDetection,high,"GPTWEB/GLYPH-FONT-INIT; native initializer, callback and table consumers"
 0x005AEDF0,th20::sound_effect_files,SoundStream,high,GPTWEB/SOUND-INITIALIZATION; 72 native pointer relocations and all terminated resource strings verified
-0x005C000C,th20::music_volume,SoundStream,high,GPTWEB/SOUND-PLAYBACK; original configuration producer 0x004E0FC0 and playback curve consumers
-0x005C0010,th20::effect_volume,SoundStream,high,GPTWEB/SOUND-PLAYBACK; original configuration producer 0x004E0FC0 and playback curve consumers
-0x005C0004,th20::wave_file_base_offset,SoundStream,high,GPTWEB/WAVE-RESET-SEEK; original BSS word and both direct read references
+0x005C000C,th20::process_sound.music_level,SoundStream,high,GPTWEB/SOUND-PLAYBACK; original configuration producer 0x004E0FC0 and playback curve consumers; member of process_sound (SoundInf+0x57DC); CLAUDE/SEMANTIC-SOUND-LEVELS
+0x005C0010,th20::process_sound.effect_level,SoundStream,high,GPTWEB/SOUND-PLAYBACK; original configuration producer 0x004E0FC0 and playback curve consumers; member of process_sound (SoundInf+0x57E0); CLAUDE/SEMANTIC-SOUND-LEVELS
+0x005C0004,th20::process_sound.wave_file_base_offset,SoundStream,high,GPTWEB/WAVE-RESET-SEEK; original BSS word and both direct read references; member of process_sound (SoundInf+0x57D4); CLAUDE/SEMANTIC-SOUND-LEVELS
 0x005AEF80,th20::native_resource_quad_vertices,AnimationPool,high,GPTWEB/RENDERER-RESOURCE-GRID; verified 96 initialized bytes and 12 native relocation references
 0x005C4D2C,th20::current_loading,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH; native constructor, worker and destructor publication"
 0x005C5880,th20::shared_text_animation_file,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH; native text.anm publication and Ascii accessor"
@@ -112,7 +112,7 @@ address,name,module,confidence,evidence
 0x005C5B38,th20::current_notice,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol; native publication and retirement"
 0x005C5B40,th20::notice_text,Notice,high,"GPTWEB/NOTICE-STATE; 25 pairs of native PMR strings, verified literal contents and compiler lifetime contributions"
 0x005C60B8,th20::current_option,Option,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle; native option owner publication/retirement"
-0x005C0014,th20::option_music_attenuation_5c0014,Option,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle; original attenuation scalar; downstream uses not yet independently identified"
+0x005C0014,th20::process_sound.music_directsound_volume,Option,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle; original attenuation scalar; downstream uses not yet independently identified; member of process_sound (SoundInf+0x57E4); CLAUDE/SEMANTIC-SOUND-LEVELS"
 0x0056F680,th20::menu_entry_shake,Option,high,GPTWEB/OPTION-DRAW; 80 native float bytes verified
 0x005AFE88,th20::option_labels,Option,high,GPTWEB/OPTION-DRAW; six native text pointers and literals verified
 0x005AFEB0,th20::option_display_descriptions,Option,high,GPTWEB/OPTION-DRAW; ten native CP932 description pointers and literals verified
