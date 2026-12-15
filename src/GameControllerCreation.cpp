@@ -15,7 +15,7 @@ void __cdecl load_game_controller(void*) {
 GameController* create_game_controller(std::int32_t restart_mode) {
     auto* controller = process_allocator->allocate_object<GameController>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\game.cpp:594 GameInf");
-    window_state.input_latch = 0;
+    window_state.present_sleep_profile = 0;
     process_graphics.get_device()->EvictManagedResources();
     current_game_controller = controller;
     controller->restart_mode = restart_mode;

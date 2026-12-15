@@ -1,7 +1,7 @@
 #include "SoundStream.hpp"
 #include "SoundDeviceOwner.hpp"
 #include "DiagnosticAllocator.hpp"
-#include "NativeCardClockViews.hpp"
+#include "WindowState.hpp"
 
 namespace th20 {
 
@@ -62,7 +62,7 @@ HRESULT StreamingSound::recreate(TrackFormat* track) {
 }
 
 double StreamingSound::elapsed_seconds() {
-    double elapsed = native_card_window_time_5b6758.current_seconds_41cb10();
+    double elapsed = window_state.current_seconds();
     elapsed -= start_time + accumulated_pause;
     double duration = static_cast<double>(static_cast<LONG>(wave->format->total_bytes));
     duration /= static_cast<double>(wave->format->format.nSamplesPerSec) / 8.0;

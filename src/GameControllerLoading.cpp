@@ -217,8 +217,8 @@ std::int32_t GameController::load() {
         process_graphics.preload_stage_music(0, current_stage_definition->music_paths[0]);
         process_graphics.preload_stage_music(1, current_stage_definition->music_paths[1]);
     }
-    native_frame_device_5c4a00->set_time_30(0.0);
-    native_frame_device_5c4a00->set_time_28(0.0);
+    native_frame_device_5c4a00->set_expected_frame_total(0.0);
+    native_frame_device_5c4a00->set_presented_frame_total(0.0);
     frame_timer = 0;
     while (reinterpret_cast<NativeSoundCommandArrayView*>(&process_sound.commands)->operator[](0).type)
         Sleep(16);

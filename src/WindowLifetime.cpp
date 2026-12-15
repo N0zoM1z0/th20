@@ -2,8 +2,8 @@
 
 namespace th20 {
 
-WindowState::RepeatCounter::RepeatCounter() noexcept
-    : first(0), second(0), elapsed(0) {}
+WindowState::PresentSleep::PresentSleep() noexcept
+    : maximum_ms(0), current_ms(0), stable_frames(0) {}
 
 WindowState::WindowState() noexcept
     : window(nullptr), previous_window(nullptr), quit_requested(0), instance(nullptr),
@@ -18,7 +18,7 @@ WindowState::WindowState() noexcept
       display_width(0), display_height(0), viewport_width(0), viewport_height(0),
       scale(0.0f), current_time(0.0), previous_time(0.0), next_update_time(0.0),
       clock_offset(0.0), previous_draw_time(0.0), current_draw_time(0.0),
-      field_20f8(0), sleep_budget(0), input_latch(0) {}
+      field_20f8(0), sleep_budget(0), present_sleep_profile(0) {}
 
 WindowState window_state;
 

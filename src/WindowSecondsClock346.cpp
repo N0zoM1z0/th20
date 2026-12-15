@@ -4,7 +4,6 @@
 // lifetimes. The 2-double wrap table is the real .rdata 0x0056CDD0.
 // The lock and call ABIs are provided by existing game source interfaces.
 #include "WindowState.hpp"
-#include "NativeCardClockViews.hpp"
 #include "LockRegistry.hpp"
 #include <windows.h>
 #include <mmsystem.h>
@@ -14,7 +13,7 @@
 // It converts a signed 32-bit timeGetTime sample into unsigned milliseconds
 // without truncating on wrap. The data are in the locked original binary.
 namespace th20 {
-double NativeCardWindowTimeView::current_seconds_41cb10() {
+double WindowState::current_seconds() {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(5));
     // This is a used arithmetic value shared by mutually exclusive paths,
     // not an artificial scratch local for byte alignment.

@@ -5,7 +5,7 @@
 namespace th20 {
 void __cdecl window_frame_clock_dispatch_4193c0() {
     if (native_frame_device_5c4a00)
-        native_frame_device_5c4a00->frame_seconds_4abd50();
+        native_frame_device_5c4a00->sample_frame_rate();
     card_clock_update_487560();
 }
 }

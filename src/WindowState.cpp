@@ -30,10 +30,14 @@ void WindowState::set_reset_delay(std::uint32_t value) {
     reset_delay = value;
 }
 
-void WindowState::RepeatCounter::reset(std::int32_t value) {
-    first = value;
-    second = value;
-    elapsed = 0;
+std::int32_t WindowState::end_frame() {
+    return 0;
+}
+
+void WindowState::PresentSleep::reset(std::int32_t maximum) {
+    maximum_ms = maximum;
+    current_ms = maximum;
+    stable_frames = 0;
 }
 
 } // namespace th20

@@ -40,7 +40,7 @@ std::int32_t GameController::update() {
     }
     if (native_scene_task_5c06a0 && static_cast<StageResourceOwner*>(native_scene_task_5c06a0)->flag_3_value())
         release_scene_task_4217c0(native_scene_task_5c06a0);
-    if (frame_timer.equals(5)) window_state.input_latch = 2;
+    if (frame_timer.equals(5)) window_state.present_sleep_profile = 2;
     if (game_flags.bits >> 2 & 1u) {
         game_flags.bits |= 0x100u;
         return 1;

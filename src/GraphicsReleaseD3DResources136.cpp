@@ -4,10 +4,7 @@
 // Release through the COM vtable, clear each slot and the primary again.
 #include "Graphics.hpp"
 namespace th20 {
-struct NativeFrameGraphicsView {
-    void frame_recover_4dd840();
-};
-void NativeFrameGraphicsView::frame_recover_4dd840() {
+void Graphics::release_surface_targets() {
     if (process_graphics.resource_19c != nullptr) {
         process_graphics.resource_19c->Release();
         process_graphics.resource_19c = nullptr;

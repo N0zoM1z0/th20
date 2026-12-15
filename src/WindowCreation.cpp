@@ -39,11 +39,11 @@ std::int32_t WindowState::create_window(HINSTANCE__* instance) {
     } else {
         flags.bits.unlimited = 0;
     }
-    repeat[0].reset(15);
-    repeat[1].reset(12);
-    repeat[2].reset(12);
-    repeat[3].reset(8);
-    input_latch = 0;
+    present_sleep[0].reset(15);
+    present_sleep[1].reset(12);
+    present_sleep[2].reset(12);
+    present_sleep[3].reset(8);
+    present_sleep_profile = 0;
     compute_layout(1);
     if (process_graphics.windowed() == 0) {
         const std::int32_t width = client_width;

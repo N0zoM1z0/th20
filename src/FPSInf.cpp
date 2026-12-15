@@ -42,7 +42,7 @@ using namespace th20;
 
 FPSInf::FPSInf() noexcept
     : field_10(0), last_timestamp(0), slow_frame_count(0), sample_count(0),
-      time_28(0), time_30(0), estimated_fps_value(0), time_40(0), time_48(0) {
+      presented_frame_total(0), expected_frame_total(0), estimated_fps_value(0), time_40(0), time_48(0) {
     ecl_diagnostic_hint("initialize FPSInf\n");
     native_frame_device_5c4a00 = this;
     reset_time_slot(0);
@@ -80,11 +80,11 @@ std::int32_t FPSInf::draw() {
     return 1;
 }
 
-double FPSInf::set_time_30(double value) {
-    time_30 = value;
+double FPSInf::set_expected_frame_total(double value) {
+    expected_frame_total = value;
     return value;
 }
-double FPSInf::set_time_28(double value) {
-    time_28 = value;
+double FPSInf::set_presented_frame_total(double value) {
+    presented_frame_total = value;
     return value;
 }

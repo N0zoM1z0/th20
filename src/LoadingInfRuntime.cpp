@@ -26,7 +26,7 @@ AnimationFile* shared_text_animation_file = nullptr;
 
 std::int32_t LoadingInf::update() {
     if ((flags >> 1) & 1u) {
-        process_graphics.create_surface_targets_4dbd70();
+        process_graphics.create_surface_targets();
         native_loading_flag_5b8858 = 1;
         current_ascii->enable();
         process_graphics.flags.bit9 = 0;

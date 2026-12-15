@@ -7,7 +7,7 @@
 // (third 32-bit pointer) and falls back to zero if either rejects it.
 #include "AnimationRuntimeOwner.hpp"
 #include "Graphics.hpp"
-#include "NativeWindowFrameScheduleView.hpp"
+#include "WindowState.hpp"
 #include "NativeWindowCaptureRenderer.hpp"
 #include "InputState.hpp"
 #include "GameFileIo.hpp"
@@ -23,7 +23,7 @@ extern const char native_snapshot_pattern_56cabc[14];
 int __cdecl native_snapshot_format_41f220(char* out, std::size_t capacity,
                                            const char* pattern, std::int32_t number);
 
-void NativeWindowFrameScheduleView::update_scene_419760() {
+void WindowState::prepare_present() {
     reinterpret_cast<NativeWindowCaptureRenderer*>(current_animation_pool)->prepare_frame_41bfc0();
     // The original x86 shifts index 4 left once as a BYTE offset (+8),
     // selecting the third four-byte input pointer, not array entry 8.

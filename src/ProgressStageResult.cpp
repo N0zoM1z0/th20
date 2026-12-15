@@ -3,19 +3,18 @@
 #include "Session.hpp"
 #include "Graphics.hpp"
 #include "LockRegistry.hpp"
-#include "NativeCardClockViews.hpp"
 #include "WindowState.hpp"
 
 namespace th20 {
 void Session::commit_elapsed_play_time() {
     if (!current_game_controller->restart() && process_graphics.field_b0c_value() != -1 &&
         process_graphics.field_b0c_value() != 3) {
-        const double elapsed = reinterpret_cast<NativeCardWindowTimeView&>(window_state).current_seconds_41cb10() - field_2b0;
+        const double elapsed = window_state.current_seconds() - field_2b0;
         if (elapsed >= 0.0) {
             progress_save_manager_5c6108->metadata().add_play_time(static_cast<std::uint64_t>(elapsed * 100.0));
             progress_save_manager_5c6108->primary_profile()->add_play_time(static_cast<std::uint64_t>(elapsed * 100.0));
         }
-        field_2b0 = reinterpret_cast<NativeCardWindowTimeView&>(window_state).current_seconds_41cb10();
+        field_2b0 = window_state.current_seconds();
     }
 }
 

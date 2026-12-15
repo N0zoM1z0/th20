@@ -362,7 +362,7 @@ void NativeSurfaceSprite::set_mode_2_3_4dda30(std::uint8_t value) {
 // Acquires the back buffer and both offscreen surfaces, then binds the five
 // surface sprites to the scripts for the current frame width. Once the
 // offscreen targets exist, viewport 3 is reset from viewport 0 instead.
-void Graphics::create_surface_targets_4dbd70() {
+void Graphics::create_surface_targets() {
     if (resource_19c == nullptr) {
         if (resource_1a4 == nullptr) {
             if (get_device()->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO,

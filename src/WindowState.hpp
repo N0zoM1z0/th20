@@ -62,14 +62,22 @@ struct WindowState {
     float scale;
     double current_time, previous_time, next_update_time, clock_offset;
     double previous_draw_time, current_draw_time;
-    std::int32_t field_20f8, sleep_budget;
-    std::uint32_t input_latch;
-    struct RepeatCounter {
-        RepeatCounter() noexcept;
-        std::int32_t first, second, elapsed;
-        void reset(std::int32_t value);
+    std::int32_t field_20f8;
+    // Milliseconds left before the next 1/60 s frame boundary, computed by
+    // present_scheduled before it waits for vertical blank.
+    std::int32_t sleep_budget;
+    // Selects the present_sleep entry: 0 by default, 1 on the title screen
+    // and 2 from the fifth gameplay frame.
+    std::uint32_t present_sleep_profile;
+    // Adaptive sleep after Present. current_ms follows the frame's sleep
+    // budget down at once and climbs by one millisecond after every 15 frames
+    // with spare time, up to maximum_ms.
+    struct PresentSleep {
+        PresentSleep() noexcept;
+        std::int32_t maximum_ms, current_ms, stable_frames;
+        void reset(std::int32_t maximum);
     };
-    RepeatCounter repeat[4];
+    PresentSleep present_sleep[4];
 
     // Folded original native getters: the physical 16B and 17B bodies
     // are already strict exact under other game-class aliases.
@@ -124,10 +132,34 @@ struct WindowState {
     std::int32_t initialize_graphics_device();
     std::uint32_t reset_delay_value();
     void add_reset_delay(std::int32_t delta);
+
+    // Frame loop. WinMain calls one runner per message-free iteration:
+    // run_frame_scheduled when flags.unlimited is set, run_frame_vsync when
+    // the device presents every vertical blank without frame skip, otherwise
+    // run_frame_fixed_step. Each runner updates the function chain, draws
+    // every (frame_skip + 1)th frame and presents it.
+    std::int32_t run_frame_scheduled();
+    std::int32_t run_frame_fixed_step();
+    std::int32_t run_frame_vsync();
+    // Present variants: after waiting for vertical blank and sleeping the
+    // adaptive budget, immediately, or after pacing to 1/60 s.
+    void present_scheduled();
+    void present_immediately();
+    void present_paced();
+    // Flushes the capture renderer and writes a snapshot on request.
+    void prepare_present();
+    // Returns zero; called at the end of every runner. The body folds with
+    // other zero-returning members at 0x00412540.
+    std::int32_t end_frame();
+    PresentSleep* active_present_sleep();
+    // Seconds since window creation from QueryPerformanceCounter, or from
+    // timeGetTime without a performance counter. The body reads the
+    // window_state global directly rather than this.
+    double current_seconds();
 };
 
 static_assert(sizeof(WindowFlags) == 4);
-static_assert(sizeof(WindowState::RepeatCounter) == 12);
+static_assert(sizeof(WindowState::PresentSleep) == 12);
 // Portable tests exercise the same member bodies; only x86 claims this layout.
 static_assert(sizeof(void*) != 4 || sizeof(WindowState) == 0x2138);
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, draw_counter) == 0x70);
@@ -145,7 +177,8 @@ static_assert(sizeof(void*) != 4 || offsetof(WindowState, mesh_offset_x) == 0x38
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, mesh_offset_y) == 0x40);
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, scaled_width) == 0x20a0);
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, scaled_height) == 0x20a4);
-static_assert(sizeof(void*) != 4 || offsetof(WindowState, repeat) == 0x2104);
+static_assert(sizeof(void*) != 4 || offsetof(WindowState, present_sleep_profile) == 0x2100);
+static_assert(sizeof(void*) != 4 || offsetof(WindowState, present_sleep) == 0x2104);
 
 // Process storage constructed at startup, before window creation.
 extern WindowState window_state;

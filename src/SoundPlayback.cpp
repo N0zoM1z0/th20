@@ -1,5 +1,5 @@
 #include "SoundStream.hpp"
-#include "NativeCardClockViews.hpp"
+#include "WindowState.hpp"
 #include "EclDiagnostic.hpp"
 #include <cstdlib>
 
@@ -101,7 +101,7 @@ HRESULT CSound::pause() {
     playing = FALSE;
     paused = TRUE;
     result |= buffers[0]->Stop();
-    pause_time = native_card_window_time_5b6758.current_seconds_41cb10();
+    pause_time = window_state.current_seconds();
     wave->paused_offset = wave->file_position() - wave->format->file_offset;
     wave->close_file();
     return result;
@@ -116,7 +116,7 @@ HRESULT CSound::resume() {
     reopen(wave->get_format(), wave->saved_position());
     IDirectSoundBuffer* buffer = buffers[0];
     playing = TRUE;
-    const double now = native_card_window_time_5b6758.current_seconds_41cb10();
+    const double now = window_state.current_seconds();
     accumulated_pause = now - pause_time + accumulated_pause;
     return buffer->Play(0, priority, play_flags);
 }
@@ -157,7 +157,7 @@ HRESULT CSound::play(DWORD new_priority, DWORD flags, DWORD offset) {
     priority = new_priority;
     play_flags = flags;
     field_30 = 0;
-    start_time = native_card_window_time_5b6758.current_seconds_41cb10();
+    start_time = window_state.current_seconds();
     field_50 = 0;
     accumulated_pause = 0;
     pause_time = 0;

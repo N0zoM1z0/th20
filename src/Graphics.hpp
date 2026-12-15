@@ -45,7 +45,10 @@ struct Graphics : NativeGraphicsModeAction {
     std::uint32_t field_b04;
     std::int32_t field_b08, field_b0c, field_b10;
     std::uint32_t field_b14, field_b18, field_b1c, field_b20, field_b24, field_b28;
-    std::uint32_t reset_countdown, field_b30, disable_vsync, graphics_ready, render_counter;
+    // Written 3 when WinMain recreates the device and 2 after a successful
+    // Reset in a present; no reader is known.
+    std::uint32_t device_reset_status;
+    std::uint32_t field_b30, disable_vsync, graphics_ready, render_counter;
     AnimationFile* surface_animation;
     std::uint32_t field_b44;
     GraphicsFlags flags;
@@ -55,10 +58,15 @@ struct Graphics : NativeGraphicsModeAction {
     std::int32_t snapshot_pitch;
     char snapshot_path[260];
     Worker worker_0, worker_1;
-    std::uint32_t field_db0, field_db4, render_value, field_dbc, version_data_size;
+    std::uint32_t field_db0, field_db4;
+    // Cached D3DRS_FOGENABLE value; each drawn frame stores 0xFF so the next
+    // fog enable or disable reaches the device.
+    std::uint32_t fog_enable_state;
+    std::uint32_t field_dbc, version_data_size;
     void* dynamic_buffer;
     TaskInfo* startup_scene;
     std::uint32_t field_dcc, field_dd0, field_dd4;
+    // Seconds the last frame runner spent between its start and end.
     double update_duration;
     std::uint32_t clear_color;
     Graphics() noexcept;
@@ -104,7 +112,9 @@ struct Graphics : NativeGraphicsModeAction {
     void release_scenes_4dd730();
     std::int32_t update_scene_4da540();
     void set_next_scene_4be250(std::int32_t scene);
-    void create_surface_targets_4dbd70();
+    // Release and recreate the three surface targets around a device Reset.
+    void release_surface_targets();
+    void create_surface_targets();
 };
 // Production global definition/startup and destruction remain open.
 extern Graphics process_graphics;
@@ -119,5 +129,10 @@ static_assert(offsetof(Graphics,viewports)==0x278);
 static_assert(offsetof(Graphics,device_caps)==0xb54);
 static_assert(offsetof(Graphics,worker_0)==0xd90);
 static_assert(offsetof(Graphics,update_duration)==0xdd8);
+static_assert(offsetof(Graphics,presentation)==0xe4);
+static_assert(offsetof(Graphics,device_reset_status)==0xb2c);
+static_assert(offsetof(Graphics,fog_enable_state)==0xdb8);
+static_assert(offsetof(Graphics,configuration)+offsetof(Configuration,frame_skip)==0x244);
+static_assert(offsetof(Graphics,configuration)+offsetof(Configuration,presentation_mode)==0x249);
 #endif
 }

@@ -2325,7 +2325,7 @@ void TitleInf::enable() {
     process_input_inf->initialize_devices();
     update_node->enable();
     draw_node->enable();
-    window_state.input_latch = 1;
+    window_state.present_sleep_profile = 1;
 }
 
 void TitleInf::set_mode(std::int32_t next) {

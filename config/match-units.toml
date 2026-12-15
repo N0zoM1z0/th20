@@ -1024,8 +1024,8 @@ relocations = [
 source = "src/WindowState.cpp"
 object = "build/core141-canonical/WindowState.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/Gd"]
-functions = ["th20::WindowState::RepeatCounter::reset"]
-symbol = "?reset@RepeatCounter@WindowState@th20@@QAEXH@Z"
+functions = ["th20::WindowState::PresentSleep::reset"]
+symbol = "?reset@PresentSleep@WindowState@th20@@QAEXH@Z"
 target_address = 0x0041CC90
 size = 40
 relocations = []
@@ -31178,10 +31178,10 @@ symbol = "?process_clock_4872d0@NativeCardClockView@th20@@QAEXXZ"
 target_address = 0x004872D0
 size = 645
 relocations = [
-  { offset = 0x23, type = "DIR32", symbol = "?native_card_window_time_5b6758@th20@@3UNativeCardWindowTimeView@1@A", target = 0x005B6758 },
-  { offset = 0x28, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
-  { offset = 0x6E, type = "DIR32", symbol = "?native_card_window_time_5b6758@th20@@3UNativeCardWindowTimeView@1@A", target = 0x005B6758 },
-  { offset = 0x73, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x23, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x28, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x6E, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x73, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
   { offset = 0x9C, type = "DIR32", symbol = "?native_card_tick_seconds_56fe60@th20@@3NB", target = 0x0056FE60 },
   { offset = 0xB9, type = "REL32", symbol = "_fmod", target = 0x0054FFA0 },
   { offset = 0xE2, type = "DIR32", symbol = "?native_card_tick_seconds_56fe60@th20@@3NB", target = 0x0056FE60 },
@@ -31264,8 +31264,8 @@ relocations = [
 source = "src/WindowSecondsClock346.cpp"
 object = "build/core1123-canonical/WindowSecondsClock346.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeCardWindowTimeView::current_seconds_41cb10"]
-symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ"
+functions = ["th20::WindowState::current_seconds"]
+symbol = "?current_seconds@WindowState@th20@@QAENXZ"
 target_address = 0x0041CB10
 size = 346
 relocations = [
@@ -31287,7 +31287,7 @@ relocations = [
   { offset = 0xA4, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0xB1, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
   { offset = 0xC4, type = "DIR32", symbol = "__imp__timeGetTime@0", target = 0x0056C2E8 },
-  { offset = 0xDB, type = "DIR32", symbol = "?correction@?8??current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ@4QBNB", target = 0x0056CDD0 },
+  { offset = 0xDB, type = "DIR32", symbol = "?correction@?8??current_seconds@WindowState@th20@@QAENXZ@4QBNB", target = 0x0056CDD0 },
   { offset = 0xE8, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0xFC, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x104, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
@@ -31310,7 +31310,7 @@ size = 32
 relocations = [
   { offset = 0x5, type = "DIR32", symbol = "?native_frame_device_5c4a00@th20@@3PAVFPSInf@@A", target = 0x005C4A00 },
   { offset = 0xE, type = "DIR32", symbol = "?native_frame_device_5c4a00@th20@@3PAVFPSInf@@A", target = 0x005C4A00 },
-  { offset = 0x13, type = "REL32", symbol = "?frame_seconds_4abd50@FPSInf@@QAEHXZ", target = 0x004ABD50 },
+  { offset = 0x13, type = "REL32", symbol = "?sample_frame_rate@FPSInf@@QAEHXZ", target = 0x004ABD50 },
   { offset = 0x19, type = "REL32", symbol = "?card_clock_update_487560@th20@@YAXXZ", target = 0x00487560 },
 ]
 
@@ -31319,15 +31319,15 @@ relocations = [
 source = "src/WindowFrameDeviceClock437.cpp"
 object = "build/gpt61-player-state-canonical/WindowFrameDeviceClock437.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["FPSInf::frame_seconds_4abd50"]
-symbol = "?frame_seconds_4abd50@FPSInf@@QAEHXZ"
+functions = ["FPSInf::sample_frame_rate"]
+symbol = "?sample_frame_rate@FPSInf@@QAEHXZ"
 target_address = 0x004ABD50
 size = 437
 relocations = [
-  { offset = 0xA, type = "DIR32", symbol = "?native_card_window_time_5b6758@th20@@3UNativeCardWindowTimeView@1@A", target = 0x005B6758 },
-  { offset = 0xF, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0xA, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0xF, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
   { offset = 0x43, type = "DIR32", symbol = "?native_frame_min_window_56c468@th20@@3NB", target = 0x0056C468 },
-  { offset = 0x8D, type = "DIR32", symbol = "?correction_table@?6??frame_seconds_4abd50@FPSInf@@QAEHXZ@4QBNB", target = 0x0056CDD0 },
+  { offset = 0x8D, type = "DIR32", symbol = "?correction_table@?6??sample_frame_rate@FPSInf@@QAEHXZ@4QBNB", target = 0x0056CDD0 },
   { offset = 0xAD, type = "DIR32", symbol = "?native_frame_maximum_fps_570618@th20@@3MB", target = 0x00570618 },
   { offset = 0xD0, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
   { offset = 0xDC, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
@@ -31338,8 +31338,8 @@ relocations = [
   { offset = 0x15F, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
   { offset = 0x167, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
   { offset = 0x179, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
-  { offset = 0x190, type = "DIR32", symbol = "?native_frame_skip_count_5c4f84@th20@@3EA", target = 0x005C4F84 },
-  { offset = 0x1A8, type = "REL32", symbol = "?frame_pipeline_4ac0e0@FPSInf@@QAEPAV?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@chrono@std@@XZ", target = 0x004AC0E0 },
+  { offset = 0x190, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x1A8, type = "REL32", symbol = "?capture_wall_clock@FPSInf@@QAEPAV?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@chrono@std@@XZ", target = 0x004AC0E0 },
 ]
 
 # CORE/RECON-1126: original complete 113B Window device timestamp assembly.
@@ -31348,8 +31348,8 @@ relocations = [
 source = "src/WindowFramePipeline113.cpp"
 object = "build/core1126-canonical/WindowFramePipeline113.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc"]
-functions = ["FPSInf::frame_pipeline_4ac0e0"]
-symbol = "?frame_pipeline_4ac0e0@FPSInf@@QAEPAV?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@chrono@std@@XZ"
+functions = ["FPSInf::capture_wall_clock"]
+symbol = "?capture_wall_clock@FPSInf@@QAEPAV?$time_point@Usystem_clock@chrono@std@@V?$duration@_JU?$ratio@$00$0JIJGIA@@std@@@23@@chrono@std@@XZ"
 target_address = 0x004AC0E0
 size = 113
 relocations = [
@@ -31406,8 +31406,8 @@ relocations = [
 source = "src/WindowActiveRepeat31.cpp"
 object = "build/core1129-canonical/WindowActiveRepeat31.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeWindowFrameScheduleView::active_repeat_41ca50"]
-symbol = "?active_repeat_41ca50@NativeWindowFrameScheduleView@th20@@QAEPAURepeatCounter@WindowState@2@XZ"
+functions = ["th20::WindowState::active_present_sleep"]
+symbol = "?active_present_sleep@WindowState@th20@@QAEPAUPresentSleep@12@XZ"
 target_address = 0x0041CA50
 size = 31
 relocations = []
@@ -31430,27 +31430,27 @@ relocations = [
 source = "src/WindowPresentNoWait164.cpp"
 object = "build/core1133-canonical/WindowPresentNoWait164.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeWindowFrameScheduleView::present_no_wait_4199a0"]
-symbol = "?present_no_wait_4199a0@NativeWindowFrameScheduleView@th20@@QAEXXZ"
+functions = ["th20::WindowState::present_immediately"]
+symbol = "?present_immediately@WindowState@th20@@QAEXXZ"
 target_address = 0x004199A0
 size = 164
 relocations = [
-  { offset = 0xD, type = "REL32", symbol = "?update_scene_419760@NativeWindowFrameScheduleView@th20@@QAEXXZ", target = 0x00419760 },
-  { offset = 0x13, type = "DIR32", symbol = "?native_window_present_graphics_5c4d40@th20@@3UNativeWindowPresentGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x18, type = "REL32", symbol = "?device_412730@NativeWindowPresentGraphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
-  { offset = 0x3E, type = "DIR32", symbol = "?native_window_present_graphics_5c4d40@th20@@3UNativeWindowPresentGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x43, type = "REL32", symbol = "?frame_recover_4dd840@NativeWindowPresentGraphics@th20@@QAEXXZ", target = 0x004DD840 },
+  { offset = 0xD, type = "REL32", symbol = "?prepare_present@WindowState@th20@@QAEXXZ", target = 0x00419760 },
+  { offset = 0x13, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x18, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
+  { offset = 0x3E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x43, type = "REL32", symbol = "?release_surface_targets@Graphics@th20@@QAEXXZ", target = 0x004DD840 },
   { offset = 0x49, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x4E, type = "REL32", symbol = "?frame_lost_41dbe0@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x0041DBE0 },
-  { offset = 0x53, type = "DIR32", symbol = "?native_window_present_graphics_5c4d40@th20@@3UNativeWindowPresentGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x58, type = "REL32", symbol = "?device_412730@NativeWindowPresentGraphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
-  { offset = 0x6B, type = "DIR32", symbol = "?native_window_d3d_parameters_5c4e24@th20@@3U_D3DPRESENT_PARAMETERS_@@A", target = 0x005C4E24 },
+  { offset = 0x53, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x58, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
+  { offset = 0x6B, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x78, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x7D, type = "REL32", symbol = "?frame_restored_41d9f0@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x0041D9F0 },
-  { offset = 0x82, type = "DIR32", symbol = "?native_window_present_graphics_5c4d40@th20@@3UNativeWindowPresentGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x87, type = "REL32", symbol = "?frame_complete_4dbd70@NativeWindowPresentGraphics@th20@@QAEXXZ", target = 0x004DBD70 },
+  { offset = 0x82, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x87, type = "REL32", symbol = "?create_surface_targets@Graphics@th20@@QAEXXZ", target = 0x004DBD70 },
   { offset = 0x8C, type = "REL32", symbol = "?window_frame_initialize_41a2c0@th20@@YAXXZ", target = 0x0041A2C0 },
-  { offset = 0x92, type = "DIR32", symbol = "?native_window_present_status_5c586c@th20@@3HA", target = 0x005C586C },
+  { offset = 0x92, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x9B, type = "REL32", symbol = "?window_frame_clock_dispatch_4193c0@th20@@YAXXZ", target = 0x004193C0 },
 ]
 
@@ -31459,13 +31459,13 @@ relocations = [
 source = "src/WindowPacedPresent385.cpp"
 object = "build/core1134-canonical/WindowPacedPresent385.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeWindowFrameScheduleView::present_paced_419a50"]
-symbol = "?present_paced_419a50@NativeWindowFrameScheduleView@th20@@QAEXXZ"
+functions = ["th20::WindowState::present_paced"]
+symbol = "?present_paced@WindowState@th20@@QAEXXZ"
 target_address = 0x00419A50
 size = 385
 relocations = [
-  { offset = 0xD, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
-  { offset = 0x1D, type = "DIR32", symbol = "?native_window_frame_pacing_enabled_5c4f89@th20@@3EA", target = 0x005C4F89 },
+  { offset = 0xD, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x1D, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x44, type = "DIR32", symbol = "?native_scheduler_one_56c468@th20@@3NB", target = 0x0056C468 },
   { offset = 0x4C, type = "DIR32", symbol = "?native_scheduler_sixty_56c470@th20@@3NB", target = 0x0056C470 },
   { offset = 0x70, type = "DIR32", symbol = "?native_window_pacing_minimum_56cd50@th20@@3NB", target = 0x0056CD50 },
@@ -31474,24 +31474,24 @@ relocations = [
   { offset = 0xA0, type = "DIR32", symbol = "?native_scheduler_thousand_56cd88@th20@@3NB", target = 0x0056CD88 },
   { offset = 0xA8, type = "DIR32", symbol = "?native_window_pacing_bias_56cd80@th20@@3NB", target = 0x0056CD80 },
   { offset = 0xBF, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x0056C16C },
-  { offset = 0xC8, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
-  { offset = 0xD9, type = "REL32", symbol = "?update_scene_419760@NativeWindowFrameScheduleView@th20@@QAEXXZ", target = 0x00419760 },
-  { offset = 0xDF, type = "DIR32", symbol = "?native_window_present_graphics_5c4d40@th20@@3UNativeWindowPresentGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0xE4, type = "REL32", symbol = "?device_412730@NativeWindowPresentGraphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
-  { offset = 0x10A, type = "DIR32", symbol = "?native_window_present_graphics_5c4d40@th20@@3UNativeWindowPresentGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x10F, type = "REL32", symbol = "?frame_recover_4dd840@NativeWindowPresentGraphics@th20@@QAEXXZ", target = 0x004DD840 },
+  { offset = 0xC8, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0xD9, type = "REL32", symbol = "?prepare_present@WindowState@th20@@QAEXXZ", target = 0x00419760 },
+  { offset = 0xDF, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0xE4, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
+  { offset = 0x10A, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x10F, type = "REL32", symbol = "?release_surface_targets@Graphics@th20@@QAEXXZ", target = 0x004DD840 },
   { offset = 0x115, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x11A, type = "REL32", symbol = "?frame_lost_41dbe0@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x0041DBE0 },
-  { offset = 0x11F, type = "DIR32", symbol = "?native_window_present_graphics_5c4d40@th20@@3UNativeWindowPresentGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x124, type = "REL32", symbol = "?device_412730@NativeWindowPresentGraphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
-  { offset = 0x137, type = "DIR32", symbol = "?native_window_d3d_parameters_5c4e24@th20@@3U_D3DPRESENT_PARAMETERS_@@A", target = 0x005C4E24 },
+  { offset = 0x11F, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x124, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
+  { offset = 0x137, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x144, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x149, type = "REL32", symbol = "?frame_restored_41d9f0@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x0041D9F0 },
-  { offset = 0x14E, type = "DIR32", symbol = "?native_window_present_graphics_5c4d40@th20@@3UNativeWindowPresentGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x153, type = "REL32", symbol = "?frame_complete_4dbd70@NativeWindowPresentGraphics@th20@@QAEXXZ", target = 0x004DBD70 },
+  { offset = 0x14E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x153, type = "REL32", symbol = "?create_surface_targets@Graphics@th20@@QAEXXZ", target = 0x004DBD70 },
   { offset = 0x158, type = "REL32", symbol = "?window_frame_initialize_41a2c0@th20@@YAXXZ", target = 0x0041A2C0 },
-  { offset = 0x15E, type = "DIR32", symbol = "?native_window_present_status_5c586c@th20@@3HA", target = 0x005C586C },
-  { offset = 0x16A, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x15E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x16A, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
   { offset = 0x178, type = "REL32", symbol = "?window_frame_clock_dispatch_4193c0@th20@@YAXXZ", target = 0x004193C0 },
 ]
 
@@ -31500,12 +31500,12 @@ relocations = [
 source = "src/WindowSnapshotScene574.cpp"
 object = "build/gpt61-player-state-canonical/WindowSnapshotScene574.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeWindowFrameScheduleView::update_scene_419760"]
-symbol = "?update_scene_419760@NativeWindowFrameScheduleView@th20@@QAEXXZ"
+functions = ["th20::WindowState::prepare_present"]
+symbol = "?prepare_present@WindowState@th20@@QAEXXZ"
 target_address = 0x00419760
 size = 574
 relocations = [
-  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?update_scene_419760@NativeWindowFrameScheduleView@th20@@QAEXXZ", target = 0x00567F76 },
+  { offset = 0x6, type = "DIR32", symbol = "__ehhandler$?prepare_present@WindowState@th20@@QAEXXZ", target = 0x00567F76 },
   { offset = 0x18, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
   { offset = 0x33, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x38, type = "REL32", symbol = "?prepare_frame_41bfc0@NativeWindowCaptureRenderer@th20@@QAEXXZ", target = 0x0041BFC0 },
@@ -31544,8 +31544,8 @@ relocations = [
 source = "src/WindowFrameControllerBoss433.cpp"
 object = "build/core1136-canonical/WindowFrameControllerBoss433.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeWindowFrameScheduleView::frame_controller_step_419c20"]
-symbol = "?frame_controller_step_419c20@NativeWindowFrameScheduleView@th20@@QAEHXZ"
+functions = ["th20::WindowState::run_frame_scheduled"]
+symbol = "?run_frame_scheduled@WindowState@th20@@QAEHXZ"
 target_address = 0x00419C20
 size = 433
 relocations = [
@@ -31555,19 +31555,19 @@ relocations = [
   { offset = 0x58, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x5D, type = "REL32", symbol = "?flush_draws@AnimationPoolOwner@th20@@QAEXXZ", target = 0x004455C0 },
   { offset = 0x64, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x69, type = "REL32", symbol = "?setup_view_41dce0@NativeTickGraphicsView@th20@@QAEXH@Z", target = 0x0041DCE0 },
+  { offset = 0x69, type = "REL32", symbol = "?set_clip_41dce0@NativeGraphicsModeAction@th20@@QAEXH@Z", target = 0x0041DCE0 },
   { offset = 0x6F, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
   { offset = 0x74, type = "REL32", symbol = "?update@FunctionChainController@th20@@QAEHXZ", target = 0x00412810 },
   { offset = 0x82, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x87, type = "REL32", symbol = "?bail_out_4d9e30@Graphics@th20@@QAEXXZ", target = 0x004D9E30 },
   { offset = 0x9E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0xA3, type = "REL32", symbol = "?bail_out_4d9e30@Graphics@th20@@QAEXXZ", target = 0x004D9E30 },
-  { offset = 0xC2, type = "DIR32", symbol = "?native_frame_skip_5c4f84@th20@@3EA", target = 0x005C4F84 },
+  { offset = 0xC2, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0xD9, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0xDE, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
   { offset = 0xF8, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0xFD, type = "REL32", symbol = "?reset_staging_buffers_445a40@NativeAnimationPoolStagingView@th20@@QAEXXZ", target = 0x00445A40 },
-  { offset = 0x103, type = "DIR32", symbol = "?native_render_alpha_5c5af8@th20@@3IA", target = 0x005C5AF8 },
+  { offset = 0x103, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x10C, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x111, type = "REL32", symbol = "?graphics_disable_fog@th20@@YIHPAUGraphics@1@@Z", target = 0x004DDA60 },
   { offset = 0x117, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
@@ -31578,10 +31578,10 @@ relocations = [
   { offset = 0x131, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
   { offset = 0x152, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x157, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
-  { offset = 0x17A, type = "REL32", symbol = "?schedule_frame_4193e0@NativeWindowFrameScheduleView@th20@@QAEXXZ", target = 0x004193E0 },
-  { offset = 0x183, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
-  { offset = 0x19E, type = "DIR32", symbol = "?native_frame_elapsed_5c5b18@th20@@3NA", target = 0x005C5B18 },
-  { offset = 0x1A6, type = "REL32", symbol = "?frame_leave_412540@NativeWindowFrameScheduleView@th20@@QAEHXZ", target = 0x00412540 },
+  { offset = 0x17A, type = "REL32", symbol = "?present_scheduled@WindowState@th20@@QAEXXZ", target = 0x004193E0 },
+  { offset = 0x183, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x19E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x1A6, type = "REL32", symbol = "?end_frame@WindowState@th20@@QAEHXZ", target = 0x00412540 },
 ]
 
 # CORE/RECON-1137: 583B/138 original Window synchronized no-wait controller.
@@ -31589,12 +31589,12 @@ relocations = [
 source = "src/WindowFrameNoWaitBoss583.cpp"
 object = "build/core1137-canonical/WindowFrameNoWaitBoss583.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeWindowFrameScheduleView::frame_controller_no_wait_419de0"]
-symbol = "?frame_controller_no_wait_419de0@NativeWindowFrameScheduleView@th20@@QAEHXZ"
+functions = ["th20::WindowState::run_frame_fixed_step"]
+symbol = "?run_frame_fixed_step@WindowState@th20@@QAEHXZ"
 target_address = 0x00419DE0
 size = 583
 relocations = [
-  { offset = 0xD, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0xD, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
   { offset = 0x78, type = "DIR32", symbol = "?native_frame_thousand_56cd88@th20@@3NB", target = 0x0056CD88 },
   { offset = 0x80, type = "DIR32", symbol = "?native_frame_sleep_threshold_56cd70@th20@@3NB", target = 0x0056CD70 },
   { offset = 0x8A, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x0056C16C },
@@ -31603,19 +31603,19 @@ relocations = [
   { offset = 0xED, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0xF2, type = "REL32", symbol = "?flush_draws@AnimationPoolOwner@th20@@QAEXXZ", target = 0x004455C0 },
   { offset = 0xF9, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0xFE, type = "REL32", symbol = "?setup_view_41dce0@NativeTickGraphicsView@th20@@QAEXH@Z", target = 0x0041DCE0 },
+  { offset = 0xFE, type = "REL32", symbol = "?set_clip_41dce0@NativeGraphicsModeAction@th20@@QAEXH@Z", target = 0x0041DCE0 },
   { offset = 0x104, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
   { offset = 0x109, type = "REL32", symbol = "?update@FunctionChainController@th20@@QAEHXZ", target = 0x00412810 },
   { offset = 0x117, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x11C, type = "REL32", symbol = "?bail_out_4d9e30@Graphics@th20@@QAEXXZ", target = 0x004D9E30 },
   { offset = 0x133, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x138, type = "REL32", symbol = "?bail_out_4d9e30@Graphics@th20@@QAEXXZ", target = 0x004D9E30 },
-  { offset = 0x158, type = "DIR32", symbol = "?native_frame_skip_5c4f84@th20@@3EA", target = 0x005C4F84 },
+  { offset = 0x158, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x16F, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x174, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
   { offset = 0x18E, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x193, type = "REL32", symbol = "?reset_staging_buffers_445a40@NativeAnimationPoolStagingView@th20@@QAEXXZ", target = 0x00445A40 },
-  { offset = 0x199, type = "DIR32", symbol = "?native_render_alpha_5c5af8@th20@@3IA", target = 0x005C5AF8 },
+  { offset = 0x199, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x1A2, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x1A7, type = "REL32", symbol = "?graphics_disable_fog@th20@@YIHPAUGraphics@1@@Z", target = 0x004DDA60 },
   { offset = 0x1AD, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
@@ -31626,10 +31626,10 @@ relocations = [
   { offset = 0x1C7, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
   { offset = 0x1E8, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x1ED, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
-  { offset = 0x210, type = "REL32", symbol = "?present_no_wait_4199a0@NativeWindowFrameScheduleView@th20@@QAEXXZ", target = 0x004199A0 },
-  { offset = 0x219, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
-  { offset = 0x234, type = "DIR32", symbol = "?native_frame_elapsed_5c5b18@th20@@3NA", target = 0x005C5B18 },
-  { offset = 0x23C, type = "REL32", symbol = "?frame_leave_412540@NativeWindowFrameScheduleView@th20@@QAEHXZ", target = 0x00412540 },
+  { offset = 0x210, type = "REL32", symbol = "?present_immediately@WindowState@th20@@QAEXXZ", target = 0x004199A0 },
+  { offset = 0x219, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x234, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x23C, type = "REL32", symbol = "?end_frame@WindowState@th20@@QAEHXZ", target = 0x00412540 },
 ]
 
 # CORE/RECON-1138: full original 370B paced Window frame controller.
@@ -31637,27 +31637,27 @@ relocations = [
 source = "src/WindowFramePacedBoss370.cpp"
 object = "build/core1138-canonical/WindowFramePacedBoss370.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeWindowFrameScheduleView::frame_controller_paced_41a030"]
-symbol = "?frame_controller_paced_41a030@NativeWindowFrameScheduleView@th20@@QAEHXZ"
+functions = ["th20::WindowState::run_frame_vsync"]
+symbol = "?run_frame_vsync@WindowState@th20@@QAEHXZ"
 target_address = 0x0041A030
 size = 370
 relocations = [
   { offset = 0x18, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x1D, type = "REL32", symbol = "?flush_draws@AnimationPoolOwner@th20@@QAEXXZ", target = 0x004455C0 },
   { offset = 0x24, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x29, type = "REL32", symbol = "?setup_view_41dce0@NativeTickGraphicsView@th20@@QAEXH@Z", target = 0x0041DCE0 },
+  { offset = 0x29, type = "REL32", symbol = "?set_clip_41dce0@NativeGraphicsModeAction@th20@@QAEXH@Z", target = 0x0041DCE0 },
   { offset = 0x2F, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
   { offset = 0x34, type = "REL32", symbol = "?update@FunctionChainController@th20@@QAEHXZ", target = 0x00412810 },
   { offset = 0x42, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x47, type = "REL32", symbol = "?bail_out_4d9e30@Graphics@th20@@QAEXXZ", target = 0x004D9E30 },
   { offset = 0x5E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x63, type = "REL32", symbol = "?bail_out_4d9e30@Graphics@th20@@QAEXXZ", target = 0x004D9E30 },
-  { offset = 0x83, type = "DIR32", symbol = "?native_frame_skip_5c4f84@th20@@3EA", target = 0x005C4F84 },
+  { offset = 0x83, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x9A, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x9F, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
   { offset = 0xB9, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0xBE, type = "REL32", symbol = "?reset_staging_buffers_445a40@NativeAnimationPoolStagingView@th20@@QAEXXZ", target = 0x00445A40 },
-  { offset = 0xC4, type = "DIR32", symbol = "?native_render_alpha_5c5af8@th20@@3IA", target = 0x005C5AF8 },
+  { offset = 0xC4, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0xCD, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0xD2, type = "REL32", symbol = "?graphics_disable_fog@th20@@YIHPAUGraphics@1@@Z", target = 0x004DDA60 },
   { offset = 0xD8, type = "DIR32", symbol = "?process_chain@th20@@3PAVFunctionChainController@1@A", target = 0x005B66D8 },
@@ -31668,10 +31668,10 @@ relocations = [
   { offset = 0xF2, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
   { offset = 0x113, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x118, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
-  { offset = 0x13B, type = "REL32", symbol = "?present_paced_419a50@NativeWindowFrameScheduleView@th20@@QAEXXZ", target = 0x00419A50 },
-  { offset = 0x144, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
-  { offset = 0x15F, type = "DIR32", symbol = "?native_frame_elapsed_5c5b18@th20@@3NA", target = 0x005C5B18 },
-  { offset = 0x167, type = "REL32", symbol = "?frame_leave_412540@NativeWindowFrameScheduleView@th20@@QAEHXZ", target = 0x00412540 },
+  { offset = 0x13B, type = "REL32", symbol = "?present_paced@WindowState@th20@@QAEXXZ", target = 0x00419A50 },
+  { offset = 0x144, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x15F, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x167, type = "REL32", symbol = "?end_frame@WindowState@th20@@QAEHXZ", target = 0x00412540 },
 ]
 
 # CORE/RECON-1139: complete original 284B graphics viewport clip mode.
@@ -31787,63 +31787,63 @@ relocations = [
 source = "src/WindowFrameSchedulerBoss884.cpp"
 object = "build/core1144-canonical/WindowFrameSchedulerBoss884.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeWindowFrameScheduleView::schedule_frame_4193e0"]
-symbol = "?schedule_frame_4193e0@NativeWindowFrameScheduleView@th20@@QAEXXZ"
+functions = ["th20::WindowState::present_scheduled"]
+symbol = "?present_scheduled@WindowState@th20@@QAEXXZ"
 target_address = 0x004193E0
 size = 884
 relocations = [
   { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
-  { offset = 0x18, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x18, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
   { offset = 0x29, type = "DIR32", symbol = "?native_scheduler_one_56c468@th20@@3NB", target = 0x0056C468 },
   { offset = 0x31, type = "DIR32", symbol = "?native_scheduler_sixty_56c470@th20@@3NB", target = 0x0056C470 },
   { offset = 0x4F, type = "DIR32", symbol = "?native_scheduler_thousand_56cd88@th20@@3NB", target = 0x0056CD88 },
   { offset = 0x57, type = "DIR32", symbol = "?native_scheduler_bias_56cd78@th20@@3NB", target = 0x0056CD78 },
-  { offset = 0x6C, type = "REL32", symbol = "?active_repeat_41ca50@NativeWindowFrameScheduleView@th20@@QAEPAURepeatCounter@WindowState@2@XZ", target = 0x0041CA50 },
-  { offset = 0x9A, type = "REL32", symbol = "?active_repeat_41ca50@NativeWindowFrameScheduleView@th20@@QAEPAURepeatCounter@WindowState@2@XZ", target = 0x0041CA50 },
-  { offset = 0xAA, type = "REL32", symbol = "?active_repeat_41ca50@NativeWindowFrameScheduleView@th20@@QAEPAURepeatCounter@WindowState@2@XZ", target = 0x0041CA50 },
-  { offset = 0xB9, type = "REL32", symbol = "?active_repeat_41ca50@NativeWindowFrameScheduleView@th20@@QAEPAURepeatCounter@WindowState@2@XZ", target = 0x0041CA50 },
-  { offset = 0xCA, type = "REL32", symbol = "?active_repeat_41ca50@NativeWindowFrameScheduleView@th20@@QAEPAURepeatCounter@WindowState@2@XZ", target = 0x0041CA50 },
-  { offset = 0xE5, type = "REL32", symbol = "?active_repeat_41ca50@NativeWindowFrameScheduleView@th20@@QAEPAURepeatCounter@WindowState@2@XZ", target = 0x0041CA50 },
-  { offset = 0xF3, type = "REL32", symbol = "?active_repeat_41ca50@NativeWindowFrameScheduleView@th20@@QAEPAURepeatCounter@WindowState@2@XZ", target = 0x0041CA50 },
-  { offset = 0xFD, type = "REL32", symbol = "?active_repeat_41ca50@NativeWindowFrameScheduleView@th20@@QAEPAURepeatCounter@WindowState@2@XZ", target = 0x0041CA50 },
-  { offset = 0x10C, type = "REL32", symbol = "?active_repeat_41ca50@NativeWindowFrameScheduleView@th20@@QAEPAURepeatCounter@WindowState@2@XZ", target = 0x0041CA50 },
-  { offset = 0x127, type = "REL32", symbol = "?active_repeat_41ca50@NativeWindowFrameScheduleView@th20@@QAEPAURepeatCounter@WindowState@2@XZ", target = 0x0041CA50 },
-  { offset = 0x15E, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x6C, type = "REL32", symbol = "?active_present_sleep@WindowState@th20@@QAEPAUPresentSleep@12@XZ", target = 0x0041CA50 },
+  { offset = 0x9A, type = "REL32", symbol = "?active_present_sleep@WindowState@th20@@QAEPAUPresentSleep@12@XZ", target = 0x0041CA50 },
+  { offset = 0xAA, type = "REL32", symbol = "?active_present_sleep@WindowState@th20@@QAEPAUPresentSleep@12@XZ", target = 0x0041CA50 },
+  { offset = 0xB9, type = "REL32", symbol = "?active_present_sleep@WindowState@th20@@QAEPAUPresentSleep@12@XZ", target = 0x0041CA50 },
+  { offset = 0xCA, type = "REL32", symbol = "?active_present_sleep@WindowState@th20@@QAEPAUPresentSleep@12@XZ", target = 0x0041CA50 },
+  { offset = 0xE5, type = "REL32", symbol = "?active_present_sleep@WindowState@th20@@QAEPAUPresentSleep@12@XZ", target = 0x0041CA50 },
+  { offset = 0xF3, type = "REL32", symbol = "?active_present_sleep@WindowState@th20@@QAEPAUPresentSleep@12@XZ", target = 0x0041CA50 },
+  { offset = 0xFD, type = "REL32", symbol = "?active_present_sleep@WindowState@th20@@QAEPAUPresentSleep@12@XZ", target = 0x0041CA50 },
+  { offset = 0x10C, type = "REL32", symbol = "?active_present_sleep@WindowState@th20@@QAEPAUPresentSleep@12@XZ", target = 0x0041CA50 },
+  { offset = 0x127, type = "REL32", symbol = "?active_present_sleep@WindowState@th20@@QAEPAUPresentSleep@12@XZ", target = 0x0041CA50 },
+  { offset = 0x15E, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
   { offset = 0x19B, type = "DIR32", symbol = "?native_scheduler_refresh_56cd60@th20@@3NB", target = 0x0056CD60 },
-  { offset = 0x1AA, type = "DIR32", symbol = "?native_frame_graphics_5c4d40@th20@@3UNativeFrameGraphicsView@1@A", target = 0x005C4D40 },
+  { offset = 0x1AA, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x1AF, type = "REL32", symbol = "?canvas_width_415800@NativeGlyphCanvasView@th20@@QBEHXZ", target = 0x00415800 },
-  { offset = 0x1C6, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x1C6, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
   { offset = 0x1E1, type = "DIR32", symbol = "?native_scheduler_poll_56cd58@th20@@3NB", target = 0x0056CD58 },
   { offset = 0x1EF, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x0056C16C },
-  { offset = 0x20D, type = "DIR32", symbol = "?native_frame_graphics_5c4d40@th20@@3UNativeFrameGraphicsView@1@A", target = 0x005C4D40 },
-  { offset = 0x212, type = "REL32", symbol = "?device_412730@NativeFrameGraphicsView@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
-  { offset = 0x247, type = "REL32", symbol = "?active_repeat_41ca50@NativeWindowFrameScheduleView@th20@@QAEPAURepeatCounter@WindowState@2@XZ", target = 0x0041CA50 },
-  { offset = 0x255, type = "REL32", symbol = "?active_repeat_41ca50@NativeWindowFrameScheduleView@th20@@QAEPAURepeatCounter@WindowState@2@XZ", target = 0x0041CA50 },
-  { offset = 0x270, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
-  { offset = 0x281, type = "REL32", symbol = "?update_scene_419760@NativeWindowFrameScheduleView@th20@@QAEXXZ", target = 0x00419760 },
-  { offset = 0x287, type = "DIR32", symbol = "?native_frame_graphics_5c4d40@th20@@3UNativeFrameGraphicsView@1@A", target = 0x005C4D40 },
-  { offset = 0x28C, type = "REL32", symbol = "?device_412730@NativeFrameGraphicsView@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
-  { offset = 0x2B2, type = "DIR32", symbol = "?native_frame_graphics_5c4d40@th20@@3UNativeFrameGraphicsView@1@A", target = 0x005C4D40 },
-  { offset = 0x2B7, type = "REL32", symbol = "?frame_recover_4dd840@NativeFrameGraphicsView@th20@@QAEXXZ", target = 0x004DD840 },
+  { offset = 0x20D, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x212, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
+  { offset = 0x247, type = "REL32", symbol = "?active_present_sleep@WindowState@th20@@QAEPAUPresentSleep@12@XZ", target = 0x0041CA50 },
+  { offset = 0x255, type = "REL32", symbol = "?active_present_sleep@WindowState@th20@@QAEPAUPresentSleep@12@XZ", target = 0x0041CA50 },
+  { offset = 0x270, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x281, type = "REL32", symbol = "?prepare_present@WindowState@th20@@QAEXXZ", target = 0x00419760 },
+  { offset = 0x287, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x28C, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
+  { offset = 0x2B2, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x2B7, type = "REL32", symbol = "?release_surface_targets@Graphics@th20@@QAEXXZ", target = 0x004DD840 },
   { offset = 0x2BD, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x2C2, type = "REL32", symbol = "?frame_lost_41dbe0@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x0041DBE0 },
-  { offset = 0x2C8, type = "DIR32", symbol = "?native_frame_graphics_5c4d40@th20@@3UNativeFrameGraphicsView@1@A", target = 0x005C4D40 },
-  { offset = 0x2CD, type = "REL32", symbol = "?device_412730@NativeFrameGraphicsView@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
-  { offset = 0x2E0, type = "DIR32", symbol = "?native_frame_present_5c4e24@th20@@3U_D3DPRESENT_PARAMETERS_@@A", target = 0x005C4E24 },
+  { offset = 0x2C8, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x2CD, type = "REL32", symbol = "?get_device@Graphics@th20@@QAEPAUIDirect3DDevice9@@XZ", target = 0x00412730 },
+  { offset = 0x2E0, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x2F1, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x2F6, type = "REL32", symbol = "?frame_restored_41d9f0@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x0041D9F0 },
-  { offset = 0x2FB, type = "DIR32", symbol = "?native_frame_graphics_5c4d40@th20@@3UNativeFrameGraphicsView@1@A", target = 0x005C4D40 },
-  { offset = 0x300, type = "REL32", symbol = "?frame_complete_4dbd70@NativeFrameGraphicsView@th20@@QAEXXZ", target = 0x004DBD70 },
+  { offset = 0x2FB, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
+  { offset = 0x300, type = "REL32", symbol = "?create_surface_targets@Graphics@th20@@QAEXXZ", target = 0x004DBD70 },
   { offset = 0x305, type = "REL32", symbol = "?window_frame_initialize_41a2c0@th20@@YAXXZ", target = 0x0041A2C0 },
-  { offset = 0x30B, type = "DIR32", symbol = "?native_frame_status_5c586c@th20@@3HA", target = 0x005C586C },
+  { offset = 0x30B, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x314, type = "REL32", symbol = "?window_frame_clock_dispatch_4193c0@th20@@YAXXZ", target = 0x004193C0 },
-  { offset = 0x31C, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
-  { offset = 0x327, type = "REL32", symbol = "?active_repeat_41ca50@NativeWindowFrameScheduleView@th20@@QAEPAURepeatCounter@WindowState@2@XZ", target = 0x0041CA50 },
+  { offset = 0x31C, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x327, type = "REL32", symbol = "?active_present_sleep@WindowState@th20@@QAEPAUPresentSleep@12@XZ", target = 0x0041CA50 },
   { offset = 0x335, type = "DIR32", symbol = "__imp__timeBeginPeriod@4", target = 0x0056C2D8 },
-  { offset = 0x33D, type = "REL32", symbol = "?active_repeat_41ca50@NativeWindowFrameScheduleView@th20@@QAEPAURepeatCounter@WindowState@2@XZ", target = 0x0041CA50 },
+  { offset = 0x33D, type = "REL32", symbol = "?active_present_sleep@WindowState@th20@@QAEPAUPresentSleep@12@XZ", target = 0x0041CA50 },
   { offset = 0x347, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x0056C16C },
   { offset = 0x34F, type = "DIR32", symbol = "__imp__timeEndPeriod@4", target = 0x0056C2DC },
-  { offset = 0x358, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x358, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
   { offset = 0x36C, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
 
@@ -31852,8 +31852,8 @@ relocations = [
 source = "src/GraphicsReleaseD3DResources136.cpp"
 object = "build/core1145-canonical/GraphicsReleaseD3DResources136.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeFrameGraphicsView::frame_recover_4dd840"]
-symbol = "?frame_recover_4dd840@NativeFrameGraphicsView@th20@@QAEXXZ"
+functions = ["th20::Graphics::release_surface_targets"]
+symbol = "?release_surface_targets@Graphics@th20@@QAEXXZ"
 target_address = 0x004DD840
 size = 136
 relocations = [
@@ -36561,10 +36561,10 @@ relocations = [
   { offset = 0xB9, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0xC0, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0xCB, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x11B, type = "REL32", symbol = "?reset@RepeatCounter@WindowState@th20@@QAEXH@Z", target = 0x0041CC90 },
-  { offset = 0x13A, type = "REL32", symbol = "?reset@RepeatCounter@WindowState@th20@@QAEXH@Z", target = 0x0041CC90 },
-  { offset = 0x158, type = "REL32", symbol = "?reset@RepeatCounter@WindowState@th20@@QAEXH@Z", target = 0x0041CC90 },
-  { offset = 0x177, type = "REL32", symbol = "?reset@RepeatCounter@WindowState@th20@@QAEXH@Z", target = 0x0041CC90 },
+  { offset = 0x11B, type = "REL32", symbol = "?reset@PresentSleep@WindowState@th20@@QAEXH@Z", target = 0x0041CC90 },
+  { offset = 0x13A, type = "REL32", symbol = "?reset@PresentSleep@WindowState@th20@@QAEXH@Z", target = 0x0041CC90 },
+  { offset = 0x158, type = "REL32", symbol = "?reset@PresentSleep@WindowState@th20@@QAEXH@Z", target = 0x0041CC90 },
+  { offset = 0x177, type = "REL32", symbol = "?reset@PresentSleep@WindowState@th20@@QAEXH@Z", target = 0x0041CC90 },
   { offset = 0x18E, type = "REL32", symbol = "?compute_layout@WindowState@th20@@QAEXH@Z", target = 0x0041E050 },
   { offset = 0x194, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x199, type = "REL32", symbol = "?windowed@Graphics@th20@@QBEHXZ", target = 0x00415800 },
@@ -38401,8 +38401,8 @@ relocations = []
 source = "src/GraphicsPasses.cpp"
 object = "build/claude-canonical/GraphicsPasses.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
-functions = ["th20::Graphics::create_surface_targets_4dbd70"]
-symbol = "?create_surface_targets_4dbd70@Graphics@th20@@QAEXXZ"
+functions = ["th20::Graphics::create_surface_targets"]
+symbol = "?create_surface_targets@Graphics@th20@@QAEXXZ"
 target_address = 0x004DBD70
 size = 891
 relocations = [
@@ -43692,9 +43692,9 @@ relocations = [
   { offset = 0xE02, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0xE07, type = "REL32", symbol = "?preload_stage_music@Graphics@th20@@QAEHHPBD@Z", target = 0x004D9A70 },
   { offset = 0xE19, type = "DIR32", symbol = "?native_frame_device_5c4a00@th20@@3PAVFPSInf@@A", target = 0x005C4A00 },
-  { offset = 0xE1E, type = "REL32", symbol = "?set_time_30@FPSInf@@QAENN@Z", target = 0x004BDCB0 },
+  { offset = 0xE1E, type = "REL32", symbol = "?set_expected_frame_total@FPSInf@@QAENN@Z", target = 0x004BDCB0 },
   { offset = 0xE31, type = "DIR32", symbol = "?native_frame_device_5c4a00@th20@@3PAVFPSInf@@A", target = 0x005C4A00 },
-  { offset = 0xE36, type = "REL32", symbol = "?set_time_28@FPSInf@@QAENN@Z", target = 0x004BE200 },
+  { offset = 0xE36, type = "REL32", symbol = "?set_presented_frame_total@FPSInf@@QAENN@Z", target = 0x004BE200 },
   { offset = 0xE45, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
   { offset = 0xE4D, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0xE52, type = "REL32", symbol = "??ANativeSoundCommandArrayView@th20@@QAEAAUSoundCommand@1@I@Z", target = 0x004260D0 },
@@ -56431,7 +56431,7 @@ relocations = [
   { offset = 0x156, type = "REL32", symbol = "_memset", target = 0x00544760 },
   { offset = 0x16E, type = "REL32", symbol = "_memset", target = 0x00544760 },
   { offset = 0x1AA, type = "REL32", symbol = "??0Bits@WindowFlags@th20@@QAE@XZ", target = 0x00418DD0 },
-  { offset = 0x2BB, type = "DIR32", symbol = "??0RepeatCounter@WindowState@th20@@QAE@XZ", target = 0x00414090 },
+  { offset = 0x2BB, type = "DIR32", symbol = "??0PresentSleep@WindowState@th20@@QAE@XZ", target = 0x00414090 },
   { offset = 0x2CE, type = "REL32", symbol = "??_H@YGXPAXIIP6EPAX0@Z@Z", target = 0x0040BC20 },
 ]
 
@@ -58241,7 +58241,7 @@ relocations = [
   { offset = 0x9, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameController@1@A", target = 0x005BA828 },
   { offset = 0xE, type = "REL32", symbol = "?restart@GameController@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x17, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
-  { offset = 0x1C, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x1C, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
 ]
 
 [units.reimu_bomb_orb_ctor]
@@ -60681,8 +60681,8 @@ symbol = "?pause@CSound@th20@@QAEJXZ"
 target_address = 0x0045ACF0
 size = 210
 relocations = [
-  { offset = 0x85, type = "DIR32", symbol = "?native_card_window_time_5b6758@th20@@3UNativeCardWindowTimeView@1@A", target = 0x005B6758 },
-  { offset = 0x8A, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x85, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x8A, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
   { offset = 0x9B, type = "REL32", symbol = "?file_position@WaveReader@th20@@QAEKXZ", target = 0x0045BCC0 },
   { offset = 0xC7, type = "REL32", symbol = "?close_file@WaveReader@th20@@QAEJXZ", target = 0x00459A30 },
 ]
@@ -60718,8 +60718,8 @@ relocations = [
   { offset = 0x76, type = "REL32", symbol = "?fill_buffer@CSound@th20@@QAEJPAUIDirectSoundBuffer@@HK@Z", target = 0x0045A240 },
   { offset = 0x8F, type = "REL32", symbol = "?reset_positions@CSound@th20@@QAEJXZ", target = 0x0045B410 },
   { offset = 0xB8, type = "REL32", symbol = "?set_volume@CSound@th20@@QAEJH@Z", target = 0x0045B9B0 },
-  { offset = 0xE3, type = "DIR32", symbol = "?native_card_window_time_5b6758@th20@@3UNativeCardWindowTimeView@1@A", target = 0x005B6758 },
-  { offset = 0xE8, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0xE3, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0xE8, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
   { offset = 0x135, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
 
@@ -60792,8 +60792,8 @@ symbol = "?elapsed_seconds@StreamingSound@th20@@QAENXZ"
 target_address = 0x0045BD10
 size = 409
 relocations = [
-  { offset = 0xA, type = "DIR32", symbol = "?native_card_window_time_5b6758@th20@@3UNativeCardWindowTimeView@1@A", target = 0x005B6758 },
-  { offset = 0xF, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0xA, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0xF, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
   { offset = 0x6C, type = "DIR32", symbol = "__xmm@41f00000000000000000000000000000", target = 0x0056CDD0 },
   { offset = 0x74, type = "DIR32", symbol = "__real@4020000000000000", target = 0x0056EC08 },
   { offset = 0x117, type = "DIR32", symbol = "__xmm@41f00000000000000000000000000000", target = 0x0056CDD0 },
@@ -60895,8 +60895,8 @@ relocations = [
   { offset = 0x40, type = "REL32", symbol = "?saved_position@WaveReader@th20@@QBEKXZ", target = 0x0045BCF0 },
   { offset = 0x4E, type = "REL32", symbol = "?get_format@WaveReader@th20@@QBEPAUTrackFormat@2@XZ", target = 0x00426370 },
   { offset = 0x61, type = "REL32", symbol = "?reopen@CSound@th20@@QAEJPAUTrackFormat@2@K@Z", target = 0x0045AF10 },
-  { offset = 0x84, type = "DIR32", symbol = "?native_card_window_time_5b6758@th20@@3UNativeCardWindowTimeView@1@A", target = 0x005B6758 },
-  { offset = 0x89, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x84, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x89, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
 ]
 
 [units.sound_update_duck_in]
@@ -61807,14 +61807,14 @@ relocations = [
   { offset = 0x205, type = "DIR32", symbol = "__imp__SetCursor@4", target = 0x0056C26C },
   { offset = 0x211, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x216, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
-  { offset = 0x21B, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x21B, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
   { offset = 0x221, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x229, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x231, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x239, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x241, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x246, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
-  { offset = 0x24B, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x24B, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
   { offset = 0x251, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x259, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x261, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
@@ -61837,13 +61837,13 @@ relocations = [
   { offset = 0x35F, type = "REL32", symbol = "?needs_device_reset@WindowState@th20@@QBEIXZ", target = 0x0041D080 },
   { offset = 0x36E, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x37B, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
-  { offset = 0x380, type = "REL32", symbol = "?frame_controller_step_419c20@NativeWindowFrameScheduleView@th20@@QAEHXZ", target = 0x00419C20 },
+  { offset = 0x380, type = "REL32", symbol = "?run_frame_scheduled@WindowState@th20@@QAEHXZ", target = 0x00419C20 },
   { offset = 0x39C, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x3A6, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x3AF, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
-  { offset = 0x3B4, type = "REL32", symbol = "?frame_controller_paced_41a030@NativeWindowFrameScheduleView@th20@@QAEHXZ", target = 0x0041A030 },
+  { offset = 0x3B4, type = "REL32", symbol = "?run_frame_vsync@WindowState@th20@@QAEHXZ", target = 0x0041A030 },
   { offset = 0x3CF, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
-  { offset = 0x3D4, type = "REL32", symbol = "?frame_controller_no_wait_419de0@NativeWindowFrameScheduleView@th20@@QAEHXZ", target = 0x00419DE0 },
+  { offset = 0x3D4, type = "REL32", symbol = "?run_frame_fixed_step@WindowState@th20@@QAEHXZ", target = 0x00419DE0 },
   { offset = 0x3ED, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x3F5, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x411, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
@@ -61866,7 +61866,7 @@ relocations = [
   { offset = 0x498, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x49D, type = "REL32", symbol = "?compute_layout@WindowState@th20@@QAEXH@Z", target = 0x0041E050 },
   { offset = 0x4A3, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x4A8, type = "REL32", symbol = "?frame_recover_4dd840@NativeFrameGraphicsView@th20@@QAEXXZ", target = 0x004DD840 },
+  { offset = 0x4A8, type = "REL32", symbol = "?release_surface_targets@Graphics@th20@@QAEXXZ", target = 0x004DD840 },
   { offset = 0x4AE, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAUAnimationPoolOwner@1@A", target = 0x005C0028 },
   { offset = 0x4B3, type = "REL32", symbol = "?frame_lost_41dbe0@NativeAnimationResetHooks@th20@@QAEXXZ", target = 0x0041DBE0 },
   { offset = 0x4BB, type = "REL32", symbol = "?configure_graphics_device@th20@@YAHH@Z", target = 0x0041C730 },
@@ -61929,7 +61929,7 @@ relocations = [
   { offset = 0x6FE, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x705, type = "DIR32", symbol = "__imp__GetWindowRect@8", target = 0x0056C260 },
   { offset = 0x70A, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x70F, type = "REL32", symbol = "?create_surface_targets_4dbd70@Graphics@th20@@QAEXXZ", target = 0x004DBD70 },
+  { offset = 0x70F, type = "REL32", symbol = "?create_surface_targets@Graphics@th20@@QAEXXZ", target = 0x004DBD70 },
   { offset = 0x716, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x71B, type = "REL32", symbol = "?set_device_reset@WindowState@th20@@QAEXI@Z", target = 0x0041DE00 },
   { offset = 0x726, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
@@ -62495,7 +62495,7 @@ target_address = 0x004D80F0
 size = 110
 relocations = [
   { offset = 0x15, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x1A, type = "REL32", symbol = "?create_surface_targets_4dbd70@Graphics@th20@@QAEXXZ", target = 0x004DBD70 },
+  { offset = 0x1A, type = "REL32", symbol = "?create_surface_targets@Graphics@th20@@QAEXXZ", target = 0x004DBD70 },
   { offset = 0x20, type = "DIR32", symbol = "?native_loading_flag_5b8858@th20@@3IA", target = 0x005B8858 },
   { offset = 0x2A, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x32, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
@@ -73741,7 +73741,7 @@ relocations = [
   { offset = 0x30, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x35, type = "REL32", symbol = "?field_b0c_value@Graphics@th20@@QBEHXZ", target = 0x004AC0C0 },
   { offset = 0x43, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
-  { offset = 0x48, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0x48, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
   { offset = 0x6D, type = "DIR32", symbol = "__real@0000000000000000", target = 0x0056CD50 },
   { offset = 0x75, type = "DIR32", symbol = "?progress_save_manager_5c6108@th20@@3PAVProgressSaveManager@1@A", target = 0x005C6108 },
   { offset = 0x7A, type = "REL32", symbol = "?metadata@ProgressSaveManager@th20@@QAEAAUProgressMetadata@2@XZ", target = 0x004640E0 },
@@ -73754,7 +73754,7 @@ relocations = [
   { offset = 0xB9, type = "REL32", symbol = "__dtoul3_legacy", target = 0x00542D20 },
   { offset = 0xC3, type = "REL32", symbol = "?add_play_time@ProgressProfile@th20@@QAEX_K@Z", target = 0x004BCEF0 },
   { offset = 0xC9, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
-  { offset = 0xCE, type = "REL32", symbol = "?current_seconds_41cb10@NativeCardWindowTimeView@th20@@QAENXZ", target = 0x0041CB10 },
+  { offset = 0xCE, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
 ]
 
 [units.progress_profile_add_play_time]
@@ -81571,8 +81571,8 @@ relocations = [
 source = "src/FPSInf.cpp"
 object = "build/gptweb-fps-task/FPSInf.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["FPSInf::set_time_30"]
-symbol = "?set_time_30@FPSInf@@QAENN@Z"
+functions = ["FPSInf::set_expected_frame_total"]
+symbol = "?set_expected_frame_total@FPSInf@@QAENN@Z"
 target_address = 0x004BDCB0
 size = 29
 relocations = [
@@ -81582,8 +81582,8 @@ relocations = [
 source = "src/FPSInf.cpp"
 object = "build/gptweb-fps-task/FPSInf.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["FPSInf::set_time_28"]
-symbol = "?set_time_28@FPSInf@@QAENN@Z"
+functions = ["FPSInf::set_presented_frame_total"]
+symbol = "?set_presented_frame_total@FPSInf@@QAENN@Z"
 target_address = 0x004BE200
 size = 29
 relocations = [

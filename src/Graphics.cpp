@@ -24,10 +24,10 @@ Graphics::Graphics() noexcept
       surface_sprite_3(nullptr), surface_sprite_4(nullptr), field_1c0(0),
       current_viewport(nullptr), field_b04(0), field_b08(-2), field_b0c(-2), field_b10(-2),
       field_b14(0), field_b18(0), field_b1c(0), field_b20(0), field_b24(0), field_b28(0),
-      reset_countdown(0), field_b30(0), disable_vsync(0), graphics_ready(0), render_counter(0),
+      device_reset_status(0), field_b30(0), disable_vsync(0), graphics_ready(0), render_counter(0),
       surface_animation(nullptr), field_b44(0), startup_seed(0), field_b50(0),
       snapshot_pixels(nullptr), snapshot_pitch(0), snapshot_path{},
-      field_db4(0), render_value(0), field_dbc(0), dynamic_buffer(nullptr),
+      field_db4(0), fog_enable_state(0), field_dbc(0), dynamic_buffer(nullptr),
       startup_scene(nullptr), field_dcc(0), field_dd0(0), field_dd4(0),
       update_duration(0), clear_color(0) {}
 graphics_api::Device* Graphics::get_device() { return device; }

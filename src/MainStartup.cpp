@@ -1,8 +1,6 @@
 #include "Graphics.hpp"
 #include "GraphicsPasses.hpp"
 #include "WindowState.hpp"
-#include "NativeWindowFrameScheduleView.hpp"
-#include "NativeCardClockViews.hpp"
 #include "NativeGlyphFontResources.hpp"
 #include "AnimationRendererStorage.hpp"
 #include "FunctionChainController.hpp"
@@ -29,10 +27,6 @@ std::int32_t initialize_direct3d();
 std::int32_t configure_graphics_device(std::int32_t);
 void window_frame_initialize_41a2c0();
 std::int32_t shutdown_graphics_4dd490(Graphics*);
-
-struct NativeFrameGraphicsView {
-    void frame_recover_4dd840();
-};
 
 // These specializations own the complete native renderer, not the borrowed view.
 extern template AnimationRendererStorage* DiagnosticAllocator::allocate_object<AnimationRendererStorage>(const char*);
@@ -98,10 +92,10 @@ restart:
         SetCursor(nullptr);
     }
     window_state.clock_offset = 0;
-    window_state.next_update_time = reinterpret_cast<NativeCardWindowTimeView&>(window_state).current_seconds_41cb10();
+    window_state.next_update_time = window_state.current_seconds();
     window_state.current_time = window_state.next_update_time;
     window_state.previous_time = window_state.current_time;
-    window_state.current_draw_time = reinterpret_cast<NativeCardWindowTimeView&>(window_state).current_seconds_41cb10();
+    window_state.current_draw_time = window_state.current_seconds();
     window_state.previous_draw_time = window_state.current_draw_time;
     bring_window_to_foreground(window_state.window);
     status = register_graphics_chain();
@@ -129,16 +123,16 @@ restart:
                 if (window_state.needs_device_reset())
                     goto reset_device;
                 if (window_state.flags.bits.unlimited) {
-                    status = reinterpret_cast<NativeWindowFrameScheduleView&>(window_state).frame_controller_step_419c20();
+                    status = window_state.run_frame_scheduled();
                     if (status)
                         goto retire;
                 } else if (process_graphics.presentation.PresentationInterval == D3DPRESENT_INTERVAL_ONE &&
                            !process_graphics.configuration.frame_skip) {
-                    status = reinterpret_cast<NativeWindowFrameScheduleView&>(window_state).frame_controller_paced_41a030();
+                    status = window_state.run_frame_vsync();
                     if (status)
                         goto retire;
                 } else {
-                    status = reinterpret_cast<NativeWindowFrameScheduleView&>(window_state).frame_controller_no_wait_419de0();
+                    status = window_state.run_frame_fixed_step();
                     if (status)
                         goto retire;
                 }
@@ -161,13 +155,13 @@ restart:
                     }
                     window_state.compute_layout(0);
                 }
-                reinterpret_cast<NativeFrameGraphicsView&>(process_graphics).frame_recover_4dd840();
+                process_graphics.release_surface_targets();
                 current_animation_pool->frame_lost_41dbe0();
                 if (configure_graphics_device(1))
                     goto retire;
                 window_frame_initialize_41a2c0();
                 current_animation_pool->frame_restored_41d9f0();
-                process_graphics.reset_countdown = 3;
+                process_graphics.device_reset_status = 3;
                 process_graphics.flags.bit3 = 1;
                 if (window_state.needs_device_reset()) {
                     process_graphics.apply_render_offset();
@@ -204,7 +198,7 @@ restart:
                     }
                 }
                 GetWindowRect(window_state.window, &process_graphics.window_rectangle);
-                process_graphics.create_surface_targets_4dbd70();
+                process_graphics.create_surface_targets();
                 window_state.set_device_reset(0);
             }
         }

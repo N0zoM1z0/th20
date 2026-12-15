@@ -45,3 +45,83 @@ Layout: `offsetof(SoundInf, ...)` assertions for all four members.
 Oracles: `SoundInf.hpp` include closure, 94 objects, 359/359 units exact. The
 game relinks with 18 instead of 22 member views. `verify-game-pi.py` result
 unchanged. The game starts and enters gameplay headless.
+
+### WindowState frame loop — 2026-12-15
+
+Question: which object owns the frame runners, present variants, the
+seconds clock and the per-frame Graphics state that the sources reached
+through `NativeWindowFrameScheduleView`, `NativeCardWindowTimeView`, two
+Graphics view types and nine member-view globals?
+
+Observed:
+- Every runner and present function is a thiscall on `window_state`
+  (0x005B6758). WinMain picks the runner:
+  - 0x00419C20 when `flags.unlimited` is set;
+  - 0x0041A030 when the device presents every vertical blank and
+    `frame_skip` is zero;
+  - 0x00419DE0 otherwise.
+- Each runner updates the function chain and draws every
+  (`frame_skip`+1)th frame.
+- 0x004193E0 computes a sleep budget, polls the raster status for vertical
+  blank, presents, resets the device on loss, then sleeps the adaptive
+  amount. 0x004199A0 presents at once. 0x00419A50 sleeps to 1/60 s when
+  `presentation_mode` is 1.
+- The +0x2104 array holds four 12-byte entries. +0x2100 selects one; it is
+  0 by default, 1 on the title screen and 2 from the fifth gameplay frame.
+  Construction resets them with caps of 15, 12, 12 and 8.
+- Each entry follows the frame's sleep budget down at once. After 15
+  frames with spare time it climbs by 1 ms, up to the cap.
+- The former member views are `Graphics` members:
+  - 0x5C4F84 is `configuration.frame_skip` (7 readers);
+  - 0x5C4F89 is `configuration.presentation_mode`;
+  - 0x5C4E24 is `presentation` (the `Reset` argument);
+  - 0x5C5B18 is `update_duration`;
+  - 0x5C5AF8 is the `fog_enable_state` cache: `graphics_enable_fog` and
+    `graphics_disable_fog` compare it, and each drawn frame stores 0xFF
+    to it;
+  - 0x5C586C is written 2 after a successful Reset and 3 when WinMain
+    recreates the device. Ghidra shows four writes and no read.
+- 0x00412540 is a zero-returning body, called at the end of each runner
+  and shared by other zero-returning members.
+- `FPSInf::sample_frame_rate` (0x004ABD50) reached its fields through
+  `this+0x18` casts. They are `FPSInf` members at the same offsets.
+  `replay_slowdown` reports `100 - presented/expected * 100`; the expected
+  total grows by 60 per unpaused second, and the presented total by the
+  measured rate, or 60 when the rate is above the minimum.
+
+Names:
+- `run_frame_scheduled`, `run_frame_vsync`, `run_frame_fixed_step`,
+  `present_scheduled`, `present_immediately`, `present_paced`,
+  `prepare_present` and `current_seconds` are behavioral.
+- `end_frame` is structural only.
+- `RepeatCounter{first, second, elapsed}` becomes
+  `PresentSleep{maximum_ms, current_ms, stable_frames}`, `input_latch`
+  becomes `present_sleep_profile`, and `repeat` becomes `present_sleep`.
+- Graphics: `reset_countdown` becomes `device_reset_status` (writes only),
+  `render_value` becomes `fog_enable_state`, and
+  `create_surface_targets_4dbd70` becomes `create_surface_targets`. The
+  view method 0x004DD840 becomes `Graphics::release_surface_targets`.
+- FPSInf: `time_28`/`time_30` become
+  `presented_frame_total`/`expected_frame_total`. `frame_seconds_4abd50`
+  becomes `sample_frame_rate`, and `frame_pipeline_4ac0e0` becomes
+  `capture_wall_clock`.
+- Kept: `slow_frame_count` (incremented when the rate is above the maximum,
+  so the name may be inverted), the scheduler constants and the
+  `NativeGlyphCanvasView` cast in `present_scheduled`.
+
+Source shape: `&present_sleep[present_sleep_profile]` and direct `FPSInf`
+members emit the same bytes as the former byte-offset casts.
+`current_seconds` still addresses `window_state` absolutely, as the
+original does. `scripts/rename-symbols.py` carried the symbol renames
+through the manifest and ledgers, including `__ehhandler$` names; the nine
+data views became `process_graphics` relocations.
+
+Layout: assertions for `present_sleep_profile`, `present_sleep`,
+`presentation`, `device_reset_status`, `fog_enable_state`, the two
+Configuration bytes and the FPSInf totals.
+
+Oracles: include closure of `WindowState.hpp`, `Graphics.hpp`,
+`NativeCardClockViews.hpp`, `NativeWindowFrameClockView.hpp` and the removed
+`NativeWindowFrameScheduleView.hpp`. That is 188 objects, all exact after
+two missing includes were fixed. Relink: member views 18 to 9, aliases 158
+to 148. `verify-game-pi.py` unchanged. A headless run reaches gameplay.

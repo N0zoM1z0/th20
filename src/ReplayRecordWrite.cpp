@@ -27,7 +27,7 @@ void ReplayUserBlock::initialize() { magic = 0x52455355; }
 using namespace th20;
 
 float FPSInf::replay_slowdown() {
-    return 100.0f - static_cast<float>(time_28 / time_30) * 100.0f;
+    return 100.0f - static_cast<float>(presented_frame_total / expected_frame_total) * 100.0f;
 }
 
 

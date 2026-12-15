@@ -6,6 +6,7 @@
 #include "Card.hpp"
 #include "Session.hpp"
 #include "GameController.hpp"
+#include "WindowState.hpp"
 #include "NativeCardClockViews.hpp"
 #include <cmath>
 #include <cstdint>
@@ -16,12 +17,12 @@ extern GameController* current_game_controller;
 void NativeCardClockView::process_clock_4872d0() {
     if ((reinterpret_cast<Card*>(this)->spell_flags.bits & 1u) != 0) {
         if (((reinterpret_cast<Card*>(this)->spell_flags.bits>>6)&1u)==0) {
-            reinterpret_cast<Card*>(this)->start_time=native_card_window_time_5b6758.current_seconds_41cb10();
+            reinterpret_cast<Card*>(this)->start_time=window_state.current_seconds();
             reinterpret_cast<Card*>(this)->spell_flags.bits|=0x40u;
         }
     } else if (((reinterpret_cast<Card*>(this)->spell_flags.bits>>6)&1u)!=0) {
         reinterpret_cast<Card*>(this)->last_frames=reinterpret_cast<Card*>(this)->frames;
-        reinterpret_cast<Card*>(this)->elapsed=native_card_window_time_5b6758.current_seconds_41cb10()-reinterpret_cast<Card*>(this)->start_time;
+        reinterpret_cast<Card*>(this)->elapsed=window_state.current_seconds()-reinterpret_cast<Card*>(this)->start_time;
         const double fraction=std::fmod(reinterpret_cast<Card*>(this)->elapsed,native_card_tick_seconds_56fe60);
         reinterpret_cast<Card*>(this)->elapsed-=fraction;
         if(fraction >= native_card_tick_seconds_56fe60/native_card_double_two_56fe68)
