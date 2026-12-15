@@ -34,7 +34,7 @@ std::int32_t Session::select_ending() {
     return field_2b8;
 }
 
-std::int32_t ProgressSaveManager::ending_seen(std::uint32_t index) {
+std::int32_t ScoreInf::ending_seen(std::uint32_t index) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
     verify_metadata();
     return metadata().ending_seen.at(index);

@@ -20,7 +20,7 @@ std::int32_t ascii_draw_layer2_callback(void*);
 std::int32_t ascii_draw_layer3_callback(void*);
 std::int32_t ascii_draw_layer4_callback(void*);
 
-extern template void DiagnosticAllocator::release_referenced_object<TextJob>(TextJob* const&);
+extern template void DiagnosticAllocator::release_referenced_object<JapaneseStrInf>(JapaneseStrInf* const&);
 
 AsciiInf::~AsciiInf() {
     ecl_diagnostic_hint("shutdown AsciiInf\n");

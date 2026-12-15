@@ -14,64 +14,64 @@
 #include "ItemRewardPopupQueue.hpp"
 
 namespace th20 {
-// Context owns these objects through TaskInfo's virtual destruction protocol.
+// Context owns these objects through TaskInf's virtual destruction protocol.
 void Context::release_player() {
     if (object_04) {
-        process_allocator->release_object<TaskInfo>(static_cast<Player*>(object_04));
+        process_allocator->release_object<TaskInf>(static_cast<Player*>(object_04));
         object_04 = nullptr;
     }
 }
 void Context::release_reward_popup_queue() {
     if (object_1c) {
-        process_allocator->release_object<TaskInfo>(static_cast<ItemRewardPopupQueue*>(object_1c));
+        process_allocator->release_object<TaskInf>(static_cast<SmallScoreInf*>(object_1c));
         object_1c = nullptr;
     }
 }
 void Context::release_bullet_controller() {
     if (primary_owner) {
-        process_allocator->release_object<TaskInfo>(primary_owner);
+        process_allocator->release_object<TaskInf>(primary_owner);
         primary_owner = nullptr;
     }
 }
 void Context::release_card() {
     if (card_owner) {
-        process_allocator->release_object<TaskInfo>(card_owner);
+        process_allocator->release_object<TaskInf>(card_owner);
         card_owner = nullptr;
     }
 }
 void Context::release_effects() {
     if (object_20) {
-        process_allocator->release_object<TaskInfo>(object_20);
+        process_allocator->release_object<TaskInf>(object_20);
         object_20 = nullptr;
     }
 }
 void Context::release_enemy_controller() {
     if (enemies) {
-        process_allocator->release_object<TaskInfo>(enemies);
+        process_allocator->release_object<TaskInf>(enemies);
         enemies = nullptr;
     }
 }
 void Context::release_hit_controller() {
     if (hits) {
-        process_allocator->release_object<TaskInfo>(hits);
+        process_allocator->release_object<TaskInf>(hits);
         hits = nullptr;
     }
 }
 void Context::release_item_controller() {
     if (object_0c) {
-        process_allocator->release_object<TaskInfo>(object_0c);
+        process_allocator->release_object<TaskInf>(object_0c);
         object_0c = nullptr;
     }
 }
 void Context::release_laser_controller() {
     if (object_14) {
-        process_allocator->release_object<TaskInfo>(object_14);
+        process_allocator->release_object<TaskInf>(object_14);
         object_14 = nullptr;
     }
 }
 void Context::release_weapon_stone_info() {
     if (overlay_owner) {
-        process_allocator->release_object<TaskInfo>(overlay_owner);
+        process_allocator->release_object<TaskInf>(overlay_owner);
         overlay_owner = nullptr;
     }
 }

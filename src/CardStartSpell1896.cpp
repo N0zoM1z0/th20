@@ -1,4 +1,4 @@
-// Complete native Card start at 0x00487C30: 1,896B, 62 calls and 26
+// Complete native CardInf start at 0x00487C30: 1,896B, 62 calls and 26
 // HIGHLOW fields. Preserve the temporary capture/zero-position lifetimes,
 // live script-table reads and their indexed three-word descriptors.
 #include "Card.hpp"
@@ -39,7 +39,7 @@ namespace th20 {
 // The temporary view below does not assert ownership or a larger class ABI.
 
 // Each native descriptor is three indexed int32 words: file id, script,
-// then the group published to Card flag 9.
+// then the group published to CardInf flag 9.
 using NativeCardScriptEntry = std::int32_t[3];
 static_assert(sizeof(NativeCardScriptEntry)==0xC);
 
@@ -47,7 +47,7 @@ static_assert(sizeof(NativeCardScriptEntry)==0xC);
 // its seven actual uses; no artificial cached table snapshot.
 #define CARD_SCRIPT_ENTRY(stage,option) (*reinterpret_cast<const NativeCardScriptEntry*>(reinterpret_cast<const std::uint8_t*>(current_stage_definition)+0x64+(stage)*0x34+(option)*0xC))
 
-void Card::start_spell(std::int32_t index, const char* spell_name,
+void CardInf::start_spell(std::int32_t index, const char* spell_name,
                        std::int32_t duration_frames, std::int32_t group) {
     age = 0;
     spell_index = index;
@@ -93,7 +93,7 @@ void Card::start_spell(std::int32_t index, const char* spell_name,
         nullptr,1,-1,nullptr);
 
     // The original PMR display name outlives its captured text payload,
-    // the queue submission and the subsequent Card effect/script spawns.
+    // the queue submission and the subsequent CardInf effect/script spawns.
     // Its destructor is the penultimate native E8 at +0x746. The capture
     // is a temporary consumed by std::function; it is destroyed immediately
     // after enqueue, before sound and effect operations.
@@ -104,12 +104,12 @@ void Card::start_spell(std::int32_t index, const char* spell_name,
     process_sound.request_effect(0x21,0);
 
     // The effect animation and its initial position are bound to the actual
-    // Card context, not an invented globally-owned renderer structure.
+    // CardInf context, not an invented globally-owned renderer structure.
     effect_handle=context->effect_info()->animation_file(0)->spawn("effect",6,-1,nullptr);
     if (context->enemy_controller()->selected(0)!=nullptr) position=context->enemy_controller()->selected(0)->position_ref();
     else {
         // List assignment constructs the native zero temporary, then copies
-        // its three words from temporary storage into Card::position.
+        // its three words from temporary storage into CardInf::position.
         position = {0.0f,0.0f,0.0f};
     }
     effect_handle.set_position(position);

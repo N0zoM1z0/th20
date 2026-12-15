@@ -22,7 +22,7 @@ int TH20_YELLOW_STONE_OWNER::update_phase() {
             (player_record(0)->clamped_field_50() * static_cast<std::int32_t>(timer_14)) /
             weapon_phase_duration());
         for (std::int32_t index=0;index<player_record(0)->available_option_count();++index) {
-            Vector3 position=player(0)->option(index)->previous_position_ref();
+            FVector position=player(0)->option(index)->previous_position_ref();
             if (TH20_YELLOW_STONE_ANIMATIONS[index]==0) {
                 EffectParameters parameters;
                 parameters.vector_00=player(0)->position_ref();
@@ -31,7 +31,7 @@ int TH20_YELLOW_STONE_OWNER::update_phase() {
                 TH20_YELLOW_STONE_ANIMATIONS[index].set_scale(32.0f,1.0f);
             }
             TH20_YELLOW_STONE_ANIMATIONS[index].set_position_forward(position);
-            auto predicate=[this](Vector3& hit_position) {
+            auto predicate=[this](FVector& hit_position) {
                 player(0)->shot_controller()->fire_at_position(stone_id*20+15,0,0,hit_position);
                 return 1;
             };

@@ -4,7 +4,7 @@
 
 namespace th20 {
 void polar2(Vector2& destination, float direction, float length);
-void __fastcall set_animation_flag_byte_01_zero(Animation* animation);
+void __fastcall set_animation_flag_byte_01_zero(SprtInf* animation);
 
 void ShortLine3Segment::initialize(float direction, float step, float length, PackedColor color) {
     const float decay = length / 30.0f;

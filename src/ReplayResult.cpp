@@ -38,7 +38,7 @@ void FrontInf::clear_replay_front_panels() {
     (*animations_88.slot(1))->clear_flag0_recursively();
 }
 
-void Dialogue::clear_replay_dialogue_handles() {
+void MsgInf::clear_replay_dialogue_handles() {
     for (std::int32_t i = 0; i < 4; ++i) {
         portraits[i].clear_flag0_recursively();
         portrait_overlays[i].clear_flag0_recursively();
@@ -82,9 +82,9 @@ void PauseInf::open_replay_result() {
 
 namespace th20 {
 
-std::uint32_t AnimationFile::file_index() { return id; }
+std::uint32_t SprtGroupInf::file_index() { return id; }
 
-std::uint32_t Animation::sprite_texture_index() {
+std::uint32_t SprtInf::sprite_texture_index() {
     return animation_file()->sprite(base.field_20)->texture_index;
 }
 

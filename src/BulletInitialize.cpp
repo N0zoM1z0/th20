@@ -14,14 +14,14 @@ template __declspec(noinline) std::default_sentinel_t&& std::move<std::default_s
 namespace th20 {
 std::int32_t __cdecl bullet_update_callback(void* owner) {
     if (current_game_controller && current_game_controller->update_suppressed()) return 1;
-    ++static_cast<BulletController*>(owner)->age;
-    return static_cast<BulletController*>(owner)->rebuild_active_bullets();
+    ++static_cast<BulletInf*>(owner)->age;
+    return static_cast<BulletInf*>(owner)->rebuild_active_bullets();
 }
 std::int32_t __cdecl bullet_draw_callback(void* owner) {
     if (current_game_controller && current_game_controller->draw_suppressed()) return 1;
-    return static_cast<BulletController*>(owner)->draw_groups();
+    return static_cast<BulletInf*>(owner)->draw_groups();
 }
-std::int32_t BulletController::initialize(std::int32_t index) {
+std::int32_t BulletInf::initialize(std::int32_t index) {
     if (!(file = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->find_or_load_file_44eb30(7, "bullet.anm"))) {
         // Original CP932 message: missing or damaged enemy bullet data.
         report_log_message(&diagnostic_log, "\x93\x47\x92\x65\x83\x66\x81\x5b\x83\x5e\x82\xaa\x8c\xa9\x82\xc2\x82\xa9\x82\xe8\x82\xdc\x82\xb9\x82\xf1\x81\x42\x83\x66\x81\x5b\x83\x5e\x82\xaa\x89\xf3\x82\xea\x82\xc4\x82\xa2\x82\xdc\x82\xb7\r\n");

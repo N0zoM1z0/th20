@@ -29,8 +29,8 @@ extern float native_font_outline_scale_5ae120;
 // Native original 73B allocator-body owner now has its own canonical
 // template instantiation; this large nonexact producer borrows that exact
 // executable head instead of a provisional wrapper with the same target.
-extern template NativeGlyphCanvasStorage* DiagnosticAllocator::allocate_object<
-    NativeGlyphCanvasStorage>(const char*);
+extern template AflDIB* DiagnosticAllocator::allocate_object<
+    AflDIB>(const char*);
 
 
 // The native 542B canvas alpha processor and 2,245B outline compositor
@@ -47,7 +47,7 @@ NativeTextDrawResult8 __cdecl native_text_core_415830(
     HFONT selected_font=native_glyph_fonts_5b66f0[font];
     float outline_radius=2.0f;
     std::int32_t baseline=2;
-    auto* canvas=process_allocator->allocate_object<NativeGlyphCanvasStorage>(
+    auto* canvas=process_allocator->allocate_object<AflDIB>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\grpfont.cpp:920 AflDIB");
     // Original physical switch is directly indexed by font 0..21 (22
     // pointer entries). Distinct 1/2/3, 4/5, 14/15, 16/17 and 20/21

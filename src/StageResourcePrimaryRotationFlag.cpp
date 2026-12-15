@@ -2,7 +2,7 @@
 
 namespace th20 {
 
-void StageResourceOwner::set_primary_rotation_flag(std::uint32_t value) {
+void BackGroundInf::set_primary_rotation_flag(std::uint32_t value) {
     state_flags.primary_rotation = value;
 }
 

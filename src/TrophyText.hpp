@@ -5,18 +5,18 @@
 
 namespace th20::trophy_text {
 
-struct Message {
+struct TrophyMsgInf {
     std::int32_t id;
     std::uint8_t title[256];
     std::uint8_t description[2][3][256];
 
-    Message() noexcept;
+    TrophyMsgInf() noexcept;
     void reset();
 };
 
-static_assert(sizeof(Message) == 0x704);
-static_assert(offsetof(Message, title) == 4);
-static_assert(offsetof(Message, description) == 0x104);
+static_assert(sizeof(TrophyMsgInf) == 0x704);
+static_assert(offsetof(TrophyMsgInf, title) == 4);
+static_assert(offsetof(TrophyMsgInf, description) == 0x104);
 
 // Each call overwrites this shared result. The decoder is not reentrant.
 extern char decoded_text[256];
@@ -25,7 +25,7 @@ extern char decoded_text[256];
 const char* decode(const std::uint8_t* input);
 
 // Loaded trophy messages, indexed by trophy ID; an entry whose id differs is unused.
-extern Message* messages;
+extern TrophyMsgInf* messages;
 // Decoded trophy title, or nullptr for an unused ID.
 const char* title(std::int32_t id);
 // Decoded description ROW for the locked (0) or unlocked (1) text, or nullptr.

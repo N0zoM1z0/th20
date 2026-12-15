@@ -13,5 +13,5 @@ using namespace th20;
 std::int32_t EnemyInf::targeting_disabled() { return state.targeting_disabled(); }
 
 namespace th20 {
-Timer& PlayerShot::timer_ref() { return timer_1c; }
+Timer& ShotInf::timer_ref() { return timer_1c; }
 }

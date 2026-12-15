@@ -17,12 +17,12 @@
 
 namespace th20 {
 namespace {
-using LinkPredicate = std::function<bool(IntrusiveLink<Animation>&)>;
+using LinkPredicate = std::function<bool(IntrusiveLink<SprtInf>&)>;
 // Only the +0/+0x18 lists and 0x48 slot stride are observed here. The
 // trailing third list-shaped slot remains a layout hypothesis rather than
 // a claim about its native use or original source-level type name.
-struct AnimationLookupList : IntrusiveList<Animation> {
-    IntrusiveLink<Animation>* find_if(LinkPredicate predicate);
+struct AnimationLookupList : IntrusiveList<SprtInf> {
+    IntrusiveLink<SprtInf>* find_if(LinkPredicate predicate);
 };
 struct AnimationLookupGroup {
     AnimationLookupList first;
@@ -34,13 +34,13 @@ static_assert(sizeof(AnimationLookupList) == 0x18);
 static_assert(sizeof(AnimationLookupGroup) == 0x48);
 static_assert(sizeof(PooledAnimation) == 0x600);
 static_assert(offsetof(PooledAnimation, active) == 0x5f8);
-static_assert(offsetof(Animation, handle) == 0x4c0);
+static_assert(offsetof(SprtInf, handle) == 0x4c0);
 #endif
 }
 
-static IntrusiveLink<Animation>* __fastcall find_link_with_predicate(
-    IntrusiveLink<Animation>* first, LinkPredicate predicate) {
-    IntrusiveLink<Animation>* current = first;
+static IntrusiveLink<SprtInf>* __fastcall find_link_with_predicate(
+    IntrusiveLink<SprtInf>* first, LinkPredicate predicate) {
+    IntrusiveLink<SprtInf>* current = first;
     while (current != nullptr) {
         if (predicate(*current)) return current;
         current = current->next_value();
@@ -51,10 +51,10 @@ static IntrusiveLink<Animation>* __fastcall find_link_with_predicate(
 // The native 159-byte ECX/40-byte-by-value predicate loop is a separate
 // original game method from the 154-byte list entry wrapper. Both operate on
 // the real intrusive link representation, without a fabricated owner object.
-IntrusiveLink<Animation>* AnimationLookupList::find_if(LinkPredicate predicate) {
-    IntrusiveLink<Animation>* result;
+IntrusiveLink<SprtInf>* AnimationLookupList::find_if(LinkPredicate predicate) {
+    IntrusiveLink<SprtInf>* result;
     if (head.next_value()) {
-        IntrusiveLink<Animation>* first = head.next_value();
+        IntrusiveLink<SprtInf>* first = head.next_value();
         result = find_link_with_predicate(first, predicate);
     } else {
         result = nullptr;
@@ -62,12 +62,12 @@ IntrusiveLink<Animation>* AnimationLookupList::find_if(LinkPredicate predicate) 
     return result;
 }
 
-Animation* AnimationPoolOwner::resolve_handle(std::uint32_t raw_id) {
+SprtInf* AnimationPoolOwner::resolve_handle(std::uint32_t raw_id) {
     // The immutable original argument is a 4-byte SprtID, while previously
     // accepted callers use the compatible 4-byte uint32_t ABI. Each direct
     // type view refers to the existing by-value stack argument (not a copy).
     // No pointer, ownership or game state is changed by this local view.
-    IntrusiveLink<Animation>* selected;
+    IntrusiveLink<SprtInf>* selected;
     if (reinterpret_cast<SprtID&>(raw_id) == 0) return nullptr;
     if ((reinterpret_cast<SprtID&>(raw_id) & 0xffffu) == 0xffffu) {
         // Special IDs (low word FFFF) search the two observed live-link
@@ -76,13 +76,13 @@ Animation* AnimationPoolOwner::resolve_handle(std::uint32_t raw_id) {
         for (std::int32_t index = 0; index < 1; ++index) {
             auto& groups = *reinterpret_cast<std::array<AnimationLookupGroup, 1>*>(
                 reinterpret_cast<unsigned char*>(this) + 0x6c8);
-            if ((selected = groups[index].first.find_if([raw_id](IntrusiveLink<Animation>& node) {
+            if ((selected = groups[index].first.find_if([raw_id](IntrusiveLink<SprtInf>& node) {
                 return reinterpret_cast<const SprtID&>(node.node_value()->handle) ==
                        reinterpret_cast<const SprtID&>(raw_id);
             }))) return selected->node_value();
             auto& second_groups = *reinterpret_cast<std::array<AnimationLookupGroup, 1>*>(
                 reinterpret_cast<unsigned char*>(this) + 0x6c8);
-            if ((selected = second_groups[index].second.find_if([raw_id](IntrusiveLink<Animation>& node) {
+            if ((selected = second_groups[index].second.find_if([raw_id](IntrusiveLink<SprtInf>& node) {
                 return reinterpret_cast<const SprtID&>(node.node_value()->handle) ==
                        reinterpret_cast<const SprtID&>(raw_id);
             }))) return selected->node_value();

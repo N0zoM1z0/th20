@@ -4,7 +4,7 @@ void GREEN_SECOND_OWNER::reset() {
     timer_14 = 0;
     field_10 = 1;
     timer_24 = 0;
-    center = Vector3();
+    center = FVector();
     radius = 0.0f;
     radius_curve.stop();
     phase_animation = 0;
@@ -25,7 +25,7 @@ void GREEN_SECOND_OWNER::start_phase() {
     { radius_curve.begin(20, 4, 16.0f, 96.0f); }
     {
         reinterpret_cast<NativeBombEffectHandleView*>(&phase_animation)->bind_owner_450850(this);
-        phase_animation.set_entry_callback_forward_44f100([](Animation* animation) {
+        phase_animation.set_entry_callback_forward_44f100([](SprtInf* animation) {
             auto* owner = static_cast<GREEN_SECOND_OWNER*>(animation->user_data);
             owner->radius = owner->radius_curve.sample();
             owner->center.y -= green_phase_travel / static_cast<float>(weapon_phase_duration());
@@ -55,4 +55,4 @@ int GREEN_SECOND_OWNER::update_phase() {
     return 0;
 }
 
-const Vector3* GREEN_SECOND_OWNER::phase_position() { return &center; }
+const FVector* GREEN_SECOND_OWNER::phase_position() { return &center; }

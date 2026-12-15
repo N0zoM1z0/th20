@@ -1,5 +1,5 @@
 #include "TextJob.hpp"
 
 namespace th20 {
-TextJob::TextJob() noexcept {}
+JapaneseStrInf::JapaneseStrInf() noexcept {}
 } // namespace th20

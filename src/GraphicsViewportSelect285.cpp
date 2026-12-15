@@ -7,9 +7,9 @@
 #include <cstring>
 
 namespace th20 {
-void normalize_vector3_45cf10(Vector3& output, const Vector3& input);
+void normalize_vector3_45cf10(FVector& output, const FVector& input);
 
-void cross_vector3(Vector3& output, const Vector3& left, const Vector3& right) {
+void cross_vector3(FVector& output, const FVector& left, const FVector& right) {
     output.x = left.y * right.z - left.z * right.y;
     output.y = left.z * right.x - left.x * right.z;
     output.z = left.x * right.y - left.y * right.x;
@@ -19,9 +19,9 @@ void NativeGraphicsModeAction::recompute_view_4d9f60(ViewportState* state) {
     if (current_animation_pool)
         current_animation_pool->flush_draws();
 
-    const Vector3 direction = state->vector_24;
-    const Vector3 eye = state->vector_3c + state->vector_00;
-    const Vector3 target = direction + eye;
+    const FVector direction = state->vector_24;
+    const FVector eye = state->vector_3c + state->vector_00;
+    const FVector target = direction + eye;
     D3DXMatrixLookAtLH(reinterpret_cast<D3DXMATRIX*>(&state->view),
                        reinterpret_cast<const D3DXVECTOR3*>(&eye),
                        reinterpret_cast<const D3DXVECTOR3*>(&target),

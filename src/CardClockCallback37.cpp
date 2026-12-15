@@ -1,4 +1,4 @@
-// Original 37B/15-i386 C callback: look up real Card 0 twice and
+// Original 37B/15-i386 C callback: look up real CardInf 0 twice and
 // invoke the independent native 645B clock settlement Boss if present.
 // Not an alias to generic compiler or STL code.
 #include "Card.hpp"

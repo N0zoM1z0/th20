@@ -15,10 +15,10 @@ extern const float native_two;
 
 using namespace th20;
 
-std::int32_t PlayerInf::collision_rectangle(const Vector3& bullet_position,
+std::int32_t PlayerInf::collision_rectangle(const FVector& bullet_position,
                                          const Vector2& extents, std::int32_t mode) {
     Vector2 minimum, maximum;
-    Vector3 player_minimum, player_maximum;
+    FVector player_minimum, player_maximum;
 
     if (focused_mode()) {
         player_minimum = position_ref() - collision_bounds.focus_extent;

@@ -1,8 +1,8 @@
-// Original 336B Renderer-owned AnimationFile ANM group parser.
+// Original 336B Renderer-owned SprtGroupInf ANM group parser.
 // The native entry result store is distinct from the resource length,
 // which is written by the successful reader.
-// The outer 1022B game AnimationFile loader calls this method on the
-// actual Renderer process global, passing its AnimationFile separately.
+// The outer 1022B game SprtGroupInf loader calls this method on the
+// actual Renderer process global, passing its SprtGroupInf separately.
 #include "NativeAnimationFileLoadView.hpp"
 #include "GameResourceIo.hpp"
 #include "AnimationFile.hpp"

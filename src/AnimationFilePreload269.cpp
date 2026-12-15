@@ -1,5 +1,5 @@
 // Original native 269B game Renderer ANM file preload and registration.
-// One real owner: the live Renderer, with 42 indexed AnimationFile slots.
+// One real owner: the live Renderer, with 42 indexed SprtGroupInf slots.
 // The full original C++/EH byte matching is independently verified.
 #include "AnimationRendererStorage.hpp"
 #include "NativeRendererAnmFindOrLoadView.hpp"
@@ -23,7 +23,7 @@ NativeAnimationFileLoadView* NativeRendererAnmPreloadView::preload_anm_44ed40(
     NativeAnimationFileLoadView* result;
     {
         std::lock_guard<std::recursive_mutex> guard(process_locks.slot(0x11));
-        AnimationFile* file=process_allocator->allocate_object<AnimationFile>(
+        SprtGroupInf* file=process_allocator->allocate_object<SprtGroupInf>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\sprtlib.cpp:950 SprtGroupInf");
         auto& files=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files;
         files.at(index)=file;
@@ -31,7 +31,7 @@ NativeAnimationFileLoadView* NativeRendererAnmPreloadView::preload_anm_44ed40(
         result->id=index;
     }
     if (result->load_resource_44a700(filename)!=0) {
-        process_allocator->release_object(static_cast<AnimationFile*>(result));
+        process_allocator->release_object(static_cast<SprtGroupInf*>(result));
         result=nullptr;
         return nullptr;
     }

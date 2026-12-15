@@ -7,7 +7,7 @@ namespace th20 {
 // Native file reset reads the zero-initialized BSS word at 0x005C0004.
 // Both direct PE references are reads; a separate producing owner is not established.
 
-HRESULT WaveReader::open_file(const char* path, TrackFormat* track, DWORD flags) {
+HRESULT CWaveFile::open_file(const char* path, TrackFormat* track, DWORD flags) {
     mode = flags;
     memory_mode = FALSE;
     if (mode == 1) {
@@ -32,7 +32,7 @@ HRESULT WaveReader::open_file(const char* path, TrackFormat* track, DWORD flags)
     return S_OK;
 }
 
-HRESULT WaveReader::read(BYTE* destination, DWORD count, DWORD* read_count) {
+HRESULT CWaveFile::read(BYTE* destination, DWORD count, DWORD* read_count) {
     if (memory_mode) {
         if (!current)
             return CO_E_NOTINITIALIZED;
@@ -62,7 +62,7 @@ HRESULT WaveReader::read(BYTE* destination, DWORD count, DWORD* read_count) {
     }
 }
 
-HRESULT WaveReader::reset(bool loop, DWORD offset) {
+HRESULT CWaveFile::reset(bool loop, DWORD offset) {
     if (memory_mode) {
         current = data;
         if (static_cast<LONG>(format->total_bytes) > 0)
@@ -150,7 +150,7 @@ HRESULT CSound::fill_buffer(IDirectSoundBuffer* buffer, BOOL repeat, DWORD offse
     return S_OK;
 }
 
-HRESULT StreamingSound::reset(DWORD offset) {
+HRESULT CStreamingSound::reset(DWORD offset) {
     if (!buffers[0] || !wave)
         return CO_E_NOTINITIALIZED;
     last_play_position = 0;

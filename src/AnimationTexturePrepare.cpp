@@ -3,7 +3,7 @@
 // WHOLE STRICT EXACT 3,159B quad submit Boss; no new owner or storage.
 #include "AnimationQuadSubmitOwner.hpp"
 namespace th20 {
-void AnimationQuadSubmitOwner::prepare_texture_states(Animation* animation) {
+void AnimationQuadSubmitOwner::prepare_texture_states(SprtInf* animation) {
     bind_native_texture_state(animation);
 }
 } // namespace th20

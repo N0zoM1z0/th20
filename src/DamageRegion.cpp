@@ -3,12 +3,12 @@
 
 namespace th20 {
 // Native shared exception metadata corroborates nonthrowing construction.
-DamageRegion::DamageRegion() noexcept : link(this), flags{},radius_a(0),radius_b(0),value_20(0),
+HitInf::HitInf() noexcept : link(this), flags{},radius_a(0),radius_b(0),value_20(0),
     angle(),angular_velocity(0),dimensions(),motion(),timer(),identifier(),value_90(0),damage(0),
     value_98(0),value_9c(0),value_a0(0),target(),cooldown(0),group(0),animation(),value_b4(0),
     sides(0),value_bc(0),context(nullptr) {}
 
-bool DamageRegion::intersects(const Vector3* center,const Vector2* size,float direction,float radius) {
+bool HitInf::intersects(const FVector* center,const Vector2* size,float direction,float radius) {
     using namespace geometry;
     if (flags.fields.kind==0) {
         if (size) {
@@ -52,14 +52,14 @@ bool DamageRegion::intersects(const Vector3* center,const Vector2* size,float di
     }
     return false;
 }
-Vector3& DamageRegion::position() { return motion.position_ref(); }
-Context* DamageRegion::context_value() { return context; }
-bool DamageRegion::is_heap() { return (identifier.get()&0x01000000u)?true:false; }
-void DamageRegion::set_position(const Vector3& input) {
+FVector& HitInf::position() { return motion.position_ref(); }
+Context* HitInf::context_value() { return context; }
+bool HitInf::is_heap() { return (identifier.get()&0x01000000u)?true:false; }
+void HitInf::set_position(const FVector& input) {
     Motion& state=motion;
     state.set_position(input);
 }
-std::uint32_t DamageRegion::configure_rectangle(const Vector3& center,float width,float height,float direction,
+std::uint32_t HitInf::configure_rectangle(const FVector& center,float width,float height,float direction,
                                                std::int32_t duration,std::int32_t input_damage) {
     flags.fields.active=1;
     flags.fields.kind=0;
@@ -82,7 +82,7 @@ std::uint32_t DamageRegion::configure_rectangle(const Vector3& center,float widt
     group=0;
     return identifier.get();
 }
-std::uint32_t DamageRegion::configure_circle(const Vector3& center,float radius,float value,
+std::uint32_t HitInf::configure_circle(const FVector& center,float radius,float value,
                                             std::int32_t duration,std::int32_t input_damage) {
     flags.fields.active=1;
     flags.fields.kind=1;
@@ -106,7 +106,7 @@ std::uint32_t DamageRegion::configure_circle(const Vector3& center,float radius,
 }
 
 namespace th20 {
-void DamageRegion::update() {
+void HitInf::update() {
     motion.update();
     radius_a += value_20;
     angle += angular_velocity;

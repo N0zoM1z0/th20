@@ -32,7 +32,7 @@ bool segment_intersection(float ax, float ay, float bx, float by,
 }
 bool ellipse_point(float x, float y, float center_x, float center_y,
                    float axis_x, float axis_y, float direction) {
-    Vector3 delta;
+    FVector delta;
     delta.x = x - center_x;
     delta.y = y - center_y;
     rotate_xy(delta, delta, -direction);
@@ -41,8 +41,8 @@ bool ellipse_point(float x, float y, float center_x, float center_y,
 }
 bool regular_polygon_point(float x, float y, float center_x, float center_y,
                            float radius, float direction, int sides) {
-    Vector3 edge[2];
-    Vector3 radial(radius, 0.0f, 0.0f);
+    FVector edge[2];
+    FVector radial(radius, 0.0f, 0.0f);
     for (int i = 0; i < sides; ++i) {
         rotate_xy(edge[0], radial, direction);
         direction += pi * 2.0f / sides;
@@ -56,9 +56,9 @@ bool regular_polygon_point(float x, float y, float center_x, float center_y,
 }
 bool star_point(float x, float y, float center_x, float center_y,
                 float radius_a, float radius_b, float direction, int sides) {
-    Vector3 edge[2];
-    Vector3 radial_a(radius_a, 0.0f, 0.0f);
-    Vector3 radial_b(radius_b, 0.0f, 0.0f);
+    FVector edge[2];
+    FVector radial_a(radius_a, 0.0f, 0.0f);
+    FVector radial_b(radius_b, 0.0f, 0.0f);
     for (int i = 0; i < sides * 2; ++i) {
         rotate_xy(edge[0], *(i % 2 == 0 ? &radial_a : &radial_b), direction);
         direction += pi * 2.0f / sides / 2.0f;
@@ -73,7 +73,7 @@ bool star_point(float x, float y, float center_x, float center_y,
 bool circle_regular_polygon(float x, float y, float radius, float center_x, float center_y,
                             float shape_radius, float direction, int sides) {
     if (circle_point(center_x, center_y, x, y, radius)) return true;
-    Vector3 near_point{center_x - x, center_y - y, 0.0f};
+    FVector near_point{center_x - x, center_y - y, 0.0f};
     normalize_to_length(near_point, near_point, radius);
     near_point += {x, y, 0.0f};
     return regular_polygon_point(near_point.x, near_point.y, center_x, center_y, shape_radius, direction, sides);
@@ -81,7 +81,7 @@ bool circle_regular_polygon(float x, float y, float radius, float center_x, floa
 bool circle_star(float x, float y, float radius, float center_x, float center_y,
                  float radius_a, float radius_b, float direction, int sides) {
     if (circle_point(center_x, center_y, x, y, radius)) return true;
-    Vector3 near_point{center_x - x, center_y - y, 0.0f};
+    FVector near_point{center_x - x, center_y - y, 0.0f};
     normalize_to_length(near_point, near_point, radius);
     near_point += {x, y, 0.0f};
     return star_point(near_point.x, near_point.y, center_x, center_y, radius_a, radius_b, direction, sides);
@@ -92,7 +92,7 @@ bool circle_ellipse(float x, float y, float radius, float center_x, float center
     float minimum = axis_x < axis_y ? axis_x : axis_y;
     if (minimum > radius &&
         ellipse_point(x, y, center_x, center_y, axis_x - radius, axis_y - radius, direction)) return true;
-    Vector3 delta;
+    FVector delta;
     delta.x = x - center_x;
     delta.y = y - center_y;
     rotate_xy(delta, delta, -direction);
@@ -100,7 +100,7 @@ bool circle_ellipse(float x, float y, float radius, float center_x, float center
         (radius - maximum) * (radius - maximum)) return true;
     if (radius < 1.0f) return false;
     if (maximum < 1.0f) return false;
-    Vector3 perimeter;
+    FVector perimeter;
     float angle = -pi;
     if (radius > maximum) {
         int count = static_cast<int>(axis_x + axis_y) / 4;

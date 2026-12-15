@@ -20,7 +20,7 @@ namespace th20 {
 // The unaccepted 827B per-segment update and the timer gate keep
 // provisional ABI names, separate from the accepted group state.
 
-std::int32_t NativePolygonMotionGroup::update() {
+std::int32_t EffectLineSpark2Inf::update() {
     if (timer_b88.changed()) {
         auto* const segment_array = &segments_08;
         auto* current = segment_array->_Unchecked_begin();
@@ -34,9 +34,9 @@ std::int32_t NativePolygonMotionGroup::update() {
     return 0;
 }
 
-std::int32_t NativePolygonMotionGroup::draw() {
+std::int32_t EffectLineSpark2Inf::draw() {
     reinterpret_cast<AnimationQuadSubmitOwner*>(current_animation_pool)->bind_native_texture_state(animation);
-    Vector3 position;
+    FVector position;
     if (use_animation_position_ba8 != 0) {
         animation->position(position);
     } else {
@@ -62,7 +62,7 @@ std::int32_t NativePolygonMotionGroup::draw() {
 // Correct single function scope for seven meaningful receiver locals removes
 // eight extra MSVC /Od NOPs that nested source braces had caused. Native
 // eleven E8/zero HIGHLOW roles and complete 296/296 bytes match the PE.
-std::int32_t NativePolygonMotionGroup::configure_group_45fb60(
+std::int32_t EffectLineSpark2Inf::configure_group_45fb60(
         const NativePolygonGroupOptions& config, std::int32_t value) {
     value_b98 = reinterpret_cast<void*>(static_cast<std::uintptr_t>(value));
     control_b84 = config.control_24;
@@ -78,13 +78,13 @@ std::int32_t NativePolygonMotionGroup::configure_group_45fb60(
     auto* const array2 = &segments_08;
     NativePolygonSegmentSlot* const slot2 = &(*array2)[2];
     slot2->initialize_palette_45fc90(0x80FF1010u);
-    Animation* const animation0 = animation;
+    SprtInf* const animation0 = animation;
     animation0->set_position(config.position);
-    Animation* const animation1 = animation;
+    SprtInf* const animation1 = animation;
     animation1->set_layer(11);
-    Animation* const animation2 = animation;
+    SprtInf* const animation2 = animation;
     reinterpret_cast<NativeAnimationFadeConfig86*>(animation2)->interpolate_channel_438c60(30,0,255,0);
-    Animation* const animation3 = animation;
+    SprtInf* const animation3 = animation;
     animation3->set_flag_byte_01(1);
     return 0;
 }
@@ -93,14 +93,14 @@ std::int32_t NativePolygonMotionGroup::configure_group_45fb60(
 // The global at 0x005B8894 is the actual DiagnosticAllocator instance,
 // not a registry. The 156B C++17 scalar factory has one separate owner.
 extern const std::uint8_t native_polygon_type_marker_56ee68[];
-extern template NativePolygonMotionGroup* DiagnosticAllocator::allocate_object<
-    NativePolygonMotionGroup, Animation*>(const char*, Animation*);
+extern template EffectLineSpark2Inf* DiagnosticAllocator::allocate_object<
+    EffectLineSpark2Inf, SprtInf*>(const char*, SprtInf*);
 
 std::int32_t __cdecl configure_polygon_group_45fd10(
-        Animation* animation, const EffectParameters* parameters,
+        SprtInf* animation, const EffectParameters* parameters,
         std::int32_t value) {
-    NativePolygonMotionGroup* group = process_allocator->allocate_object<
-        NativePolygonMotionGroup, Animation*>(
+    EffectLineSpark2Inf* group = process_allocator->allocate_object<
+        EffectLineSpark2Inf, SprtInf*>(
             reinterpret_cast<const char*>(native_polygon_type_marker_56ee68),
             animation);
     return group->configure_group_45fb60(*reinterpret_cast<const NativePolygonGroupOptions*>(parameters),value);

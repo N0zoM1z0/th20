@@ -14,8 +14,8 @@ struct NativeViewport {
     float min_z, max_z;
 };
 struct ViewportState {
-    Vector3 vector_00, vector_0c, vector_18, vector_24;
-    Vector3 vector_30, vector_3c, vector_48;
+    FVector vector_00, vector_0c, vector_18, vector_24;
+    FVector vector_30, vector_3c, vector_48;
     float field_of_view;
     std::uint32_t field_58, field_5c;
     TransformMatrix view, projection;
@@ -25,7 +25,7 @@ struct ViewportState {
     NativeViewport adjusted_viewport;
     Vector2 bounds_11c, bounds_124;
     Vector2 points[3];
-    Vector3 final_vector;
+    FVector final_vector;
     FogValue fog;
     ViewportState();
 };

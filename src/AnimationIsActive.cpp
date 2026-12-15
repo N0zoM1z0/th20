@@ -2,7 +2,7 @@
 
 namespace th20 {
 
-bool Animation::is_active() const {
+bool SprtInf::is_active() const {
     return base.field_28 >= 0;
 }
 

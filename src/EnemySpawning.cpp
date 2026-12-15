@@ -5,7 +5,7 @@
 
 namespace th20 {
 
-template Enemy* DiagnosticAllocator::allocate_object<Enemy>(const char*);
+template EnemyInf* DiagnosticAllocator::allocate_object<EnemyInf>(const char*);
 
 } // namespace th20
 
@@ -15,8 +15,8 @@ std::int32_t EnemyCtrlInf::count() const { return static_cast<std::int32_t>(fiel
 
 std::int32_t EnemyCtrlInf::capacity() const { return static_cast<std::int32_t>(data.field_88); }
 
-Enemy* EnemyCtrlInf::create(const char* name, const EnemySpawn& parameters, Enemy* parent) {
-    Enemy* enemy = process_allocator->allocate_object<Enemy>(
+EnemyInf* EnemyCtrlInf::create(const char* name, const EnemySpawn& parameters, EnemyInf* parent) {
+    EnemyInf* enemy = process_allocator->allocate_object<EnemyInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\enemy.cpp:69 EnemyInf");
     enemy->initialize(player_index, name);
     if (parent) {

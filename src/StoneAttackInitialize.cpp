@@ -26,13 +26,13 @@ const char* attack_scripts[4][5] = {
 
 using namespace th20;
 
-void EnemyInf::set_defeat_callback(std::function<std::int32_t(Enemy*)> action) { callback = action; }
+void EnemyInf::set_defeat_callback(std::function<std::int32_t(EnemyInf*)> action) { callback = action; }
 
 void StoneEnemyInf::Start(EnemyID origin, std::int32_t color) {
     enemy_14.value = origin.value;
     timer_1c = 0;
     field_2c = color;
-    handle_18 = enemy_controller(0)->animation_file(2)->spawn("enemy", color + 319, Vector3(0, 0, 0), 0.0f, -1, nullptr);
+    handle_18 = enemy_controller(0)->animation_file(2)->spawn("enemy", color + 319, FVector(0, 0, 0), 0.0f, -1, nullptr);
     {
         EffectParameters effect;
         effect.vector_00 = enemy_14.position();
@@ -44,13 +44,13 @@ void StoneEnemyInf::Start(EnemyID origin, std::int32_t color) {
         particle_effect_info_for_session_437520(0)->spawn_effect(11, effect, nullptr);
     }
     reinterpret_cast<NativeBombEffectHandleView*>(&handle_18)->bind_owner_450850(this);
-    handle_18.set_entry_callback_forward_44f100([](Animation* animation) {
+    handle_18.set_entry_callback_forward_44f100([](SprtInf* animation) {
         animation->set_position(static_cast<StoneEnemyRecord*>(animation->user_data)->enemy_handle_ref().position());
         return 0;
     });
-    Enemy* enemy = origin.resolve();
+    EnemyInf* enemy = origin.resolve();
     EnemySpawn spawn;
-    spawn.position = Vector3(0, 0, 0);
+    spawn.position = FVector(0, 0, 0);
     if (enemy) spawn.script_variables = enemy->stone_counters();
     spawn.field_50.value = origin.value;
     std::int32_t levels[4] = {
@@ -100,7 +100,7 @@ void StoneEnemyInf::Start(EnemyID origin, std::int32_t color) {
     case 3: player_record(0)->add_stone_green(1);
     }
     player_record(0)->add_stone_total(1);
-    enemy->set_defeat_callback([this](Enemy* defeated) {
+    enemy->set_defeat_callback([this](EnemyInf* defeated) {
         bullet_controller(0)->cancel_near_limited(defeated->position_ref(), 320.0f, 0, 99999, 0);
         laser_controller(0)->cancel_near(defeated->position_ref(), 320.0f, 0, 1);
         switch (field_2c) {

@@ -11,9 +11,9 @@ AnimationHandle::AnimationHandle(std::uint32_t input) : value(input) {}
 
 void AnimationHandle::operator=(std::uint32_t input) { value = input; }
 
-Animation* AnimationHandle::find_child(std::int32_t identifier, std::int32_t ordinal) {
-    Animation* animation = resolve();
-    Animation* result;
+SprtInf* AnimationHandle::find_child(std::int32_t identifier, std::int32_t ordinal) {
+    SprtInf* animation = resolve();
+    SprtInf* result;
     if (animation) result = animation->find_child(identifier, ordinal);
     else result = nullptr;
     return result;
@@ -28,7 +28,7 @@ bool AnimationHandle::is_valid() {
 // The native 26-byte wrapper forwards the live position through the
 // actual AnimationHandle member position setter. This is not an alias
 // for the underlying setter's separate original physical entry.
-void AnimationHandle::set_position_forward(const Vector3& position) {
+void AnimationHandle::set_position_forward(const FVector& position) {
     set_position(position);
 }
 

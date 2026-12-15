@@ -3,7 +3,7 @@
 #include "DamageRegion.hpp"
 #include "MotionMath.hpp"
 namespace th20 {
-std::int32_t PlayerShot::update_growing_beam() {
+std::int32_t ShotInf::update_growing_beam() {
     auto& movement=motion;
     movement.accelerate(0.1f);
     float length=16.0f;
@@ -15,7 +15,7 @@ std::int32_t PlayerShot::update_growing_beam() {
     }
     auto* region=damage.resolve();
     if (region) {
-        Vector3 position;
+        FVector position;
         Vector2 dimensions;
         normalize_to_length(position,motion.motion_vector(),-length/2.0f);
         position+=motion.position_ref();

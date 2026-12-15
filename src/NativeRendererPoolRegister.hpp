@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <cstddef>
 namespace th20 {
-class Animation;
+class SprtInf;
 struct NativeGenerationPool {
     std::uint32_t value;
     NativeGenerationPool() noexcept : value(0) {}

@@ -4,7 +4,7 @@
 #include "TaskInfo.hpp"
 
 namespace th20 {
-class AnimationFile;
+class SprtGroupInf;
 // Complete native Player storage. +18 has a floating-angle consumer;
 // +1484c has the same floating-zero producer but its role/tag remain unknown.
 template<class T, unsigned Count> struct PlayerValues {
@@ -21,19 +21,19 @@ struct PlayerShotData;
 } // namespace th20
 
 // Native global task owner (RTTI: .?AVPlayerInf@@).
-class PlayerInf : public th20::TaskInfo {
+class PlayerInf : public th20::TaskInf {
 public:
     std::int32_t state;
     th20::PlayerWordFlags entity_flags;
     th20::Angle direction;
-    th20::AnimationFile* animation_file;
+    th20::SprtGroupInf* animation_file;
     std::uint32_t field_20;
-    th20::AnimationFile* shot_animation_file_value;
-    th20::Animation animation;
+    th20::SprtGroupInf* shot_animation_file_value;
+    th20::SprtInf animation;
     th20::AnimationHandle handle_60c, handle_610;
-    th20::Vector3 position;
+    th20::FVector position;
     th20::IntPoint fixed_position, point_628, point_630;
-    th20::Vector3 vector_638;
+    th20::FVector vector_638;
     th20::Timer timer_644, timer_654, timer_664;
     std::uint32_t field_674, field_678, field_67c, field_680;
     th20::PlayerValues<th20::PlayerOption,10> options;
@@ -43,11 +43,11 @@ public:
     th20::PlayerMotionParameters motion_parameters;
     th20::PlayerCollisionBounds collision_bounds;
     std::int32_t speed_20b4, speed_20b8, speed_20bc, speed_20c0;
-    th20::Vector3 vector_20c4, vector_20d0;
+    th20::FVector vector_20c4, vector_20d0;
     th20::IntPoint point_20dc;
     std::uint32_t field_20e4, field_20e8;
     float field_20ec;
-    th20::Vector3 vector_20f0;
+    th20::FVector vector_20f0;
     th20::PlayerValues<th20::IntPoint,33> points_20fc;
     std::uint32_t field_2204;
     th20::PlayerShotData* shot_data;
@@ -66,12 +66,12 @@ public:
     PlayerInf() noexcept;
     std::int32_t initialize(std::int32_t view);
     void select_context(std::int32_t view);
-    void retain_shot_animation_file(th20::AnimationFile* file);
-    th20::AnimationFile* animation_file_ref() const;
+    void retain_shot_animation_file(th20::SprtGroupInf* file);
+    th20::SprtGroupInf* animation_file_ref() const;
     std::int32_t draw();
     std::int32_t frame_changed();
     th20::PlayerShotRecord* shot_record(std::int32_t packed_record);
-    th20::PlayerShot* find_shot(std::int32_t identifier);
+    th20::ShotInf* find_shot(std::int32_t identifier);
     ~PlayerInf() override;
     void enable() override;
     th20::PlayerShotData* shot_data_value();
@@ -86,13 +86,13 @@ public:
     void apply_player_hit();
     void set_invulnerability(std::int32_t frames);
     void set_field_2204(std::uint32_t value);
-    void record_bullet_graze(const th20::Vector3& position, std::uint32_t bullet_color);
-    std::int32_t collision_rectangle(const th20::Vector3& bullet_position,
+    void record_bullet_graze(const th20::FVector& position, std::uint32_t bullet_color);
+    std::int32_t collision_rectangle(const th20::FVector& bullet_position,
                                     const th20::Vector2& extents, std::int32_t mode);
-    std::int32_t collision_rectangle_circle(const th20::Vector3& position,
+    std::int32_t collision_rectangle_circle(const th20::FVector& position,
                                            float width, float height, float angle,
                                            std::int32_t mode);
-    std::int32_t collision_circle(const th20::Vector3& bullet_position,
+    std::int32_t collision_circle(const th20::FVector& bullet_position,
                                   float bullet_radius, std::int32_t mode);
     std::uint32_t collision_expansion_enabled() const;
     void set_entity_flag_10(std::uint32_t value);
@@ -100,7 +100,7 @@ public:
     th20::PlayerFeedback* feedback_value();
     th20::PlayerOption* option(std::int32_t index);
     th20::PlayerOption* shot_option(std::int32_t index);
-    th20::AnimationFile* shot_animation_file() const;
+    th20::SprtGroupInf* shot_animation_file() const;
     th20::PlayerShotController* shot_controller();
     void clear_option_animations();
     // Separate whole native 237B mode-3 sweep: sets entity flag bit 1.
@@ -117,13 +117,13 @@ public:
     void set_state_value(std::int32_t value);
     void enter_death_state();
     void revive_after_bomb();
-    float direction_from(const th20::Vector3& target);
-    th20::Vector3& vector_20c4_ref();
+    float direction_from(const th20::FVector& target);
+    th20::FVector& vector_20c4_ref();
     void set_position_xy(float x, float y);
     std::uint32_t entity_flag5() const;
     void set_entity_flag5(std::uint32_t value);
     float motion_scale_value() const;
-    void set_extra_motion(const th20::Vector3& value);
+    void set_extra_motion(const th20::FVector& value);
     std::int32_t active_option_count() const;
     void set_option_field_fc(std::int32_t value);
     // Original complete Player movement bits and secondary option frame delay.
@@ -141,8 +141,8 @@ public:
     void set_field_20ec(float value);
     // Original 20B x87 getter at 0x004AAA40; real field +0x223C.
     float clock_scale_value() const;
-    th20::Vector3& position_ref();
-    float direction_to(const th20::Vector3& target);
+    th20::FVector& position_ref();
+    float direction_to(const th20::FVector& target);
 };
 
 namespace th20 {

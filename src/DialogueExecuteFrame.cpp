@@ -58,7 +58,7 @@ struct DialogueCommand {
 };
 }
 
-std::int32_t Dialogue::execute_frame() {
+std::int32_t MsgInf::execute_frame() {
     using namespace dialogue_frame;
 
     if (ready_state > 0) {
@@ -85,12 +85,12 @@ std::int32_t Dialogue::execute_frame() {
             break;
         case 15:
             {
-                DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(WriteLiveText<&Dialogue::handle_58>(this, handle_58.resolve())));
+                DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(WriteLiveText<&MsgInf::handle_58>(this, handle_58.resolve())));
             }
             break;
         case 16:
             {
-                DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(WriteLiveText<&Dialogue::handle_5c>(this, handle_5c.resolve())));
+                DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(WriteLiveText<&MsgInf::handle_5c>(this, handle_5c.resolve())));
             }
             break;
         case 28:
@@ -114,14 +114,14 @@ std::int32_t Dialogue::execute_frame() {
                     separator = std::strchr(&separator[1], ',');
                     std::pmr::string ruby(&separator[1]);
                     DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(
-                        WriteRubyText<&Dialogue::handle_60, false>(this, ruby, horizontal, spacing, handle_60.resolve())));
+                        WriteRubyText<&MsgInf::handle_60, false>(this, ruby, horizontal, spacing, handle_60.resolve())));
                 } else {
                     const float width = static_cast<float>((line.size() * 8 / 16) * 16 - 24) * native_two;
                     text_width = width > text_width ? width : text_width;
                     rebuild_box(text_position.x, text_position.y, text_width, flags.bits_2_5 * 3 + field_114);
                     size_box(text_width, field_114 + flags.bits_2_5 * 2);
                     DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(
-                        WriteTextCopy<&Dialogue::handle_58, false>(this, line, handle_58.resolve())));
+                        WriteTextCopy<&MsgInf::handle_58, false>(this, line, handle_58.resolve())));
                     switch (field_114) {
                     case 0:
                         handle_58.set_position(text_position);
@@ -145,14 +145,14 @@ std::int32_t Dialogue::execute_frame() {
                     separator = std::strchr(&separator[1], ',');
                     std::pmr::string ruby(&separator[1]);
                     DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(
-                        WriteRubyText<&Dialogue::handle_64, true>(this, ruby, horizontal, spacing, handle_64.resolve())));
+                        WriteRubyText<&MsgInf::handle_64, true>(this, ruby, horizontal, spacing, handle_64.resolve())));
                 } else {
                     const float width = static_cast<float>((line.size() * 8 / 16) * 16 - 24) * native_two;
                     text_width = width > text_width ? width : text_width;
                     rebuild_box(text_position.x, text_position.y, text_width, (field_114 + flags.bits_2_5 * 3) + 24);
                     size_box(text_width, field_114 + flags.bits_2_5 * 2 + 8);
                     DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(
-                        WriteTextCopy<&Dialogue::handle_5c, true>(this, line, handle_5c.resolve())));
+                        WriteTextCopy<&MsgInf::handle_5c, true>(this, line, handle_5c.resolve())));
                     switch (field_114) {
                     case 0:
                         handle_58.set_position(text_position);
@@ -170,10 +170,10 @@ std::int32_t Dialogue::execute_frame() {
             break;
         case 18: {
             retire_box();
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_58, 11, true>(this, handle_58.resolve()))); }
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_5c, 11, true>(this, handle_5c.resolve()))); }
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_60, 18, true>(this, handle_60.resolve()))); }
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_64, 18, true>(this, handle_64.resolve()))); }
+            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&MsgInf::handle_58, 11, true>(this, handle_58.resolve()))); }
+            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&MsgInf::handle_5c, 11, true>(this, handle_5c.resolve()))); }
+            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&MsgInf::handle_60, 18, true>(this, handle_60.resolve()))); }
+            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&MsgInf::handle_64, 18, true>(this, handle_64.resolve()))); }
             {
                 pause_menu_event3(handle_58);
                 pause_menu_event3(handle_5c);
@@ -231,10 +231,10 @@ std::int32_t Dialogue::execute_frame() {
             cancel_animation_handle(handle_68);
             break;
         case 6:
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_58, 11, false>(this, handle_58.resolve()))); }
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_5c, 11, false>(this, handle_5c.resolve()))); }
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_60, 18, false>(this, handle_60.resolve()))); }
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_64, 18, false>(this, handle_64.resolve()))); }
+            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&MsgInf::handle_58, 11, false>(this, handle_58.resolve()))); }
+            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&MsgInf::handle_5c, 11, false>(this, handle_5c.resolve()))); }
+            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&MsgInf::handle_60, 18, false>(this, handle_60.resolve()))); }
+            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&MsgInf::handle_64, 18, false>(this, handle_64.resolve()))); }
             {
                 cancel_animation_handle(handle_58);
                 cancel_animation_handle(handle_5c);
@@ -405,8 +405,8 @@ std::int32_t Dialogue::execute_frame() {
     }
     { timer_14++; }
 update_text_position:
-    if (Animation* child = handle_6c.find_child(field_13c + 166, 0)) {
-        Vector3 position;
+    if (SprtInf* child = handle_6c.find_child(field_13c + 166, 0)) {
+        FVector position;
         child->position(position);
         position.x = native_two / window_state.scale * position.x;
         position.y = native_two / window_state.scale * position.y;

@@ -6,7 +6,7 @@
 namespace th20 {
 
 struct Vector2;
-struct Vector3;
+struct FVector;
 
 // Actual atlas return value and Player fixed coordinates, without resources.
 struct IntPoint {
@@ -23,7 +23,7 @@ struct IntPoint {
     // not a reference to its receiver.
     IntPoint operator+=(const IntPoint& other);
     // Original 70-byte signed fixed-coordinate to presentation vector.
-    void to_vector3(Vector3& output) const;
+    void to_vector3(FVector& output) const;
     void assign_scaled(const Vector2& position);
     Vector2 to_vector2() const;
 };

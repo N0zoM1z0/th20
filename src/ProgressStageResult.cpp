@@ -29,19 +29,19 @@ void ProgressMetadata::increment_stone(std::uint32_t choice) {
     if (stones.at(choice) < 9u) ++stones.at(choice);
 }
 
-void ProgressSaveManager::increment_continue_statistic(std::int32_t shot) {
+void ScoreInf::increment_continue_statistic(std::int32_t shot) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
     metadata().increment_stone(shot);
     update_metadata();
 }
 
-std::int32_t ProgressSaveManager::continue_flag(std::uint32_t flag) {
+std::int32_t ScoreInf::continue_flag(std::uint32_t flag) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
     verify_metadata();
     return metadata().continue_flags.at(flag);
 }
 
-void ProgressSaveManager::mark_continue_flag(std::int32_t flag) {
+void ScoreInf::mark_continue_flag(std::int32_t flag) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
     field_124284.at(field_124280) = flag;
     ++field_124280;

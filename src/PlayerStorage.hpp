@@ -34,10 +34,10 @@ static_assert(sizeof(PlayerWordFlags) == 4);
 struct PlayerOptionState { std::uint32_t flags; std::uint8_t focused; };
 struct PlayerOption {
     std::uint32_t state;
-    Vector3 position, previous_position, vectors_1c[7];
+    FVector position, previous_position, vectors_1c[7];
     IntPoint fixed_position, previous_fixed_position, offsets[7];
     IntPoint point_b8,point_c0;
-    Vector3 vector_c8;
+    FVector vector_c8;
     // Native motion assigns radians and rotates through this Angle value.
     Angle direction_d4;
     float field_d8;
@@ -58,7 +58,7 @@ struct PlayerOption {
     Context* context;
     PlayerOption() noexcept;
     void select_context(std::int32_t view);
-    Vector3& previous_position_ref();
+    FVector& previous_position_ref();
     IntPoint& previous_fixed_ref();
     std::uint32_t slot_index() const;
     void update_yellow_marisa2_motion();
@@ -76,7 +76,7 @@ struct PlayerOption {
 struct PlayerFeedback : Timer {
     Timer timer_10,timer_20;
     std::uint32_t field_30,field_34,field_38,field_3c;
-    Vector3 vector_40;
+    FVector vector_40;
     AnimationHandle handle_4c;
     std::uint8_t enabled;
     std::int32_t player_index;
@@ -96,7 +96,7 @@ struct PlayerFeedback : Timer {
 };
 struct PlayerCollisionBounds {
     float normal_radius,focus_radius;
-    Vector3 normal_extent,focus_extent;
+    FVector normal_extent,focus_extent;
     PlayerCollisionBounds();
 };
 struct PlayerMotionParameters {
@@ -106,24 +106,24 @@ struct PlayerMotionParameters {
 struct PlayerShotController;
 struct PlayerShotRecord;
 struct PlayerShotData;
-class AnimationFile;
+class SprtGroupInf;
 struct PlayerShotMotionParameters {
     std::array<float,2> values;
     std::array<std::uint32_t,6> words_08;
 };
 static_assert(sizeof(PlayerShotMotionParameters)==0x20);
 static_assert(offsetof(PlayerShotMotionParameters,words_08)==8);
-class PlayerShot {
+class ShotInf {
 public:
-    IntrusiveLink<PlayerShot> link;
+    IntrusiveLink<ShotInf> link;
     std::uint32_t state_14 = 0;
     AnimationHandle handle_18;
     Timer timer_1c,timer_2c;
     PlayerWordFlags flags_3c{};
-    int (PlayerShot::*field_40)(std::int32_t) = nullptr;
-    int (PlayerShot::*field_44)() = nullptr;
+    int (ShotInf::*field_40)(std::int32_t) = nullptr;
+    int (ShotInf::*field_44)() = nullptr;
     std::uint32_t field_48 = 0;
-    std::int32_t (PlayerShot::*field_4c)(const Vector3&, const Vector2*, float, float) = nullptr;
+    std::int32_t (ShotInf::*field_4c)(const FVector&, const Vector2*, float, float) = nullptr;
     Motion motion;
     Angle angle_98;
     std::uint32_t field_9c = 0;
@@ -134,16 +134,16 @@ public:
     std::uint32_t record_index = 0;
     DamageHandle damage{0};
     std::array<std::uint32_t,8> words_e0{};
-    Vector3 vector_100;
-    AnimationFile* field_10c = nullptr;
+    FVector vector_100;
+    SprtGroupInf* field_10c = nullptr;
     PlayerOption* field_110 = nullptr;
     std::int8_t byte_114 = 0;
     std::int32_t player_index = 0;
     PlayerShotController* owner = nullptr;
     Context* context = nullptr;
-    PlayerShot() = default;
+    ShotInf() = default;
     std::int32_t initialize(std::int32_t packed_record, std::int32_t frame,
-        const Vector3& position, PlayerOption* option, std::int32_t index);
+        const FVector& position, PlayerOption* option, std::int32_t index);
     std::int32_t update_cancellation_strip();
     std::int32_t update_boundary_reflection();
     std::int32_t update_accelerating();
@@ -153,7 +153,7 @@ public:
     std::int32_t update_wandering();
     std::int32_t initialize_wandering(std::int32_t frame);
     std::int32_t update_growing_beam();
-    std::int32_t hit_effect(const Vector3&,const Vector2*,float,float);
+    std::int32_t hit_effect(const FVector&,const Vector2*,float,float);
     std::int32_t finish_hit();
     std::int32_t initialize_no_target(std::int32_t);
     std::int32_t initialize_nearest_target(std::int32_t);
@@ -183,14 +183,14 @@ public:
     std::int32_t initialize_record_angle_spread(std::int32_t);
     std::int32_t update_acceleration_step();
     std::int32_t update_inactive_gate();
-    std::int32_t hit_standard(const Vector3&, const Vector2*, float, float);
-    std::int32_t hit_sound(const Vector3&, const Vector2*, float, float);
-    std::int32_t hit_beam(const Vector3&, const Vector2*, float, float);
-    std::int32_t hit_continuous(const Vector3&, const Vector2*, float, float);
-    std::int32_t hit_explosion(const Vector3&, const Vector2*, float, float);
-    std::int32_t hit_expanding_explosion(const Vector3&, const Vector2*, float, float);
-    std::int32_t hit_visual(const Vector3&, const Vector2*, float, float);
-    std::int32_t hit_growing_visual(const Vector3&, const Vector2*, float, float);
+    std::int32_t hit_standard(const FVector&, const Vector2*, float, float);
+    std::int32_t hit_sound(const FVector&, const Vector2*, float, float);
+    std::int32_t hit_beam(const FVector&, const Vector2*, float, float);
+    std::int32_t hit_continuous(const FVector&, const Vector2*, float, float);
+    std::int32_t hit_explosion(const FVector&, const Vector2*, float, float);
+    std::int32_t hit_expanding_explosion(const FVector&, const Vector2*, float, float);
+    std::int32_t hit_visual(const FVector&, const Vector2*, float, float);
+    std::int32_t hit_growing_visual(const FVector&, const Vector2*, float, float);
     std::int32_t update_homing();
     std::int32_t update_targeted_sweep();
     Timer& secondary_timer_ref();
@@ -214,19 +214,19 @@ public:
 // child construction retains its separately observed potentially throwing ABI.
 // The original class/template spelling is unknown.
 struct PlayerShotPool {
-    PlayerShot slots[256];
+    ShotInf slots[256];
     PlayerShotPool() noexcept;
-    PlayerShot* begin();
-    PlayerShot* end();
+    ShotInf* begin();
+    ShotInf* end();
 };
 struct PlayerShotController {
     PlayerShotPool pool;
     Timer timer_12400,timer_12410,timer_12420;
-    IntrusiveList<PlayerShot> active,free;
+    IntrusiveList<ShotInf> active,free;
     std::uint32_t field_12460,field_12464;
     // Native counters are filled as uint32_t; the parallel slots store Shots.
     std::array<std::uint32_t,30> counters_12468;
-    std::array<PlayerShot*,30> counters_124e0;
+    std::array<ShotInf*,30> counters_124e0;
     PlayerShotData* field_12558;
     PlayerWordFlags flags_1255c;
     Angle angle_12560;
@@ -245,26 +245,26 @@ struct PlayerShotController {
     std::int32_t pattern_frame() const;
     float angle_value() const;
     float spread_factor() const;
-    void set_group_shot(std::int32_t index, PlayerShot* shot);
+    void set_group_shot(std::int32_t index, ShotInf* shot);
     bool reduced_shot_scale();
     void set_reduced_shot_scale(std::uint32_t value);
     std::int32_t update();
     std::int32_t fire_at_position(std::int32_t script, std::int32_t frame,
-                                  std::int32_t secondary_frame, const Vector3& position);
+                                  std::int32_t secondary_frame, const FVector& position);
     // Native 32-byte wrapper for the owner +0x12400 Timer assignment.
     void reset_timer_12400(std::int32_t value);
     void reset_all();
-    PlayerShot* acquire();
+    ShotInf* acquire();
     std::int32_t fire(std::int32_t frame, std::int32_t secondary_frame, std::int32_t script);
     std::int32_t emit_record(std::int32_t packed_record, std::int32_t frame,
-        const Vector3& position, PlayerOption* option);
-    PlayerShot* group_shot(std::int32_t group);
+        const FVector& position, PlayerOption* option);
+    ShotInf* group_shot(std::int32_t group);
     std::uint32_t group_count(std::int32_t group, std::uint32_t);
     void advance_identifier();
     // Return a native non-heap Shot to the original free intrusive list.
-    void return_to_free(PlayerShot* shot);
+    void return_to_free(ShotInf* shot);
     void set_flag0(std::uint32_t flag);
-    PlayerShot* find(std::int32_t identifier);
+    ShotInf* find(std::int32_t identifier);
     std::uint32_t flag0_value() const;
     std::uint32_t emitted_shot_this_frame() const;
     // Native callers pass three stack words. The final word is ignored.
@@ -280,9 +280,9 @@ static_assert(offsetof(PlayerOption,context)==0x128);
 static_assert(sizeof(PlayerFeedback)==0x5c);
 static_assert(sizeof(PlayerCollisionBounds)==0x20);
 static_assert(sizeof(PlayerMotionParameters)==0x14);
-static_assert(sizeof(PlayerShot)==0x124);
-static_assert(offsetof(PlayerShot,damage)==0xdc);
-static_assert(offsetof(PlayerShot,context)==0x120);
+static_assert(sizeof(ShotInf)==0x124);
+static_assert(offsetof(ShotInf,damage)==0xdc);
+static_assert(offsetof(ShotInf,context)==0x120);
 static_assert(sizeof(PlayerShotController)==0x12598);
 static_assert(offsetof(PlayerShotController,active)==0x12430);
 static_assert(offsetof(PlayerShotController,counters_12468)==0x12468);

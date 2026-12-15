@@ -5,5 +5,5 @@
 #include "DiagnosticObjectFactories.hpp"
 namespace th20 {
 template EffectMenuWindowInf* DiagnosticAllocator::allocate_object<
-    EffectMenuWindowInf, Animation*>(const char*, Animation*);
+    EffectMenuWindowInf, SprtInf*>(const char*, SprtInf*);
 } // namespace th20

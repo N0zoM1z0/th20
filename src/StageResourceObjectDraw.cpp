@@ -17,7 +17,7 @@ std::int32_t __fastcall graphics_enable_fog(Graphics* graphics);
 std::int32_t __fastcall graphics_disable_fog(Graphics* graphics);
 std::int32_t __fastcall graphics_enable_depth_writes(Graphics* graphics);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics* graphics);
-std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
+std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
     enum class DepthWriteState : std::int32_t {
         disabled = 0,
         enabled = 1,
@@ -40,7 +40,7 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
             goto next_instance;
 
         {
-            const Vector3 instance_offset(instance->position.x,
+            const FVector instance_offset(instance->position.x,
                                           instance->position.y,
                                           instance->position.z);
             if (object.is_outside_viewport(
@@ -59,11 +59,11 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
             while (primitive->type >= 0) {
                 // The native computes this signed stride even for unknown positive
                 // record kinds; use integer address arithmetic, not out-of-range
-                // Animation* pointer arithmetic, before the type dispatch.
-                Animation* animation = reinterpret_cast<Animation*>(
+                // SprtInf* pointer arithmetic, before the type dispatch.
+                SprtInf* animation = reinterpret_cast<SprtInf*>(
                     reinterpret_cast<std::uintptr_t>(primitive_animations) +
                     static_cast<std::intptr_t>(primitive->animation_index) *
-                    static_cast<std::intptr_t>(sizeof(Animation)));
+                    static_cast<std::intptr_t>(sizeof(SprtInf)));
                 switch (primitive->type) {
                 case StageResourcePrimitiveKind::animation_transform: {
                     const float original_rotation = animation->rotation_y_value();

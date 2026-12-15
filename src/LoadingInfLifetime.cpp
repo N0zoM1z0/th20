@@ -35,7 +35,7 @@ LoadingInf::~LoadingInf() {
 template LoadingInf* DiagnosticAllocator::allocate_object<LoadingInf>(const char*);
 template void DiagnosticAllocator::release_object<LoadingInf>(LoadingInf*);
 
-TaskInfo* create_title_scene_4d85c0() {
+TaskInf* create_title_scene_4d85c0() {
     LoadingInf* loading = process_allocator->allocate_object<LoadingInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\loading.cpp:239 LoadingInf");
     if (!loading)

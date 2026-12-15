@@ -11,8 +11,8 @@ std::int32_t LaserCurveInf::erase(std::int32_t, std::int32_t argument) {
     }
 
     std::int32_t result=0;
-    Vector3 position;
-    LaserCurvePathPoint* point=point_data;
+    FVector position;
+    LaserCurveVtxInf* point=point_data;
     for (std::int32_t index=0;
          index<static_cast<std::int32_t>(parameters.count); ++index) {
         position=point->position;

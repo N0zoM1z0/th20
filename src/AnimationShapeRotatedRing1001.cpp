@@ -27,7 +27,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43c780(
     SpriteColoredVertex* current=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->colored_current;
     float current_angle=rotation;
     flush_draws();
-    Vector3 offset;
+    FVector offset;
     const float step=(native_pi*native_two)/static_cast<float>(segment_count);
     for (std::int32_t i=0;i<segment_count+1;++i) {
         offset.x=(width-thickness/native_two)*scalar_math::cosine(current_angle);

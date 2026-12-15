@@ -1,7 +1,7 @@
 #include "PlayerStorage.hpp"
 #include "Animation.hpp"
 namespace th20 {
-std::int32_t PlayerShot::finish_hit() {
+std::int32_t ShotInf::finish_hit() {
     if (byte_114==0) {
         auto* animation=handle_18.resolve();
         motion.position_ref().z=0.1f;

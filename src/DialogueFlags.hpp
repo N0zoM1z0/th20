@@ -4,7 +4,7 @@
 
 namespace th20 {
 
-// Four-byte member at Dialogue +0x104. Bit meanings remain provisional.
+// Four-byte member at MsgInf +0x104. Bit meanings remain provisional.
 struct DialogueFlags {
     std::uint32_t flag_0 : 1;
     std::uint32_t flag_1 : 1;

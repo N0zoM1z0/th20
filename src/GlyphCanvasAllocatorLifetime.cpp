@@ -7,11 +7,11 @@
 #include "NativeGlyphCanvasView.hpp"
 #include "DiagnosticAllocator.hpp"
 namespace th20 {
-NativeGlyphCanvasStorage::~NativeGlyphCanvasStorage() {
+AflDIB::~AflDIB() {
     reinterpret_cast<NativeGlyphCanvasView*>(this)->release_surface_416360();
 }
 // The original method has a distinct 97-byte physical templated body;
 // this instantiation naturally emits its genuine lock-guard, destructor
 // forwarding and security check as complete MSVC x86 code.
-template void DiagnosticAllocator::release_object<NativeGlyphCanvasStorage>(NativeGlyphCanvasStorage*);
+template void DiagnosticAllocator::release_object<AflDIB>(AflDIB*);
 }

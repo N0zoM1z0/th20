@@ -10,7 +10,7 @@
 
 namespace th20 {
 
-void Context::set_enemy_controller(EnemyController* owner) { enemies = owner; }
+void Context::set_enemy_controller(EnemyCtrlInf* owner) { enemies = owner; }
 
 } // namespace th20
 
@@ -38,7 +38,7 @@ std::int32_t EnemyCtrlInf::draw() {
 namespace th20 {
 
 std::int32_t __cdecl enemy_controller_draw_callback(void* owner) {
-    return static_cast<EnemyController*>(owner)->draw();
+    return static_cast<EnemyCtrlInf*>(owner)->draw();
 }
 
 std::int32_t __cdecl enemy_controller_update_callback(void* owner) {
@@ -48,7 +48,7 @@ std::int32_t __cdecl enemy_controller_update_callback(void* owner) {
     if (current_game_controller->animation_frozen()) return 1;
     if (current_game_controller->flag_7_value()) return 1;
     if (current_game_controller->flag_19_set()) return 1;
-    return static_cast<EnemyController*>(owner)->update();
+    return static_cast<EnemyCtrlInf*>(owner)->update();
 }
 
 } // namespace th20
@@ -58,9 +58,9 @@ using namespace th20;
 std::int32_t EnemyCtrlInf::initialize(std::int32_t index, const char* filename) {
     session.context(index).set_enemy_controller(this);
     bind_player(index);
-    loader = process_allocator->allocate_object<EclFileLoader>(
+    loader = process_allocator->allocate_object<EclResourceInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\enemy.cpp:205 EclResourceInf");
-    { static_cast<EclFileLoader*>(loader)->bind_player(index); }
+    { static_cast<EclResourceInf*>(loader)->bind_player(index); }
     loader->load(filename);
     update_node = register_update_disabled(36, enemy_controller_update_callback, this);
     draw_node = register_draw_disabled(23, enemy_controller_draw_callback, this);
@@ -72,8 +72,8 @@ std::int32_t EnemyCtrlInf::initialize(std::int32_t index, const char* filename) 
 
 namespace th20 {
 
-EnemyController* create_enemy_controller(std::int32_t index, const char* filename) {
-    auto* task = process_allocator->allocate_object<EnemyController>(
+EnemyCtrlInf* create_enemy_controller(std::int32_t index, const char* filename) {
+    auto* task = process_allocator->allocate_object<EnemyCtrlInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\enemy.cpp:420 EnemyCtrlInf");
     if (!task) return nullptr;
     if (task->initialize(index, filename) != 0) goto failed;

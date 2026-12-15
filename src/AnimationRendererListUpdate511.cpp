@@ -9,14 +9,14 @@
 
 namespace th20 {
 void __fastcall animation_list_update_secondary_449b20(RendererGroup* renderer) {
-    IntrusiveList<Animation> pending{};
+    IntrusiveList<SprtInf> pending{};
     pending.reset(nullptr);
     {
-        IntrusiveList<Animation>* active = &renderer->secondary;
-        IntrusiveIterator<Animation> iterator = active->begin();
-        IntrusiveIterator<Animation>* end = active->end();
+        IntrusiveList<SprtInf>* active = &renderer->secondary;
+        IntrusiveIterator<SprtInf> iterator = active->begin();
+        IntrusiveIterator<SprtInf>* end = active->end();
         for (; iterator.differs(end); iterator.advance()) {
-            IntrusiveLink<Animation>* link = iterator.get();
+            IntrusiveLink<SprtInf>* link = iterator.get();
             link->node_access()->field_554 = 0;
             link->node_access()->field_550 = 0;
             if (link->node_access()->retirement_state == 1) {
@@ -31,11 +31,11 @@ void __fastcall animation_list_update_secondary_449b20(RendererGroup* renderer) 
         }
     }
     {
-        IntrusiveList<Animation>* retired = &pending;
-        IntrusiveIterator<Animation> iterator = retired->begin();
-        IntrusiveIterator<Animation>* end = retired->end();
+        IntrusiveList<SprtInf>* retired = &pending;
+        IntrusiveIterator<SprtInf> iterator = retired->begin();
+        IntrusiveIterator<SprtInf>* end = retired->end();
         for (; iterator.differs(end); iterator.advance()) {
-            IntrusiveLink<Animation>* link = iterator.get();
+            IntrusiveLink<SprtInf>* link = iterator.get();
             current_animation_pool->release_animation(link->node_access());
         }
     }

@@ -148,7 +148,7 @@ check_time:
             case 79: {float value;stack.pop(4,&value,'f');float result=scalar_math::sine(value);stack.push(4,&result,'f');goto advance;}
             case 88: {float value;stack.pop(4,&value,'f');float result=scalar_math::square_root(value);stack.push(4,&result,'f');goto advance;}
             case 80: {float value;stack.pop(4,&value,'f');float result=scalar_math::cosine(value);stack.push(4,&result,'f');goto advance;}
-            case 81: {Vector3 result;const float direction=normalize_angle(float_argument(2));const float length=float_argument(3);polar(result,direction,length);*float_destination(0)=result.x;*float_destination(1)=result.y;break;}
+            case 81: {FVector result;const float direction=normalize_angle(float_argument(2));const float length=float_argument(3);polar(result,direction,length);*float_destination(0)=result.x;*float_destination(1)=result.y;break;}
             case 85: {float x=float_argument(1),y=float_argument(2);*float_destination(0)=x*x+y*y;break;}
             case 86: {float x=float_argument(1),y=float_argument(2);*float_destination(0)=scalar_math::square_root(x*x+y*y);break;}
             case 82: *float_destination(0)=normalize_angle(float_argument(0));break;
@@ -161,7 +161,7 @@ check_time:
                 *float_destination(0)=angle_difference(second,first);break;
             }
             case 90: {
-                Vector3 input,result;input.x=float_argument(2);input.y=float_argument(3);
+                FVector input,result;input.x=float_argument(2);input.y=float_argument(3);
                 float rotation=float_argument(4);
                 rotate_xy(result,input,normalize_angle(rotation));
                 *float_destination(0)=result.x;*float_destination(1)=result.y;break;
@@ -203,13 +203,13 @@ check_time:
                 interpolators[index].frame_base=stack.frame_value();break;
             }
             case 93: {
-                Vector3 result;
+                FVector result;
                 float low=float_argument(2);
                 polar(result,script_random.radians(),(float_argument(3)-low)*script_random.signed_unit()+low);
                 *float_destination(0)=result.x;*float_destination(1)=result.y;break;
             }
             case 94: {
-                Vector3 input,result;
+                FVector input,result;
                 float direction=float_argument(2),rotation=float_argument(4),length=float_argument(3);
                 float direction_relative=normalize_angle(direction-rotation);
                 polar(input,direction_relative,length);

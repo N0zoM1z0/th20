@@ -3,9 +3,9 @@
 #include "GameController.hpp"
 
 namespace th20 {
-std::uint32_t __fastcall animation_draw_enabled(Animation* animation);
+std::uint32_t __fastcall animation_draw_enabled(SprtInf* animation);
 
-float Animation::base_position_y() const { return base.vector_2c.y; }
+float SprtInf::base_position_y() const { return base.vector_2c.y; }
 
 std::int32_t ItemInf::draw(std::int32_t pass) {
     current_animation_pool->select_draw_layer(pass == 1 ? 12 : 6, view_index);

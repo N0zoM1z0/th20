@@ -15,12 +15,12 @@ std::int32_t __fastcall graphics_disable_fog(Graphics*);
 
 extern const float popup_speed_decay_57178c;
 
-void ItemRewardPopupQueue::select_context(std::int32_t index) {
+void SmallScoreInf::select_context(std::int32_t index) {
     view_index = index;
     context = &session.context(view_index);
 }
 
-std::int32_t ItemRewardPopupQueue::tick() {
+std::int32_t SmallScoreInf::tick() {
     current_animation_pool->select_view(view_index);
     ScoreEntry* entry = entries;
     for (std::int32_t i = 0; i < 13; ++i, ++entry) {
@@ -44,18 +44,18 @@ std::int32_t ItemRewardPopupQueue::tick() {
 }
 
 std::int32_t __cdecl update_item_reward_popup_queue(void* owner) {
-    return static_cast<ItemRewardPopupQueue*>(owner)->tick();
+    return static_cast<SmallScoreInf*>(owner)->tick();
 }
 
-ItemRewardPopupQueue* create_item_reward_popup_queue(std::int32_t index) {
-    auto* owner = process_allocator->allocate_object<ItemRewardPopupQueue>(
+SmallScoreInf* create_item_reward_popup_queue(std::int32_t index) {
+    auto* owner = process_allocator->allocate_object<SmallScoreInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\smallscore.cpp:57 SmallScoreInf");
     if (!owner) return nullptr;
     if (owner->initialize(index)) goto failed;
     return owner;
 failed:
     if (owner) {
-        process_allocator->release_object<TaskInfo>(owner);
+        process_allocator->release_object<TaskInf>(owner);
         owner = nullptr;
     }
     return nullptr;
@@ -68,10 +68,10 @@ extern const float popup_origin_y_56cd90;
 extern const float popup_bonus_line_step_5739f8;
 extern const float native_two_56c8d0;
 
-std::int32_t ItemRewardPopupQueue::draw() {
+std::int32_t SmallScoreInf::draw() {
     current_animation_pool->select_draw_layer(21, view_index);
     ScoreEntry* entry = entries;
-    Vector3 position;
+    FVector position;
     if (!process_graphics.fog_disabled()) graphics_disable_fog(&process_graphics);
     std::int32_t i;
     for (i = 0; i < 13; ++i, ++entry) {
@@ -130,10 +130,10 @@ std::int32_t ItemRewardPopupQueue::draw() {
 }
 
 std::int32_t __cdecl draw_item_reward_popup_queue(void* owner) {
-    return static_cast<ItemRewardPopupQueue*>(owner)->draw();
+    return static_cast<SmallScoreInf*>(owner)->draw();
 }
 
-std::int32_t ItemRewardPopupQueue::initialize(std::int32_t index) {
+std::int32_t SmallScoreInf::initialize(std::int32_t index) {
     animation_file = current_ascii->animation_file;
     update_node = register_update_disabled(25, update_item_reward_popup_queue, this);
     draw_node = register_draw_disabled(51, draw_item_reward_popup_queue, this);

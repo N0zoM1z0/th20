@@ -11,9 +11,9 @@
 namespace th20 {
 void __fastcall cancel_animation_handle(const AnimationHandle&);
 void __fastcall cancel_animation_handle_mode3(const AnimationHandle&);
-std::int32_t PlayerShot::update_follow_beam() {
+std::int32_t ShotInf::update_follow_beam() {
     auto* record=context->player()->shot_record(record_index);
-    Vector3 position,offset;
+    FVector position,offset;
     if (field_110) field_110->previous_fixed_ref().to_vector3(position);
     else position=context->player()->position_ref();
     { auto& movement=motion; movement.set_position(position); }

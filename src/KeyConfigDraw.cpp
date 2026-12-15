@@ -10,12 +10,12 @@ extern const char* keyconfig_keyboard_labels[9];
 extern const char* keyconfig_pad_help[6];
 extern const char* keyconfig_keyboard_help[9];
 const char* input_button_name(std::int32_t kind, std::int32_t index);
-void style_menu_entry(Vector3*, std::int32_t, Cursor*, std::int32_t, std::int32_t);
+void style_menu_entry(FVector*, std::int32_t, Cursor*, std::int32_t, std::int32_t);
 
 std::int32_t KeyConfigTaskInf::draw_bindings() {
     current_ascii->set_font(7);
-    Vector3 point = position;
-    Vector3 saved;
+    FVector point = position;
+    FVector saved;
     current_ascii->set_alignment(0,1);
     current_ascii->set_color(0xffffffff);
     current_ascii->set_shadow_color(0xff000000);
@@ -67,10 +67,10 @@ std::int32_t KeyConfigTaskInf::draw_bindings() {
     current_ascii->set_alignment(0,0);
     if (process_input_inf->selected_device(selected_view)->is_directinput() ||
         process_input_inf->selected_device(selected_view)->is_xinput()) {
-        current_ascii->render_japanese_format(Vector3(position.x+168.0f,position.y+320.0f,0.0f),keyconfig_pad_help[cursor.current_value()]);
+        current_ascii->render_japanese_format(FVector(position.x+168.0f,position.y+320.0f,0.0f),keyconfig_pad_help[cursor.current_value()]);
     } else {
-        current_ascii->render_japanese_format(Vector3(position.x+168.0f,position.y+360.0f,0.0f),"\x90""\xdd""\x92""\xe8""\x82""\xb7""\x82""\xe9""\x83""{\x83""^\x83""\x93""\x82""\xf0""\x8f""\x87""\x94""\xd4""\x82""\xc9""\x89""\x9f""\x82""\xb5""\x82""\xdc""\x82""\xb7""");
-        current_ascii->render_japanese_format(Vector3(position.x+168.0f,position.y+380.0f,0.0f),keyconfig_keyboard_help[cursor.current_value()]);
+        current_ascii->render_japanese_format(FVector(position.x+168.0f,position.y+360.0f,0.0f),"\x90""\xdd""\x92""\xe8""\x82""\xb7""\x82""\xe9""\x83""{\x83""^\x83""\x93""\x82""\xf0""\x8f""\x87""\x94""\xd4""\x82""\xc9""\x89""\x9f""\x82""\xb5""\x82""\xdc""\x82""\xb7""");
+        current_ascii->render_japanese_format(FVector(position.x+168.0f,position.y+380.0f,0.0f),keyconfig_keyboard_help[cursor.current_value()]);
     }
     current_ascii->set_color(0xffffffff);
     current_ascii->set_scale(1.0f,1.0f);
@@ -80,8 +80,8 @@ std::int32_t KeyConfigTaskInf::draw_bindings() {
 
 std::int32_t KeyConfigTaskInf::draw_devices() {
     current_ascii->set_font(7);
-    Vector3 point = position;
-    Vector3 saved;
+    FVector point = position;
+    FVector saved;
     current_ascii->set_alignment(0,1);
     current_ascii->set_color(0xffffffff);
     current_ascii->set_shadow_color(0xff000000);
@@ -122,13 +122,13 @@ std::int32_t KeyConfigTaskInf::draw_devices() {
     current_ascii->set_alignment(0,0);
     switch (cursor.current_value()) {
     case 0:
-        current_ascii->render_japanese_format(Vector3(position.x+168.0f,position.y+320.0f,0.0f),"\x8d""\xb6""\x89""E\x82""\xc5""\x90""\xdd""\x92""\xe8""\x82""\xb7""\x82""\xe9""\x93""\xfc""\x97""\xcd""\x8b""@\x8a""\xed""\x82""\xf0""\x91""I\x91""\xf0""");
+        current_ascii->render_japanese_format(FVector(position.x+168.0f,position.y+320.0f,0.0f),"\x8d""\xb6""\x89""E\x82""\xc5""\x90""\xdd""\x92""\xe8""\x82""\xb7""\x82""\xe9""\x93""\xfc""\x97""\xcd""\x8b""@\x8a""\xed""\x82""\xf0""\x91""I\x91""\xf0""");
         break;
     case 1:
-        current_ascii->render_japanese_format(Vector3(position.x+168.0f,position.y+300.0f,0.0f),"\x83""{\x83""^\x83""\x93""\x90""\xdd""\x92""\xe8""\x82""\xf0""\x8f""\x89""\x8a""\xfa""\x90""\xdd""\x92""\xe8""\x82""\xc9""\x96""\xdf""\x82""\xb5""\x82""\xdc""\x82""\xb7""");
+        current_ascii->render_japanese_format(FVector(position.x+168.0f,position.y+300.0f,0.0f),"\x83""{\x83""^\x83""\x93""\x90""\xdd""\x92""\xe8""\x82""\xf0""\x8f""\x89""\x8a""\xfa""\x90""\xdd""\x92""\xe8""\x82""\xc9""\x96""\xdf""\x82""\xb5""\x82""\xdc""\x82""\xb7""");
         break;
     case 2:
-        current_ascii->render_japanese_format(Vector3(position.x+168.0f,position.y+300.0f,0.0f),"\x83""{\x83""^\x83""\x93""\x90""\xdd""\x92""\xe8""\x82""\xa9""\x82""\xe7""\x96""\xdf""\x82""\xe8""\x82""\xdc""\x82""\xb7""");
+        current_ascii->render_japanese_format(FVector(position.x+168.0f,position.y+300.0f,0.0f),"\x83""{\x83""^\x83""\x93""\x90""\xdd""\x92""\xe8""\x82""\xa9""\x82""\xe7""\x96""\xdf""\x82""\xe8""\x82""\xdc""\x82""\xb7""");
         break;
     }
     current_ascii->set_color(0xffffffff);

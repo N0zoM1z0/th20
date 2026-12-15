@@ -14,7 +14,7 @@ void Session::set_result_counter(std::int32_t value) {
     field_78 = value;
 }
 
-AnimationFile* Graphics::text_anm_file() {
+SprtGroupInf* Graphics::text_anm_file() {
     return text_anm;
 }
 

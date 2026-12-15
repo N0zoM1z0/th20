@@ -1,10 +1,10 @@
 #pragma once
-// ScreenInf uses an actual TaskInfo base and a Timer at original +0x30.
+// ScreenInf uses an actual TaskInf base and a Timer at original +0x30.
 #include "TaskInfo.hpp"
 #include "Timer.hpp"
 #include <cstddef>
 #include <cstdint>
-class ScreenInf : public th20::TaskInfo {
+class ScreenInf : public th20::TaskInf {
 public:
     ScreenInf() noexcept;
     ~ScreenInf() override;
@@ -28,7 +28,7 @@ NativeScreenInf* __cdecl screen_factory_4250f0(std::int32_t mode,std::uint32_t p
     std::uint32_t p2,std::uint32_t p3,std::uint32_t p4,std::int32_t priority,std::uint32_t view);
 NativeScreenInf* screen_effect_priority(std::int32_t mode, std::uint32_t p1,
     std::uint32_t p2, std::uint32_t p3, std::uint32_t p4, std::int32_t priority);
-// Native 37B default-priority wrapper, selected by Bomb/Screen callers.
+// Native 37B default-priority wrapper, selected by BombBaseInf/Screen callers.
 NativeScreenInf* __cdecl screen_effect_default_425090(std::int32_t mode,std::uint32_t p1,
     std::uint32_t p2,std::uint32_t p3,std::uint32_t p4);
 }

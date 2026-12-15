@@ -16,21 +16,21 @@ extern const float native_laser_weight_speed_high_56f7a8;
 extern const float native_eighty_56fa30;
 
 std::int32_t LaserCurveInf::count_rectangle_hits(
-    const Vector3& center, const Vector3& size, float direction,
+    const FVector& center, const FVector& size, float direction,
     std::int32_t, std::int32_t argument, std::int32_t* enemy_overlap) {
     if (argument != 0 && field_6cc != 0) return 0;
 
     std::int32_t hit_count = 0;
     std::int32_t point_index = 0;
-    Vector3 lower_corner;
-    Vector3 half_size;
-    Vector3 point;
-    const Vector3 base_position_snapshot = this->position;
+    FVector lower_corner;
+    FVector half_size;
+    FVector point;
+    const FVector base_position_snapshot = this->position;
     half_size = size / native_screen_half_2_56c8d0;
     lower_corner = center - half_size;
     half_size = center + half_size;
 
-    LaserCurvePathPoint* current_point = point_data;
+    LaserCurveVtxInf* current_point = point_data;
     point_index = 0;
     for (; point_index < static_cast<std::int32_t>(parameters.count); ++point_index) {
         point = current_point->position;

@@ -7,14 +7,14 @@
 namespace th20 {
 extern const char* option_labels[6];
 extern const char* option_display_descriptions[10];
-void style_menu_entry(Vector3*, std::int32_t, Cursor*, std::int32_t, std::int32_t);
+void style_menu_entry(FVector*, std::int32_t, Cursor*, std::int32_t, std::int32_t);
 
 std::int32_t OptionTaskInf::draw() {
     if (current_keyconfig)
         return 1;
     current_ascii->set_font(7);
-    Vector3 point = position;
-    Vector3 saved;
+    FVector point = position;
+    FVector saved;
     current_ascii->set_alignment(0, 1);
     point.x += 168.0f;
     current_ascii->set_color(0xffffffff);
@@ -68,23 +68,23 @@ std::int32_t OptionTaskInf::draw() {
     current_ascii->set_alignment(0, 0);
     switch (cursor.current_value()) {
     case 0:
-        current_ascii->render_japanese_format(Vector3(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x89""\xe6""\x96""\xca""\x82""\xcc""\x90""\xdd""\x92""\xe8""\x82""\xf0""\x95""\xcf""\x8d""X\x82""\xb5""\x82""\xdc""\x82""\xb7""");
-        current_ascii->render_japanese_format(Vector3(position.x + 168.0f, position.y + 320.0f, 0.0f), option_display_descriptions[window_state.display_mode()]);
+        current_ascii->render_japanese_format(FVector(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x89""\xe6""\x96""\xca""\x82""\xcc""\x90""\xdd""\x92""\xe8""\x82""\xf0""\x95""\xcf""\x8d""X\x82""\xb5""\x82""\xdc""\x82""\xb7""");
+        current_ascii->render_japanese_format(FVector(position.x + 168.0f, position.y + 320.0f, 0.0f), option_display_descriptions[window_state.display_mode()]);
         break;
     case 1:
-        current_ascii->render_japanese_format(Vector3(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x89""\xb9""\x8a""y\x82""\xcc""\x89""\xb9""\x97""\xca""\x82""\xf0""\x95""\xcf""\x8d""X\x82""\xb5""\x82""\xdc""\x82""\xb7""");
+        current_ascii->render_japanese_format(FVector(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x89""\xb9""\x8a""y\x82""\xcc""\x89""\xb9""\x97""\xca""\x82""\xf0""\x95""\xcf""\x8d""X\x82""\xb5""\x82""\xdc""\x82""\xb7""");
         break;
     case 2:
-        current_ascii->render_japanese_format(Vector3(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x8c""\xf8""\x89""\xca""\x89""\xb9""\x82""\xcc""\x89""\xb9""\x97""\xca""\x82""\xf0""\x95""\xcf""\x8d""X\x82""\xb5""\x82""\xdc""\x82""\xb7""");
+        current_ascii->render_japanese_format(FVector(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x8c""\xf8""\x89""\xca""\x89""\xb9""\x82""\xcc""\x89""\xb9""\x97""\xca""\x82""\xf0""\x95""\xcf""\x8d""X\x82""\xb5""\x82""\xdc""\x82""\xb7""");
         break;
     case 3:
-        current_ascii->render_japanese_format(Vector3(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x83""R\x83""\x93""\x83""g\x83""\x8d""\x81""[\x83""\x89""\x81""[\x82""\xcc""\x90""\xdd""\x92""\xe8""\x82""\xf0""\x95""\xcf""\x8d""X\x82""\xb5""\x82""\xdc""\x82""\xb7""");
+        current_ascii->render_japanese_format(FVector(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x83""R\x83""\x93""\x83""g\x83""\x8d""\x81""[\x83""\x89""\x81""[\x82""\xcc""\x90""\xdd""\x92""\xe8""\x82""\xf0""\x95""\xcf""\x8d""X\x82""\xb5""\x82""\xdc""\x82""\xb7""");
         break;
     case 4:
-        current_ascii->render_japanese_format(Vector3(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x8f""\x89""\x8a""\xfa""\x90""\xdd""\x92""\xe8""\x82""\xc9""\x96""\xdf""\x82""\xb5""\x82""\xdc""\x82""\xb7""");
+        current_ascii->render_japanese_format(FVector(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x8f""\x89""\x8a""\xfa""\x90""\xdd""\x92""\xe8""\x82""\xc9""\x96""\xdf""\x82""\xb5""\x82""\xdc""\x82""\xb7""");
         break;
     case 5:
-        current_ascii->render_japanese_format(Vector3(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x90""\xdd""\x92""\xe8""\x89""\xe6""\x96""\xca""\x82""\xa9""\x82""\xe7""\x96""\xdf""\x82""\xe8""\x82""\xdc""\x82""\xb7""");
+        current_ascii->render_japanese_format(FVector(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x90""\xdd""\x92""\xe8""\x89""\xe6""\x96""\xca""\x82""\xa9""\x82""\xe7""\x96""\xdf""\x82""\xe8""\x82""\xdc""\x82""\xb7""");
         break;
     }
     current_ascii->set_color(0xffffffff);

@@ -1,4 +1,4 @@
-// Full 49-mode / two-stage Animation draw dispatcher reconstructed from the
+// Full 49-mode / two-stage SprtInf draw dispatcher reconstructed from the
 // immutable 5,993-byte original at 0x00443880. SOURCE-PRESENT EXACT under the
 // pinned MSVC x86 profile: 5,993B/1,501 heads, 123 E8 calls and 32/32 body
 // HIGHLOW sites; all 5,376 ordinary bytes match. The 6,316B COFF contribution
@@ -15,10 +15,10 @@
 #include <cstdint>
 
 namespace th20 {
-std::uint32_t __fastcall animation_draw_color_490(Animation*);
-std::uint32_t __fastcall animation_draw_color_494(Animation*);
-std::uint32_t __fastcall animation_draw_enabled(Animation*);
-float __fastcall animation_inherited_aux_scale_x(Animation*);
+std::uint32_t __fastcall animation_draw_color_490(SprtInf*);
+std::uint32_t __fastcall animation_draw_color_494(SprtInf*);
+std::uint32_t __fastcall animation_draw_enabled(SprtInf*);
+float __fastcall animation_inherited_aux_scale_x(SprtInf*);
 std::int32_t __fastcall graphics_enable_fog(Graphics*);
 std::int32_t __fastcall graphics_disable_fog(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
@@ -26,28 +26,28 @@ std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 // Keep the width-half expression in the renderer argument phase. MSVC's
 // inline expansion preserves the native scale-first, width-second order.
 static __forceinline std::int32_t draw_shape_43c780_with_expanded_width(
-        AnimationDrawDetailedOwner* renderer, const Vector3& position,
+        AnimationDrawDetailedOwner* renderer, const FVector& position,
         float scale, float width, float height, float angle, int count,
         std::uint32_t color0, std::uint32_t color1) {
     return renderer->draw_shape_43c780(position.x, position.y, scale,
         width + (height / 2.0f), height, angle, count, color0, color1);
 }
 static __forceinline std::int32_t draw_shape_43c780_with_reduced_width(
-        AnimationDrawDetailedOwner* renderer, const Vector3& position,
+        AnimationDrawDetailedOwner* renderer, const FVector& position,
         float scale, float width, float height, float angle, int count,
         std::uint32_t color0, std::uint32_t color1) {
     return renderer->draw_shape_43c780(position.x, position.y, scale,
         width - (height / 2.0f), height, angle, count, color0, color1);
 }
 static __forceinline std::int32_t draw_shape_43df30_with_expanded_width(
-        AnimationDrawDetailedOwner* renderer, const Vector3& position,
+        AnimationDrawDetailedOwner* renderer, const FVector& position,
         float scale, float width, float height, float angle, int count,
         std::uint32_t color0, std::uint32_t color1) {
     return renderer->draw_shape_43df30(position.x, position.y,
         width + (height / 2.0f), scale, height, angle, count, color0, color1);
 }
 static __forceinline std::int32_t draw_shape_43df30_with_reduced_width(
-        AnimationDrawDetailedOwner* renderer, const Vector3& position,
+        AnimationDrawDetailedOwner* renderer, const FVector& position,
         float scale, float width, float height, float angle, int count,
         std::uint32_t color0, std::uint32_t color1) {
     return renderer->draw_shape_43df30(position.x, position.y,
@@ -58,13 +58,13 @@ static __forceinline std::int32_t draw_shape_43df30_with_reduced_width(
 static_assert(offsetof(AnimationBase, color_490) == 0x490);
 static_assert(offsetof(AnimationBase, color_494) == 0x494);
 static_assert(offsetof(AnimationBase, flags) == 0x498);
-static_assert(offsetof(Animation, callback) == 0x568);
-static_assert(offsetof(Animation, retirement_state) == 0x570);
+static_assert(offsetof(SprtInf, callback) == 0x568);
+static_assert(offsetof(SprtInf, retirement_state) == 0x570);
 static_assert(offsetof(WindowState, scale) == 0x20C0);
 #endif
 
 
-std::int32_t AnimationPoolOwner::draw(Animation* animation) {
+std::int32_t AnimationPoolOwner::draw(SprtInf* animation) {
     // Original ECX this is the existing game AnimationPoolOwner. The
     // same-layout local view provides names for currently unsourced private
     // renderer methods; no duplicate vtable or object storage is produced.
@@ -172,7 +172,7 @@ std::int32_t AnimationPoolOwner::draw(Animation* animation) {
     // 26..46; the physical second jump-table indexes mode -16. Keep the
     // complete nested dispatcher in this same main-switch case block:
     // moving it outside inserts non-native return branches before it.
-    Vector3 position;
+    FVector position;
     float angle = animation->rotation_z_value();
     float width = animation->width();
     float height = animation->height();

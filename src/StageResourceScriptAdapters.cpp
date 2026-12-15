@@ -13,12 +13,12 @@ extern const float native_zero_56e0e8;
 
 void stage_vm_assign_animation(StageBackgroundScriptState& state,
                                std::int32_t index, std::int32_t script) {
-    Animation& animation = state.animations[index];
+    SprtInf& animation = state.animations[index];
     animation.release_resources();
     state.owner->animation_file_value->bind_animation(&animation, script);
 }
 
-void stage_vm_stop_animation(Animation& animation) {
+void stage_vm_stop_animation(SprtInf& animation) {
     animation.stop();
 }
 
@@ -36,7 +36,7 @@ void stage_vm_reset_meshes(StageBackgroundScriptState& state) {
         current_animation_pool->select_view(index);
         if (native_zero_56e0e8 < 112.0f) {
             auto* created = process_allocator->allocate_object<
-                RenderMesh, std::int32_t, std::int32_t, std::int32_t, std::int32_t>(
+                RenderMeshInf, std::int32_t, std::int32_t, std::int32_t, std::int32_t>(
                     "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\effect.cpp:430 SprtID",
                     17, state.mesh_mode == 1 ? 7 : 17, 0, index);
             state.scalars.meshes[index] = created;
@@ -44,7 +44,7 @@ void stage_vm_reset_meshes(StageBackgroundScriptState& state) {
     }
 }
 
-void stage_vm_interrupt_animations(StageResourceOwner& owner, std::uint32_t event) {
+void stage_vm_interrupt_animations(BackGroundInf& owner, std::uint32_t event) {
     owner.interrupt_animations(static_cast<std::int32_t>(event));
 }
 

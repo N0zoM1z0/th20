@@ -5,7 +5,7 @@
 #include "DiagnosticAllocator.hpp"
 #include <d3d9.h>
 namespace th20 {
-void NativeFileClearPoolView::cleanup_texture_44c510(TextureRecord* record) {
+void NativeFileClearPoolView::cleanup_texture_44c510(SprtGroupTexInf* record) {
     if(record->texture){
         record->texture->Release();
         record->texture=nullptr;

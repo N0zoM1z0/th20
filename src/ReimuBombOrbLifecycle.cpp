@@ -9,7 +9,7 @@
 
 namespace th20 {
 
-void ReimuBombOrb::initialize(std::int32_t index, const Vector3& position, std::int32_t strength) {
+void ReimuBombOrb::initialize(std::int32_t index, const FVector& position, std::int32_t strength) {
     {
         motion.set_motion_vector(position);
     }
@@ -19,7 +19,7 @@ void ReimuBombOrb::initialize(std::int32_t index, const Vector3& position, std::
     age = 0;
     ordinal = index;
     damage = hit_controller(0)->create_circle(motion.position_ref(),56.0f,0.0f,9999,strength);
-    DamageRegion* region = damage.resolve();
+    HitInf* region = damage.resolve();
     region->set_value_a0(3);
     region->enable_flag4();
 }

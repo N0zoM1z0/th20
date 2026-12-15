@@ -54,13 +54,13 @@ std::int32_t ItemInf::initialize(std::int32_t index) {
 ItemInf* Context::item_controller() {return object_0c;}
 void Context::set_item_controller(ItemInf* owner) {object_0c=owner;}
 ItemInf* item_controller(std::int32_t index) {return session.context(index).item_controller();}
-void ItemInf::spawn_many(const Vector3* position,std::int32_t count,std::int32_t type) {
+void ItemInf::spawn_many(const FVector* position,std::int32_t count,std::int32_t type) {
     while(count>0) {
         spawn(type,*position,0xffffffffu,script_random.signed_range(3.1415927410125732f/180.0f*10.0f)-3.1415927410125732f/2.0f,2.0f,0,0,-1);
         --count;
     }
 }
-void OverlayCounter::add_reward(const Vector3* position,std::int32_t amount,std::int32_t type) {
+void OverlayCounter::add_reward(const FVector* position,std::int32_t amount,std::int32_t type) {
     current=static_cast<std::int32_t>(static_cast<std::uint32_t>(current)+static_cast<std::uint32_t>(amount));
     while(current>threshold) {
         auto* owner=item_controller(0);owner->spawn_many(position,1,type);

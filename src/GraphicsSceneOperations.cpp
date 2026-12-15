@@ -26,7 +26,7 @@ std::int32_t Graphics::preload_stage_music(std::int32_t index, const char* filen
 }
 
 void release_scene_task_4217c0(void* task) {
-    auto* owner = static_cast<TaskInfo*>(task);
+    auto* owner = static_cast<TaskInf*>(task);
     if (owner) {
         process_allocator->release_object(owner);
         owner = nullptr;

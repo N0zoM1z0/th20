@@ -51,7 +51,7 @@ std::int32_t PlayerTable::clamped_field_208() {
 }
 std::int32_t Session::clamped_field_1fc() { return table.clamped_field_1fc(); }
 std::int32_t Session::clamped_field_204() { return table.clamped_field_204(); }
-EnemyController* enemy_controller(std::int32_t index) {
+EnemyCtrlInf* enemy_controller(std::int32_t index) {
     return session.context(index).enemy_controller();
 }
 void PlayerTable::add_continue_count(std::int32_t delta) {

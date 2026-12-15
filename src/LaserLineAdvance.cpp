@@ -69,7 +69,7 @@ retry_commands:
         }
     }
     if (timer_6ac.at_most(0) && timer_6bc.at_most(0)) {
-        Vector3 end;
+        FVector end;
         polar(end, angle, field_74);
         end += position;
         if (bullet_position_outside_screen(position, speed, speed) != 0 &&

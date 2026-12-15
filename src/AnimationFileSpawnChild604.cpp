@@ -7,14 +7,14 @@
 
 namespace th20 {
 
-AnimationHandle AnimationFile::spawn_child(std::int32_t script,Animation* parent,std::uint32_t flags) {
+AnimationHandle SprtGroupInf::spawn_child(std::int32_t script,SprtInf* parent,std::uint32_t flags) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));
     ++field_68;
-    Animation* const animation=current_animation_pool->allocate_animation();
+    SprtInf* const animation=current_animation_pool->allocate_animation();
     const std::uint32_t renderer_value=parent->field_4e8;
     animation->base.field_14=parent->base.field_14;
     animation->base.flags.word_04|=0x200u;
-    animation->vector_5bc=Vector3(0.0f,0.0f,0.0f);
+    animation->vector_5bc=FVector(0.0f,0.0f,0.0f);
     animation->field_4e8=renderer_value;
     if((flags&4u)!=0) animation->base.flags.word_04|=0x40000u;
     else animation->base.flags.word_04&=~0x40000u;

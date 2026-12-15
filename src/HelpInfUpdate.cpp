@@ -18,7 +18,7 @@ void load_help_image(void*);
 #define HELP_PRESS(mask) (!(((2 & 1) == 1) || !process_input_views[2]) ? process_input_views[2]->pressed_bits(mask) : 0)
 
 std::int32_t HelpInf::update() {
-    Vector3 position(image_x,0.0f,0.0f);
+    FVector position(image_x,0.0f,0.0f);
     switch (state) {
     case 0:
         state = 1;

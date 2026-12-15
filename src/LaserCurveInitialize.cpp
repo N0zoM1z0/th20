@@ -11,8 +11,8 @@
 
 namespace th20 {
 
-extern const Vector3 native_curve_zero_velocity_571068;
-void __fastcall set_animation_flag_byte_01_one(Animation* animation);
+extern const FVector native_curve_zero_velocity_571068;
+void __fastcall set_animation_flag_byte_01_one(SprtInf* animation);
 
 std::int32_t LaserCurveInf::initialize_laser(const void* input) {
     parameters = *static_cast<const LaserType2Parameters*>(input);
@@ -63,21 +63,21 @@ std::int32_t LaserCurveInf::initialize_laser(const void* input) {
     set_animation_flag_byte_01_one(&animation_1);
     animation_1.base.flags.bytes_00.animation_mode = 1;
     animation_1.base.flags.bits_0b.viewport_placement_mode = 1;
-    field_132c = static_cast<SpriteTexturedVertex*>(process_allocator->allocate_bytes(
-        parameters.count * sizeof(SpriteTexturedVertex) * 2,
+    field_132c = static_cast<sprtVERTEXC*>(process_allocator->allocate_bytes(
+        parameters.count * sizeof(sprtVERTEXC) * 2,
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:2597 sprtVERTEXC"));
     if (field_132c == nullptr)
         return -1;
-    point_data = static_cast<LaserCurvePathPoint*>(process_allocator->allocate_bytes(
-        parameters.count * sizeof(LaserCurvePathPoint),
+    point_data = static_cast<LaserCurveVtxInf*>(process_allocator->allocate_bytes(
+        parameters.count * sizeof(LaserCurveVtxInf),
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:2599 LaserCurveVtxInf"));
     if (point_data == nullptr)
         return -1;
-    std::memset(field_132c, 0, parameters.count * sizeof(SpriteTexturedVertex) * 2);
-    std::memset(point_data, 0, parameters.count * sizeof(LaserCurvePathPoint));
+    std::memset(field_132c, 0, parameters.count * sizeof(sprtVERTEXC) * 2);
+    std::memset(point_data, 0, parameters.count * sizeof(LaserCurveVtxInf));
     position = parameters.position;
     if (parameters.radial_offset != 0.0f) {
-        Vector3 offset;
+        FVector offset;
         polar(offset, parameters.angle, parameters.radial_offset);
         position.x += offset.x;
         position.y += offset.y;
@@ -98,11 +98,11 @@ std::int32_t LaserCurveInf::initialize_laser(const void* input) {
     timer_48 = parameters.time;
     if (parameters.path != nullptr) {
         path_state = *parameters.path;
-        LaserCurvePathState* tail = &path_state;
+        CurveEquationInf* tail = &path_state;
         CurveNode* node = parameters.path;
         while (node != nullptr) {
             if (node->next != nullptr) {
-                tail->next = process_allocator->allocate_object<LaserCurvePathState>(
+                tail->next = process_allocator->allocate_object<CurveEquationInf>(
                     "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:2638 CurveEquationInf");
                 if (tail->next == nullptr)
                     return -1;
@@ -148,7 +148,7 @@ std::int32_t LaserCurveInf::initialize_laser(const void* input) {
     field_88_real = 1.0f;
     field_84_real = 1.0f;
     field_6dc = parameters.count - 1;
-    runtime_state_6d8 = static_cast<LaserRuntimeState*>(process_allocator->allocate_bytes(
+    runtime_state_6d8 = static_cast<LaserHitDataInf*>(process_allocator->allocate_bytes(
         field_6dc * 0x3c,
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:2719 LaserHitDataInf"));
     if (runtime_state_6d8 == nullptr)

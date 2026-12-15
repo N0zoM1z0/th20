@@ -4,7 +4,7 @@
 
 namespace th20 {
 
-std::int32_t BombController::update() {
+std::int32_t BombInf::update() {
     current_animation_pool->select_view(view_index);
     if (active_bomb != nullptr) {
         if (active())

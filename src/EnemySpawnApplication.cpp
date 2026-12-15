@@ -132,7 +132,7 @@ std::int32_t EnemyInf::defeat() {
         terminate_async();
         reset();
         select_subroutine_index(state.field_27c);
-        EclManager::tick(0.0f);
+        SptInf::tick(0.0f);
         state.field_27c = -1;
         if ((state.flags.word_04 >> 27) & 1u) return 0;
     }

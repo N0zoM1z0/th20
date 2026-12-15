@@ -7,7 +7,7 @@ char* SoundInf::queued_track_name() {
     return queued_track;
 }
 
-AnimationFile* FrontInf::message_animation_file() {
+SprtGroupInf* FrontInf::message_animation_file() {
     return message_file;
 }
 

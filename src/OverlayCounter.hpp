@@ -4,7 +4,7 @@
 #include <cstdint>
 
 namespace th20 {
-struct Vector3;
+struct FVector;
 
 // REF-032: native Overlay constructs this 8-byte member at offset 0x38.
 // Native reward accounting uses signed comparisons and modulo32 addition.
@@ -16,7 +16,7 @@ struct OverlayCounter {
 
     OverlayCounter() noexcept;
     void reset();
-    void add_reward(const Vector3*,std::int32_t,std::int32_t);
+    void add_reward(const FVector*,std::int32_t,std::int32_t);
 };
 
 static_assert(sizeof(OverlayCounter) == 8);

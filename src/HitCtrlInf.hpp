@@ -9,11 +9,11 @@
 
 namespace th20 {
 // Native RTTI, construction and consumers establish the whole owner and pool.
-class HitCtrlInf : public TaskInfo {
+class HitCtrlInf : public TaskInf {
 public:
-    std::array<DamageRegion,256> pool;
+    std::array<HitInf,256> pool;
     std::uint32_t next_handle;
-    IntrusiveList<DamageRegion> active,free;
+    IntrusiveList<HitInf> active,free;
     std::uint32_t visited;
     Timer age;
     std::int32_t view_index;
@@ -24,15 +24,15 @@ public:
     std::int32_t initialize(std::int32_t index);
     void select_context(std::int32_t index);
     void advance_handle();
-    DamageRegion* find(DamageHandle handle);
-    DamageRegion* allocate();
-    void detach(DamageRegion* region);
+    HitInf* find(DamageHandle handle);
+    HitInf* allocate();
+    void detach(HitInf* region);
     std::int32_t update();
-    int query_damage(const Vector3& position, const Vector2* bounds, float angle, float radius,
-                     int* secondary_damage, Vector3* impact, int preview, EnemyHandle target);
+    int query_damage(const FVector& position, const Vector2* bounds, float angle, float radius,
+                     int* secondary_damage, FVector* impact, int preview, EnemyHandle target);
     static std::int32_t update_callback(void* owner);
-    DamageHandle create_rectangle(const Vector3&,float,float,float,std::int32_t,std::int32_t);
-    DamageHandle create_circle(const Vector3&,float,float,std::int32_t,std::int32_t);
+    DamageHandle create_rectangle(const FVector&,float,float,float,std::int32_t,std::int32_t);
+    DamageHandle create_circle(const FVector&,float,float,std::int32_t,std::int32_t);
 };
 HitCtrlInf* hit_controller(std::int32_t index);
 HitCtrlInf* create_hit_controller(std::int32_t index);

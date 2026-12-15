@@ -1,10 +1,10 @@
-// Entire original BulletController radial cancellation gameplay method.
+// Entire original BulletInf radial cancellation gameplay method.
 // Uses the native IntrusiveList<Bullet> lifetime; the separate native radius
 // predicate and 662B individual cancellation routine remain external ABI.
 #include "Bullet.hpp"
 #include "BulletDistance.hpp"
 namespace th20 {
-std::int32_t BulletController::cancel_near(const Vector3& center,float radius,std::int32_t mode) {
+std::int32_t BulletInf::cancel_near(const FVector& center,float radius,std::int32_t mode) {
     std::int32_t cancelled=0;
     {
         auto& list=active;

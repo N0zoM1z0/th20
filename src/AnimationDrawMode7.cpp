@@ -1,4 +1,4 @@
-// Full strict native exact 753B/178-i386 Animation draw mode7 at 0x00441C00.
+// Full strict native exact 753B/178-i386 SprtInf draw mode7 at 0x00441C00.
 // Original D3DX transform, x87-returned vector depth, per-lane fog color
 // interpolation and the existing strict quad submit are ordinary natural C++.
 // All seven genuine E8 and 29 PE HIGHLOW source fields replay exactly.
@@ -22,8 +22,8 @@ static_assert(sizeof(D3DXMATRIX)==0x40);
 static_assert(offsetof(Graphics,current_viewport)==0xB00);
 static_assert(offsetof(ViewportState,fog)==0x150);
 static_assert(offsetof(FogValue,packed)==0x18);
-static_assert(offsetof(SpriteTexturedVertex,color)==0x10);
-static_assert(sizeof(SpriteTexturedVertex)==0x1c);
+static_assert(offsetof(sprtVERTEXC,color)==0x10);
+static_assert(sizeof(sprtVERTEXC)==0x1c);
 #endif
 
 union Mode7PackedColor {
@@ -32,7 +32,7 @@ union Mode7PackedColor {
 };
 static_assert(sizeof(Mode7PackedColor)==4);
 
-std::int32_t AnimationDrawDetailedOwner::draw_simple_mode7(Animation* animation) {
+std::int32_t AnimationDrawDetailedOwner::draw_simple_mode7(SprtInf* animation) {
     // This is the actual original 0x00441430 owner-member call, not a
     // fabricated free function or an alternate renderer instance.
     prepare_simple_mode7(animation);
@@ -42,7 +42,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_simple_mode7(Animation* animation)
     // as a D3DX four-lane transformed result. Its original type spelling
     // remains unresolved; no new layout or constructor is invented here.
     EnemyBounds projected[4];
-    Vector3 relative;
+    FVector relative;
     const float fog_range = process_graphics.current_viewport->fog.near_distance -
                             process_graphics.current_viewport->fog.far_distance;
     Mode7PackedColor selected;

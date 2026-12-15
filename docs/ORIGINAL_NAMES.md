@@ -30,10 +30,10 @@ described above. The first extraction is summarized below.
 
 ## Classes
 
-Current source name, original name, and evidence (R = RTTI through the vtable,
+Former source name, original name now used in the sources, and evidence (R = RTTI through the vtable,
 A = allocation label with original file, L = lambda scope).
 
-| Current | Original | Evidence |
+| Former | Original | Evidence |
 | --- | --- | --- |
 | GameController | GameInf | R, A game.cpp |
 | TaskInfo | TaskInf | R |
@@ -61,9 +61,9 @@ A = allocation label with original file, L = lambda scope).
 | NativePolygonMotionGroup | EffectLineSpark2Inf | R, A efflinespark2.cpp |
 | FunctionChainController | FuncCtrlInf | A main.cpp |
 | FunctionChainNode | funcChainInf | A func.cpp |
-| AnimationRendererStorage, AnimationPoolOwner and the `Native*` pool views | SprtCtrlInf | A main.cpp, L `getSprt(SprtID)` |
+| AnimationRendererStorage, AnimationPoolOwner and the `Native*` pool views | SprtCtrlInf (not yet merged) | A main.cpp, L `getSprt(SprtID)` |
 | Animation | SprtInf | A sprtlib.cpp, mother.cpp, L |
-| AnimationHandle (and the separate SprtID) | SprtID | A effect.cpp, L |
+| AnimationHandle (and the separate SprtID) | SprtID (not yet merged) | A effect.cpp, L |
 | AnimationFile | SprtGroupInf | A sprtlib.cpp |
 | TextureRecord | SprtGroupTexInf | A sprtlib.cpp |
 | SpriteData | SprtDataInf | A sprtlib.cpp |
@@ -98,8 +98,9 @@ source type yet: `StageFileHeaderInf`, `ScoreFileHeaderInf`, `ScoreChunkInf`,
 `ReplayFrameDataInf`, `ReplayDataHeaderInf` and `EnemyDataInf::BossRenderInf`.
 
 The mapping for an allocation label comes from the type allocated next to
-it in our source. Rows that rely on that alone (no RTTI) should be checked
-against the allocation size when the class is renamed.
+it in our source. The class renames above were applied on 2026-12-15 (see
+[SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md)), except the two rows marked
+not yet merged. Source and header file names were not changed.
 
 ## Methods
 

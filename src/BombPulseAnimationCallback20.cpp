@@ -2,7 +2,7 @@
 #include "NativeBombPulseViews.hpp"
 #include "NativeBombPulseAnimationCallbacks.hpp"
 namespace th20 {
-std::int32_t __cdecl bomb_pulse_animation_callback_478380(Animation* animation) {
+std::int32_t __cdecl bomb_pulse_animation_callback_478380(SprtInf* animation) {
     NativeBombPulseAnimationDelegate delegate;
     return delegate.update_478610(animation);
 }

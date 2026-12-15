@@ -5,7 +5,7 @@
 #include "ScalarMath.hpp"
 namespace th20 {
 extern const float native_pi, native_one;
-std::int32_t PlayerShot::update_homing() {
+std::int32_t ShotInf::update_homing() {
     if (field_9c==2) return 0;
     if (!context->enemy_controller()) {
         handle_a0=0;

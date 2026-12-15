@@ -1,4 +1,4 @@
-// Whole original 1022B AnimationFile resource loader: native STRICT EXACT.
+// Whole original 1022B SprtGroupInf resource loader: native STRICT EXACT.
 // Complete original 219 i386, 23 genuine E8 and 12 real PE HIGHLOW roles.
 // The true Renderer-side per-group parser has distinct original 336B code.
 // No guessed wchar_t[130]: the original has a 260B narrow character path
@@ -24,7 +24,7 @@ std::int32_t NativeAnimationFileLoadView::load_resource_44a700(const char* reque
     std::uint32_t scripts_total=0;
     std::uint32_t sprites_total=0;
     std::int32_t index=0;
-    // Actual native owner stores this buffer at AnimationFile+0x3C.
+    // Actual native owner stores this buffer at SprtGroupInf+0x3C.
     bytes=raw;
     std::filesystem::path disk_path(requested);
     filename=disk_path.filename().string<char>(std::allocator<char>{});
@@ -41,10 +41,10 @@ std::int32_t NativeAnimationFileLoadView::load_resource_44a700(const char* reque
             reinterpret_cast<const std::uint8_t*>(group)+group->next_header_offset);
     }
     texture_count=static_cast<std::int32_t>(group_count);
-    textures=process_allocator->allocate_array<TextureRecord>(
+    textures=process_allocator->allocate_array<SprtGroupTexInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\sprtlib.cpp:905 SprtGroupTexInf",
         static_cast<std::int32_t>(group_count));
-    sprites=process_allocator->allocate_array<SpriteData>(
+    sprites=process_allocator->allocate_array<SprtDataInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\sprtlib.cpp:906 SprtDataInf",
         static_cast<std::int32_t>(sprites_total));
     scripts=process_allocator->allocate_array<AnmInstruction*>(
@@ -70,7 +70,7 @@ std::int32_t NativeAnimationFileLoadView::load_resource_44a700(const char* reque
     // Original final-group fallthrough allocates templates AFTER the loop.
     // The unsuccessful per-group result has its own earlier return and
     // path destructor; the two native EH exits must not be combined.
-    templates=process_allocator->allocate_array<Animation>(
+    templates=process_allocator->allocate_array<SprtInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\sprtlib.cpp:929 SprtInf",
         static_cast<std::int32_t>(scripts_total));
     return 0;

@@ -5,10 +5,10 @@ void NativeAnimationVector2ConfigView::interpolate_secondary_scale_438db0(
         std::int32_t frames, std::int32_t curve,
         const Vector2& from, const Vector2& to) {
     Vector2Interpolation* interpolation=
-        &reinterpret_cast<Animation*>(this)->base.interpolation_220;
+        &reinterpret_cast<SprtInf*>(this)->base.interpolation_220;
     interpolation->begin(frames,curve,from,to);
 }
-void Animation::interpolate_scale_range(
+void SprtInf::interpolate_scale_range(
         std::int32_t frames, std::int32_t curve,
         const Vector2& from, const Vector2& to) {
     Vector2Interpolation* interpolation=
@@ -19,7 +19,7 @@ void NativeAnimationVector2ConfigView::interpolate_uv_scale_438e30(
         std::int32_t frames, std::int32_t curve,
         const Vector2& from, const Vector2& to) {
     Vector2Interpolation* interpolation=
-        &reinterpret_cast<Animation*>(this)->base.interpolation_260;
+        &reinterpret_cast<SprtInf*>(this)->base.interpolation_260;
     interpolation->begin(frames,curve,from,to);
 }
 }

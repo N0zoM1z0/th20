@@ -5,8 +5,8 @@
 #include "BulletDistance.hpp"
 #include <functional>
 namespace th20 {
-std::int32_t BulletController::cancel_near_if(const Vector3& center,float radius,
-    std::function<std::int32_t(Vector3&)> predicate) {
+std::int32_t BulletInf::cancel_near_if(const FVector& center,float radius,
+    std::function<std::int32_t(FVector&)> predicate) {
     std::int32_t count=0;
     {
         auto& list=active_list();

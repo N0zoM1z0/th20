@@ -8,9 +8,9 @@ LaserCurveInf::~LaserCurveInf() {
 }
 
 std::int32_t LaserCurveInf::slot_24() {
-    LaserCurvePathState* node = path_state.next;
+    CurveEquationInf* node = path_state.next;
     while (node != nullptr) {
-        LaserCurvePathState* next = node->next;
+        CurveEquationInf* next = node->next;
         process_allocator->release_object(node);
         // Retain the native released-cursor reset before advancing.
         node = nullptr;

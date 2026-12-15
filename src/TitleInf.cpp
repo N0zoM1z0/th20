@@ -58,7 +58,7 @@ extern const char* player_names[];
 extern const char* player_full_names[];
 // Sets the color of a main-menu entry from the cursor state and offsets
 // POSITION by the shake table (0x0046B590).
-void style_menu_entry(Vector3* position, std::int32_t entry, Cursor* cursor, std::int32_t flash,
+void style_menu_entry(FVector* position, std::int32_t entry, Cursor* cursor, std::int32_t flash,
                       std::int32_t shake);
 // Main-menu entry labels, starting with "Game Start".
 // Replay-list row formats: game, empty, user file, empty user file, spell practice.
@@ -121,14 +121,14 @@ using namespace th20;
 std::int32_t TitleInf::load() {
     update_node = register_update_disabled(11, title_update_callback, this);
     draw_node = register_draw_disabled(89, title_draw_callback, this);
-    AnimationFile* const file = static_cast<NativeRendererAnmFindOrLoadView*>(
+    SprtGroupInf* const file = static_cast<NativeRendererAnmFindOrLoadView*>(
         current_animation_pool)->load_file(11, "title.anm");
     animation_file = file;
     if (!file) {
         report_log_message(&diagnostic_log, native_front_resource_error_56f610);
         return -1;
     }
-    AnimationFile* const file_v = static_cast<NativeRendererAnmFindOrLoadView*>(
+    SprtGroupInf* const file_v = static_cast<NativeRendererAnmFindOrLoadView*>(
         current_animation_pool)->load_file(12, "title_v.anm");
     animation_file_v = file_v;
     if (!file_v) {
@@ -170,7 +170,7 @@ std::int32_t TitleInf::draw_practice_select() {
     switch (substate) {
     case 2:
     case 3: {
-        Vector3 position(80.0f, 80.0f, 0.0f);
+        FVector position(80.0f, 80.0f, 0.0f);
         current_ascii->set_font(7);
         if (mode_timer.at_least(10) || substate == 3) {
             position.x = 330.0f;
@@ -221,7 +221,7 @@ std::int32_t TitleInf::draw_spell_practice() {
         if (mode == 20) break;
     case 1:
     case 2: {
-        Vector3 position(330.0f, 191.0f, 0.0f);
+        FVector position(330.0f, 191.0f, 0.0f);
         current_ascii->set_font(2);
         current_ascii->set_shadow(1);
         for (std::int32_t entry = 0; entry < 5; entry++) {
@@ -291,7 +291,7 @@ std::int32_t TitleInf::draw_spell_practice() {
 std::int32_t TitleInf::draw_replay_save() {
     switch (substate) {
     case 2: {
-        Vector3 position(58.0f, 80.0f, 0.0f);
+        FVector position(58.0f, 80.0f, 0.0f);
         current_ascii->set_shadow(1);
         for (std::int32_t slot = 0; slot < 25; slot++) {
             if (cursor_24.selected(slot))
@@ -321,7 +321,7 @@ std::int32_t TitleInf::draw_replay_save() {
     }
     case 3: {
         const std::int32_t slot = replay_slot;
-        Vector3 position(58.0f, 240.0f, 0.0f);
+        FVector position(58.0f, 240.0f, 0.0f);
         if (mode_timer.less_than(10)) {
             position.y = (static_cast<float>(replay_slot * 15 + 80) - 240.0f) *
                              (10.0f - mode_timer.fraction()) / 10.0f + 240.0f;
@@ -337,7 +337,7 @@ std::int32_t TitleInf::draw_replay_save() {
             difficulty_names[info->difficulty], stage_short_names[8], info->slowdown);
         if (mode_timer.at_least(10)) {
             const std::int32_t character_count = std::strlen(name_entry_characters);
-            Vector3 name_position(112.0f, 240.0f, 0.0f);
+            FVector name_position(112.0f, 240.0f, 0.0f);
             current_ascii->set_color(0xFFFFFFFF);
             current_ascii->render_format(name_position, "%s", replay_name);
             name_position.x += replay_name_length * 9;
@@ -346,7 +346,7 @@ std::int32_t TitleInf::draw_replay_save() {
             current_ascii->render_format(name_position, "_");
             current_ascii->set_color(0xFFFFFFFF);
             name_position.x = 48.0f;
-            Vector3 key_position(212.0f, 360.0f, 0.0f);
+            FVector key_position(212.0f, 360.0f, 0.0f);
             for (std::int32_t key = 0; key < character_count; key++) {
                 if (name_cursor.selected(key))
                     current_ascii->set_color(0xFFFFFF00);
@@ -768,13 +768,13 @@ std::int32_t TitleInf::update_character_menu() {
 void TitleInf::update_background_wave() {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));
     if (background_mesh) {
-        SpriteTexturedVertex* vertex = background_mesh->vertices;
-        Vector3* position = background_mesh->positions;
+        sprtVERTEXC* vertex = background_mesh->vertices;
+        FVector* position = background_mesh->positions;
         background_mesh->initialize_surface_grid(0.0f, 0.0f,
             static_cast<float>(window_state.scaled_width),
             static_cast<float>(window_state.scaled_height));
-        Vector3 offset;
-        Vector3 center(process_graphics.viewports[2].offset_x + window_state.scaled_width / 2.0f,
+        FVector offset;
+        FVector center(process_graphics.viewports[2].offset_x + window_state.scaled_width / 2.0f,
                        process_graphics.viewports[2].offset_y + window_state.scaled_height / 2.0f,
                        0.0f);
         Angle angle;
@@ -845,7 +845,7 @@ std::int32_t TitleInf::draw_spell_list(std::int32_t group, std::int32_t row,
     }
     std::int32_t length = 0;
     std::int32_t widest = 0;
-    Vector3 position(220.0f, 168.0f, 0.0f);
+    FVector position(220.0f, 168.0f, 0.0f);
     for (std::int32_t entry = 0; entry < 5; entry++) {
         spell = title_spell_groups[group][row][entry];
         if (spell < 0) break;
@@ -879,7 +879,7 @@ std::int32_t TitleInf::draw_spell_list(std::int32_t group, std::int32_t row,
                 current_ascii->set_color(0xFFFFFFFF);
                 current_ascii->set_field_1a1e4(4);
                 // "本編でプレイしてないので選択できません": not yet played in the main game.
-                current_ascii->render_japanese_format(Vector3(236.0f, 380.0f, 0.0f),
+                current_ascii->render_japanese_format(FVector(236.0f, 380.0f, 0.0f),
                     "\x96\x7b\x95\xd2\x82\xc5\x83\x76\x83\x8c\x83\x43\x82\xb5\x82\xc4\x82\xc8\x82\xa2\x82\xcc\x82\xc5\x91\x49\x91\xf0\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1");
             }
         } else {
@@ -982,7 +982,7 @@ std::int32_t TitleInf::draw_music_room() {
     switch (substate) {
     case 1:
     case 2: {
-        Vector3 position(64.0f, 96.0f, 0.0f);
+        FVector position(64.0f, 96.0f, 0.0f);
         current_ascii->set_field_1a1c8(0xFFFFFFFF);
         current_ascii->set_shadow_color(0xFF000000);
         current_ascii->set_field_1a1e4(5);
@@ -1033,14 +1033,14 @@ std::int32_t TitleInf::draw_score_entry() {
         current_ascii->set_field_1a1e4(4);
         current_ascii->set_alignment(0, 1);
         {   // Character name and stone header.
-            current_ascii->render_japanese_format(Vector3(320.0f, 80.0f, 0.0f),
+            current_ascii->render_japanese_format(FVector(320.0f, 80.0f, 0.0f),
                                                   player_full_names[player_record(0)->field_08_value()]);
             StoneMenuInfo* const stones = stone_menu_info();
             const std::int32_t stone = player_record(0)->field_0c_value();
-            current_ascii->render_japanese_format(Vector3(320.0f, 96.0f, 0.0f), stones->stone_name(stone));
+            current_ascii->render_japanese_format(FVector(320.0f, 96.0f, 0.0f), stones->stone_name(stone));
             current_ascii->reset_style();
         }
-        Vector3 position(56.0f, 160.0f, 0.0f);
+        FVector position(56.0f, 160.0f, 0.0f);
         const std::int32_t difficulty = session.mode();
         current_ascii->set_shadow(1);
         for (std::int32_t rank = 0; rank < 10; rank++) {
@@ -1072,7 +1072,7 @@ std::int32_t TitleInf::draw_score_entry() {
         }
         if (!name_entered) {
             const std::int32_t character_count = std::strlen(name_entry_characters);
-            Vector3 name_position(92.0f, cursor_24.current_value() * 18.0f + 160.0f, 0.0f);
+            FVector name_position(92.0f, cursor_24.current_value() * 18.0f + 160.0f, 0.0f);
             current_ascii->set_color(0xFFFFFFFF);
             current_ascii->render_format(name_position, "%s", replay_name);
             name_position.x += replay_name_length * 9;
@@ -1081,7 +1081,7 @@ std::int32_t TitleInf::draw_score_entry() {
             current_ascii->render_format(name_position, "_");
             current_ascii->set_color(0xFFFFFFFF);
             name_position.x = 48.0f;
-            Vector3 key_position(212.0f, 360.0f, 0.0f);
+            FVector key_position(212.0f, 360.0f, 0.0f);
             for (std::int32_t key = 0; key < character_count; key++) {
                 if (name_cursor.selected(key))
                     current_ascii->set_color(0xFFFFFF00);
@@ -1119,14 +1119,14 @@ std::int32_t TitleInf::draw_player_data() {
         current_ascii->set_field_1a1e4(4);
         current_ascii->set_alignment(0, 1);
         {   // Character name and stone header.
-            current_ascii->render_japanese_format(Vector3(320.0f, 80.0f, 0.0f),
+            current_ascii->render_japanese_format(FVector(320.0f, 80.0f, 0.0f),
                                                   player_full_names[cursor_24 / 8]);
             StoneMenuInfo* const stones = stone_menu_info();
             const std::int32_t stone = cursor_24 % 8;
-            current_ascii->render_japanese_format(Vector3(320.0f, 96.0f, 0.0f), stones->stone_name(stone));
+            current_ascii->render_japanese_format(FVector(320.0f, 96.0f, 0.0f), stones->stone_name(stone));
             current_ascii->reset_style();
         }
-        Vector3 position(48.0f, 176.0f, 0.0f);
+        FVector position(48.0f, 176.0f, 0.0f);
         const std::int32_t difficulty = cursor_bc.current_value();
         ProgressProfile* const profile =
             progress_save_manager_5c6108->profile(cursor_24 / 8, cursor_24 % 8);
@@ -1188,7 +1188,7 @@ std::int32_t TitleInf::draw_player_data() {
                         digits[(spell + 1) % 10], name);
                     if (mode_timer.at_least(row)) {
                         current_ascii->render_japanese_format(
-                            Vector3(position.x + 300.0f, position.y, 0.0f), "%4d/%4d",
+                            FVector(position.x + 300.0f, position.y, 0.0f), "%4d/%4d",
                             profile->spells[spell].captures[0], profile->spells[spell].attempts[0]);
                     }
                 } else {
@@ -1202,7 +1202,7 @@ std::int32_t TitleInf::draw_player_data() {
                         profile->spells[spell].attempts[0]);
                     if (mode_timer.at_least(row)) {
                         current_ascii->render_japanese_format(
-                            Vector3(position.x + 300.0f, position.y, 0.0f), "%4d/%4d",
+                            FVector(position.x + 300.0f, position.y, 0.0f), "%4d/%4d",
                             profile->spells[spell].captures[0], profile->spells[spell].attempts[0]);
                     }
                 }
@@ -1235,8 +1235,8 @@ std::int32_t TitleInf::draw_main_menu() {
     case 2:
     case 3:
     case 4: {
-        Vector3 position(186.0f, 230.0f, 0.0f);
-        Vector3 saved;
+        FVector position(186.0f, 230.0f, 0.0f);
+        FVector saved;
         current_ascii->set_font(7);
         current_ascii->set_alignment(0, 1);
         current_ascii->set_shadow(0);
@@ -1260,8 +1260,8 @@ std::int32_t TitleInf::draw_main_menu() {
 std::int32_t TitleInf::draw_achievements() {
     switch (substate) {
     case 1: {
-        Vector3 position(130.0f, 120.0f, 0.0f);
-        Vector3 row_start;
+        FVector position(130.0f, 120.0f, 0.0f);
+        FVector row_start;
         current_ascii->set_font(4);
         current_ascii->set_shadow(1);
         row_start = position;
@@ -1293,15 +1293,15 @@ std::int32_t TitleInf::draw_achievements() {
         current_ascii->set_field_1a1e4(5);
         current_ascii->set_alignment(0, 1);
         if (unlocked)
-            current_ascii->render_japanese_format(Vector3(320.0f, 340.0f, 0.0f), "%s",
+            current_ascii->render_japanese_format(FVector(320.0f, 340.0f, 0.0f), "%s",
                                                   trophy_text::title(selected_trophy));
         else
-            current_ascii->render_japanese_format(Vector3(320.0f, 340.0f, 0.0f), "\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48");
-        current_ascii->render_japanese_format(Vector3(320.0f, 370.0f, 0.0f), "%s",
+            current_ascii->render_japanese_format(FVector(320.0f, 340.0f, 0.0f), "\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48");
+        current_ascii->render_japanese_format(FVector(320.0f, 370.0f, 0.0f), "%s",
                                               trophy_text::line(selected_trophy, unlocked, 0));
-        current_ascii->render_japanese_format(Vector3(320.0f, 400.0f, 0.0f), "%s",
+        current_ascii->render_japanese_format(FVector(320.0f, 400.0f, 0.0f), "%s",
                                               trophy_text::line(selected_trophy, unlocked, 1));
-        current_ascii->render_japanese_format(Vector3(320.0f, 430.0f, 0.0f), "%s",
+        current_ascii->render_japanese_format(FVector(320.0f, 430.0f, 0.0f), "%s",
                                               trophy_text::line(selected_trophy, unlocked, 2));
         current_ascii->reset_style();
         break;
@@ -1313,7 +1313,7 @@ std::int32_t TitleInf::draw_achievements() {
 std::int32_t TitleInf::draw_replay_list() {
     switch (substate) {
     case 2: {
-        Vector3 position(32.0f, 80.0f, 0.0f);
+        FVector position(32.0f, 80.0f, 0.0f);
         current_ascii->set_shadow(1);
         for (std::int32_t slot = cursor_108.current_value() * 25;
              slot < cursor_108.current_value() * 25 + 25; slot++) {
@@ -1359,7 +1359,7 @@ std::int32_t TitleInf::draw_replay_list() {
         break;
     }
     case 4: {
-        Vector3 position(32.0f, 80.0f, 0.0f);
+        FVector position(32.0f, 80.0f, 0.0f);
         ReplayInfo* const info = replay_records[replay_slot]->info();
         if (mode_timer.less_than(10)) {
             position.y = static_cast<float>(replay_slot % 25 * 15) * (10.0f - mode_timer.fraction()) /
@@ -1403,7 +1403,7 @@ std::int32_t TitleInf::draw_replay_list() {
                 if (!replay_records[replay_slot]->stage(stage)) {
                     current_ascii->render_format(position, "%s  ---------", stage_names[stage]);
                 } else if (stage < 7 && replay_records[replay_slot]->stage(stage + 1)) {
-                    ReplayStageState* const next = replay_records[replay_slot]->stage(stage + 1);
+                    ReplayStageDataHeaderInf* const next = replay_records[replay_slot]->stage(stage + 1);
                     current_ascii->render_format(position, "%s  %8llu%d", stage_names[stage],
                                                  next->table.score(),
                                                  next->table.clamped_continue_count());
@@ -1815,7 +1815,7 @@ std::int32_t TitleInf::update_stone_select() {
 }
 
 std::int32_t TitleInf::update_options() {
-    Vector3 position(140.0f, 80.0f, 0.0f);
+    FVector position(140.0f, 80.0f, 0.0f);
     switch (substate) {
     case 0:
         create_option_task(&position);

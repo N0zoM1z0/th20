@@ -15,18 +15,18 @@ AnimationBase::AnimationBase() noexcept : timer(), field_10(0), field_14(0),
     field_3b0(0), field_3b4(0), matrix_3b8(), matrix_3f8(), field_438(0), field_43c(0),
     field_440(0), variables(), vector_484(), color_490(0), color_494(0), flags{},
     field_4b8(0.0f), field_4bc(0.0f) {}
-Animation::Animation() noexcept : base(), handle(), index(0), timer_4c8(), timer_4d8(),
-    field_4e8(0), link_4ec(this), link_500(this), child_links{{IntrusiveLink<Animation>(this), IntrusiveLink<Animation>(this)}},
+SprtInf::SprtInf() noexcept : base(), handle(), index(0), timer_4c8(), timer_4d8(),
+    field_4e8(0), link_4ec(this), link_500(this), child_links{{IntrusiveLink<SprtInf>(this), IntrusiveLink<SprtInf>(this)}},
     link_53c(this), field_550(0), field_554(0), parent_558(nullptr), parent_55c(nullptr), field_560(0.0f),
     geometry(nullptr), callback(nullptr), geometry_bytes(0), field_570(0), field_574(0), field_578(0),
     field_579(0), matrix_57c(), vector_5bc(), user_data(nullptr), field_5cc(0), vector_5d0(),
     field_5dc(0), field_5e0(0) {}
-Animation::~Animation() noexcept { release_resources(); }
-AnimationFile::~AnimationFile() { clear(); }
+SprtInf::~SprtInf() noexcept { release_resources(); }
+SprtGroupInf::~SprtGroupInf() { clear(); }
 PooledAnimation::PooledAnimation() : animation(), free_link(), active(0), index(0) {}
 AnimationPool::AnimationPool() noexcept : records() {}
 AnimationPool::~AnimationPool() noexcept = default;
-void Animation::reset() {
+void SprtInf::reset() {
     base.vector_50.x = 1.0f;
     base.vector_50.y = 1.0f;
     base.vector_58.x = 1.0f;
@@ -72,25 +72,25 @@ void Animation::reset() {
     base.interpolation_34c.stop();
     field_570 = 0;
 }
-Vector3& Animation::position_ref() { return base.vector_2c; }
-float Animation::inherited_scale_y() {
+FVector& SprtInf::position_ref() { return base.vector_2c; }
+float SprtInf::inherited_scale_y() {
     float parent_scale = 1.0f;
     if (parent_558 && !((base.flags.word_04 >> 12) & 1u))
         parent_scale = parent_558->inherited_scale_y();
     return base.vector_50.y * parent_scale;
 }
-float Animation::inherited_scale_x() {
+float SprtInf::inherited_scale_x() {
     float parent_scale = 1.0f;
     if (parent_558 && !((base.flags.word_04 >> 12) & 1u))
         parent_scale = parent_558->inherited_scale_x();
     return base.vector_50.x * parent_scale;
 }
-float Animation::height() { return base.vector_70.y * inherited_scale_y(); }
-float Animation::width() { return base.vector_70.x * inherited_scale_x(); }
+float SprtInf::height() { return base.vector_70.y * inherited_scale_y(); }
+float SprtInf::width() { return base.vector_70.x * inherited_scale_x(); }
 }
 
 namespace th20 {
-void Animation::release_resources() {
+void SprtInf::release_resources() {
     if (geometry) process_allocator->release_bytes(geometry);
     geometry = nullptr;
     geometry_bytes = 0;
@@ -103,13 +103,13 @@ void Animation::release_resources() {
         while (true) { handle = 0; }
     }
 }
-template void DiagnosticAllocator::release_object<AnimationFile>(AnimationFile*);
-template Animation* DiagnosticAllocator::allocate_array<Animation>(const char*, std::int32_t);
-template void DiagnosticAllocator::release_array<Animation>(Animation*);
-template TextureRecord* DiagnosticAllocator::allocate_array<TextureRecord>(const char*,std::int32_t);
-template SpriteData* DiagnosticAllocator::allocate_array<SpriteData>(const char*,std::int32_t);
+template void DiagnosticAllocator::release_object<SprtGroupInf>(SprtGroupInf*);
+template SprtInf* DiagnosticAllocator::allocate_array<SprtInf>(const char*, std::int32_t);
+template void DiagnosticAllocator::release_array<SprtInf>(SprtInf*);
+template SprtGroupTexInf* DiagnosticAllocator::allocate_array<SprtGroupTexInf>(const char*,std::int32_t);
+template SprtDataInf* DiagnosticAllocator::allocate_array<SprtDataInf>(const char*,std::int32_t);
 template AnmInstruction** DiagnosticAllocator::allocate_array<AnmInstruction*>(const char*,std::int32_t);
-template void DiagnosticAllocator::release_array<TextureRecord>(TextureRecord*);
-template void DiagnosticAllocator::release_array<SpriteData>(SpriteData*);
+template void DiagnosticAllocator::release_array<SprtGroupTexInf>(SprtGroupTexInf*);
+template void DiagnosticAllocator::release_array<SprtDataInf>(SprtDataInf*);
 template void DiagnosticAllocator::release_array<AnmInstruction*>(AnmInstruction**);
 }

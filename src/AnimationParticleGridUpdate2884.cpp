@@ -12,15 +12,15 @@
 #include <cstdint>
 namespace th20 {
 extern GameRandom progress_random;
-void normalize_vector3_45cf10(Vector3&,const Vector3&);
+void normalize_vector3_45cf10(FVector&,const FVector&);
 
-int NativeParticleGridGroup::update() {
-    Vector3 position, gradient, tangent, velocity, basis;
+int EffectChargePointInf::update() {
+    FVector position, gradient, tangent, velocity, basis;
     int processed = 0;
     int emission_index;
     int effect_index=0;
-    Animation* child;
-    Vector3 center=animation->vector_5bc_ref();
+    SprtInf* child;
+    FVector center=animation->vector_5bc_ref();
     extra_1920=center;
     extra_1914=center;
     extra_1908=center;
@@ -35,25 +35,25 @@ int NativeParticleGridGroup::update() {
             emission_index=timer_1930 * 4;
             // Physical original particle handle creation 1/4.
             {
-                EffectInfo* effects = particle_effect_info_for_session_437520(effect_index);
+                EffectInf* effects = particle_effect_info_for_session_437520(effect_index);
                 auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));
                 colors_08[emission_index+0]=file->spawn_45d210("effect",0x95,nullptr,0.0f,effect_index);
             }
             // Physical original particle handle creation 2/4.
             {
-                EffectInfo* effects = particle_effect_info_for_session_437520(effect_index);
+                EffectInf* effects = particle_effect_info_for_session_437520(effect_index);
                 auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));
                 colors_08[emission_index+1]=file->spawn_45d210("effect",0x95,nullptr,0.0f,effect_index);
             }
             // Physical original particle handle creation 3/4.
             {
-                EffectInfo* effects = particle_effect_info_for_session_437520(effect_index);
+                EffectInf* effects = particle_effect_info_for_session_437520(effect_index);
                 auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));
                 colors_08[emission_index+2]=file->spawn_45d210("effect",0x95,nullptr,0.0f,effect_index);
             }
             // Physical original particle handle creation 4/4.
             {
-                EffectInfo* effects = particle_effect_info_for_session_437520(effect_index);
+                EffectInf* effects = particle_effect_info_for_session_437520(effect_index);
                 auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));
                 colors_08[emission_index+3]=file->spawn_45d210("effect",0x96,nullptr,0.0f,effect_index);
             }

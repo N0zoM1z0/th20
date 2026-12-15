@@ -13,7 +13,7 @@ extern const float native_laser_weight_speed_high_56f7a8;
 extern const float native_screen_rect_inner_width_384_56cda4, native_frame_origin_y;
 
 void ReimuBombOrb::update() {
-    Vector3 previous_position;
+    FVector previous_position;
     if (age.changed()) {
         if (age.less_than(90)) {
             motion.set_motion_vector(player(0)->position_ref());

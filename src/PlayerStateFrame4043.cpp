@@ -24,7 +24,7 @@ extern const float native_pi, native_progress_marker_spacing_56fd48, native_font
 extern const float native_cull_screen_height_56cda8;
 extern const float native_radius_margin_minimum;
 extern const float native_frame_origin_y;
-extern const Vector3 player_zero_motion_572664;
+extern const FVector player_zero_motion_572664;
 
 } // namespace th20
 
@@ -115,7 +115,7 @@ death_state:
                 player_record(0)->consume_power((player_record(0)->starting_power() * 50) / 100);
             else
                 player_record(0)->consume_power((player_record(0)->starting_power() * 40) / 100);
-            Vector3 target(0.0f, position_ref().y - native_frame_origin_y, 0.0f);
+            FVector target(0.0f, position_ref().y - native_frame_origin_y, 0.0f);
             const float drop_direction = direction_from(target);
             const std::int32_t item_types[7] = {1, 1, 1, 1, 1, 1, 1};
             for (std::int32_t index = 0; index < 7; ++index) {
@@ -162,7 +162,7 @@ death_state:
         else if (timer_644.equals(30)) {}
         break;
     case 5: {
-        Vector3 movement;
+        FVector movement;
         direction.to_vector(movement, nullptr, native_one);
         normalize_to_length(movement, movement,
             native_two - (static_cast<float>(static_cast<std::int32_t>(timer_644)) * native_two) /

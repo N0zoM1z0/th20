@@ -27,7 +27,7 @@ struct AnmSpriteRecord {
     float field_14, field_18, field_1c, scale_x, scale_y;
 };
 
-std::int32_t AnimationRendererStorage::postload_group(AnimationFile* file,
+std::int32_t AnimationRendererStorage::postload_group(SprtGroupInf* file,
     std::uint32_t group_index, std::int32_t sprite_index, std::int32_t script_index,
     NativeAnmGroupHeader* group) {
     [[maybe_unused]] int result = 0;
@@ -80,7 +80,7 @@ std::int32_t AnimationRendererStorage::postload_group(AnimationFile* file,
     }
     D3DSURFACE_DESC desc;
     { file->textures[group_index].texture->GetLevelDesc(0, &desc); }
-    SpriteData sprite;
+    SprtDataInf sprite;
     auto* offsets = reinterpret_cast<std::uint32_t*>(&header[1]);
     int i;
     for (i = 0; i < header->sprite_count; ++i, ++offsets) {
@@ -111,7 +111,7 @@ std::int32_t AnimationRendererStorage::postload_group(AnimationFile* file,
     return 1;
 }
 
-AnimationFile* AnimationRendererStorage::postload_file(AnimationFile* file) {
+SprtGroupInf* AnimationRendererStorage::postload_file(SprtGroupInf* file) {
     ecl_diagnostic_hint("::postloadAnim : %d\n", file->id);
     auto* first = reinterpret_cast<NativeAnmGroupHeader*>(file->bytes);
     int stage_index = 0;
@@ -169,9 +169,9 @@ bool AnimationRendererStorage::files_ready() {
     return true;
 }
 
-std::int32_t AnimationFile::prepare_template(Animation* animation, std::int32_t script_index) {
+std::int32_t SprtGroupInf::prepare_template(SprtInf* animation, std::int32_t script_index) {
     if (!scripts[script_index]) {
-        std::memset(animation, 0, sizeof(Animation));
+        std::memset(animation, 0, sizeof(SprtInf));
         return -1;
     }
     animation->reset();

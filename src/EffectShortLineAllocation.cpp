@@ -2,6 +2,6 @@
 #include "DiagnosticObjectFactories.hpp"
 
 namespace th20 {
-template EffectShortLineEffectInf* DiagnosticAllocator::allocate_object<EffectShortLineEffectInf, Animation*>(const char*, Animation*);
-template EffectShortLineEffect2Inf* DiagnosticAllocator::allocate_object<EffectShortLineEffect2Inf, Animation*>(const char*, Animation*);
+template EffectShortLineEffectInf* DiagnosticAllocator::allocate_object<EffectShortLineEffectInf, SprtInf*>(const char*, SprtInf*);
+template EffectShortLineEffect2Inf* DiagnosticAllocator::allocate_object<EffectShortLineEffect2Inf, SprtInf*>(const char*, SprtInf*);
 } // namespace th20

@@ -1,7 +1,7 @@
-// Whole original 1,996B Animation mode7 transform/quad-corner setup.
+// Whole original 1,996B SprtInf mode7 transform/quad-corner setup.
 // Two real 64B TransformMatrix values, original D3DX XYZ rotations and
-// multiply, one native Animation rotation-sum, true parent / window
-// position accumulation, four native Vector3 corner objects and the
+// multiply, one native SprtInf rotation-sum, true parent / window
+// position accumulation, four native FVector corner objects and the
 // original renderer matrix write. The final return is EAX=0 / RET 4.
 // The original corner constructors and assignments are real native
 // operations, not compiler padding or a fabricated ABI shape.
@@ -14,7 +14,7 @@
 
 namespace th20 {
 extern const float native_screen_height_448_56d7c0;
-std::int32_t AnimationDrawDetailedOwner::prepare_simple_mode7(Animation* animation) {
+std::int32_t AnimationDrawDetailedOwner::prepare_simple_mode7(SprtInf* animation) {
     // Original order constructs the projection value at [ebp-0x80]
     // before the 64B rotation matrix at [ebp-0xC0].
     TransformMatrix transformed;
@@ -24,7 +24,7 @@ std::int32_t AnimationDrawDetailedOwner::prepare_simple_mode7(Animation* animati
         animation->matrix_57c.elements[0][0] *= animation->base.vector_50.x * animation->base.vector_58.x;
         animation->matrix_57c.elements[1][1] *= animation->base.vector_50.y * animation->base.vector_58.y;
         animation->base.flags.word_04 &= ~4u;
-        const Vector3 angles=animation->rotation_sum();
+        const FVector angles=animation->rotation_sum();
         if (static_cast<double>(angles.x) != 0.0) {
             D3DXMatrixRotationX(reinterpret_cast<D3DXMATRIX*>(&rotation),angles.x);
             D3DXMatrixMultiply(reinterpret_cast<D3DXMATRIX*>(&animation->matrix_57c),
@@ -58,7 +58,7 @@ std::int32_t AnimationDrawDetailedOwner::prepare_simple_mode7(Animation* animati
     // Original code really constructs all four 12B local corner vectors,
     // assigns fixed anchor coordinates for each state and clears all Z
     // lanes even though no later PE read of these locals is observed.
-    Vector3 corners[4];
+    FVector corners[4];
     switch (animation->base.flags.horizontal_anchor) {
     default:
     case 1:

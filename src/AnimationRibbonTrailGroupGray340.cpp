@@ -5,8 +5,8 @@
 #include <cstdint>
 namespace th20 {
 extern GameRandom progress_random;
-void __fastcall set_animation_flag_byte_01_zero(Animation* animation);
-std::int32_t NativeRibbonTrailGroup::configure_gray_45e240(const Vector3& position, std::int32_t unused_token) {
+void __fastcall set_animation_flag_byte_01_zero(SprtInf* animation);
+std::int32_t EffectLineEffectInf::configure_gray_45e240(const FVector& position, std::int32_t unused_token) {
     vertices_08[0].x=0.0f;
     vertices_08[0].y=0.0f;
     angle_308=progress_random.range(3.1415927f);

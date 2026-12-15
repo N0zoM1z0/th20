@@ -1,4 +1,4 @@
-// Two original game-authored Card clock record-selector methods, 38B and
+// Two original game-authored CardInf clock record-selector methods, 38B and
 // 41B. Their 22B/20B indexed-array callees are compiler-style folded
 // value accessors: the 22B physical head is already canonical and must
 // not be credited again; the 20B head is a separate compiler helper.

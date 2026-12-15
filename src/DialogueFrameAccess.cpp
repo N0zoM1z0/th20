@@ -18,13 +18,13 @@ std::uint32_t InputButtonState::replay_held_frame_count(std::uint32_t index) con
     return replay_current_bits(1u << index) ? retained_218[index] : 0;
 }
 
-void Dialogue::retire_box() {
+void MsgInf::retire_box() {
     handle_6c.retire();
 }
 
-void Dialogue::size_box(float width, std::int32_t) {
+void MsgInf::size_box(float width, std::int32_t) {
     int ordinal = 0;
-    Animation* child;
+    SprtInf* child;
     do {
         child = handle_6c.find_child(-1, ordinal);
         if (child) {
@@ -34,12 +34,12 @@ void Dialogue::size_box(float width, std::int32_t) {
     } while (child);
 }
 
-void Dialogue::rebuild_box(float x, float y, float width, std::int32_t style) {
+void MsgInf::rebuild_box(float x, float y, float width, std::int32_t style) {
     retire_box();
-    Vector3 position(x, y, 0.0f);
+    FVector position(x, y, 0.0f);
     handle_6c = current_front->front_animation_file()->spawn("front", style + 270, position, 0.0f, -1, nullptr);
     int ordinal = 0;
-    Animation* child;
+    SprtInf* child;
     do {
         child = handle_6c.find_child(-1, ordinal);
         if (child) {
@@ -54,7 +54,7 @@ void FrontInf::spawn_dialogue_marker() {
     handle_104 = front_animation_file()->spawn("front", 48, -1, nullptr);
 }
 
-void GameController::mark_dialogue_complete() {
+void GameInf::mark_dialogue_complete() {
     game_flags.bits |= 0x20000u;
 }
 

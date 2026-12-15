@@ -1,4 +1,4 @@
-// Complete original 4347B/1063-x86 Animation Mode8 renderer, strict exact.
+// Complete original 4347B/1063-x86 SprtInf Mode8 renderer, strict exact.
 // Full 4372/4372 native canonical relocation replay includes original 1B
 // after-RET NOP and six genuine 32-bit PE code-pointer case table entries.
 // Independent original 101 E8, 39 body HIGHLOW and six case pointers match;
@@ -15,7 +15,7 @@
 #include <cstdint>
 
 namespace th20 {
-std::uint32_t __fastcall animation_draw_enabled(Animation*);
+std::uint32_t __fastcall animation_draw_enabled(SprtInf*);
 std::int32_t __fastcall graphics_enable_depth_writes(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 std::uint8_t __cdecl multiply_color_128_saturating(std::uint8_t,std::uint8_t);
@@ -32,7 +32,7 @@ static_assert(sizeof(Mode8PackedColor)==4);
     } \
 }
 
-std::int32_t AnimationDrawDetailedOwner::draw_simple_mode8(Animation* animation) {
+std::int32_t AnimationDrawDetailedOwner::draw_simple_mode8(SprtInf* animation) {
     Matrix4 rotation;
     Matrix4 world;
     Matrix4 texture;
@@ -58,7 +58,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_simple_mode8(Animation* animation)
             animation->matrix_57c.elements[0][0]*=window_state.scale*0.5f;
             animation->matrix_57c.elements[1][1]*=window_state.scale*0.5f;
         }
-        Vector3 angles=animation->rotation_sum();
+        FVector angles=animation->rotation_sum();
         switch (reinterpret_cast<const NativeMode8RotationBits*>(&animation->base.flags.field_0a)->mode) {
         case 0:
             MODE8_ROTATE(X,angles.x);
@@ -102,8 +102,8 @@ std::int32_t AnimationDrawDetailedOwner::draw_simple_mode8(Animation* animation)
         animation->base.vector_484.y-animation->base.vector_80.y*
         animation->base.vector_50.y*animation->base.vector_58.y;
     // Native geometry writes the original already constructed 64B world
-    // matrix's translation row in place; no extra temporary Vector3.
-    animation->transform_position(*reinterpret_cast<Vector3*>(world.elements[3]));
+    // matrix's translation row in place; no extra temporary FVector.
+    animation->transform_position(*reinterpret_cast<FVector*>(world.elements[3]));
     reinterpret_cast<AnimationQuadSubmitOwner*>(this)->bind_native_texture_state(animation);
     Mode8PackedColor color;
     color.word=animation->base.flags.bits_09.color_mode != 0 ? animation->base.color_494:animation->base.color_490;
@@ -121,7 +121,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_simple_mode8(Animation* animation)
     }
     world.elements[3][2]=animation->base.vector_2c.z+animation->vector_5bc.z+animation->base.vector_484.z;
     process_graphics.get_device()->SetTransform(D3DTS_WORLD,reinterpret_cast<const D3DMATRIX*>(&world));
-    SpriteData* sprite=animation->sprite_data();
+    SprtDataInf* sprite=animation->sprite_data();
 
     if ((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->texture_id)!=sprite->texture_id) {
         (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->texture_id)=sprite->texture_id;

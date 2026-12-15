@@ -15,12 +15,12 @@
 #include "SoundInf.hpp"
 
 namespace th20 {
-extern const Vector3 native_zero_position;
+extern const FVector native_zero_position;
 extern GameRandom script_random, process_bullet_visual_random;
 PlayerRecord* player_record(std::int32_t index);
 void __fastcall cancel_animation_handle_mode2(const AnimationHandle& handle);
 void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
-void __fastcall interrupt_animation_mode3(Animation* animation);
+void __fastcall interrupt_animation_mode3(SprtInf* animation);
 
 std::int32_t Bullet::process_collision(std::int32_t mode) {
     std::int32_t result = 0;
@@ -64,13 +64,13 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
             animation_handle.interrupt(1);
         }
         if (cancel_script >= 0) {
-            AnimationFile* file = context->bullet_controller()->animation_file();
+            SprtGroupInf* file = context->bullet_controller()->animation_file();
             const std::int32_t script = cancel_script;
-            Animation* effect_animation = file->spawn(nullptr,script,position,0.0f,-1,nullptr).resolve();
+            SprtInf* effect_animation = file->spawn(nullptr,script,position,0.0f,-1,nullptr).resolve();
             if (((flags.bits >> 11) & 3u) == 1) {
                 interrupt_animation_mode3(effect_animation);
             }
-            Vector3 animation_offset = (velocity * static_cast<float>(default_timer_clock)) * 10.0f;
+            FVector animation_offset = (velocity * static_cast<float>(default_timer_clock)) * 10.0f;
             effect_animation->interpolate_position(30,6,native_zero_position,animation_offset);
             if (((flags.bits >> 11) & 3u) == 2) {
                 EffectParameters effect;
@@ -118,7 +118,7 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
             animation->set_tint_channels(0xff,static_cast<std::uint8_t>(alpha),0x80,0xff);
             const float y = process_bullet_visual_random.signed_range(1.0f);
             const float x = process_bullet_visual_random.signed_range(1.0f);
-            Vector3 random_offset(x,y,0.0f);
+            FVector random_offset(x,y,0.0f);
             animation->set_base_position(random_offset);
         }
         } else {

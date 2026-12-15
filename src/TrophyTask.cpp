@@ -26,7 +26,7 @@ std::int32_t TrophyQueue::take(std::uint32_t index) {
     return result;
 }
 
-void ProgressSaveManager::unlock_trophy(std::int32_t id) {
+void ScoreInf::unlock_trophy(std::int32_t id) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
     metadata().trophies.at(id) = 1;
     update_metadata();

@@ -23,7 +23,7 @@ template<class T> void Interpolation<T>::set_end(const T& value) {
     end = value;
 }
 
-// Original Bullet +0x420 Vector3 and +0x474 float interpolation command
+// Original Bullet +0x420 FVector and +0x474 float interpolation command
 // setters. These are genuine members on the same native typed instance.
 template<class T> void Interpolation<T>::set_tangent_start(const T& value) {
     tangent_start = value;
@@ -147,6 +147,6 @@ template struct Interpolation<IntegerTriple>;
 template struct Interpolation<Angle>;
 template struct Interpolation<FogValue>;
 template struct Interpolation<Vector2>;
-template struct Interpolation<Vector3>;
+template struct Interpolation<FVector>;
 
 } // namespace th20

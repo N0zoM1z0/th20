@@ -77,7 +77,7 @@ void PauseInf::finish_result() {
 
 namespace th20 {
 
-std::int32_t GameController::elapsed_frames() const {
+std::int32_t GameInf::elapsed_frames() const {
     return frame_timer;
 }
 

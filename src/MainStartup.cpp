@@ -31,7 +31,7 @@ std::int32_t shutdown_graphics_4dd490(Graphics*);
 // These specializations own the complete native renderer, not the borrowed view.
 extern template AnimationRendererStorage* DiagnosticAllocator::allocate_object<AnimationRendererStorage>(const char*);
 extern template void DiagnosticAllocator::release_object<AnimationRendererStorage>(AnimationRendererStorage*);
-extern template void DiagnosticAllocator::release_object<FunctionChainController>(FunctionChainController*);
+extern template void DiagnosticAllocator::release_object<FuncCtrlInf>(FuncCtrlInf*);
 
 } // namespace th20
 
@@ -51,7 +51,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int) {
         auto* allocator = new DiagnosticAllocator;
         process_allocator = allocator;
     }
-    DebugMemoryResource resource;
+    debug_memory_resource resource;
     std::pmr::set_default_resource(&resource);
     report_log_message(&diagnostic_log, "\x93\x8c\x95\xfb\x93\xae\x8d\xec\x8bL\x98^ --------------------------------------------- \r\n");
     if (initialize_instance_mutex(instance) == -1)
@@ -82,7 +82,7 @@ restart:
         goto cleanup;
     if (window_state.initialize_graphics_device())
         goto cleanup;
-    process_chain = process_allocator->allocate_object<FunctionChainController>(
+    process_chain = process_allocator->allocate_object<FuncCtrlInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\main.cpp:172 FuncCtrlInf");
     current_animation_pool = process_allocator->allocate_object<AnimationRendererStorage>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\main.cpp:173 SprtCtrlInf");

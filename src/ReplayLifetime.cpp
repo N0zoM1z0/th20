@@ -43,7 +43,7 @@ ReplayRecord* load_replay(const char* path) {
     auto* task = process_allocator->allocate_object<ReplayInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.cpp:188 ReplayInf");
     if (task->initialize(2, path) != 0) {
-        process_allocator->release_object(static_cast<TaskInfo*>(task));
+        process_allocator->release_object(static_cast<TaskInf*>(task));
         task = nullptr;
         return nullptr;
     }
@@ -58,7 +58,7 @@ ReplayRecord* create_replay(std::int32_t mode, const char* path) {
     return task;
 failed:
     if (task) {
-        process_allocator->release_object(static_cast<TaskInfo*>(task));
+        process_allocator->release_object(static_cast<TaskInf*>(task));
         task = nullptr;
     }
     return nullptr;

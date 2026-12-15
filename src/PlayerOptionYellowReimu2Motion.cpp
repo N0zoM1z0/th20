@@ -7,7 +7,7 @@ extern const float native_pi;
 void PlayerOption::update_yellow_reimu2_motion() {
     if (timer_e4.equals(0))
         direction_d4=script_random.radians();
-    Vector3 orbit;
+    FVector orbit;
     orbit.x=std::sin(static_cast<float>(direction_d4))*40.0f;
     orbit.y=std::sin(static_cast<float>(direction_d4*2.0f))*8.0f;
     fixed_position.x=context->player()->fixed_position_ref().x+static_cast<std::int32_t>(orbit.x*128.0f);

@@ -14,8 +14,8 @@ std::int32_t LaserInfiniteInf::erase(std::int32_t, std::int32_t argument) {
     if (argument!=0 && field_6cc!=0) return 0;
 
     std::int32_t count=0;
-    Vector3 position;
-    Vector3 step;
+    FVector position;
+    FVector step;
     float distance=native_screen_top_16_56cd90/native_screen_half_2_56c8d0;
 
     polar(step,angle,native_screen_top_16_56cd90/native_screen_half_2_56c8d0);

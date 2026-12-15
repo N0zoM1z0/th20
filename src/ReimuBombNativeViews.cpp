@@ -9,12 +9,12 @@ void ReimuMotionView::add_orbit_radius(float delta) {
 }
 
 std::int32_t ReimuDamageRegionView::accumulated_damage() const {
-    return reinterpret_cast<const DamageRegion*>(this)->value_98;
+    return reinterpret_cast<const HitInf*>(this)->value_98;
 }
 
-void ReimuDamageHandleView::set_position(const Vector3& position) {
+void ReimuDamageHandleView::set_position(const FVector& position) {
     if (resolve()) {
-        DamageRegion* region = resolve();
+        HitInf* region = resolve();
         region->set_position(position);
     }
 }

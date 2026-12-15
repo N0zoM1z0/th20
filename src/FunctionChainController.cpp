@@ -2,37 +2,37 @@
 
 namespace th20 {
 
-FunctionChainController::FunctionChainController():current(nullptr),shutting_down(0) {}
+FuncCtrlInf::FuncCtrlInf():current(nullptr),shutting_down(0) {}
 
-FunctionChainNode* FunctionChainController::create(FunctionChainCallback callback) {
-    auto* node=process_allocator->allocate_object<FunctionChainNode>("D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\func.cpp:317 funcChainInf");
+funcChainInf* FuncCtrlInf::create(FunctionChainCallback callback) {
+    auto* node=process_allocator->allocate_object<funcChainInf>("D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\func.cpp:317 funcChainInf");
     node->set_callback(callback);
     node->set_owned();
     return node;
 }
 
-FunctionChainNode* register_update(std::int32_t priority,FunctionChainCallback callback,void* userdata) {
+funcChainInf* register_update(std::int32_t priority,FunctionChainCallback callback,void* userdata) {
     auto* node=process_chain->create(callback);
     node->set_userdata(userdata);node->enable();
     process_chain->insert_update(node,priority);return node;
 }
-FunctionChainNode* register_update_disabled(std::int32_t priority,FunctionChainCallback callback,void* userdata) {
+funcChainInf* register_update_disabled(std::int32_t priority,FunctionChainCallback callback,void* userdata) {
     auto* node=process_chain->create(callback);
     node->set_userdata(userdata);node->disable();
     process_chain->insert_update(node,priority);return node;
 }
-FunctionChainNode* register_draw(std::int32_t priority,FunctionChainCallback callback,void* userdata) {
+funcChainInf* register_draw(std::int32_t priority,FunctionChainCallback callback,void* userdata) {
     auto* node=process_chain->create(callback);
     node->set_userdata(userdata);node->enable();
     process_chain->insert_draw(node,priority);return node;
 }
-FunctionChainNode* register_draw_disabled(std::int32_t priority,FunctionChainCallback callback,void* userdata) {
+funcChainInf* register_draw_disabled(std::int32_t priority,FunctionChainCallback callback,void* userdata) {
     auto* node=process_chain->create(callback);
     node->set_userdata(userdata);node->disable();
     process_chain->insert_draw(node,priority);return node;
 }
 
-void FunctionChainController::remove_unlocked(FunctionChainNode* node) {
+void FuncCtrlInf::remove_unlocked(funcChainInf* node) {
     if (!node) return;
     auto& updates=update_chain;
     auto* link=updates.find(node);
@@ -52,13 +52,13 @@ void FunctionChainController::remove_unlocked(FunctionChainNode* node) {
     }
 }
 
-void FunctionChainController::remove(FunctionChainNode* node) {
+void FuncCtrlInf::remove(funcChainInf* node) {
     if (!node) return;
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(0));
     remove_unlocked(node);
 }
 
-std::int32_t FunctionChainController::insert_update(FunctionChainNode* node,std::int32_t priority) {
+std::int32_t FuncCtrlInf::insert_update(funcChainInf* node,std::int32_t priority) {
     std::int32_t result=0;
     if (node->before_insert) {result=node->before_insert(node->userdata_value());node->before_insert=nullptr;}
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(0));
@@ -76,7 +76,7 @@ std::int32_t FunctionChainController::insert_update(FunctionChainNode* node,std:
     list.append(&node->link);return result;
 }
 
-std::int32_t FunctionChainController::insert_draw(FunctionChainNode* node,std::int32_t priority) {
+std::int32_t FuncCtrlInf::insert_draw(funcChainInf* node,std::int32_t priority) {
     std::int32_t result=0;
     if (node->before_insert) {result=node->before_insert(node->userdata_value());node->before_insert=nullptr;}
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(0));
@@ -94,7 +94,7 @@ std::int32_t FunctionChainController::insert_draw(FunctionChainNode* node,std::i
     list.append(&node->link);return result;
 }
 
-std::int32_t FunctionChainController::update() {
+std::int32_t FuncCtrlInf::update() {
     process_locks.enter_tracked(0);
 restart:
     std::int32_t count=0;
@@ -142,7 +142,7 @@ finish:
     process_locks.leave_tracked(0);return count;
 }
 
-std::int32_t FunctionChainController::draw() {
+std::int32_t FuncCtrlInf::draw() {
     process_locks.enter_tracked(0);
     std::int32_t count=0;
     {

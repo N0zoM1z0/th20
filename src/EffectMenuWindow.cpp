@@ -12,10 +12,10 @@
 namespace th20 {
 
 extern template EffectMenuWindowInf* DiagnosticAllocator::allocate_object<
-    EffectMenuWindowInf, Animation*>(const char*, Animation*);
+    EffectMenuWindowInf, SprtInf*>(const char*, SprtInf*);
 
-EffectMenuWindowInf::EffectMenuWindowInf(Animation* owner)
-    : AnimationCallback(owner) {}
+EffectMenuWindowInf::EffectMenuWindowInf(SprtInf* owner)
+    : SprtFuncBaseInf(owner) {}
 
 std::int32_t EffectMenuWindowInf::update() {
     if (close_timer.greater_than(0)) {
@@ -31,7 +31,7 @@ std::int32_t EffectMenuWindowInf::draw() {
         size.x * animation->scale_x_value() * (window_state.scale_value() * 0.5f);
     const float height =
         size.y * animation->scale_y_value() * (window_state.scale_value() * 0.5f);
-    Vector3 origin;
+    FVector origin;
     reinterpret_cast<AnimationQuadSubmitOwner*>(current_animation_pool)
         ->bind_native_texture_state(animation);
     animation->position(origin);
@@ -68,9 +68,9 @@ std::int32_t EffectMenuWindowInf::configure(const EffectParameters& parameters, 
 }
 
 std::int32_t __cdecl spawn_menu_window_effect(
-    Animation* animation, const EffectParameters* parameters, std::int32_t token) {
+    SprtInf* animation, const EffectParameters* parameters, std::int32_t token) {
     EffectMenuWindowInf* const effect =
-        process_allocator->allocate_object<EffectMenuWindowInf, Animation*>(
+        process_allocator->allocate_object<EffectMenuWindowInf, SprtInf*>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\effect\\effmenuwindow.cpp:93 "
             "EffectMenuWindowInf",
             animation);

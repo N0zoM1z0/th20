@@ -6,7 +6,7 @@
 namespace th20 {
 extern InputButtonState process_button_states[4];
 
-ReplayInputChunk::~ReplayInputChunk() {
+ReplayRecDataInf::~ReplayRecDataInf() {
     link.detach();
 }
 

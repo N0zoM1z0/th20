@@ -29,9 +29,9 @@ extern const float front_hide_y_56fb80, front_marker_radius_56fc04;
 extern const float front_alpha_gain_570ae0;
 extern const float front_fade_span_56fa28;
 extern const float front_left_edge_56fa6c;
-void __fastcall interrupt_animation_mode5(Animation* animation);
-void __fastcall interrupt_animation_mode4(Animation* animation);
-void __fastcall restart_hud_animation(Animation* animation);
+void __fastcall interrupt_animation_mode5(SprtInf* animation);
+void __fastcall interrupt_animation_mode4(SprtInf* animation);
+void __fastcall restart_hud_animation(SprtInf* animation);
 void __fastcall cancel_animation_handle_mode2(const AnimationHandle& handle);
 void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
 
@@ -122,9 +122,9 @@ std::int32_t FrontInf::update() {
     }
 
     if (enemy_controller(0)!=nullptr && enemy_controller(0)->hud_disabled()==0) {
-        Vector3 center, offset, rotated;
+        FVector center, offset, rotated;
         for (std::int32_t i=0;i<2;++i) {
-            Enemy* enemy=enemy_controller(0)->selected(i);
+            EnemyInf* enemy=enemy_controller(0)->selected(i);
             if (enemy==nullptr) {
                 boss_panels[i].field_00=0.0f;
                 boss_panels[i].gauges[0].fraction=0.0f;
@@ -164,7 +164,7 @@ std::int32_t FrontInf::update() {
                 boss_panels[i].field_4c=1;
             }
             ensure_boss_profile_marker();
-            Animation* animation=boss_panels[i].handles[0].resolve();
+            SprtInf* animation=boss_panels[i].handles[0].resolve();
             animation->set_rotation_x_forward(-boss_panels[i].field_00*(native_pi*native_two));
             center=enemy->position_ref();
             center.x*=native_two;
@@ -195,16 +195,16 @@ std::int32_t FrontInf::update() {
                 animation->set_position(rotated);
             }
             if (boss_panels[i].field_50!=0) {
-                const Vector3& player_position=player(0)->position_ref();
-                const Vector3& enemy_position=enemy_controller(0)->selected(i)->position_ref();
+                const FVector& player_position=player(0)->position_ref();
+                const FVector& enemy_position=enemy_controller(0)->selected(i)->position_ref();
                 if (native_card_y_edge_96_56fe7c*native_card_y_edge_96_56fe7c<=
                     geometry::squared_distance_xy(enemy_position,player_position)) {
                     for (std::int32_t j=0;j<7;++j) cancel_animation_handle_mode2(boss_panels[i].handles[j]);
                     boss_panels[i].field_50=0;
                 }
             } else {
-                const Vector3& player_position=player(0)->position_ref();
-                const Vector3& enemy_position=enemy_controller(0)->selected(i)->position_ref();
+                const FVector& player_position=player(0)->position_ref();
+                const FVector& enemy_position=enemy_controller(0)->selected(i)->position_ref();
                 if (native_eighty_56fa30*native_eighty_56fa30>
                     geometry::squared_distance_xy(enemy_position,player_position)) {
                     for (std::int32_t j=0;j<7;++j) cancel_animation_handle_mode3(boss_panels[i].handles[j]);
@@ -228,9 +228,9 @@ std::int32_t FrontInf::update() {
         dialogue=nullptr;
     }
     if (enemy_controller(0)!=nullptr) {
-        Enemy* enemy=enemy_controller(0)->selected(0);
+        EnemyInf* enemy=enemy_controller(0)->selected(0);
         if (enemy!=nullptr && enemy->hud_flag5_clear() && enemy->hud_flag0_clear()) {
-            Animation* animation=handle_90.resolve();
+            SprtInf* animation=handle_90.resolve();
             animation->set_flag0_recursively();
             if (card(0)->active()) {
                 if (front_flags.fields.field_1==0) {

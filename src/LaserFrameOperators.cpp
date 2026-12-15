@@ -17,7 +17,7 @@ Angle& Angle::operator+=(const Angle& other) {
     return *this;
 }
 
-float Animation::texture_v(std::int32_t corner) {
+float SprtInf::texture_v(std::int32_t corner) {
     return base.vectors_378[corner].y;
 }
 

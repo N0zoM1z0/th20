@@ -3,14 +3,14 @@
 #include <functional>
 struct IDirect3DBaseTexture9;
 namespace th20 {
-class Animation;
-struct SpriteData;
+class SprtInf;
+struct SprtDataInf;
 // Both value words are currently opaque. Native 578B/294B callers establish
 // an eight-byte returned object, not its complete semantic field names.
 struct NativeTextDrawResult8 {
     std::uint32_t first, second;
 };
-// Original caller copies four genuine Animation+0x3A8..+0x3B4 words.
+// Original caller copies four genuine SprtInf+0x3A8..+0x3B4 words.
 struct NativeTextTransform4 {
     std::int32_t field_a, field_b, field_c, field_d;
 };
@@ -19,14 +19,14 @@ struct NativeTextTransform4 {
 // the implicit 8B return buffer; submit is ordinary __thiscall (this ECX).
 struct NativeTextSubmitOwner {
     NativeTextDrawResult8 submit_text_44fff0(
-        IDirect3DBaseTexture9* texture, SpriteData* sprite,
+        IDirect3DBaseTexture9* texture, SprtDataInf* sprite,
         std::int32_t horizontal_offset, std::int32_t layer,
         std::uint32_t color, const char* formatted,
         std::int32_t bit10, std::int32_t font, std::int32_t align,
         const NativeTextTransform4* transform, std::int32_t mode,
         std::function<void()> callback);
     NativeTextDrawResult8 __cdecl draw_44b020(
-        Animation* animation, std::int32_t layer, std::uint32_t color,
+        SprtInf* animation, std::int32_t layer, std::uint32_t color,
         std::int32_t font, std::int32_t align, std::int32_t mode,
         std::function<void()> callback, const char* format, ...);
 };

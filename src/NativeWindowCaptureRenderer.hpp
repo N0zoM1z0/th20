@@ -1,5 +1,5 @@
 #pragma once
-// Borrowed physical Animation/Renderer owner, not a new game allocation.
+// Borrowed physical SprtInf/Renderer owner, not a new game allocation.
 // Four real 40B surface-copy commands at Renderer+0x18; the first signed
 // word determines whether this frame's command is pending (>= 0).
 #include "NativeRendererSurfaceBlitView.hpp"

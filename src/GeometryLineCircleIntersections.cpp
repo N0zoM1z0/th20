@@ -6,9 +6,9 @@
 namespace th20::geometry {
 
 int line_circle_intersections(float& entry, float& exit,
-                              const Vector3& origin, float direction,
-                              const Vector3& center, float radius) {
-    Vector3 offset = center;
+                              const FVector& origin, float direction,
+                              const FVector& center, float radius) {
+    FVector offset = center;
     offset -= origin;
     rotate_xy(offset, offset, -direction);
     if (absolute(offset.y) > radius || offset.x < -radius ||

@@ -3,7 +3,7 @@
 namespace th20 {
 // These are independently identified original immutable PE float objects.
 
-int bullet_outside_rectangle(const Vector3& position, float radius_x,
+int bullet_outside_rectangle(const FVector& position, float radius_x,
                              float radius_y, float width, float height) {
     int outside;
     if (!(position.x + radius_x <= -width / 2.0f ||

@@ -7,14 +7,14 @@
 
 namespace th20 {
 
-// Shared 64-byte state: fourteen entries in Bullet, twenty-four in Laser.
+// Shared 64-byte state: fourteen entries in Bullet, twenty-four in LaserDataInf.
 // Slots have opcode-dependent meanings; neutral names preserve that uncertainty.
 struct ExtendedCommand {
     Timer timer;
     float scalar_10;
     float scalar_14;
-    Vector3 vector_18;
-    Vector3 vector_24;
+    FVector vector_18;
+    FVector vector_24;
     std::uint32_t word_30;
     std::uint32_t word_34;
     std::uint32_t word_38;
@@ -26,7 +26,7 @@ struct ExtendedCommand {
 struct ShotParameters {
     std::uint32_t type = 0;
     std::uint32_t color = 0;
-    Vector3 position;
+    FVector position;
     float angle = 0.0f;
     float angle_step = 0.0f;
     float speed = 0.0f;

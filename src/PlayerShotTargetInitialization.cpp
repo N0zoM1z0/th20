@@ -7,7 +7,7 @@
 namespace th20 {
 extern const float native_pi, native_negative_pi, native_two;
 std::int32_t PlayerShotController::pattern_frame() const { return timer_12580; }
-std::int32_t PlayerShot::initialize_nearest_target(std::int32_t) {
+std::int32_t ShotInf::initialize_nearest_target(std::int32_t) {
     auto* controller = context->enemy_controller();
     auto& position = motion.position_ref();
     handle_a0 = controller->nearest_target(position, 400.0f);
@@ -23,7 +23,7 @@ std::int32_t PlayerShot::initialize_nearest_target(std::int32_t) {
     }
     return 0;
 }
-std::int32_t PlayerShot::initialize_wave_angle(std::int32_t) {
+std::int32_t ShotInf::initialize_wave_angle(std::int32_t) {
     auto* record = context->player()->shot_record(record_index);
     Angle angle;
     angle = (native_pi * native_two / 120.0f) * (player(0)->shot_controller()->pattern_frame() % 120);

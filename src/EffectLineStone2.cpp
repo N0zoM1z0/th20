@@ -17,8 +17,8 @@ void polar2(Vector2& destination, float direction, float length);
 
 using namespace th20;
 
-EffectLineStone2Inf::EffectLineStone2Inf(Animation* owner)
-    : AnimationCallback(owner), angle(0.0f), turn(0.0f), token(0), follow_player(true) {}
+EffectLineStone2Inf::EffectLineStone2Inf(SprtInf* owner)
+    : SprtFuncBaseInf(owner), angle(0.0f), turn(0.0f), token(0), follow_player(true) {}
 
 std::int32_t EffectLineStone2Inf::update() {
     if (timer.less_than(80)) {
@@ -44,7 +44,7 @@ std::int32_t EffectLineStone2Inf::update() {
 
 std::int32_t EffectLineStone2Inf::draw() {
     reinterpret_cast<AnimationQuadSubmitOwner*>(current_animation_pool)->bind_native_texture_state(animation);
-    Vector3 position;
+    FVector position;
     animation->position(position);
     reinterpret_cast<AnimationDrawDetailedOwner*>(current_animation_pool)->draw_vertex_line_43d1a0(
         timer, reinterpret_cast<const Vector2*>(&position), points.data(), &colors[0].value);
@@ -89,9 +89,9 @@ std::int32_t EffectLineStone2Inf::configure(const EffectParameters& parameters, 
 }
 
 namespace th20 {
-extern template EffectLineStone2Inf* DiagnosticAllocator::allocate_object<EffectLineStone2Inf, Animation*>(const char*, Animation*);
+extern template EffectLineStone2Inf* DiagnosticAllocator::allocate_object<EffectLineStone2Inf, SprtInf*>(const char*, SprtInf*);
 
-std::int32_t __cdecl spawn_line_stone2_effect(Animation* animation, const EffectParameters* parameters, std::int32_t token) {
+std::int32_t __cdecl spawn_line_stone2_effect(SprtInf* animation, const EffectParameters* parameters, std::int32_t token) {
     auto* effect = process_allocator->allocate_object<EffectLineStone2Inf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\effect\\efflinestone2.cpp:145 EffectLineStone2Inf", animation);
     return effect->configure(*parameters, token);

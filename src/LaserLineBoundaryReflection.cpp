@@ -13,7 +13,7 @@ extern const float native_screen_half_2_56c8d0;
 extern const float native_pi;
 
 std::int32_t LaserLineInf::slot_6c() {
-    Vector3 endpoint;
+    FVector endpoint;
     polar(endpoint, angle, field_74);
     endpoint += position;
     endpoint.z = 0.0f;

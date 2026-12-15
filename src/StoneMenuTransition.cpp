@@ -7,7 +7,7 @@
 #include "Animation.hpp"
 
 namespace th20 {
-std::uint32_t __fastcall animation_draw_color_490(Animation* animation);
+std::uint32_t __fastcall animation_draw_color_490(SprtInf* animation);
 void __fastcall cancel_animation_handle(const AnimationHandle& handle);
 
 } // namespace th20
@@ -62,7 +62,7 @@ void StoneMenuInf::transition(std::int32_t mode) {
                 progress_save_manager_5c6108->configuration_choice(3, player_record(0)->field_08_value()));
         }
         EffectParameters parameters;
-        parameters.vector_00 = Vector3(4.5e+02f, 2.4e+02f, 0);
+        parameters.vector_00 = FVector(4.5e+02f, 2.4e+02f, 0);
         parameters.scalar_18 = 0;
         parameters.scalar_1c = 0;
         parameters.color = 0xffff0000;
@@ -89,7 +89,7 @@ void StoneMenuInf::transition(std::int32_t mode) {
         age = 0;
         state = 8;
         handle_e4 = animation_file()->spawn_flag4("stone", 1,
-            Vector3(1e+03f, 8e+02f, 0), nullptr);
+            FVector(1e+03f, 8e+02f, 0), nullptr);
         handle_e4.update_descendants_event4();
         break;
     }

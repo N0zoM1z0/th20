@@ -1,7 +1,7 @@
 #include "NativeRibbonSoloGroup.hpp"
 #include "Animation.hpp"
 namespace th20 {
-std::int32_t NativeRibbonSoloGroup::update() {
+std::int32_t EffectFanSparkInf::update() {
     if (timer_3cc.changed()) {
         auto* const array = &segments_08;
         auto* current = array->_Unchecked_begin();

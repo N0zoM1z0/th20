@@ -21,7 +21,7 @@ extern const float native_screen_rect_inner_width_384_56cda4;
 extern const float native_zero_56e0e8;
 extern const float native_three;
 extern const float native_eight_56d7bc;
-std::uint32_t __fastcall animation_draw_enabled(Animation* animation);
+std::uint32_t __fastcall animation_draw_enabled(SprtInf* animation);
 
 std::int32_t ItemInf::update_main() {
     current_animation_pool->select_view(view_index);
@@ -126,7 +126,7 @@ chase_player:
 
             if (context->player()->state_value() != 2) {
                 // The native path computes a rectangle with zero width and height before the distance tests.
-                Vector3 collision_minimum, collision_maximum;
+                FVector collision_minimum, collision_maximum;
                 collision_minimum.x = link->node_access()->position.x - 0.0f / native_two;
                 collision_minimum.y = link->node_access()->position.y - 0.0f / native_two;
                 collision_maximum.x = link->node_access()->position.x + 0.0f / native_two;

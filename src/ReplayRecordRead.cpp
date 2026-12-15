@@ -35,10 +35,10 @@ std::int32_t ReplayInf::read_file(const char* filename) {
     if (!session.flag5_value()) {
         if (!game_file_exists_4107a0(full_path)) goto failed;
         if (open_game_input_cp932_410cf0(full_path)) goto failed;
-        header = static_cast<ReplayFileHeader*>(read_game_input_bytes_410990(sizeof(ReplayFileHeader)));
+        header = static_cast<ReplayFileHeaderInf*>(read_game_input_bytes_410990(sizeof(ReplayFileHeaderInf)));
         if (header->magic != 0x72303274 || header->version != 1 ||
-            header->header_size != sizeof(ReplayFileHeader) || header->summary_size != sizeof(ReplayInfo) ||
-            header->stage_size != sizeof(ReplayStageState)) {
+            header->header_size != sizeof(ReplayFileHeaderInf) || header->summary_size != sizeof(ReplayInfo) ||
+            header->stage_size != sizeof(ReplayStageDataHeaderInf)) {
             ecl_diagnostic_hint("Attention : リプレイファイルのバージョンが違います\n");
             close_game_output();
             goto failed;
@@ -47,7 +47,7 @@ std::int32_t ReplayInf::read_file(const char* filename) {
         close_game_output();
     } else {
         std::int32_t resource_size;
-        header = reinterpret_cast<ReplayFileHeader*>(read_game_resource(filename, &resource_size, 0));
+        header = reinterpret_cast<ReplayFileHeaderInf*>(read_game_resource(filename, &resource_size, 0));
         packed = reinterpret_cast<std::uint8_t*>(&header[1]);
     }
     decoded_data = static_cast<std::uint8_t*>(process_allocator->allocate_bytes(header->unpacked_size,
@@ -57,7 +57,7 @@ std::int32_t ReplayInf::read_file(const char* filename) {
     archive_decompress(packed, header->packed_size, decoded_data, header->unpacked_size);
     summary = reinterpret_cast<ReplayInfo*>(decoded_data);
     {
-        auto* state = reinterpret_cast<ReplayStageState*>(&summary[1]);
+        auto* state = reinterpret_cast<ReplayStageDataHeaderInf*>(&summary[1]);
         for (std::int32_t i = 0; i < (summary->recorded_stage_count >= 8 ? 6 : summary->recorded_stage_count); ++i) {
             stages[state->stage_number].state = state;
             stages[state->stage_number].buttons = reinterpret_cast<ReplayButtonSample*>(&state[1]);
@@ -65,8 +65,8 @@ std::int32_t ReplayInf::read_file(const char* filename) {
             const auto button_bytes = state->button_count * sizeof(ReplayButtonSample);
             auto* auxiliary = buttons + button_bytes;
             stages[state->stage_number].auxiliary = auxiliary;
-            state = reinterpret_cast<ReplayStageState*>(reinterpret_cast<std::uint8_t*>(state) +
-                state->stream_size + sizeof(ReplayStageState));
+            state = reinterpret_cast<ReplayStageDataHeaderInf*>(reinterpret_cast<std::uint8_t*>(state) +
+                state->stream_size + sizeof(ReplayStageDataHeaderInf));
         }
     }
     if (!session.flag5_value()) {

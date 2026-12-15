@@ -21,10 +21,10 @@ const char stone_enemy_record_diagnostic_label[] =
 template StoneEnemyRecord* DiagnosticAllocator::allocate_object<StoneEnemyRecord>(const char*);
 
 // Native 0x00512F60: allocate the record, append its intrusive link, then run
-// the native record/UI initializer. The Enemy dispatcher passes the raw handle
+// the native record/UI initializer. The EnemyInf dispatcher passes the raw handle
 // word; the native body forwards those same four bytes as the EnemyID value
 // argument without constructing a new identifier.
-void StoneEnemyController::add_record(std::int32_t enemy_handle, std::int32_t color) {
+void StoneEnemyCtrlInf::add_record(std::int32_t enemy_handle, std::int32_t color) {
     auto* const record = process_allocator->allocate_object<StoneEnemyRecord>(
         stone_enemy_record_diagnostic_label);
     records.append(&record->link);

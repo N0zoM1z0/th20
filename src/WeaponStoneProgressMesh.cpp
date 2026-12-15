@@ -28,13 +28,13 @@ constexpr std::int32_t progress_mesh_fade_start_frame = 60;
 constexpr std::int32_t progress_mesh_lifetime_frames = 80;
 }
 
-void WeaponStoneInfo::update_progress_mesh() {
+void WeaponStoneInf::update_progress_mesh() {
     if (mesh!=nullptr) {
         if (timer_44.at_least(progress_mesh_lifetime_frames)) {
             process_allocator->release_object(mesh);
             mesh=nullptr;
         } else {
-            Vector3 center=player_record(0)->field_0c_value()!=7
+            FVector center=player_record(0)->field_0c_value()!=7
                 ? player(0)->position_ref() : *weapon_28->phase_position();
             const float mesh_radius=120.0f;
             mesh->initialize(center.x-mesh_radius,
@@ -54,7 +54,7 @@ void WeaponStoneInfo::update_progress_mesh() {
             auto* vertex=mesh->vertices;
             for (std::int32_t column=0;column<mesh->columns;++column) {
                 for (std::int32_t row=0;row<mesh->rows;++row) {
-                    Vector3 radial_offset=*point-center;
+                    FVector radial_offset=*point-center;
                     float distance=bullet_velocity_magnitude(radial_offset);
                     if (-(native_screen_rect_inner_width_384_56cda4+native_polygon_radius32)/
                         native_screen_half_2_56c8d0+

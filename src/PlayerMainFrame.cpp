@@ -141,10 +141,10 @@ std::int32_t PlayerInf::update_main_frame() {
         // Its equality call has the exact 45-byte original physical code
         // also used by EffectAnimationHandle::matches_value at 0x00449430.
         if (handle_60c == std::uint32_t{0}) {
-            AnimationFile* effect_file = context->effect_info()->animation_file(0);
+            SprtGroupInf* effect_file = context->effect_info()->animation_file(0);
             handle_60c = effect_file->spawn("effect", 19, -1, nullptr);
         }
-        if (Animation* active = handle_60c.resolve()) {
+        if (SprtInf* active = handle_60c.resolve()) {
             // Native original computes BOTH float scale argument expressions
             // independently; sharing a local scale changes original globals
             // and compiler reference fields even though normal values agree.

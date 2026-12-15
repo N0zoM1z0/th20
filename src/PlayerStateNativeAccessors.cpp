@@ -22,7 +22,7 @@ void PlayerInf::revive_after_bomb() {
     set_state_value(1);
 }
 
-float PlayerInf::direction_from(const Vector3& target) {
+float PlayerInf::direction_from(const FVector& target) {
     const float dx = target.x - position_ref().x;
     const float dy = target.y - position_ref().y;
     if (dy == native_zero_56e0e8 && dx == native_zero_56e0e8) return native_pi / native_two;
@@ -41,10 +41,10 @@ std::uint32_t PlayerInf::entity_flag5() const { return (entity_flags.bits >> 5) 
 
 float PlayerInf::motion_scale_value() const { return field_20ec; }
 
-void PlayerInf::set_extra_motion(const Vector3& value) { vector_20f0 = value; }
+void PlayerInf::set_extra_motion(const FVector& value) { vector_20f0 = value; }
 
 namespace th20 {
-std::uint32_t GameController::flag_19_set() const { return (game_flags.bits >> 19) & 1u; }
+std::uint32_t GameInf::flag_19_set() const { return (game_flags.bits >> 19) & 1u; }
 std::uint32_t InputButtonState::replay_pressed_bits(std::uint32_t mask) const {
     return replay_pressed & mask;
 }
@@ -66,9 +66,9 @@ void PlayerRecord::set_field_cc_clamped(std::int32_t value) {
         current_front->update_progress_handles_6c(
             clamped_field_cc(), clamped_field_d0(), clamped_field_d8());
 }
-void Angle::to_vector(Vector3& output, const Vector3* offset, float length) {
+void Angle::to_vector(FVector& output, const FVector* offset, float length) {
     polar(output, value, length);
     if (offset != nullptr) output += *offset;
 }
-void Animation::set_secondary_color(std::uint32_t value) { base.color_494 = value; }
+void SprtInf::set_secondary_color(std::uint32_t value) { base.color_494 = value; }
 } // namespace th20

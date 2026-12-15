@@ -17,7 +17,7 @@ extern const std::int32_t item_scripts[16][2]={
 };
 static_assert(std::is_standard_layout_v<Item>);
 static_assert(offsetof(Item,link)==0);
-Item* ItemInf::spawn(std::int32_t type,const Vector3& position,std::uint32_t color,float angle,float speed,
+Item* ItemInf::spawn(std::int32_t type,const FVector& position,std::uint32_t color,float angle,float speed,
                     std::int32_t delay,std::uint32_t extra,std::int32_t sound) {
     if(type==1&&player_record(0)->field_a5_value()) {
         bonus_counter=static_cast<std::int32_t>(static_cast<std::uint32_t>(bonus_counter)+1u);
@@ -27,7 +27,7 @@ Item* ItemInf::spawn(std::int32_t type,const Vector3& position,std::uint32_t col
             {auto* weapon=weapon_stone_info(0)->passive_weapon();weapon->set_passive(1);}
             auto y=script_random.signed_unit()*16.0f+position.y;
             auto x=script_random.signed_unit()*16.0f+position.x;
-            spawn(type,Vector3(x,y,0),color,angle,speed,
+            spawn(type,FVector(x,y,0),color,angle,speed,
                   static_cast<std::int32_t>(static_cast<std::uint32_t>(delay)+16u),extra,sound);
         }
     }
@@ -85,7 +85,7 @@ Item* ItemInf::spawn(std::int32_t type,const Vector3& position,std::uint32_t col
     }
 }
 
-void EnemyPattern::drop(const Vector3& origin, bool bomb_mark) {
+void EnemyPattern::drop(const FVector& origin, bool bomb_mark) {
     if (bomb_kind && !bomb_mark) {
         auto* owner = item_controller(player);
         const auto kind = bomb_kind;
@@ -101,8 +101,8 @@ void EnemyPattern::drop(const Vector3& origin, bool bomb_mark) {
     base_kind = 0;
 }
 
-void EnemyPattern::emit_items(const Vector3& origin) {
-    Vector3 position;
+void EnemyPattern::emit_items(const FVector& origin) {
+    FVector position;
     float angle = script_random.radians();
     for (std::int32_t i = 0; i < 15; ++i) {
         auto count = counts[i];

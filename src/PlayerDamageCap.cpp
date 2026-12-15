@@ -15,7 +15,7 @@ std::int32_t PlayerInf::damage_limit() {
 }
 
 namespace th20 {
-WeaponStoneInfo* weapon_stone_info(std::int32_t index) {
+WeaponStoneInf* weapon_stone_info(std::int32_t index) {
     return session.context(index).weapon_stone_info();
 }
 }

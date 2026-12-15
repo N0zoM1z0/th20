@@ -10,7 +10,7 @@
 
 namespace th20 {
 extern void* native_scene_task_5c06a0;
-extern template void DiagnosticAllocator::release_referenced_object<RenderMesh>(RenderMesh* const&);
+extern template void DiagnosticAllocator::release_referenced_object<RenderMeshInf>(RenderMeshInf* const&);
 
 StageResourceFlags::StageResourceFlags() noexcept
     : active(0), hide_on_fade(0), fading(0), hidden(0), primary_rotation(0) {}
@@ -23,7 +23,7 @@ StageBackgroundFogOwner::StageBackgroundFogOwner() noexcept
 
 StageBackgroundFogOwner::~StageBackgroundFogOwner() noexcept = default;
 
-StageResourceOwner::StageResourceOwner() noexcept
+BackGroundInf::BackGroundInf() noexcept
     : primitive_animations(nullptr), file(nullptr), objects(nullptr), instances(nullptr),
       instructions(nullptr), animation_file_value(nullptr), render_counts{0,0,0},
       state_flags(), stage_id(0), frame_count(0), original_data(nullptr),
@@ -31,13 +31,13 @@ StageResourceOwner::StageResourceOwner() noexcept
     ecl_diagnostic_hint("initialize BackGroundInf\n");
 }
 
-StageResourceOwner::~StageResourceOwner() {
+BackGroundInf::~BackGroundInf() {
     ecl_diagnostic_hint("shutdown BackGroundInf\n");
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
     process_chain->remove(additional_draw);
     if (primitive_animations) {
-        Animation* animation = primitive_animations;
+        SprtInf* animation = primitive_animations;
         for (std::int32_t i = 0; i < file->animation_count; ++i) {
             animation->release_resources();
             ++animation;
@@ -77,7 +77,7 @@ StageResourceOwner::~StageResourceOwner() {
         native_scene_task_5c06a0 = nullptr;
 }
 
-void StageResourceOwner::enable() {
+void BackGroundInf::enable() {
     update_node->enable();
     draw_node->enable();
     additional_draw->enable();

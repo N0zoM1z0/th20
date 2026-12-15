@@ -57,10 +57,10 @@ float* EnemyInf::float_destination(std::int32_t index) {
     }
 }
 
-Enemy* EnemyCtrlInf::selected(std::uint32_t index) { return data.handles.at(index).resolve(); }
+EnemyInf* EnemyCtrlInf::selected(std::uint32_t index) { return data.handles.at(index).resolve(); }
 
-Enemy* EnemyID::resolve() {
-    Enemy* result = nullptr;
+EnemyInf* EnemyID::resolve() {
+    EnemyInf* result = nullptr;
     if (enemy_controller(0)) {
         auto* controller = enemy_controller(0);
         auto identifier = value;

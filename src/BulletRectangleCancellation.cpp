@@ -7,10 +7,10 @@ namespace th20 {
 extern const float native_two;
 extern const float native_screen_height_448_56d7c0;
 extern const float native_screen_rect_inner_width_384_56cda4;
-std::int32_t BulletController::cancel_in_rectangle(const Vector3& center,
-    const Vector3& dimensions, float direction, std::int32_t mode, std::uint32_t effects) {
-    Vector3 start;
-    Vector3 half;
+std::int32_t BulletInf::cancel_in_rectangle(const FVector& center,
+    const FVector& dimensions, float direction, std::int32_t mode, std::uint32_t effects) {
+    FVector start;
+    FVector half;
     std::int32_t count=0;
     half=dimensions/native_two;
     start=center-half;

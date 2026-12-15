@@ -12,15 +12,15 @@ class ReplayInf;
 
 namespace th20 {
 
-class AnimationFile;
-struct Vector3;
+class SprtGroupInf;
+struct FVector;
 struct ReplayInfo;
 using ReplayRecord = ::ReplayInf;
 
 } // namespace th20
 
 // Native global task owner (RTTI: .?AVPauseInf@@).
-class PauseInf : public th20::TaskInfo {
+class PauseInf : public th20::TaskInf {
 public:
     th20::Timer substate_timer, mode_timer;
     th20::Cursor menu_cursor, name_cursor;
@@ -35,7 +35,7 @@ public:
     double saved_music_time;
     char saved_music_name[256];
     th20::PauseFlags pause_flags;
-    th20::AnimationFile* front_file;
+    th20::SprtGroupInf* front_file;
 
     PauseInf();
     ~PauseInf() override;
@@ -43,9 +43,9 @@ public:
     std::int32_t initialize();
     std::int32_t update();
     std::int32_t draw();
-    void draw_name_entry(th20::Vector3 position);
+    void draw_name_entry(th20::FVector position);
     void draw_replay_list();
-    void draw_replay_line(std::int32_t slot, const th20::Vector3& position, th20::ReplayInfo* info);
+    void draw_replay_line(std::int32_t slot, const th20::FVector& position, th20::ReplayInfo* info);
     void draw_replay_name();
     void draw_score_ranking();
     void update_menu();

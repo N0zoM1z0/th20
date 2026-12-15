@@ -4,7 +4,7 @@
 namespace th20 {
 
 void SoundInf::seek_music(double seconds) {
-    StreamingSound* playing_stream = stream;
+    CStreamingSound* playing_stream = stream;
     playing_stream->seek_seconds(seconds);
 }
 } // namespace th20

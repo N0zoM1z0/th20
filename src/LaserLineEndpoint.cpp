@@ -3,7 +3,7 @@
 
 namespace th20 {
 
-void LaserLineInf::endpoint(Vector3& output) {
+void LaserLineInf::endpoint(FVector& output) {
     polar(output, angle, field_74);
     output.z = 0.0f;
     output.x += position.x;

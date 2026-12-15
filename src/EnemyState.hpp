@@ -24,7 +24,7 @@ struct EnemyMeshOwner;
 
 struct EnemyAnimationLink {
     AnimationHandle handle;
-    Vector3 offset;
+    FVector offset;
     std::int32_t parent;
     EnemyAnimationLink();
 };
@@ -35,7 +35,7 @@ struct EnemyQueuedRecord {
     std::shared_ptr<ShotMetadata> owner;
     ShotParameters parameters;
     std::uint32_t field_30;
-    Vector3 vector_34, vector_40;
+    FVector vector_34, vector_40;
     EnemyQueuedRecord();
     EnemyQueuedRecord& operator=(const EnemyQueuedRecord& source);
 };
@@ -75,11 +75,11 @@ struct EnemyStateFlags {
     };
 };
 
-// Actual 752-byte subobject at Enemy+88. Neutral scalar names retain unresolved
+// Actual 752-byte subobject at EnemyInf+88. Neutral scalar names retain unresolved
 // roles. The update callback uses the observed single-inheritance member ABI.
 struct EnemyState {
     EnemyHandle identifier, identifier_04;
-    Enemy* entity;
+    EnemyInf* entity;
     std::pmr::vector<EnemyAnimationLink> animations;
     std::int32_t field_1c, field_20, field_24, field_28, field_2c, field_30, field_34;
     float field_38, field_3c, field_40;
@@ -87,7 +87,7 @@ struct EnemyState {
     float field_4c;
     std::int32_t field_50, field_54, field_58;
     Vector2 bounds_5c, bounds_64;
-    Vector3 vector_6c;
+    FVector vector_6c;
     EnemyCounters counters;
     Timer timer_a8, timer_b8;
     Motion motion_c8, motion_110;
@@ -122,7 +122,7 @@ struct EnemyState {
     int tick();
     int advance_scripts();
     int update_damage();
-    // Native callback-table targets used by Enemy ECL opcode 629.
+    // Native callback-table targets used by EnemyInf ECL opcode 629.
     int clear_bullets_in_animation_rectangle();
     int clear_all_bullets_for_enemy_clear();
     void combine_movements();
@@ -136,7 +136,7 @@ struct EnemyState {
     std::int32_t targeting_disabled();
     int update_movements();
     void update_mesh();
-    Vector3& position_ref();
+    FVector& position_ref();
     EnemyHealth& health_ref();
     // Partial natural-C++ entry for the 41,967B 0x48C010 opcode boss.
     // Movement 400-448 and independently reconstructed opcode families are

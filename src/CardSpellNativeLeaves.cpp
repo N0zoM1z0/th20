@@ -1,4 +1,4 @@
-// Original Card finish UI update and actual ProgressSpell capture counter.
+// Original CardInf finish UI update and actual ProgressSpell capture counter.
 #include "NativeCardSpellViews.hpp"
 #include "ProgressProfile.hpp"
 namespace th20 {

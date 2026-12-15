@@ -11,7 +11,7 @@ namespace th20 {
 // The roles of the two float values at 0x30 and 0x34 remain unknown.
 struct ScoreEntry {
     std::uint8_t digits[12];
-    Vector3 position;
+    FVector position;
     float speed;
     std::uint32_t color;
     Timer age;

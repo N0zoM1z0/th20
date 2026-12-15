@@ -13,7 +13,7 @@
 
 namespace th20 {
 NativeTextDrawResult8 __cdecl NativeRendererFormattedTextView::draw_formatted_text_44ac20(
-    Animation* animation, std::int32_t layer, std::uint32_t color,
+    SprtInf* animation, std::int32_t layer, std::uint32_t color,
     std::int32_t font, std::int32_t horizontal, std::int32_t align,
     std::int32_t mode, std::function<void()> callback,
     const char* format, ...) {
@@ -23,7 +23,7 @@ NativeTextDrawResult8 __cdecl NativeRendererFormattedTextView::draw_formatted_te
     va_start(arguments, format);
     format_text_447940(formatted, format, arguments);
     va_end(arguments);
-    SpriteData* sprite = animation->sprite_data();
+    SprtDataInf* sprite = animation->sprite_data();
     NativeTextTransform4 transform {
         animation->base.field_3a8, animation->base.field_3ac,
         animation->base.field_3b0, animation->base.field_3b4

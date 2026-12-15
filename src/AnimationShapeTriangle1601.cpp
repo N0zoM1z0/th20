@@ -2,7 +2,7 @@
 // The real six anchored three-float geometry cases, native 3.0f/2.0f
 // ratios and D3D9 type5 triangle are preserved; immutable original PE
 // 11 E8 + 19 HIGHLOW roles and full 1601/1601 strict bytes accepted.
-// The enclosing 5993B Animation main Draw dispatcher is still NONEXACT.
+// The enclosing 5993B SprtInf main Draw dispatcher is still NONEXACT.
 #include "AnimationDrawDetailedOwner.hpp"
 #include "AnimationRendererStorage.hpp"
 #include "AnimationQuadSubmitOwner.hpp"
@@ -13,7 +13,7 @@
 #include <cstdint>
 
 namespace th20 {
-void __cdecl animation_shape_xy(Vector3&, float,float,float,float,float,float);
+void __cdecl animation_shape_xy(FVector&, float,float,float,float,float,float);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
 std::int32_t AnimationDrawDetailedOwner::draw_shape_43e2c0(

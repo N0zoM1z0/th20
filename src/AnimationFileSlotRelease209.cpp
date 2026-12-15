@@ -1,5 +1,5 @@
 // Original complete 209B RendererPool file-slot retirement of one
-// std::array<AnimationFile*,42> at native pool offset +0x06000730.
+// std::array<SprtGroupInf*,42> at native pool offset +0x06000730.
 #include "AnimationRendererStorage.hpp"
 #include "AnimationFile.hpp"
 #include "AnimationRuntimeOwner.hpp"

@@ -7,7 +7,7 @@
 namespace th20 {
 extern const float native_pi, native_negative_pi;
 void __fastcall cancel_animation_handle(const AnimationHandle& handle);
-std::int32_t PlayerShot::update() {
+std::int32_t ShotInf::update() {
     auto* record=context->player()->shot_record(record_index);
     if (record->animation_end_frame>0) {
         if (timer_1c.at_least(record->animation_end_frame)) {
@@ -30,7 +30,7 @@ std::int32_t PlayerShot::update() {
         return -1;
     }
     if (record->kind!=2 && record->kind!=8) {
-        Vector3 corners[4];
+        FVector corners[4];
         animation->project_corners(corners);
         if (timer_1c.at_least(15) && shot_corners_outside_view(corners,player_index)) {
             retire();

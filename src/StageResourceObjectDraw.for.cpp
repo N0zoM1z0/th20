@@ -27,7 +27,7 @@ struct NativeDrawVectorScratch : D3DXVECTOR3 {
     NativeDrawVectorScratch();
 };
 
-std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
+std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
     struct DrawCursor {
         StageResourcePrimitiveTransform* primitive;
         StageResourceInstanceRecord* instance;
@@ -50,7 +50,7 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
             goto next_instance;
 
         {
-            const Vector3 instance_offset(cursor.instance->position.x,
+            const FVector instance_offset(cursor.instance->position.x,
                                           cursor.instance->position.y,
                                           cursor.instance->position.z);
             if (object.is_outside_viewport(
@@ -69,7 +69,7 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
             cursor.primitive = reinterpret_cast<StageResourcePrimitiveTransform*>(
                 reinterpret_cast<std::byte*>(&object) + sizeof(object));
             while (cursor.primitive->header.type >= 0) {
-                Animation* animation = primitive_animations +
+                SprtInf* animation = primitive_animations +
                     cursor.primitive->header.animation_index;
                 const std::int32_t primitive_type = cursor.primitive->header.type;
                 float original_rotation;

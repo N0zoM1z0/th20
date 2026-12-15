@@ -5,19 +5,19 @@
 
 namespace th20 {
 
-void __fastcall set_animation_flag_byte_01_zero(Animation* animation) {
+void __fastcall set_animation_flag_byte_01_zero(SprtInf* animation) {
     animation->base.flags.bytes_00.flag_byte_01 = 0;
 }
 
-void __fastcall set_animation_flag_byte_01_one(Animation* animation) {
+void __fastcall set_animation_flag_byte_01_one(SprtInf* animation) {
     animation->base.flags.bytes_00.flag_byte_01 = 1;
 }
 
-void __fastcall set_animation_flag_byte_01_two(Animation* animation) {
+void __fastcall set_animation_flag_byte_01_two(SprtInf* animation) {
     animation->base.flags.bytes_00.flag_byte_01 = 2;
 }
 
-void __fastcall interrupt_animation_mode2(Animation* animation) {
+void __fastcall interrupt_animation_mode2(SprtInf* animation) {
     animation->interrupt(2);
 }
 

@@ -14,10 +14,10 @@ extern FrontInf* process_front;
 
 using namespace th20;
 
-std::int32_t PlayerInf::collision_rectangle_circle(const Vector3& source,
+std::int32_t PlayerInf::collision_rectangle_circle(const FVector& source,
                                                 float width,float height,
                                                 float angle,std::int32_t mode) {
-    Vector3 bullet_position;
+    FVector bullet_position;
     bullet_position=source;
     float selected_radius;
     if (focused_mode()) selected_radius=collision_bounds.focus_radius;

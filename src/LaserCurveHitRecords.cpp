@@ -5,20 +5,20 @@
 
 namespace th20 {
 
-std::int32_t LaserCurveInf::build_hit_records(LaserRuntimeState* output) {
-    LaserRuntimeState* record = runtime_state_6d8;
+std::int32_t LaserCurveInf::build_hit_records(LaserHitDataInf* output) {
+    LaserHitDataInf* record = runtime_state_6d8;
     std::int32_t count = 0;
     flags |= 0x40;
     float distance = 0.0f;
-    LaserCurvePathPoint* point = point_data;
+    LaserCurveVtxInf* point = point_data;
     field_84_real = 1.0f;
     for (std::int32_t index = 0; index < static_cast<std::int32_t>(parameters.count) - 1; ++index) {
-        Vector3 center;
+        FVector center;
         polar(center, point->direction, point->speed * 0.5f);
         center += point->position;
         distance += point->speed;
         if (distance >= 16.0f) {
-            Vector3 offset;
+            FVector offset;
             float half_width = speed * 0.5f;
             float length = point->speed;
             polar(offset, angle, length / 2.0f);
@@ -39,7 +39,7 @@ std::int32_t LaserCurveInf::build_hit_records(LaserRuntimeState* output) {
     }
     field_6e0 = count;
     if (count != 0 && output != nullptr)
-        std::memcpy(output, runtime_state_6d8, count * sizeof(LaserRuntimeState));
+        std::memcpy(output, runtime_state_6d8, count * sizeof(LaserHitDataInf));
     return count;
 }
 } // namespace th20

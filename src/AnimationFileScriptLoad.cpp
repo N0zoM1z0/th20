@@ -1,4 +1,4 @@
-// Whole original 0x004383A0 338-byte direct AnimationFile VM script loader.
+// Whole original 0x004383A0 338-byte direct SprtGroupInf VM script loader.
 // Complete whole original native 338/338 exact at 0x004383A0, with all
 // original five direct calls, three PE HIGHLOW global fields and mode bits.
 // Distinct from the earlier strictly exact 32B bind_animation wrapper.
@@ -8,12 +8,12 @@
 #include <cstring>
 
 namespace th20 {
-void AnimationFile::load_script(Animation* animation, std::int32_t script_index) {
+void SprtGroupInf::load_script(SprtInf* animation, std::int32_t script_index) {
     // Both conditions and their order are native-observed. +0x54 is the
     // loaded script-pointer array, +0x5C is the original atomic stage.
     if (scripts[script_index] == nullptr || stage) {
-        // The original zeros the entire real 0x5E4-byte Animation object.
-        std::memset(animation, 0, sizeof(Animation));
+        // The original zeros the entire real 0x5E4-byte SprtInf object.
+        std::memset(animation, 0, sizeof(SprtInf));
     } else {
         animation->base.field_440 = static_cast<std::uint16_t>(script_index);
         animation->base.field_18 = id;

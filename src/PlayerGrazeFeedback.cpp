@@ -18,7 +18,7 @@ extern GameRandom script_random;
 
 using namespace th20;
 
-void PlayerInf::record_bullet_graze(const Vector3& location, std::uint32_t bullet_color) {
+void PlayerInf::record_bullet_graze(const FVector& location, std::uint32_t bullet_color) {
     {
         context->player_record()->add_field_e4(1);
     }
@@ -29,7 +29,7 @@ void PlayerInf::record_bullet_graze(const Vector3& location, std::uint32_t bulle
     {
         context->effect_info()->queue_effect(script_random.next() % 4u,4,effect,0);
     }
-    WeaponStoneInfo* stones=weapon_stone_info(0);
+    WeaponStoneInf* stones=weapon_stone_info(0);
     std::int32_t amount;
     if (stone_enemy_controller()->byte_b0_value()) amount=1500;
     else amount=1000;

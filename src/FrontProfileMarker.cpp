@@ -20,7 +20,7 @@ void FrontInf::ensure_boss_profile_marker() {
                 script = -1;
         }
         if (script >= 0) {
-            AnimationFile* file = front_file;
+            SprtGroupInf* file = front_file;
             handle_cc = file->spawn(nullptr, script, -1, nullptr);
         }
     }

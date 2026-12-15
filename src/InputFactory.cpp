@@ -15,7 +15,7 @@ InputInf* create_input_422b00() {
     return owner;
 failed:
     if (owner) {
-        process_allocator->release_object<TaskInfo>(owner);
+        process_allocator->release_object<TaskInf>(owner);
         owner = nullptr;
     }
     return nullptr;

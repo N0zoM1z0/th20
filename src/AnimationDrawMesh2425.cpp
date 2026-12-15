@@ -1,7 +1,7 @@
-// Full native strict exact 2136B /504-x86 Animation mesh24/25 renderer.
+// Full native strict exact 2136B /504-x86 SprtInf mesh24/25 renderer.
 // Its single pinned C++ translation unit reproduces all 32 original E8
 // calls and 20 real HIGHLOW data references at their physical PE offsets.
-// The containing 5993B Animation Draw dispatcher remains NONEXACT.
+// The containing 5993B SprtInf Draw dispatcher remains NONEXACT.
 #include "AnimationDrawDetailedOwner.hpp"
 #include "AnimationRendererStorage.hpp"
 #include "AnimationQuadSubmitOwner.hpp"
@@ -13,7 +13,7 @@
 #include <cstdint>
 
 namespace th20 {
-std::uint32_t __fastcall animation_draw_enabled(Animation*);
+std::uint32_t __fastcall animation_draw_enabled(SprtInf*);
 std::int32_t __fastcall graphics_enable_depth_writes(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 extern const Matrix4 native_projection_identity;
@@ -31,7 +31,7 @@ struct NativeMeshMatrixView {
 };
 
 std::int32_t AnimationDrawDetailedOwner::draw_mesh_2425(
-        Animation* animation, void* stream, std::int32_t vertex_count) {
+        SprtInf* animation, void* stream, std::int32_t vertex_count) {
     Matrix4 rotation;
     Matrix4 world;
     if (!animation_draw_enabled(animation)) return -1;
@@ -87,7 +87,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_mesh_2425(
     process_graphics.get_device()->SetTransform(D3DTS_WORLD,
         reinterpret_cast<const D3DMATRIX*>(&world));
     reinterpret_cast<AnimationQuadSubmitOwner*>(this)->bind_native_texture_state(animation);
-    SpriteData* sprite=animation->sprite_data();
+    SprtDataInf* sprite=animation->sprite_data();
 
     if ((static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->texture_id) != sprite->texture_id) {
         (static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->texture_id)=sprite->texture_id;

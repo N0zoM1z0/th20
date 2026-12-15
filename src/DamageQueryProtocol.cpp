@@ -16,13 +16,13 @@ using namespace th20;
 
 std::int32_t PlayerInf::frame_changed() {return timer_644.changed();}
 
-PlayerShot* PlayerInf::find_shot(std::int32_t identifier) {
+ShotInf* PlayerInf::find_shot(std::int32_t identifier) {
     auto& controller=shots;
     return controller.find(identifier);
 }
 
 namespace th20 {
-PlayerShot* PlayerShotController::find(std::int32_t identifier) {
+ShotInf* PlayerShotController::find(std::int32_t identifier) {
     if (!identifier) return nullptr;
     {
         auto& list=active;
@@ -35,14 +35,14 @@ PlayerShot* PlayerShotController::find(std::int32_t identifier) {
     }
     return nullptr;
 }
-PlayerShot* DamageRegion::player_shot() {
+ShotInf* HitInf::player_shot() {
     auto* owner=context_value()->player();
     auto id=value_90;
     return owner->find_shot(id);
 }
 }
 
-Enemy* EnemyCtrlInf::find(std::uint32_t identifier) {
+EnemyInf* EnemyCtrlInf::find(std::uint32_t identifier) {
     if (!identifier) return nullptr;
     {
         auto& list=enemies;
@@ -57,7 +57,7 @@ Enemy* EnemyCtrlInf::find(std::uint32_t identifier) {
 }
 
 namespace th20 {
-// The original bool-valued EnemyController list query, distinct from find().
+// The original bool-valued EnemyCtrlInf list query, distinct from find().
 // Original x86 uses the real iterator lifetime, including unwind cleanup.
 } // namespace th20
 
@@ -95,7 +95,7 @@ namespace th20 {
 std::uint32_t EnemyID::get() const {return value;}
 
 namespace th20 {
-void WeaponStoneInfo::record_damage(const Vector3* position,std::int32_t amount,std::int32_t type) {
+void WeaponStoneInf::record_damage(const FVector* position,std::int32_t amount,std::int32_t type) {
     auto& value=counter;value.add_reward(position,amount,type);
 }
 }

@@ -28,7 +28,7 @@ AsciiInf::AsciiInf() noexcept
     field_1a1d8 = 0;
 }
 
-AnimationFile* AsciiInf::text_animation_file() {
+SprtGroupInf* AsciiInf::text_animation_file() {
     return process_graphics.text_anm;
 }
 

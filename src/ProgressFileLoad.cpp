@@ -9,7 +9,7 @@
 namespace th20 {
 const char progress_load_end[]="Score.LoadThread end\n";
 
-void ProgressSaveManager::load(void*) {
+void ScoreInf::load(void*) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
     std::filesystem::path path(window_state.user_data_directory);
     path/=progress_backup_filename;

@@ -24,7 +24,7 @@ std::int32_t Bullet::reflect_at_y_limit() {
 
 namespace th20 {
 ExtendedCommand& BulletExtendedCommands::at(std::int32_t index) { return slots[index]; }
-Vector2& BulletController::vector_4c_ref() { return vector_4c; }
+Vector2& BulletInf::vector_4c_ref() { return vector_4c; }
 } // namespace th20
 
 namespace th20 {

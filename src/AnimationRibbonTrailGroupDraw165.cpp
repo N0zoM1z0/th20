@@ -7,9 +7,9 @@
 #include "Vector2.hpp"
 #include <cstdint>
 namespace th20 {
-std::int32_t NativeRibbonTrailGroup::draw() {
+std::int32_t EffectLineEffectInf::draw() {
     reinterpret_cast<AnimationQuadSubmitOwner*>(current_animation_pool)->bind_native_texture_state(animation);
-    Vector3 position;
+    FVector position;
     animation->position(position);
     const std::uint32_t* const first_color = &colors_208[0].value;
     const Vector2* const points = vertices_08._Unchecked_begin();

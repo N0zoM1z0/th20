@@ -12,7 +12,7 @@
 
 namespace th20 {
 // MeshResourceAccess.cpp owns this specialization and its compiler profile.
-extern template RenderMesh* DiagnosticAllocator::allocate_object<RenderMesh,int,int,int,int>(
+extern template RenderMeshInf* DiagnosticAllocator::allocate_object<RenderMeshInf,int,int,int,int>(
     const char*,int,int,int,int);
 extern const float native_pi_56e0f0;
 extern const float native_negative_pi_56e0f8;
@@ -20,12 +20,12 @@ extern const float native_twenty_56ec8c;
 extern const float native_screen_half_2_56c8d0;
 extern const float native_twenty_four_56f7b4;
 
-extern std::int32_t weapon_stone_progress_animation_callback(Animation*);
+extern std::int32_t weapon_stone_progress_animation_callback(SprtInf*);
 
-void WeaponStoneInfo::initialize_progress_effect() {
+void WeaponStoneInf::initialize_progress_effect() {
     process_allocator->release_object(mesh);
     mesh=nullptr;
-    mesh=process_allocator->allocate_object<RenderMesh,std::int32_t,std::int32_t,
+    mesh=process_allocator->allocate_object<RenderMeshInf,std::int32_t,std::int32_t,
         std::int32_t,std::int32_t>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\weaponstone.cpp:482 RenderMeshInf",
             12,12,0,view_index);

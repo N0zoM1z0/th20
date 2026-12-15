@@ -3,7 +3,7 @@
 #include <array>
 
 namespace th20 {
-using EffectInitCallback = std::int32_t (__cdecl *)(Animation*, const EffectParameters*, std::int32_t);
+using EffectInitCallback = std::int32_t (__cdecl *)(SprtInf*, const EffectParameters*, std::int32_t);
 
 struct EffectScriptSetup {
     std::int16_t file_index;

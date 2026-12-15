@@ -9,14 +9,14 @@
 #include <array>
 
 // The native RTTI places this callback in the global namespace.
-class EffectPyramidInf : public th20::AnimationCallback {
+class EffectPyramidInf : public th20::SprtFuncBaseInf {
 public:
     struct MarkerFlash {
         std::uint8_t active;
         std::int32_t frames;
     };
 
-    explicit EffectPyramidInf(th20::Animation* owner);
+    explicit EffectPyramidInf(th20::SprtInf* owner);
     std::int32_t update() override;
     std::int32_t draw() override;
     std::int32_t slot_0c() override;

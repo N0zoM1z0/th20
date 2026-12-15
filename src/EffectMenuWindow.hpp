@@ -1,6 +1,6 @@
 #pragma once
 // Native EffectMenuWindowInf from effmenuwindow.cpp: a 0x48-byte callback effect
-// (vtable 0x56EFA0) that draws a framed window centred on its Animation.
+// (vtable 0x56EFA0) that draws a framed window centred on its SprtInf.
 #include "AnimationCallback.hpp"
 #include "EffectParameters.hpp"
 #include "Timer.hpp"
@@ -10,12 +10,12 @@
 
 namespace th20 {
 
-class Animation;
+class SprtInf;
 
-class EffectMenuWindowInf : public AnimationCallback {
+class EffectMenuWindowInf : public SprtFuncBaseInf {
 public:
-    Vector3 position;
-    Vector3 size;
+    FVector position;
+    FVector size;
     PackedColor color;
     // Pointer-typed (the /sdl allocation runs __autoclassinit2); no reviewed
     // method reads it.
@@ -24,7 +24,7 @@ public:
     // Counts down after the close event; the effect retires when it expires.
     Timer close_timer;
 
-    explicit EffectMenuWindowInf(Animation* owner);
+    explicit EffectMenuWindowInf(SprtInf* owner);
     std::int32_t update() override;
     std::int32_t draw() override;
     std::int32_t interrupt(std::int32_t event) override;
@@ -43,6 +43,6 @@ static_assert(sizeof(EffectMenuWindowInf) == 0x48);
 
 // Effect-table factory (table record at 0x5AFC40, factory slot +0x1C).
 std::int32_t __cdecl spawn_menu_window_effect(
-    Animation* animation, const EffectParameters* parameters, std::int32_t token);
+    SprtInf* animation, const EffectParameters* parameters, std::int32_t token);
 
 } // namespace th20

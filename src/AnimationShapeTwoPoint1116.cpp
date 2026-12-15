@@ -11,7 +11,7 @@
 #include <cstdint>
 
 namespace th20 {
-void __cdecl animation_shape_xy(Vector3&,float,float,float,float,float,float);
+void __cdecl animation_shape_xy(FVector&,float,float,float,float,float,float);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
 std::int32_t AnimationDrawDetailedOwner::draw_shape_43cd40(

@@ -35,7 +35,7 @@ PauseInf::~PauseInf() {
 }
 
 void PauseInf::enable() {
-    TaskInfo::enable();
+    TaskInf::enable();
 }
 
 std::int32_t PauseInf::initialize() {
@@ -54,7 +54,7 @@ PauseInf* create_pause() {
     return task;
 failed:
     if (task) {
-        process_allocator->release_object(static_cast<TaskInfo*>(task));
+        process_allocator->release_object(static_cast<TaskInf*>(task));
         task = nullptr;
     }
     return nullptr;

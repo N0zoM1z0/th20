@@ -11,20 +11,20 @@
 #include <d3d9.h>
 
 namespace th20 {
-EffectInfo* __cdecl particle_effect_info_for_session_437520(std::int32_t index);
+EffectInf* __cdecl particle_effect_info_for_session_437520(std::int32_t index);
 }
 
 using namespace th20;
 
-class EffectScreenSwitchInf : private AnimationCallback {
+class EffectScreenSwitchInf : private SprtFuncBaseInf {
 public:
-    explicit EffectScreenSwitchInf(Animation* owner);
+    explicit EffectScreenSwitchInf(SprtInf* owner);
     std::int32_t update() override;
     std::int32_t draw() override;
     std::int32_t interrupt(std::int32_t event) override;
     std::int32_t initialize(const EffectParameters& parameters, std::int32_t token);
 
-    Animation panels[4], cover;
+    SprtInf panels[4], cover;
     std::int32_t mode, elapsed, finishing;
 };
 
@@ -46,10 +46,10 @@ std::int32_t EffectScreenSwitchInf::draw() {
         process_graphics.get_device()->SetRenderState(D3DRS_DESTBLENDALPHA, D3DBLEND_ZERO);
         process_graphics.get_device()->SetRenderState(D3DRS_BLENDOPALPHA, D3DBLENDOP_ADD);
         SpriteColoredVertex quad[4];
-        quad[0].position = Vector3(128.0f, 16.0f, 0.0f);
-        quad[1].position = Vector3(512.0f, 16.0f, 0.0f);
-        quad[2].position = Vector3(128.0f, 464.0f, 0.0f);
-        quad[3].position = Vector3(512.0f, 464.0f, 0.0f);
+        quad[0].position = FVector(128.0f, 16.0f, 0.0f);
+        quad[1].position = FVector(512.0f, 16.0f, 0.0f);
+        quad[2].position = FVector(128.0f, 464.0f, 0.0f);
+        quad[3].position = FVector(512.0f, 464.0f, 0.0f);
         quad[3].reciprocal_w = 1.0f;
         quad[2].reciprocal_w = 1.0f;
         quad[1].reciprocal_w = 1.0f;
@@ -84,13 +84,13 @@ std::int32_t EffectScreenSwitchInf::draw() {
         process_graphics.get_device()->SetRenderState(D3DRS_DESTBLENDALPHA, D3DBLEND_ZERO);
         process_graphics.get_device()->SetRenderState(D3DRS_BLENDOPALPHA, D3DBLENDOP_ADD);
         SpriteColoredVertex quad[4];
-        quad[0].position = Vector3(static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
+        quad[0].position = FVector(static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
                                   static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d4, 0.0f);
-        quad[1].position = Vector3(window_state.scaled_width + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
+        quad[1].position = FVector(window_state.scaled_width + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
                                   static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d4, 0.0f);
-        quad[2].position = Vector3(static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
+        quad[2].position = FVector(static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
                                   window_state.scaled_height + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d4, 0.0f);
-        quad[3].position = Vector3(window_state.scaled_width + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
+        quad[3].position = FVector(window_state.scaled_width + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
                                   window_state.scaled_height + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d4, 0.0f);
         quad[3].reciprocal_w = 1.0f;
         quad[2].reciprocal_w = 1.0f;
@@ -141,13 +141,13 @@ std::int32_t EffectScreenSwitchInf::update() {
     return 0;
 }
 
-EffectScreenSwitchInf::EffectScreenSwitchInf(Animation* owner)
-    : AnimationCallback(owner), mode(0), elapsed(0), finishing(0) {}
+EffectScreenSwitchInf::EffectScreenSwitchInf(SprtInf* owner)
+    : SprtFuncBaseInf(owner), mode(0), elapsed(0), finishing(0) {}
 
 std::int32_t EffectScreenSwitchInf::initialize(const EffectParameters&, std::int32_t) {
     panels->set_layer(0);
     {
-        Vector3 origin(320.0f, 240.0f, 0.0f);
+        FVector origin(320.0f, 240.0f, 0.0f);
         for (int i = 0; i < 4; ++i) {
             particle_effect_info_for_session_437520(0)->animation_file(2)->bind_animation(&panels[i], i + 3, nullptr);
             panels[i].set_position(origin);
@@ -156,7 +156,7 @@ std::int32_t EffectScreenSwitchInf::initialize(const EffectParameters&, std::int
     mode = 0;
     panels->set_layer(52);
     {
-        Vector3 position(320.0f, 240.0f, 0.0f);
+        FVector position(320.0f, 240.0f, 0.0f);
         for (int i = 0; i < 4; ++i) {
             panels[i].set_position(position);
         }
@@ -178,7 +178,7 @@ std::int32_t EffectScreenSwitchInf::interrupt(std::int32_t event) {
         mode = 0;
         panels->set_layer(35);
         {
-            Vector3 position(320.0f, 240.0f, 0.0f);
+            FVector position(320.0f, 240.0f, 0.0f);
             for (int i = 0; i < 4; ++i) panels[i].set_position(position);
         }
         break;
@@ -186,7 +186,7 @@ std::int32_t EffectScreenSwitchInf::interrupt(std::int32_t event) {
         mode = 1;
         panels->set_layer(23);
         {
-            Vector3 position(320.0f, 240.0f, 0.0f);
+            FVector position(320.0f, 240.0f, 0.0f);
             for (int i = 0; i < 4; ++i) panels[i].set_position(position);
         }
         break;
@@ -194,7 +194,7 @@ std::int32_t EffectScreenSwitchInf::interrupt(std::int32_t event) {
         mode = 0;
         panels->set_layer(45);
         {
-            Vector3 position(320.0f, 240.0f, 0.0f);
+            FVector position(320.0f, 240.0f, 0.0f);
             for (int i = 0; i < 4; ++i) panels[i].set_position(position);
         }
         break;
@@ -202,7 +202,7 @@ std::int32_t EffectScreenSwitchInf::interrupt(std::int32_t event) {
         mode = 3;
         panels->set_layer(35);
         {
-            Vector3 position(320.0f, 240.0f, 0.0f);
+            FVector position(320.0f, 240.0f, 0.0f);
             for (int i = 0; i < 4; ++i) panels[i].set_position(position);
         }
         break;
@@ -212,7 +212,7 @@ std::int32_t EffectScreenSwitchInf::interrupt(std::int32_t event) {
 
 namespace th20 {
 std::int32_t __cdecl spawn_screen_switch_effect(
-    Animation* animation, const EffectParameters* parameters, std::int32_t token) {
+    SprtInf* animation, const EffectParameters* parameters, std::int32_t token) {
     auto* effect = process_allocator->allocate_object<EffectScreenSwitchInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\effect\\effscreenswitch.cpp:37 EffectScreenSwitchInf",
         animation);

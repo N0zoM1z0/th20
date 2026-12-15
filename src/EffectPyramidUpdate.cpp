@@ -5,16 +5,16 @@
 #include "WeaponStoneInfo.hpp"
 
 namespace th20 {
-bool WeaponStoneInfo::main_phase_active() {
+bool WeaponStoneInf::main_phase_active() {
     return weapon_28 && weapon_28->phase_active();
 }
-bool WeaponStoneInfo::unfocused_shooting() {
+bool WeaponStoneInf::unfocused_shooting() {
     return weapon_30 && weapon_30->unfocused_shooting();
 }
-bool WeaponStoneInfo::focused_shooting() {
+bool WeaponStoneInf::focused_shooting() {
     return weapon_2c && weapon_2c->focused_shooting();
 }
-bool WeaponStoneInfo::passive_active() {
+bool WeaponStoneInf::passive_active() {
     return weapon_34 && weapon_34->passive_active();
 }
 }

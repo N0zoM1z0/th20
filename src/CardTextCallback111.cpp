@@ -1,4 +1,4 @@
-// Original 111B / 42-i386 Card spell-name lambda callback.
+// Original 111B / 42-i386 CardInf spell-name lambda callback.
 // Correct native owner ABI: the text is an embedded std::pmr::string at +4;
 // its real std::pmr::string::c_str() helper is the 22B physical 0x44BAF0.
 // The 8B text result is a native return object; the variadic Renderer owner
@@ -10,12 +10,12 @@
 #include <functional>
 #include <cstdint>
 namespace th20 {
-// A four-byte real callable holding the Card owner. Its 24B value constructor
+// A four-byte real callable holding the CardInf owner. Its 24B value constructor
 // folds into original 0x004142A0, an already accepted physical 24B helper.
 // The implementation of operator() is still a separate native source owner.
 struct NativeCardTickCallback {
-    Card* owner;
-    explicit NativeCardTickCallback(Card* card) : owner(card) {}
+    CardInf* owner;
+    explicit NativeCardTickCallback(CardInf* card) : owner(card) {}
     void operator()() const;
 };
 #if defined(_M_IX86)
@@ -31,7 +31,7 @@ std::forward<th20::NativeCardTickCallback>(th20::NativeCardTickCallback&) noexce
 template __declspec(noinline) th20::NativeCardTickCallback&&
 std::move<th20::NativeCardTickCallback&>(th20::NativeCardTickCallback&) noexcept;
 
-// Both Card's deferred callback and StoneMenu use the same handle event wrapper.
+// Both CardInf's deferred callback and StoneMenu use the same handle event wrapper.
 void AnimationHandle::update_descendants_event4() {
     update_descendants_event_44f0d0(4);
 }

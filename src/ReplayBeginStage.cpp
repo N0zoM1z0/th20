@@ -12,7 +12,7 @@ using namespace th20;
 
 void ReplayInf::begin_stage() {
     if (replay_mode == 0) {
-        auto* created = process_allocator->allocate_object<ReplayStageState>(
+        auto* created = process_allocator->allocate_object<ReplayStageDataHeaderInf>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.cpp:818 ReplayStageDataHeaderInf");
         recorded_states[session.clamped_field_1f4()] = created;
         auto* state = recorded_states[session.clamped_field_1f4()];

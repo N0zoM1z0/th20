@@ -2,7 +2,7 @@
 
 namespace th20 {
 
-void DamageRegion::enable_flag4() {
+void HitInf::enable_flag4() {
     flags.bits |= 0x10u;
 }
 

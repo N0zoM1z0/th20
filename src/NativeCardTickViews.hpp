@@ -1,15 +1,15 @@
 #pragma once
 #include <cstdint>
 namespace th20 {
-// Borrowed non-allocating views on the original Card and its HUD owner.
-// Real Card storage/offsets are defined in Card.hpp; the HUD prefix before
+// Borrowed non-allocating views on the original CardInf and its HUD owner.
+// Real CardInf storage/offsets are defined in CardInf.hpp; the HUD prefix before
 // +0x3344 remains unspecified, so this is not a fake padded aggregate.
 struct NativeCardTickView { std::int32_t update_486f60(); };
 struct NativeCardBit8GetterView { std::uint32_t flag8_value_4888a0() const; };
 struct NativeCardTickUiView { void clear_ui_flag0_487b90(); };
 // The original registration at 0x00487B10 publishes two C callbacks:
-// Update enters the exact 875B Card tick; draw enters the now exact
-// 797B Card Draw. Both bridges are distinct strict-exact 13B heads.
+// Update enters the exact 875B CardInf tick; draw enters the now exact
+// 797B CardInf Draw. Both bridges are distinct strict-exact 13B heads.
 struct NativeCardDrawView { std::int32_t draw_487590(); };
 std::int32_t __cdecl card_tick_callback_4885d0(void* card);
 std::int32_t __cdecl card_draw_callback_488680(void* card);

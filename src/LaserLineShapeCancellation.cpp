@@ -12,16 +12,16 @@ extern const float native_screen_top_16_56cd90;
 extern const float native_screen_half_2_56c8d0;
 
 std::int32_t LaserLineInf::cancel_polygon(
-    const Vector3& center, float radius, float direction, std::int32_t sides,
+    const FVector& center, float radius, float direction, std::int32_t sides,
     std::int32_t, std::int32_t argument) {
     if (argument != 0 && field_6cc != 0) return 0;
 
     std::int32_t segment_count;
     std::int32_t hit_count = 0;
     segment_count = 0;
-    Vector3 position;
-    Vector3 step;
-    const Vector3 base_position_snapshot = this->position;
+    FVector position;
+    FVector step;
+    const FVector base_position_snapshot = this->position;
     float distance = native_screen_top_16_56cd90 / native_screen_half_2_56c8d0;
     std::uint8_t segment_mask[512];
     std::memset(segment_mask, 0, sizeof(segment_mask));
@@ -67,16 +67,16 @@ std::int32_t LaserLineInf::cancel_polygon(
 }
 
 std::int32_t LaserLineInf::cancel_ellipse(
-    const Vector3& center, float axis_x, float axis_y, float direction,
+    const FVector& center, float axis_x, float axis_y, float direction,
     std::int32_t, std::int32_t argument) {
     if (argument != 0 && field_6cc != 0) return 0;
 
     std::int32_t segment_count;
     std::int32_t hit_count = 0;
     segment_count = 0;
-    Vector3 position;
-    Vector3 step;
-    const Vector3 base_position_snapshot = this->position;
+    FVector position;
+    FVector step;
+    const FVector base_position_snapshot = this->position;
     float distance = native_screen_top_16_56cd90 / native_screen_half_2_56c8d0;
     std::uint8_t segment_mask[512];
     std::memset(segment_mask, 0, sizeof(segment_mask));
@@ -122,16 +122,16 @@ std::int32_t LaserLineInf::cancel_ellipse(
 }
 
 std::int32_t LaserLineInf::cancel_star(
-    const Vector3& center, float radius_a, float radius_b, float direction, std::int32_t sides,
+    const FVector& center, float radius_a, float radius_b, float direction, std::int32_t sides,
     std::int32_t, std::int32_t argument) {
     if (argument != 0 && field_6cc != 0) return 0;
 
     std::int32_t segment_count;
     std::int32_t hit_count = 0;
     segment_count = 0;
-    Vector3 position;
-    Vector3 step;
-    const Vector3 base_position_snapshot = this->position;
+    FVector position;
+    FVector step;
+    const FVector base_position_snapshot = this->position;
     float distance = native_screen_top_16_56cd90 / native_screen_half_2_56c8d0;
     std::uint8_t segment_mask[512];
     std::memset(segment_mask, 0, sizeof(segment_mask));

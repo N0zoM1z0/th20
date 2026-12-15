@@ -41,7 +41,7 @@ void Motion::update_velocity() {
 #endif
 void Motion::update_position() {
     if (flags.fields.frozen) return;
-    Vector3 step;
+    FVector step;
     switch (flags.fields.mode) {
     case 0:
         step = motion_vector();
@@ -60,8 +60,8 @@ void Motion::update_position() {
         position = motion_vector() + step;
         break;
     case 4: {
-        Vector3 displacement;
-        Vector3 previous;
+        FVector displacement;
+        FVector previous;
         previous = position;
         velocity += motion_vector();
         const float heading = normalize_angle(angle_28 + 3.1415927410125732f / 2.0f);
@@ -85,7 +85,7 @@ void Motion::snap_position() {
     position.y = floor_scalar(position.y * 100.0f) / 100.0f;
 }
 
-Vector3& Motion::motion_vector() { return vector_38; }
+FVector& Motion::motion_vector() { return vector_38; }
 
 void Motion::set_motion_z(float value) { vector_38.z = value; }
 

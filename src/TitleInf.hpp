@@ -16,9 +16,9 @@
 #include <cstdint>
 
 namespace th20 {
-class RenderMesh;
+class RenderMeshInf;
 
-class AnimationFile;
+class SprtGroupInf;
 
 struct TitleWaveColor {
     std::int32_t blue, green, red, alpha;
@@ -35,10 +35,10 @@ struct TitleQuadWords {
 
 } // namespace th20
 
-class TitleInf : public th20::TaskInfo {
+class TitleInf : public th20::TaskInf {
 public:
-    th20::AnimationFile* animation_file;
-    th20::AnimationFile* animation_file_v;
+    th20::SprtGroupInf* animation_file;
+    th20::SprtGroupInf* animation_file_v;
     std::int32_t mode;
     std::int32_t previous_mode;
     std::int32_t substate;
@@ -95,7 +95,7 @@ public:
     th20::Timer shake_timer;
     th20::Timer flash_timer;
     // Background mesh and the diagonal wave that moves across it.
-    th20::RenderMesh* background_mesh;
+    th20::RenderMeshInf* background_mesh;
     th20::Angle wave_angle;
     float wave_position;
     th20::TitleWaveColor wave_color;
@@ -169,7 +169,7 @@ public:
     std::int32_t update_unused();
     // Loads the music-room titles and comments on the loader thread.
     std::int32_t load_music_room(void* argument);
-    // Creates the background th20::RenderMesh (game/title.cpp:5302).
+    // Creates the background th20::RenderMeshInf (game/title.cpp:5302).
     void create_background_mesh();
 
     void set_mode(std::int32_t next);

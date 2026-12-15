@@ -52,7 +52,7 @@ extern const float native_zero_56e0e8, native_one, native_two;
 extern const float native_pi, native_half, native_negative_one;
 extern const float native_origin_z;
 
-std::int32_t BulletController::emit(const ShotParameters& shot,
+std::int32_t BulletInf::emit(const ShotParameters& shot,
                                     std::shared_ptr<ShotMetadata> descriptor,
                                     int column, int row, float player_direction) {
     IntrusiveLink<Bullet>* free_link = free.front();
@@ -207,7 +207,7 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
     bullet->angle=add_angles(heading,0.0f);
     bullet->position=shot.position;
     if (metadata_source->radial_spawn_offset!=0.0f) {
-        Vector3 delta;
+        FVector delta;
         polar(delta,static_cast<float>(bullet->angle),metadata_source->radial_spawn_offset);
         bullet->position.x += delta.x;
         bullet->position.y += delta.y;
@@ -235,7 +235,7 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
 
     bullet->animation=current_animation_pool->allocate_animation();
     // Original native +0x972 immediately E8-calls 0x004299D0 reset
-    // on the newly returned pool Animation before binding its bullet owner.
+    // on the newly returned pool SprtInf before binding its bullet owner.
     bullet->animation->reset();
     bullet->animation->user_data=bullet;
     bullet->animation->set_field_5e0(bullet_animation_script);
@@ -310,7 +310,7 @@ std::int32_t BulletController::emit(const ShotParameters& shot,
                 bullet->animation->interrupt(
                     static_cast<std::int16_t>(metadata_source->commands[bullet->extended_command_index].operand_10)+7);
             bullet->state=2;
-            // Original 0x00482681 uses Vector3::operator-=, not +=.
+            // Original 0x00482681 uses FVector::operator-=, not +=.
             // Its native scalar at +0xD7F is the actual file-backed 4.0f
             // at 0x0056C8E0; the older assumed 2.0f was a gameplay bug.
             bullet->position-=bullet->velocity*4.0f;

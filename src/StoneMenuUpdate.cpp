@@ -18,7 +18,7 @@ namespace th20 {
 
 extern InputButtonState* process_input_views[4];
 extern const std::uint32_t stone_configuration_colors[9];
-std::uint32_t __fastcall animation_draw_color_490(Animation* animation);
+std::uint32_t __fastcall animation_draw_color_490(SprtInf* animation);
 void __fastcall cancel_animation_handle_mode2(const AnimationHandle& handle);
 
 namespace {
@@ -114,7 +114,7 @@ std::int32_t StoneMenuInf::update() {
                 handle_dc.update_descendants_event_44f0d0(category.current_value() + 6);
                 selection_position = handle_dc.render_position();
                 parameters.vector_00 = handle_dc.script_position();
-                parameters.vector_0c = Vector3(1.0f, 1.0f, 0.0f);
+                parameters.vector_0c = FVector(1.0f, 1.0f, 0.0f);
                 parameters.scalar_18 = 0.0f;
                 parameters.scalar_1c = 0.0f;
                 parameters.color = 0x80202020u;
@@ -130,7 +130,7 @@ std::int32_t StoneMenuInf::update() {
                     handle_c8.resolve()->interpolate_scale_range(20, 1, {1.0f, 1.0f}, scale);
                 }
                 handle_c8.resolve()->interpolate_position(20, 1, handle_dc.script_position(), handle_dc.render_position());
-                Vector3 position = handle_dc.render_position();
+                FVector position = handle_dc.render_position();
                 if (category.selected(1)) {
                     position.y += 20.0f;
                 }
@@ -232,7 +232,7 @@ std::int32_t StoneMenuInf::update() {
         {
             visible = 2;
             EffectParameters parameters;
-            parameters.vector_00 = Vector3(528.0f, 350.0f, 0.0f);
+            parameters.vector_00 = FVector(528.0f, 350.0f, 0.0f);
             parameters.scalar_18 = 0.0f;
             parameters.scalar_1c = 0.0f;
             parameters.color = 0xffff0000u;
@@ -249,8 +249,8 @@ std::int32_t StoneMenuInf::update() {
                 stone_configuration_colors[progress_save_manager_5c6108->configuration_choice_forward(0, player_record(0)->field_08_value())]);
             handle_dc = file->spawn("stone", 27, -1, nullptr);
             handle_e0 = file->spawn("stone", 31, -1, nullptr);
-            Animation* filled = handle_e0.find_child(33, 0);
-            Animation* empty = handle_e0.find_child(35, 0);
+            SprtInf* filled = handle_e0.find_child(33, 0);
+            SprtInf* empty = handle_e0.find_child(35, 0);
             float ratio = static_cast<float>(player_record(0)->clamped_field_54()) / 200.0f;
             filled->crop_sprite(480.0f - 480.0f * ratio, 0.0f, 480.0f * ratio, 16.0f);
             empty->crop_sprite(480.0f - 480.0f * ratio, 0.0f, 480.0f * ratio, 16.0f);
@@ -270,7 +270,7 @@ std::int32_t StoneMenuInf::update() {
     }
     case 7: {
         const std::uint32_t spark_colors[4] = {0xf0ff1010, 0xf04040ff, 0xf0d0d000, 0xf020ff20};
-        Animation* gauge = handle_e0.find_child(33, 0);
+        SprtInf* gauge = handle_e0.find_child(33, 0);
         float fraction = static_cast<float>(player_record(0)->clamped_field_4c()) / player_record(0)->clamped_field_50();
         gauge->set_beam_fraction(fraction);
         gauge->set_scale_x(fraction);
@@ -291,8 +291,8 @@ std::int32_t StoneMenuInf::update() {
             gauge->set_scale_x(fraction);
             gauge->set_rgb(gauge_colors[stone_enemy_controller()->dominant_stone_class() * 2]);
         }
-        Animation* filled = handle_e0.find_child(34, 0);
-        Animation* empty = handle_e0.find_child(36, 0);
+        SprtInf* filled = handle_e0.find_child(34, 0);
+        SprtInf* empty = handle_e0.find_child(36, 0);
         const float ratio = static_cast<float>(player_record(0)->clamped_field_60()) / player_record(0)->stone_gauge_limit();
         filled->crop_sprite(480.0f - 480.0f * ratio, 0.0f, 480.0f * ratio, 16.0f);
         empty->crop_sprite(480.0f - 480.0f * ratio, 0.0f, 480.0f * ratio, 16.0f);

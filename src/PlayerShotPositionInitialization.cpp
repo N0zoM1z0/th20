@@ -10,24 +10,24 @@ void Motion::add_position_x(float value) { position.x += value; }
 
 using namespace th20;
 
-Vector3& PlayerInf::vector_20c4_ref() { return vector_20c4; }
+FVector& PlayerInf::vector_20c4_ref() { return vector_20c4; }
 
 namespace th20 {
-std::int32_t PlayerShot::initialize_horizontal_jitter_scale(std::int32_t) {
+std::int32_t ShotInf::initialize_horizontal_jitter_scale(std::int32_t) {
     auto& movement = motion;
     movement.add_position_x(script_random.signed_unit() * 32.0f);
     auto& animation = handle_18;
     animation.set_scale(native_two, native_two);
     return 0;
 }
-std::int32_t PlayerShot::initialize_bottom_horizontal_jitter(std::int32_t) {
+std::int32_t ShotInf::initialize_bottom_horizontal_jitter(std::int32_t) {
     auto& movement = motion;
     movement.set_position_y(480.0f);
     auto& jitter_movement = motion;
     jitter_movement.add_position_x(script_random.signed_unit() * 32.0f);
     return 0;
 }
-std::int32_t PlayerShot::initialize_retained_target(std::int32_t) {
+std::int32_t ShotInf::initialize_retained_target(std::int32_t) {
     if (!context->enemy_controller()) {
         handle_a0 = 0;
         goto finished;
@@ -60,7 +60,7 @@ std::int32_t PlayerShot::initialize_retained_target(std::int32_t) {
 finished:
     return 0;
 }
-std::int32_t PlayerShot::initialize_retained_target_spread(std::int32_t) {
+std::int32_t ShotInf::initialize_retained_target_spread(std::int32_t) {
     if (!context->enemy_controller()) {
         handle_a0 = 0;
         goto finished;
@@ -92,11 +92,11 @@ std::int32_t PlayerShot::initialize_retained_target_spread(std::int32_t) {
 finished:
     return 0;
 }
-std::int32_t PlayerShot::initialize_flag_114(std::int32_t) {
+std::int32_t ShotInf::initialize_flag_114(std::int32_t) {
     byte_114 = 1;
     return 0;
 }
-std::int32_t PlayerShot::initialize_motion_biased_angle(std::int32_t) {
+std::int32_t ShotInf::initialize_motion_biased_angle(std::int32_t) {
     byte_114 = 1;
     flags_3c.bits &= ~1u;
     auto& movement = motion;

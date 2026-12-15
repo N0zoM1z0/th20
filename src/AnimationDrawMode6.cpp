@@ -41,10 +41,10 @@ static_assert(sizeof(Mode6PackedColor)==4);
     (value).lanes.alpha=multiply_color_255((value).lanes.alpha,(other).lanes.alpha); \
 }
 
-std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(Animation* animation) {
+std::int32_t AnimationDrawDetailedOwner::draw_complex_mode6(SprtInf* animation) {
     if (prepare_complex_mode6(animation)) return -1;
 
-    Vector3 camera_vector;
+    FVector camera_vector;
     const float fog_span=process_graphics.current_viewport->fog.near_distance-
                          process_graphics.current_viewport->fog.far_distance;
     camera_vector=animation->base.vector_2c + animation->vector_5bc +

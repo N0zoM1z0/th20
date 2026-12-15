@@ -4,5 +4,5 @@
 #include "DiagnosticObjectFactories.hpp"
 namespace th20 {
 template EffectShortLineEffect3Inf* DiagnosticAllocator::allocate_object<
-    EffectShortLineEffect3Inf, Animation*>(const char*, Animation*);
+    EffectShortLineEffect3Inf, SprtInf*>(const char*, SprtInf*);
 } // namespace th20

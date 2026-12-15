@@ -11,7 +11,7 @@ extern const float menu_entry_shake[10][2] = {
     {-2.0f, 2.0f}, {0.0f, -4.0f}, {2.0f, 0.0f}, {2.0f, 0.0f}
 };
 
-void style_menu_entry(Vector3* position, std::int32_t entry, Cursor* cursor,
+void style_menu_entry(FVector* position, std::int32_t entry, Cursor* cursor,
                       std::int32_t flash, std::int32_t shake) {
     if (cursor->is_excluded(entry)) {
         current_ascii->set_color(0xff808080);

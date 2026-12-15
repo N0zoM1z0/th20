@@ -11,7 +11,7 @@
 namespace th20 {
 extern std::int32_t native_starting_mode_5afcfc;
 
-void GameController::request_stage_finish() {
+void GameInf::request_stage_finish() {
     game_flags.bits |= 0x80;
     field_10c = 0;
 }
@@ -22,7 +22,7 @@ void ProgressSpell::record_practice_score(std::uint64_t tens) {
     if (field_d8 < tens * 10) field_d8 = tens * 10;
 }
 
-std::int32_t GameController::conclude_dialogue() {
+std::int32_t GameInf::conclude_dialogue() {
     if (current_game_controller->restart() &&
         (session.clamped_field_1f4() == 7 || !current_replay_record->stage(session.clamped_field_1f4() + 1))) {
         current_pause->open_replay_result();

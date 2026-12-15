@@ -35,8 +35,8 @@ void normalize_to_length_xy(Vector2& destination, const Vector2& input, float le
 
 using namespace th20;
 
-EffectStoneGaugeLineInf::EffectStoneGaugeLineInf(Animation* owner)
-    : AnimationCallback(owner), amplitude(0.0f), token(0) {}
+EffectStoneGaugeLineInf::EffectStoneGaugeLineInf(SprtInf* owner)
+    : SprtFuncBaseInf(owner), amplitude(0.0f), token(0) {}
 
 std::int32_t EffectStoneGaugeLineInf::update() {
     if (timer.less_than(60)) {
@@ -67,7 +67,7 @@ std::int32_t EffectStoneGaugeLineInf::update() {
 
 std::int32_t EffectStoneGaugeLineInf::draw() {
     reinterpret_cast<AnimationQuadSubmitOwner*>(current_animation_pool)->bind_native_texture_state(animation);
-    Vector3 position;
+    FVector position;
     animation->position(position);
     reinterpret_cast<AnimationDrawDetailedOwner*>(current_animation_pool)->draw_vertex_line_43d1a0(
         30, reinterpret_cast<const Vector2*>(&position), points.data(), &colors[0].value);
@@ -106,8 +106,8 @@ std::int32_t EffectStoneGaugeLineInf::configure(const EffectParameters& paramete
 }
 
 namespace th20 {
-extern template EffectStoneGaugeLineInf* DiagnosticAllocator::allocate_object<EffectStoneGaugeLineInf, Animation*>(const char*, Animation*);
-std::int32_t __cdecl spawn_stone_gauge_line_effect(Animation* animation, const EffectParameters* parameters, std::int32_t token) {
+extern template EffectStoneGaugeLineInf* DiagnosticAllocator::allocate_object<EffectStoneGaugeLineInf, SprtInf*>(const char*, SprtInf*);
+std::int32_t __cdecl spawn_stone_gauge_line_effect(SprtInf* animation, const EffectParameters* parameters, std::int32_t token) {
     auto* effect = process_allocator->allocate_object<EffectStoneGaugeLineInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\effect\\effstonegaugeline.cpp:130 EffectStoneGaugeLineInf", animation);
     return effect->configure(*parameters, token);

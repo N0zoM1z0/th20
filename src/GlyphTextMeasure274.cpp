@@ -10,7 +10,7 @@
 #include <cstring>
 #include <cwchar>
 namespace th20 {
-TextJob::Extent __cdecl measure_glyph_text_4156e0(const char* encoded,
+JapaneseStrInf::Extent __cdecl measure_glyph_text_4156e0(const char* encoded,
                                                   std::int32_t font) {
     HFONT selected_font=native_glyph_fonts_5b66f0[font];
     wchar_t unicode[257];
@@ -27,6 +27,6 @@ TextJob::Extent __cdecl measure_glyph_text_4156e0(const char* encoded,
     // Original Windows i386 ABI returns two 32-bit SIZE fields in EDX:EAX.
     // This intentionally preserves the native packed representation rather
     // than adding a synthesized 64-bit shift or an extra return-copy local.
-    return *reinterpret_cast<const TextJob::Extent*>(&extent);
+    return *reinterpret_cast<const JapaneseStrInf::Extent*>(&extent);
 }
 }

@@ -12,9 +12,9 @@ extern const float native_two;
 
 using namespace th20;
 
-Vector3& PlayerInf::position_ref() { return position; }
+FVector& PlayerInf::position_ref() { return position; }
 
-float PlayerInf::direction_to(const Vector3& target) {
+float PlayerInf::direction_to(const FVector& target) {
     const float dx=position_ref().x-target.x;
     const float dy=position_ref().y-target.y;
     if (dy==native_zero_56e0e8 && dx==native_zero_56e0e8)

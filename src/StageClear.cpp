@@ -22,9 +22,9 @@
 // The native RTTI names StageClearInf in the global namespace.
 using namespace th20;
 
-class StageClearInf final : public TaskInfo {
+class StageClearInf final : public TaskInf {
 public:
-    AnimationFile* file;
+    SprtGroupInf* file;
     AnimationHandle panel_handle, secondary_handle;
     std::int32_t field_1c, kind, state, bonus;
     Timer age, secondary_age;
@@ -115,7 +115,7 @@ StageClearInf* th20::create_stage_clear(std::int32_t index) {
     return task;
 failed:
     if (task) {
-        process_allocator->release_object(static_cast<TaskInfo*>(task));
+        process_allocator->release_object(static_cast<TaskInf*>(task));
         task = nullptr;
     }
     return nullptr;
@@ -135,12 +135,12 @@ struct StageClearGameView {
 };
 
 void StageClearGameView::begin_stage_clear() {
-    reinterpret_cast<GameController*>(this)->game_flags.bits |= 0x40u;
-    reinterpret_cast<GameController*>(this)->field_10c = 0;
+    reinterpret_cast<GameInf*>(this)->game_flags.bits |= 0x40u;
+    reinterpret_cast<GameInf*>(this)->field_10c = 0;
 }
 
 bool StageClearGameView::hide_clear_status() const {
-    return (reinterpret_cast<const GameController*>(this)->game_flags.bits >> 4) & 1u;
+    return (reinterpret_cast<const GameInf*>(this)->game_flags.bits >> 4) & 1u;
 }
 
 // Original Shift-JIS clear-status labels, in draw order.
@@ -209,7 +209,7 @@ std::int32_t StageClearInf::draw() {
         !reinterpret_cast<StageClearGameView*>(current_game_controller)->hide_clear_status()) {
         // Native constructs the heading position before resetting the text style.
         // The actual heading render below uses a separate temporary.
-        [[maybe_unused]] const Vector3 header_position{224.0f, 200.0f, 0.0f};
+        [[maybe_unused]] const FVector header_position{224.0f, 200.0f, 0.0f};
         current_ascii->reset_style();
         const auto alpha = reinterpret_cast<const AnimationColorChannels*>(&reinterpret_cast<NativeParticleAnimationAccess*>(
             panel_handle.resolve())->color_ref_45d0e0())->alpha;

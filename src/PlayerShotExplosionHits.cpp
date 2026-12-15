@@ -6,7 +6,7 @@ namespace th20 {
 extern const float native_negative_pi, native_two;
 void __fastcall cancel_animation_handle(const AnimationHandle&);
 void shot_hit_notification(std::int32_t);
-std::int32_t PlayerShot::hit_explosion(const Vector3&, const Vector2*, float, float) {
+std::int32_t ShotInf::hit_explosion(const FVector&, const Vector2*, float, float) {
     auto* record=context->player()->shot_record(record_index);
     auto* region=context->hit_controller()->find(context->hit_controller()->create_circle(
         motion.position_ref(),24.0f,1.0f,16,record->damage));
@@ -27,7 +27,7 @@ std::int32_t PlayerShot::hit_explosion(const Vector3&, const Vector2*, float, fl
     shot_hit_notification(200);
     return field_ac;
 }
-std::int32_t PlayerShot::hit_expanding_explosion(const Vector3&, const Vector2*, float, float) {
+std::int32_t ShotInf::hit_expanding_explosion(const FVector&, const Vector2*, float, float) {
     auto* record=context->player()->shot_record(record_index);
     auto* region=context->hit_controller()->find(context->hit_controller()->create_circle(
         motion.position_ref(),24.0f,record->hit_radius_growth,20,record->damage));

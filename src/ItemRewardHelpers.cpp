@@ -74,7 +74,7 @@ void __fastcall item_award_reward_type_2(Item* item) {
     if (item->context->player_record()->clamped_option_units()>=item->context->player_record()->clamped_option_cap()) {
         amount=20000;
         session.add_score(static_cast<std::uint32_t>(amount));
-        auto* queue=reinterpret_cast<ItemRewardPopupQueue*>(
+        auto* queue=reinterpret_cast<SmallScoreInf*>(
             reinterpret_cast<Player*>(item->context)->animation_file_ref());
         queue->enqueue(&item->position,amount,0xff808080u);
         process_sound.request_effect_at(13,item->position.x);
@@ -86,7 +86,7 @@ void __fastcall item_award_reward_type_2(Item* item) {
         if (threshold_crossed!=0) {
             item->context->player()->rebuild_option_animations(-1);
             process_sound.request_effect_at(13,item->position.x);
-            auto* queue=reinterpret_cast<ItemRewardPopupQueue*>(
+            auto* queue=reinterpret_cast<SmallScoreInf*>(
                 reinterpret_cast<Player*>(item->context)->animation_file_ref());
             queue->enqueue(&item->position,-1,0xffffff40u);
         }

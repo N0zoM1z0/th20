@@ -14,7 +14,7 @@ std::int32_t starting_new_game();
 std::uint32_t GameRandom::last_value() { return last; }
 void GameRandom::clear_field_00() { field_00 = 0; }
 
-template<> void IntrusiveLink<ReplayInputChunk>::reset_links() {
+template<> void IntrusiveLink<ReplayRecDataInf>::reset_links() {
     previous = nullptr;
     next = nullptr;
     owner = nullptr;
@@ -57,14 +57,14 @@ std::int32_t ReplayInf::initialize(std::int32_t mode, const char* filename) {
     replay_mode = mode;
     if (replay_mode == 0) {
         input_heads[session.clamped_field_1f4()].reset_links();
-        header = process_allocator->allocate_object<ReplayFileHeader>(
+        header = process_allocator->allocate_object<ReplayFileHeaderInf>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.cpp:48 ReplayFileHeaderInf");
-        header->header_size = sizeof(ReplayFileHeader);
+        header->header_size = sizeof(ReplayFileHeaderInf);
         header->summary_size = sizeof(ReplayInfo);
-        header->stage_size = sizeof(ReplayStageState);
+        header->stage_size = sizeof(ReplayStageDataHeaderInf);
         summary = process_allocator->allocate_object<ReplayInfo>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.cpp:54 ReplayDataHeaderInf");
-        recorded_states[session.clamped_field_1f4()] = process_allocator->allocate_object<ReplayStageState>(
+        recorded_states[session.clamped_field_1f4()] = process_allocator->allocate_object<ReplayStageDataHeaderInf>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.cpp:55 ReplayStageDataHeaderInf");
         auto* stage = recorded_states[session.clamped_field_1f4()];
         summary->character = session.primary_profile_kind();
@@ -98,7 +98,7 @@ std::int32_t ReplayInf::initialize(std::int32_t mode, const char* filename) {
         if (read_file(filename) != 0) return -1;
         current_game_controller->configuration = summary->configuration;
         auto& playback = stages[session.clamped_field_1f4()];
-        ReplayStageState* stage = playback.state;
+        ReplayStageDataHeaderInf* stage = playback.state;
         {
             playback.reset_cursors();
             session.set_player_field_08(summary->character);

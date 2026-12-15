@@ -8,22 +8,22 @@
 namespace th20 {
 void __fastcall retire_all_renderer_44a3a0(RendererGroup* renderer) {
     {
-        IntrusiveList<Animation>* active=&renderer->main;
-        IntrusiveIterator<Animation> iter=active->begin();
-        IntrusiveIterator<Animation>* end=active->end();
+        IntrusiveList<SprtInf>* active=&renderer->main;
+        IntrusiveIterator<SprtInf> iter=active->begin();
+        IntrusiveIterator<SprtInf>* end=active->end();
         for(;iter.differs(end);iter.advance()) {
             auto* link=iter.get();
-            Animation* value=link->node_access();
+            SprtInf* value=link->node_access();
             current_animation_pool->release_animation(value);
         }
     }
     {
-        IntrusiveList<Animation>* secondary=&renderer->secondary;
-        IntrusiveIterator<Animation> iter=secondary->begin();
-        IntrusiveIterator<Animation>* end=secondary->end();
+        IntrusiveList<SprtInf>* secondary=&renderer->secondary;
+        IntrusiveIterator<SprtInf> iter=secondary->begin();
+        IntrusiveIterator<SprtInf>* end=secondary->end();
         for(;iter.differs(end);iter.advance()) {
             auto* link=iter.get();
-            Animation* value=link->node_access();
+            SprtInf* value=link->node_access();
             current_animation_pool->release_animation(value);
         }
     }

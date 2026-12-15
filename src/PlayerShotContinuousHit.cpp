@@ -3,7 +3,7 @@
 namespace th20 {
 void __fastcall cancel_animation_handle_mode2(const AnimationHandle&);
 void shot_hit_notification(std::int32_t);
-std::int32_t PlayerShot::hit_continuous(const Vector3&, const Vector2*, float, float) {
+std::int32_t ShotInf::hit_continuous(const FVector&, const Vector2*, float, float) {
     field_a4=1;
     if (field_a8==0) {
         cancel_animation_handle_mode2(animation_handle());

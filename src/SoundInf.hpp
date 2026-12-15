@@ -9,8 +9,8 @@ namespace th20 {
 // Complete native storage. Unnamed scalars retain observed offsets;
 // original startup remains an open interface; shutdown owns resource retirement.
 // All fields have native storage evidence; there is no appended service context.
-class SoundDeviceOwner;
-class StreamingSound;
+class CSoundManager;
+class CStreamingSound;
 struct TrackFormat {
     char name[16];
     std::uint32_t file_offset, preload_bytes, loop_start, total_bytes;
@@ -29,7 +29,7 @@ struct SoundInf {
     IDirectSound8* direct_sound = nullptr;
     IDirectSoundBuffer* silent_buffer = nullptr;
     HWND window = nullptr;
-    SoundDeviceOwner* device_owner = nullptr;
+    CSoundManager* device_owner = nullptr;
     DWORD notify_thread_id = 0;
     HANDLE notify_thread = nullptr;
     std::uint32_t field_18 = 0;
@@ -45,7 +45,7 @@ struct SoundInf {
     std::array<SoundCommand, 32> commands;
     char track_names[16][256]{{}};
     char music_file[256]{};
-    StreamingSound* stream = nullptr;
+    CStreamingSound* stream = nullptr;
     std::uint32_t field_57c8 = 0;
     HANDLE notification = nullptr;
     std::uint32_t field_57d0 = 0;

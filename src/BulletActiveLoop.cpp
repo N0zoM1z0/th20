@@ -1,14 +1,14 @@
 // Complete original 863-byte active Bullet iteration and six draw-group
 // publication boss. Iterator lifetime, true reference-return node access,
-// live GameController pause flag and shared draw-path jumps are preserved.
+// live GameInf pause flag and shared draw-path jumps are preserved.
 #include "Bullet.hpp"
 #include "AnimationRuntimeOwner.hpp"
 #include "GameController.hpp"
 
 namespace th20 {
-extern GameController* current_game_controller;
+extern GameInf* current_game_controller;
 
-std::int32_t BulletController::rebuild_active_bullets() {
+std::int32_t BulletInf::rebuild_active_bullets() {
     current_animation_pool->select_view(view_index);
     bullet_count=0;
     draw_heads[0]=draw_heads[1]=draw_heads[2]=draw_heads[3]=draw_heads[4]=draw_heads[5]=nullptr;

@@ -6,7 +6,7 @@
 namespace th20 {
 extern GameRandom progress_random;
 extern const float native_pi;
-std::int32_t PlayerShot::hit_visual(const Vector3&, const Vector2*, float, float) {
+std::int32_t ShotInf::hit_visual(const FVector&, const Vector2*, float, float) {
     auto* effects=context->effect_info();
     auto* file=effects->animation_file(0);
     float spread;
@@ -15,7 +15,7 @@ std::int32_t PlayerShot::hit_visual(const Vector3&, const Vector2*, float, float
     AnimationHandle handle=file->spawn("effect",148,motion.position_ref(),static_cast<float>(angle+spread),-1,nullptr);
     return finish_hit();
 }
-std::int32_t PlayerShot::hit_growing_visual(const Vector3&, const Vector2*, float, float) {
+std::int32_t ShotInf::hit_growing_visual(const FVector&, const Vector2*, float, float) {
     auto* effects=context->effect_info();
     auto* file=effects->animation_file(0);
     float spread;

@@ -7,12 +7,12 @@ namespace th20 {
 
 // The native writable two-entry table dispatches the selected character.
 // The factories themselves retain their separate reconstruction boundaries.
-Bomb* __cdecl create_reimu_bomb(std::int32_t index);
-Bomb* __cdecl create_marisa_bomb(std::int32_t index);
-using BombFactory = Bomb* (__cdecl*)(std::int32_t);
+BombBaseInf* __cdecl create_reimu_bomb(std::int32_t index);
+BombBaseInf* __cdecl create_marisa_bomb(std::int32_t index);
+using BombFactory = BombBaseInf* (__cdecl*)(std::int32_t);
 BombFactory bomb_factories[2] = {create_reimu_bomb, create_marisa_bomb};
 
-std::int32_t BombController::start_bomb() {
+std::int32_t BombInf::start_bomb() {
     process_allocator->release_object(active_bomb);
     active_bomb = nullptr;
     active_bomb = bomb_factories[context->player_record()->field_08_value()](view_index);

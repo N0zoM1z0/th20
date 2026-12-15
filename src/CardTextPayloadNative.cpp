@@ -1,4 +1,4 @@
-// Original Card start's complete native typed capture payload.
+// Original CardInf start's complete native typed capture payload.
 // An implicit ordinary std::pmr::string copy constructor produces the
 // separate 167-byte original STL copy head and original EH/cookie roles.
 #include "NativeCardTextPayload.hpp"
@@ -15,7 +15,7 @@ std::move<std::pmr::polymorphic_allocator<char>&>(
 
 namespace th20 {
 NativeCardTextPayload::NativeCardTextPayload(
-    Card* owner, const std::pmr::string& source, Animation* ani)
+    CardInf* owner, const std::pmr::string& source, SprtInf* ani)
     : card(owner), text(source), animation(ani) {}
 NativeCardTextPayload::NativeCardTextPayload(const NativeCardTextPayload& source)
     : card(source.card), text(source.text), animation(source.animation) {}

@@ -14,7 +14,7 @@ extern GameRandom script_random;
 // They remain external data until game startup/global ownership is resolved.
 
 float select_bullet_aim(std::int32_t view_index, float fixed_angle,
-                        const Vector3& position, float direction_code,
+                        const FVector& position, float direction_code,
                         float deviation) {
     if (deviation <= (-9.9999e+05f))
         deviation = 3.1415927f;

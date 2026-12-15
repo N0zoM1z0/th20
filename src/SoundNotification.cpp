@@ -8,7 +8,7 @@
 
 namespace th20 {
 
-HRESULT StreamingSound::handle_notification(BOOL repeat) {
+HRESULT CStreamingSound::handle_notification(BOOL repeat) {
     BYTE* first = nullptr;
     void* second = nullptr;
     if (!buffers || !wave)

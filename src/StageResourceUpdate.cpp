@@ -2,9 +2,9 @@
 #include "Graphics.hpp"
 
 namespace th20 {
-void normalize_vector3_45cf10(Vector3& output, const Vector3& input);
+void normalize_vector3_45cf10(FVector& output, const FVector& input);
 
-std::int32_t __fastcall StageResourceOwner::update() {
+std::int32_t __fastcall BackGroundInf::update() {
     if (state_flags.hidden)
         return 1;
     if (state_flags.fading && static_cast<std::int32_t>(fade_timer) >= 60)
@@ -14,8 +14,8 @@ std::int32_t __fastcall StageResourceOwner::update() {
         script_state.camera.points[index].x = 0.0f;
         script_state.camera.points[index].y = 0.0f;
     }
-    script_state.camera.final_vector = Vector3(0.0f, 0.0f, 0.0f);
-    const Vector3 camera_target = script_state.camera.vector_0c + script_state.camera.vector_48;
+    script_state.camera.final_vector = FVector(0.0f, 0.0f, 0.0f);
+    const FVector camera_target = script_state.camera.vector_0c + script_state.camera.vector_48;
     normalize_vector3_45cf10(script_state.camera.vector_24, camera_target);
     script_state.overlay.value = 0x00808080u;
 

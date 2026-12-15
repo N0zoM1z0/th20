@@ -5,8 +5,8 @@
 #include "Animation.hpp"
 
 namespace th20 {
-Animation* AnimationHandle::resolve() {
-    Animation* animation = current_animation_pool->resolve_handle(value);
+SprtInf* AnimationHandle::resolve() {
+    SprtInf* animation = current_animation_pool->resolve_handle(value);
     if (animation == nullptr) value = 0;
     return animation;
 }

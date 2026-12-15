@@ -11,7 +11,7 @@ void IntPoint::assign_scaled(const Vector2& position) {
 }
 // Entire original 70-byte /Od member: both signed fixed coordinates
 // become floats divided by original 128.0f; Z is reset to 0.
-void IntPoint::to_vector3(Vector3& output) const {
+void IntPoint::to_vector3(FVector& output) const {
     output.x = static_cast<float>(x) / 128.0f;
     output.y = static_cast<float>(y) / 128.0f;
     output.z = 0.0f;

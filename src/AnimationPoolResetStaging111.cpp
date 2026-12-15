@@ -1,4 +1,4 @@
-// Whole native 111-byte Animation pool draw-staging reset at 0x00445A40.
+// Whole native 111-byte SprtInf pool draw-staging reset at 0x00445A40.
 // The original three frame-recovery callers pass the real process pool.
 // Its ~130 MiB layout is not allocated here: fields are addressed on the
 // borrowed AnimationPoolOwner, with only native-observed offsets modeled.

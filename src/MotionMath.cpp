@@ -13,7 +13,7 @@ void polar_components(float* x, float* y, float direction, float length) {
     *y = std::sin(direction) * length;
 }
 
-void polar(Vector3& destination, float direction, float length) {
+void polar(FVector& destination, float direction, float length) {
     destination.x = std::cos(direction) * length;
     destination.y = std::sin(direction) * length;
 }
@@ -22,18 +22,18 @@ void polar(Vector3& destination, float direction, float length) {
 // The original Bullet command-11 E8 targets the very same whole native
 // implementation even though its destination is a real eight-byte Vector2.
 // Preserve a genuine typed second symbol rather than an unresolved alias,
-// illegal Vector3 reinterpret cast, or an additional exact byte count.
+// illegal FVector reinterpret cast, or an additional exact byte count.
 void polar2(Vector2& destination, float direction, float length) {
     destination.x = std::cos(direction) * length;
     destination.y = std::sin(direction) * length;
 }
 
-void ellipse_polar(Vector3& destination, float direction, float axis_x, float axis_y) {
+void ellipse_polar(FVector& destination, float direction, float axis_x, float axis_y) {
     destination.x = std::cos(direction) * axis_x;
     destination.y = std::sin(direction) * axis_y;
 }
 
-void normalize_to_length(Vector3& destination, const Vector3& input, float length) {
+void normalize_to_length(FVector& destination, const FVector& input, float length) {
     float magnitude = scalar_math::square_root(input.x * input.x + input.y * input.y + input.z * input.z);
     if (geometry::absolute(magnitude) < 0.01f) {
         destination = input * length;
@@ -64,11 +64,11 @@ template<class Coordinate> void rotate_xy_array(Coordinate* destination, const C
     }
 }
 template void rotate_xy(Vector2&, const Vector2&, float);
-template void rotate_xy(Vector3&, const Vector3&, float);
+template void rotate_xy(FVector&, const FVector&, float);
 template void rotate_xy_array(Vector2*, const Vector2*, float, std::uint32_t);
-template void rotate_xy_array(Vector3*, const Vector3*, float, std::uint32_t);
+template void rotate_xy_array(FVector*, const FVector*, float, std::uint32_t);
 
-float vector_direction(const Vector3& input) {
+float vector_direction(const FVector& input) {
     return scalar_math::arctangent(input.y, input.x);
 }
 

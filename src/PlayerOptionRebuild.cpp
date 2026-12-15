@@ -37,7 +37,7 @@ void PlayerInf::rebuild_option_animations(std::int32_t requested_count) {
         for (i=0; static_cast<std::int32_t>(i)<count; ++i,++option) {
             option->handle_e0.retire();
             if (context->player()->animation_file_ref() != nullptr) {
-                AnimationFile* file = context->player()->animation_file_ref();
+                SprtGroupInf* file = context->player()->animation_file_ref();
                 // The shot-data script tables at +0xA8 are not yet
                 // semantically classified in the maintained file schema.
                 // Original early resource branch uses the independent +0xA8
@@ -84,7 +84,7 @@ void PlayerInf::rebuild_option_animations(std::int32_t requested_count) {
             *destination = copied_position;
             option->previous_fixed_position = *destination;
 
-            AnimationFile* file = context->player()->animation_file_ref();
+            SprtGroupInf* file = context->player()->animation_file_ref();
             // The original indexes by a 4-byte displacement after first
             // taking the shot-data script-table base, not by direct SIB form.
             const std::int32_t* script_table = reinterpret_cast<const std::int32_t*>(reinterpret_cast<const std::uint8_t*>(shot_data) + 0x88);

@@ -1,5 +1,5 @@
 // Whole original 781-byte Bullet screen-wrap boss. Four direction-specific
-// mirrors use the real SpriteData extents and converge at one native shared
+// mirrors use the real SprtDataInf extents and converge at one native shared
 // hit-processing branch. Keep compiler-observed short-circuit/goto structure.
 #include "Bullet.hpp"
 #include "Animation.hpp"

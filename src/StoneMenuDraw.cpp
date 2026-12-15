@@ -38,7 +38,7 @@ std::int32_t StoneMenuInf::draw() {
         if (category.current_value() == 0) {
             current_ascii->set_alignment(2, 1);
             current_ascii->set_field_1a1e4(12);
-            const Vector3 positions[4] = {{420.0f, 100.0f}, {320.0f, 270.0f},
+            const FVector positions[4] = {{420.0f, 100.0f}, {320.0f, 270.0f},
                                           {620.0f, 270.0f}, {470.0f, 400.0f}};
             for (int component = 0; component < 4; ++component) {
                 current_ascii->set_field_1a1c8(draw_style.gauge_colors[
@@ -66,7 +66,7 @@ std::int32_t StoneMenuInf::draw() {
             current_ascii->set_field_1a1c8(0xff000000u);
             current_ascii->set_shadow_color(draw_style.gauge_colors[
                 progress_save_manager_5c6108->configuration_choice_forward(category.current_value() - 1, player_record(0)->field_08_value())]);
-            Vector3 position;
+            FVector position;
             handle_d0.world_position(position);
             position /= window_state.scale_value() * 0.5f;
             handle_d4.set_position_forward(position);
@@ -141,7 +141,7 @@ std::int32_t StoneMenuInf::draw() {
         break;
     case 4:
         if (age.greater_than(20) && category.current_value() != 0) {
-            Vector3 position = selection_position;
+            FVector position = selection_position;
             if (category != 1) {
                 {
                     current_ascii->set_alignment(2, 1);

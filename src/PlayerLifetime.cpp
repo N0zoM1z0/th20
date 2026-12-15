@@ -50,7 +50,7 @@ PlayerInf* create_player(std::int32_t view) {
     return task;
 failed:
     if (task) {
-        process_allocator->release_object(static_cast<TaskInfo*>(task));
+        process_allocator->release_object(static_cast<TaskInf*>(task));
         task = nullptr;
     }
     return nullptr;

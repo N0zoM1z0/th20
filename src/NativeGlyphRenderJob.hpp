@@ -12,14 +12,14 @@ namespace th20 {
 // +0x28 is a pointer to the completion byte, NOT an integer render mode.
 // +0x2C is real storage but is not written by the original constructor.
 struct NativeGlyphRenderJob {
-    NativeGlyphCanvasStorage* canvas;
+    AflDIB* canvas;
     IDirect3DBaseTexture9* target_texture;
     NativeTextTransform4 geometry;
     NativeTextTransform4 texture_region;
     std::uint8_t* completion_flag;
     std::uint32_t unresolved_2c;
     std::function<void()> callback;
-    NativeGlyphRenderJob(NativeGlyphCanvasStorage* source,
+    NativeGlyphRenderJob(AflDIB* source,
                          IDirect3DBaseTexture9* const& texture_value,
                          const NativeTextTransform4& geometry_value,
                          const NativeTextTransform4& texture_value_region,

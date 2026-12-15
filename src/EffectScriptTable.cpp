@@ -2,7 +2,7 @@
 
 namespace th20 {
 
-#define TH20_EFFECT_FACTORY(name) std::int32_t __cdecl name(Animation*, const EffectParameters*, std::int32_t)
+#define TH20_EFFECT_FACTORY(name) std::int32_t __cdecl name(SprtInf*, const EffectParameters*, std::int32_t)
 TH20_EFFECT_FACTORY(spawn_screen_switch_effect);
 TH20_EFFECT_FACTORY(create_particle_grid_45d000);
 TH20_EFFECT_FACTORY(create_trail_pink_45e550);

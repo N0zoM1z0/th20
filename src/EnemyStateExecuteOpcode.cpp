@@ -54,7 +54,7 @@ extern const float native_progress_mesh_alpha_fade_span_02_56fbf8;
 extern const float native_negative_pi_56e0f8, native_screen_half_2_56c8d0;
 extern const float native_screen_top_16_56cd90, native_zero_56e0e8;
 extern const float native_speed_override_threshold;
-extern const Vector3 enemy_position_zero_tangent;
+extern const FVector enemy_position_zero_tangent;
 extern const Vector2 enemy_orbit_zero_tangent;
 
 namespace {
@@ -84,7 +84,7 @@ static_assert(offsetof(ShotParameters, speed_step) == 0x20);
 static_assert(offsetof(ShotMetadata, alternate_sound) == 0x40);
 #endif
 
-void TH20_FASTCALL set_enemy_state_flag_04_bit_9(Enemy* enemy);
+void TH20_FASTCALL set_enemy_state_flag_04_bit_9(EnemyInf* enemy);
 
 int EnemyState::execute_opcode() {
     // EclRuntime::tick enters this virtual owner only with a live current
@@ -203,7 +203,7 @@ int EnemyState::execute_opcode() {
     case 338: {
         const float y = float_argument(3);
         const float x = float_argument(2);
-        Vector3 position(x, y, 0.0f);
+        FVector position(x, y, 0.0f);
         position += position_ref();
         {
             auto* effects = context->effect_info();
@@ -465,7 +465,7 @@ int EnemyState::execute_opcode() {
         curve.set_tangent_end(enemy_position_zero_tangent);
         curve.set_mode(integer_argument(1));
         curve.set_start(motion.position_ref());
-        const Vector3 endpoint(
+        const FVector endpoint(
             x > missing_motion_endpoint ? x : motion.position_x(),
             y > missing_motion_endpoint ? y : motion.position_y(), 0.0f);
         curve.set_end(endpoint);
@@ -500,7 +500,7 @@ int EnemyState::execute_opcode() {
         curve.set_axis_mode(0, integer_argument(1));
         curve.set_axis_mode(1, integer_argument(2));
         curve.set_start(motion.position_ref());
-        const Vector3 endpoint(
+        const FVector endpoint(
             x > missing_motion_endpoint ? x : motion.position_x(),
             y > missing_motion_endpoint ? y : motion.position_y(), 0.0f);
         curve.set_end(endpoint);
@@ -516,7 +516,7 @@ int EnemyState::execute_opcode() {
         auto& curve = movements[slot].position;
         const float x = float_argument(3);
         const float y = float_argument(4);
-        Vector3 start_tangent, end_tangent;
+        FVector start_tangent, end_tangent;
         start_tangent.x = float_argument(1);
         start_tangent.y = float_argument(2);
         start_tangent.z = 0.0f;
@@ -529,7 +529,7 @@ int EnemyState::execute_opcode() {
         curve.set_tangent_end(end_tangent);
         curve.set_mode(8);
         curve.set_start(motion.position_ref());
-        const Vector3 endpoint(
+        const FVector endpoint(
             x > missing_motion_endpoint ? x : motion.position_x(),
             y > missing_motion_endpoint ? y : motion.position_y(), 0.0f);
         curve.set_end(endpoint);
@@ -1412,7 +1412,7 @@ int EnemyState::execute_opcode() {
         const float direction = float_argument(1);
         const float length = float_argument(2);
         auto [record, metadata] = shared_shot(static_cast<std::uint32_t>(selector));
-        Vector3 offset;
+        FVector offset;
         polar(offset, direction, length);
         record->vector_34.x = offset.x;
         record->vector_34.y = offset.y;
@@ -1679,7 +1679,7 @@ int EnemyState::execute_opcode() {
             break;
         }
 
-        // Operand reads can retarget Context, so keep the selected Card.
+        // Operand reads can retarget Context, so keep the selected CardInf.
         auto* receiver = context->card();
         const auto arg_3 = integer_argument(2);
         const auto duration = integer_argument(1);
@@ -1771,7 +1771,7 @@ int EnemyState::execute_opcode() {
         laser.sound = metadata->sound;
         laser.alternate_sound = metadata->alternate_sound;
         laser.radial_offset = metadata->radial_spawn_offset;
-        // Read the handle before loading the current LaserController.
+        // Read the handle before loading the current LaserInf.
         laser.handle = static_cast<std::uint32_t>(integer_argument(1));
         laser.view_index = static_cast<std::int32_t>(field_2e8);
 
@@ -1851,7 +1851,7 @@ int EnemyState::execute_opcode() {
         auto* controller = context->laser_controller();
         const auto handle = integer_argument(0);
         auto* laser = controller->find_laser(handle);
-        Vector3 position;
+        FVector position;
         position.x = float_argument(1);
         position.y = float_argument(2);
         if (laser != nullptr) {
@@ -1864,7 +1864,7 @@ int EnemyState::execute_opcode() {
         auto* controller = context->laser_controller();
         const auto handle = integer_argument(0);
         auto* laser = controller->find_laser(handle);
-        Vector3 value;
+        FVector value;
         value.x = float_argument(1);
         value.y = float_argument(2);
         if (laser != nullptr) {
@@ -1921,7 +1921,7 @@ int EnemyState::execute_opcode() {
         break;
     }
     case 712: {
-        Vector3 dimensions;
+        FVector dimensions;
         dimensions.x = float_argument(0);
         dimensions.y = float_argument(1);
         auto* animation = animations[0].handle.resolve();
@@ -1971,7 +1971,7 @@ int EnemyState::execute_opcode() {
         break;
     }
     // Native case 74 / opcode 524 reads its operand before loading the
-    // published GameController owner, then preserves the full signed value
+    // published GameInf owner, then preserves the full signed value
     // in field_280 and clears field_284 after the GameInf setter returns.
     case 524: {
         const auto value = integer_argument(0);
@@ -2037,7 +2037,7 @@ int EnemyState::execute_opcode() {
         mesh->phase_x = 0.0f;
         mesh->phase_y = 0.0f;
         if (mesh->radius > native_zero_56e0e8) {
-            mesh->mesh = process_allocator->allocate_object<RenderMesh>(
+            mesh->mesh = process_allocator->allocate_object<RenderMeshInf>(
                 enemy_render_mesh_diagnostic,
                 17, 17, 0, static_cast<std::int32_t>(field_2e8));
         }
@@ -2158,7 +2158,7 @@ int EnemyState::execute_opcode() {
         break;
     }
     // Native opcode 1002 reads its operand before loading the current
-    // Context's EnemyController, then stores the complete word at +0xE0.
+    // Context's EnemyCtrlInf, then stores the complete word at +0xE0.
     case 1002: {
         const auto value = static_cast<std::uint32_t>(integer_argument(0));
         context->enemy_controller()->field_e0 = value;

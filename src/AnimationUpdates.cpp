@@ -2,7 +2,7 @@
 #include "AnimationFile.hpp"
 #include "ClockScalar.hpp"
 namespace th20 {
-void AnimationFile::bind_animation(Animation* animation, std::int32_t script, Animation* parent) {
+void SprtGroupInf::bind_animation(SprtInf* animation, std::int32_t script, SprtInf* parent) {
     apply_template(animation, script);
     if (parent) {
         animation->base.flags.bits_04.bit_24 = parent->base.flags.bits_04.bit_24;
@@ -17,11 +17,11 @@ void AnimationFile::bind_animation(Animation* animation, std::int32_t script, An
     }
     animation->update();
 }
-float Animation::slowdown() {
+float SprtInf::slowdown() {
     if (parent_558 && !((base.flags.word_04 >> 12) & 1u)) return parent_558->slowdown();
     else return field_560;
 }
-void Animation::update_motion() {
+void SprtInf::update_motion() {
     if (base.vector_44.x != 0.0f) {
         base.vector_38.x = add_angles(base.vector_38.x, base.vector_44.x * float(default_timer_clock));
         base.flags.word_04 |= 2u;
@@ -53,7 +53,7 @@ void Animation::update_motion() {
         else if (base.field_7c < 0.0f) base.field_7c += 2.0f;
     }
 }
-void Animation::update_interpolations() {
+void SprtInf::update_interpolations() {
     if (base.interpolation_8c.duration_value()) {
         if (!((base.flags.word_04 >> 6) & 1u)) base.vector_2c = base.interpolation_8c.sample();
         else base.vector_484 = base.interpolation_8c.sample();

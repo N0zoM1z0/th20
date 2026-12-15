@@ -50,7 +50,7 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
         if (!first_stage) first_stage = i;
         last_stage = i;
         if (!(replay_flags.bits & 1)) recorded_states[i]->stream_size = 0;
-        size += sizeof(ReplayStageState);
+        size += sizeof(ReplayStageDataHeaderInf);
         auto* link = input_heads[i].next_value();
         while (link) {
             size += link->node_value()->serialized_size();
@@ -73,10 +73,10 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     size += sizeof(ReplayInfo);
     for (std::int32_t i = 0; i < 8; ++i) {
         if (!recorded_states[i]) continue;
-        std::memcpy(staging + size, recorded_states[i], sizeof(ReplayStageState));
-        size += sizeof(ReplayStageState);
+        std::memcpy(staging + size, recorded_states[i], sizeof(ReplayStageDataHeaderInf));
+        size += sizeof(ReplayStageDataHeaderInf);
         auto* link = input_heads[i].next_value();
-        ReplayInputChunk* chunk;
+        ReplayRecDataInf* chunk;
         while (link) {
             chunk = link->node_value();
             std::memcpy(staging + size, &chunk->buttons[0], chunk->buttons_size());
@@ -98,7 +98,7 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     archive_encrypt(packed, packed_size, 0x5c, 0xe1, 0x400, packed_size);
     header->unpacked_size = size;
     header->packed_size = packed_size;
-    header->field_0c = header->packed_size + sizeof(ReplayFileHeader);
+    header->field_0c = header->packed_size + sizeof(ReplayFileHeaderInf);
     {
         std::filesystem::path path(window_state.user_data_directory);
         path /= "replay";
@@ -106,7 +106,7 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
         const auto narrow = path.string();
         const auto* output = narrow.c_str();
         open_game_output(output);
-        write_game_output(header, sizeof(ReplayFileHeader));
+        write_game_output(header, sizeof(ReplayFileHeaderInf));
         write_game_output(packed, packed_size);
         TH20_RELEASE_BYTES_AND_RESET(packed);
     }

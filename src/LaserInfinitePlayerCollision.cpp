@@ -7,7 +7,7 @@
 namespace th20 {
 
 std::int32_t LaserInfiniteInf::check_player_collision(std::int32_t mode) {
-    LaserRuntimeState* record = runtime_state_6d8;
+    LaserHitDataInf* record = runtime_state_6d8;
     animation_0.set_collision_color_mode(0);
     if (((flags >> 6) & 1u) == 0) {
         if (build_hit_records(nullptr) == 0)
@@ -16,8 +16,8 @@ std::int32_t LaserInfiniteInf::check_player_collision(std::int32_t mode) {
         if (((record->flags.word >> 3) & 1u) == 0)
             return 0;
     }
-    Vector3 center;
-    Vector3 player_position;
+    FVector center;
+    FVector player_position;
     // Retain the native radius calculation at its two original write sites.
     [[maybe_unused]] float graze_radius = 0.0f;
     center = record->vector_00;
@@ -28,13 +28,13 @@ std::int32_t LaserInfiniteInf::check_player_collision(std::int32_t mode) {
         graze_radius = record->vector_18.y + 5.0f + 3e+01f;
     }
     if (collision == 1) {
-        Vector3 size(32.0f, 32.0f, 0.0f);
+        FVector size(32.0f, 32.0f, 0.0f);
         cancel_rectangle(context->player()->position_ref(), size, 0.0f, 0, 1);
     } else if (collision == 2) {
         ++field_6d4;
         if (timer_38 % 8 == 0) {
-            Vector3 nearest;
-            Vector3 midpoint;
+            FVector nearest;
+            FVector midpoint;
             geometry::nearest_width_segment(center, record->vector_18.x,
                 record->field_24, player_position, nearest);
             midpoint = (nearest + context->player()->position_ref()) / 2.0f;

@@ -22,7 +22,7 @@ void KeyConfigTaskInf::enable() {
 }
 template KeyConfigTaskInf* DiagnosticAllocator::allocate_object<KeyConfigTaskInf>(const char*);
 template void DiagnosticAllocator::release_object<KeyConfigTaskInf>(KeyConfigTaskInf*);
-KeyConfigTaskInf* create_keyconfig_task(const Vector3* position) {
+KeyConfigTaskInf* create_keyconfig_task(const FVector* position) {
     auto* task = process_allocator->allocate_object<KeyConfigTaskInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\keyconfig.cpp:74 KeyConfigTaskInf");
     if (!task)

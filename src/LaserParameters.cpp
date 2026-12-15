@@ -88,29 +88,29 @@ LaserType3Parameters& LaserType3Parameters::operator=(const LaserType3Parameters
     return *this;
 }
 
-LaserController::LaserController() noexcept
+LaserInf::LaserInf() noexcept
     : count(0), next_handle(0x10000), file(nullptr), field_4c(0),
       view_index(0), context(nullptr) {
     ecl_diagnostic_hint("initialize LaserInf\n");
 }
 
-void LaserController::select_context(std::int32_t index) {
+void LaserInf::select_context(std::int32_t index) {
     view_index = index;
     context = &session.context(view_index);
 }
 
-LaserController* laser_controller(std::int32_t index) {
+LaserInf* laser_controller(std::int32_t index) {
     return session.context(index).laser_controller();
 }
 
-std::int32_t LaserController::reset_all_lasers() {
+std::int32_t LaserInf::reset_all_lasers() {
     [[maybe_unused]] std::int32_t count = 0;
-    IntrusiveList<Laser>* const list = &active;
+    IntrusiveList<LaserDataInf>* const list = &active;
     {
-        IntrusiveIterator<Laser> it = list->begin();
-        IntrusiveIterator<Laser>* const last = list->end();
+        IntrusiveIterator<LaserDataInf> it = list->begin();
+        IntrusiveIterator<LaserDataInf>* const last = list->end();
         for (; it.differs(last); it.advance()) {
-            IntrusiveLink<Laser>* link = it.get();
+            IntrusiveLink<LaserDataInf>* link = it.get();
             link->node_access()->timer_6ac = 0;
             link->node_access()->field_6cc = 0;
             link->node_access()->erase(1, 0);

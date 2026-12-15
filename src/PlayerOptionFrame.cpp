@@ -23,7 +23,7 @@ void __fastcall cancel_animation_handle(const AnimationHandle&);
 using namespace th20;
 
 std::int32_t PlayerInf::update_option_frame(PlayerOption* option) {
-    Vector3 presentation_position;
+    FVector presentation_position;
     if (option->state == 0) return 0;
 
     if (option->state_100.focused != player(0)->focused_mode()) {

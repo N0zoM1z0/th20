@@ -12,7 +12,7 @@ namespace th20 {
 
 extern const char stone_enemy_record_diagnostic_label[];
 
-// One intrusive record owned by StoneEnemyController::records. Its EnemyHandle,
+// One intrusive record owned by StoneEnemyCtrlInf::records. Its EnemyHandle,
 // AnimationHandle and Timer are anchored by the original constructor calls;
 // the trailing words are initialized by the allocation path, not this ctor.
 } // namespace th20

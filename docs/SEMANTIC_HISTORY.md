@@ -250,3 +250,40 @@ needs them:
 Oracles: each kept file replayed exact on its own (all edits were private to
 the file). Relink: aliases 147 to 120; PI result unchanged; a headless run
 plays to Game Over normally.
+
+### Original class names — 2026-12-15
+
+Question: what did ZUN call the classes the sources named descriptively?
+
+Observed: [ORIGINAL_NAMES.md](ORIGINAL_NAMES.md) collects the target's own
+names:
+- 100 RTTI type descriptors, matched to source classes through the vtables
+  of 83 classes;
+- 158 debug-allocator labels of the form `src\game\card.cpp:641 CardInf`,
+  which also give the original file layout;
+- lambda scopes such as `CalcMain@StoneYellowMarisa2Inf`.
+
+The user chose to adopt the original names.
+
+Names: 55 classes were renamed. Examples: GameController → GameInf,
+Animation → SprtInf, AnimationFile → SprtGroupInf, Vector3 → FVector,
+TaskInfo → TaskInf, Card → CardInf, EclManager → SptInf, Dialogue → MsgInf,
+FunctionChainController → FuncCtrlInf. The `th20::Enemy`, `EnemyController`
+and `EffectInfo` aliases now use the global `EnemyInf`, `EnemyCtrlInf` and
+`EffectInf` directly. The classes stay in namespace `th20`; RTTI shows them
+at global scope, which is a later step.
+
+Kept for later:
+- merging `AnimationHandle` with the existing exact `SprtID` operators;
+- folding the animation pool owner and its views into `SprtCtrlInf`;
+- the method names from lambda scopes;
+- file names.
+
+Ledgers: `.analysis/claude-rename-classes.py` renamed decorated names in the
+manifest and ledgers, covering scope prefixes, operator codes (`??D`),
+back-references (`@1@`, `@12@`) and nested scopes. One lambda's content hash
+changed with its translation unit and was updated.
+
+Oracles: whole-graph replay, since `SprtInf` and `FVector` reach every
+translation unit. All objects were rebuilt and all 3815 units compared exact.
+Relink, PI result unchanged, and a headless run reaches gameplay.

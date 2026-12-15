@@ -20,9 +20,9 @@ struct MotionFlags {
     };
 };
 
-// Shared by native Bomb, Damage and Enemy. Unknown scalar roles retain offsets.
+// Shared by native BombBaseInf, Damage and EnemyInf. Unknown scalar roles retain offsets.
 struct Motion {
-    Vector3 position, velocity;
+    FVector position, velocity;
     float value_18;
     Angle angle_1c;
     float value_20, value_24;
@@ -30,16 +30,16 @@ struct Motion {
     float value_2c;
     Angle angle_30;
     float value_34;
-    Vector3 vector_38;
+    FVector vector_38;
     MotionFlags flags;
 
     Motion();
-    Motion& operator=(const Vector3& input);
-    Vector3& position_ref();
+    Motion& operator=(const FVector& input);
+    FVector& position_ref();
     // Returns a copy of the current position.
-    operator Vector3() const;
-    void set_position(const Vector3& input);
-    void add_position(const Vector3& input);
+    operator FVector() const;
+    void set_position(const FVector& input);
+    void add_position(const FVector& input);
     float position_x() const;
     float position_y() const;
     float vector_38_x() const;
@@ -70,11 +70,11 @@ struct Motion {
     void set_parameter_24(float value);
     void set_frozen(std::uint32_t value);
     void clear();
-    Vector3& motion_vector();
+    FVector& motion_vector();
     void set_motion_x(float value);
     void set_motion_y(float value);
     void set_motion_z(float value);
-    void set_motion_vector(const Vector3& value);
+    void set_motion_vector(const FVector& value);
     void snap_position();
     void update_velocity();
     void update_position();

@@ -1,4 +1,4 @@
-// Complete original 602-byte Card spell-finish gameplay and record scan.
+// Complete original 602-byte CardInf spell-finish gameplay and record scan.
 // The same meaningful local stores the binary capture kind, then is reset
 // to count completed records, reproducing the native EBP-8 lifetime.
 // Record counts are genuine two-element 32-bit arrays, and each original
@@ -13,7 +13,7 @@
 #include "AnimationHandle.hpp"
 #include <cstdint>
 namespace th20 {
-void Card::finish_spell() {
+void CardInf::finish_spell() {
     if ((spell_flags.bits&1u)==0) return;
     native_card_ui_5c069c->mark_finished_4883a0();
     cancel_animation_handle(info_handles[0]);

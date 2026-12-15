@@ -111,7 +111,7 @@ extern const char front_dialogue_allocator_label_5706f8[] = "D:\\cygwin\\home\\z
 // 0x00570B10
 extern const char native_game_controller_diagnostic_570b10[] = "initialize GameTaskInf\n";
 // 0x00571068
-extern const Vector3 native_curve_zero_velocity_571068 = {0.0f, 0.0f, 0.0f};
+extern const FVector native_curve_zero_velocity_571068 = {0.0f, 0.0f, 0.0f};
 // 0x00571B14
 extern const char sound_command_name_571b14[] = "dummy";
 // 0x00571E48
@@ -275,7 +275,7 @@ GameRandom native_random_5ba4fc(3);
 // 0x005BA518
 std::int32_t native_screen_stopped_5ba518 = 0;
 // 0x005C0018
-Vector3 native_projection_world_position;
+FVector native_projection_world_position;
 // 0x005C49D8
 std::int32_t enemy_script_globals[4] = {};
 // 0x005C49EC
@@ -307,6 +307,6 @@ std::int32_t title_profile_selection = 0;
 // 0x005C6148
 std::uint8_t title_keyboard_keys[256] = {};
 // 0x005C685C
-trophy_text::Message* trophy_text::messages = nullptr;
+trophy_text::TrophyMsgInf* trophy_text::messages = nullptr;
 
 } // namespace th20

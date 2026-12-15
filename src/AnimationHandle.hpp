@@ -5,8 +5,8 @@
 
 namespace th20 {
 
-class Animation;
-struct Vector3;
+class SprtInf;
+struct FVector;
 
 // REF-017: four-byte values constructed in Notice's seven-element array and
 // secondary member. Native resolve clears a value when its lookup fails.
@@ -17,22 +17,22 @@ struct AnimationHandle {
     explicit AnimationHandle(std::uint32_t input);
     // Native word assignment; the shared physical head is audited separately.
     void operator=(std::uint32_t input);
-    Animation* resolve();
-    // Native alternate 56B resolver: non-null result or resident pool Animation.
-    Animation* resolve_or_resident_44cf10();
-    // Native 39B wrapper publishes a callback to resolved/resident Animation.
-    void set_entry_callback_forward_44f100(std::int32_t (*callback)(Animation*));
+    SprtInf* resolve();
+    // Native alternate 56B resolver: non-null result or resident pool SprtInf.
+    SprtInf* resolve_or_resident_44cf10();
+    // Native 39B wrapper publishes a callback to resolved/resident SprtInf.
+    void set_entry_callback_forward_44f100(std::int32_t (*callback)(SprtInf*));
     // Original whole 45-byte native live-handle validity predicate.
     bool is_valid();
     // Original whole 26-byte positional member forwarding wrapper.
-    void set_position_forward(const Vector3& position);
-    Animation* find_child(std::int32_t identifier, std::int32_t ordinal);
+    void set_position_forward(const FVector& position);
+    SprtInf* find_child(std::int32_t identifier, std::int32_t ordinal);
     void interrupt(std::int32_t event);
     void interrupt_event4();
     // Both views use the resident animation when the handle cannot resolve.
-    const Vector3& render_position();
-    const Vector3& script_position();
-    Vector3& world_position(Vector3& output);
+    const FVector& render_position();
+    const FVector& script_position();
+    FVector& world_position(FVector& output);
     // Interrupts with EVENT + 7 (0x0051C6B0).
     void interrupt_plus_7(std::int32_t event);
     // Genuine distinct original 35B bridge to the 261B child-event/VM pass.
@@ -47,7 +47,7 @@ struct AnimationHandle {
     bool operator==(std::uint32_t input) const;
     void apply_previous_file_sprite(std::int32_t script);
     void set_rotation(float value);
-    void set_position(const Vector3& position);
+    void set_position(const FVector& position);
     void set_scale(float x, float y);
     void set_scale_58(float x, float y);
     // Read base scale through the resident-animation fallback.
@@ -55,7 +55,7 @@ struct AnimationHandle {
     float scale_y();
     void set_packed_color(std::uint32_t color);
     void update_descendants_event4();
-    // Resolve the handle and set or clear flag zero on its Animation subtree.
+    // Resolve the handle and set or clear flag zero on its SprtInf subtree.
     void set_flag0_recursively();
     void clear_flag0_recursively();
     void clear_flag_4b4_recursively();

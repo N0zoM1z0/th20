@@ -7,11 +7,11 @@
 
 namespace th20 {
 
-AnimationHandle AnimationFile::spawn_child_and_update(
-    std::int32_t script,Animation* parent,std::uint32_t flags) {
+AnimationHandle SprtGroupInf::spawn_child_and_update(
+    std::int32_t script,SprtInf* parent,std::uint32_t flags) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));
     ++field_68;
-    Animation* const animation=current_animation_pool->allocate_animation();
+    SprtInf* const animation=current_animation_pool->allocate_animation();
     const std::uint32_t renderer_value=parent->field_4e8;
     apply_template(animation,script);
     animation->field_4e8=renderer_value;

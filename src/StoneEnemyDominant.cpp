@@ -5,7 +5,7 @@
 
 namespace th20 {
 
-std::int32_t StoneEnemyController::dominant_stone_class() {
+std::int32_t StoneEnemyCtrlInf::dominant_stone_class() {
     if (byte_b0_value() && records.front()) {
         return records.front()->node_value()->field_2c;
     } else {

@@ -57,7 +57,7 @@ void FrontInf::set_dialogue_command_4b9740(std::int32_t command) {
         dialogue = nullptr;
         dialogue = nullptr;
     }
-    dialogue = process_allocator->allocate_object<Dialogue>(front_dialogue_allocator_label_5706f8,
+    dialogue = process_allocator->allocate_object<MsgInf>(front_dialogue_allocator_label_5706f8,
             reinterpret_cast<std::uint8_t*>(*reinterpret_cast<const std::int32_t*>(
                 message_bytes + command * 8 + 4) + reinterpret_cast<std::uintptr_t>(message_bytes)));
     dialogue->state = command;

@@ -4,17 +4,17 @@
 
 namespace th20 {
 
-StoneEnemyController* process_stone_enemies = nullptr;
+StoneEnemyCtrlInf* process_stone_enemies = nullptr;
 
 void create_task_514240() {
-    process_stone_enemies = process_allocator->allocate_object<StoneEnemyController>(
+    process_stone_enemies = process_allocator->allocate_object<StoneEnemyCtrlInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\stoneenemy.cpp:67 StoneEnemyCtrlInf");
 }
 
 
-StoneEnemyController::StoneEnemyController() = default;
+StoneEnemyCtrlInf::StoneEnemyCtrlInf() = default;
 
-StoneEnemyController::~StoneEnemyController() {
+StoneEnemyCtrlInf::~StoneEnemyCtrlInf() {
     auto& list = records;
     for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
         auto* link = it.get();

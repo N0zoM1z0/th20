@@ -13,18 +13,18 @@
 
 namespace th20 {
 
-extern template TextJob* DiagnosticAllocator::allocate_object<TextJob>(const char*);
-extern template void DiagnosticAllocator::release_object<TextJob>(TextJob*);
+extern template JapaneseStrInf* DiagnosticAllocator::allocate_object<JapaneseStrInf>(const char*);
+extern template void DiagnosticAllocator::release_object<JapaneseStrInf>(JapaneseStrInf*);
 
 void format_japanese_text(char* output, const char* format, std::va_list arguments) {
     vsprintf_s(output, 256, format, arguments);
 }
 
 struct TextJobTask {
-    TextJob* job;
+    JapaneseStrInf* job;
     std::pmr::string text;
 
-    TextJobTask(TextJob* const& input, const std::pmr::string& source)
+    TextJobTask(JapaneseStrInf* const& input, const std::pmr::string& source)
         : job(input), text(source) {}
     void operator()() const;
 };
@@ -47,7 +47,7 @@ void TextJobTask::operator()() const {
         [] {}, text.c_str());
 }
 
-void __cdecl AsciiInf::render_japanese_format(const Vector3& position, std::string_view format, ...) {
+void __cdecl AsciiInf::render_japanese_format(const FVector& position, std::string_view format, ...) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(18));
     char formatted[256];
     std::va_list arguments;
@@ -55,7 +55,7 @@ void __cdecl AsciiInf::render_japanese_format(const Vector3& position, std::stri
     format_japanese_text(formatted, format.data(), arguments);
     va_end(arguments);
     std::pmr::string text(formatted);
-    TextJob* cached = nullptr;
+    JapaneseStrInf* cached = nullptr;
     {
         auto& list = jobs;
         auto it = list.begin();
@@ -72,7 +72,7 @@ void __cdecl AsciiInf::render_japanese_format(const Vector3& position, std::stri
                     cached->field_650 = field_1a1c8;
                     cached->frames = 1;
                 } else {
-                    auto* job = process_allocator->allocate_object<TextJob>(
+                    auto* job = process_allocator->allocate_object<JapaneseStrInf>(
                         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\ascii.cpp:1118 JapaneseStrInf");
                     job->font = field_1a1e4;
                     job->measured = cached->measured;
@@ -89,7 +89,7 @@ void __cdecl AsciiInf::render_japanese_format(const Vector3& position, std::stri
         }
     }
     if (!cached) {
-        auto* job = process_allocator->allocate_object<TextJob>(
+        auto* job = process_allocator->allocate_object<JapaneseStrInf>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\ascii.cpp:1139 JapaneseStrInf");
         prepare_text_job(position, job);
         text_animation_file()->initialize_sprite(&job->animation, 27);

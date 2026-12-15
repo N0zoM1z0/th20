@@ -3,11 +3,11 @@
 
 namespace th20 {
 
-IDirectSound8* SoundDeviceOwner::get_direct_sound() const {
+IDirectSound8* CSoundManager::get_direct_sound() const {
     return direct_sound;
 }
 
-HRESULT SoundDeviceOwner::initialize(HWND window, DWORD cooperative_level, DWORD channels,
+HRESULT CSoundManager::initialize(HWND window, DWORD cooperative_level, DWORD channels,
                                      DWORD sample_rate, DWORD bits) {
     if (direct_sound) {
         direct_sound->Release();
@@ -23,7 +23,7 @@ HRESULT SoundDeviceOwner::initialize(HWND window, DWORD cooperative_level, DWORD
     return S_OK;
 }
 
-HRESULT SoundDeviceOwner::set_primary_format(DWORD channels, DWORD sample_rate, DWORD bits) {
+HRESULT CSoundManager::set_primary_format(DWORD channels, DWORD sample_rate, DWORD bits) {
     if (!direct_sound)
         return CO_E_NOTINITIALIZED;
     DSBUFFERDESC desc;

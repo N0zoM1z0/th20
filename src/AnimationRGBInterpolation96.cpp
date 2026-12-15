@@ -9,7 +9,7 @@ void NativeAnimationColorConfigView::interpolate_primary_rgb_438d50(
     const IntegerTriple from(start);
     const IntegerTriple to(end);
     IntegerTripleInterpolation* const interpolation=
-        &reinterpret_cast<Animation*>(this)->base.interpolation_e0;
+        &reinterpret_cast<SprtInf*>(this)->base.interpolation_e0;
     interpolation->begin(frames,curve,from,to);
 }
 }

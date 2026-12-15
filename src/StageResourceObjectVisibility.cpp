@@ -32,8 +32,8 @@ Matrix4 multiply(const Matrix4& left, const Matrix4& right) {
 
 } // namespace
 
-Vector3* project_culling_vertices(Vector3* output, std::uint32_t output_stride,
-                                  const Vector3* input, std::uint32_t input_stride,
+FVector* project_culling_vertices(FVector* output, std::uint32_t output_stride,
+                                  const FVector* input, std::uint32_t input_stride,
                                   const NativeViewport& viewport,
                                   const Matrix4& projection, const Matrix4& view,
                                   const Matrix4& world, std::uint32_t count) {
@@ -46,7 +46,7 @@ Vector3* project_culling_vertices(Vector3* output, std::uint32_t output_stride,
     const float depth_range = viewport.max_z - viewport.min_z;
 
     for (std::uint32_t index = 0; index < count; ++index) {
-        Vector3 point;
+        FVector point;
         std::memcpy(&point, input_bytes + index * input_stride, sizeof(point));
         const auto& m = world_view_projection.elements;
         const float clip_x = point.x * m[0][0] + point.y * m[1][0] +
@@ -58,7 +58,7 @@ Vector3* project_culling_vertices(Vector3* output, std::uint32_t output_stride,
         const float clip_w = point.x * m[0][3] + point.y * m[1][3] +
                              point.z * m[2][3] + m[3][3];
         const float reciprocal_w = 1.0f / clip_w;
-        Vector3 projected{
+        FVector projected{
             static_cast<float>(viewport.x) + (1.0f + clip_x * reciprocal_w) * half_width,
             static_cast<float>(viewport.y) + (1.0f - clip_y * reciprocal_w) * half_height,
             viewport.min_z + clip_z * reciprocal_w * depth_range};
@@ -71,14 +71,14 @@ Vector3* project_culling_vertices(Vector3* output, std::uint32_t output_stride,
 // The native world matrix is initialized from a shared identity value.
 extern const Matrix4 native_stage_world_identity = Matrix4::identity_value();
 extern const float native_two;
-float __cdecl animation_depth_squared(const Vector3& delta);
+float __cdecl animation_depth_squared(const FVector& delta);
 
 std::int32_t StageResourceObjectRecord::is_outside_viewport(
-    const Vector3& instance_offset, float max_distance_squared,
+    const FVector& instance_offset, float max_distance_squared,
     const ViewportState& viewport) const {
-    Vector3 corners[16];
-    Vector3 half_extent;
-    Vector3 projected[16];
+    FVector corners[16];
+    FVector half_extent;
+    FVector projected[16];
     Matrix4 world;
 
     corners[0] = parameters.bounds_center + instance_offset;
@@ -141,8 +141,8 @@ std::int32_t StageResourceObjectRecord::is_outside_viewport(
     world = native_stage_world_identity;
     D3DXMatrixTranslation(reinterpret_cast<D3DXMATRIX*>(&world),
         instance_offset.x, instance_offset.y, instance_offset.z);
-    D3DXVec3ProjectArray(reinterpret_cast<D3DXVECTOR3*>(projected), sizeof(Vector3),
-        reinterpret_cast<const D3DXVECTOR3*>(corners), sizeof(Vector3),
+    D3DXVec3ProjectArray(reinterpret_cast<D3DXVECTOR3*>(projected), sizeof(FVector),
+        reinterpret_cast<const D3DXVECTOR3*>(corners), sizeof(FVector),
         reinterpret_cast<const D3DVIEWPORT9*>(&viewport.viewport),
         reinterpret_cast<const D3DXMATRIX*>(&viewport.projection),
         reinterpret_cast<const D3DXMATRIX*>(&viewport.view),

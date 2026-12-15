@@ -16,7 +16,7 @@ extern const float native_one, native_two, native_zero_56e0e8;
 extern const float native_minus_998, native_minus_999;
 
 // This Vector2-based XY polar call shares the observed native 0x00439330
-// entry with the existing Vector3 polar method. Native alias linkage remains
+// entry with the existing FVector polar method. Native alias linkage remains
 // unresolved; the pointer ABI and two written lanes are independently observed.
 void polar2(Vector2& result, float angle, float length);
 

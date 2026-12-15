@@ -54,7 +54,7 @@ void StoneBaseInf::start_phase() {}
 int StoneBaseInf::update_phase() { return 0; }
 int StoneBaseInf::end_phase() { active = 0; return 0; }
 int StoneBaseInf::cancel_phase() { return 0; }
-const Vector3* StoneBaseInf::phase_position() { return nullptr; }
+const FVector* StoneBaseInf::phase_position() { return nullptr; }
 int StoneBaseInf::shot_script_index() {
     switch (role) {
     case 0: return stone_id * 20 + player_record(0)->available_option_count();

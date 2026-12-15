@@ -13,9 +13,28 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def load_toml(path):
+    """Parse a TOML file, reusing a pickle keyed by its content hash.
+
+    match-units.toml takes seconds to parse and every per-unit tool reads it;
+    the cache under build/.toml-cache keeps the result identical to tomllib."""
+    import hashlib, pickle
+    data = Path(path).read_bytes()
+    cache = ROOT / "build" / ".toml-cache" / f"{Path(path).name}.{hashlib.sha256(data).hexdigest()}.pickle"
+    try:
+        return pickle.loads(cache.read_bytes())
+    except (OSError, EOFError, pickle.UnpicklingError):
+        pass
+    value = tomllib.loads(data.decode("utf-8"))
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    temporary = cache.with_suffix(f".{os.getpid()}.tmp")
+    temporary.write_bytes(pickle.dumps(value, protocol=pickle.HIGHEST_PROTOCOL))
+    os.replace(temporary, cache)
+    return value
+
+
 def load_manifest(name):
-    with (ROOT / "config" / name).open("rb") as stream:
-        return tomllib.load(stream)
+    return load_toml(ROOT / "config" / name)
 
 
 def integer(value):

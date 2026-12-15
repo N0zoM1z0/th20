@@ -6,7 +6,7 @@
 
 namespace th20 {
 struct NativeCardCaptureRefreshView { void refresh_487bb0(); };
-void WeaponStoneInfo::set_phase(std::int32_t value) { phase = value; }
+void WeaponStoneInf::set_phase(std::int32_t value) { phase = value; }
 }
 
 using namespace th20;

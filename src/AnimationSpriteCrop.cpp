@@ -3,7 +3,7 @@
 
 namespace th20 {
 
-void Animation::crop_sprite(float x, float y, float width, float height) {
+void SprtInf::crop_sprite(float x, float y, float width, float height) {
     auto* sprite = sprite_data(base.field_20);
     base.vectors_378[0].x = base.vectors_378[2].x = sprite->u0 + x / sprite->extent_20;
     base.vectors_378[1].x = base.vectors_378[3].x = sprite->u0 + (x + width) / sprite->extent_20;

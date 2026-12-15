@@ -24,7 +24,7 @@ void GREEN_SECOND_OWNER::start_phase() {
     phase_animation.set_scale(front_hide_y_56fb80, native_one);
     auto* animation = phase_animation.resolve();
     animation->user_data = this;
-    animation->set_field_5dc([](Animation* animation) {
+    animation->set_field_5dc([](SprtInf* animation) {
         auto* owner = static_cast<GREEN_SECOND_OWNER*>(animation->user_data);
         animation->set_position(player(0)->position_ref());
         animation->set_scale(owner->phase_timer_ref().fraction() * front_hide_y_56fb80 /
@@ -35,7 +35,7 @@ void GREEN_SECOND_OWNER::start_phase() {
 
 int GREEN_SECOND_OWNER::update_phase() {
     if (timer_14.at_most(0)) {
-        item_controller(0)->spawn(6, Vector3(0.0f, 64.0f, 0.0f), 0xffffffffu,
+        item_controller(0)->spawn(6, FVector(0.0f, 64.0f, 0.0f), 0xffffffffu,
             -3.1415927410125732f / 2.0f, 2.2f, 0, 0, -1);
         phase_animation.retire();
         return 1;

@@ -5,5 +5,5 @@
 #include "NativeGlyphCanvasStorage.hpp"
 #include "DiagnosticObjectFactories.hpp"
 namespace th20 {
-template NativeGlyphCanvasStorage* DiagnosticAllocator::allocate_object<NativeGlyphCanvasStorage>(const char*);
+template AflDIB* DiagnosticAllocator::allocate_object<AflDIB>(const char*);
 }

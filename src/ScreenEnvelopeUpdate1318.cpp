@@ -8,7 +8,7 @@
 #include <cstdint>
 namespace th20 {
 extern std::int32_t native_screen_stopped_5ba518;
-extern GameController* current_game_controller;
+extern GameInf* current_game_controller;
 extern GameRandom progress_random;
 
 std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {

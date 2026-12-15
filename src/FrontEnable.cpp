@@ -14,8 +14,8 @@ std::int32_t starting_new_game();
 void __fastcall cancel_animation_handle(const AnimationHandle& handle);
 void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
 
-AnimationHandle AnimationFile::spawn_flag4(const char* expected_stem,
-        std::int32_t script, std::int32_t layer, Animation** output) {
+AnimationHandle SprtGroupInf::spawn_flag4(const char* expected_stem,
+        std::int32_t script, std::int32_t layer, SprtInf** output) {
     return spawn(expected_stem, script, nullptr, 0.0f, layer, 4, output);
 }
 
@@ -34,7 +34,7 @@ void FrontInf::clear_handle_104() {
 }
 
 void FrontInf::enable() {
-    TaskInfo::enable();
+    TaskInf::enable();
     if (field_150) field_150->enable();
     if (handle_13c == 0)
         handle_13c = front_file->spawn_flag4("front", 0, nullptr);
@@ -69,7 +69,7 @@ void FrontInf::enable() {
     if ((session.clamped_field_1f4() == 1 && current_game_controller->restart() == 0 &&
          session.clamped_continue_count() == 0) || ((front_flags.bits >> 13) & 1) != 0) {
         AnimationHandle marker = front_file->spawn("front", 57, -1, nullptr);
-        Vector3 position;
+        FVector position;
         position.x = 0.0f;
         position.y = player(0)->motion_parameter_10_value() * 2.0f - 80.0f;
         position.z = 0.0f;

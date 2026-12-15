@@ -1,6 +1,6 @@
 #pragma once
-// Original separate polygon/ribbon AnimationCallback group, distinct from
-// NativePolygonMotionGroup (3 * 0x3D4 segments). The genuine 0x56EDDC vtable
+// Original separate polygon/ribbon SprtFuncBaseInf group, distinct from
+// EffectLineSpark2Inf (3 * 0x3D4 segments). The genuine 0x56EDDC vtable
 // has update 0x45E770 and draw 0x45EA20, with 3 * 0x3C0 segments at +8.
 #include "AnimationCallback.hpp"
 #include "Timer.hpp"
@@ -11,8 +11,8 @@
 #include <cstddef>
 #include <cstdint>
 namespace th20 {
-class Animation;
-struct Vector3;
+class SprtInf;
+struct FVector;
 struct NativeRibbonGroupOptions;
 // Native element boundaries independently confirm 60 two-float positions,
 // 60 four-byte color cells, and 60 float radii: 0x1E0+0xF0+0xF0=0x3C0.
@@ -23,20 +23,20 @@ struct NativeRibbonSegment {
     NativeRibbonSegment() noexcept;
     void update_ribbon_45e800(float scale);
     void update_45d780(float limit);
-    void draw_ribbon_45eac0(const Vector3* position);
-    void draw_45dae0(const Vector3* position);
+    void draw_ribbon_45eac0(const FVector* position);
+    void draw_45dae0(const FVector* position);
     void initialize_palette_45dbf0(std::uint32_t color);
     void initialize_palette_45ec10(std::uint32_t color);
 };
 static_assert(offsetof(NativeRibbonSegment, color_cells_1e0) == 0x1E0);
 static_assert(offsetof(NativeRibbonSegment, radius_2d0) == 0x2D0);
 struct NativeRibbonGroupOptions {
-    Vector3 position;
+    FVector position;
     std::uint8_t unresolved_0c_to_24[0x18];
     std::uint32_t control_24;
 };
 static_assert(offsetof(NativeRibbonGroupOptions, control_24) == 0x24);
-class NativeRibbonGroup : public AnimationCallback {
+class EffectLineSparkInf : public SprtFuncBaseInf {
 public:
     // Native group constructor invokes the actual std::array constructor
     // directly at +8, not a competing wrapper object constructor.
@@ -46,7 +46,7 @@ public:
     // Original +0xB5C 4-byte zero-initialized storage is independently
     // attested by group ctor and original 0xB60 deleting-wrapper extent.
     void* resource_token_b5c;
-    explicit NativeRibbonGroup(Animation* owner);
+    explicit EffectLineSparkInf(SprtInf* owner);
     std::int32_t configure_group_45eb10(const NativeRibbonGroupOptions& options,
                                           std::int32_t token);
     std::int32_t update() override;
@@ -54,8 +54,8 @@ public:
 };
 static_assert(sizeof(NativeRibbonSegment) == 0x3C0);
 static_assert(sizeof(std::array<NativeRibbonSegment,3>) == 0xB40);
-static_assert(offsetof(NativeRibbonGroup, segments_08) == 8);
-static_assert(offsetof(NativeRibbonGroup, timer_b4c) == 0xB4C);
-static_assert(offsetof(NativeRibbonGroup, resource_token_b5c) == 0xB5C);
-static_assert(sizeof(NativeRibbonGroup) == 0xB60);
+static_assert(offsetof(EffectLineSparkInf, segments_08) == 8);
+static_assert(offsetof(EffectLineSparkInf, timer_b4c) == 0xB4C);
+static_assert(offsetof(EffectLineSparkInf, resource_token_b5c) == 0xB5C);
+static_assert(sizeof(EffectLineSparkInf) == 0xB60);
 } // namespace th20

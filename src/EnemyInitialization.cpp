@@ -54,7 +54,7 @@ void EnemyInf::configure_timeout(std::uint32_t index, const char* name) {
     else state.phases[index].timeout_script[0] = 0;
 }
 
-EclLoader* EnemyCtrlInf::script_loader() const { return loader; }
+SptResourceInf* EnemyCtrlInf::script_loader() const { return loader; }
 
 std::uint32_t EnemyCtrlInf::generation() const { return current_enemy_generation; }
 

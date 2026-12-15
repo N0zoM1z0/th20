@@ -6,7 +6,7 @@
 #include <algorithm>
 namespace th20 {
 void OverlayCounter::reset() { current=0; }
-void WeaponStoneInfo::clear_field_78() { byte_78=0; }
+void WeaponStoneInf::clear_field_78() { byte_78=0; }
 std::int32_t PlayerRecord::clamped_field_5c() {
     field_5c=std::clamp(field_5c,0,10000);
     return field_5c;
@@ -15,7 +15,7 @@ std::int32_t PlayerRecord::clamped_field_60() {
     field_60=std::clamp(field_60,0,5000);
     return field_60;
 }
-std::int32_t WeaponStoneInfo::reset_for_stage() {
+std::int32_t WeaponStoneInf::reset_for_stage() {
     player_record(0)->set_field_9c(0);
     player_record(0)->set_field_a0(0);
     player_record(0)->set_field_a4(0);

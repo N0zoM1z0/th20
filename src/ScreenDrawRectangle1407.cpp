@@ -17,10 +17,10 @@ void __cdecl screen_draw_rect_423650(const float* rectangle,std::uint32_t color)
     native_construct_array_40bc20(vertex_storage,sizeof(ColoredVertex),4,
         reinterpret_cast<NativeArrayElementConstructor>(&native_colored_vertex_ctor_423470));
 
-    reinterpret_cast<ColoredVertex*>(vertex_storage)[0].position=Vector3(*reinterpret_cast<const float*>(rectangle),*reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(rectangle)+4),0.0f);
-    reinterpret_cast<ColoredVertex*>(vertex_storage)[1].position=Vector3(*reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(rectangle)+8),*reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(rectangle)+4),0.0f);
-    reinterpret_cast<ColoredVertex*>(vertex_storage)[2].position=Vector3(*reinterpret_cast<const float*>(rectangle),*reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(rectangle)+12),0.0f);
-    reinterpret_cast<ColoredVertex*>(vertex_storage)[3].position=Vector3(*reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(rectangle)+8),*reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(rectangle)+12),0.0f);
+    reinterpret_cast<ColoredVertex*>(vertex_storage)[0].position=FVector(*reinterpret_cast<const float*>(rectangle),*reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(rectangle)+4),0.0f);
+    reinterpret_cast<ColoredVertex*>(vertex_storage)[1].position=FVector(*reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(rectangle)+8),*reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(rectangle)+4),0.0f);
+    reinterpret_cast<ColoredVertex*>(vertex_storage)[2].position=FVector(*reinterpret_cast<const float*>(rectangle),*reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(rectangle)+12),0.0f);
+    reinterpret_cast<ColoredVertex*>(vertex_storage)[3].position=FVector(*reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(rectangle)+8),*reinterpret_cast<const float*>(reinterpret_cast<const unsigned char*>(rectangle)+12),0.0f);
 
     reinterpret_cast<ColoredVertex*>(vertex_storage)[0].position.x+=*reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(current_animation_pool)+0xd0);
     reinterpret_cast<ColoredVertex*>(vertex_storage)[0].position.y+=*reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(current_animation_pool)+0xd4);

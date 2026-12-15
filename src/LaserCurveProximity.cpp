@@ -8,9 +8,9 @@ namespace th20 {
 
 // These three virtual overrides share one native folded implementation.
 #define TH20_DEFINE_LINEAR_PROXIMITY(Family) \
-std::int32_t Family::proximity(const Vector3& point, float radius) { \
-    Vector3 lower; \
-    Vector3 upper; \
+std::int32_t Family::proximity(const FVector& point, float radius) { \
+    FVector lower; \
+    FVector upper; \
     lower = point - position; \
     rotate_xy(upper, lower, -angle); \
     lower.x = upper.x - radius; \

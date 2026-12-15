@@ -1,4 +1,4 @@
-// Complete native 123-byte EnemyController graze-reward predicate.
+// Complete native 123-byte EnemyCtrlInf graze-reward predicate.
 // Actual 16 EnemyHandle values are scanned by std::any_of. The explicit
 // branch preserves original bool normalization without any fake padding.
 #include "EnemyController.hpp"

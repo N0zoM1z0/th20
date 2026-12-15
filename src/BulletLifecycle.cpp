@@ -9,7 +9,7 @@ void Bullet::select_context(std::int32_t index) {
     context = &session.context(view_index);
 }
 
-IntrusiveList<Bullet>& BulletController::free_list() { return free; }
+IntrusiveList<Bullet>& BulletInf::free_list() { return free; }
 
 void Bullet::deactivate() {
     if (state == 0) return;

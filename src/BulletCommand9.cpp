@@ -1,5 +1,5 @@
 // Complete native Bullet extended-command-9 update, with true Game Timer,
-// original conditional early return and native Vector3 clock motion.
+// original conditional early return and native FVector clock motion.
 #include "Bullet.hpp"
 #include "ClockScalar.hpp"
 namespace th20 {

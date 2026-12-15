@@ -14,7 +14,7 @@
 namespace th20 {
 // EXACT-078: native BulletInf and its typed 2001-entry pool. Offset names
 // retain unresolved roles; alignment gaps are supplied by actual members.
-class AnimationFile;
+class SprtGroupInf;
 struct BulletStyle;
 // Native +88 is packed color consumed by effect parameters, not an ANM id.
 // Its zero-construction head folds with other independent four-byte values.
@@ -57,7 +57,7 @@ struct Bullet {
     IntrusiveLink<Bullet> link;
     BulletFlags flags;
     std::int32_t collision_cooldown;
-    Animation* animation;
+    SprtInf* animation;
     float speed,field_24;
     std::uint32_t index;
     // Raw 32-bit value copied by ECL extended-command opcode 15. Its native
@@ -76,7 +76,7 @@ struct Bullet {
     BulletStyle* style;
     AnimationHandle animation_handle;
     Bullet* draw_next;
-    Vector3 position,velocity;
+    FVector position,velocity;
     Vector2 size;
     Angle angle;
     BulletColor color;
@@ -93,8 +93,8 @@ struct Bullet {
     Context* context;
     std::int32_t type() const;
     std::int32_t color_index() const;
-    Vector3& position_ref();
-    Animation* animation_ref();
+    FVector& position_ref();
+    SprtInf* animation_ref();
     void set_timer_4d8(float value);
     // Native callback leaves at 0x0049C760 and 0x0049C260.
     void set_collision_cooldown_to_ten();
@@ -118,7 +118,7 @@ struct Bullet {
     std::int32_t wrap_screen();
     std::int32_t advance_command1();
     std::int32_t advance_command10();
-    void cancel_drops(const Vector3& position, std::int32_t mode);
+    void cancel_drops(const FVector& position, std::int32_t mode);
     std::int32_t reflect_at_y_limit();
     std::int32_t reflect_at_upper_y();
     std::int32_t handle_boundary();
@@ -127,7 +127,7 @@ struct Bullet {
 };
 using BulletPool = std::array<Bullet,2001>;
 using BulletHandles = std::array<AnimationHandle,2001>;
-class BulletController final : public TaskInfo {
+class BulletInf final : public TaskInf {
 public:
     Bullet* next_bullet;
     Bullet* draw_heads[6];
@@ -139,19 +139,19 @@ public:
     BulletHandles handles;
     IntrusiveList<Bullet> free,active;
     std::uint32_t age,item_counter,field_286d84,cancel_counter;
-    AnimationFile* file;
+    SprtGroupInf* file;
     std::uint32_t field_286d90,field_286d94,field_286d98;
     std::int32_t view_index;
     Context* context;
-    BulletController() noexcept;
+    BulletInf() noexcept;
     // Callback registration and retirement use the live indexed Session Context.
-    ~BulletController() override;
+    ~BulletInf() override;
     void enable() override;
     void disable() override;
     std::int32_t initialize(std::int32_t index);
     void reset_for_stage();
     void select_context(std::int32_t index);
-    AnimationFile* animation_file() const;
+    SprtGroupInf* animation_file() const;
     void set_vector_4c(float x, float y);
     void set_scalar_48(float value);
     std::int32_t count();
@@ -167,15 +167,15 @@ public:
     std::int32_t emit(const ShotParameters& parameters, std::shared_ptr<ShotMetadata> metadata,
                       int column, int row, float direction);
     std::int32_t cancel_all(std::int32_t mode);
-    std::int32_t cancel_near(const Vector3& center, float radius, std::int32_t mode);
-    std::int32_t cancel_in_rectangle(const Vector3& center, const Vector3& dimensions,
+    std::int32_t cancel_near(const FVector& center, float radius, std::int32_t mode);
+    std::int32_t cancel_in_rectangle(const FVector& center, const FVector& dimensions,
                                      float direction, std::int32_t mode, std::uint32_t effects);
-    std::int32_t cancel_near_limited(const Vector3& center, float radius,
+    std::int32_t cancel_near_limited(const FVector& center, float radius,
                                      std::int32_t mode, std::int32_t limit, std::uint32_t effects);
-    std::int32_t cancel_near_if(const Vector3& center, float radius,
-                                std::function<std::int32_t(Vector3&)> predicate);
+    std::int32_t cancel_near_if(const FVector& center, float radius,
+                                std::function<std::int32_t(FVector&)> predicate);
 };
-BulletController* bullet_controller(std::int32_t index);
+BulletInf* bullet_controller(std::int32_t index);
 #if defined(_M_IX86)
 static_assert(sizeof(Bullet)==0x528);
 // The 12,140-byte native command dispatcher reads these members directly.
@@ -213,11 +213,11 @@ static_assert(offsetof(Bullet,interpolation_474)==0x474);
 static_assert(offsetof(Bullet,timer_4a0)==0x4a0);
 static_assert(offsetof(Bullet,view_index)==0x51c);
 static_assert(offsetof(Bullet,context)==0x520);
-static_assert(sizeof(BulletController)==0x286da8);
-static_assert(offsetof(BulletController,vector_4c)==0x4c);
-static_assert(offsetof(BulletController,pool)==0x60);
-static_assert(offsetof(BulletController,handles)==0x284e08);
-static_assert(offsetof(BulletController,free)==0x286d4c);
-static_assert(offsetof(BulletController,context)==0x286da0);
+static_assert(sizeof(BulletInf)==0x286da8);
+static_assert(offsetof(BulletInf,vector_4c)==0x4c);
+static_assert(offsetof(BulletInf,pool)==0x60);
+static_assert(offsetof(BulletInf,handles)==0x284e08);
+static_assert(offsetof(BulletInf,free)==0x286d4c);
+static_assert(offsetof(BulletInf,context)==0x286da0);
 #endif
 }

@@ -22,7 +22,7 @@ void format_notice_image(char*, const char*, ...);
 std::int32_t NoticeInf::update() {
     // The original constructs this position at entry; no later read is
     // observed in the surviving state machine.
-    Vector3 image_position(image_x, 0.0f, 0.0f);
+    FVector image_position(image_x, 0.0f, 0.0f);
     switch (state) {
     case 0:
         state = 1;

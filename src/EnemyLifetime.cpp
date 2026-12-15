@@ -7,13 +7,13 @@
 using namespace th20;
 
 namespace th20 {
-void __fastcall set_enemy_state_flag_04_bit_9(Enemy* enemy);
+void __fastcall set_enemy_state_flag_04_bit_9(EnemyInf* enemy);
 
 } // namespace th20
 
 using namespace th20;
 
-void EnemyCtrlInf::forget(Enemy* enemy) {
+void EnemyCtrlInf::forget(EnemyInf* enemy) {
     if (field_120 == reinterpret_cast<std::uintptr_t>(&enemy->controller_link)) {
         field_120 = reinterpret_cast<std::uintptr_t>(enemy->controller_link.next_value());
     }

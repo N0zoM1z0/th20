@@ -15,7 +15,7 @@ void FrontInf::reset_transition() {
     front_flags.fields.field_11=1;
     timer_1a8=0;
 }
-AnimationFile* FrontInf::front_animation_file() { return front_file; }
+SprtGroupInf* FrontInf::front_animation_file() { return front_file; }
 
 } // namespace th20
 
@@ -24,7 +24,7 @@ using namespace th20;
 std::uint32_t EnemyCtrlInf::hud_disabled() { return data.field_84.value&1u; }
 
 namespace th20 {
-std::uint32_t GameController::flag16_value() { return game_flags.bits>>16&1u; }
+std::uint32_t GameInf::flag16_value() { return game_flags.bits>>16&1u; }
 } // namespace th20
 
 using namespace th20;
@@ -42,23 +42,23 @@ namespace th20 {
 std::int32_t EnemyHealth::initial_health_value() { return static_cast<std::int32_t>(field_04); }
 std::int32_t EnemyHealth::phase_health_value() { return static_cast<std::int32_t>(phase_health); }
 
-void __fastcall interrupt_animation_mode4(Animation* animation) { animation->interrupt(4); }
-void __fastcall restart_hud_animation(Animation* animation) {
+void __fastcall interrupt_animation_mode4(SprtInf* animation) { animation->interrupt(4); }
+void __fastcall restart_hud_animation(SprtInf* animation) {
     animation->activate_display(4);
 }
-void Animation::set_rotation_x(float angle) {
+void SprtInf::set_rotation_x(float angle) {
     base.vector_38.x=angle;
     base.flags.word_04|=2u;
 }
-void Animation::set_rotation_x_forward(float angle) { set_rotation_x(angle); }
-std::int32_t AnimationFile::apply_sprite_forward(Animation* animation,std::int32_t script) {
+void SprtInf::set_rotation_x_forward(float angle) { set_rotation_x(angle); }
+std::int32_t SprtGroupInf::apply_sprite_forward(SprtInf* animation,std::int32_t script) {
     return apply_sprite(animation,script);
 }
-void Animation::set_sprite_from_previous_file(std::int32_t script) {
+void SprtInf::set_sprite_from_previous_file(std::int32_t script) {
     if (static_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470())
         static_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470()->apply_sprite_forward(this,script);
 }
-std::int32_t Dialogue::update() {
+std::int32_t MsgInf::update() {
     if (execute_frame()) return 1;
     timer_04++;
     return 0;

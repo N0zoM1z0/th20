@@ -12,17 +12,17 @@ void __cdecl load_game_controller(void*) {
     current_game_controller->load();
 }
 
-GameController* create_game_controller(std::int32_t restart_mode) {
-    auto* controller = process_allocator->allocate_object<GameController>(
+GameInf* create_game_controller(std::int32_t restart_mode) {
+    auto* controller = process_allocator->allocate_object<GameInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\game.cpp:594 GameInf");
     window_state.present_sleep_profile = 0;
     process_graphics.get_device()->EvictManagedResources();
     current_game_controller = controller;
     controller->restart_mode = restart_mode;
     controller->game_flags.bits |= 4u;
-    TaskInfo* weapon = weapon_stone_info(0);
+    TaskInf* weapon = weapon_stone_info(0);
     weapon->disable();
-    TaskInfo* menu = stone_menu_info();
+    TaskInf* menu = stone_menu_info();
     menu->disable();
     process_graphics.start_background_task(load_game_controller, nullptr);
     return controller;

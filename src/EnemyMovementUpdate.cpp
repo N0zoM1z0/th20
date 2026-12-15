@@ -20,7 +20,7 @@ int EnemyState::update_movements() {
             movement.motion.set_parameter_24(parameters.y);
         }
         if (movement.position.duration_value()) {
-            Vector3 delta = movement.position.sample() - movement.motion.position_ref();
+            FVector delta = movement.position.sample() - movement.motion.position_ref();
             movement.motion.set_motion_vector(delta);
         } else {
             movement.motion.update_velocity();
@@ -42,9 +42,9 @@ int EnemyState::update_movements() {
             case 0: transition = direction == -1 ? 1 : 2; break;
             case 1: transition = direction == 0 ? 4 : 1; break;
             }
-            Animation* previous = animations[0].handle.resolve();
-            Vector3 position(0.0f, 0.0f, 0.0f);
-            AnimationFile* file = context->enemy_controller()->animation_file(field_20);
+            SprtInf* previous = animations[0].handle.resolve();
+            FVector position(0.0f, 0.0f, 0.0f);
+            SprtGroupInf* file = context->enemy_controller()->animation_file(field_20);
             if (previous) {
                 position = previous->position_ref();
                 animations[0].handle.retire();
@@ -54,7 +54,7 @@ int EnemyState::update_movements() {
             field_2c = direction;
         }
     }
-    Animation* current = animations[0].handle.resolve();
+    SprtInf* current = animations[0].handle.resolve();
     if (current) {
         vector_170.x = scalar_math::absolute(current->height());
         vector_170.y = scalar_math::absolute(current->width());

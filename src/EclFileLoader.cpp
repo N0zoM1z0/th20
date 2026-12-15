@@ -5,9 +5,9 @@
 
 namespace th20 {
 
-EclFileLoader::EclFileLoader() noexcept : player_index(0), context(nullptr) {}
+EclResourceInf::EclResourceInf() noexcept : player_index(0), context(nullptr) {}
 
-std::int32_t EclFileLoader::load(const char* path) {
+std::int32_t EclResourceInf::load(const char* path) {
     for (auto& name : context->enemy_controller()->loaded_names) {
         if (name == path) {
             ecl_diagnostic_hint(ecl_duplicate_file_format, path);

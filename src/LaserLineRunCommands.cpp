@@ -25,8 +25,8 @@ shared_ptr<EtamaArgInf>&& move<shared_ptr<EtamaArgInf>&>(shared_ptr<EtamaArgInf>
 namespace th20 {
 
 
-void __fastcall set_animation_flag_byte_01_zero(Animation*);
-void __fastcall set_animation_flag_byte_01_one(Animation*);
+void __fastcall set_animation_flag_byte_01_zero(SprtInf*);
+void __fastcall set_animation_flag_byte_01_one(SprtInf*);
 
 // Line's command interpreter occupies virtual slot +0x08. Its command
 // cursor is independent of the 24 live ExtendedCommand state records.

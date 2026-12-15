@@ -4,7 +4,7 @@
 // 2,768-byte COFF contribution: executable body, 3-byte alignment and ten
 // original 32-bit after-RET mode table pointers. The parent 3,159-byte quad
 // submit is also WHOLE STRICT EXACT; only the separate 5,993-byte
-// Animation Draw dispatcher remains NONEXACT. Keep independent coverage.
+// SprtInf Draw dispatcher remains NONEXACT. Keep independent coverage.
 #include "AnimationQuadSubmitOwner.hpp"
 #include "Animation.hpp"
 #include "Graphics.hpp"
@@ -13,7 +13,7 @@
 
 namespace th20 {
 // Original native 8-bit source lanes: the real 2-bit C++ bitfield protocols
-// are kept local rather than editing shared Animation.hpp and triggering
+// are kept local rather than editing shared SprtInf.hpp and triggering
 // unrelated protected compiler inputs. These overlays describe *reads*
 // of actual packed AnimationFlags bytes, not new persistent owner storage.
 struct NativeRenderByteA2 { std::uint8_t mode:2; std::uint8_t upper:6; };
@@ -27,7 +27,7 @@ static_assert(sizeof(NativeRenderByteA1)==1 && sizeof(NativeRenderByteA2)==1);
 #define D3D_SET_SAMPLER(state, value) (process_graphics.get_device()->SetSamplerState( \
     0, static_cast<D3DSAMPLERSTATETYPE>(state), value))
 
-void AnimationQuadSubmitOwner::bind_native_texture_state(Animation* animation) {
+void AnimationQuadSubmitOwner::bind_native_texture_state(SprtInf* animation) {
     // Real original owner offsets +6000E0C/+6000E12/13/14 are byte-sized
     // state caches; source macros re-evaluate actual pointer expressions.
     if (NATIVE_DRAW_CACHE(0x6000E0C) != animation->base.flags.bytes_00.flag_byte_01) {
@@ -96,7 +96,7 @@ void AnimationQuadSubmitOwner::bind_native_texture_state(Animation* animation) {
             break;
         }
     }
-    // Real sampler MAG/MIN (5/6) state cache uses Animation+0x4A0 bits2-3.
+    // Real sampler MAG/MIN (5/6) state cache uses SprtInf+0x4A0 bits2-3.
     if (NATIVE_DRAW_CACHE(0x6000E12) != animation->base.flags.bits_08.other_2_3) {
         flush_draws();
         NATIVE_DRAW_CACHE(0x6000E12) = animation->base.flags.bits_08.other_2_3;

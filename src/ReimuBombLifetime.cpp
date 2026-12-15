@@ -9,26 +9,26 @@ ReimuBombOrb::ReimuBombOrb()
 
 ReimuBombOrbs::ReimuBombOrbs() = default;
 
-ReimuBomb::ReimuBomb() = default;
+BombReimuAInf::BombReimuAInf() = default;
 
 void ReimuBombOrbs::retire_all() {
     for (std::int32_t index = 0; index < 24; ++index)
         entries[index].retire();
 }
 
-std::int32_t ReimuBomb::draw() { return 1; }
+std::int32_t BombReimuAInf::draw() { return 1; }
 
-std::int32_t ReimuBomb::finish() {
+std::int32_t BombReimuAInf::finish() {
     orbs.retire_all();
     cancel_animation_handle(handle_74);
-    process_allocator->release_object<Bomb>(this);
+    process_allocator->release_object<BombBaseInf>(this);
     return 0;
 }
 
-template ReimuBomb* DiagnosticAllocator::allocate_object<ReimuBomb>(const char*);
+template BombReimuAInf* DiagnosticAllocator::allocate_object<BombReimuAInf>(const char*);
 
-Bomb* __cdecl create_reimu_bomb(std::int32_t) {
-    return process_allocator->allocate_object<ReimuBomb>(
+BombBaseInf* __cdecl create_reimu_bomb(std::int32_t) {
+    return process_allocator->allocate_object<BombReimuAInf>(
         R"(D:\cygwin\home\zun\prog\th20\src\game\bomb_reimua.cpp:295 BombReimuAInf)");
 }
 

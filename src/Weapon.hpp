@@ -34,7 +34,7 @@ public:
     virtual int update_phase();
     virtual int end_phase();
     virtual int cancel_phase();
-    virtual const th20::Vector3* phase_position();
+    virtual const th20::FVector* phase_position();
     virtual int shot_script_index();
     virtual std::uint8_t phase_active();
     virtual bool unfocused_shooting();

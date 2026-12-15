@@ -4,7 +4,7 @@
 #include "NativeAnimationChildHandleLookup.hpp"
 namespace th20 {
 AnimationHandle NativeAnimationHandleLookupView::find_child_handle_44c830(int identifier,int ordinal) {
-    Animation* const child=find_child(identifier,ordinal);
+    SprtInf* const child=find_child(identifier,ordinal);
     if(child) return child->handle;
     AnimationHandle empty;
     empty = 0u;
@@ -12,7 +12,7 @@ AnimationHandle NativeAnimationHandleLookupView::find_child_handle_44c830(int id
 }
 AnimationHandle NativeAnimationHandleForwardView::find_child_handle_44c7b0(int identifier,int ordinal) {
     AnimationHandle empty;
-    Animation* child=resolve();
+    SprtInf* child=resolve();
     empty=0u;
     return child ? reinterpret_cast<NativeAnimationHandleLookupView*>(child)->find_child_handle_44c830(identifier,ordinal) : empty;
 }

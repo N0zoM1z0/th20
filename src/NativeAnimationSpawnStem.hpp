@@ -1,5 +1,5 @@
 #pragma once
-// Real original AnimationFile stem comparison ABI, with non-owning PMR string
+// Real original SprtGroupInf stem comparison ABI, with non-owning PMR string
 // view at the native 0x20 member offset. Content equals via native 77B
 // four-argument length-aware comparison; source spelling is provisional.
 #include <cstddef>

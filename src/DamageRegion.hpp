@@ -25,10 +25,10 @@ struct DamageRegionFlags {
 };
 // Opaque native owner, corroborated by allocation and dispatch consumers.
 struct Context;
-class PlayerShot;
-class DamageRegion {
+class ShotInf;
+class HitInf {
 public:
-    IntrusiveLink<DamageRegion> link;
+    IntrusiveLink<HitInf> link;
     DamageRegionFlags flags;
     float radius_a, radius_b, value_20;
     Angle angle;
@@ -44,23 +44,23 @@ public:
     std::int32_t value_b4, sides, value_bc;
     Context* context;
 
-    DamageRegion() noexcept;
-    PlayerShot* player_shot();
+    HitInf() noexcept;
+    ShotInf* player_shot();
     void update();
     // Retirement detaches before clearing the identifier and conditionally
     // releases heap storage through the actual Context controller.
     void retire();
     void select_context(std::int32_t index);
-    bool intersects(const Vector3* center,const Vector2* size,float direction,float radius);
-    Vector3& position();
+    bool intersects(const FVector* center,const Vector2* size,float direction,float radius);
+    FVector& position();
     Context* context_value();
     bool is_heap();
-    std::uint32_t configure_rectangle(const Vector3&,float,float,float,std::int32_t,std::int32_t);
-    std::uint32_t configure_circle(const Vector3&,float,float,std::int32_t,std::int32_t);
+    std::uint32_t configure_rectangle(const FVector&,float,float,float,std::int32_t,std::int32_t);
+    std::uint32_t configure_circle(const FVector&,float,float,std::int32_t,std::int32_t);
     void set_angle(float value);
     void set_dimensions(const Vector2& value);
     void set_damage(std::int32_t value);
-    void set_position(const Vector3&);
+    void set_position(const FVector&);
     void set_length(float value);
     void set_beam_angle(float value);
     std::int32_t damage_value() const;
@@ -76,11 +76,11 @@ public:
 };
 
 static_assert(sizeof(DamageRegionFlags) == 4);
-static_assert(sizeof(void*) != 4 || sizeof(DamageRegion) == 196);
-static_assert(sizeof(void*) != 4 || offsetof(DamageRegion, flags) == 0x14);
-static_assert(sizeof(void*) != 4 || offsetof(DamageRegion, motion) == 0x34);
-static_assert(sizeof(void*) != 4 || offsetof(DamageRegion, timer) == 0x7c);
-static_assert(sizeof(void*) != 4 || offsetof(DamageRegion, identifier) == 0x8c);
-static_assert(sizeof(void*) != 4 || offsetof(DamageRegion, context) == 0xc0);
+static_assert(sizeof(void*) != 4 || sizeof(HitInf) == 196);
+static_assert(sizeof(void*) != 4 || offsetof(HitInf, flags) == 0x14);
+static_assert(sizeof(void*) != 4 || offsetof(HitInf, motion) == 0x34);
+static_assert(sizeof(void*) != 4 || offsetof(HitInf, timer) == 0x7c);
+static_assert(sizeof(void*) != 4 || offsetof(HitInf, identifier) == 0x8c);
+static_assert(sizeof(void*) != 4 || offsetof(HitInf, context) == 0xc0);
 
 } // namespace th20

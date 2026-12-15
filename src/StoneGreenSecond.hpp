@@ -9,7 +9,7 @@ class StoneGreenReimu2Inf : public th20::Weapon {
 public:
     th20::AnimationHandle phase_animation;
     th20::Timer phase_timer, secondary_timer;
-    th20::Vector3 center;
+    th20::FVector center;
     float radius = 0.0f;
     th20::FloatInterpolation radius_curve;
 
@@ -26,7 +26,7 @@ public:
     int update_phase() override;
     int end_phase() override;
     int cancel_phase() override;
-    const th20::Vector3* phase_position() override;
+    const th20::FVector* phase_position() override;
     std::uint8_t passive_active() override;
 };
 
@@ -36,7 +36,7 @@ public:
     th20::Timer phase_timer, secondary_timer;
     float radius = 0.0f;
     th20::FloatInterpolation radius_curve;
-    th20::Vector3 center;
+    th20::FVector center;
 
     StoneGreenMarisa2Inf() = default;
     void reset() override;
@@ -51,7 +51,7 @@ public:
     int update_phase() override;
     int end_phase() override;
     int cancel_phase() override;
-    const th20::Vector3* phase_position() override;
+    const th20::FVector* phase_position() override;
     std::uint8_t passive_active() override;
 };
 

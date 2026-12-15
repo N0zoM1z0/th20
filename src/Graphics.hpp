@@ -8,7 +8,7 @@
 #include "Worker.hpp"
 #include <type_traits>
 namespace th20 {
-class AnimationFile;
+class SprtGroupInf;
 struct GraphicsFlags {
     // Set when the HAL device was created with hardware vertex processing.
     std::uint32_t hardware_vertex_processing:1;
@@ -53,13 +53,13 @@ struct Graphics : NativeGraphicsModeAction {
     graphics_api::Resource* overlay_target;
     graphics_api::Resource* back_buffer;
     std::uint32_t field_1a8;
-    Animation* surface_sprite_0;
-    Animation* surface_sprite_1;
-    Animation* surface_sprite_2;
-    Animation* surface_sprite_3;
-    Animation* surface_sprite_4;
+    SprtInf* surface_sprite_0;
+    SprtInf* surface_sprite_1;
+    SprtInf* surface_sprite_2;
+    SprtInf* surface_sprite_3;
+    SprtInf* surface_sprite_4;
     std::uint32_t field_1c0;
-    // Particle effect spawned with the title transition; GameController
+    // Particle effect spawned with the title transition; GameInf
     // start cancels it.
     AnimationHandle title_transition_effect;
     Configuration configuration;
@@ -78,7 +78,7 @@ struct Graphics : NativeGraphicsModeAction {
     std::uint32_t field_b30, disable_vsync, graphics_ready, render_counter;
     // text.anm, loaded by LoadingInf; it also supplies the two offscreen
     // render-target textures and the surface sprites.
-    AnimationFile* text_anm;
+    SprtGroupInf* text_anm;
     std::uint32_t field_b44;
     GraphicsFlags flags;
     std::uint32_t startup_seed, field_b50;
@@ -93,7 +93,7 @@ struct Graphics : NativeGraphicsModeAction {
     std::uint32_t fog_enable_state;
     std::uint32_t field_dbc, version_data_size;
     void* dynamic_buffer;
-    TaskInfo* startup_scene;
+    TaskInf* startup_scene;
     std::uint32_t field_dcc, field_dd0, field_dd4;
     // Seconds the last frame runner spent between its start and end.
     double update_duration;
@@ -103,7 +103,7 @@ struct Graphics : NativeGraphicsModeAction {
     AnimationHandle create_grid_strip(std::int32_t rows,std::int32_t script);
     AnimationHandle create_surface_strip(std::int32_t rows,std::int32_t script);
     std::int32_t uses_preloaded_music() const;
-    AnimationFile* text_anm_file();
+    SprtGroupInf* text_anm_file();
     std::int32_t play_front_dialogue_voice_4d9b50(std::int32_t selector,
                                                    std::int32_t voice_id);
     graphics_api::Device* get_device();

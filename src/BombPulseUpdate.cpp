@@ -11,8 +11,8 @@ namespace th20 {
 extern const float native_one, native_half, native_pi, native_zero_56e0e8;
 extern const float native_stage_offset_1200;
 
-std::int32_t NativeBombPulse::update() {
-    Animation* animation = pulse_handle.resolve();
+std::int32_t BombMarisaAInf::update() {
+    SprtInf* animation = pulse_handle.resolve();
     auto* owner = reinterpret_cast<NativeBombPlayerView*>(player(0));
     owner->set_invulnerability_479060(40);
     std::int32_t duration = 300;
@@ -36,7 +36,7 @@ std::int32_t NativeBombPulse::update() {
         target->set_field_20ec(native_half);
         spawn_position = player(0)->position_ref();
         if (age.every(3)) {
-            Vector3 center;
+            FVector center;
             center.z = 0.0f;
             polar(center, static_cast<float>(spawn_heading), 208.0f);
             center += spawn_position;
@@ -59,10 +59,10 @@ std::int32_t NativeBombPulse::update() {
         }
     }
 
-    Vector3 center, dimensions;
+    FVector center, dimensions;
     std::int32_t ordinal = 0;
     std::int32_t child_script = 0x39;
-    Animation* child;
+    SprtInf* child;
     while ((child = pulse_handle.find_child(child_script, ordinal)) != nullptr) {
         dimensions.x = animation->scale_x_value() * 48.0f;
         dimensions.y = animation->scale_y_value() * 160.0f;

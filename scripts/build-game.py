@@ -198,7 +198,7 @@ def main() -> int:
                              "(a moved layout for position-independence checks)")
     args = parser.parse_args()
     product = OUT / "reordered" if args.reverse else OUT
-    units = tomllib.loads((ROOT / "config/match-units.toml").read_text())["units"]
+    units = load(ROOT / "scripts/project.py", "project").load_toml(ROOT / "config/match-units.toml")["units"]
     objects: dict[str, Path] = {}
     first_unit: dict[str, str] = {}
     for name, unit in units.items():

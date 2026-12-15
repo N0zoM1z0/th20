@@ -1,4 +1,4 @@
-// Immutable original 96-byte Animation sprite quad corner anchor table.
+// Immutable original 96-byte SprtInf sprite quad corner anchor table.
 // Two 0x30-byte axes, each with three 16-byte (four-float) mode records.
 // This is original game .rdata, not executable .text credit.
 #include "AnimationCornerProjectionOwner.hpp"

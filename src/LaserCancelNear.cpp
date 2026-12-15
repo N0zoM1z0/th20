@@ -2,7 +2,7 @@
 
 namespace th20 {
 
-std::int32_t LaserController::cancel_near(const Vector3& center, float radius,
+std::int32_t LaserInf::cancel_near(const FVector& center, float radius,
                                           std::int32_t mode, std::int32_t argument) {
     std::int32_t cancelled=0;
     cancel_position=center;

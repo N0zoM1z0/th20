@@ -33,14 +33,14 @@ void StoneBaseInf::set_stone_id(std::int32_t value) { stone_id = value; }
 
 namespace th20 {
 
-void WeaponStoneInfo::configure_from_record(std::int32_t kind) {
+void WeaponStoneInf::configure_from_record(std::int32_t kind) {
     configure_main_weapon(kind, player_record(0)->field_1c_value());
     configure_unfocused_weapon(kind, player_record(0)->field_24_value());
     configure_focused_weapon(kind, player_record(0)->field_20_value());
     configure_passive_weapon(kind, player_record(0)->field_28_value());
 }
 
-void WeaponStoneInfo::configure_main_weapon(std::int32_t character, std::int32_t choice) {
+void WeaponStoneInf::configure_main_weapon(std::int32_t character, std::int32_t choice) {
     process_allocator->release_object(weapon_28);
     weapon_28 = nullptr;
     player_record(0)->set_field_0c(choice);
@@ -49,7 +49,7 @@ void WeaponStoneInfo::configure_main_weapon(std::int32_t character, std::int32_t
     weapon_28->set_stone_id(choice);
 }
 
-void WeaponStoneInfo::configure_unfocused_weapon(std::int32_t character, std::int32_t choice) {
+void WeaponStoneInf::configure_unfocused_weapon(std::int32_t character, std::int32_t choice) {
     process_allocator->release_object(weapon_30);
     weapon_30 = nullptr;
     player_record(0)->set_field_2e(0);
@@ -63,7 +63,7 @@ void WeaponStoneInfo::configure_unfocused_weapon(std::int32_t character, std::in
     weapon_30->set_stone_id(choice);
 }
 
-void WeaponStoneInfo::configure_focused_weapon(std::int32_t character, std::int32_t choice) {
+void WeaponStoneInf::configure_focused_weapon(std::int32_t character, std::int32_t choice) {
     process_allocator->release_object(weapon_2c);
     weapon_2c = nullptr;
     player_record(0)->set_field_2d(0);
@@ -77,7 +77,7 @@ void WeaponStoneInfo::configure_focused_weapon(std::int32_t character, std::int3
     weapon_2c->set_stone_id(choice);
 }
 
-void WeaponStoneInfo::configure_passive_weapon(std::int32_t character, std::int32_t choice) {
+void WeaponStoneInf::configure_passive_weapon(std::int32_t character, std::int32_t choice) {
     process_allocator->release_object(weapon_34);
     weapon_34 = nullptr;
     player_record(0)->set_field_2f(0);

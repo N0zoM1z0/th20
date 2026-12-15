@@ -1,14 +1,14 @@
 #include "PlayerStorage.hpp"
 #include "DiagnosticAllocator.hpp"
 namespace th20 {
-extern template PlayerShot* DiagnosticAllocator::allocate_object<PlayerShot>(const char*);
+extern template ShotInf* DiagnosticAllocator::allocate_object<ShotInf>(const char*);
 void PlayerShotController::advance_identifier() {
     auto identifier = (field_12460 + 1u) & 0xffffu;
     identifier &= 0xffffu;
     if (!identifier) identifier = 1;
     field_12460 = (static_cast<std::uint32_t>(player_index) << 16) | identifier;
 }
-PlayerShot* PlayerShotController::acquire() {
+ShotInf* PlayerShotController::acquire() {
     auto* link = free.front();
     if (link) {
         link->detach();
@@ -20,7 +20,7 @@ PlayerShot* PlayerShotController::acquire() {
         return link->node_value();
     }
     {
-        auto* shot = process_allocator->allocate_object<PlayerShot>(
+        auto* shot = process_allocator->allocate_object<ShotInf>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\plyshot.cpp:184 ShotInf");
         auto& link = shot->link;
         link.initialize(shot);

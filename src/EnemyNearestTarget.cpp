@@ -2,8 +2,8 @@
 #include "CollisionGeometry.hpp"
 using namespace th20;
 
-EnemyHandle EnemyCtrlInf::nearest_target(const Vector3& position,float radius) {
-    Enemy* nearest=nullptr;
+EnemyHandle EnemyCtrlInf::nearest_target(const FVector& position,float radius) {
+    EnemyInf* nearest=nullptr;
     radius*=radius;
     {
         auto& list=enemies;

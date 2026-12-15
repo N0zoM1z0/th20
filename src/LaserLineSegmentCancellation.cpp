@@ -7,9 +7,9 @@ extern const float native_screen_top_16_56cd90;
 extern const float native_screen_half_2_56c8d0;
 
 std::int32_t LaserLineInf::cancel_segments(std::uint8_t* mask, std::int32_t count) {
-    const Vector3 original_position = position;
+    const FVector original_position = position;
     std::int32_t cursor = 0;
-    Vector3 step;
+    FVector step;
     polar(step, angle, native_screen_top_16_56cd90 / native_screen_half_2_56c8d0);
     step.z = 0.0f;
     step += step;

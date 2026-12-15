@@ -7,19 +7,19 @@ namespace th20 {
 
 // Both settings are written from the configuration at 0x004E0FC0.
 
-TrackFormat* WaveReader::get_format() const {
+TrackFormat* CWaveFile::get_format() const {
     return format;
 }
 
-DWORD WaveReader::saved_position() const {
+DWORD CWaveFile::saved_position() const {
     return paused_offset;
 }
 
-DWORD WaveReader::file_position() {
+DWORD CWaveFile::file_position() {
     return SetFilePointer(file, 0, nullptr, FILE_CURRENT);
 }
 
-HRESULT WaveReader::reopen(TrackFormat* track, DWORD offset) {
+HRESULT CWaveFile::reopen(TrackFormat* track, DWORD offset) {
     if (memory_mode)
         return E_FAIL;
     if (file == INVALID_HANDLE_VALUE)
@@ -34,7 +34,7 @@ HRESULT WaveReader::reopen(TrackFormat* track, DWORD offset) {
     return S_OK;
 }
 
-WaveReader* CSound::get_wave() const {
+CWaveFile* CSound::get_wave() const {
     return wave;
 }
 

@@ -23,7 +23,7 @@ FrontInf* create_front_controller() {
     return owner;
 failed:
     if (owner) {
-        process_allocator->release_object<TaskInfo>(owner);
+        process_allocator->release_object<TaskInf>(owner);
         owner = nullptr;
     }
     return nullptr;
@@ -32,7 +32,7 @@ failed:
 std::int32_t FrontInf::initialize() {
     while (native_front_animation_ready_5c4a18 == 0)
         Sleep(10);
-    AnimationFile* loaded_file = static_cast<NativeRendererAnmFindOrLoadView*>(
+    SprtGroupInf* loaded_file = static_cast<NativeRendererAnmFindOrLoadView*>(
         current_animation_pool)->find_or_load_file_44eb30(5, "fronttr.anm");
     front_file = loaded_file;
     if (!loaded_file) {

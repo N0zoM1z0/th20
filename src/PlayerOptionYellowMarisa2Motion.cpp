@@ -14,7 +14,7 @@ void PlayerOption::update_yellow_marisa2_motion() {
         offset_direction=offsets[0].to_vector2();
     else
         offset_direction=offsets[1].to_vector2();
-    Vector3 orbit;
+    FVector orbit;
     orbit.y=std::sin(static_cast<float>(direction_d4))*25.0f;
     orbit.x=std::sin(static_cast<float>(direction_d4*2.0f))*8.0f;
     orbit*=offset_direction;

@@ -16,8 +16,8 @@ std::uint32_t stone_effect_color[] = {0xffff4040, 0xff4040ff, 0xfff0f040, 0xff40
 
 using namespace th20;
 
-const Vector3& EnemyID::position() {
-    static constexpr Vector3 absent_enemy_position = Vector3::zero();
+const FVector& EnemyID::position() {
+    static constexpr FVector absent_enemy_position = FVector::zero();
     return resolve() ? resolve()->position_ref() : absent_enemy_position;
 }
 

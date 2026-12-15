@@ -32,7 +32,7 @@ int EnemyState::advance_scripts() {
     if (update_movements()) return -1;
     auto* owner = entity;
     float step = timer_a8.step();
-    if (owner->EclManager::tick(step)) return -1;
+    if (owner->SptInf::tick(step)) return -1;
     if (update_callback && (this->*update_callback)()) return -1;
     return 0;
 }

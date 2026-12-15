@@ -1,5 +1,5 @@
-// Original 636-byte Animation VM opcode-to-dispatch map from TH20 1.00a.
-// Entry zero is the signed opcode -1 sentinel; Animation::update indexes it
+// Original 636-byte SprtInf VM opcode-to-dispatch map from TH20 1.00a.
+// Entry zero is the signed opcode -1 sentinel; SprtInf::update indexes it
 // with its already range-checked opcode+1 cursor. This is native .rdata, not
 // executable-code credit or a compiler-generated switch table.
 #include <cstdint>

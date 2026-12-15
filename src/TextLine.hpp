@@ -21,7 +21,7 @@ namespace th20 {
 // REF-022: native ASCII queue records have a 0x140-byte stride.
 struct TextLine {
     char text[256];
-    Vector3 position;
+    FVector position;
     std::uint32_t color;
     std::uint32_t blend;
     float scale_x;
@@ -56,16 +56,16 @@ static_assert(offsetof(TextLine, align_x) == 0x138);
 static_assert(offsetof(TextLine, align_y) == 0x13C);
 static_assert(std::is_trivially_copyable_v<TextLine>);
 
-class AnimationFile;
-class TextJob;
+class SprtGroupInf;
+class JapaneseStrInf;
 
 // The text queue and resource receiver at process slot 0x005c0698.
 // The three Animations are separate members in the native constructor.
-class AsciiInf : public TaskInfo {
+class AsciiInf : public TaskInf {
 public:
-    Animation animation_10;
-    Animation animation_5f4;
-    Animation animation_bd8;
+    SprtInf animation_10;
+    SprtInf animation_5f4;
+    SprtInf animation_bd8;
     std::array<TextLine, 320> lines;
     std::int32_t line_count;
     union { std::uint32_t color; AnimationColorChannels color_channels; };
@@ -86,18 +86,18 @@ public:
     std::uint32_t blend;
     IntPoint texture_size;
     Angle rotation;
-    IntrusiveList<TextJob> jobs;
+    IntrusiveList<JapaneseStrInf> jobs;
     Worker worker;
     std::list<std::function<void()>> pending_tasks;
     std::int32_t font_width;
     std::int32_t field_1a240;
-    AnimationFile* animation_file;
+    SprtGroupInf* animation_file;
     AnimationHandle animation_handle;
     AnimationHandle loading_handle;
-    FunctionChainNode* draw_node_1a250;
-    FunctionChainNode* draw_node_1a254;
-    FunctionChainNode* draw_node_1a258;
-    FunctionChainNode* draw_node_1a25c;
+    funcChainInf* draw_node_1a250;
+    funcChainInf* draw_node_1a254;
+    funcChainInf* draw_node_1a258;
+    funcChainInf* draw_node_1a25c;
     char text_buffer[256];
 
     AsciiInf() noexcept;
@@ -111,13 +111,13 @@ public:
     std::int32_t draw_transition_layer();
     std::int32_t draw_text_layer(std::int32_t layer);
     std::int32_t draw_text_jobs(std::int32_t layer);
-    void prepare_text_job(const Vector3& position, TextJob* job);
+    void prepare_text_job(const FVector& position, JapaneseStrInf* job);
     IntPoint reserve_text_atlas(std::int32_t width, std::int32_t height);
     void draw_text_line(TextLine* line);
     void create_transition_animation(float width, float height);
     void clear_loading_animation();
-    AnimationFile* current_animation_file();
-    AnimationFile* text_animation_file();
+    SprtGroupInf* current_animation_file();
+    SprtGroupInf* text_animation_file();
     void set_font(std::int32_t value);
     void set_layer(std::int32_t value);
     void set_alpha(std::uint8_t value);
@@ -137,22 +137,22 @@ public:
     // Restores the default color, scale, font, alignment and blend.
     void reset_style();
     char* next_text_buffer();
-    void enqueue_text(const Vector3& position);
-    void enqueue_shadow(const Vector3& position, std::int32_t shadow_font);
-    void render_character(const Vector3& position, std::uint8_t value);
-    void render_score(const Vector3& position, std::int64_t score, std::int32_t continues);
+    void enqueue_text(const FVector& position);
+    void enqueue_shadow(const FVector& position, std::int32_t shadow_font);
+    void render_character(const FVector& position, std::uint8_t value);
+    void render_score(const FVector& position, std::int64_t score, std::int32_t continues);
     // The native charconv path preserves a signed decimal value.
-    void render_number(const Vector3& position, std::int32_t value);
-    void render_number(const Vector3& position, float value, std::string_view suffix, int precision);
-    void render_number(const Vector3& position, std::int32_t value, std::string_view suffix);
-    void render_number(const Vector3& position, std::string_view prefix, std::int32_t value);
-    void render_number(const Vector3& position, std::string_view prefix, std::int32_t value, std::string_view suffix);
-    void render_number(const Vector3& position, std::int32_t value,
+    void render_number(const FVector& position, std::int32_t value);
+    void render_number(const FVector& position, float value, std::string_view suffix, int precision);
+    void render_number(const FVector& position, std::int32_t value, std::string_view suffix);
+    void render_number(const FVector& position, std::string_view prefix, std::int32_t value);
+    void render_number(const FVector& position, std::string_view prefix, std::int32_t value, std::string_view suffix);
+    void render_number(const FVector& position, std::int32_t value,
                        std::int32_t width, char pad);
-    void render_text(const Vector3& position, std::string_view text);
-    void __cdecl render_format(const Vector3& position, const char* format, ...);
+    void render_text(const FVector& position, std::string_view text);
+    void __cdecl render_format(const FVector& position, const char* format, ...);
     // Formats Shift-JIS text and draws it through a cached JapaneseStrInf (0x0046C210).
-    void __cdecl render_japanese_format(const Vector3& position, std::string_view format, ...);
+    void __cdecl render_japanese_format(const FVector& position, std::string_view format, ...);
 };
 
 extern AsciiInf* current_ascii;

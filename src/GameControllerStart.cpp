@@ -26,19 +26,19 @@ namespace th20 {
 
 extern void* native_scene_task_5c60fc;
 extern void* native_scene_task_5c06a0;
-TaskInfo* front_task();
-TaskInfo* pause_task_4bd590();
+TaskInf* front_task();
+TaskInf* pause_task_4bd590();
 
-std::int32_t GameController::initialize_first_frame() {
+std::int32_t GameInf::initialize_first_frame() {
     game_flags.bits |= 0x4000000u;
     if (game_flags.bits >> 3 & 1u) {
         process_graphics.bail_out_4d9e30();
         process_graphics.request_scene(3);
         return 1;
     }
-    reinterpret_cast<TaskInfo*>(process_stage_resource)->enable();
+    reinterpret_cast<TaskInf*>(process_stage_resource)->enable();
     if (native_scene_task_5c06a0) {
-        static_cast<StageResourceOwner*>(native_scene_task_5c06a0)->begin_fade_out();
+        static_cast<BackGroundInf*>(native_scene_task_5c06a0)->begin_fade_out();
         process_stage_resource->begin_fade_in();
         game_flags.bits |= 0x1000u;
         current_front->clear_stage_handle();
@@ -54,7 +54,7 @@ std::int32_t GameController::initialize_first_frame() {
             player_table().set_field_1f0(0);
         }
         if (native_scene_task_5c60fc)
-            static_cast<TaskInfo*>(native_scene_task_5c60fc)->enable();
+            static_cast<TaskInf*>(native_scene_task_5c60fc)->enable();
         EnemySpawn spawn;
         {
             const char* entry_name="main";
@@ -65,13 +65,13 @@ std::int32_t GameController::initialize_first_frame() {
         for (std::int32_t index=0; index<1; ++index) {
             hit_controller(0)->enable();
             player(0)->enable();
-            static_cast<TaskInfo*>(bullet_controller(0))->enable();
+            static_cast<TaskInf*>(bullet_controller(0))->enable();
             enemy_controller(0)->enable();
             item_controller(0)->enable();
             laser_controller(0)->enable();
             bomb_controller(0)->enable();
             item_reward_popup_queue(0)->enable();
-            static_cast<TaskInfo*>(card(0))->enable();
+            static_cast<TaskInf*>(card(0))->enable();
             particle_effect_info_for_session_437520(0)->enable();
         }
         if (!session.field_70_is_two() && !(session.flags.bits >> 5 & 1u))
@@ -87,7 +87,7 @@ std::int32_t GameController::initialize_first_frame() {
     return 0;
 }
 
-std::int32_t GameController::prepare_stage_frame() {
+std::int32_t GameInf::prepare_stage_frame() {
     if (game_flags.bits >> 12 & 1u) {
         game_flags.bits &= ~0x1000u;
         bullet_controller(0)->reset_for_stage();
@@ -95,20 +95,20 @@ std::int32_t GameController::prepare_stage_frame() {
         item_controller(0)->initialize_pool();
         enemy_controller(0)->retire_for_transition();
         laser_controller(0)->destroy_lasers();
-        static_cast<TaskInfo*>(native_scene_task_5c60fc)->enable();
+        static_cast<TaskInf*>(native_scene_task_5c60fc)->enable();
         EnemySpawn spawn;
         enemy_controller(0)->create("main",spawn,nullptr);
         front_task()->enable();
         pause_task_4bd590()->enable();
         player(0)->enable();
-        static_cast<TaskInfo*>(bullet_controller(0))->enable();
+        static_cast<TaskInf*>(bullet_controller(0))->enable();
         enemy_controller(0)->enable();
         item_controller(0)->enable();
         laser_controller(0)->enable();
         particle_effect_info_for_session_437520(0)->enable();
         bomb_controller(0)->enable();
         item_reward_popup_queue(0)->enable();
-        static_cast<TaskInfo*>(card(0))->enable();
+        static_cast<TaskInf*>(card(0))->enable();
         weapon_stone_info(0)->enable();
         stone_menu_info()->enable();
         process_graphics.stop_background_music();
@@ -119,12 +119,12 @@ std::int32_t GameController::prepare_stage_frame() {
     return 0;
 }
 
-void StageResourceOwner::begin_fade_out() {
+void BackGroundInf::begin_fade_out() {
     screen_effect_priority(2,30,0,0,0,10);
     fade_timer=30;
     state_flags.hide_on_fade = 1;
 }
-void StageResourceOwner::begin_fade_in() {
+void BackGroundInf::begin_fade_in() {
     fade_timer=60;
     state_flags.fading = 1;
 }
@@ -135,9 +135,9 @@ void AsciiInf::clear_loading_animation() {
     cancel_animation_handle(loading_handle);
     loading_handle=0;
 }
-TaskInfo* front_task() { return current_front; }
-TaskInfo* pause_task_4bd590() {
-    return static_cast<TaskInfo*>(current_pause);
+TaskInf* front_task() { return current_front; }
+TaskInf* pause_task_4bd590() {
+    return static_cast<TaskInf*>(current_pause);
 }
 
 } // namespace th20

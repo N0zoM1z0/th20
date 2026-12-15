@@ -14,7 +14,7 @@ extern const float native_pi, native_negative_pi, native_two;
 extern const float native_mesh_frame_x_56fa28;
 extern const float native_viewport_near_56f280, native_eight_56d7bc;
 
-std::int32_t ReimuBomb::update() {
+std::int32_t BombReimuAInf::update() {
     reinterpret_cast<NativeBombPlayerView*>(player(0))->set_invulnerability_479060(40);
     auto* group = &orbs;
     ReimuBombOrb* orb;

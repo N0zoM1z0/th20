@@ -1,10 +1,10 @@
 // Whole native 140B ribbon group update Boss at original 0x0045E770.
 // Distinct 3x0x3C0 polygon segment array and Timer +0xB4C, genuine
-// AnimationCallback base and original E8 edge to the 538B segment updater.
+// SprtFuncBaseInf base and original E8 edge to the 538B segment updater.
 #include "NativeRibbonPolygonGroup.hpp"
 #include "Animation.hpp"
 namespace th20 {
-std::int32_t NativeRibbonGroup::update() {
+std::int32_t EffectLineSparkInf::update() {
     if (timer_b4c.changed()) {
         auto* const segment_array = &segments_08;
         auto* current = segment_array->_Unchecked_begin();

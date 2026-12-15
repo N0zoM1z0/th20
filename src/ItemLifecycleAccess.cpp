@@ -8,12 +8,12 @@ EffectAnimationHandle::EffectAnimationHandle() noexcept {}
 bool EffectAnimationHandle::matches_value(std::uint32_t input) { return handle.value == input; }
 bool EffectAnimationHandle::missing() { return handle.resolve() == nullptr; }
 StoneMenuInfo* stone_menu_info() {return process_stone_menu;}
-EffectInfo* Context::effect_info() {return object_20;}
+EffectInf* Context::effect_info() {return object_20;}
 } // namespace th20
 
 using namespace th20;
 
-AnimationFile* EffectInf::animation_file(std::int32_t index) {
+SprtGroupInf* EffectInf::animation_file(std::int32_t index) {
     auto& loaded=files;
     return loaded[index];
 }
@@ -54,15 +54,15 @@ std::int32_t PlayerRecord::starting_configuration(std::int32_t index) {
 }
 std::int32_t PlayerRecord::field_0c_value() {return field_0c;}
 std::int32_t PlayerRecord::field_18_value() {return field_18;}
-void Animation::set_position(const Vector3& value) {vector_5bc=value;}
-void Animation::stop() {
+void SprtInf::set_position(const FVector& value) {vector_5bc=value;}
+void SprtInf::stop() {
     base.field_28=-1;
     base.flags.bits_02.bit_10=0;
 }
 
 } // namespace th20
 
-void StoneMenuInf::enable() { TaskInfo::enable(); }
-th20::AnimationFile* StoneMenuInf::animation_file() { return file; }
+void StoneMenuInf::enable() { TaskInf::enable(); }
+th20::SprtGroupInf* StoneMenuInf::animation_file() { return file; }
 bool StoneMenuInf::visible_nonzero() { return visible != 0; }
 bool StoneMenuInf::visible_is_3() { return visible == 3; }

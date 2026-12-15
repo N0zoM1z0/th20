@@ -7,7 +7,7 @@
 namespace th20 {
 struct NativeCardCaptureRefreshView { void refresh_487bb0(); };
 
-std::int32_t Bomb::start(std::int32_t index) {
+std::int32_t BombBaseInf::start(std::int32_t index) {
     select_context(index);
     age = 0;
     handle_ac = 0u;

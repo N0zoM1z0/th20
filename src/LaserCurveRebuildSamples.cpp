@@ -4,7 +4,7 @@
 
 namespace th20 {
 
-extern const Vector3 native_curve_zero_velocity_571068;
+extern const FVector native_curve_zero_velocity_571068;
 
 std::int32_t LaserCurveInf::slot_18() {
     if (((flags >> 5) & 1u) != 0)
@@ -57,7 +57,7 @@ retry_commands:
             goto retry_commands;
     }
 
-    LaserCurvePathPoint* points = point_data;
+    LaserCurveVtxInf* points = point_data;
     if (field_1324 == 0) {
         if (((flags >> 4) & 1u) == 0) {
             std::int32_t step = 0;
@@ -88,7 +88,7 @@ retry_commands:
     points = point_data;
     if (timer_6ac.at_most(0) && ((active_command_words.low >> 8) & 1u) == 0) {
         for (std::int32_t index = 0; index < static_cast<std::int32_t>(parameters.count); ++index) {
-            Vector3 offset;
+            FVector offset;
             polar(offset, angle, field_74);
             offset += position;
             if (bullet_position_outside_screen(points->position, speed, speed) == 0)

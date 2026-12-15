@@ -4,15 +4,15 @@
 
 namespace th20 {
 
-Card* create_card(std::int32_t index) {
-    auto* owner = process_allocator->allocate_object<Card>(
+CardInf* create_card(std::int32_t index) {
+    auto* owner = process_allocator->allocate_object<CardInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\card.cpp:641 CardInf");
     if (!owner) return nullptr;
     if (owner->initialize(index)) goto failed;
     return owner;
 failed:
     if (owner) {
-        process_allocator->release_object<TaskInfo>(owner);
+        process_allocator->release_object<TaskInf>(owner);
         owner = nullptr;
     }
     return nullptr;

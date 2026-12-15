@@ -7,10 +7,10 @@
 namespace th20 {
 
 std::int32_t LaserCurveInf::check_player_collision(std::int32_t mode) {
-    LaserRuntimeState* record = runtime_state_6d8;
+    LaserHitDataInf* record = runtime_state_6d8;
     struct RecordSelection {
         std::int32_t index;
-        const LaserRuntimeState* grazed_record;
+        const LaserHitDataInf* grazed_record;
         std::int32_t collision;
     } selection;
     selection.grazed_record = record;
@@ -18,9 +18,9 @@ std::int32_t LaserCurveInf::check_player_collision(std::int32_t mode) {
         build_hit_records(nullptr);
     if (field_6e0 == 0)
         return 0;
-    Vector3 center;
-    Vector3 player_position;
-    Vector3 selected_player_position;
+    FVector center;
+    FVector player_position;
+    FVector selected_player_position;
     std::int32_t found_graze = 0;
     for (selection.index = 0; selection.index < static_cast<std::int32_t>(field_6e0); ++selection.index) {
         center = record->vector_00;
@@ -29,7 +29,7 @@ std::int32_t LaserCurveInf::check_player_collision(std::int32_t mode) {
         if (selection.collision == 2)
             player_position = context->player()->position_ref();
         if (selection.collision == 1) {
-            Vector3 size(32.0f, 32.0f, 0.0f);
+            FVector size(32.0f, 32.0f, 0.0f);
             cancel_rectangle(context->player()->position_ref(), size, 0.0f, 0, 1);
         } else if (selection.collision == 2 && found_graze == 0) {
             found_graze = 1;
@@ -41,7 +41,7 @@ std::int32_t LaserCurveInf::check_player_collision(std::int32_t mode) {
         ++record;
     }
     if (found_graze != 0 && timer_38 % 8 == 0) {
-        Vector3 nearest;
+        FVector nearest;
         geometry::nearest_width_segment(selection.grazed_record->vector_00,
             selection.grazed_record->vector_18.x, selection.grazed_record->field_24,
             selected_player_position, nearest);

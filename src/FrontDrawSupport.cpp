@@ -59,7 +59,7 @@ void AsciiInf::reset_style() {
 char* AsciiInf::next_text_buffer() {
     return line_count>=320 ? text_buffer : lines[line_count].text;
 }
-void __cdecl AsciiInf::render_format(const Vector3& position,const char* format,...) {
+void __cdecl AsciiInf::render_format(const FVector& position,const char* format,...) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(18));
     char* buffer=next_text_buffer();
     va_list arguments;
@@ -68,20 +68,20 @@ void __cdecl AsciiInf::render_format(const Vector3& position,const char* format,
     enqueue_text(position);
     va_end(arguments);
 }
-void AsciiInf::render_number(const Vector3& position,std::int32_t value) {
+void AsciiInf::render_number(const FVector& position,std::int32_t value) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(18));
     char* buffer=next_text_buffer();
     auto result=std::to_chars(&buffer[0],&buffer[255],value,10);
     *result.ptr='\0';
     enqueue_text(position);
 }
-void AsciiInf::render_number(const Vector3& position,std::int32_t value,
+void AsciiInf::render_number(const FVector& position,std::int32_t value,
                             std::int32_t width,char pad) {
     char* buffer=next_text_buffer();
     format_padded_integer(buffer,value,width,pad);
     enqueue_text(position);
 }
-void AsciiInf::render_number(const Vector3& position,std::int32_t value,
+void AsciiInf::render_number(const FVector& position,std::int32_t value,
                             std::string_view suffix) {
     char* buffer=next_text_buffer();
     auto result=std::to_chars(&buffer[0],&buffer[255],value,10);
@@ -89,7 +89,7 @@ void AsciiInf::render_number(const Vector3& position,std::int32_t value,
     result.ptr[suffix.size()]='\0';
     enqueue_text(position);
 }
-void AsciiInf::render_number(const Vector3& position,std::string_view prefix,
+void AsciiInf::render_number(const FVector& position,std::string_view prefix,
                             std::int32_t value) {
     char* buffer=next_text_buffer();
     prefix.copy(buffer,prefix.size());
@@ -97,7 +97,7 @@ void AsciiInf::render_number(const Vector3& position,std::string_view prefix,
     result.ptr[0]='\0';
     enqueue_text(position);
 }
-void AsciiInf::render_number(const Vector3& position,std::string_view prefix,
+void AsciiInf::render_number(const FVector& position,std::string_view prefix,
                             std::int32_t value,std::string_view suffix) {
     char* buffer=next_text_buffer();
     prefix.copy(buffer,prefix.size());
@@ -106,13 +106,13 @@ void AsciiInf::render_number(const Vector3& position,std::string_view prefix,
     result.ptr[suffix.size()]='\0';
     enqueue_text(position);
 }
-void AsciiInf::render_text(const Vector3& position,std::string_view text) {
+void AsciiInf::render_text(const FVector& position,std::string_view text) {
     if (line_count>=320) return;
     char* buffer=lines[line_count].text;
     strcpy_s(buffer,256,text.data());
     enqueue_text(position);
 }
-void AsciiInf::render_score(const Vector3& position,std::int64_t score,
+void AsciiInf::render_score(const FVector& position,std::int64_t score,
                            std::int32_t continues) {
     char* buffer=next_text_buffer();
     format_grouped_score(buffer,256,score*10+continues);
@@ -120,8 +120,8 @@ void AsciiInf::render_score(const Vector3& position,std::int64_t score,
 }
 
 std::int32_t Session::field_68_value() { return field_68; }
-std::int32_t Card::last_frames_value() { return static_cast<std::int32_t>(last_frames); }
-void Card::decode_time(std::int32_t* seconds,std::int32_t* hundredths) {
+std::int32_t CardInf::last_frames_value() { return static_cast<std::int32_t>(last_frames); }
+void CardInf::decode_time(std::int32_t* seconds,std::int32_t* hundredths) {
     if (invalid_encoded_time()) {
         *seconds=999;
         *hundredths=99;
@@ -151,7 +151,7 @@ void PlayerFeedback::draw() {
         }
     }
     if (field_34!=0) {
-        Vector3 position(56.0f,72.0f,0.0f);
+        FVector position(56.0f,72.0f,0.0f);
         current_ascii->set_color(0xffffff00);
         if (!combo_active()) {
             if (timer_10%6<3) current_ascii->set_color(0xffffff00);

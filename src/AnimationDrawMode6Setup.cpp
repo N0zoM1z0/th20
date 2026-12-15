@@ -2,7 +2,7 @@
 // One natural C++ source function strict exact for all 17 original E8
 // calls/21 actual PE HIGHLOW sites with genuine 2x3x4 coordinate tensor.
 // The separate 2769B Mode6 renderer caller is also WHOLE STRICT EXACT.
-// The enclosing 5993B Animation Draw dispatcher still remains NONEXACT.
+// The enclosing 5993B SprtInf Draw dispatcher still remains NONEXACT.
 #include "AnimationDrawDetailedOwner.hpp"
 #include "AnimationProjectionMath.hpp"
 #include "Animation.hpp"
@@ -17,7 +17,7 @@ namespace th20 {
 extern const TransformMatrix native_projection_identity;
 extern const float projection_mode_offsets[2][3][4];
 
-std::int32_t AnimationDrawDetailedOwner::prepare_complex_mode6(Animation* animation) {
+std::int32_t AnimationDrawDetailedOwner::prepare_complex_mode6(SprtInf* animation) {
     const float angle=animation->rotation_sum().z;
     const float sine=scalar_math::sine(angle);
     const float cosine=scalar_math::cosine(angle);
@@ -25,7 +25,7 @@ std::int32_t AnimationDrawDetailedOwner::prepare_complex_mode6(Animation* animat
     D3DXVECTOR3 projected_zero;
     D3DXVECTOR3 projected_view;
     D3DXVECTOR3 delta_projected;
-    Vector3 zero(0.0f,0.0f,0.0f);
+    FVector zero(0.0f,0.0f,0.0f);
     world=native_projection_identity;
     world.elements[3][0]=animation->base.vector_2c.x+animation->vector_5bc.x+animation->base.vector_484.x;
     world.elements[3][1]=animation->base.vector_2c.y+animation->vector_5bc.y+animation->base.vector_484.y;
@@ -46,10 +46,10 @@ std::int32_t AnimationDrawDetailedOwner::prepare_complex_mode6(Animation* animat
         reinterpret_cast<const D3DXMATRIX*>(&process_graphics.current_viewport->projection),
         reinterpret_cast<const D3DXMATRIX*>(&process_graphics.current_viewport->view),
         reinterpret_cast<const D3DXMATRIX*>(&world));
-    *reinterpret_cast<Vector3*>(&delta_projected) =
-        *reinterpret_cast<const Vector3*>(&projected_view) -
-        *reinterpret_cast<const Vector3*>(&projected_zero);
-    const float distance=animation_vector3_length(*reinterpret_cast<const Vector3*>(&delta_projected));
+    *reinterpret_cast<FVector*>(&delta_projected) =
+        *reinterpret_cast<const FVector*>(&projected_view) -
+        *reinterpret_cast<const FVector*>(&projected_zero);
+    const float distance=animation_vector3_length(*reinterpret_cast<const FVector*>(&delta_projected));
     // The original reuses this *same* live float slot after scaling.
     // A second independent offset-x local changed the stack and x86.
     float scaled_half=distance*0.5f;

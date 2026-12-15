@@ -20,7 +20,7 @@ struct EclSubroutinePrefix { std::uint8_t bytes[16]; };
 static_assert(sizeof(EclSubroutinePrefix) == 16);
 }
 
-int EclLoader::append(std::uint8_t* buffer) {
+int SptResourceInf::append(std::uint8_t* buffer) {
     files[file_count] = buffer;
     if (reinterpret_cast<EclFilePrefix*>(files[file_count])->magic != 0x54504353) {
         ecl_diagnostic_hint(ecl_invalid_magic_format);
@@ -56,7 +56,7 @@ int EclLoader::append(std::uint8_t* buffer) {
     return file;
 }
 
-EclInstruction* EclLoader::instruction(std::int32_t subroutine, std::int32_t offset) {
+EclInstruction* SptResourceInf::instruction(std::int32_t subroutine, std::int32_t offset) {
     auto& table = records;
     return reinterpret_cast<EclInstruction*>(
         reinterpret_cast<std::uint8_t*>(&reinterpret_cast<EclSubroutinePrefix*>(table[subroutine].header)[1]) + offset);

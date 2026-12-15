@@ -49,7 +49,7 @@ void HelpInf::deselect_entry(std::int32_t index) {
 void HelpInf::page_transition(std::int32_t index,std::int16_t event) {
     animations[index].update_descendants_event_44f0d0(event);
 }
-void HelpInf::spawn_entry(std::int32_t index,const Vector3& position) {
+void HelpInf::spawn_entry(std::int32_t index,const FVector& position) {
     auto* anm = file;
     animations[index] = anm->spawn_flag4("help",index,position,nullptr);
 }

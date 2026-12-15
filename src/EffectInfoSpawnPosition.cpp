@@ -5,7 +5,7 @@
 using namespace th20;
 
 std::uint32_t EffectInf::spawn_effect_at_position(
-    std::int32_t kind, const Vector3& position, Animation* existing_animation) {
+    std::int32_t kind, const FVector& position, SprtInf* existing_animation) {
     const std::int32_t slot = select_handle_slot();
     if (slot == -1 || slot >= 1024)
         return 0;

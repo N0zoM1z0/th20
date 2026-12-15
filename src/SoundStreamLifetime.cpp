@@ -5,7 +5,7 @@
 
 namespace th20 {
 
-WaveReader::WaveReader() noexcept {
+CWaveFile::CWaveFile() noexcept {
     format = nullptr;
     mmio_handle = nullptr;
     initial_size = 0;
@@ -24,11 +24,11 @@ WaveReader::WaveReader() noexcept {
     loop_mode = 0;
 }
 
-WaveReader::~WaveReader() {
+CWaveFile::~CWaveFile() {
     close_file();
 }
 
-HRESULT WaveReader::close_file() {
+HRESULT CWaveFile::close_file() {
     if (mode == 1) {
         ecl_diagnostic_hint("Streaming File Close \r\n");
         CloseHandle(file);
@@ -37,7 +37,7 @@ HRESULT WaveReader::close_file() {
     return S_OK;
 }
 
-HRESULT WaveReader::open_memory(BYTE* bytes, ULONG size, TrackFormat* track, DWORD flags) {
+HRESULT CWaveFile::open_memory(BYTE* bytes, ULONG size, TrackFormat* track, DWORD flags) {
     format = track;
     data_size = size;
     data = bytes;
@@ -48,7 +48,7 @@ HRESULT WaveReader::open_memory(BYTE* bytes, ULONG size, TrackFormat* track, DWO
     return S_OK;
 }
 
-CSound::CSound(IDirectSoundBuffer** source, DWORD size, DWORD count, WaveReader* reader) {
+CSound::CSound(IDirectSoundBuffer** source, DWORD size, DWORD count, CWaveFile* reader) {
     buffers = process_allocator->allocate_array<IDirectSoundBuffer*>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\zwave.cpp:278 LPDIRECTSOUNDBUFFER", count);
     DWORD index;
@@ -99,7 +99,7 @@ HRESULT CSound::stop(std::int32_t close) {
     return result;
 }
 
-StreamingSound::StreamingSound(IDirectSoundBuffer* buffer, DWORD size, WaveReader* reader, DWORD notify)
+CStreamingSound::CStreamingSound(IDirectSoundBuffer* buffer, DWORD size, CWaveFile* reader, DWORD notify)
     : CSound(&buffer, size, 1, reader) {
     notify_event = nullptr;
     fill_silence = FALSE;
@@ -111,9 +111,9 @@ StreamingSound::StreamingSound(IDirectSoundBuffer* buffer, DWORD size, WaveReade
     notify_size = notify;
 }
 
-StreamingSound::~StreamingSound() = default;
+CStreamingSound::~CStreamingSound() = default;
 
-template void DiagnosticAllocator::release_object<WaveReader>(WaveReader*);
-template void DiagnosticAllocator::release_object<StreamingSound>(StreamingSound*);
+template void DiagnosticAllocator::release_object<CWaveFile>(CWaveFile*);
+template void DiagnosticAllocator::release_object<CStreamingSound>(CStreamingSound*);
 
 } // namespace th20

@@ -20,10 +20,10 @@ std::uint8_t __cdecl multiply_color_255(std::uint8_t,std::uint8_t);
 static_assert(offsetof(Graphics, current_viewport) == 0xB00);
 static_assert(offsetof(ViewportState, bounds_11c) == 0x11C);
 static_assert(offsetof(ViewportState, bounds_124) == 0x124);
-static_assert(offsetof(SpriteData, texture_id) == 0x08);
+static_assert(offsetof(SprtDataInf, texture_id) == 0x08);
 static_assert(offsetof(AnimationBase, vectors_378) == 0x378);
 static_assert(offsetof(AnimationBase, flags) == 0x498);
-static_assert(offsetof(Animation, parent_55c) == 0x55C);
+static_assert(offsetof(SprtInf, parent_55c) == 0x55C);
 #endif
 
 // The original per-channel game math modifies a real 4-byte packed color.
@@ -52,10 +52,10 @@ static_assert(sizeof(SourcePackedColor) == 4);
 #define ANM_TEXTURE_CACHE (*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08))
 #define ANM_TEXTURE_READY (*reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E))
 
-std::int32_t AnimationDrawModeOwner::render_quad(Animation* animation,
+std::int32_t AnimationDrawModeOwner::render_quad(SprtInf* animation,
                                                 std::int32_t options) {
     // The original body offsets are owner +C8/+D0, +CC/+D4. They are not
-    // Animation offsets, nor Renderer global coordinates.
+    // SprtInf offsets, nor Renderer global coordinates.
     const float dx=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xC8)+*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD0);
     const float dy=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xCC)+*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD4);
     // Original SSE code touches the four shared 28-byte native vertices
@@ -121,9 +121,9 @@ std::int32_t AnimationDrawModeOwner::render_quad(Animation* animation,
          !(native_quad_vertices[1].position.y>process_graphics.current_viewport->bounds_124.y) ||
          !(native_quad_vertices[2].position.y>process_graphics.current_viewport->bounds_124.y) ||
          !(native_quad_vertices[3].position.y>process_graphics.current_viewport->bounds_124.y)))) return 0;
-        // Original real SpriteData::texture_id at +8, actual custom D3D9
+        // Original real SprtDataInf::texture_id at +8, actual custom D3D9
         // texture cache +0x06000E08. Native state transitions flush first.
-        SpriteData* sprite=animation->sprite_data();
+        SprtDataInf* sprite=animation->sprite_data();
         if (ANM_TEXTURE_CACHE!=sprite->texture_id) {
             ANM_TEXTURE_CACHE=sprite->texture_id;
             flush_draws();

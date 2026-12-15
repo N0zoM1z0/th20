@@ -14,7 +14,7 @@ struct EnemyInterpolationFlags { std::uint32_t bits; };
 // ECL movement puts current first and adds three independent axis modes.
 // This is a distinct native value from the 84-byte ANM VectorInterpolation.
 struct EnemyMotionInterpolation {
-    Vector3 current, start, end, tangent_start, tangent_end;
+    FVector current, start, end, tangent_start, tangent_end;
     Timer timer;
     std::int32_t duration;
     AxisModes axis_modes;
@@ -24,13 +24,13 @@ struct EnemyMotionInterpolation {
     EnemyMotionInterpolation();
     // Positive durations advance and clamp. Terminal returns leave current intact
     // and use the shared mode even when the low flags bit selects axis modes.
-    Vector3 sample();
+    FVector sample();
     void stop();
     void set_duration(std::int32_t value);
-    void set_start(const Vector3& value);
-    void set_end(const Vector3& value);
-    void set_tangent_start(const Vector3& value);
-    void set_tangent_end(const Vector3& value);
+    void set_start(const FVector& value);
+    void set_end(const FVector& value);
+    void set_tangent_start(const FVector& value);
+    void set_tangent_end(const FVector& value);
     std::int32_t set_mode(std::int32_t value);
     std::int32_t set_axis_mode(std::int32_t axis, std::int32_t value);
     void reset_timer();

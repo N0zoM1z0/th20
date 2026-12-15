@@ -12,9 +12,9 @@
 #include "LaserParameters.hpp"
 
 namespace th20 {
-extern GameController* current_game_controller;
+extern GameInf* current_game_controller;
 
-std::int32_t WeaponStoneInfo::update_main() {
+std::int32_t WeaponStoneInf::update_main() {
     if (current_game_controller!=nullptr &&
         current_game_controller->flag_6_set()!=0 && phase!=0) {
         handle_20.interrupt(1);

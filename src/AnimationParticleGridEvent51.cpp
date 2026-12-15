@@ -3,7 +3,7 @@
 #include "NativeParticleGridGroup.hpp"
 
 namespace th20 {
-std::int32_t NativeParticleGridGroup::interrupt(std::int32_t event) {
+std::int32_t EffectChargePointInf::interrupt(std::int32_t event) {
     switch (event) {
     case 1:
         timer_1930 += 300;

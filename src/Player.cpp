@@ -13,7 +13,7 @@ PlayerInf::PlayerInf() noexcept
     ecl_diagnostic_hint("initialize PlayerInf\n");
 }
 
-AnimationFile* PlayerInf::animation_file_ref() const {return animation_file;}
+SprtGroupInf* PlayerInf::animation_file_ref() const {return animation_file;}
 
 PlayerFeedback* PlayerInf::feedback_value() { return &feedback; }
 

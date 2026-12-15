@@ -1,5 +1,5 @@
-// Whole original 1,522-byte Card result HUD Boss with its genuine 7-entry
-// switch-pointer table. Each live Front/AnimationFile owner is re-read at
+// Whole original 1,522-byte CardInf result HUD Boss with its genuine 7-entry
+// switch-pointer table. Each live Front/SprtGroupInf owner is re-read at
 // its real callsite, preserving native observer lifetimes and 51 real E8s.
 // The two score thresholds are >= 1,000,000 and >= 1,000: correct inclusive
 // comparisons are necessary even when alternate inequalities are equivalent.

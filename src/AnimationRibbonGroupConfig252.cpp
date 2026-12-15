@@ -8,7 +8,7 @@
 #include "NativeAnimationFadeConfig86.hpp"
 namespace th20 {
 
-std::int32_t NativeRibbonGroup::configure_group_45eb10(
+std::int32_t EffectLineSparkInf::configure_group_45eb10(
     const NativeRibbonGroupOptions& config, std::int32_t token) {
     resource_token_b5c = reinterpret_cast<void*>(static_cast<std::uintptr_t>(token));
     control_b48 = config.control_24;
@@ -22,13 +22,13 @@ std::int32_t NativeRibbonGroup::configure_group_45eb10(
     auto* const array2 = &segments_08;
     NativeRibbonSegment* const slot2 = &(*array2)[2];
     slot2->initialize_palette_45ec10(0xFFFFFF40u);
-    Animation* const anim0 = animation;
+    SprtInf* const anim0 = animation;
     anim0->set_position(config.position);
-    Animation* const anim1 = animation;
+    SprtInf* const anim1 = animation;
     anim1->set_layer(11);
-    Animation* const anim2 = animation;
+    SprtInf* const anim2 = animation;
     reinterpret_cast<NativeAnimationFadeConfig86*>(anim2)->interpolate_channel_438c60(30, 0, 255, 0);
-    Animation* const anim3 = animation;
+    SprtInf* const anim3 = animation;
     anim3->set_flag_byte_01(1);
     return 0;
 }

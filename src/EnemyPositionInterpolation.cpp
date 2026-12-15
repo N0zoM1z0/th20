@@ -2,22 +2,22 @@
 
 namespace th20 {
 
-extern constinit const Vector3 enemy_position_zero_tangent = Vector3::zero();
+extern constinit const FVector enemy_position_zero_tangent = FVector::zero();
 extern constinit const Vector2 enemy_orbit_zero_tangent = Vector2::zero();
 
 void EnemyMotionInterpolation::set_duration(std::int32_t value) {
     duration = value;
 }
-void EnemyMotionInterpolation::set_start(const Vector3& value) {
+void EnemyMotionInterpolation::set_start(const FVector& value) {
     start = value;
 }
-void EnemyMotionInterpolation::set_end(const Vector3& value) {
+void EnemyMotionInterpolation::set_end(const FVector& value) {
     end = value;
 }
-void EnemyMotionInterpolation::set_tangent_start(const Vector3& value) {
+void EnemyMotionInterpolation::set_tangent_start(const FVector& value) {
     tangent_start = value;
 }
-void EnemyMotionInterpolation::set_tangent_end(const Vector3& value) {
+void EnemyMotionInterpolation::set_tangent_end(const FVector& value) {
     tangent_end = value;
 }
 

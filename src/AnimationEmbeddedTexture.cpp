@@ -18,7 +18,7 @@ static_assert(sizeof(EmbeddedTextureHeader) == 16);
 extern const std::uint32_t texture_byte_sizes[9];
 
 std::int32_t NativeRendererTextureMemoryView::create_embedded_texture(
-    TextureRecord* record, const EmbeddedTextureHeader* embedded,
+    SprtGroupTexInf* record, const EmbeddedTextureHeader* embedded,
     std::int32_t format, std::int32_t width, std::int32_t height) {
     IDirect3DSurface9* surface = nullptr;
     format = select_texture_format(format);
@@ -59,7 +59,7 @@ failed:
 }
 
 std::int32_t NativeRendererTextureMemoryView::refresh_texture(
-    TextureRecord* record, const std::uint8_t* bytes, std::uint32_t size,
+    SprtGroupTexInf* record, const std::uint8_t* bytes, std::uint32_t size,
     std::int32_t format, std::int32_t, std::int32_t embedded) {
     format = select_texture_format(format);
     record->external_size = size;

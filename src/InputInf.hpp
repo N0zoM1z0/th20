@@ -10,7 +10,7 @@
 #include <cstdint>
 struct IDirectInput8W;
 namespace th20 {
-class InputInf : public TaskInfo {
+class InputInf : public TaskInf {
 public:
     // Native noexcept constructor is 261B with five real trailing CC bytes.
     InputInf() noexcept;
@@ -77,7 +77,7 @@ public:
     void set_direct_input_handle(IDirectInput8W* value);
 };
 #if defined(_M_IX86)
-static_assert(sizeof(TaskInfo) == 0x10);
+static_assert(sizeof(TaskInf) == 0x10);
 static_assert(sizeof(InputDevice) == 0x3d4);
 static_assert(sizeof(InputBindings) == 0x30);
 static_assert(offsetof(InputInf, devices) == 0x20);

@@ -3,7 +3,7 @@
 
 namespace th20 {
 template HitCtrlInf* DiagnosticAllocator::allocate_object<HitCtrlInf>(const char*);
-template DamageRegion* DiagnosticAllocator::allocate_object<DamageRegion>(const char*);
+template HitInf* DiagnosticAllocator::allocate_object<HitInf>(const char*);
 
 HitCtrlInf* create_hit_controller(std::int32_t index) {
     auto* owner=process_allocator->allocate_object<HitCtrlInf>(

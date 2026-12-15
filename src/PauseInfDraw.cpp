@@ -15,7 +15,7 @@ extern const char* player_names[];
 extern const char* stage_names[];
 extern const char* stage_short_names[];
 extern const char* replay_result_difficulty_names[];
-std::uint32_t __fastcall animation_draw_color_490(Animation* animation);
+std::uint32_t __fastcall animation_draw_color_490(SprtInf* animation);
 
 } // namespace th20
 
@@ -41,13 +41,13 @@ std::int32_t PauseInf::draw() {
         if (pause_flags.mode == 1) draw_replay_list();
         else if (pause_flags.mode == 2) draw_replay_name();
         else if (substate != 14 && substate != 16 && !session.field_70_is_two()) {
-            Vector3 position(184.0f, 448.0f, 0.0f);
+            FVector position(184.0f, 448.0f, 0.0f);
             current_ascii->render_format(position, "Credit %d", session.result_counter());
         }
         if (session.clamped_field_1f4() >= 4 && session.clamped_field_1f4() <= 6 &&
             !session.field_70_nonzero() && substate == 6 && !current_game_controller->restart() &&
             progress_save_manager_5c6108->continue_statistic(player_record(0)->field_0c_value()) < 9) {
-            Vector3 position(64.0f, 400.0f, 0.0f);
+            FVector position(64.0f, 400.0f, 0.0f);
             current_ascii->reset_style();
             current_ascii->set_color(0xffffff80u);
             current_ascii->set_shadow(1);
@@ -60,7 +60,7 @@ std::int32_t PauseInf::draw() {
     return 1;
 }
 
-void PauseInf::draw_name_entry(Vector3 position) {
+void PauseInf::draw_name_entry(FVector position) {
     const std::int32_t character_count = std::strlen(name_entry_characters);
     current_ascii->render_format(position, "%s", replay_name);
     position.x += name_length * 9;
@@ -70,7 +70,7 @@ void PauseInf::draw_name_entry(Vector3 position) {
     current_ascii->set_color(0xffffffffu);
     position.x = 48.0f;
 
-    Vector3 key_position(108.0f, 320.0f, 0.0f);
+    FVector key_position(108.0f, 320.0f, 0.0f);
     for (std::int32_t key = 0; key < character_count; ++key) {
         if (name_cursor.selected(key)) current_ascii->set_color(0xffffff00u);
         else current_ascii->set_color(0xff808080u);
@@ -92,7 +92,7 @@ void PauseInf::draw_name_entry(Vector3 position) {
 }
 
 void PauseInf::draw_replay_list() {
-    Vector3 position(48.0f, 64.0f, 0.0f);
+    FVector position(48.0f, 64.0f, 0.0f);
     for (std::int32_t slot = 0; slot < 25; ++slot) {
         if (menu_cursor.selected(slot)) current_ascii->set_color(0xffffff00u);
         else current_ascii->set_color(0xff808080u);
@@ -107,7 +107,7 @@ void PauseInf::draw_replay_list() {
     current_ascii->set_color(0xffffffffu);
 }
 
-void PauseInf::draw_replay_line(std::int32_t slot, const Vector3& position, ReplayInfo* info) {
+void PauseInf::draw_replay_line(std::int32_t slot, const FVector& position, ReplayInfo* info) {
     std::tm parts{};
     localtime_s(&parts, &info->timestamp);
     if (!info->flags.spell_practice) {
@@ -123,7 +123,7 @@ void PauseInf::draw_replay_line(std::int32_t slot, const Vector3& position, Repl
 }
 
 void PauseInf::draw_replay_name() {
-    Vector3 position(48.0f, 64.0f, 0.0f);
+    FVector position(48.0f, 64.0f, 0.0f);
     const std::int32_t slot = menu_cursor.current_value();
     if (substate_timer.less_than(10)) {
         position.y = (224.0f - (slot * 15.0f + 64.0f)) * static_cast<std::int32_t>(substate_timer)
@@ -139,7 +139,7 @@ void PauseInf::draw_replay_name() {
 }
 
 void PauseInf::draw_score_ranking() {
-    Vector3 position(48.0f, 64.0f, 0.0f);
+    FVector position(48.0f, 64.0f, 0.0f);
     std::int32_t rank = menu_cursor.current_value();
     position.y = 64.0f;
     current_ascii->render_format(position, "            Score Ranking!!");

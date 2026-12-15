@@ -5,9 +5,9 @@
 namespace th20 {
 
 
-void LaserCurvePathState::evaluate_step(
-    Vector3& output, float& speed, float& direction,
-    const Vector3& input, float input_speed, float input_direction, float time) {
+void CurveEquationInf::evaluate_step(
+    FVector& output, float& speed, float& direction,
+    const FVector& input, float input_speed, float input_direction, float time) {
     switch (field_10) {
     case 0:
         output = input - vector_14 * field_30;
@@ -20,8 +20,8 @@ void LaserCurvePathState::evaluate_step(
             speed = field_30 - field_34;
             direction = input_direction;
         } else {
-            Vector3 velocity;
-            Vector3 acceleration;
+            FVector velocity;
+            FVector acceleration;
             velocity.z = 0.0f;
             acceleration.z = 0.0f;
             polar(velocity, input_direction, -input_speed);
@@ -33,7 +33,7 @@ void LaserCurvePathState::evaluate_step(
         }
         break;
     case 2: {
-        Vector3 step;
+        FVector step;
         step.z = 0.0f;
         polar(step, input_direction, input_speed);
         output = input - step * (time - floor_scalar(time));

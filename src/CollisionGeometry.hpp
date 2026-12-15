@@ -36,22 +36,22 @@ bool circle_ellipse(float x, float y, float radius, float center_x, float center
 extern const int rectangle_edges[4][2];
 // These distances use XY even when the input has a z lane. Scalar endpoint
 // arguments are interleaved: x1, x2, y1, y2. Results return through ST0.
-float direction_xy(const Vector3&,const Vector3&);
+float direction_xy(const FVector&,const FVector&);
 float squared_norm_xy(float, float);
 float norm_xy(float, float);
 float squared_distance_xy(float, float, float, float);
 float distance_xy(float, float, float, float);
-float squared_distance_xy(const Vector3&, const Vector3&);
-float distance_xy(const Vector3&, const Vector3&);
+float squared_distance_xy(const FVector&, const FVector&);
+float distance_xy(const FVector&, const FVector&);
 // A vertical line returns full-EAX 1, slope 0 and its x as intercept.
 int line_parameters(float&, float&, float, float, float, float);
 // Failure leaves outputs unchanged; vertical tolerances are 0.01 and 0.001.
 int segment_intersection_point(float&, float&, float,float,float,float,float,float,float,float);
 // Uses a finite +/-1000 line. The native corner-rotation gate tests line
 // direction rather than rectangle direction. Output z lanes remain unchanged.
-int line_rectangle_intersections(Vector3&,Vector3&,const Vector3&,float,float,float,float,float,float);
+int line_rectangle_intersections(FVector&,FVector&,const FVector&,float,float,float,float,float,float);
 // Planar nearest point; the complete output inherits center.z.
-float nearest_width_segment(const Vector3&,float,float,const Vector3&,Vector3&);
+float nearest_width_segment(const FVector&,float,float,const FVector&,FVector&);
 // Boundary-only segment tests return false for nonpositive side counts.
 bool segment_regular_polygon(float,float,float,float,float,float,float,float,int);
 bool segment_star(float,float,float,float,float,float,float,float,float,int);

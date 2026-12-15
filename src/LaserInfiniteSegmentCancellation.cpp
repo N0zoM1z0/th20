@@ -9,7 +9,7 @@ extern const float native_eight_56d7bc;
 
 std::int32_t LaserInfiniteInf::cancel_segments(std::uint8_t* mask, std::int32_t count) {
     std::int32_t cursor = 0;
-    Vector3 step;
+    FVector step;
     polar(step, angle, native_screen_top_16_56cd90 / native_screen_half_2_56c8d0);
     step.z = 0.0f;
     step += step;

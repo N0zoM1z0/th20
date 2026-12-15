@@ -7,12 +7,12 @@ namespace th20 {
 struct NativeQuadAxisLayout { float corners[3][4]; };
 static_assert(sizeof(NativeQuadAxisLayout) == 0x30);
 extern const NativeQuadAxisLayout native_quad_axis_layout[2];
-extern Vector3 native_projection_world_position;
+extern FVector native_projection_world_position;
 struct NativeAnimationCornerProjector {
-    void project_corners_43eb40(Animation* animation,
-                                Vector3* a, Vector3* b, Vector3* c, Vector3* d);
+    void project_corners_43eb40(SprtInf* animation,
+                                FVector* a, FVector* b, FVector* c, FVector* d);
     // Complete natural source exists; 1486B original, 1485B NONEXACT C++.
-    void project_rotated_corners_43ef20(Animation* animation,
-                                        Vector3* a, Vector3* b, Vector3* c, Vector3* d);
+    void project_rotated_corners_43ef20(SprtInf* animation,
+                                        FVector* a, FVector* b, FVector* c, FVector* d);
 };
 }

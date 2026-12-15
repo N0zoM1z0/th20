@@ -9,7 +9,7 @@ namespace th20 {
 
 // REF-021: ScreenInf's untextured D3D9 quad uses four 20-byte vertices.
 struct ColoredVertex {
-    Vector3 position;
+    FVector position;
     float reciprocal_w;
     std::uint32_t color;
 

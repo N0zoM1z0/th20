@@ -1,13 +1,13 @@
 #pragma once
 #include <cstdint>
 namespace th20 {
-class Animation;
-// Native SprtFuncBaseInf: vptr followed by its Animation receiver.
-class AnimationCallback {
+class SprtInf;
+// Native SprtFuncBaseInf: vptr followed by its SprtInf receiver.
+class SprtFuncBaseInf {
 public:
-    Animation* animation;
-    explicit AnimationCallback(Animation* receiver);
-    virtual ~AnimationCallback();
+    SprtInf* animation;
+    explicit SprtFuncBaseInf(SprtInf* receiver);
+    virtual ~SprtFuncBaseInf();
     virtual std::int32_t update();
     virtual std::int32_t draw();
     virtual std::int32_t slot_0c();
@@ -16,7 +16,7 @@ public:
     virtual std::int32_t slot_14(std::int32_t value);
 };
 #if defined(_M_IX86)
-static_assert(sizeof(AnimationCallback) == 8);
+static_assert(sizeof(SprtFuncBaseInf) == 8);
 #endif
-std::int32_t bullet_animation_script(Animation* animation, std::int32_t script);
+std::int32_t bullet_animation_script(SprtInf* animation, std::int32_t script);
 }

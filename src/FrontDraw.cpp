@@ -11,7 +11,7 @@
 namespace th20 {
 
 std::uint32_t current_progress_threshold();
-std::uint32_t __fastcall animation_draw_color_490(Animation* animation);
+std::uint32_t __fastcall animation_draw_color_490(SprtInf* animation);
 
 std::int32_t FrontInf::draw() {
     process_graphics.set_clip_41dce0(4);
@@ -21,8 +21,8 @@ std::int32_t FrontInf::draw() {
 
 std::int32_t FrontInf::draw_secondary() {
     if (field_138!=0) {
-        Vector3 spell_position(224.0f,144.0f,0.0f);
-        Animation* effect=handle_114.resolve();
+        FVector spell_position(224.0f,144.0f,0.0f);
+        SprtInf* effect=handle_114.resolve();
         if (card(0)==nullptr) {
             field_138=0;
             handle_114.retire();
@@ -65,7 +65,7 @@ std::int32_t FrontInf::draw_secondary() {
     current_ascii->set_color(0xff000000);
     current_ascii->set_shadow_color(0xffffffff);
     current_ascii->set_layer(3);
-    Vector3 position(620.0f,42.0f,0.0f);
+    FVector position(620.0f,42.0f,0.0f);
     current_ascii->set_color(0xff707070);
     current_ascii->set_shadow_color(0x80ffffff);
     current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
@@ -88,7 +88,7 @@ std::int32_t FrontInf::draw_secondary() {
     float shift;
     if (current_progress_threshold()>=100) shift=7.0f;
     else shift=0.0f;
-    position=Vector3{576.0f-shift,120.0f,0.0f};
+    position=FVector{576.0f-shift,120.0f,0.0f};
     current_ascii->set_scale(0.6f,0.6f);
     current_ascii->set_color(0xff000000);
     current_ascii->set_shadow_color(0xffffffff);
@@ -103,7 +103,7 @@ std::int32_t FrontInf::draw_secondary() {
     } else {
         current_ascii->render_format(position,"-/-");
     }
-    position=Vector3(576.0f,158.0f,0.0f);
+    position=FVector(576.0f,158.0f,0.0f);
     current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
         static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref_45d0e0()).alpha);
     current_ascii->set_shadow_alpha(reinterpret_cast<AnimationColorChannels&>(
@@ -113,7 +113,7 @@ std::int32_t FrontInf::draw_secondary() {
     position.x+=21.0f;
     current_ascii->render_number(position,"/",3);
     current_ascii->set_scale(1.0f,1.0f);
-    position=Vector3(540.0f,182.0f,0.0f);
+    position=FVector(540.0f,182.0f,0.0f);
     current_ascii->set_color(0xff800000);
     current_ascii->set_shadow_color(0x80ffd0d0);
     current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
@@ -142,7 +142,7 @@ std::int32_t FrontInf::draw_secondary() {
         static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref_45d0e0()).alpha);
     current_ascii->set_shadow_alpha(reinterpret_cast<AnimationColorChannels&>(
         static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref_45d0e0()).alpha);
-    position=Vector3(608.0f,204.0f,0.0f);
+    position=FVector(608.0f,204.0f,0.0f);
     current_ascii->render_number(position,player_record(0)->clamped_field_44()/player_record(0)->clamped_field_48(),".");
     current_ascii->set_scale(0.6f,0.6f);
     position.x+=12.0f;
@@ -164,7 +164,7 @@ std::int32_t FrontInf::draw_secondary() {
         enemy_controller(0)->selected(0)!=nullptr && enemy_controller(0)->hud_disabled()==0 &&
         has_dialogue()==0 && current_pause->hud_hidden_value()==0 &&
         current_game_controller->flag16_value()==0) {
-        Vector3 timer_position((*animations_88.slot(0))->position_ref().x+16.0f,
+        FVector timer_position((*animations_88.slot(0))->position_ref().x+16.0f,
                                (*animations_88.slot(0))->position_ref().y-7.0f,0.0f);
         current_ascii->set_color(animation_draw_color_490(*animations_88.slot(0)));
         current_ascii->set_font(4);

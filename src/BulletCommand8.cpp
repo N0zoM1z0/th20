@@ -1,5 +1,5 @@
 // Complete original Bullet command8 position-interpolation and velocity path.
-// Preserve the exact VectorInterpolation<Vector3> native sample result and
+// Preserve the exact VectorInterpolation<FVector> native sample result and
 // original Timer early-exit/else with common trailing increment.
 #include "Bullet.hpp"
 #include "MotionMath.hpp"
@@ -17,7 +17,7 @@ std::int32_t Bullet::advance_command8() {
         if (commands.at(8).timer.equals(0)) {
             interpolation_420.set_start(position);
         }
-        Vector3 old_position = position;
+        FVector old_position = position;
         velocity = interpolation_420.sample() - old_position;
         float abs_x = scalar_math::absolute(velocity.x);
         if (abs_x > 0.0001f ||

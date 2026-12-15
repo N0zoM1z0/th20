@@ -6,7 +6,7 @@
 #include <ctime>
 
 // Original FPSInf task, including the native frame-time storage.
-class FPSInf : public th20::TaskInfo {
+class FPSInf : public th20::TaskInf {
 public:
     std::uint32_t field_10;
     // Frame-rate sampling, refreshed once per second by sample_frame_rate.

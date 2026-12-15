@@ -1,8 +1,8 @@
 #include "LaserInfiniteInf.hpp"
 
 namespace th20 {
-void __fastcall set_animation_flag_byte_01_zero(Animation*);
-void __fastcall set_animation_flag_byte_01_one(Animation*);
+void __fastcall set_animation_flag_byte_01_zero(SprtInf*);
+void __fastcall set_animation_flag_byte_01_one(SprtInf*);
 
 void LaserInfiniteInf::slot_08() {
     for (;;) {

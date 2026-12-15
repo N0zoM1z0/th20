@@ -10,7 +10,7 @@ namespace th20 {
 // Natural C++ reconstruction of the original 398-byte opcode-303 operation
 // at 0x00496A00. The instruction index selects an EnemyAnimationLink; a
 // nonnegative script creates a non-spatial flag-2 animation from the selected
-// EnemyController file and updates the primary animation dimensions.
+// EnemyCtrlInf file and updates the primary animation dimensions.
 int EnemyState::spawn_animation() {
     const std::int32_t index = integer_argument(0);
     const std::int32_t script = integer_argument(1);
@@ -30,7 +30,7 @@ int EnemyState::spawn_animation() {
             field_20 = field_1c;
         }
 
-        Animation* animation = animations[index].handle.resolve();
+        SprtInf* animation = animations[index].handle.resolve();
         if (index == 0) {
             vector_170.x = animation->height();
             vector_170.y = animation->width();

@@ -11,16 +11,16 @@ namespace th20 {
 extern const float native_screen_top_16_56cd90;
 extern const float native_screen_half_2_56c8d0;
 
-std::int32_t LaserLineInf::cancel_circle(const Vector3& center, float radius,
+std::int32_t LaserLineInf::cancel_circle(const FVector& center, float radius,
                                          std::int32_t mode, std::int32_t argument) {
     if (argument!=0 && field_6cc!=0) return 0;
 
     std::int32_t hit_count=0;
     std::int32_t segment_count=0;
-    Vector3 position;
-    Vector3 step;
+    FVector position;
+    FVector step;
     // The native body also materializes a separate copy of the base position.
-    const Vector3 base_position_snapshot=this->position;
+    const FVector base_position_snapshot=this->position;
     float distance=native_screen_top_16_56cd90/native_screen_half_2_56c8d0;
     std::uint8_t segment_mask[512];
     std::memset(segment_mask,0,sizeof(segment_mask));

@@ -2,14 +2,14 @@
 #include "DiagnosticObjectFactories.hpp"
 
 namespace th20 {
-SoundDeviceOwner::~SoundDeviceOwner() {
+CSoundManager::~CSoundManager() {
     if (direct_sound) {
         direct_sound->Release();
         direct_sound = nullptr;
     }
 }
 
-template SoundDeviceOwner* DiagnosticAllocator::allocate_object<SoundDeviceOwner>(const char*);
-template void DiagnosticAllocator::release_object<SoundDeviceOwner>(SoundDeviceOwner*);
+template CSoundManager* DiagnosticAllocator::allocate_object<CSoundManager>(const char*);
+template void DiagnosticAllocator::release_object<CSoundManager>(CSoundManager*);
 
 } // namespace th20

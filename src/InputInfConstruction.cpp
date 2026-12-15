@@ -20,7 +20,7 @@ InputInf::InputInf() noexcept
 }
 // Whole original 120-byte owner destruction: announce teardown,
 // unregister the live scheduled update callback, shut down input devices,
-// clear the actual global owner and destroy the true TaskInfo base.
+// clear the actual global owner and destroy the true TaskInf base.
 // The compiler emits the distinct 49B virtual scalar-deleting wrapper.
 InputInf::~InputInf() {
     ecl_diagnostic_hint("shutdown InputInf\n");

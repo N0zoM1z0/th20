@@ -6,7 +6,7 @@
 #include "Session.hpp"
 #include "Weapon.hpp"
 namespace th20 {
-std::int32_t GameController::primary_enemies_empty() {
+std::int32_t GameInf::primary_enemies_empty() {
     return (enemy_controller(0) && enemy_controller(0)->count()) ? 0 : 1;
 }
 } // namespace th20
@@ -18,7 +18,7 @@ std::int32_t PlayerInf::shot_enabled() {
 }
 
 namespace th20 {
-void WeaponStoneInfo::update_shot_activity(bool idle) {
+void WeaponStoneInf::update_shot_activity(bool idle) {
     if (idle) {
         weapon_28->activate_main();
         if (player(0)->focused_mode()) weapon_2c->activate_focused();

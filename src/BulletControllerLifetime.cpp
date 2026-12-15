@@ -11,7 +11,7 @@ template __declspec(noinline) std::_Ref_count_base*&&
 std::move<std::_Ref_count_base*&>(std::_Ref_count_base*&) noexcept;
 
 namespace th20 {
-BulletController::~BulletController() {
+BulletInf::~BulletInf() {
     auto& bullets = pool;
     auto* iterator = bullets._Unchecked_begin();
     auto* end = bullets._Unchecked_end();

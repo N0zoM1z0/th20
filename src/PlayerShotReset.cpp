@@ -1,6 +1,6 @@
-// Complete native PlayerShot lifetime and controller reset chain.
+// Complete native ShotInf lifetime and controller reset chain.
 // Independently exact physical originals: 269B reset, 32B timer wrapper,
-// 166B PlayerShot retire, 55B controller recycle, 41B heap ownership.
+// 166B ShotInf retire, 55B controller recycle, 41B heap ownership.
 // The distinct 67B DamageHandle::resolve is exact in its own source owner.
 #include "PlayerStorage.hpp"
 #include "DamageRegion.hpp"
@@ -28,26 +28,26 @@ void PlayerShotController::reset_all() {
 }
 
 // Complete original 41B owned-shot bit predicate.
-bool PlayerShot::heap_owned() const {
+bool ShotInf::heap_owned() const {
     return (state_14 & 0x01000000u) ? true : false;
 }
 
 // Actual 55B PlayerShotController recycle: return only pool-owned shots.
-void PlayerShotController::return_to_free(PlayerShot* shot) {
+void PlayerShotController::return_to_free(ShotInf* shot) {
     if (!shot->heap_owned()) {
         auto& list = free;
         list.prepend(&shot->link);
     }
 }
 
-// Complete original 166B PlayerShot retirement and conditional destruction.
+// Complete original 166B ShotInf retirement and conditional destruction.
 // DamageHandle::resolve is independently whole exact in its own source
 // provider and has its own original native 67-byte accounting.
-void PlayerShot::retire() {
+void ShotInf::retire() {
     field_9c = 0;
     { handle_18.retire(); }
     if (context->hit_controller()) {
-        DamageRegion* region = damage.resolve();
+        HitInf* region = damage.resolve();
         if (region) { region->retire(); }
     }
     link.detach();

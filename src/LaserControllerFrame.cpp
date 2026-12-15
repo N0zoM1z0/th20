@@ -5,12 +5,12 @@
 
 namespace th20 {
 
-void LaserController::unlink_laser(Laser* chosen) {
+void LaserInf::unlink_laser(LaserDataInf* chosen) {
     chosen->link.detach();
     --count;
 }
 
-std::int32_t LaserController::update() {
+std::int32_t LaserInf::update() {
     current_animation_pool->select_view(view_index);
     {
         auto& list = active;
@@ -50,7 +50,7 @@ std::int32_t LaserController::update() {
     return 1;
 }
 
-std::int32_t LaserController::draw() {
+std::int32_t LaserInf::draw() {
     current_animation_pool->select_view(view_index);
     current_animation_pool->select_draw_layer(
         12, view_index);

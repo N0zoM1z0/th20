@@ -3,7 +3,7 @@
 #include "Bullet.hpp"
 #include "BulletDistance.hpp"
 namespace th20 {
-std::int32_t BulletController::cancel_near_limited(const Vector3& center, float radius,
+std::int32_t BulletInf::cancel_near_limited(const FVector& center, float radius,
     std::int32_t mode, std::int32_t limit, std::uint32_t effects) {
     std::int32_t cancelled=0;
     {

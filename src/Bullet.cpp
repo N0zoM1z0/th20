@@ -10,8 +10,8 @@ Bullet::Bullet()
      style(nullptr),draw_next(nullptr),angle(0.0f),command_flags{},field_4d0(0),
      field_4d4(0),field_518(0),view_index(0),context(nullptr) {}
 Bullet::~Bullet() = default;
-Vector3& Bullet::position_ref() { return position; }
-Animation* Bullet::animation_ref() { return animation; }
+FVector& Bullet::position_ref() { return position; }
+SprtInf* Bullet::animation_ref() { return animation; }
 void Bullet::set_collision_cooldown_to_ten() { collision_cooldown = 10; }
 void Bullet::clear_collision_cooldown() { collision_cooldown = 0; }
 }

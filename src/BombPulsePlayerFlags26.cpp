@@ -1,4 +1,4 @@
-// Native 0x004790A0 Player bit-2 marker after a Bomb has started.
+// Native 0x004790A0 Player bit-2 marker after a BombBaseInf has started.
 #include "NativeBombPulseViews.hpp"
 #include "Player.hpp"
 namespace th20 {

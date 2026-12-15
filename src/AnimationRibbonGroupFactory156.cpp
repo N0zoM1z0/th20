@@ -4,6 +4,6 @@
 #include "NativeRibbonPolygonGroup.hpp"
 #include "DiagnosticObjectFactories.hpp"
 namespace th20 {
-template NativeRibbonGroup* DiagnosticAllocator::allocate_object<
-    NativeRibbonGroup, Animation*>(const char*, Animation*);
+template EffectLineSparkInf* DiagnosticAllocator::allocate_object<
+    EffectLineSparkInf, SprtInf*>(const char*, SprtInf*);
 } // namespace th20

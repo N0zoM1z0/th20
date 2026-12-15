@@ -8,9 +8,9 @@ ReplayInfo::ReplayInfo()
       recorded_stage_count(0), character(0), shot{0, 8, 8, 8}, component_states{0, 0, 0, 0},
       difficulty(1), stage(0), continues(0), spell(0) {}
 
-ReplayStageState::Flags::Flags() : new_game(0) {}
+ReplayStageDataHeaderInf::Flags::Flags() : new_game(0) {}
 
-ReplayStageState::ReplayStageState()
+ReplayStageDataHeaderInf::ReplayStageDataHeaderInf()
     : stage_number(0), random_seed(0), button_count(0), stream_size(0),
       position(0, 0), field_18(0), samples{} {}
 } // namespace th20

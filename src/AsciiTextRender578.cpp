@@ -15,7 +15,7 @@
 namespace th20 {
 extern const float native_text_sizes_56c768[];
 NativeTextDrawResult8 __cdecl NativeTextSubmitOwner::draw_44b020(
- Animation* animation,
+ SprtInf* animation,
  std::int32_t layer,std::uint32_t color,std::int32_t font,
  std::int32_t align,std::int32_t mode,std::function<void()> callback,
  const char* format, ...)
@@ -29,7 +29,7 @@ NativeTextDrawResult8 __cdecl NativeTextSubmitOwner::draw_44b020(
     va_start(args,format);
     format_text_447940(formatted,format,args);
     va_end(args);
-    SpriteData* sprite=animation->sprite_data();
+    SprtDataInf* sprite=animation->sprite_data();
     transform.field_a=animation->base.field_3a8;
     transform.field_b=animation->base.field_3ac;
     transform.field_c=animation->base.field_3b0;

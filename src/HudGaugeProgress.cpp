@@ -3,19 +3,19 @@
 namespace th20 {
 extern const std::int32_t native_progress_script_frames_570780[3];
 extern const std::int32_t native_progress_script_frames_57078c[3];
-void __fastcall interrupt_animation_mode2(Animation* animation);
-void __fastcall interrupt_animation_mode3(Animation* animation);
-void __fastcall interrupt_animation_mode5(Animation* animation) {
+void __fastcall interrupt_animation_mode2(SprtInf* animation);
+void __fastcall interrupt_animation_mode3(SprtInf* animation);
+void __fastcall interrupt_animation_mode5(SprtInf* animation) {
     animation->interrupt(5);
 }
-void Animation::interrupt_offset_7(std::int32_t event) {
+void SprtInf::interrupt_offset_7(std::int32_t event) {
     interrupt(event+7);
 }
 void FrontInf::update_progress_handles_50(std::int32_t active_count,
                                           std::int32_t script_index,
                                           std::int32_t filled_count) {
     if (*progress_handles_50.slot(0)==nullptr) return;
-    Vector3 offset(0.0f,0.0f,0.0f);
+    FVector offset(0.0f,0.0f,0.0f);
     offset.x=static_cast<float>(7-filled_count)*28.0f;
     std::uint32_t i=0;
     for (;i<7;++i)
@@ -37,7 +37,7 @@ void FrontInf::update_progress_handles_6c(std::int32_t active_count,
                                           std::int32_t script_index,
                                           std::int32_t filled_count) {
     if (*progress_handles_6c.slot(0)==nullptr) return;
-    Vector3 offset(0.0f,0.0f,0.0f);
+    FVector offset(0.0f,0.0f,0.0f);
     offset.x=static_cast<float>(7-filled_count)*28.0f;
     std::uint32_t i=0;
     for (;i<7;++i)

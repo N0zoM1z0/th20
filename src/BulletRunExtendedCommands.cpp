@@ -87,7 +87,7 @@ constexpr std::int32_t saved_motion = 12;
 constexpr std::int32_t freeze_wait = 13;
 } // namespace command_slot
 
-// The renderer consumes Animation's byte_01 as its blend-state selector.
+// The renderer consumes SprtInf's byte_01 as its blend-state selector.
 // The Bullet command exposes only these three of the renderer's modes.
 enum class BulletBlendMode : std::uint32_t {
     alpha = 0,
@@ -181,12 +181,12 @@ constexpr std::uint32_t laser_type0_flag_bit_0 = 0x1u;
 }
 
 extern GameRandom script_random;
-extern const Vector3 native_zero_position;
+extern const FVector native_zero_position;
 extern std::int32_t bullet_cancel_scripts_by_color[8];
-void __fastcall interrupt_animation_mode2(Animation* animation);
-void __fastcall set_animation_flag_byte_01_zero(Animation* animation);
-void __fastcall set_animation_flag_byte_01_one(Animation* animation);
-void __fastcall set_animation_flag_byte_01_two(Animation* animation);
+void __fastcall interrupt_animation_mode2(SprtInf* animation);
+void __fastcall set_animation_flag_byte_01_zero(SprtInf* animation);
+void __fastcall set_animation_flag_byte_01_one(SprtInf* animation);
+void __fastcall set_animation_flag_byte_01_two(SprtInf* animation);
 void Bullet::run_extended_commands() {
     for (;;) {
         if (static_cast<std::int32_t>(extended_command_index) >= max_extended_command_records)
@@ -234,7 +234,7 @@ void Bullet::run_extended_commands() {
             commands.at(command_slot::velocity_delta).word_30 = command->operand_10_word;
             const float polar_length = commands.at(command_slot::velocity_delta).scalar_10;
             const float polar_angle = commands.at(command_slot::velocity_delta).scalar_14;
-            Vector3& polar_vector = commands.at(command_slot::velocity_delta).vector_24;
+            FVector& polar_vector = commands.at(command_slot::velocity_delta).vector_24;
             polar(polar_vector, polar_angle, polar_length);
             if (extended_command_index != 0 && sound_effect_index >= 0)
                 process_sound.request_effect(sound_effect_index, 0);
@@ -257,7 +257,7 @@ void Bullet::run_extended_commands() {
             commands.at(command_slot::velocity_delta).word_30 = command->operand_10_word;
             const float polar_length = commands.at(command_slot::velocity_delta).scalar_10;
             const float polar_angle = commands.at(command_slot::velocity_delta).scalar_14;
-            Vector3& polar_vector = commands.at(command_slot::velocity_delta).vector_24;
+            FVector& polar_vector = commands.at(command_slot::velocity_delta).vector_24;
             polar(polar_vector, polar_angle, polar_length);
             if (extended_command_index != 0 && sound_effect_index >= 0)
                 process_sound.request_effect(sound_effect_index, 0);
@@ -280,7 +280,7 @@ void Bullet::run_extended_commands() {
             commands.at(command_slot::target_speed_delta).word_30 = command->operand_10_word;
             const float polar_length = commands.at(command_slot::target_speed_delta).scalar_10;
             const float polar_angle = commands.at(command_slot::target_speed_delta).scalar_14;
-            Vector3& polar_vector = commands.at(command_slot::target_speed_delta).vector_24;
+            FVector& polar_vector = commands.at(command_slot::target_speed_delta).vector_24;
             polar(polar_vector, polar_angle, polar_length);
             if (extended_command_index != 0 && sound_effect_index >= 0)
                 process_sound.request_effect(sound_effect_index, 0);
@@ -420,14 +420,14 @@ void Bullet::run_extended_commands() {
         case BulletOpcode::replace_style_or_script: {
             if ((command->operand_10_word & opcode9_enemy_animation_script_flag) != 0) {
                 animation->reset();
-                EnemyController* controller = context->enemy_controller();
+                EnemyCtrlInf* controller = context->enemy_controller();
                 const std::int32_t enemy_type =
                     static_cast<std::int32_t>(command->operand_10_word & opcode9_payload_mask);
                 auto* animation_file =
                     controller->animation_file(enemy_type);
                 const std::int32_t enemy_script =
                     static_cast<std::int32_t>(command->operand_14_word & opcode9_payload_mask);
-                Animation* const script_animation = animation;
+                SprtInf* const script_animation = animation;
                 animation_file->load_script(script_animation, enemy_script);
                 animation->base.flags.bits_0b.viewport_placement_mode = 1;
             } else {
@@ -447,7 +447,7 @@ void Bullet::run_extended_commands() {
                 animation->base.flags.bits_0b.viewport_placement_mode = 1;
                 animation_handle.retire();
                 if (bullet_styles[command->operand_10].child_script != 0) {
-                    AnimationFile* const file = context->bullet_controller()->file;
+                    SprtGroupInf* const file = context->bullet_controller()->file;
                     const std::uint32_t child_script =
                         bullet_styles[command->operand_10].child_script;
                     animation_handle = file->spawn(

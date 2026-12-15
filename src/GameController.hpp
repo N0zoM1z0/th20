@@ -15,7 +15,7 @@ union GameFlagWord {
         std::uint32_t upper : 8;
     } flag23;
 };
-class GameController final : public TaskInfo {
+class GameInf final : public TaskInf {
 public:
     Timer frame_timer, secondary_timer;
     std::uint32_t load_stage, field_34;
@@ -25,9 +25,9 @@ public:
     double field_f8,field_100;
     std::int32_t restart_mode;
     std::uint32_t field_10c;
-    GameController() noexcept;
+    GameInf() noexcept;
     // Native retirement coordinates the scene and Session ownership protocols.
-    ~GameController() override;
+    ~GameInf() override;
     std::int32_t load();
     std::uint32_t flag16_value();
     std::int32_t update();
@@ -51,14 +51,14 @@ public:
     void clear_flag_6();
     void set_field_34(std::uint32_t value);
 };
-extern GameController* current_game_controller;
+extern GameInf* current_game_controller;
 #if defined(_M_IX86)
-static_assert(sizeof(GameController)==0x110);
-static_assert(offsetof(GameController,frame_timer)==0x10);
-static_assert(offsetof(GameController,field_34)==0x34);
-static_assert(offsetof(GameController,configuration)==0x38);
-static_assert(offsetof(GameController,game_flags)==0xe8);
-static_assert(offsetof(GameController,field_f8)==0xf8);
-static_assert(offsetof(GameController,restart_mode)==0x108);
+static_assert(sizeof(GameInf)==0x110);
+static_assert(offsetof(GameInf,frame_timer)==0x10);
+static_assert(offsetof(GameInf,field_34)==0x34);
+static_assert(offsetof(GameInf,configuration)==0x38);
+static_assert(offsetof(GameInf,game_flags)==0xe8);
+static_assert(offsetof(GameInf,field_f8)==0xf8);
+static_assert(offsetof(GameInf,restart_mode)==0x108);
 #endif
 }

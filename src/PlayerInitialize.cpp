@@ -18,7 +18,7 @@ void Context::set_player(Player* owner) { object_04 = owner; }
 
 using namespace th20;
 
-void PlayerInf::retain_shot_animation_file(AnimationFile* file) { shot_animation_file_value = file; }
+void PlayerInf::retain_shot_animation_file(SprtGroupInf* file) { shot_animation_file_value = file; }
 
 void PlayerInf::select_context(std::int32_t view) {
     view_index = view;

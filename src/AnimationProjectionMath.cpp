@@ -8,7 +8,7 @@
 #include "ScalarMath.hpp"
 
 namespace th20 {
-float animation_vector3_length(const Vector3& vector) {
+float animation_vector3_length(const FVector& vector) {
     return scalar_math::square_root(vector.x*vector.x + vector.y*vector.y + vector.z*vector.z);
 }
 

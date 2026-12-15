@@ -8,15 +8,15 @@
 
 namespace th20 {
 
-std::int32_t LaserCurveInf::cancel_circle(const Vector3& center, float radius,
+std::int32_t LaserCurveInf::cancel_circle(const FVector& center, float radius,
                                          std::int32_t mode, std::int32_t argument) {
     if (argument!=0 && field_6cc!=0) return 0;
 
-    LaserCurvePathPoint* current_point;
+    LaserCurveVtxInf* current_point;
     std::int32_t hit_count=0;
     std::int32_t point_index=0;
-    Vector3 point;
-    const Vector3 base_position_snapshot=this->position;
+    FVector point;
+    const FVector base_position_snapshot=this->position;
     std::uint8_t segment_mask[512];
     std::memset(segment_mask,0,sizeof(segment_mask));
 

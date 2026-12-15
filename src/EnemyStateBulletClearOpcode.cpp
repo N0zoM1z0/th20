@@ -9,7 +9,7 @@ namespace th20 {
 
 
 int EnemyState::clear_bullets_in_animation_rectangle() {
-    Animation* const animation = animations[0].handle.resolve();
+    SprtInf* const animation = animations[0].handle.resolve();
     const float width = animation->scale_x_value();
     const float height = animation->scale_y_value();
     const float direction = animation->rotation_z_value();

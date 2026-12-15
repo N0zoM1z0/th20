@@ -7,7 +7,7 @@ void NativeAnimationFadeConfig86::interpolate_channel_438c60(
     const std::int32_t from = start;
     const std::int32_t to = end;
     IntegerInterpolation* const interpolation =
-        &reinterpret_cast<Animation*>(this)->base.interpolation_134;
+        &reinterpret_cast<SprtInf*>(this)->base.interpolation_134;
     interpolation->begin(frames, mode, from, to);
 }
 }

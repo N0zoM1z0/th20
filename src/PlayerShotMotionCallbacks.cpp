@@ -2,7 +2,7 @@
 #include "GameRandom.hpp"
 namespace th20 {
 extern const float native_negative_pi, native_two;
-std::int32_t PlayerShot::update_boundary_reflection() {
+std::int32_t ShotInf::update_boundary_reflection() {
     if (field_9c!=1) return 0;
     {
         if (motion.position_x()<-192.0f || motion.position_x()>192.0f) {
@@ -12,13 +12,13 @@ std::int32_t PlayerShot::update_boundary_reflection() {
     }
     return 0;
 }
-std::int32_t PlayerShot::update_accelerating() {
+std::int32_t ShotInf::update_accelerating() {
     if (field_9c==1) {
         auto& movement=motion; movement.accelerate(0.1f);
     }
     return 0;
 }
-std::int32_t PlayerShot::update_short_decelerating() {
+std::int32_t ShotInf::update_short_decelerating() {
     if (field_9c==1) {
         auto& movement=motion; movement.accelerate(-0.22f);
     }
@@ -26,7 +26,7 @@ std::int32_t PlayerShot::update_short_decelerating() {
     if (clock.at_least(20)) return -1;
     return 0;
 }
-std::int32_t PlayerShot::update_downward_steering() {
+std::int32_t ShotInf::update_downward_steering() {
     if (field_9c==1) {
         auto& movement=motion; movement.accelerate(0.1f);
         motion.advance_angle((native_negative_pi/native_two-static_cast<float>(motion.angle_ref()))*0.05f);
@@ -35,7 +35,7 @@ std::int32_t PlayerShot::update_downward_steering() {
 }
 extern GameRandom script_random;
 extern const float native_pi, native_zero_56e0e8;
-std::int32_t PlayerShot::update_delayed_acceleration() {
+std::int32_t ShotInf::update_delayed_acceleration() {
     if (field_9c!=1) return 0;
     {
         auto& clock=timer_ref();
@@ -52,7 +52,7 @@ std::int32_t PlayerShot::update_delayed_acceleration() {
     }
     return 0;
 }
-std::int32_t PlayerShot::update_wandering() {
+std::int32_t ShotInf::update_wandering() {
     if (timer_1c%30==0) {
         parameters_b8.values[0]=script_random.signed_unit()*(native_pi/180.0f);
         parameters_b8.values[1]=script_random.signed_unit()*0.2f;
@@ -63,7 +63,7 @@ std::int32_t PlayerShot::update_wandering() {
     }
     return 0;
 }
-std::int32_t PlayerShot::initialize_wandering(std::int32_t) {
+std::int32_t ShotInf::initialize_wandering(std::int32_t) {
     byte_114=1;
     auto& movement=motion;
     movement.set_angle(script_random.signed_unit()*(native_pi/18.0f)+native_negative_pi/native_two);

@@ -7,7 +7,7 @@
 namespace th20 {
 
 std::int32_t LaserLineInf::check_player_collision(std::int32_t mode) {
-    LaserRuntimeState* record = runtime_state_6d8;
+    LaserHitDataInf* record = runtime_state_6d8;
     animation_0.set_collision_color_mode(0);
     if (((flags >> 6) & 1u) == 0) {
         if (build_hit_records(nullptr) == 0)
@@ -17,8 +17,8 @@ std::int32_t LaserLineInf::check_player_collision(std::int32_t mode) {
             return 0;
     }
     field_84_real = 1.0f;
-    Vector3 center;
-    Vector3 player_position;
+    FVector center;
+    FVector player_position;
     std::int32_t force_graze = 0;
     center = record->vector_00;
     std::int32_t collision = context->player()->collision_rectangle_circle(
@@ -29,12 +29,12 @@ std::int32_t LaserLineInf::check_player_collision(std::int32_t mode) {
         collision = 2;
     }
     if (collision == 1) {
-        Vector3 size(32.0f, 32.0f, 0.0f);
+        FVector size(32.0f, 32.0f, 0.0f);
         cancel_rectangle(context->player()->position_ref(), size, 0.0f, 0, 1);
     } else if (collision == 2) {
         ++field_6d4;
         if (timer_38 % 8 == 0) {
-            Vector3 nearest;
+            FVector nearest;
             geometry::nearest_width_segment(center, record->vector_18.x,
                 record->field_24, player_position, nearest);
             context->player()->record_bullet_graze(nearest, field_6d0);

@@ -8,11 +8,11 @@
 
 namespace th20 {
 
-class AnimationFile;
+class SprtGroupInf;
 
 // Notice task owns the menu cursor and animation handles. ANM file
 // storage is owned by the renderer's file slots.
-class NoticeInf : public TaskInfo {
+class NoticeInf : public TaskInf {
 public:
     std::int32_t state = 0;
     Timer timer;
@@ -22,8 +22,8 @@ public:
     std::int32_t finished_flag = 0;
     float image_x = 0.0f;
     std::uint32_t event = 0;
-    AnimationFile* notice_file = nullptr;
-    AnimationFile* image_file = nullptr;
+    SprtGroupInf* notice_file = nullptr;
+    SprtGroupInf* image_file = nullptr;
     std::uint8_t* image_bytes = nullptr;
     std::int32_t phase = 0;
     char image_name[128]{};

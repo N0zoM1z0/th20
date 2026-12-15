@@ -14,8 +14,8 @@ void PlayerFeedback::update() {
     }
     // The original constructs these two zero vectors before the second timer.
     // No later read of either local has been identified.
-    Vector3 unused_vector_1(0.0f, 0.0f, 0.0f);
-    Vector3 unused_vector_2(0.0f, 0.0f, 0.0f);
+    FVector unused_vector_1(0.0f, 0.0f, 0.0f);
+    FVector unused_vector_2(0.0f, 0.0f, 0.0f);
     if (timer_20.equals(0)) {
     } else {
         timer_20--;

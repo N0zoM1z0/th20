@@ -7,7 +7,7 @@ extern const float native_screen_rect_inner_width_384_56cda4;
 extern const float native_screen_height_448_56d7c0;
 extern const float native_floor_margin;
 
-std::int32_t bullet_wrap_outside(const Vector3& position, float width, float height) {
+std::int32_t bullet_wrap_outside(const FVector& position, float width, float height) {
     std::int32_t outside;
     if (!(position.x + width / native_two <= native_left_wrap_width / native_two ||
           position.x - width / native_two >= native_screen_rect_inner_width_384_56cda4 / native_two ||
@@ -20,7 +20,7 @@ std::int32_t bullet_wrap_outside(const Vector3& position, float width, float hei
     return outside;
 }
 
-std::int32_t bullet_wrap_outside_with_floor(const Vector3& position,
+std::int32_t bullet_wrap_outside_with_floor(const FVector& position,
                                             float width, float height) {
     std::int32_t outside;
     if (!(position.x + width / native_two <= native_left_wrap_width / native_two ||

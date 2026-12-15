@@ -5,7 +5,7 @@
 namespace th20 {
 
 
-void LaserCurvePathState::evaluate(Vector3& output, float& speed,
+void CurveEquationInf::evaluate(FVector& output, float& speed,
                                     float& direction, float time) {
     time -= field_08;
     switch (field_10) {
@@ -22,9 +22,9 @@ void LaserCurvePathState::evaluate(Vector3& output, float& speed,
             speed = field_34 * time + field_30;
             direction = static_cast<float>(angle_2c);
         } else {
-            Vector3 position = vector_20;
-            Vector3 velocity;
-            Vector3 acceleration;
+            FVector position = vector_20;
+            FVector velocity;
+            FVector acceleration;
             velocity.z = 0.0f;
             acceleration.z = 0.0f;
             polar(velocity, static_cast<float>(angle_2c), field_30);
@@ -37,8 +37,8 @@ void LaserCurvePathState::evaluate(Vector3& output, float& speed,
         }
         break;
     case 2: {
-        Vector3 position = vector_20;
-        Vector3 step;
+        FVector position = vector_20;
+        FVector step;
         step.z = 0.0f;
         float angle = static_cast<float>(angle_2c);
         float magnitude = field_30;

@@ -12,7 +12,7 @@ namespace th20 {
 struct SpawnFlags { std::uint32_t bits; };
 
 struct EnemySpawn {
-    Vector3 position;
+    FVector position;
     std::int32_t identifier, base_pattern_kind, health;
     std::uint32_t flags_18;
     SpawnFlags flags_1c;

@@ -19,7 +19,7 @@ const char progress_backup_filename[]="scoreth20bak.dat";
 const char progress_current_filename[]="scoreth20.dat";
 const char progress_save_end[]="Score.SaveThread end\n";
 
-std::int32_t ProgressSaveManager::write(const char* filename, ProgressSnapshot* snapshot) {
+std::int32_t ScoreInf::write(const char* filename, ProgressSnapshot* snapshot) {
     if (!snapshot->file_buffer) return -1;
     auto* staging=static_cast<char*>(process_allocator->allocate_bytes(
         0x200000, progress_file_staging_label));
@@ -71,7 +71,7 @@ std::int32_t ProgressSaveManager::write(const char* filename, ProgressSnapshot* 
     return 0;
 }
 
-void ProgressSaveManager::save(void*) {
+void ScoreInf::save(void*) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
     write(progress_backup_filename, &backup);
     write(progress_current_filename, &current);

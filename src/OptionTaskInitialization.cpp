@@ -13,7 +13,7 @@ std::int32_t option_draw_callback(void* option) {
     return static_cast<OptionTaskInf*>(option)->draw();
 }
 
-std::int32_t OptionTaskInf::initialize(const Vector3* origin) {
+std::int32_t OptionTaskInf::initialize(const FVector* origin) {
     update_node = register_update(10, option_update_callback, this);
     draw_node = register_draw(94, option_draw_callback, this);
     enable();

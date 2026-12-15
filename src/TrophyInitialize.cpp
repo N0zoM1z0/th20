@@ -13,7 +13,7 @@
 #include <string>
 
 namespace th20::trophy_text {
-Message::Message() noexcept : id(0) {}
+TrophyMsgInf::TrophyMsgInf() noexcept : id(0) {}
 
 void store_encoded(std::uint8_t* destination, std::pmr::string line) {
     // Original loop counts encoded bytes, including the terminator.
@@ -45,7 +45,7 @@ int scene_resources::initialize_trophies() {
         report_log_message(&diagnostic_log, trophy_load_failure);
         return -1;
     }
-    messages = process_allocator->allocate_array<Message>(
+    messages = process_allocator->allocate_array<TrophyMsgInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\trophy.cpp:92 TrophyMsgInf", 128);
     std::int32_t bytes_read;
     auto* bytes = read_game_resource("trophy.txt", &bytes_read, 0);

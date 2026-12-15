@@ -10,7 +10,7 @@ bool EnemyState::flag_00_bit_0() { return flags.word_00 & 1u; }
 bool EnemyState::flag_00_bit_5() { return (flags.word_00 >> 5) & 1u; }
 bool EnemyState::flag_04_bit_11() { return (flags.word_04 >> 11) & 1u; }
 bool EnemyState::flag_04_bit_10() { return (flags.word_04 >> 10) & 1u; }
-std::int32_t PlayerShot::initialize_horizontal_target(std::int32_t) {
+std::int32_t ShotInf::initialize_horizontal_target(std::int32_t) {
     float closest = 999.0f;
     auto& list = context->enemy_controller()->enemy_list();
     {
@@ -34,7 +34,7 @@ std::int32_t PlayerShot::initialize_horizontal_target(std::int32_t) {
     }
     return 0;
 }
-std::int32_t PlayerShot::initialize_targeted_sweep(std::int32_t) {
+std::int32_t ShotInf::initialize_targeted_sweep(std::int32_t) {
     handle_a0 = 0;
     flags_3c.shot_target_view.mode = 0;
     return 0;

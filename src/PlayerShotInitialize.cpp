@@ -9,19 +9,19 @@
 #include "SoundInf.hpp"
 
 namespace th20 {
-using ShotInitCallback = std::int32_t (PlayerShot::*)(std::int32_t);
-using ShotUpdateCallback = std::int32_t (PlayerShot::*)();
-using ShotHitCallback = std::int32_t (PlayerShot::*)(const Vector3&, const Vector2*, float, float);
+using ShotInitCallback = std::int32_t (ShotInf::*)(std::int32_t);
+using ShotUpdateCallback = std::int32_t (ShotInf::*)();
+using ShotHitCallback = std::int32_t (ShotInf::*)(const FVector&, const Vector2*, float, float);
 extern const ShotInitCallback shot_init_callbacks[];
 extern const ShotUpdateCallback shot_update_callbacks[];
 extern const std::uint32_t shot_auxiliary_callbacks[];
 extern const ShotHitCallback shot_hit_callbacks[];
-extern const Vector3 shot_origin;
+extern const FVector shot_origin;
 extern const float native_pi, native_negative_pi;
 extern GameRandom script_random;
 
-std::int32_t PlayerShot::initialize(std::int32_t packed_record, std::int32_t frame,
-                                    const Vector3& position, PlayerOption* option, std::int32_t index) {
+std::int32_t ShotInf::initialize(std::int32_t packed_record, std::int32_t frame,
+                                    const FVector& position, PlayerOption* option, std::int32_t index) {
     select_player(index);
     auto* record = context->player()->shot_record(packed_record);
     field_9c = 1;
@@ -51,7 +51,7 @@ std::int32_t PlayerShot::initialize(std::int32_t packed_record, std::int32_t fra
     } else if ((record->anchor & 15) == 6) {
         motion.set_position(shot_origin);
     } else {
-        Vector3 from_option;
+        FVector from_option;
         context->player()->option_previous_fixed((record->anchor & 15) - 1).to_vector3(from_option);
         motion.set_position(from_option);
     }

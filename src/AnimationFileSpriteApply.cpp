@@ -4,13 +4,13 @@
 namespace th20 {
 
 
-// Native AnimationFile+0x3C is the loaded byte-buffer sentinel. A loaded
+// Native SprtGroupInf+0x3C is the loaded byte-buffer sentinel. A loaded
 // file's SpriteData record is copied into the Animation's four UV corners,
 // extents, scale matrices and integer source rectangle.
-std::int32_t AnimationFile::apply_sprite(Animation* animation,std::int32_t sprite_index) {
+std::int32_t SprtGroupInf::apply_sprite(SprtInf* animation,std::int32_t sprite_index) {
     if(bytes==nullptr) return -1;
     animation->base.field_20=sprite_index;
-    SpriteData* const sprite=this->sprite(sprite_index);
+    SprtDataInf* const sprite=this->sprite(sprite_index);
     animation->base.vectors_378[2].x=sprite->u0;
     animation->base.vectors_378[0].x=animation->base.vectors_378[2].x;
     animation->base.vectors_378[3].x=sprite->u1;

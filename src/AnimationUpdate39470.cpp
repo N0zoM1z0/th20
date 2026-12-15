@@ -35,16 +35,16 @@ extern "C" {
 
 }
 
-extern GameController* current_game_controller;
+extern GameInf* current_game_controller;
 extern GameRandom progress_random;
-extern const Vector3 native_animation_zero_tangent;
+extern const FVector native_animation_zero_tangent;
 extern const float native_zero_56e0e8, native_one, native_two, native_four;
 extern const float native_half, native_pi, native_negative_one;
 
 // Every original VM helper call below is expressed through a maintained C++
 // owner. No numeric-address call adapters or generic call views remain.
 
-std::int32_t Animation::update() {
+std::int32_t SprtInf::update() {
 
   float initial_clock_value;
 
@@ -75,7 +75,7 @@ std::int32_t Animation::update() {
     timer_4d8++;
     AnmInstruction *instruction;
     if (base.field_438 != 0) {
-      AnimationFile* local_774;
+      SprtGroupInf* local_774;
       int local_770;
       local_774 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
       local_770 = base.field_24;
@@ -86,7 +86,7 @@ std::int32_t Animation::update() {
     if (base.flags.bits_08.mode == 1 && current_game_controller != nullptr &&
         current_game_controller->animation_frozen() != 0) goto LAB_00434fb5;
     {
-      AnimationFile* local_77c;
+      SprtGroupInf* local_77c;
       int local_778;
 LAB_0042b831:
       local_77c = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
@@ -118,8 +118,8 @@ LAB_0042b831:
         break;
       }
       case 0x1f4: {
-        AnimationFile* local_57c;
-        Animation* local_780;
+        SprtGroupInf* local_57c;
+        SprtInf* local_780;
         std::uint32_t local_558;
         local_57c = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
         local_780 = this;
@@ -139,7 +139,7 @@ LAB_0042b831:
                     ? this->integer_value((&instruction->first_operand)[0])
                     : (&instruction->first_operand)[0],
                 this, (base.flags.word_04 >> 0x12 & 1) != 0 ? 4 : 0);
-        Animation* local_564 = local_handle.resolve();
+        SprtInf* local_564 = local_handle.resolve();
         local_564->base.vector_484.x = (instruction->operand_flags & 2U) != 0
             ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1])
             : reinterpret_cast<float*>(&instruction->first_operand)[1];
@@ -155,7 +155,7 @@ LAB_0042b831:
                     ? this->integer_value((&instruction->first_operand)[0])
                     : (&instruction->first_operand)[0],
                 this, (base.flags.word_04 >> 0x12 & 1) != 0 ? 6 : 2);
-        Animation* local_f4 = local_handle.resolve();
+        SprtInf* local_f4 = local_handle.resolve();
         local_f4->base.vector_484.x = (instruction->operand_flags & 2U) != 0
             ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1])
             : (reinterpret_cast<float*>(&instruction->first_operand)[1]);
@@ -165,8 +165,8 @@ LAB_0042b831:
         break;
       }
       case 0x1f6: {
-        AnimationFile* local_59c;
-        Animation* local_598;
+        SprtGroupInf* local_59c;
+        SprtInf* local_598;
         std::uint32_t local_fc;
         local_59c = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
         local_598 = this;
@@ -180,8 +180,8 @@ LAB_0042b831:
         break;
       }
       case 0x1f5: {
-        AnimationFile* local_5a4;
-        Animation* local_5a0;
+        SprtGroupInf* local_5a4;
+        SprtInf* local_5a0;
         std::uint32_t local_100;
         local_5a4 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
         local_5a0 = this;
@@ -195,8 +195,8 @@ LAB_0042b831:
         break;
       }
       case 0x1f7: {
-        AnimationFile* local_5ac;
-        Animation* local_5a8;
+        SprtGroupInf* local_5ac;
+        SprtInf* local_5a8;
         std::uint32_t local_104;
         local_5ac = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
         local_5a8 = this;
@@ -222,8 +222,8 @@ LAB_0042b831:
             (instruction->operand_flags & 1U) != 0
                 ? this->integer_value((&instruction->first_operand)[0])
                 : (&instruction->first_operand)[0], this, 0);
-        Animation* local_114 = local_handle.resolve();
-        Vector3 local_a8{
+        SprtInf* local_114 = local_handle.resolve();
+        FVector local_a8{
             (instruction->operand_flags & 2U) != 0 ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]) : (reinterpret_cast<float*>(&instruction->first_operand)[1]),
             (instruction->operand_flags & 4U) != 0 ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]) : (reinterpret_cast<float*>(&instruction->first_operand)[2]),
             0.0f};
@@ -233,8 +233,8 @@ LAB_0042b831:
         break;
       }
       case 0x1f8: {
-        AnimationFile* local_5c0;
-        Animation* local_5bc;
+        SprtGroupInf* local_5c0;
+        SprtInf* local_5bc;
         std::uint32_t local_118;
         local_5c0 = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
         local_5bc = this;
@@ -249,22 +249,22 @@ LAB_0042b831:
       }
       case 0x1fc: {
         std::uint32_t local_11c;
-        EffectInfo* const effect_info=particle_effect_info_for_session_437520(0);
-        Animation* const local_5c4 = this;
+        EffectInf* const effect_info=particle_effect_info_for_session_437520(0);
+        SprtInf* const local_5c4 = this;
         if ((instruction->operand_flags & 1U) != 0) {
           local_11c = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
           local_11c = (&instruction->first_operand)[0];
         }
-        // The original VM forwards its Animation receiver as both the
+        // The original VM forwards its SprtInf receiver as both the
         // opaque effect-parameter payload and the existing-animation owner.
         effect_info->spawn_effect(
             local_11c,*reinterpret_cast<const EffectParameters*>(local_5c4),this);
         break;
       }
       case 0x13f: {
-        AnimationFile* local_5ec;
+        SprtGroupInf* local_5ec;
         float local_5e0;
         float local_5dc;
         float local_5d8;
@@ -321,7 +321,7 @@ LAB_0042b831:
           local_d8 = this->field_5e0(this,local_d8);
         }
         if ((int)local_d8 < 0) {
-          reinterpret_cast<AnimationFile*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
+          reinterpret_cast<SprtGroupInf*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
         }
         else {
           local_5ec = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
@@ -345,7 +345,7 @@ LAB_0042b831:
               : (&instruction->first_operand)[0];
         }
         if (sprite_index < 0) {
-          reinterpret_cast<AnimationFile*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
+          reinterpret_cast<SprtGroupInf*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
         }
         else {
           auto* file = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
@@ -375,7 +375,7 @@ LAB_0042b831:
               : (&instruction->first_operand)[1]);
         }
         if (sprite_index < 0) {
-          reinterpret_cast<AnimationFile*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
+          reinterpret_cast<SprtGroupInf*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
         }
         else {
           auto* file = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470();
@@ -676,7 +676,7 @@ LAB_0042b831:
       }
       case 0x190: {
         if ((base.flags.word_04 >> 6 & 1) == 0) {
-          base.vector_2c = Vector3(
+          base.vector_2c = FVector(
               (instruction->operand_flags & 1U) != 0
                   ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0])
                   : (reinterpret_cast<float*>(&instruction->first_operand)[0]),
@@ -688,7 +688,7 @@ LAB_0042b831:
                   : (reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
         else {
-          base.vector_484 = Vector3(
+          base.vector_484 = FVector(
               (instruction->operand_flags & 1U) != 0
                   ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0])
                   : (reinterpret_cast<float*>(&instruction->first_operand)[0]),
@@ -723,7 +723,7 @@ LAB_0042b831:
         else {
           local_1cc = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_484 = Vector3(local_1cc,local_1c8,local_1c4);
+        base.vector_484 = FVector(local_1cc,local_1c8,local_1c4);
         break;
       }
       case 0x1b4: {
@@ -774,7 +774,7 @@ LAB_0042b831:
       case 0x3: {
         AnmInstruction *local_f0;
         AnmInstruction *scan_instruction;
-        AnimationFile* local_614;
+        SprtGroupInf* local_614;
         int local_610;
         int local_1e0;
         int local_dc;
@@ -961,7 +961,7 @@ LAB_0042df8e:
           Motion* local_start_owner_alt = reinterpret_cast<Motion*>(&base.interpolation_8c);
           local_start_owner_alt->set_position(base.vector_484);
         }
-        Vector3 local_b4;
+        FVector local_b4;
         polar(local_b4,
               (instruction->operand_flags & 4U) != 0
                   ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2])
@@ -972,14 +972,14 @@ LAB_0042df8e:
 
         local_b4.z = 0.0f;
         auto* local_end_owner = &base.interpolation_8c;
-        local_end_owner->set_end(*reinterpret_cast<const Vector3*>(&local_b4));
+        local_end_owner->set_end(*reinterpret_cast<const FVector*>(&local_b4));
         base.interpolation_8c.reset_timer();
         break;
       }
       case 0x1a4: {
         float local_21c;
-        Vector3 local_90;
-        Vector3 local_9c;
+        FVector local_90;
+        FVector local_9c;
 
         float local_218;
         float local_214;
@@ -1029,9 +1029,9 @@ LAB_0042df8e:
                 ? this->integer_value((&instruction->first_operand)[0])
                 : (&instruction->first_operand)[0]);
 
-        base.interpolation_8c.set_tangent_start(*reinterpret_cast<const Vector3*>(&local_90));
+        base.interpolation_8c.set_tangent_start(*reinterpret_cast<const FVector*>(&local_90));
 
-        base.interpolation_8c.set_tangent_end(*reinterpret_cast<const Vector3*>(&local_9c));
+        base.interpolation_8c.set_tangent_end(*reinterpret_cast<const FVector*>(&local_9c));
 
         base.interpolation_8c.set_mode(8);
         if ((base.flags.word_04 >> 6 & 1) == 0) {
@@ -1384,7 +1384,7 @@ LAB_0042df8e:
         else {
           local_2ac = (&instruction->first_operand)[0];
         }
-        this->allocate_geometry(local_2ac * sizeof(SpriteTexturedVertex) * 2);
+        this->allocate_geometry(local_2ac * sizeof(sprtVERTEXC) * 2);
         break;
       }
       case 0x279: {
@@ -1396,7 +1396,7 @@ LAB_0042df8e:
         else {
           local_2b0 = (&instruction->first_operand)[0];
         }
-        this->allocate_geometry(local_2b0 * sizeof(SpriteTexturedVertex) * 2);
+        this->allocate_geometry(local_2b0 * sizeof(sprtVERTEXC) * 2);
         base.variables.field_00 = (instruction->operand_flags & 1U) != 0
             ? this->integer_value((&instruction->first_operand)[0])
             : (&instruction->first_operand)[0];
@@ -1419,7 +1419,7 @@ LAB_0042df8e:
         else {
           local_2bc = (&instruction->first_operand)[0];
         }
-        this->allocate_geometry(local_2bc * sizeof(SpriteTexturedVertex) * 2);
+        this->allocate_geometry(local_2bc * sizeof(sprtVERTEXC) * 2);
         break;
       }
       case 0x25a: {
@@ -1431,7 +1431,7 @@ LAB_0042df8e:
         else {
           local_2c0 = (&instruction->first_operand)[0];
         }
-        this->allocate_geometry(local_2c0 * sizeof(SpriteTexturedVertex) * 2);
+        this->allocate_geometry(local_2c0 * sizeof(sprtVERTEXC) * 2);
         break;
       }
       case 0x261: {
@@ -1459,7 +1459,7 @@ LAB_0042df8e:
         break;
       }
       case 0x1a2: {
-        Vector3 corners[4];
+        FVector corners[4];
         this->project_corners(corners);
         normalize_coordinates_438eb0(&base.vectors_378[0],&corners[0]);
         normalize_coordinates_438eb0(&base.vectors_378[1],&corners[1]);
@@ -2739,7 +2739,7 @@ LAB_0042df8e:
         float local_760;
         float local_75c;
         float local_4f0;
-        Vector3 local_c0;
+        FVector local_c0;
         local_4f0 = (instruction->operand_flags & 4U) != 0
             ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2])
             : (reinterpret_cast<float*>(&instruction->first_operand)[2]);
@@ -3014,7 +3014,7 @@ LAB_00434dce:
     vector_5bc += process_graphics.viewports[3].final_vector;
   }
   if ((base.flags.word_04 >> 0xb & 1) != 0) {
-    Vector3 corners[4];
+    FVector corners[4];
     this->project_corners(corners);
     normalize_coordinates_438eb0(&base.vectors_378[0],&corners[0]);
     normalize_coordinates_438eb0(&base.vectors_378[1],&corners[1]);

@@ -7,9 +7,9 @@ namespace th20 {
 struct Item {
     IntrusiveLink<Item> link;
     IntrusiveList<Item>* free_list;
-    Animation animation,secondary_animation;
+    SprtInf animation,secondary_animation;
     AnimationHandle attachment;
-    Vector3 position,velocity;
+    FVector position,velocity;
     float speed,angle;
     Timer timer,secondary_timer;
     std::int32_t state,type,draw_state;
@@ -26,16 +26,16 @@ struct Item {
     void retire();
     void award_life_reward();
 };
-class ItemInf : public TaskInfo {
+class ItemInf : public TaskInf {
 public:
     std::uint32_t field_10;
-    FunctionChainNode* second_draw_node;
+    funcChainInf* second_draw_node;
     std::array<Item,1536> pool;
     IntrusiveList<Item> active,ordinary_free,special_free;
     float speed_scale;
     std::int32_t processed,spawn_counter,point_counter,special_count,generation,bonus_counter;
     std::int32_t field_49c87c,field_49c880,attract;
-    Vector3 attraction_center;
+    FVector attraction_center;
     std::int32_t view_index;
     Context* context;
     ItemInf() noexcept;
@@ -44,12 +44,12 @@ public:
     void select_context(std::int32_t index);
     void set_speed_scale(float value);
     // Native whole-pool byte initialization requires fresh, resource-free
-    // Item/Animation storage. It is not a general release/reset operation.
+    // Item/SprtInf storage. It is not a general release/reset operation.
     void initialize_pool();
     std::int32_t initialize(std::int32_t index);
-    void spawn_many(const Vector3* position,std::int32_t count,std::int32_t type);
+    void spawn_many(const FVector* position,std::int32_t count,std::int32_t type);
     // Primary spawning is maintained; original frame callbacks remain open.
-    Item* spawn(std::int32_t type,const Vector3& position,std::uint32_t color,float angle,float speed,
+    Item* spawn(std::int32_t type,const FVector& position,std::uint32_t color,float angle,float speed,
                 std::int32_t delay,std::uint32_t extra,std::int32_t sound);
     static std::int32_t update_callback(void* owner);
     std::int32_t update_main();

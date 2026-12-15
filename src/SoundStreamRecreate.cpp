@@ -5,7 +5,7 @@
 
 namespace th20 {
 
-HRESULT StreamingSound::recreate(TrackFormat* track) {
+HRESULT CStreamingSound::recreate(TrackFormat* track) {
     playing = FALSE;
     DWORD index;
     if (buffers) {
@@ -61,7 +61,7 @@ HRESULT StreamingSound::recreate(TrackFormat* track) {
     return S_OK;
 }
 
-double StreamingSound::elapsed_seconds() {
+double CStreamingSound::elapsed_seconds() {
     double elapsed = window_state.current_seconds();
     elapsed -= start_time + accumulated_pause;
     double duration = static_cast<double>(static_cast<LONG>(wave->format->total_bytes));
@@ -78,7 +78,7 @@ double StreamingSound::elapsed_seconds() {
     return elapsed;
 }
 
-void StreamingSound::seek_seconds(double seconds) {
+void CStreamingSound::seek_seconds(double seconds) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(12));
     buffers[0]->Stop();
     DWORD offset = static_cast<int>(wave->format->format.nSamplesPerSec * seconds);
@@ -95,7 +95,7 @@ void StreamingSound::seek_seconds(double seconds) {
     start_time -= seconds;
 }
 
-HRESULT StreamingSound::change_track(TrackFormat* track) {
+HRESULT CStreamingSound::change_track(TrackFormat* track) {
     [[maybe_unused]] HRESULT result = S_OK;
     double elapsed = elapsed_seconds();
     wave->format = track;

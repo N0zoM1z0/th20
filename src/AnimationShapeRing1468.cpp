@@ -2,7 +2,7 @@
 // All 387 original x86 instruction heads, native 0x2C frame/RET 0x28,
 // eleven game/runtime E8 site targets and 26 PE HIGHLOW site targets are
 // independently attested; entire original 1468B canonical replay exact.
-// The enclosing 5993B Animation Draw dispatcher remains NONEXACT.
+// The enclosing 5993B SprtInf Draw dispatcher remains NONEXACT.
 #include "AnimationDrawDetailedOwner.hpp"
 #include "AnimationRendererStorage.hpp"
 #include "AnimationQuadSubmitOwner.hpp"

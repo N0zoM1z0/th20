@@ -1,5 +1,5 @@
 // Whole original 863B/226-native-i386 elliptic TRIANGLEFAN strict exact.
-// Genuine Vector3 ctor before perimeter cursor increment; the original
+// Genuine FVector ctor before perimeter cursor increment; the original
 // 12 E8/9 HIGHLOW physical roles and all 863/863 native bytes agree.
 #include "AnimationDrawDetailedOwner.hpp"
 #include "AnimationRendererStorage.hpp"
@@ -35,7 +35,7 @@ std::int32_t AnimationDrawDetailedOwner::draw_shape_43c180(
     current[0].color=center_color;
     current[0].position.x+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d0;
     current[0].position.y+=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->field_d4;
-    Vector3 offset;
+    FVector offset;
     ++current;
     const float step=(native_pi*native_two)/static_cast<float>(segment_count);
     for (std::int32_t i=0;i<segment_count+1;++i) {

@@ -2,7 +2,7 @@
 // Natural 5 x20B vertex-ring geometry, true D3D9 type=3 line strip and
 // twelve independently original E8 /17 PE HIGHLOW roles are strict 2169/2169.
 // The sibling 1980B rectangle is independently whole exact, while their
-// enclosing 5993B Animation Draw dispatcher remains NONEXACT.
+// enclosing 5993B SprtInf Draw dispatcher remains NONEXACT.
 #include "AnimationDrawDetailedOwner.hpp"
 #include "AnimationRendererStorage.hpp"
 #include "AnimationQuadSubmitOwner.hpp"
@@ -13,7 +13,7 @@
 #include <cstdint>
 
 namespace th20 {
-void __cdecl animation_shape_xy(Vector3&,float,float,float,float,float,float);
+void __cdecl animation_shape_xy(FVector&,float,float,float,float,float,float);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
 std::int32_t AnimationDrawDetailedOwner::draw_shape_43b0e0(

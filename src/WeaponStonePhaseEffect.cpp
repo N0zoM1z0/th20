@@ -14,27 +14,27 @@
 
 namespace th20 {
 // MeshResourceAccess.cpp owns this specialization and its compiler profile.
-extern template RenderMesh* DiagnosticAllocator::allocate_object<RenderMesh,int,int,int,int>(
+extern template RenderMeshInf* DiagnosticAllocator::allocate_object<RenderMeshInf,int,int,int,int>(
     const char*,int,int,int,int);
 extern const float native_pi_56e0f0;
 extern const float native_negative_pi_56e0f8;
 extern const float native_screen_half_2_56c8d0;
 extern const float native_twenty_56ec8c;
 extern const float native_twenty_four_56f7b4;
-extern std::int32_t weapon_stone_progress_animation_callback(Animation*);
+extern std::int32_t weapon_stone_progress_animation_callback(SprtInf*);
 
-void WeaponStoneInfo::initialize_phase_effect() {
-    const Vector3* source_position;
+void WeaponStoneInf::initialize_phase_effect() {
+    const FVector* source_position;
     if (player_record(0)->field_0c_value()!=7)
         source_position=&player(0)->position_ref();
     else
         source_position=weapon_28->phase_position();
-    const Vector3* selected_position=source_position;
-    const Vector3 position=*selected_position;
+    const FVector* selected_position=source_position;
+    const FVector position=*selected_position;
 
     process_allocator->release_object(mesh);
     mesh=nullptr;
-    mesh=process_allocator->allocate_object<RenderMesh,std::int32_t,std::int32_t,
+    mesh=process_allocator->allocate_object<RenderMeshInf,std::int32_t,std::int32_t,
         std::int32_t,std::int32_t>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\weaponstone.cpp:652 RenderMeshInf",
             12,12,0,view_index);

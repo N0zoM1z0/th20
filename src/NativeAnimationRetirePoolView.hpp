@@ -5,9 +5,9 @@
 #include "AnimationRuntimeOwner.hpp"
 #include "IntrusiveLink.hpp"
 namespace th20 {
-class Animation;
+class SprtInf;
 struct NativeAnimationRetirePoolView : AnimationPoolOwner {
-    void queue_retired_animation_44f840(Animation* animation,
-                                         IntrusiveList<Animation>* pending);
+    void queue_retired_animation_44f840(SprtInf* animation,
+                                         IntrusiveList<SprtInf>* pending);
 };
 }

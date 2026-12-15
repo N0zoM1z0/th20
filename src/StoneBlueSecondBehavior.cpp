@@ -34,7 +34,7 @@ void StoneBlueReimu2Inf::start_phase() {
     active = 1;
     phase_animation.retire();
     phase_y = native_screen_height_448_56d7c0;
-    Vector3 position(0.0f, phase_y, 0.0f);
+    FVector position(0.0f, phase_y, 0.0f);
     phase_animation = player(0)->animation_file_ref()->spawn("pl00", 25, position, 0.0f, -1, nullptr);
 }
 void StoneBlueMarisa2Inf::start_phase() {
@@ -42,7 +42,7 @@ void StoneBlueMarisa2Inf::start_phase() {
     active = 1;
     phase_animation.retire();
     phase_y = native_screen_height_448_56d7c0;
-    Vector3 position(0.0f, phase_y, 0.0f);
+    FVector position(0.0f, phase_y, 0.0f);
     phase_animation = player(0)->animation_file_ref()->spawn("pl01", 24, position, 0.0f, -1, nullptr);
 }
 

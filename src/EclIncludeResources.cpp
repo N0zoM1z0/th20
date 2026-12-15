@@ -9,14 +9,14 @@
 
 using namespace th20;
 
-AnimationFile* EnemyCtrlInf::set_animation_file(std::uint32_t index, AnimationFile* file) {
+SprtGroupInf* EnemyCtrlInf::set_animation_file(std::uint32_t index, SprtGroupInf* file) {
     animation_files.at(index) = file;
     return file;
 }
 
 namespace th20 {
 
-AnimationFile* AnimationRendererStorage::find_file(std::string_view filename) {
+SprtGroupInf* AnimationRendererStorage::find_file(std::string_view filename) {
     for (auto& file : files) {
         if (file && filename == static_cast<std::string_view>(file->filename)) return file;
     }
@@ -29,7 +29,7 @@ struct EclIncludeHeader {
     std::uint32_t magic, count;
 };
 
-std::int32_t EclFileLoader::include_resources(std::uint8_t* block) {
+std::int32_t EclResourceInf::include_resources(std::uint8_t* block) {
     auto* header = reinterpret_cast<EclIncludeHeader*>(block);
     if (header->magic != 0x4d494e41) return 0;
     auto* name = reinterpret_cast<char*>(&header[1]);

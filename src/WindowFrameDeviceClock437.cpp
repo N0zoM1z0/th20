@@ -11,7 +11,7 @@
 #include <cstdint>
 #include <cstddef>
 namespace th20 {
-extern GameController* current_game_controller;
+extern GameInf* current_game_controller;
 
 } // namespace th20
 

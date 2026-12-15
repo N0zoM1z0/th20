@@ -7,22 +7,22 @@
 
 namespace th20 {
 
-void AnimationPoolOwner::mark_animation_tree_for_retirement(Animation* animation) {
+void AnimationPoolOwner::mark_animation_tree_for_retirement(SprtInf* animation) {
     if (!animation) return;
     animation->retirement_state = 1;
     if (animation->child_links[1].next_value()) {
-        IntrusiveLink<Animation>* children = animation->child_links[1].next_value();
-        IntrusiveIterator<Animation> iterator = children->begin();
-        IntrusiveIterator<Animation>* end = children->end();
+        IntrusiveLink<SprtInf>* children = animation->child_links[1].next_value();
+        IntrusiveIterator<SprtInf> iterator = children->begin();
+        IntrusiveIterator<SprtInf>* end = children->end();
         for (; iterator.differs(end); iterator.advance()) {
-            IntrusiveLink<Animation>* link = iterator.get();
+            IntrusiveLink<SprtInf>* link = iterator.get();
             mark_animation_tree_for_retirement(link->node_access());
         }
     }
 }
 
 void AnimationPoolOwner::retire_handle(std::uint32_t index) {
-    Animation* animation = resolve_handle(index);
+    SprtInf* animation = resolve_handle(index);
     mark_animation_tree_for_retirement(animation);
 }
 

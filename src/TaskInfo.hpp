@@ -9,10 +9,10 @@ namespace th20 {
 // deletion and process callback registration remain open.
 struct TaskFlagWord { std::uint32_t bits; };
 
-class TaskInfo {
+class TaskInf {
 public:
-    TaskInfo() noexcept;
-    virtual ~TaskInfo();
+    TaskInf() noexcept;
+    virtual ~TaskInf();
     virtual void enable();
     virtual void disable();
 
@@ -20,10 +20,10 @@ public:
     void disable_callbacks();
 
     union { std::uint32_t flags; TaskFlagWord flag_word; };
-    FunctionChainNode* update_node;
-    FunctionChainNode* draw_node;
+    funcChainInf* update_node;
+    funcChainInf* draw_node;
 };
 
-static_assert(sizeof(void*) != 4 || sizeof(TaskInfo) == 16);
+static_assert(sizeof(void*) != 4 || sizeof(TaskInf) == 16);
 
 } // namespace th20

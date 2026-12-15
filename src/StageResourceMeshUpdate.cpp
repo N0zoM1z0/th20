@@ -20,11 +20,11 @@ extern const float native_screen_height_448_56d7c0;
 void __fastcall StageBackgroundFogOwner::update_meshes() {
     for (std::int32_t mesh_index = 0; mesh_index < 2; ++mesh_index) {
         if (scalars.meshes[mesh_index] != nullptr) {
-            Vector3* position = scalars.meshes[mesh_index]->positions;
-            Vector3 displacement;
+            FVector* position = scalars.meshes[mesh_index]->positions;
+            FVector displacement;
             Angle phase_x = mesh_phase_x[mesh_index];
             Angle phase_y = mesh_phase_y[mesh_index];
-            SpriteTexturedVertex* vertex;
+            sprtVERTEXC* vertex;
 
             if (mesh_mode == 1) {
                 scalars.meshes[mesh_index]->initialize(native_mesh_origin_x_56fa6c, 0.0f,

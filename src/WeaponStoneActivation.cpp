@@ -32,8 +32,8 @@ std::uint8_t PlayerRecord::component_state(std::int32_t component) {
     }
 }
 
-void WeaponStoneInfo::enable() {
-    TaskInfo::enable();
+void WeaponStoneInf::enable() {
+    TaskInf::enable();
     configure_from_record(player_record(0)->field_08_value());
     if (current_game_controller->restart()) {
         for (auto component : ProgressComponents::all)

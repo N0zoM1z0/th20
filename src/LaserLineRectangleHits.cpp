@@ -11,18 +11,18 @@
 namespace th20 {
 
 std::int32_t LaserLineInf::count_rectangle_hits(
-    const Vector3& center, const Vector3& size, float direction,
+    const FVector& center, const FVector& size, float direction,
     std::int32_t, std::int32_t argument, std::int32_t* enemy_overlap) {
     if (argument != 0 && field_6cc != 0) return 0;
 
     std::int32_t hit_count = 0;
     std::int32_t segment_count = 0;
-    Vector3 sample_position;
-    Vector3 half_size;
-    Vector3 local_position;
-    Vector3 step;
-    Vector3 local_step;
-    const Vector3 base_position_snapshot = this->position;
+    FVector sample_position;
+    FVector half_size;
+    FVector local_position;
+    FVector step;
+    FVector local_step;
+    const FVector base_position_snapshot = this->position;
     float distance = 16.0f / 2.0f;
     // The native counting path retains its sampled mask without publishing it.
     std::uint8_t segment_mask[512];

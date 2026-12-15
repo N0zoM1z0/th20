@@ -40,7 +40,7 @@ void PlayerRecord::spend_stone_charge(std::int32_t amount) {
     field_5c = std::clamp(field_5c, 0, 10000);
 }
 
-void StoneEnemyController::update() {
+void StoneEnemyCtrlInf::update() {
     if (session.field_70_is_two()) player_record(0)->set_field_5c(0);
     if (enemy_controller(0) && enemy_controller(0)->graze_reward_active() &&
         byte_b0_value() == 0 && current_front->has_dialogue() == 0) {
@@ -91,7 +91,7 @@ void StoneEnemyController::update() {
                     color = 3;
                 }
             }
-            spawn.position = Vector3{script_random.signed_unit() * 144.0f, 120.0f, 0.0f};
+            spawn.position = FVector{script_random.signed_unit() * 144.0f, 120.0f, 0.0f};
             spawn.health = stone_health[color][level];
             byte_b0 = 1;
             enemy_controller(0)->create(stone_script[color], spawn, nullptr);

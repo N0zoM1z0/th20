@@ -16,7 +16,7 @@ extern InputButtonState* process_input_views[4];
 extern void* native_scene_task_5c06a0;
 void release_scene_task_4217c0(void* task);
 
-std::int32_t GameController::update() {
+std::int32_t GameInf::update() {
     ++load_stage;
     player_table().add_field_1f0(1);
     if (process_graphics.flags.shutdown_request != 0) return 0;
@@ -37,7 +37,7 @@ std::int32_t GameController::update() {
     } else if (frame_timer.equals(30)) {
         prepare_stage_frame();
     }
-    if (native_scene_task_5c06a0 && static_cast<StageResourceOwner*>(native_scene_task_5c06a0)->flag_3_value())
+    if (native_scene_task_5c06a0 && static_cast<BackGroundInf*>(native_scene_task_5c06a0)->flag_3_value())
         release_scene_task_4217c0(native_scene_task_5c06a0);
     if (frame_timer.equals(5)) window_state.present_sleep_profile = 2;
     if (game_flags.bits >> 2 & 1u) {
@@ -74,23 +74,23 @@ std::int32_t GameController::update() {
     return 1;
 }
 
-std::int32_t GameController::draw() {
+std::int32_t GameInf::draw() {
     current_animation_pool->common_init_475170();
     if (game_flags.bits >> 2 & 1u) return 1;
     return 1;
 }
 
 std::int32_t __cdecl game_update_callback(void* owner) {
-    return static_cast<GameController*>(owner)->update();
+    return static_cast<GameInf*>(owner)->update();
 }
 std::int32_t __cdecl game_draw_callback(void* owner) {
-    return static_cast<GameController*>(owner)->draw();
+    return static_cast<GameInf*>(owner)->draw();
 }
 
-std::uint8_t GameController::flag_7_value() const {
+std::uint8_t GameInf::flag_7_value() const {
     return game_flags.bits >> 7 & 1u;
 }
-std::uint32_t StageResourceOwner::flag_3_value() const {
+std::uint32_t BackGroundInf::flag_3_value() const {
     return state_flags.hidden;
 }
 

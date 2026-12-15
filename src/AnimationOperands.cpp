@@ -5,7 +5,7 @@
 #include "MotionMath.hpp"
 namespace th20 {
 extern GameRandom progress_random;
-std::int32_t* Animation::integer_argument(std::int32_t* value, std::uint16_t mask, std::int32_t index) {
+std::int32_t* SprtInf::integer_argument(std::int32_t* value, std::uint16_t mask, std::int32_t index) {
     if (!(mask & (1u << index))) return value;
     switch(value[0]) {
     default: break;
@@ -19,7 +19,7 @@ std::int32_t* Animation::integer_argument(std::int32_t* value, std::uint16_t mas
     }
     return value;
 }
-float* Animation::float_argument(float* value, std::uint16_t mask, std::int32_t index) {
+float* SprtInf::float_argument(float* value, std::uint16_t mask, std::int32_t index) {
     if (!(mask & (1u << index))) return value;
     switch(static_cast<std::int32_t>(value[0])) {
     default:break;
@@ -41,7 +41,7 @@ float* Animation::float_argument(float* value, std::uint16_t mask, std::int32_t 
     }
     return value;
 }
-std::int32_t Animation::integer_value(std::int32_t value) {
+std::int32_t SprtInf::integer_value(std::int32_t value) {
     switch(value) {
     default:break;
     case 10000:return base.variables.field_00;
@@ -64,7 +64,7 @@ std::int32_t Animation::integer_value(std::int32_t value) {
     }
     return value;
 }
-float Animation::float_value(float value) {
+float SprtInf::float_value(float value) {
     switch(static_cast<std::int32_t>(value)) {
     default:break;
     case 10000:return static_cast<float>(base.variables.field_00);
@@ -106,7 +106,7 @@ float Animation::float_value(float value) {
     }
     return value;
 }
-Vector3& Animation::rotation_sum() {
+FVector& SprtInf::rotation_sum() {
     vector_5d0=base.vector_38;
     if(parent_558 && !((base.flags.word_04>>12)&1u)) {
         vector_5d0+=parent_558->rotation_sum();
@@ -116,14 +116,14 @@ Vector3& Animation::rotation_sum() {
     }
     return vector_5d0;
 }
-Vector3& Animation::transform_direction(Vector3& value, std::int32_t rotate, std::int32_t scale) {
+FVector& SprtInf::transform_direction(FVector& value, std::int32_t rotate, std::int32_t scale) {
     if(parent_558 && !((base.flags.word_04>>12)&1u)) {
-        Animation* parent=parent_558;
+        SprtInf* parent=parent_558;
         parent->transform_direction(value,(base.flags.word_04>>5)&1u,(base.flags.word_04>>22)&1u);
     }
     if(rotate) rotate_xy(value,value,rotation_z_value());
     if(scale) {value.x*=scale_x_value();value.y*=scale_y_value();}
     return value;
 }
-AnmInstruction* AnimationFile::script(std::int32_t index) { return scripts[index]; }
+AnmInstruction* SprtGroupInf::script(std::int32_t index) { return scripts[index]; }
 } // namespace th20

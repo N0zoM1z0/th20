@@ -35,19 +35,19 @@ std::int32_t starting_new_game();
 
 std::int32_t delay_before_loading() { return starting_new_game() == 0 ? 1 : 0; }
 
-void GameController::set_flag_23(std::uint32_t value) {
+void GameInf::set_flag_23(std::uint32_t value) {
     game_flags.flag23.bit23 = value;
 }
 Player* create_player(std::int32_t index);
-class StageResourceOwner;
+class BackGroundInf;
 
-StageResourceOwner* create_stage_resource(const char* filename, std::int32_t index);
-BulletController* create_bullet_controller(std::int32_t index);
+BackGroundInf* create_stage_resource(const char* filename, std::int32_t index);
+BulletInf* create_bullet_controller(std::int32_t index);
 void create_task_514240();
-EnemyController* create_enemy_controller(std::int32_t index, const char* filename);
+EnemyCtrlInf* create_enemy_controller(std::int32_t index, const char* filename);
 std::int32_t __cdecl game_update_callback(void* owner);
 std::int32_t __cdecl game_draw_callback(void* owner);
-void __fastcall interrupt_animation_mode2(Animation* animation);
+void __fastcall interrupt_animation_mode2(SprtInf* animation);
 
 std::int32_t initial_session_78[6] = {5, 5, 5, 5, 0, 0};
 std::int32_t initial_table_218[6] = {10000, 10000, 10000, 10000, 10000, 100000};
@@ -55,7 +55,7 @@ std::int32_t initial_table_21c[6] = {200000, 500000, 700000, 1000000, 500000, 10
 extern std::int32_t native_starting_mode_5afcfc;
 extern char native_replay_filename_5c4b20[256];
 
-std::int32_t GameController::load() {
+std::int32_t GameInf::load() {
     const char* background_filename;
 
     native_frame_device_5c4a00->reset_time_slot(0);
@@ -240,14 +240,14 @@ std::int32_t GameController::load() {
         progress_save_manager_5c6108->primary_profile()
             ->practice[session.mode()][session.clamped_field_1f4() - 1].field_09 = 1;
     session.capture_load_time();
-    static_cast<TaskInfo*>(this)->enable();
+    static_cast<TaskInf*>(this)->enable();
     return 0;
 
 failed:
     game_flags.bits |= 8u;
     process_graphics.fail_load();
     process_graphics.worker_0.close_and_detach();
-    static_cast<TaskInfo*>(this)->enable();
+    static_cast<TaskInf*>(this)->enable();
     return -1;
 }
 

@@ -26,9 +26,9 @@ extern void* native_scene_task_5c06a0;
 extern void* native_scene_task_5c6114;
 void release_scene_task_4217c0(void* task);
 void destroy_stone_enemy_controller();
-TaskInfo* pause_task_4bd590();
+TaskInf* pause_task_4bd590();
 
-GameController::~GameController() {
+GameInf::~GameInf() {
     ecl_diagnostic_hint("shutdown GameTaskInf\n");
     clear_flag_6();
     if (progress_save_manager_5c6108) progress_save_manager_5c6108->commit();
@@ -73,11 +73,11 @@ GameController::~GameController() {
         current_front->release_stage_resources();
         release_scene_task_4217c0(native_scene_task_5c06a0);
         native_scene_task_5c06a0 = process_stage_resource;
-        TaskInfo* pause = pause_task_4bd590();
+        TaskInf* pause = pause_task_4bd590();
         pause->disable();
-        TaskInfo* bullets = bullet_controller(0);
+        TaskInf* bullets = bullet_controller(0);
         bullets->disable();
-        static_cast<TaskInfo*>(native_scene_task_5c60fc)->disable();
+        static_cast<TaskInf*>(native_scene_task_5c60fc)->disable();
         item_controller(0)->initialize_pool();
     }
     if (!session.flag0_value() && !session.flag4_value()) {
@@ -89,9 +89,9 @@ GameController::~GameController() {
     destroy_bomb_controller(0);
     destroy_card(0);
     weapon_stone_info(0)->retire_for_transition();
-    TaskInfo* weapon = weapon_stone_info(0);
+    TaskInf* weapon = weapon_stone_info(0);
     weapon->disable();
-    TaskInfo* menu = stone_menu_info();
+    TaskInf* menu = stone_menu_info();
     menu->disable();
     process_chain->remove(update_node);
     process_chain->remove(draw_node);

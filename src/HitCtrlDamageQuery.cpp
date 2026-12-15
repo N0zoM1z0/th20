@@ -6,10 +6,10 @@
 
 namespace th20 {
 
-int __cdecl apply_shot_hit(DamageRegion* region, const Vector3& position,
+int __cdecl apply_shot_hit(HitInf* region, const FVector& position,
                            const Vector2* size, float direction, float radius) {
-    PlayerShot* shot = region->player_shot();
-    [[maybe_unused]] Vector3 contact = position;
+    ShotInf* shot = region->player_shot();
+    [[maybe_unused]] FVector contact = position;
     if (shot->field_4c) {
         int damage = (shot->*shot->field_4c)(position, size, direction, radius);
         return damage;
@@ -17,10 +17,10 @@ int __cdecl apply_shot_hit(DamageRegion* region, const Vector3& position,
     return shot->finish_hit();
 }
 
-int __cdecl apply_single_damage(DamageRegion* region, const Vector3& position,
+int __cdecl apply_single_damage(HitInf* region, const FVector& position,
                                 const Vector2*, float, float) {
-    PlayerShot* shot = region->player_shot();
-    Vector3 contact = region->position() + position;
+    ShotInf* shot = region->player_shot();
+    FVector contact = region->position() + position;
     contact /= 2.0f;
     contact.z = 0.0f;
     int damage = shot->field_ac;
@@ -29,12 +29,12 @@ int __cdecl apply_single_damage(DamageRegion* region, const Vector3& position,
 }
 
 namespace {
-using HitCallback = int (__cdecl*)(DamageRegion*, const Vector3&, const Vector2*, float, float);
+using HitCallback = int (__cdecl*)(HitInf*, const FVector&, const Vector2*, float, float);
 const HitCallback damage_callbacks[] = {nullptr, &apply_shot_hit, &apply_single_damage};
 }
 
-int HitCtrlInf::query_damage(const Vector3& position, const Vector2* bounds, float angle, float radius,
-                             int* secondary_damage, Vector3* impact, int preview, EnemyHandle target) {
+int HitCtrlInf::query_damage(const FVector& position, const Vector2* bounds, float angle, float radius,
+                             int* secondary_damage, FVector* impact, int preview, EnemyHandle target) {
     if (!context->player()->frame_changed()) return 0;
     int total = 0;
     int damage = context->bomb_controller()->event(&position, bounds);
@@ -74,7 +74,7 @@ int HitCtrlInf::query_damage(const Vector3& position, const Vector2* bounds, flo
                 }
             }
             if (secondary_damage && link->node_access()->flags.fields.bit4) *secondary_damage = 1;
-            DamageRegion* region = link->node_access();
+            HitInf* region = link->node_access();
             if (link->node_access()->value_9c < 9999999 &&
                 link->node_access()->value_9c <= link->node_access()->value_98) {
                 // The original continues with the saved region and re-reads the link.
@@ -91,11 +91,11 @@ int HitCtrlInf::query_damage(const Vector3& position, const Vector2* bounds, flo
             }
             if (region->group > 0 && region->group <= 4) group_applied_damage[region->group - 1] = damage;
             total += damage;
-            if (impact) *impact = region->motion.operator Vector3();
+            if (impact) *impact = region->motion.operator FVector();
             if (total > 0) {
                 auto* enemy = context->enemy_controller()->find(target.get());
                 if (enemy) {
-                    Vector3 reward_position = region->motion.position_ref() - position;
+                    FVector reward_position = region->motion.position_ref() - position;
                     reward_position /= 2.0f;
                     reward_position += position;
                     weapon_stone_info(0)->record_damage(&reward_position,

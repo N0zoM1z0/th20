@@ -9,10 +9,10 @@
 #include <cstddef>
 #include <cstdint>
 namespace th20 {
-class Animation;
+class SprtInf;
 
 struct NativePolygonGroupOptions {
-    Vector3 position;
+    FVector position;
     std::uint8_t unresolved_0c_to_24[0x18];
     std::uint32_t control_24;
     std::uint8_t choose_animation_28;
@@ -20,10 +20,10 @@ struct NativePolygonGroupOptions {
 static_assert(offsetof(NativePolygonGroupOptions,control_24)==0x24);
 static_assert(offsetof(NativePolygonGroupOptions,choose_animation_28)==0x28);
 
-// The native 8B AnimationCallback base owns the vptr and Animation* at +4.
+// The native 8B SprtFuncBaseInf base owns the vptr and SprtInf* at +4.
 // A further opaque four-byte token at +0xB98 has provisional pointer
 // semantics; its address/storage and native raw-word assignments are proven.
-class NativePolygonMotionGroup : public AnimationCallback {
+class EffectLineSpark2Inf : public SprtFuncBaseInf {
 public:
     // The actual group ctor constructs std::array directly at offset 0x08.
     std::array<NativePolygonSegmentSlot,3> segments_08;
@@ -31,22 +31,22 @@ public:
     Timer timer_b88;
     // Opaque four-byte resource token, pointer interpretation provisional.
     void* value_b98;
-    Vector3 saved_position_b9c;
+    FVector saved_position_b9c;
     std::uint8_t use_animation_position_ba8;
 
-    explicit NativePolygonMotionGroup(Animation* owner);
-    ~NativePolygonMotionGroup() override;
+    explicit EffectLineSpark2Inf(SprtInf* owner);
+    ~EffectLineSpark2Inf() override;
     std::int32_t update() override;
     std::int32_t draw() override;
     std::int32_t configure_group_45fb60(const NativePolygonGroupOptions& config,
                                        std::int32_t value);
 };
-static_assert(sizeof(NativePolygonMotionGroup)==0xBAC);
-static_assert(offsetof(AnimationCallback,animation)==4);
-static_assert(offsetof(NativePolygonMotionGroup,segments_08)==8);
-static_assert(offsetof(NativePolygonMotionGroup,control_b84)==0xB84);
-static_assert(offsetof(NativePolygonMotionGroup,timer_b88)==0xB88);
-static_assert(offsetof(NativePolygonMotionGroup,value_b98)==0xB98);
-static_assert(offsetof(NativePolygonMotionGroup,saved_position_b9c)==0xB9C);
-static_assert(offsetof(NativePolygonMotionGroup,use_animation_position_ba8)==0xBA8);
+static_assert(sizeof(EffectLineSpark2Inf)==0xBAC);
+static_assert(offsetof(SprtFuncBaseInf,animation)==4);
+static_assert(offsetof(EffectLineSpark2Inf,segments_08)==8);
+static_assert(offsetof(EffectLineSpark2Inf,control_b84)==0xB84);
+static_assert(offsetof(EffectLineSpark2Inf,timer_b88)==0xB88);
+static_assert(offsetof(EffectLineSpark2Inf,value_b98)==0xB98);
+static_assert(offsetof(EffectLineSpark2Inf,saved_position_b9c)==0xB9C);
+static_assert(offsetof(EffectLineSpark2Inf,use_animation_position_ba8)==0xBA8);
 } // namespace th20

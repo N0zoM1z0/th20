@@ -3,7 +3,7 @@
 
 namespace th20 {
 
-AnimationFile* StageResourceOwner::animation_file() {
+SprtGroupInf* BackGroundInf::animation_file() {
     return animation_file_value;
 }
 
@@ -17,7 +17,7 @@ void StageBackgroundFogOwner::set_fog(std::int32_t duration,
     fog_interpolation.reset_timer();
 }
 
-void StageResourceOwner::set_fog(std::int32_t duration,
+void BackGroundInf::set_fog(std::int32_t duration,
                                   std::int32_t mode,
                                   const FogValue& target) {
     script_state.set_fog(duration, mode, target);

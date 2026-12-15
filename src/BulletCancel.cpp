@@ -20,8 +20,8 @@ std::int32_t Bullet::cancel(std::int32_t mode) {
     cancel_animation_handle(animation_handle);
     if (((flags.bits >> 9)&1u)==0) {
         if (cancel_script>=0) {
-            BulletController* owner=context->bullet_controller();
-            AnimationFile* file=context->bullet_controller()->animation_file();
+            BulletInf* owner=context->bullet_controller();
+            SprtGroupInf* file=context->bullet_controller()->animation_file();
             const std::int32_t script_id=cancel_script;
             const std::uint32_t value=file->spawn("bullet",script_id,position,0.0f,-1,nullptr).value;
             const std::uint32_t handle_copy=value;

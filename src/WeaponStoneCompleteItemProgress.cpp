@@ -8,7 +8,7 @@
 namespace th20 {
 void __fastcall cancel_animation_handle(const AnimationHandle& handle);
 
-void WeaponStoneInfo::complete_item_progress() {
+void WeaponStoneInf::complete_item_progress() {
     process_sound.request_effect_at(0x1c,player(0)->position_ref().x);
     initialize_progress_effect();
     if (handle_20!=0)

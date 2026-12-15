@@ -6,9 +6,9 @@ namespace th20 {
 // Independently observed identity matrix used by the text atlas path.
 extern const Matrix4 native_text_identity_56f308 = Matrix4::identity_value();
 
-void Animation::set_texture_rectangle(std::int32_t x, std::int32_t y,
+void SprtInf::set_texture_rectangle(std::int32_t x, std::int32_t y,
                                       std::int32_t width, std::int32_t height) {
-    SpriteData* sprite = sprite_data();
+    SprtDataInf* sprite = sprite_data();
     base.vectors_378[0].x = base.vectors_378[2].x =
         static_cast<float>(x) / sprite->extent_20;
     base.vectors_378[1].x = base.vectors_378[3].x =

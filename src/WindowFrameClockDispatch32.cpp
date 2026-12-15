@@ -1,5 +1,5 @@
 // Original 32B Window/frame dispatch leaf at 0x004193C0.
-// Calls the real process frame update when present, then the Card clock.
+// Calls the real process frame update when present, then the CardInf clock.
 #include "NativeCardClockViews.hpp"
 #include "NativeWindowFrameClockView.hpp"
 namespace th20 {

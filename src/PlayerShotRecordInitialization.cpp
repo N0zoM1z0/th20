@@ -6,7 +6,7 @@
 namespace th20 {
 extern GameRandom script_random;
 extern const float native_negative_pi, native_two;
-std::int32_t PlayerShot::initialize_vertical_target_spread(std::int32_t) {
+std::int32_t ShotInf::initialize_vertical_target_spread(std::int32_t) {
     float closest = 999.0f;
     auto& list = context->enemy_controller()->enemy_list();
     {
@@ -30,15 +30,15 @@ std::int32_t PlayerShot::initialize_vertical_target_spread(std::int32_t) {
 }
 float PlayerShotController::angle_value() const { return static_cast<float>(angle_12560); }
 float PlayerShotController::spread_factor() const { return field_12564; }
-std::int32_t PlayerShot::initialize_option_pattern_angle(std::int32_t) {
+std::int32_t ShotInf::initialize_option_pattern_angle(std::int32_t) {
     auto* record = context->player()->shot_record(record_index);
-    Vector3 position;
+    FVector position;
     return field_110->previous_fixed_ref().to_vector3(position),
         motion.set_position(position),
         motion.set_angle(owner->angle_value() + record->angle + record->launch_spread * owner->spread_factor()),
         0;
 }
-std::int32_t PlayerShot::initialize_local_nearest_target(std::int32_t) {
+std::int32_t ShotInf::initialize_local_nearest_target(std::int32_t) {
     auto* controller = context->enemy_controller();
     auto& position = motion.position_ref();
     auto target_handle = controller->nearest_target(position, 128.0f);
@@ -54,5 +54,5 @@ std::int32_t PlayerShot::initialize_local_nearest_target(std::int32_t) {
     }
     return 0;
 }
-std::int32_t PlayerShot::initialize_noop(std::int32_t) { return 0; }
+std::int32_t ShotInf::initialize_noop(std::int32_t) { return 0; }
 } // namespace th20

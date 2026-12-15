@@ -28,15 +28,15 @@ namespace th20 {
 extern GameRandom progress_random;
 extern GameRandom native_random_5ba4e0;
 extern GameRandom native_random_5ba4fc;
-extern template Animation* DiagnosticAllocator::allocate_object<Animation>(const char*);
+extern template SprtInf* DiagnosticAllocator::allocate_object<SprtInf>(const char*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics* graphics);
 
-// Graphics-specific mode setter; draw submission belongs to Animation.
-struct NativeSurfaceSprite : Animation {
+// Graphics-specific mode setter; draw submission belongs to SprtInf.
+struct NativeSurfaceSprite : SprtInf {
     void set_mode_2_3_4dda30(std::uint8_t value);
 };
 
-std::uint32_t __fastcall animation_draw_enabled(Animation* animation);
+std::uint32_t __fastcall animation_draw_enabled(SprtInf* animation);
 
 // Startup factories in other subsystems; their results are owned elsewhere.
 class InputInf;
@@ -160,15 +160,15 @@ std::int32_t __cdecl graphics_startup_4dd600(void*) {
     create_fps_task();
     create_input_422b00();
     static_cast<AnimationRendererStorage*>(current_animation_pool)->load_resources_44d020();
-    process_graphics.surface_sprite_0 = process_allocator->allocate_object<Animation>(
+    process_graphics.surface_sprite_0 = process_allocator->allocate_object<SprtInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\mother.cpp:233 SprtInf");
-    process_graphics.surface_sprite_1 = process_allocator->allocate_object<Animation>(
+    process_graphics.surface_sprite_1 = process_allocator->allocate_object<SprtInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\mother.cpp:234 SprtInf");
-    process_graphics.surface_sprite_2 = process_allocator->allocate_object<Animation>(
+    process_graphics.surface_sprite_2 = process_allocator->allocate_object<SprtInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\mother.cpp:235 SprtInf");
-    process_graphics.surface_sprite_3 = process_allocator->allocate_object<Animation>(
+    process_graphics.surface_sprite_3 = process_allocator->allocate_object<SprtInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\mother.cpp:236 SprtInf");
-    process_graphics.surface_sprite_4 = process_allocator->allocate_object<Animation>(
+    process_graphics.surface_sprite_4 = process_allocator->allocate_object<SprtInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\mother.cpp:237 SprtInf");
     graphics_scene_draw_hook = nullptr;
     graphics_overlay_draw_hook = nullptr;
@@ -180,7 +180,7 @@ std::int32_t register_graphics_chain() {
     graphics->reset_view_selection();
     graphics->field_b14 = 0;
     std::int32_t result;
-    FunctionChainNode* node = process_chain->create(graphics_update_4dc510);
+    funcChainInf* node = process_chain->create(graphics_update_4dc510);
     node->set_userdata(graphics);
     node->set_before_insert(graphics_startup_4dd600);
     node->enable();
@@ -204,7 +204,7 @@ std::int32_t register_graphics_chain() {
 }
 
 
-std::int32_t Animation::submit_draw() {
+std::int32_t SprtInf::submit_draw() {
     return current_animation_pool->draw(this);
 }
 
@@ -295,7 +295,7 @@ std::int32_t __cdecl graphics_draw_world_4dc8b0(void*) {
         process_graphics.get_device()->SetRenderState(D3DRS_DESTBLENDALPHA, D3DBLEND_ZERO);
         process_graphics.get_device()->SetRenderState(D3DRS_BLENDOPALPHA, D3DBLENDOP_ADD);
         SpriteColoredVertex vertices[4];
-        vertices[3].position = Vector3(static_cast<float>(process_graphics.viewports[3].viewport.x),
+        vertices[3].position = FVector(static_cast<float>(process_graphics.viewports[3].viewport.x),
                                        static_cast<float>(process_graphics.viewports[3].viewport.y), 0.0f);
         vertices[2].position = vertices[3].position;
         vertices[1].position = vertices[2].position;
@@ -345,9 +345,9 @@ std::int32_t __cdecl graphics_draw_world_4dc8b0(void*) {
     return 1;
 }
 
-// Non-owning AnimationFile view; the 26B native getter at 0x004BFB00 returns
+// Non-owning SprtGroupInf view; the 26B native getter at 0x004BFB00 returns
 // one loaded texture.
-struct NativeSurfaceFile : AnimationFile {
+struct NativeSurfaceFile : SprtGroupInf {
     IDirect3DTexture9* texture_4bfb00(std::int32_t index);
 };
 

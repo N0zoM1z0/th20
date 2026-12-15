@@ -10,7 +10,7 @@ std::int32_t __fastcall graphics_disable_fog(Graphics*);
 std::int32_t __fastcall graphics_enable_depth_writes(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
-std::int32_t StageResourceOwner::draw_background_late() {
+std::int32_t BackGroundInf::draw_background_late() {
     if (state_flags.hidden)
         return 1;
 
@@ -79,7 +79,7 @@ void AnimationRendererStorage::set_draw_tint(std::uint32_t color) {
     draw_color.value = color;
 }
 
-std::int32_t StageResourceOwner::draw_background_early() {
+std::int32_t BackGroundInf::draw_background_early() {
     if (state_flags.hidden)
         return 1;
 
@@ -155,12 +155,12 @@ std::int32_t StageResourceOwner::draw_background_early() {
 }
 
 std::int32_t __cdecl stage_background_early_callback(void* owner) {
-    return static_cast<StageResourceOwner*>(owner)->draw_background_early();
+    return static_cast<BackGroundInf*>(owner)->draw_background_early();
 }
 
 // Function-chain registration uses the original late-pass cdecl bridge.
 std::int32_t __cdecl stage_background_late_callback(void* owner) {
-    return static_cast<StageResourceOwner*>(owner)->draw_background_late();
+    return static_cast<BackGroundInf*>(owner)->draw_background_late();
 }
 
 } // namespace th20

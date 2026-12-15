@@ -1,4 +1,4 @@
-// Complete original 520B/149-i386 64-point trail ribbon AnimationCallback
+// Complete original 520B/149-i386 64-point trail ribbon SprtFuncBaseInf
 // update Boss. Real Timer<64 gate, alpha fade of previous colors, RNG
 // radial point generation, cumulative Vector2 position and bounded angle.
 // Lexical if/else state paths naturally emit the original final branches.
@@ -12,7 +12,7 @@
 namespace th20 {
 void polar2(Vector2& destination, float direction, float length);
 extern GameRandom progress_random;
-std::int32_t NativeRibbonTrailGroup::update() {
+std::int32_t EffectLineEffectInf::update() {
     if (timer_30c.less_than(64)) {
         if (timer_30c.changed()) {
             std::int32_t count = static_cast<std::int32_t>(timer_30c);

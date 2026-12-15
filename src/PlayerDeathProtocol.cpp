@@ -70,7 +70,7 @@ void PlayerTable::add_field_208_clamped(std::int32_t amount) {
 using namespace th20;
 
 std::uint32_t EffectInf::spawn_script(std::int32_t file_index, std::int32_t script,
-    const Vector3& position, float rotation) {
+    const FVector& position, float rotation) {
     const std::int32_t slot = select_handle_slot();
     if (slot == -1 || slot >= 1024) return 0;
     const std::uint32_t handle = files[file_index]->spawn(

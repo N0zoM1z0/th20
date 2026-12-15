@@ -3,12 +3,12 @@
 
 namespace th20 {
 
-using AnimationCornerArray = Vector3[4];
+using AnimationCornerArray = FVector[4];
 
 static_assert(offsetof(AnimationBase, flags) == 0x498);
-static_assert(sizeof(Vector3) == 12);
+static_assert(sizeof(FVector) == 12);
 
-void Animation::project_corners(Vector3* corners) {
+void SprtInf::project_corners(FVector* corners) {
     switch (base.flags.bytes_00.animation_mode) {
     case 0:
         reinterpret_cast<NativeAnimationCornerProjector*>(current_animation_pool)->project_corners_43eb40(

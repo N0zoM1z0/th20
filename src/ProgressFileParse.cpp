@@ -23,7 +23,7 @@ std::uint32_t ProgressRecordHeader::calculate_checksum(std::int32_t extent) cons
     return sum;
 }
 
-std::int32_t ProgressSaveManager::parse(ProgressSnapshot* snapshot) {
+std::int32_t ScoreInf::parse(ProgressSnapshot* snapshot) {
     if (!snapshot->file_buffer) {
 create_default:
         ecl_diagnostic_hint(progress_file_init);

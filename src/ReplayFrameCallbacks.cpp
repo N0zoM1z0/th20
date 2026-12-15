@@ -22,7 +22,7 @@ std::uint32_t ReplayInf::playback_stopped() { return (replay_flags.bits >> 1) & 
 
 namespace th20 {
 
-std::int32_t ReplayInputChunk::append_auxiliary(std::uint8_t amount) {
+std::int32_t ReplayRecDataInf::append_auxiliary(std::uint8_t amount) {
     *auxiliary_cursor = amount;
     ++auxiliary_cursor;
     return auxiliary_cursor - &auxiliary[0] >= 1200 ? 1 : 0;

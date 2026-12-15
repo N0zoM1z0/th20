@@ -17,8 +17,8 @@
 namespace th20 {
 
 
-void __fastcall set_animation_flag_byte_01_zero(Animation*);
-void __fastcall set_animation_flag_byte_01_one(Animation*);
+void __fastcall set_animation_flag_byte_01_zero(SprtInf*);
+void __fastcall set_animation_flag_byte_01_one(SprtInf*);
 
 void LaserCurveInf::slot_08() {
     for (;;) {
@@ -43,7 +43,7 @@ void LaserCurveInf::slot_08() {
             break;
 
         case 2: {
-            LaserCurvePathState* path = append_path_node(
+            CurveEquationInf* path = append_path_node(
                 static_cast<float>(command->operand_14));
             path->field_10 = 1;
 
@@ -73,7 +73,7 @@ void LaserCurveInf::slot_08() {
         }
 
         case 3: {
-            LaserCurvePathState* path = append_path_node(
+            CurveEquationInf* path = append_path_node(
                 static_cast<float>(command->operand_14));
             path->field_10 = 2;
 

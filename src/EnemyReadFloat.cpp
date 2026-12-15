@@ -53,7 +53,7 @@ std::int32_t EnemyCtrlInf::visible_enemy_count() {
     return count;
 }
 
-Enemy* EnemyCtrlInf::first_reward_target() {
+EnemyInf* EnemyCtrlInf::first_reward_target() {
     // Resolve the first populated slot, not the first handle that still resolves.
     auto target = std::ranges::find_if(data.handles, [](EnemyHandle handle) {
         return handle.get() != 0u;

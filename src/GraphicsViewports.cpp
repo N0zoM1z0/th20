@@ -32,9 +32,9 @@ std::int32_t Graphics::stop_background_music() {
 
 void Graphics::initialize_viewports() {
     ViewportState* state = &viewports[2];
-    state->vector_00 = Vector3(0.0f, 0.0f, 0.0f);
-    state->vector_0c = Vector3(0.0f, 0.0f, 0.0f);
-    state->vector_18 = Vector3(0.0f, 1.0f, 0.0f);
+    state->vector_00 = FVector(0.0f, 0.0f, 0.0f);
+    state->vector_0c = FVector(0.0f, 0.0f, 0.0f);
+    state->vector_18 = FVector(0.0f, 1.0f, 0.0f);
     state->field_of_view = 3.14159274f / 6.0f;
     state->viewport.x = 0;
     state->viewport.y = 0;
@@ -43,8 +43,8 @@ void Graphics::initialize_viewports() {
     state->viewport.min_z = 0.0f;
     state->viewport.max_z = 1.0f;
     state->field_f8 = 2;
-    state->vector_3c = Vector3(0.0f, 0.0f, 0.0f);
-    state->vector_48 = Vector3(0.0f, 0.0f, 0.0f);
+    state->vector_3c = FVector(0.0f, 0.0f, 0.0f);
+    state->vector_48 = FVector(0.0f, 0.0f, 0.0f);
     state->field_58 = window_state.scaled_width;
     state->field_5c = window_state.scaled_height;
     state->offset_x = 0;

@@ -2,18 +2,18 @@
 
 namespace th20 {
 
-TaskInfo::~TaskInfo() {
+TaskInf::~TaskInf() {
 }
 
-void TaskInfo::enable() {
+void TaskInf::enable() {
     enable_callbacks();
 }
 
-void TaskInfo::disable() {
+void TaskInf::disable() {
     disable_callbacks();
 }
 
-void TaskInfo::disable_callbacks() {
+void TaskInf::disable_callbacks() {
     if (update_node) update_node->disable();
     if (draw_node) draw_node->disable();
 }

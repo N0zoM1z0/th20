@@ -18,14 +18,14 @@ struct AnimationDrawDetailedOwner : AnimationDrawModeOwner {
     // 2-float output pointer; native RET 0x1C, no additional instance.
     void transform_projected_xy(Vector2* output, float x, float y,
                                 float sine, float cosine, float tx, float ty);
-    std::int32_t prepare_complex_mode6(Animation*);       // full original 0x00440340, strict exact
-    std::int32_t draw_complex_mode6(Animation*);             // 0x004408B0 native thiscall
-    std::int32_t prepare_simple_mode7(Animation*);          // actual original 0x00441430; EAX=0, RET 4
-    std::int32_t draw_simple_mode7(Animation*);              // 0x00441C00
-    std::int32_t draw_simple_mode8(Animation*);              // 0x00441F00
-    std::int32_t draw_strip_mode9(Animation*, void*, int);   // 0x00445350
-    std::int32_t draw_strip_mode11(Animation*, void*, int);  // 0x00445130
-    std::int32_t draw_mesh_2425(Animation*, void*, int);     // 0x00443020
+    std::int32_t prepare_complex_mode6(SprtInf*);       // full original 0x00440340, strict exact
+    std::int32_t draw_complex_mode6(SprtInf*);             // 0x004408B0 native thiscall
+    std::int32_t prepare_simple_mode7(SprtInf*);          // actual original 0x00441430; EAX=0, RET 4
+    std::int32_t draw_simple_mode7(SprtInf*);              // 0x00441C00
+    std::int32_t draw_simple_mode8(SprtInf*);              // 0x00441F00
+    std::int32_t draw_strip_mode9(SprtInf*, void*, int);   // 0x00445350
+    std::int32_t draw_strip_mode11(SprtInf*, void*, int);  // 0x00445130
+    std::int32_t draw_mesh_2425(SprtInf*, void*, int);     // 0x00443020
 
     // Complete original native 1204B/354-x86 polygon outline strict exact;
     // returns EAX=0/RET 0x18, reserves count+1 but publishes only count
@@ -53,7 +53,7 @@ struct AnimationDrawDetailedOwner : AnimationDrawModeOwner {
     // 240B original double-pass outline returns EAX zero, RET 0x24.
     std::int32_t draw_shape_43a1c0(float, float, float, float, float,
                             std::uint32_t, std::uint32_t, int, int);
-    // Native mode26 pushes Animation flag words +0x4AC AND +0x4A8;
+    // Native mode26 pushes SprtInf flag words +0x4AC AND +0x4A8;
     // callee 0x0043CD40 ends in RET 0x20, eight stack arguments.
     // Whole original 1116B two-point LINESTRIP EAX=0/RET 0x20.
     std::int32_t draw_shape_43cd40(float, float, float, float,

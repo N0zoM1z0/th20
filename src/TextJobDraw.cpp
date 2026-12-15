@@ -7,14 +7,14 @@
 
 namespace th20 {
 
-extern template void DiagnosticAllocator::release_referenced_object<TextJob>(TextJob* const&);
+extern template void DiagnosticAllocator::release_referenced_object<JapaneseStrInf>(JapaneseStrInf* const&);
 
-void Animation::set_anchors(std::uint32_t horizontal, std::uint32_t vertical) {
+void SprtInf::set_anchors(std::uint32_t horizontal, std::uint32_t vertical) {
     base.flags.horizontal_anchor = horizontal;
     base.flags.vertical_anchor = vertical;
 }
 
-void AsciiInf::prepare_text_job(const Vector3& position, TextJob* job) {
+void AsciiInf::prepare_text_job(const FVector& position, JapaneseStrInf* job) {
     job->frames = frames == 0 ? 1 : frames;
     job->position.x = position.x * window_state.scale;
     job->position.y = position.y * window_state.scale;
@@ -65,7 +65,7 @@ std::int32_t AsciiInf::draw_text_jobs(std::int32_t selected_layer) {
                             link->node_access()->animation.set_rotation(link->node_access()->rotation);
                         }
                         if (link->node_access()->shadow) {
-                            Vector3 position = link->node_access()->position;
+                            FVector position = link->node_access()->position;
                             position.x = 2.0f * window_state.scale + position.x;
                             position.y = 2.0f * window_state.scale + position.y;
                             {

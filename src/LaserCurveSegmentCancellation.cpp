@@ -69,15 +69,15 @@ std::int32_t LaserCurveInf::cancel_segments(std::uint8_t* segment_mask,
 }
 
 std::int32_t LaserCurveInf::cancel_ellipse(
-    const Vector3& center, float axis_x, float axis_y, float direction,
+    const FVector& center, float axis_x, float axis_y, float direction,
     std::int32_t, std::int32_t argument) {
     if (argument != 0 && field_6cc != 0) return 0;
 
-    LaserCurvePathPoint* current_point;
+    LaserCurveVtxInf* current_point;
     std::int32_t hit_count = 0;
     std::int32_t point_index = 0;
-    Vector3 point;
-    const Vector3 base_position_snapshot = this->position;
+    FVector point;
+    const FVector base_position_snapshot = this->position;
     std::uint8_t segment_mask[512];
     std::memset(segment_mask, 0, sizeof(segment_mask));
 
@@ -108,16 +108,16 @@ std::int32_t LaserCurveInf::cancel_ellipse(
 }
 
 std::int32_t LaserCurveInf::cancel_star(
-    const Vector3& center, float radius_a, float radius_b, float direction,
+    const FVector& center, float radius_a, float radius_b, float direction,
     std::int32_t sides,
     std::int32_t, std::int32_t argument) {
     if (argument != 0 && field_6cc != 0) return 0;
 
-    LaserCurvePathPoint* current_point;
+    LaserCurveVtxInf* current_point;
     std::int32_t hit_count = 0;
     std::int32_t point_index = 0;
-    Vector3 point;
-    const Vector3 base_position_snapshot = this->position;
+    FVector point;
+    const FVector base_position_snapshot = this->position;
     std::uint8_t segment_mask[512];
     std::memset(segment_mask, 0, sizeof(segment_mask));
 

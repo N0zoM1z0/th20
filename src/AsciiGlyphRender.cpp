@@ -12,7 +12,7 @@ namespace th20 {
 
 void AsciiInf::draw_text_line(TextLine* line) {
     int length = static_cast<int>(std::strlen(line->text));
-    Vector3 offset(0.0f, 0.0f, 0.0f);
+    FVector offset(0.0f, 0.0f, 0.0f);
     float width, height;
     const unsigned char* ch;
     animation_10.base.flags.bits_02.bit_10 = 1;
@@ -213,7 +213,7 @@ void AsciiInf::draw_text_line(TextLine* line) {
     case 2: offset.y = -height * window_state.scale; break;
     }
 
-    Vector3 start, draw_position, glyph_offset;
+    FVector start, draw_position, glyph_offset;
     start = offset;
     ch = reinterpret_cast<unsigned char*>(line->text);
     while (*ch) {

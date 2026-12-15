@@ -38,7 +38,7 @@ std::int32_t LaserInfiniteInf::slot_18() {
         position = context->enemy_controller()->selected(0)->position_ref();
     position += parameters.velocity * static_cast<float>(default_timer_clock);
     if (parameters.radial_offset != 0.0f) {
-        Vector3 offset;
+        FVector offset;
         polar(offset, angle, parameters.radial_offset);
         position.x += offset.x;
         position.y += offset.y;

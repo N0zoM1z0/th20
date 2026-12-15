@@ -7,11 +7,11 @@
 #include "IntrusiveLink.hpp"
 namespace th20 {
 void NativeEventDescendantPoolView::update_descendants_44efc0(std::uint32_t handle, std::int32_t event) {
-    Animation* animation=resolve_handle(handle);
+    SprtInf* animation=resolve_handle(handle);
     if (animation == nullptr) { } else {
-        IntrusiveLink<Animation>* children=&animation->child_links[1];
-        IntrusiveIterator<Animation> iter=children->begin();
-        IntrusiveIterator<Animation>* end=children->end();
+        IntrusiveLink<SprtInf>* children=&animation->child_links[1];
+        IntrusiveIterator<SprtInf> iter=children->begin();
+        IntrusiveIterator<SprtInf>* end=children->end();
         for (;iter.differs(end);iter.advance()) {
             auto* link=iter.get();
             link->node_access()->interrupt(event);

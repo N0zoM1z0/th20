@@ -2,7 +2,7 @@
 
 namespace th20 {
 
-std::int32_t LaserController::cancel_all(std::int32_t mode, std::int32_t argument) {
+std::int32_t LaserInf::cancel_all(std::int32_t mode, std::int32_t argument) {
     {
         auto& list = active;
         auto it = list.begin();

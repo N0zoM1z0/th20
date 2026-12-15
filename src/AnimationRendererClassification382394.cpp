@@ -11,11 +11,11 @@ int RendererGroup::classify_primary_44a090(int identifier) {
     int found=0;
     staging.reset(nullptr);
     {
-        IntrusiveList<Animation>* active=&main;
-        IntrusiveIterator<Animation> iterator=active->begin();
-        IntrusiveIterator<Animation>* end=active->end();
+        IntrusiveList<SprtInf>* active=&main;
+        IntrusiveIterator<SprtInf> iterator=active->begin();
+        IntrusiveIterator<SprtInf>* end=active->end();
         for(;iterator.differs(end);iterator.advance()) {
-            IntrusiveLink<Animation>* link=iterator.get();
+            IntrusiveLink<SprtInf>* link=iterator.get();
             if(link->node_access()->retirement_state==0) {
                 int index=link->node_access()->base.field_14;
                 if(index>=46 && index<=53) index -= 17;
@@ -34,11 +34,11 @@ int RendererGroup::classify_secondary_44a210(int identifier) {
     int found=0;
     staging.reset(nullptr);
     {
-        IntrusiveList<Animation>* active=&secondary;
-        IntrusiveIterator<Animation> iterator=active->begin();
-        IntrusiveIterator<Animation>* end=active->end();
+        IntrusiveList<SprtInf>* active=&secondary;
+        IntrusiveIterator<SprtInf> iterator=active->begin();
+        IntrusiveIterator<SprtInf>* end=active->end();
         for(;iterator.differs(end);iterator.advance()) {
-            IntrusiveLink<Animation>* link=iterator.get();
+            IntrusiveLink<SprtInf>* link=iterator.get();
             if(link->node_access()->retirement_state==0) {
                 int index=link->node_access()->base.field_14;
                 if(index>=29 && index<=36) index += 17;

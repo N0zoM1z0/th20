@@ -8,7 +8,7 @@
 #include <array>
 #include <cstdint>
 namespace th20 {
-AnimationFile* AnimationPoolOwner::file_by_index(std::int32_t index) {
+SprtGroupInf* AnimationPoolOwner::file_by_index(std::int32_t index) {
     auto& loaded=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files;
     return loaded[index];
 }

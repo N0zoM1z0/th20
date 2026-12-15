@@ -8,7 +8,7 @@
 #include <cstdint>
 #include <cstddef>
 namespace th20 {
-AnimationHandle AnimationRendererStorage::register_44c8f0(Animation* anim) {
+AnimationHandle AnimationRendererStorage::register_44c8f0(SprtInf* anim) {
     this->generation.operator++(0);
     this->generation &= 0xFFFFu;
     if (this->generation.slot_matches_449430(0)) {

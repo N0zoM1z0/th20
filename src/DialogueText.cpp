@@ -53,7 +53,7 @@ const char* decode(const char* input) {
 
 namespace th20 {
 
-Dialogue::Dialogue(std::uint8_t* input)
+MsgInf::MsgInf(std::uint8_t* input)
     : state(0), field_74(0), field_78(0), field_c8(0), script(nullptr),
       ready_state(0), field_108(0), field_10c(0), field_110(0), field_114(0),
       fields_118{}, text_width(0.0f), field_138(0), field_13c(0) {
@@ -80,7 +80,7 @@ Dialogue::Dialogue(std::uint8_t* input)
     handle_5c.resolve()->base.flags.word_04 &= ~0x400u;
     handle_60.resolve()->base.flags.word_04 &= ~0x400u;
     handle_64.resolve()->base.flags.word_04 &= ~0x400u;
-    AnimationEntryCallback follow = [](Animation* animation) {
+    AnimationEntryCallback follow = [](SprtInf* animation) {
         current_front->dialogue_value()->follow_box(animation);
         return 0;
     };
@@ -95,10 +95,10 @@ Dialogue::Dialogue(std::uint8_t* input)
     fields_118[2] = 0;
     fields_118[3] = 0;
     field_114 = 0;
-    positions[0] = Vector3(16.0f, 0.0f, 0.0f);
-    positions[1] = Vector3(16.0f, 0.0f, 0.0f);
-    positions[2] = Vector3(16.0f, 0.0f, 0.0f);
-    positions[3] = Vector3(16.0f, 0.0f, 0.0f);
+    positions[0] = FVector(16.0f, 0.0f, 0.0f);
+    positions[1] = FVector(16.0f, 0.0f, 0.0f);
+    positions[2] = FVector(16.0f, 0.0f, 0.0f);
+    positions[3] = FVector(16.0f, 0.0f, 0.0f);
     bullet_controller(0)->cancel_all(0);
     laser_controller(0)->cancel_all(0, 0);
     enemy_controller(0)->clear();
@@ -110,7 +110,7 @@ Dialogue::Dialogue(std::uint8_t* input)
     field_110 = 0;
 }
 
-Dialogue::~Dialogue() {
+MsgInf::~MsgInf() {
     for (std::int32_t index = 0; index < 4; ++index) {
         portraits[index].retire();
         portrait_overlays[index].retire();
@@ -124,10 +124,10 @@ Dialogue::~Dialogue() {
     handle_6c.retire();
 }
 
-void Dialogue::follow_box(Animation* animation) {
-    Animation* child = handle_6c.find_child(field_13c + 166, 0);
+void MsgInf::follow_box(SprtInf* animation) {
+    SprtInf* child = handle_6c.find_child(field_13c + 166, 0);
     if (child) {
-        Vector3 position;
+        FVector position;
         child->position(position);
         position.x = (2.0f / window_state.scale) * position.x;
         position.y = (2.0f / window_state.scale) * position.y;
@@ -146,6 +146,6 @@ void Dialogue::follow_box(Animation* animation) {
     }
 }
 
-std::int32_t Dialogue::ready() { return ready_state; }
+std::int32_t MsgInf::ready() { return ready_state; }
 
 } // namespace th20

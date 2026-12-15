@@ -1,5 +1,5 @@
-// Complete original 71B Card HUD two-animation closure, real 22B event bridge
-// and the shared 34B Animation VM event/update method.
+// Complete original 71B CardInf HUD two-animation closure, real 22B event bridge
+// and the shared 34B SprtInf VM event/update method.
 #include "NativeCardFinishViews.hpp"
 #include "NativeCardHudAnimationView.hpp"
 #include "Animation.hpp"
@@ -7,7 +7,7 @@
 #include <cstdint>
 namespace th20 {
 void NativeHudAnimationView::finish_stage_488900() {
-    reinterpret_cast<Animation*>(this)->activate_display(3);
+    reinterpret_cast<SprtInf*>(this)->activate_display(3);
 }
 void NativeCardHudView::clear_spell_effects_488ab0() {
     (*reinterpret_cast<std::array<NativeHudAnimationView*,2>*>(
@@ -17,7 +17,7 @@ void NativeCardHudView::clear_spell_effects_488ab0() {
 }
 // This is the immediate VM event path, unlike interrupt(), which also
 // notifies the callback and leaves the event pending until an update.
-void Animation::activate_display(std::int32_t event) {
+void SprtInf::activate_display(std::int32_t event) {
     base.field_438 = event;
     update();
 }

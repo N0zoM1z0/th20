@@ -5,7 +5,7 @@
 #include "DiagnosticAllocator.hpp"
 #include <cstdint>
 namespace th20 {
-void AnimationFile::clear() {
+void SprtGroupInf::clear() {
     if (bytes != nullptr) {
         reinterpret_cast<NativeFileClearPoolView*>(current_animation_pool)->detach_file_44fd30(this,0);
         for (std::int32_t index=0;index<texture_count;++index) {

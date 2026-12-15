@@ -8,7 +8,7 @@
 #include "WindowState.hpp"
 
 namespace th20 {
-std::uint32_t __fastcall animation_draw_color_490(Animation* animation);
+std::uint32_t __fastcall animation_draw_color_490(SprtInf* animation);
 }
 
 using namespace th20;
@@ -20,7 +20,7 @@ std::int32_t EffectPyramidInf::draw() {
     auto* facing = driver.resolve();
     static_cast<AnimationQuadSubmitOwner*>(current_animation_pool)->bind_native_texture_state(facing);
     center_marker.set_scale(driver.scale_x(), driver.scale_y());
-    Vector3 offset, origin;
+    FVector offset, origin;
     facing->position(offset);
     animation->position(origin);
     origin += offset;
@@ -73,13 +73,13 @@ std::int32_t EffectPyramidInf::draw() {
         highlighted == 2 ? ring : ring / 1.5f, 0.0f, 32, shadow.get(), shadow.get());
     PYRAMID_DRAW->draw_shape_43b960(draw_points[10].x + origin.x, draw_points[10].y + origin.y,
         highlighted == 1 ? ring : ring / 1.5f, 0.0f, 32, shadow.get(), shadow.get());
-    markers[2].set_position_forward(Vector3(draw_points[1].x + origin.x, draw_points[1].y + origin.y, 0.0f) /
+    markers[2].set_position_forward(FVector(draw_points[1].x + origin.x, draw_points[1].y + origin.y, 0.0f) /
         (window_state.scale_value() * 0.5f));
-    markers[3].set_position_forward(Vector3(draw_points[4].x + origin.x, draw_points[4].y + origin.y, 0.0f) /
+    markers[3].set_position_forward(FVector(draw_points[4].x + origin.x, draw_points[4].y + origin.y, 0.0f) /
         (window_state.scale_value() * 0.5f));
-    markers[1].set_position_forward(Vector3(draw_points[7].x + origin.x, draw_points[7].y + origin.y, 0.0f) /
+    markers[1].set_position_forward(FVector(draw_points[7].x + origin.x, draw_points[7].y + origin.y, 0.0f) /
         (window_state.scale_value() * 0.5f));
-    markers[0].set_position_forward(Vector3(draw_points[10].x + origin.x, draw_points[10].y + origin.y, 0.0f) /
+    markers[0].set_position_forward(FVector(draw_points[10].x + origin.x, draw_points[10].y + origin.y, 0.0f) /
         (window_state.scale_value() * 0.5f));
     center_marker.set_position_forward(origin / (window_state.scale_value() * 0.5f));
     int vertex = 0;

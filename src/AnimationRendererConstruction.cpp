@@ -8,10 +8,10 @@ namespace th20 {
 
 // Native quad templates: their reciprocal/depth and UV lanes are initialized
 // by the renderer constructor, before the first draw.
-struct UncoloredTexturedVertex { Vector3 position; float reciprocal_w, u, v; };
+struct UncoloredTexturedVertex { FVector position; float reciprocal_w, u, v; };
 static_assert(sizeof(UncoloredTexturedVertex)==24);
 UncoloredTexturedVertex native_world_quad_vertices[4];
-SpriteTexturedVertex native_quad_vertices[4];
+sprtVERTEXC native_quad_vertices[4];
 
 int __cdecl update_secondary_renderers_4508c0(AnimationPoolOwner*);
 int __cdecl draw_renderer_group_0_4508d0(AnimationRendererStorage*);

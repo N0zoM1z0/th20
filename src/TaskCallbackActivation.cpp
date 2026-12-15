@@ -6,10 +6,10 @@
     if (draw_node) draw_node->enable();
 
 namespace th20 {
-void TaskInfo::enable_callbacks() {
+void TaskInf::enable_callbacks() {
     TH20_TASK_ENABLE_BODY
 }
-void BulletController::enable() {
+void BulletInf::enable() {
     TH20_TASK_ENABLE_BODY
 }
 }

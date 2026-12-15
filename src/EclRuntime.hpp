@@ -41,7 +41,7 @@ struct EclScriptInterpolation : FloatInterpolation {
     void reset_time();
 };
 
-class EclManager;
+class SptInf;
 
 // Aggregate flag storage preserves the observed four-byte initialization.
 // The original source type name remains unknown.
@@ -53,7 +53,7 @@ struct EclRuntime {
     EclScriptPosition position;
     ScriptStack stack;
     std::int32_t async_id;
-    EclManager* manager;
+    SptInf* manager;
     std::int32_t signal;
     std::uint8_t rank;
     std::pmr::vector<EclScriptInterpolation> interpolators;
@@ -83,13 +83,13 @@ struct EclSubroutineRecord {
     std::uint8_t* header;
 };
 
-class EclLoader {
+class SptResourceInf {
 public:
     // File loading and include parsing precede the deleting destructor.
     // Derived loading borrows the process cache's writable resource buffers.
     virtual std::int32_t load(const char* path);
     virtual std::int32_t include_resources(std::uint8_t* block);
-    virtual ~EclLoader();
+    virtual ~SptResourceInf();
 
     std::uint32_t file_count;
     std::uint32_t subroutine_count;
@@ -98,21 +98,21 @@ public:
     std::pmr::vector<EclSubroutineRecord> records;
     ScriptStack globals;
 
-    EclLoader() noexcept;
+    SptResourceInf() noexcept;
     // Borrow writable resource buffers. These complete buffer methods have
     // semantic coverage; their compiler contributions remain nonexact.
     int append(std::uint8_t* buffer);
-    int activate(EclManager* manager, const char* name);
-    int select(EclManager* manager, const char* name);
-    int select_index(EclManager* manager, std::int32_t index);
+    int activate(SptInf* manager, const char* name);
+    int select(SptInf* manager, const char* name);
+    int select_index(SptInf* manager, std::int32_t index);
     std::int32_t subroutine_index(const char* name);
     EclInstruction* instruction(std::int32_t subroutine, std::int32_t offset);
 };
 
-class EclManager {
+class SptInf {
 public:
     // Native defaults are concrete zero-return methods, not pure virtual slots.
-    virtual ~EclManager();
+    virtual ~SptInf();
     virtual std::int32_t execute_opcode();
     virtual std::int32_t read_integer(std::int32_t index);
     virtual std::int32_t* integer_destination(std::int32_t index);
@@ -123,12 +123,12 @@ public:
     std::uint32_t field_08;
     EclRuntime* current_runtime;
     EclRuntime main;
-    EclLoader* loader;
+    SptResourceInf* loader;
     IntrusiveLink<EclRuntime> runtimes;
 
-    EclManager();
+    SptInf();
     void reset();
-    void set_loader(EclLoader* value);
+    void set_loader(SptResourceInf* value);
     int select(const char* name);
     void select_subroutine(const char* name);
     std::int32_t select_subroutine_index(std::int32_t index);
@@ -136,7 +136,7 @@ public:
     void set_offset(std::int32_t value);
     void set_time(float value);
     void subtract_time(float value);
-    EclLoader* loader_value() const;
+    SptResourceInf* loader_value() const;
     EclInstruction* current_instruction();
     int spawn(std::int32_t async_id, std::int32_t argument_skip);
     IntrusiveLink<EclRuntime>* find_runtime(std::int32_t async_id);
@@ -158,15 +158,15 @@ static_assert(offsetof(EclRuntime, flags) == 68);
 static_assert(sizeof(EclScriptInterpolation) == 56);
 static_assert(offsetof(EclScriptInterpolation, frame_base) == 44);
 static_assert(sizeof(EclSubroutineRecord) == 8);
-static_assert(sizeof(EclManager) == 112);
-static_assert(offsetof(EclManager, main) == 16);
-static_assert(offsetof(EclManager, loader) == 88);
-static_assert(offsetof(EclManager, runtimes) == 92);
-static_assert(sizeof(EclLoader) == 564);
-static_assert(offsetof(EclLoader, files) == 12);
-static_assert(offsetof(EclLoader, fields_10c) == 268);
-static_assert(offsetof(EclLoader, records) == 524);
-static_assert(offsetof(EclLoader, globals) == 540);
+static_assert(sizeof(SptInf) == 112);
+static_assert(offsetof(SptInf, main) == 16);
+static_assert(offsetof(SptInf, loader) == 88);
+static_assert(offsetof(SptInf, runtimes) == 92);
+static_assert(sizeof(SptResourceInf) == 564);
+static_assert(offsetof(SptResourceInf, files) == 12);
+static_assert(offsetof(SptResourceInf, fields_10c) == 268);
+static_assert(offsetof(SptResourceInf, records) == 524);
+static_assert(offsetof(SptResourceInf, globals) == 540);
 #endif
 
 } // namespace th20

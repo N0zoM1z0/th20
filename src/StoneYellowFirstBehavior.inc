@@ -62,7 +62,7 @@ void YELLOW_FIRST_OWNER::start_phase() {
     YELLOW_FIRST_PHASE_ANIMATION.retire();
     YELLOW_FIRST_PHASE_ANIMATION = particle_effect_info_for_session_437520(0)->spawn_effect(7, parameters, nullptr);
     reinterpret_cast<NativeBombEffectHandleView*>(&YELLOW_FIRST_PHASE_ANIMATION)->bind_owner_450850(this);
-    YELLOW_FIRST_PHASE_ANIMATION.set_entry_callback_forward_44f100([](Animation* animation) {
+    YELLOW_FIRST_PHASE_ANIMATION.set_entry_callback_forward_44f100([](SprtInf* animation) {
         auto* owner = static_cast<YELLOW_FIRST_OWNER*>(animation->user_data);
         animation->set_scale(static_cast<float>(static_cast<int>(owner->phase_timer_ref())) * 96.0f /
             static_cast<float>(weapon_phase_duration()) + 26.0f, 1.0f);

@@ -11,7 +11,7 @@
 struct IDirect3DVertexBuffer9;
 
 namespace th20 {
-struct SpriteData;
+struct SprtDataInf;
 
 // Native four records at +0x18, each independently constructed from ten
 // scalar words. Their field semantics are not yet fully classified.
@@ -24,12 +24,12 @@ struct RendererRecord {
 static_assert(sizeof(RendererRecord) == 0x28);
 
 struct RendererGroup {
-    IntrusiveList<Animation> main, secondary, staging;
+    IntrusiveList<SprtInf> main, secondary, staging;
     RendererGroup();
-    AnimationHandle spawn_normal_44b7f0(Animation* anim);
-    AnimationHandle spawn_flag2_44b840(Animation* anim);
-    AnimationHandle spawn_flag4_44b8e0(Animation* anim);
-    AnimationHandle spawn_flag6_44b890(Animation* anim);
+    AnimationHandle spawn_normal_44b7f0(SprtInf* anim);
+    AnimationHandle spawn_flag2_44b840(SprtInf* anim);
+    AnimationHandle spawn_flag4_44b8e0(SprtInf* anim);
+    AnimationHandle spawn_flag6_44b890(SprtInf* anim);
     int classify_primary_44a090(int identifier);
     int classify_secondary_44a210(int identifier);
 };
@@ -53,17 +53,17 @@ public:
     std::uint32_t field_b8 = 0, field_bc = 0, field_c0 = 0, field_c4 = 0;
     float field_c8 = 0, field_cc = 0, field_d0 = 0, field_d4 = 0;
     std::uint32_t field_d8 = 0;
-    Animation resident_dc;
+    SprtInf resident_dc;
     std::int32_t selected_view = 0, alternate_view = 0;
     RendererGroupArray renderers;
     AnimationPool pool;
     std::uint32_t field_6000710 = 0, field_6000714 = 0;
-    IntrusiveLink<Animation> free_head;
-    IntrusiveLink<Animation>* free_tail = nullptr;
-    std::array<AnimationFile*, 42> files{};
+    IntrusiveLink<SprtInf> free_head;
+    IntrusiveLink<SprtInf>* free_tail = nullptr;
+    std::array<SprtGroupInf*, 42> files{};
     Matrix4 matrix;
-    Animation resident_6000818;
-    // A four-byte interval separates the resident Animation and the next
+    SprtInf resident_6000818;
+    // A four-byte interval separates the resident SprtInf and the next
     // independently observed scalar. No constructor write is observed here.
     std::uint32_t field_6000dfc;
     std::uint32_t field_6000e00 = 0, field_6000e04 = 0;
@@ -71,13 +71,13 @@ public:
     std::uint8_t field_6000e0c = 0, field_6000e0d = 0, field_6000e0e = 0;
     std::uint8_t field_6000e0f = 0, field_6000e10 = 0, field_6000e11 = 0;
     std::uint8_t field_6000e12 = 0, field_6000e13 = 0, field_6000e14 = 0;
-    SpriteData* cached_sprite = nullptr;
+    SprtDataInf* cached_sprite = nullptr;
     IDirect3DVertexBuffer9* corner_vertex_buffer = nullptr;
     SpriteCorner corners[4];
     std::uint32_t quad_count = 0;
-    SpriteTexturedVertex textured_vertices[0x100000];
-    SpriteTexturedVertex* textured_current = nullptr;
-    SpriteTexturedVertex* textured_begin = nullptr;
+    sprtVERTEXC textured_vertices[0x100000];
+    sprtVERTEXC* textured_current = nullptr;
+    sprtVERTEXC* textured_begin = nullptr;
     std::uint32_t field_7c00e7c = 0;
     SpriteColoredVertex colored_vertices[0x10000];
     SpriteColoredVertex* colored_current = nullptr;
@@ -88,16 +88,16 @@ public:
 
     AnimationRendererStorage() noexcept;
     void load_resources_44d020();
-    std::int32_t postload_group(AnimationFile*, std::uint32_t, std::int32_t, std::int32_t, struct NativeAnmGroupHeader*);
-    AnimationFile* postload_file(AnimationFile*);
+    std::int32_t postload_group(SprtGroupInf*, std::uint32_t, std::int32_t, std::int32_t, struct NativeAnmGroupHeader*);
+    SprtGroupInf* postload_file(SprtGroupInf*);
     bool files_ready();
-    AnimationFile* find_file(std::string_view filename);
+    SprtGroupInf* find_file(std::string_view filename);
     std::int32_t update_44dfb0();
     void release_vertex_buffer_4dab40();
     void set_draw_tint(std::uint32_t color);
     int prefer_alternate_44c8a0();
     RendererGroup* choose_renderer_44c8c0(int view);
-    AnimationHandle register_44c8f0(Animation* anim);
+    AnimationHandle register_44c8f0(SprtInf* anim);
     int select_renderer_group_449e40(int identifier);
     void clear_view_selection_44ee70();
     void reset_layer_marker_4dd820();

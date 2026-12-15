@@ -2,14 +2,14 @@
 #include "EnemyController.hpp"
 namespace th20 {
 void __fastcall cancel_animation_handle_mode2(const AnimationHandle&);
-std::int32_t PlayerShot::update_targeted_sweep() {
+std::int32_t ShotInf::update_targeted_sweep() {
     if (field_9c==2) return 0;
     if (flags_3c.shot_target_view.mode==0) {
         if (!context->enemy_controller()) {
             handle_a0=0;
         } else {
             if (!handle_a0.get()) {
-                Vector3 position=motion.position_ref();
+                FVector position=motion.position_ref();
                 auto& list=context->enemy_controller()->enemy_list();
                 auto iterator=list.begin();
                 auto* finish=list.end();

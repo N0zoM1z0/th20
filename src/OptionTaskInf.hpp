@@ -5,12 +5,12 @@
 #include "Vector3.hpp"
 
 namespace th20 {
-class OptionTaskInf : public TaskInfo {
+class OptionTaskInf : public TaskInf {
 public:
     std::uint32_t field_10 = 0;
     Cursor cursor;
     Timer timer;
-    Vector3 position;
+    FVector position;
     Timer shake_timer;
     Timer flash_timer;
     std::uint32_t field_9c = 0;
@@ -19,7 +19,7 @@ public:
     OptionTaskInf() noexcept;
     ~OptionTaskInf() override;
     void enable() override;
-    std::int32_t initialize(const Vector3* position);
+    std::int32_t initialize(const FVector* position);
     std::int32_t update();
     std::int32_t draw();
     void change_state(std::int32_t value);
@@ -27,7 +27,7 @@ public:
     void set_field_9c(std::int32_t value);
 };
 extern OptionTaskInf* current_option;
-OptionTaskInf* create_option_task(const Vector3* position);
+OptionTaskInf* create_option_task(const FVector* position);
 
 #if defined(_M_IX86)
 static_assert(sizeof(OptionTaskInf) == 0xa4);

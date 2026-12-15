@@ -24,14 +24,14 @@ void PlayerShotController::select_context(std::int32_t index) {
     player_index=index;
     context=&session.context(player_index);
 }
-void PlayerShot::initialize_storage(std::int32_t index) { select_player(index); }
-void PlayerShot::select_player(std::int32_t index) {
+void ShotInf::initialize_storage(std::int32_t index) { select_player(index); }
+void ShotInf::select_player(std::int32_t index) {
     player_index=index;
     context=&session.context(player_index);
     owner=context->player()->shot_controller();
 }
-PlayerShot* PlayerShotPool::begin() { return slots; }
-PlayerShot* PlayerShotPool::end() { return slots+256; }
+ShotInf* PlayerShotPool::begin() { return slots; }
+ShotInf* PlayerShotPool::end() { return slots+256; }
 } // namespace th20
 
 using namespace th20;

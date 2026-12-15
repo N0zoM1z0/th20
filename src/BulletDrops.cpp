@@ -12,7 +12,7 @@ extern const float native_speed;
 
 // Complete native 419-byte cancellation-to-item gameplay routing. Preserve
 // original per-branch Context lookups, signed remainder and short-circuit RNG.
-void Bullet::cancel_drops(const Vector3& at, std::int32_t mode) {
+void Bullet::cancel_drops(const FVector& at, std::int32_t mode) {
     if (mode != 0) {
         if (!bullet_position_outside_screen(at, native_32, native_32)) {
             ++context->bullet_controller()->item_counter;

@@ -11,7 +11,7 @@ namespace th20 {
 
 
 std::int32_t LaserCurveInf::cancel_rectangle(
-    const Vector3& rectangle_center, const Vector3& rectangle_size,
+    const FVector& rectangle_center, const FVector& rectangle_size,
     float rectangle_direction, std::int32_t, std::int32_t argument) {
     if (argument!=0 && field_6cc!=0) return 0;
 
@@ -19,10 +19,10 @@ std::int32_t LaserCurveInf::cancel_rectangle(
     std::int32_t point_index=0;
     // These three native vector results are materialized even though the
     // later point predicate consumes the original rectangle arguments.
-    Vector3 lower_corner;
-    Vector3 half_size;
-    Vector3 point;
-    const Vector3 base_position_snapshot=this->position;
+    FVector lower_corner;
+    FVector half_size;
+    FVector point;
+    const FVector base_position_snapshot=this->position;
 
     std::uint8_t* segment_mask=static_cast<std::uint8_t*>(
         process_allocator->allocate_bytes(static_cast<std::int32_t>(parameters.count),
@@ -35,7 +35,7 @@ std::int32_t LaserCurveInf::cancel_rectangle(
     lower_corner=rectangle_center-half_size;
     half_size=rectangle_center+half_size;
 
-    LaserCurvePathPoint* current_point=point_data;
+    LaserCurveVtxInf* current_point=point_data;
     point_index=0;
     for (;point_index<static_cast<std::int32_t>(parameters.count);++point_index) {
         point=current_point->position;

@@ -24,7 +24,7 @@ extern const float native_stage_offset_70, native_stage_offset_200;
 extern const float native_stage_offset_1200, native_stage_offset_110;
 extern const float native_stage_offset_minus_512;
 
-extern template void DiagnosticAllocator::release_referenced_object<RenderMesh>(RenderMesh* const&);
+extern template void DiagnosticAllocator::release_referenced_object<RenderMeshInf>(RenderMeshInf* const&);
 
 std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
     const StageResourceInstructionHeader* instruction =
@@ -180,12 +180,12 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
                 if (scalars.mesh_half_height[index] > native_zero_56e0e8) {
                     if (mesh_mode == 1)
                         scalars.meshes[index] =
-                            process_allocator->allocate_object<RenderMesh, int, int, int, int>(
+                            process_allocator->allocate_object<RenderMeshInf, int, int, int, int>(
                                 R"(D:\cygwin\home\zun\prog\th20\src\game\background.cpp:1029 RenderMeshInf)",
                                 17, 7, 0, index);
                     else
                         scalars.meshes[index] =
-                            process_allocator->allocate_object<RenderMesh, int, int, int, int>(
+                            process_allocator->allocate_object<RenderMeshInf, int, int, int, int>(
                                 R"(D:\cygwin\home\zun\prog\th20\src\game\background.cpp:1031 RenderMeshInf)",
                                 17, 17, 0, index);
                 }

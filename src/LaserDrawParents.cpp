@@ -9,8 +9,8 @@
 namespace th20 {
 
 std::int32_t LaserCurveInf::draw() {
-    SpriteTexturedVertex* vertex = field_132c;
-    LaserCurvePathPoint* point = point_data;
+    sprtVERTEXC* vertex = field_132c;
+    LaserCurveVtxInf* point = point_data;
     float u = 0.0f;
     Angle perpendicular;
     Angle previous;

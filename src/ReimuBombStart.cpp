@@ -9,7 +9,7 @@
 namespace th20 {
 struct NativeCardCaptureRefreshView { void refresh_487bb0(); };
 
-std::int32_t ReimuBomb::start(std::int32_t) {
+std::int32_t BombReimuAInf::start(std::int32_t) {
     {
         motion = player(0)->position_ref();
         process_sound.request_effect(0x31,0);

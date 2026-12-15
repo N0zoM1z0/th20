@@ -16,7 +16,7 @@ template void DiagnosticAllocator::release_object<EnemyMeshOwner>(EnemyMeshOwner
 void EnemyState::update_mesh() {
     if (mesh) {
         auto* point=mesh->mesh->positions;
-        Vector3 center,delta;
+        FVector center,delta;
         float radius=mesh->current_radius;
         Angle phase_x=mesh->phase_x,phase_y=mesh->phase_y;
         const float strength=8.0f;

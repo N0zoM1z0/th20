@@ -10,11 +10,11 @@
 #include "Vector2.hpp"
 #include <cstdint>
 namespace th20 {
-void __cdecl animation_shape_xy(Vector3&,float,float,float,float,float,float);
+void __cdecl animation_shape_xy(FVector&,float,float,float,float,float,float);
 
 void NativeAnimationCornerProjector::project_rotated_corners_43ef20(
-        Animation* animation, Vector3* a, Vector3* b, Vector3* c, Vector3* d) {
-    SpriteData* const sprite=animation->sprite_data();
+        SprtInf* animation, FVector* a, FVector* b, FVector* c, FVector* d) {
+    SprtDataInf* const sprite=animation->sprite_data();
     Angle angle(animation->rotation_sum().z+sprite->field_34);
     {
     const float sine=scalar_math::sine(static_cast<float>(angle));

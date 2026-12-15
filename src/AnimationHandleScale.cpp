@@ -5,9 +5,9 @@
 namespace th20 {
 
 // The handle operation updates the scale lanes without setting the
-// dirty-state bit used by the separate direct Animation setter.
+// dirty-state bit used by the separate direct SprtInf setter.
 void AnimationPoolOwner::set_handle_scale(std::uint32_t index, float x, float y) {
-    Animation* animation = resolve_handle(index);
+    SprtInf* animation = resolve_handle(index);
     if (animation == nullptr) return;
     animation->base.vector_50.x = x;
     animation->base.vector_50.y = y;
@@ -18,7 +18,7 @@ void AnimationHandle::set_scale(float x, float y) {
 }
 
 void AnimationPoolOwner::set_handle_scale_58(std::uint32_t index, float x, float y) {
-    Animation* animation = resolve_handle(index);
+    SprtInf* animation = resolve_handle(index);
     if (animation == nullptr) return;
     animation->base.vector_58.x = x;
     animation->base.vector_58.y = y;

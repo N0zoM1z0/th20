@@ -17,7 +17,7 @@ struct StageScriptSet {
     StageAnimationReference optional, animation_20, animation_28;
 };
 
-// Card and Front independently index 0x34-byte groups. The profile marker
+// CardInf and Front independently index 0x34-byte groups. The profile marker
 // follows the 0x30-byte script set in each group.
 struct StageAnimationGroup {
     StageScriptSet scripts;

@@ -31,7 +31,7 @@
 
 namespace th20 {
 
-extern GameController* current_game_controller;
+extern GameInf* current_game_controller;
 
 // Scene task owners released when the game returns to the title or quits.
 extern void* native_scene_task_5c60fc;
@@ -39,7 +39,7 @@ extern void* native_scene_task_5c6114;
 extern std::int32_t native_stage_entry_mode_5c6128;
 
 void release_scene_task_4217c0(void* task);
-TaskInfo* create_title_scene_4d85c0();
+TaskInf* create_title_scene_4d85c0();
 
 extern InputInf* process_input_inf;
 
@@ -82,7 +82,7 @@ std::int32_t Graphics::update_scene_4da540() {
         switch (field_b0c) {
         case 0: {
             field_b0c = 1;
-            TaskInfo* scene = create_title_scene_4d85c0();
+            TaskInf* scene = create_title_scene_4d85c0();
             startup_scene = scene;
             if (scene == nullptr) {
                 field_b0c = 3;

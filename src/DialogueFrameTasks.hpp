@@ -22,13 +22,13 @@ void __fastcall play_text_ready_event(AnimationHandle& handle);
 
 extern const char text_clear_spaces[];
 
-using TextSlot = AnimationHandle Dialogue::*;
+using TextSlot = AnimationHandle MsgInf::*;
 
 template<TextSlot Slot, bool Immediate, bool Reset = false>
 struct NotifyTextReady {
-    Dialogue* dialogue;
+    MsgInf* dialogue;
 
-    explicit NotifyTextReady(Dialogue* owner) : dialogue(owner) {}
+    explicit NotifyTextReady(MsgInf* owner) : dialogue(owner) {}
 
     void operator()() const {
         if constexpr (Reset) {
@@ -48,10 +48,10 @@ struct NotifyTextReady {
 // decode the script until the ASCII task queue invokes it.
 template<TextSlot Slot>
 struct WriteLiveText {
-    Dialogue* dialogue;
-    Animation* animation;
+    MsgInf* dialogue;
+    SprtInf* animation;
 
-    WriteLiveText(Dialogue* owner, Animation* resolved)
+    WriteLiveText(MsgInf* owner, SprtInf* resolved)
         : dialogue(owner), animation(resolved) {}
 
     void operator()() const {
@@ -64,8 +64,8 @@ struct WriteLiveText {
         }
         const int color = *reinterpret_cast<const std::int32_t*>(
             reinterpret_cast<const unsigned char*>(dialogue) +
-            (offsetof(Dialogue, fields_118) + dialogue->field_114 * sizeof(std::int32_t)));
-        Animation* const target = animation;
+            (offsetof(MsgInf, fields_118) + dialogue->field_114 * sizeof(std::int32_t)));
+        SprtInf* const target = animation;
         reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
             target, color, 0, font, 0, 0, 0,
             std::function<void()>(NotifyTextReady<Slot, false>(dialogue)), text);
@@ -74,20 +74,20 @@ struct WriteLiveText {
 
 template<TextSlot Slot, int Font, bool KeepColor>
 struct ClearText {
-    Dialogue* dialogue;
-    Animation* animation;
+    MsgInf* dialogue;
+    SprtInf* animation;
 
-    ClearText(Dialogue* owner, Animation* resolved)
+    ClearText(MsgInf* owner, SprtInf* resolved)
         : dialogue(owner), animation(resolved) {}
 
     void operator()() const {
         if constexpr (KeepColor) {
             const int color = dialogue->fields_118[dialogue->field_114];
-            Animation* const target = animation;
+            SprtInf* const target = animation;
             reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
                 target, color, 0x20ffffffu, Font, 0, 0, 0, [] {}, text_clear_spaces);
         } else {
-            Animation* const target = animation;
+            SprtInf* const target = animation;
             reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
                 target, 0, 0x20ffffffu, Font, 0, 0, 0, [] {}, text_clear_spaces);
         }
@@ -96,11 +96,11 @@ struct ClearText {
 
 template<TextSlot Slot, bool Reset>
 struct WriteTextCopy {
-    Dialogue* dialogue;
+    MsgInf* dialogue;
     std::pmr::string text;
-    Animation* animation;
+    SprtInf* animation;
 
-    WriteTextCopy(Dialogue* owner, const std::pmr::string& contents, Animation* resolved)
+    WriteTextCopy(MsgInf* owner, const std::pmr::string& contents, SprtInf* resolved)
         : dialogue(owner), text(contents), animation(resolved) {}
 
     void operator()() const {
@@ -114,8 +114,8 @@ struct WriteTextCopy {
         }
         const int color = *reinterpret_cast<const std::int32_t*>(
             reinterpret_cast<const unsigned char*>(dialogue) +
-            (offsetof(Dialogue, fields_118) + dialogue->field_114 * sizeof(std::int32_t)));
-        Animation* const target = animation;
+            (offsetof(MsgInf, fields_118) + dialogue->field_114 * sizeof(std::int32_t)));
+        SprtInf* const target = animation;
         reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
             target, color, 0x20000000u, font, 0, 0, 0,
             std::function<void()>(NotifyTextReady<Slot, true, Reset>(dialogue)), contents);
@@ -124,14 +124,14 @@ struct WriteTextCopy {
 
 template<TextSlot Slot, bool Second>
 struct WriteRubyText {
-    Dialogue* dialogue;
+    MsgInf* dialogue;
     std::pmr::string text;
     int horizontal;
     int spacing;
-    Animation* animation;
+    SprtInf* animation;
 
-    WriteRubyText(Dialogue* owner, const std::pmr::string& contents,
-                  const int& x, const int& width, Animation* resolved)
+    WriteRubyText(MsgInf* owner, const std::pmr::string& contents,
+                  const int& x, const int& width, SprtInf* resolved)
         : dialogue(owner), text(contents), horizontal(x), spacing(width), animation(resolved) {}
 
     void operator()() const {
@@ -139,7 +139,7 @@ struct WriteRubyText {
         const char* contents = text.c_str();
         const int align = spacing;
         const int x = horizontal;
-        Animation* const target = animation;
+        SprtInf* const target = animation;
         reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
             target, 0, 0x20ffffffu, 18, x, align, 0,
             std::function<void()>(NotifyTextReady<Slot, true>(dialogue)), contents);
@@ -149,9 +149,9 @@ struct WriteRubyText {
 };
 
 #if defined(_M_IX86)
-static_assert(sizeof(WriteLiveText<&Dialogue::handle_58>) == 8);
-static_assert(sizeof(WriteTextCopy<&Dialogue::handle_58, false>) == 0x24);
-static_assert(sizeof(WriteRubyText<&Dialogue::handle_60, false>) == 0x2c);
+static_assert(sizeof(WriteLiveText<&MsgInf::handle_58>) == 8);
+static_assert(sizeof(WriteTextCopy<&MsgInf::handle_58, false>) == 0x24);
+static_assert(sizeof(WriteRubyText<&MsgInf::handle_60, false>) == 0x2c);
 #endif
 
 } // namespace dialogue_frame

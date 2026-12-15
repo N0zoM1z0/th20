@@ -1,5 +1,5 @@
 #pragma once
-// Non-owning native UI, play-state and record-owner views for Card::finish_spell.
+// Non-owning native UI, play-state and record-owner views for CardInf::finish_spell.
 // Only the observed member offsets and call ABIs are assumed; the UI owner
 // and achievement subsystem layouts remain under investigation.
 #include "NativeCardSpellViews.hpp"

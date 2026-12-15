@@ -10,27 +10,27 @@ address,name,module,confidence,evidence
 0x004533B0,th20::Timer::tick,Timer,high,REF-002
 0x00542E90,__aullshr,CRT,high,REF-001
 0x00411970,th20::FunctionChainLink::FunctionChainLink,FunctionChain,high,REF-002
-0x00412D50,th20::FunctionChainNode::set_callback,FunctionChain,high,REF-002
-0x00412D10,th20::FunctionChainNode::set_userdata,FunctionChain,high,REF-002
-0x00412D30,th20::FunctionChainNode::set_owned,FunctionChain,high,REF-002
-0x00412D80,th20::FunctionChainNode::enable,FunctionChain,high,REF-002
-0x004127F0,th20::FunctionChainNode::disable,FunctionChain,high,REF-002
-0x00412DC0,th20::FunctionChainNode::set_before_insert,FunctionChain,high,REF-002
-0x00412DA0,th20::FunctionChainNode::set_shutdown_callback,FunctionChain,high,REF-002
-0x00411B80,th20::FunctionChainNode::~FunctionChainNode,FunctionChain,high,REF-002
+0x00412D50,th20::funcChainInf::set_callback,FunctionChain,high,REF-002
+0x00412D10,th20::funcChainInf::set_userdata,FunctionChain,high,REF-002
+0x00412D30,th20::funcChainInf::set_owned,FunctionChain,high,REF-002
+0x00412D80,th20::funcChainInf::enable,FunctionChain,high,REF-002
+0x004127F0,th20::funcChainInf::disable,FunctionChain,high,REF-002
+0x00412DC0,th20::funcChainInf::set_before_insert,FunctionChain,high,REF-002
+0x00412DA0,th20::funcChainInf::set_shutdown_callback,FunctionChain,high,REF-002
+0x00411B80,th20::funcChainInf::~FunctionChainNode,FunctionChain,high,REF-002
 0x00411EE0,th20::FunctionChainLink::insert_after,FunctionChain,high,REF-002
 0x00411F30,th20::FunctionChainLink::insert_before,FunctionChain,high,REF-002
 0x0041CCC0,th20::LockRegistry::enable,LockRegistry,high,REF-003
 0x0041CA30,th20::LockRegistry::disable,LockRegistry,high,REF-003
-0x0041C9F0,th20::DebugMemoryResource::do_is_equal,DebugMemoryResource,high,REF-003
-0x004216A0,th20::TaskInfo::enable_callbacks,TaskInfo,high,REF-003
-0x00421780,th20::TaskInfo::disable_callbacks,TaskInfo,high,REF-003
-0x00421680,th20::TaskInfo::enable,TaskInfo,high,REF-003
-0x00421760,th20::TaskInfo::disable,TaskInfo,high,REF-003
-0x0041FDF0,th20::TaskInfo::~TaskInfo,TaskInfo,high,REF-003
+0x0041C9F0,th20::debug_memory_resource::do_is_equal,DebugMemoryResource,high,REF-003
+0x004216A0,th20::TaskInf::enable_callbacks,TaskInfo,high,REF-003
+0x00421780,th20::TaskInf::disable_callbacks,TaskInfo,high,REF-003
+0x00421680,th20::TaskInf::enable,TaskInfo,high,REF-003
+0x00421760,th20::TaskInf::disable,TaskInfo,high,REF-003
+0x0041FDF0,th20::TaskInf::~TaskInfo,TaskInfo,high,REF-003
 0x0040B780,th20::Worker::Worker,Worker,high,REF-003
-0x00418DB0,th20::DebugMemoryResource::DebugMemoryResource,DebugMemoryResource,high,REF-003
-0x00418E90,th20::DebugMemoryResource::~DebugMemoryResource,DebugMemoryResource,high,REF-003
+0x00418DB0,th20::debug_memory_resource::DebugMemoryResource,DebugMemoryResource,high,REF-003
+0x00418E90,th20::debug_memory_resource::~DebugMemoryResource,DebugMemoryResource,high,REF-003
 0x00456270,th20::archive_name_sum,ArchiveCrypt,high,REF-004
 0x00421720,th20::InputDevice::reset_header,InputState,high,REF-006
 0x00421AB0,th20::InputDevice::initialize_keyboard,InputState,high,REF-006
@@ -70,11 +70,11 @@ address,name,module,confidence,evidence
 0x004785E0,th20::Timer::equals,Timer,high,REF-015
 0x00423560,th20::Timer::less_than,Timer,high,REF-016
 0x00425CC0,th20::AnimationHandle::AnimationHandle,AnimationHandle,high,REF-017
-0x00422E10,th20::Vector3::Vector3(),Vector3,high,REF-018
-0x00422DD0,"th20::Vector3::Vector3(float,float,float)",Vector3,high,REF-018
-0x00429440,th20::Vector3::operator-,Vector3,high,REF-018
-0x004292F0,th20::Vector3::operator*,Vector3,high,REF-018
-0x004296E0,th20::Vector3::operator+=,Vector3,high,REF-018
+0x00422E10,th20::FVector::Vector3(),Vector3,high,REF-018
+0x00422DD0,"th20::FVector::Vector3(float,float,float)",Vector3,high,REF-018
+0x00429440,th20::FVector::operator-,Vector3,high,REF-018
+0x004292F0,th20::FVector::operator*,Vector3,high,REF-018
+0x004296E0,th20::FVector::operator+=,Vector3,high,REF-018
 0x00422D90,th20::Timer::Timer(),Timer,high,REF-019
 0x0040FF90,th20::Timer::operator int,Timer,high,REF-019
 0x00472040,th20::Timer::operator%,Timer,high,REF-019
@@ -94,7 +94,7 @@ address,name,module,confidence,evidence
 0x0040DE00,th20::IntPoint::IntPoint,Rectangle,high,REF-022
 0x0040DE30,th20::IntRectangle::IntRectangle,Rectangle,high,REF-022
 0x00416CF0,th20::set_next_text_outline_scale,TextOutline,high,REF-022
-0x00429690,th20::Vector3::operator*=,Vector3,high,REF-022
+0x00429690,th20::FVector::operator*=,Vector3,high,REF-022
 0x00461070,th20::Timer::greater_than,Timer,high,REF-023
 0x004AFA70,th20::Cursor::~Cursor,Cursor,high,REF-024
 0x004BFC00,th20::Cursor::snapshot,Cursor,high,REF-024
@@ -105,7 +105,7 @@ address,name,module,confidence,evidence
 0x004C60B0,th20::Cursor::save,Cursor,high,REF-024
 0x004C6010,th20::Cursor::restore,Cursor,high,REF-024
 0x004E1CB0,th20::PauseFlags::PauseFlags,PauseFlags,high,REF-024
-0x00507480,th20::ReplayFileHeader::ReplayFileHeader,ReplayRecords,high,REF-025
+0x00507480,th20::ReplayFileHeaderInf::ReplayFileHeader,ReplayRecords,high,REF-025
 0x0050E500,th20::ProgressRecordHeader::ProgressRecordHeader,ProgressRecords,high,REF-025
 0x0050E4A0,th20::ProgressScore::ProgressScore,ProgressRecords,high,REF-025
 0x0050E6A0,th20::PracticeScore::PracticeScore,ProgressRecords,high,REF-025
@@ -225,7 +225,7 @@ address,name,module,confidence,evidence
 0x00447DC0,th20::Matrix4::Matrix4,Matrix4,high,REF-042
 0x00449110,th20::SpriteCorner::SpriteCorner,SpriteVertices,high,REF-042
 0x00449140,th20::SpriteColoredVertex::SpriteColoredVertex,SpriteVertices,high,REF-042
-0x00449170,th20::SpriteTexturedVertex::SpriteTexturedVertex,SpriteVertices,high,REF-042
+0x00449170,th20::sprtVERTEXC::SpriteTexturedVertex,SpriteVertices,high,REF-042
 0x00449050,th20::AnmVariables::AnmVariables,AnmVariables,high,REF-042
 0x00447980,th20::IntegerInterpolation::IntegerInterpolation,Interpolation,high,REF-042
 0x00447A50,th20::IntegerTripleInterpolation::IntegerTripleInterpolation,Interpolation,high,REF-042
@@ -250,8 +250,8 @@ address,name,module,confidence,evidence
 0x004530C0,th20::Angle::operator+=(float),Angle,high,EXACT-045; docs/EXACT_MOTION_RECONSTRUCTION.md
 0x00452FC0,th20::Angle::operator+(float),Angle,high,EXACT-045; docs/EXACT_MOTION_RECONSTRUCTION.md
 0x004294E0,th20::Angle::operator-(const Angle&),Angle,high,EXACT-045; docs/EXACT_MOTION_RECONSTRUCTION.md
-0x00429570,th20::Vector3::operator+,Vector3,high,EXACT-045; docs/EXACT_MOTION_RECONSTRUCTION.md
-0x00429740,th20::Vector3::operator-=,Vector3,high,EXACT-045; docs/EXACT_MOTION_RECONSTRUCTION.md
+0x00429570,th20::FVector::operator+,Vector3,high,EXACT-045; docs/EXACT_MOTION_RECONSTRUCTION.md
+0x00429740,th20::FVector::operator-=,Vector3,high,EXACT-045; docs/EXACT_MOTION_RECONSTRUCTION.md
 0x00439330,th20::polar,MotionMath,high,EXACT-045; docs/EXACT_MOTION_RECONSTRUCTION.md
 0x00458FA0,th20::rotate_xy,MotionMath,high,EXACT-045; docs/EXACT_MOTION_RECONSTRUCTION.md
 0x00456210,th20::vector_direction,MotionMath,high,EXACT-045; docs/EXACT_MOTION_RECONSTRUCTION.md
@@ -273,13 +273,13 @@ address,name,module,confidence,evidence
 0x0042A3A0,th20::IntegerTripleInterpolation::sample,Interpolation,high,EXACT-046; docs/EXACT_INTERPOLATION_RECONSTRUCTION.md
 0x0042B1F0,th20::AngleInterpolation::sample,Interpolation,high,EXACT-046; docs/EXACT_INTERPOLATION_RECONSTRUCTION.md
 0x00473590,th20::FogInterpolation::sample,Interpolation,high,EXACT-046; docs/EXACT_INTERPOLATION_RECONSTRUCTION.md
-0x004504C0,th20::Animation::set_rotation_y_forward,Animation,high,CORE/RECON-1305; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
-0x004504F0,th20::Animation::set_rotation_y,Animation,high,CORE/RECON-1305; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
-0x00474D40,th20::Animation::rotation_y_value,Animation,medium,CORE/RECON-1305; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
-0x004777C0,th20::Animation::set_scale_y,Animation,high,CORE/RECON-1305; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
-0x004777F0,th20::Animation::set_scale_x,Animation,high,CORE/RECON-1305; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x004504C0,th20::SprtInf::set_rotation_y_forward,Animation,high,CORE/RECON-1305; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x004504F0,th20::SprtInf::set_rotation_y,Animation,high,CORE/RECON-1305; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x00474D40,th20::SprtInf::rotation_y_value,Animation,medium,CORE/RECON-1305; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x004777C0,th20::SprtInf::set_scale_y,Animation,high,CORE/RECON-1305; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x004777F0,th20::SprtInf::set_scale_x,Animation,high,CORE/RECON-1305; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x00474780,th20::StageBackgroundScriptState::draw_inline_animations_for_layer,StageResource,high,GPTWEB/STAGE-INLINE-DRAW; native sprite lookup and submit_draw roles; complete locked compiler replay
-0x00474880,th20::StageResourceOwner::draw_objects_for_layer,StageResource,high,CORE/RECON-1306; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x00474880,th20::BackGroundInf::draw_objects_for_layer,StageResource,high,CORE/RECON-1306; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x00477520,th20::NativeGraphicsModeAction::select_view_477520,Graphics,high,CORE/RECON-1307; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x004D9F60,th20::NativeGraphicsModeAction::recompute_view_4d9f60,Graphics,high,CORE/RECON-1307; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x00477770,th20::NativeAnimationResetHooks::set_draw_mode_477770,Animation,medium,CORE/RECON-1306; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
@@ -310,7 +310,7 @@ address,name,module,confidence,evidence
 0x004AAB70,th20::EnemyMotionInterpolation::factor(),EnemyMovement,high,EXACT-047; docs/EXACT_ENEMY_INTERPOLATION_RECONSTRUCTION.md
 0x004AAB10,th20::EnemyMotionInterpolation::factor(int),EnemyMovement,high,EXACT-047; docs/EXACT_ENEMY_INTERPOLATION_RECONSTRUCTION.md
 0x00438500,th20::EnemyMotionInterpolation::duration_value,EnemyMovement,high,EXACT-047; docs/EXACT_ENEMY_INTERPOLATION_RECONSTRUCTION.md
-0x00414580,th20::Vector3::operator[],Vector3,high,EXACT-047; docs/EXACT_ENEMY_INTERPOLATION_RECONSTRUCTION.md
+0x00414580,th20::FVector::operator[],Vector3,high,EXACT-047; docs/EXACT_ENEMY_INTERPOLATION_RECONSTRUCTION.md
 0x0041CAF0,th20::FloatInterpolation::duration_value,Interpolation,high,EXACT-047; docs/EXACT_ENEMY_INTERPOLATION_RECONSTRUCTION.md
 0x00438520,th20::Vector2Interpolation::duration_value,Interpolation,high,EXACT-047; docs/EXACT_ENEMY_INTERPOLATION_RECONSTRUCTION.md
 0x0047A5E0,th20::Motion::set_motion_vector,Motion,high,EXACT-047; docs/EXACT_ENEMY_INTERPOLATION_RECONSTRUCTION.md
@@ -321,7 +321,7 @@ address,name,module,confidence,evidence
 0x00456690,th20::geometry::circle_regular_polygon,CollisionShapes,high,EXACT-048; docs/EXACT_COLLISION_SHAPES_RECONSTRUCTION.md
 0x004567D0,th20::geometry::circle_star,CollisionShapes,high,EXACT-048; docs/EXACT_COLLISION_SHAPES_RECONSTRUCTION.md
 0x004562E0,th20::geometry::circle_ellipse,CollisionShapes,high,EXACT-048; docs/EXACT_COLLISION_SHAPES_RECONSTRUCTION.md
-0x00452FF0,th20::Vector3::operator/,Vector3,high,EXACT-048; docs/EXACT_COLLISION_SHAPES_RECONSTRUCTION.md
+0x00452FF0,th20::FVector::operator/,Vector3,high,EXACT-048; docs/EXACT_COLLISION_SHAPES_RECONSTRUCTION.md
 0x00459190,th20::ellipse_polar,MotionMath,high,EXACT-048; docs/EXACT_COLLISION_SHAPES_RECONSTRUCTION.md
 0x004532C0,th20::normalize_to_length,MotionMath,high,EXACT-048; docs/EXACT_COLLISION_SHAPES_RECONSTRUCTION.md
 0x004545D0,th20::geometry::segment_intersection_point,RectangleCollisions,high,EXACT-049; docs/EXACT_RECTANGLE_COLLISIONS_RECONSTRUCTION.md
@@ -345,13 +345,13 @@ address,name,module,confidence,evidence
 0x00456170,th20::geometry::line_parameters,GeometryMetrics,high,EXACT-049; docs/EXACT_RECTANGLE_COLLISIONS_RECONSTRUCTION.md
 0x00459030,th20::rotate_xy_array<Vector2>,MotionMath,high,EXACT-049; docs/EXACT_RECTANGLE_COLLISIONS_RECONSTRUCTION.md
 0x004590E0,th20::rotate_xy_array<Vector3>,MotionMath,high,EXACT-049; docs/EXACT_RECTANGLE_COLLISIONS_RECONSTRUCTION.md
-0x004C1030,th20::DamageRegion::intersects,DamageRegion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
-0x004C0F50,th20::DamageRegion::position,DamageRegion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
-0x004C0FE0,th20::DamageRegion::context_value,DamageRegion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
-0x004C1000,th20::DamageRegion::is_heap,DamageRegion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
-0x004C1C50,th20::DamageRegion::configure_rectangle,DamageRegion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
-0x004C1D80,th20::DamageRegion::configure_circle,DamageRegion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
-0x004C2030,th20::DamageRegion::set_position,DamageRegion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
+0x004C1030,th20::HitInf::intersects,DamageRegion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
+0x004C0F50,th20::HitInf::position,DamageRegion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
+0x004C0FE0,th20::HitInf::context_value,DamageRegion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
+0x004C1000,th20::HitInf::is_heap,DamageRegion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
+0x004C1C50,th20::HitInf::configure_rectangle,DamageRegion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
+0x004C1D80,th20::HitInf::configure_circle,DamageRegion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
+0x004C2030,th20::HitInf::set_position,DamageRegion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
 0x0040BDA0,th20::Motion::position_ref,Motion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
 0x004393F0,th20::Motion::set_position,Motion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
 0x004A73D0,th20::Motion::clear,Motion,high,EXACT-050; docs/EXACT_DAMAGE_REGION_RECONSTRUCTION.md
@@ -374,13 +374,13 @@ address,name,module,confidence,evidence
 0x00411B00,th20::IntrusiveIterator<DamageRegion>::~IntrusiveIterator,IntrusiveLink,high,EXACT-051; docs/EXACT_INTRUSIVE_LIFETIME_RECONSTRUCTION.md
 0x00411C30,th20::IntrusiveIterator<DamageRegion>::advance,IntrusiveLink,high,EXACT-051; docs/EXACT_INTRUSIVE_LIFETIME_RECONSTRUCTION.md
 0x00411BB0,th20::IntrusiveIterator<DamageRegion>::differs,IntrusiveLink,high,EXACT-051; docs/EXACT_INTRUSIVE_LIFETIME_RECONSTRUCTION.md
-0x004BFFB0,th20::DamageRegion::DamageRegion,DamageRegion,high,EXACT-051; docs/EXACT_INTRUSIVE_LIFETIME_RECONSTRUCTION.md
-0x004C03D0,th20::DamageRegion::update,DamageRegion,high,EXACT-051; docs/EXACT_INTRUSIVE_LIFETIME_RECONSTRUCTION.md
+0x004BFFB0,th20::HitInf::DamageRegion,DamageRegion,high,EXACT-051; docs/EXACT_INTRUSIVE_LIFETIME_RECONSTRUCTION.md
+0x004C03D0,th20::HitInf::update,DamageRegion,high,EXACT-051; docs/EXACT_INTRUSIVE_LIFETIME_RECONSTRUCTION.md
 0x0048BD70,th20::Motion::position_copy,Motion,high,EXACT-051; docs/EXACT_INTRUSIVE_LIFETIME_RECONSTRUCTION.md
-0x004C0240,th20::Vector3::operator/=,Vector3,high,EXACT-051; docs/EXACT_INTRUSIVE_LIFETIME_RECONSTRUCTION.md
-0x00411A70,th20::FunctionChainNode::FunctionChainNode,FunctionChain,high,EXACT-052; docs/EXACT_LOCK_RANDOM_RECONSTRUCTION.md
-0x00411700,th20::FunctionChainNode::shutdown_callback_value,FunctionChain,high,EXACT-052; docs/EXACT_LOCK_RANDOM_RECONSTRUCTION.md
-0x00412710,th20::FunctionChainNode::userdata_value,FunctionChain,high,EXACT-052; docs/EXACT_LOCK_RANDOM_RECONSTRUCTION.md
+0x004C0240,th20::FVector::operator/=,Vector3,high,EXACT-051; docs/EXACT_INTRUSIVE_LIFETIME_RECONSTRUCTION.md
+0x00411A70,th20::funcChainInf::FunctionChainNode,FunctionChain,high,EXACT-052; docs/EXACT_LOCK_RANDOM_RECONSTRUCTION.md
+0x00411700,th20::funcChainInf::shutdown_callback_value,FunctionChain,high,EXACT-052; docs/EXACT_LOCK_RANDOM_RECONSTRUCTION.md
+0x00412710,th20::funcChainInf::userdata_value,FunctionChain,high,EXACT-052; docs/EXACT_LOCK_RANDOM_RECONSTRUCTION.md
 0x00452E00,th20::LockRegistry::LockRegistry,LockRegistry,high,EXACT-052; docs/EXACT_LOCK_RANDOM_RECONSTRUCTION.md
 0x0040C310,th20::LockRegistry::slot,LockRegistry,high,EXACT-052; docs/EXACT_LOCK_RANDOM_RECONSTRUCTION.md
 0x00412550,th20::LockRegistry::enter_tracked,LockRegistry,high,EXACT-052; docs/EXACT_LOCK_RANDOM_RECONSTRUCTION.md
@@ -399,8 +399,8 @@ address,name,module,confidence,evidence
 0x0040D8C0,th20::DiagnosticAllocator::allocate_array<uint8_t>,DiagnosticAllocator,high,EXACT-054; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
 0x0040D840,th20::DiagnosticAllocator::release_array<uint8_t>,DiagnosticAllocator,high,EXACT-054; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
 0x0041F5F0,th20::DiagnosticAllocator::~DiagnosticAllocator,DiagnosticAllocator,high,EXACT-054; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
-0x0041F6D0,th20::DebugMemoryResource::do_allocate,DebugMemoryResource,high,EXACT-054; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
-0x0041F760,th20::DebugMemoryResource::do_deallocate,DebugMemoryResource,high,EXACT-054; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
+0x0041F6D0,th20::debug_memory_resource::do_allocate,DebugMemoryResource,high,EXACT-054; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
+0x0041F760,th20::debug_memory_resource::do_deallocate,DebugMemoryResource,high,EXACT-054; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
 0x005399A0,th20::archive_lzss_reset,ArchiveLzss,high,EXACT-054; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
 0x005399D0,th20::archive_lzss_set_root,ArchiveLzss,high,EXACT-054; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
 0x00539960,th20::archive_lzss_predecessor,ArchiveLzss,high,EXACT-054; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
@@ -433,21 +433,21 @@ address,name,module,confidence,evidence
 0x0049C470,th20::Motion::select_elliptic,Motion,high,EXACT-059; docs/EXACT_ENEMY_MOVEMENT_RECONSTRUCTION.md
 0x004A33C0,EnemyInf::EnemyInf,Enemy,high,EXACT-059; docs/EXACT_ENEMY_MOVEMENT_RECONSTRUCTION.md
 0x00448D70,th20::AnimationBase::AnimationBase,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
-0x00448B40,th20::Animation::Animation,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
-0x00449370,th20::Animation::~Animation,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
-0x004299D0,th20::Animation::reset,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
-0x0044C240,th20::Animation::release_resources,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
-0x0044CB60,th20::Animation::position_ref,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
-0x004458E0,th20::Animation::inherited_scale_y,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
-0x00445940,th20::Animation::inherited_scale_x,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
-0x004459A0,th20::Animation::height,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
-0x004459D0,th20::Animation::width,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
+0x00448B40,th20::SprtInf::Animation,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
+0x00449370,th20::SprtInf::~Animation,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
+0x004299D0,th20::SprtInf::reset,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
+0x0044C240,th20::SprtInf::release_resources,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
+0x0044CB60,th20::SprtInf::position_ref,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
+0x004458E0,th20::SprtInf::inherited_scale_y,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
+0x00445940,th20::SprtInf::inherited_scale_x,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
+0x004459A0,th20::SprtInf::height,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
+0x004459D0,th20::SprtInf::width,Animation,high,EXACT-060; docs/EXACT_ANIMATION_LIFETIME_RECONSTRUCTION.md
 0x004A7710,th20::EnemyState::update_movements,EnemyState,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
 0x004D8990,th20::Graphics::Graphics,Graphics,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
 0x004D88C0,th20::GraphicsFlags::GraphicsFlags,Graphics,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
 0x00471790,th20::ViewportState::ViewportState,Viewport,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
 0x004B9C10,th20::Configuration::Configuration,Configuration,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
-0x00448A30,th20::AnimationFile::AnimationFile,AnimationFile,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
+0x00448A30,th20::SprtGroupInf::AnimationFile,AnimationFile,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
 0x00423320,th20::Context::Context,Context,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
 0x00477B80,th20::Motion::operator=(const Vector3&),Motion,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
 0x0049BEA0,th20::Motion::is_orbit,Motion,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
@@ -477,53 +477,53 @@ address,name,module,confidence,evidence
 0x004845F0,"std::_Ref_count_obj_alloc3<EtamaArgInf, DebugAllocator<EtamaArgInf>>::_Delete_this",EnemyShotAllocation,high,EXACT-064; docs/EXACT_SHOT_ALLOCATION_RECONSTRUCTION.md
 0x0047C760,"std::_Ref_count_obj_alloc3<EtamaArgInf, DebugAllocator<EtamaArgInf>>::scalar_deleting_destructor",EnemyShotAllocation,high,EXACT-064; docs/EXACT_SHOT_ALLOCATION_RECONSTRUCTION.md
 0x00496B90,th20::EnemyState::change_animation,EnemyAnimation,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x00499310,th20::EclManager::current_instruction,EclAsync,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x00499310,th20::SptInf::current_instruction,EclAsync,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
 0x0048B720,th20::Color3::Color3,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
 0x00429180,th20::IntegerTriple::IntegerTriple(const Color3&),AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x00450590,th20::Animation::set_rotation,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x004505C0,th20::Animation::set_rotation_z,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x00470E50,th20::Animation::set_scale,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x004864F0,th20::Animation::set_scale_58,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x0049C680,th20::Animation::interpolate_scale,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x0044CCA0,th20::Animation::scale_ref,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x0044CB20,th20::Animation::vector_5bc_ref,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x004614A0,th20::Animation::interpolate_position,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x0049C860,th20::Animation::set_color,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x0049C5E0,th20::Animation::interpolate_color,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x00470B60,th20::Animation::set_alpha,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x0049C8A0,th20::Animation::set_alpha_494,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x00464580,th20::Animation::interpolate_alpha,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x0049C520,th20::Animation::interpolate_alpha_494,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x0045DD40,th20::Animation::set_flag_byte_01,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
-0x00450350,th20::Animation::set_layer,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x00450590,th20::SprtInf::set_rotation,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x004505C0,th20::SprtInf::set_rotation_z,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x00470E50,th20::SprtInf::set_scale,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x004864F0,th20::SprtInf::set_scale_58,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x0049C680,th20::SprtInf::interpolate_scale,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x0044CCA0,th20::SprtInf::scale_ref,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x0044CB20,th20::SprtInf::vector_5bc_ref,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x004614A0,th20::SprtInf::interpolate_position,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x0049C860,th20::SprtInf::set_color,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x0049C5E0,th20::SprtInf::interpolate_color,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x00470B60,th20::SprtInf::set_alpha,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x0049C8A0,th20::SprtInf::set_alpha_494,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x00464580,th20::SprtInf::interpolate_alpha,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x0049C520,th20::SprtInf::interpolate_alpha_494,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x0045DD40,th20::SprtInf::set_flag_byte_01,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
+0x00450350,th20::SprtInf::set_layer,AnimationParameters,high,EXACT-065; docs/EXACT_ENEMY_ANIMATION_RECONSTRUCTION.md
 0x004A8920,EnemyCtrlInf::create,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x00478080,EnemyCtrlInf::count,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x0045BCF0,EnemyCtrlInf::capacity,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x004A73F0,EnemyInf::initialize,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x004AABF0,EnemyCtrlInf::generation,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x004AB140,EnemyCtrlInf::advance_generation,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x004972C0,th20::EclManager::reset,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x00540280,th20::EclLoader::select,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x00540340,th20::EclLoader::subroutine_index,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x0041DFB0,th20::EclManager::set_loader,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x00540550,th20::EclManager::select_subroutine,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x00540590,th20::EclManager::set_offset,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x00540510,th20::EclManager::set_time,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x004972C0,th20::SptInf::reset,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x00540280,th20::SptResourceInf::select,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x00540340,th20::SptResourceInf::subroutine_index,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x0041DFB0,th20::SptInf::set_loader,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x00540550,th20::SptInf::select_subroutine,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x00540590,th20::SptInf::set_offset,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
+0x00540510,th20::SptInf::set_time,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x00497360,th20::ScriptStack::reset,EclSelection,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x00498F90,EnemyInf::identifier_value,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x004AB040,EnemyInf::float_argument_value,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x004AAFE0,th20::EnemyState::float_argument_value,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x004AB110,EnemyInf::integer_argument_value,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
 0x004AB0B0,th20::EnemyState::integer_argument_value,EnemyCreation,high,EXACT-066; docs/EXACT_ENEMY_CREATION_RECONSTRUCTION.md
-0x004A3650,th20::EclLoader::EclLoader,EclResourceLifetime,high,EXACT-068; docs/EXACT_ECL_RESOURCE_LIFETIME_RECONSTRUCTION.md
-0x004A3D40,th20::EclLoader::~EclLoader,EclResourceLifetime,high,EXACT-068; docs/EXACT_ECL_RESOURCE_LIFETIME_RECONSTRUCTION.md
-0x004A4150,th20::EclLoader::scalar_deleting_destructor,EclResourceLifetime,high,EXACT-068; docs/EXACT_ECL_RESOURCE_LIFETIME_RECONSTRUCTION.md
-0x00414B50,th20::EclLoader::include_resources,EclResourceLifetime,high,EXACT-068; docs/EXACT_ECL_RESOURCE_LIFETIME_RECONSTRUCTION.md
+0x004A3650,th20::SptResourceInf::EclLoader,EclResourceLifetime,high,EXACT-068; docs/EXACT_ECL_RESOURCE_LIFETIME_RECONSTRUCTION.md
+0x004A3D40,th20::SptResourceInf::~EclLoader,EclResourceLifetime,high,EXACT-068; docs/EXACT_ECL_RESOURCE_LIFETIME_RECONSTRUCTION.md
+0x004A4150,th20::SptResourceInf::scalar_deleting_destructor,EclResourceLifetime,high,EXACT-068; docs/EXACT_ECL_RESOURCE_LIFETIME_RECONSTRUCTION.md
+0x00414B50,th20::SptResourceInf::include_resources,EclResourceLifetime,high,EXACT-068; docs/EXACT_ECL_RESOURCE_LIFETIME_RECONSTRUCTION.md
 0x0048B900,th20::ScriptStack::~ScriptStack,EclResourceLifetime,high,EXACT-068; docs/EXACT_ECL_RESOURCE_LIFETIME_RECONSTRUCTION.md
-0x004A2E40,th20::EclFileLoader::EclFileLoader,EclFileLoading,high,EXACT-069; docs/EXACT_ECL_FILE_LOADING_RECONSTRUCTION.md
-0x004A3900,th20::EclFileLoader::~EclFileLoader,EclFileLoading,high,EXACT-069; docs/EXACT_ECL_FILE_LOADING_RECONSTRUCTION.md
-0x004A4060,th20::EclFileLoader::scalar_deleting_destructor,EclFileLoading,high,EXACT-069; docs/EXACT_ECL_FILE_LOADING_RECONSTRUCTION.md
-0x004A74D0,th20::EclFileLoader::load,EclFileLoading,high,EXACT-069; docs/EXACT_ECL_FILE_LOADING_RECONSTRUCTION.md
+0x004A2E40,th20::EclResourceInf::EclFileLoader,EclFileLoading,high,EXACT-069; docs/EXACT_ECL_FILE_LOADING_RECONSTRUCTION.md
+0x004A3900,th20::EclResourceInf::~EclFileLoader,EclFileLoading,high,EXACT-069; docs/EXACT_ECL_FILE_LOADING_RECONSTRUCTION.md
+0x004A4060,th20::EclResourceInf::scalar_deleting_destructor,EclFileLoading,high,EXACT-069; docs/EXACT_ECL_FILE_LOADING_RECONSTRUCTION.md
+0x004A74D0,th20::EclResourceInf::load,EclFileLoading,high,EXACT-069; docs/EXACT_ECL_FILE_LOADING_RECONSTRUCTION.md
 0x005403D0,th20::EclRuntime::current,EclArguments,high,EXACT-070; docs/EXACT_ECL_ARGUMENT_STACK_RECONSTRUCTION.md
 0x0053ED50,th20::EclRuntime::integer_argument,EclArguments,high,EXACT-070; docs/EXACT_ECL_ARGUMENT_STACK_RECONSTRUCTION.md
 0x0053E970,th20::EclRuntime::float_argument,EclArguments,high,EXACT-070; docs/EXACT_ECL_ARGUMENT_STACK_RECONSTRUCTION.md
@@ -542,13 +542,13 @@ address,name,module,confidence,evidence
 0x004A3580,th20::EclRuntime::EclRuntime,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
 0x0048B8D0,th20::EclRuntime::~EclRuntime,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
 0x0048BEE0,th20::EclRuntime::scalar_deleting_destructor,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
-0x004A35F0,th20::EclManager::EclManager,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
-0x004A3CE0,th20::EclManager::~EclManager,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
-0x004A4120,th20::EclManager::scalar_deleting_destructor,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
-0x004973C0,th20::EclManager::terminate_async,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
+0x004A35F0,th20::SptInf::EclManager,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
+0x004A3CE0,th20::SptInf::~EclManager,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
+0x004A4120,th20::SptInf::scalar_deleting_destructor,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
+0x004973C0,th20::SptInf::terminate_async,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
 0x0048AFA0,th20::DiagnosticAllocator::release_object<EclRuntime>,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
 0x00413B70,th20::DiagnosticAllocator::release_object<IntrusiveLink<EclRuntime>>,EclRuntimeLifetime,high,EXACT-071; CORE/RECON-1245; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md; docs/ECL_RUNTIME_TRIVIAL_DESTROY_AT_REPLAY_CORRECTION.md
-0x004AB070,th20::EclManager::read_float,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
+0x004AB070,th20::SptInf::read_float,EclRuntimeLifetime,high,EXACT-071; docs/EXACT_ECL_RUNTIME_LIFETIME_RECONSTRUCTION.md
 0x00498600,EnemyInf::integer_destination,EnemyVariables,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
 0x00498210,EnemyInf::float_destination,EnemyVariables,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
 0x00485660,EnemyCtrlInf::selected,EnemyVariables,high,EXACT-072; docs/EXACT_ENEMY_VARIABLE_RECONSTRUCTION.md
@@ -575,66 +575,66 @@ address,name,module,confidence,evidence
 0x004BE220,th20::Session::set_flag0,Session,high,EXACT-073; docs/EXACT_SESSION_RECONSTRUCTION.md
 0x004BDD60,th20::Session::set_flag1,Session,high,EXACT-073; docs/EXACT_SESSION_RECONSTRUCTION.md
 0x00464080,th20::player_record,Session,high,EXACT-073; docs/EXACT_SESSION_RECONSTRUCTION.md
-0x0041FD20,th20::TaskInfo::TaskInfo,TaskInfo,high,EXACT-074; docs/EXACT_CONTROLLER_CONSTRUCTION_RECONSTRUCTION.md
+0x0041FD20,th20::TaskInf::TaskInfo,TaskInfo,high,EXACT-074; docs/EXACT_CONTROLLER_CONSTRUCTION_RECONSTRUCTION.md
 0x004A2E80,EnemyCtrlInf::EnemyCtrlInf,EnemyController,high,EXACT-074; docs/EXACT_CONTROLLER_CONSTRUCTION_RECONSTRUCTION.md
-0x00486BB0,th20::Card::Card,Card,high,EXACT-075; docs/EXACT_CARD_RECONSTRUCTION.md
-0x00488990,th20::Card::encode_time,Card,high,EXACT-075; docs/EXACT_CARD_RECONSTRUCTION.md
-0x004885E0,th20::Card::invalid_encoded_time,Card,high,EXACT-075; docs/EXACT_CARD_RECONSTRUCTION.md
-0x004887A0,th20::Card::active,Card,high,EXACT-075; docs/EXACT_CARD_RECONSTRUCTION.md
-0x00488A20,th20::Card::bind_context,Card,high,EXACT-075; docs/EXACT_CARD_RECONSTRUCTION.md
+0x00486BB0,th20::CardInf::Card,Card,high,EXACT-075; docs/EXACT_CARD_RECONSTRUCTION.md
+0x00488990,th20::CardInf::encode_time,Card,high,EXACT-075; docs/EXACT_CARD_RECONSTRUCTION.md
+0x004885E0,th20::CardInf::invalid_encoded_time,Card,high,EXACT-075; docs/EXACT_CARD_RECONSTRUCTION.md
+0x004887A0,th20::CardInf::active,Card,high,EXACT-075; docs/EXACT_CARD_RECONSTRUCTION.md
+0x00488A20,th20::CardInf::bind_context,Card,high,EXACT-075; docs/EXACT_CARD_RECONSTRUCTION.md
 0x00478EA0,th20::card,Card,high,EXACT-075; docs/EXACT_CARD_RECONSTRUCTION.md
 0x004F49C0,th20::PlayerOption::PlayerOption,PlayerStorage,high,EXACT-076; docs/EXACT_PLAYER_STORAGE_RECONSTRUCTION.md
 0x004F4580,th20::PlayerFeedback::PlayerFeedback,PlayerStorage,high,EXACT-076; docs/EXACT_PLAYER_STORAGE_RECONSTRUCTION.md
 0x004F4610,th20::PlayerCollisionBounds::PlayerCollisionBounds,PlayerStorage,high,EXACT-076; docs/EXACT_PLAYER_STORAGE_RECONSTRUCTION.md
 0x004F4650,th20::PlayerMotionParameters::PlayerMotionParameters,PlayerStorage,high,EXACT-076; docs/EXACT_PLAYER_STORAGE_RECONSTRUCTION.md
-0x004F4CB0,th20::PlayerShot::PlayerShot,PlayerStorage,high,EXACT-076; docs/EXACT_PLAYER_STORAGE_RECONSTRUCTION.md
+0x004F4CB0,th20::ShotInf::PlayerShot,PlayerStorage,high,EXACT-076; docs/EXACT_PLAYER_STORAGE_RECONSTRUCTION.md
 0x004F41D0,th20::PlayerShotPool::PlayerShotPool,PlayerStorage,high,EXACT-076; docs/EXACT_PLAYER_STORAGE_RECONSTRUCTION.md
 0x004F4B80,th20::PlayerShotController::PlayerShotController,PlayerStorage,high,EXACT-076; docs/EXACT_PLAYER_STORAGE_RECONSTRUCTION.md
-0x004B9DF0,th20::GameController::GameController,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
-0x00424030,th20::GameController::update_suppressed,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
-0x00424060,th20::GameController::animation_frozen,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
-0x00488830,th20::GameController::restart,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
-0x004BD920,th20::GameController::clear_flag_6,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
+0x004B9DF0,th20::GameInf::GameController,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
+0x00424030,th20::GameInf::update_suppressed,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
+0x00424060,th20::GameInf::animation_frozen,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
+0x00488830,th20::GameInf::restart,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
+0x004BD920,th20::GameInf::clear_flag_6,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
 0x0047BE00,th20::Bullet::Bullet,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
 0x0047C470,th20::Bullet::~Bullet,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
 0x0047B740,th20::BulletExtendedCommands::BulletExtendedCommands,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
 0x0047B790,th20::BulletPool::BulletPool,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
 0x0047B7C0,th20::BulletHandles::BulletHandles,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
-0x0047B8A0,th20::BulletController::BulletController,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
+0x0047B8A0,th20::BulletInf::BulletController,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
 0x0047C2A0,th20::BulletPool::~BulletPool,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
-0x00484260,th20::BulletController::disable,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
-0x004992F0,th20::BulletController::count,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
-0x00486530,th20::BulletController::select_context,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
+0x00484260,th20::BulletInf::disable,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
+0x004992F0,th20::BulletInf::count,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
+0x00486530,th20::BulletInf::select_context,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
 0x00478E80,th20::bullet_controller,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
 0x004A89C0,EnemyInf::apply_spawn,EnemyFrame,high,EXACT-079; docs/EXACT_ENEMY_SPAWN_TICK_RECONSTRUCTION.md
 0x004A8760,EnemyInf::tick,EnemyFrame,high,EXACT-079; docs/EXACT_ENEMY_SPAWN_TICK_RECONSTRUCTION.md
-0x0045D130,th20::Animation::set_slowdown,EnemyFrame,high,EXACT-079; docs/EXACT_ENEMY_SPAWN_TICK_RECONSTRUCTION.md
-0x0053E2B0,th20::EclManager::tick,EnemyScript,high,EXACT-080; docs/EXACT_ENEMY_SCRIPT_PIPELINE_RECONSTRUCTION.md
+0x0045D130,th20::SprtInf::set_slowdown,EnemyFrame,high,EXACT-079; docs/EXACT_ENEMY_SPAWN_TICK_RECONSTRUCTION.md
+0x0053E2B0,th20::SptInf::tick,EnemyScript,high,EXACT-080; docs/EXACT_ENEMY_SCRIPT_PIPELINE_RECONSTRUCTION.md
 0x004AB4C0,th20::EnemyState::advance_scripts,EnemyScript,high,EXACT-080; docs/EXACT_ENEMY_SCRIPT_PIPELINE_RECONSTRUCTION.md
 0x00456240,th20::Timer::step,EnemyScript,high,EXACT-080; docs/EXACT_ENEMY_SCRIPT_PIPELINE_RECONSTRUCTION.md
-0x0053E390,th20::EclManager::spawn,EclAsync,high,EXACT-082; docs/EXACT_ECL_ASYNC_RECONSTRUCTION.md
-0x0053E920,th20::EclManager::find_runtime,EclAsync,high,EXACT-082; docs/EXACT_ECL_ASYNC_RECONSTRUCTION.md
-0x0053E560,th20::EclManager::invalidate_async,EclAsync,high,EXACT-082; docs/EXACT_ECL_ASYNC_RECONSTRUCTION.md
+0x0053E390,th20::SptInf::spawn,EclAsync,high,EXACT-082; docs/EXACT_ECL_ASYNC_RECONSTRUCTION.md
+0x0053E920,th20::SptInf::find_runtime,EclAsync,high,EXACT-082; docs/EXACT_ECL_ASYNC_RECONSTRUCTION.md
+0x0053E560,th20::SptInf::invalidate_async,EclAsync,high,EXACT-082; docs/EXACT_ECL_ASYNC_RECONSTRUCTION.md
 0x0053B3D0,th20::DiagnosticAllocator::allocate_object<th20::EclRuntime>,EclAsync,high,EXACT-082; docs/EXACT_ECL_ASYNC_RECONSTRUCTION.md
-0x0053FDF0,th20::EclLoader::activate,EclAsync,high,EXACT-082; docs/EXACT_ECL_ASYNC_RECONSTRUCTION.md
-0x00437660,th20::EclManager::loader_value,EclAsync,high,EXACT-082; docs/EXACT_ECL_ASYNC_RECONSTRUCTION.md
+0x0053FDF0,th20::SptResourceInf::activate,EclAsync,high,EXACT-082; docs/EXACT_ECL_ASYNC_RECONSTRUCTION.md
+0x00437660,th20::SptInf::loader_value,EclAsync,high,EXACT-082; docs/EXACT_ECL_ASYNC_RECONSTRUCTION.md
 0x0041CA90,th20::ScriptStack::frame_value,EclAsync,high,EXACT-082; docs/EXACT_ECL_ASYNC_RECONSTRUCTION.md
-0x004AB8B0,th20::EclFileLoader::bind_player,EclBuffer,high,CORE/EXACT-083; docs/ECL_BUFFER_RECONSTRUCTION.md
-0x0053FE60,th20::EclLoader::append,EclBuffer,high,CORE/EXACT-083; docs/ECL_BUFFER_RECONSTRUCTION.md
-0x0053E8E0,th20::EclLoader::instruction,EclBuffer,high,CORE/EXACT-083; docs/ECL_BUFFER_RECONSTRUCTION.md
+0x004AB8B0,th20::EclResourceInf::bind_player,EclBuffer,high,CORE/EXACT-083; docs/ECL_BUFFER_RECONSTRUCTION.md
+0x0053FE60,th20::SptResourceInf::append,EclBuffer,high,CORE/EXACT-083; docs/ECL_BUFFER_RECONSTRUCTION.md
+0x0053E8E0,th20::SptResourceInf::instruction,EclBuffer,high,CORE/EXACT-083; docs/ECL_BUFFER_RECONSTRUCTION.md
 0x0050AF20,th20::ProgressProfile::ProgressProfile,ProgressProfile,high,EXACT-084; docs/EXACT_PROGRESS_PROFILE_RECONSTRUCTION.md
 0x0050E6E0,th20::ProgressMetadata::ProgressMetadata,ProgressStorage,high,EXACT-085; docs/EXACT_PROGRESS_STORAGE_RECONSTRUCTION.md
 0x0050E540,th20::ProgressSnapshot::ProgressSnapshot,ProgressStorage,high,EXACT-085; docs/EXACT_PROGRESS_STORAGE_RECONSTRUCTION.md
 0x0050AB10,"th20::Worker::start<ProgressSaveManager, void(ProgressSaveManager::*)(void*), void*>",Worker,high,CORE/EXACT-086; docs/EXACT_PROGRESS_SAVE_MANAGER_RECONSTRUCTION.md
 0x0046A570,"th20::Worker::MemberTask<ProgressSaveManager, void(ProgressSaveManager::*)(void*), void*>::MemberTask",Worker,high,CORE/EXACT-086; docs/EXACT_PROGRESS_SAVE_MANAGER_RECONSTRUCTION.md
 0x0050EAC0,"th20::Worker::MemberTask<ProgressSaveManager, void(ProgressSaveManager::*)(void*), void*>::operator()",Worker,high,CORE/EXACT-086; docs/EXACT_PROGRESS_SAVE_MANAGER_RECONSTRUCTION.md
-0x0050EEB0,th20::ProgressSaveManager::copy_current_to_backup,ProgressSaveManager,high,CORE/EXACT-086; docs/EXACT_PROGRESS_SAVE_MANAGER_RECONSTRUCTION.md
-0x0050F5F0,th20::ProgressSaveManager::merge_current,ProgressSaveManager,high,CORE/EXACT-086; docs/EXACT_PROGRESS_SAVE_MANAGER_RECONSTRUCTION.md
-0x0050E5D0,th20::ProgressSaveManager::ProgressSaveManager,ProgressSaveManager,high,CORE/EXACT-086; docs/EXACT_PROGRESS_SAVE_MANAGER_RECONSTRUCTION.md
-0x0050F660,th20::ProgressSaveManager::commit,ProgressSaveManager,high,CORE/EXACT-086; docs/EXACT_PROGRESS_SAVE_MANAGER_RECONSTRUCTION.md
-0x0050E990,th20::ProgressSaveManager::~ProgressSaveManager,ProgressSaveManager,high,CORE/EXACT-086; docs/EXACT_PROGRESS_SAVE_MANAGER_RECONSTRUCTION.md
+0x0050EEB0,th20::ScoreInf::copy_current_to_backup,ProgressSaveManager,high,CORE/EXACT-086; docs/EXACT_PROGRESS_SAVE_MANAGER_RECONSTRUCTION.md
+0x0050F5F0,th20::ScoreInf::merge_current,ProgressSaveManager,high,CORE/EXACT-086; docs/EXACT_PROGRESS_SAVE_MANAGER_RECONSTRUCTION.md
+0x0050E5D0,th20::ScoreInf::ProgressSaveManager,ProgressSaveManager,high,CORE/EXACT-086; docs/EXACT_PROGRESS_SAVE_MANAGER_RECONSTRUCTION.md
+0x0050F660,th20::ScoreInf::commit,ProgressSaveManager,high,CORE/EXACT-086; docs/EXACT_PROGRESS_SAVE_MANAGER_RECONSTRUCTION.md
+0x0050E990,th20::ScoreInf::~ProgressSaveManager,ProgressSaveManager,high,CORE/EXACT-086; docs/EXACT_PROGRESS_SAVE_MANAGER_RECONSTRUCTION.md
 0x0050FC90,th20::ProgressRecordHeader::calculate_checksum,ProgressSaveManager,high,CORE/EXACT-087; docs/PROGRESS_FILE_PARSE_RECONSTRUCTION.md
-0x0050EB70,th20::ProgressSaveManager::parse,ProgressSaveManager,high,CORE/EXACT-087; docs/PROGRESS_FILE_PARSE_RECONSTRUCTION.md; CORE/EXACT-091; docs/PROGRESS_FILE_EXACT_RECONSTRUCTION.md
+0x0050EB70,th20::ScoreInf::parse,ProgressSaveManager,high,CORE/EXACT-087; docs/PROGRESS_FILE_PARSE_RECONSTRUCTION.md; CORE/EXACT-091; docs/PROGRESS_FILE_EXACT_RECONSTRUCTION.md
 0x004103C0,th20::archive_encrypt,ArchiveCrypt,high,CORE/EXACT-088; docs/ARCHIVE_WRITE_RECONSTRUCTION.md
 0x00539550,th20::archive_compress,ArchiveLzss,high,CORE/EXACT-088; docs/ARCHIVE_WRITE_RECONSTRUCTION.md
 0x00410840,th20::open_game_output,GameFileIo,high,CORE/EXACT-089; docs/PROGRESS_FILE_IO_RECONSTRUCTION.md
@@ -644,9 +644,9 @@ address,name,module,confidence,evidence
 0x0050EF00,th20::ProgressProfile::initialize,ProgressInitialize,high,CORE/EXACT-089; docs/PROGRESS_FILE_IO_RECONSTRUCTION.md
 0x0050F090,th20::ProgressMetadata::initialize,ProgressInitialize,high,CORE/EXACT-089; docs/PROGRESS_FILE_IO_RECONSTRUCTION.md
 0x004BEB60,th20::ProgressMetadata::update_integrity,ProgressIntegrity,high,CORE/EXACT-089; docs/PROGRESS_FILE_IO_RECONSTRUCTION.md
-0x0050FB60,th20::ProgressSaveManager::save,ProgressFileWrite,high,CORE/EXACT-089; docs/PROGRESS_FILE_IO_RECONSTRUCTION.md
-0x0050F3B0,th20::ProgressSaveManager::load,ProgressFileLoad,high,CORE/EXACT-089; docs/PROGRESS_FILE_IO_RECONSTRUCTION.md
-0x0050F6B0,th20::ProgressSaveManager::write,ProgressFileWrite,high,CORE/EXACT-089; docs/PROGRESS_FILE_IO_RECONSTRUCTION.md; CORE/EXACT-091; docs/PROGRESS_FILE_EXACT_RECONSTRUCTION.md
+0x0050FB60,th20::ScoreInf::save,ProgressFileWrite,high,CORE/EXACT-089; docs/PROGRESS_FILE_IO_RECONSTRUCTION.md
+0x0050F3B0,th20::ScoreInf::load,ProgressFileLoad,high,CORE/EXACT-089; docs/PROGRESS_FILE_IO_RECONSTRUCTION.md
+0x0050F6B0,th20::ScoreInf::write,ProgressFileWrite,high,CORE/EXACT-089; docs/PROGRESS_FILE_IO_RECONSTRUCTION.md; CORE/EXACT-091; docs/PROGRESS_FILE_EXACT_RECONSTRUCTION.md
 0x00463F20,th20::ProgressMetadata::calculate_integrity,ProgressIntegrity,high,CORE/EXACT-165; docs/PROGRESS_INTEGRITY_BYTE_EXACT.md; independently corroborated Native byte-return and signed address branch
 0x00539E60,th20::ArchiveOwner::duplicate_name,ArchiveOwner,high,CORE/EXACT-094; docs/ARCHIVE_RESOURCE_EXACT_RECONSTRUCTION.md
 0x00539ED0,th20::ArchiveOwner::load_catalog,ArchiveOwner,high,CORE/EXACT-094; docs/ARCHIVE_RESOURCE_EXACT_RECONSTRUCTION.md
@@ -673,29 +673,29 @@ address,name,module,confidence,evidence
 0x004A4190,th20::EnemyState::update_mesh,EnemyMesh,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
 0x00472060,th20::Angle::operator-=(float),MeshInterfaces,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
 0x00456130,th20::squared_norm_xy,MeshInterfaces,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
-0x0049DFF0,th20::Animation::mesh_vertices,MeshInterfaces,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
+0x0049DFF0,th20::SprtInf::mesh_vertices,MeshInterfaces,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
 0x00499350,th20::EnemyState::position_ref,MeshInterfaces,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
 0x0049DF00,th20::WindowState::mesh_view_x,MeshInterfaces,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
 0x0049DF20,th20::WindowState::mesh_view_y,MeshInterfaces,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
 0x0049DFD0,th20::WindowState::mesh_width,MeshInterfaces,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
 0x0049DFB0,th20::WindowState::mesh_height,MeshInterfaces,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
-0x0049E050,th20::RenderMesh::select_context,RenderMesh,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
-0x0049D850,th20::RenderMesh::initialize,RenderMesh,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
-0x0049DDC0,th20::RenderMesh::update_strips,RenderMesh,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
+0x0049E050,th20::RenderMeshInf::select_context,RenderMesh,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
+0x0049D850,th20::RenderMeshInf::initialize,RenderMesh,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
+0x0049DDC0,th20::RenderMeshInf::update_strips,RenderMesh,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
 0x0049DF40,th20::render_mesh_uv,RenderMesh,high,CORE/EXACT-095; docs/RENDER_MESH_RECONSTRUCTION.md
-0x00418A80,th20::FunctionChainController::FunctionChainController,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
-0x004127B0,th20::FunctionChainController::create,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
-0x004124B0,th20::FunctionChainController::remove,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
+0x00418A80,th20::FuncCtrlInf::FunctionChainController,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
+0x004127B0,th20::FuncCtrlInf::create,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
+0x004124B0,th20::FuncCtrlInf::remove,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
 0x004122C0,th20::register_update,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
 0x00412310,th20::register_update_disabled,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
 0x00412360,th20::register_draw,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
 0x004123B0,th20::register_draw_disabled,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
-0x00412400,th20::FunctionChainController::remove_unlocked,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
-0x00411F80,th20::FunctionChainController::insert_update,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
-0x00412100,th20::FunctionChainController::insert_draw,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
-0x00412810,th20::FunctionChainController::update,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
-0x00412AA0,th20::FunctionChainController::draw,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
-0x004BFE80,"std::array<th20::DamageRegion,256>::array",HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
+0x00412400,th20::FuncCtrlInf::remove_unlocked,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
+0x00411F80,th20::FuncCtrlInf::insert_update,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
+0x00412100,th20::FuncCtrlInf::insert_draw,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
+0x00412810,th20::FuncCtrlInf::update,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
+0x00412AA0,th20::FuncCtrlInf::draw,FunctionChainController,high,CORE/EXACT-097; complete native owner/protocol review
+0x004BFE80,"std::array<th20::HitInf,256>::array",HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
 0x004BFEE0,th20::HitCtrlInf::HitCtrlInf,HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
 0x004C2090,th20::HitCtrlInf::select_context,HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
 0x004C0C60,th20::HitCtrlInf::advance_handle,HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
@@ -707,8 +707,8 @@ address,name,module,confidence,evidence
 0x004C1B80,th20::HitCtrlInf::create_circle,HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
 0x00478EC0,th20::hit_controller,HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
 0x004859F0,th20::IntrusiveList<DamageRegion>::front,HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
-0x004C0C40,"std::array<th20::DamageRegion,256>::_Unchecked_end",HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
-0x004C1F30,th20::DamageRegion::retire,HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
+0x004C0C40,"std::array<th20::HitInf,256>::_Unchecked_end",HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
+0x004C1F30,th20::HitInf::retire,HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
 0x004C0120,th20::HitCtrlInf::~HitCtrlInf,HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
 0x004C0D00,th20::HitCtrlInf::find,HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
 0x004C02D0,th20::HitCtrlInf::update,HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
@@ -717,17 +717,17 @@ address,name,module,confidence,evidence
 0x004BFE30,th20::DiagnosticAllocator::allocate_object<DamageRegion>,HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
 0x00411910,th20::DiagnosticAllocator::allocate_object<FunctionChainNode>,HitCtrlInf,high,CORE/EXACT-098; complete native owner/protocol review; original source spelling inferred
 0x0040C080,th20::HitCtrlInf::__autoclassinit2,HitCtrlInf,high,CORE/EXACT-098; complete naturally emitted helper and independent memset/region factory consumers
-0x00478430,th20::Bomb::Bomb,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
-0x00477A60,th20::Bomb::~Bomb,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
-0x00477CE0,th20::Bomb::event,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
-0x004779B0,th20::BombController::BombController,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
-0x00477AE0,th20::BombController::~BombController,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
-0x00477DC0,th20::BombController::initialize,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
-0x00477CB0,th20::BombController::draw,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
-0x00477CF0,th20::BombController::event,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
-0x00477F00,th20::BombController::finish,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
-0x00478290,th20::Bomb::select_context,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
-0x004782D0,th20::BombController::select_context,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
+0x00478430,th20::BombBaseInf::Bomb,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
+0x00477A60,th20::BombBaseInf::~Bomb,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
+0x00477CE0,th20::BombBaseInf::event,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
+0x004779B0,th20::BombInf::BombController,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
+0x00477AE0,th20::BombInf::~BombController,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
+0x00477DC0,th20::BombInf::initialize,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
+0x00477CB0,th20::BombInf::draw,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
+0x00477CF0,th20::BombInf::event,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
+0x00477F00,th20::BombInf::finish,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
+0x00478290,th20::BombBaseInf::select_context,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
+0x004782D0,th20::BombInf::select_context,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
 0x00424010,th20::Context::bomb_controller,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
 0x00478040,th20::bomb_controller,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
 0x0041F7C0,th20::DiagnosticAllocator::release_object<Bomb>,Bomb,high,CORE/EXACT-100; complete native owner/lifetime/dispatch review; source/type spellings inferred
@@ -742,9 +742,9 @@ address,name,module,confidence,evidence
 0x004F9B80,PlayerInf::load_shot_data,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
 0x004FF4E0,PlayerInf::damage_limit,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
 0x004FF5E0,PlayerInf::focused_mode,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
-0x00532880,th20::WeaponStoneInfo::WeaponStoneInfo,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
-0x004FF840,th20::WeaponStoneInfo::phase_one,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
-0x00533700,th20::WeaponStoneInfo::disable,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
+0x00532880,th20::WeaponStoneInf::WeaponStoneInfo,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
+0x004FF840,th20::WeaponStoneInf::phase_one,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
+0x00533700,th20::WeaponStoneInf::disable,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
 0x00464230,th20::weapon_stone_info,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
 0x00464250,th20::Context::weapon_stone_info,Player,high,CORE/EXACT-102; complete native construction/SHT/cap consumer review; source spelling inferred
 0x004E14B0,th20::PlayerRecord::add_score,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
@@ -753,13 +753,13 @@ address,name,module,confidence,evidence
 0x004C0CE0,PlayerInf::frame_changed,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x004C0FB0,PlayerInf::find_shot,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x00506360,th20::PlayerShotController::find,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
-0x004C0F70,th20::DamageRegion::player_shot,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
+0x004C0F70,th20::HitInf::player_shot,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x00498A80,EnemyCtrlInf::find,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x004AABD0,EnemyInf::health_value,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x004C1E90,th20::EnemyHealth::force_defeat,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x004C1AC0,EnemyInf::reward_multiplier_enabled,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x004C1FC0,EnemyInf::set_damage_marker,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
-0x004A9F80,th20::WeaponStoneInfo::record_damage,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
+0x004A9F80,th20::WeaponStoneInf::record_damage,DamageQueryProtocol,high,CORE/EXACT-103; complete native query-consumer protocol; source spelling inferred
 0x004C21B0,th20::Item::Item,ItemProtocol,high,CORE/EXACT-104; actual Item owner/lifetime/native protocol; source spelling inferred
 0x004C2490,th20::Item::~Item,ItemProtocol,high,CORE/EXACT-104; actual Item owner/lifetime/native protocol; source spelling inferred
 0x004C22E0,th20::ItemInf::ItemInf,ItemProtocol,high,CORE/EXACT-104; actual Item owner/lifetime/native protocol; source spelling inferred
@@ -779,12 +779,12 @@ address,name,module,confidence,evidence
 0x004C3C90,th20::ItemInf::spawn,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
 0x004C4F50,th20::PlayerRecord::field_a5_value,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
 0x00464400,th20::PlayerRecord::field_2f_value,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
-0x004859D0,th20::WeaponStoneInfo::passive_weapon,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
-0x0044FA10,th20::Animation::set_packed_color,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
+0x004859D0,th20::WeaponStoneInf::passive_weapon,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
+0x0044FA10,th20::SprtInf::set_packed_color,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
 0x0052FAD0,StoneBaseInf::StoneBaseInf,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
 0x00532950,StoneBaseInf::~StoneBaseInf,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
 0x004865B0,StoneBaseInf::set_passive,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
-0x00438380,th20::AnimationFile::bind_animation,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
+0x00438380,th20::SprtGroupInf::bind_animation,ItemSpawnProtocol,high,CORE/EXACT-107; complete native protocol/owners; original names and uncalled virtual prototypes inferred
 0x00427360,th20::SoundInf::preload,SoundLoadingProtocol,high,CORE/EXACT-111; complete native storage/call/resource protocol; original names inferred
 0x00426890,th20::SoundInf::load_track,SoundLoadingProtocol,high,CORE/EXACT-111; complete native storage/call/resource protocol; original names inferred
 0x00428EE0,th20::SoundInf::free_preload,SoundLoadingProtocol,high,CORE/EXACT-111; complete native storage/call/resource protocol; original names inferred
@@ -799,64 +799,64 @@ address,name,module,confidence,evidence
 0x0045D100,EffectInf::animation_file,ItemLifecycleProtocol,high,CORE/EXACT-115; independent complete native storage/callee protocol; original spelling inferred
 0x0051B960,th20::stone_menu_info,ItemLifecycleProtocol,high,CORE/EXACT-115; independent complete native storage/callee protocol; original spelling inferred
 0x004641D0,th20::PlayerRecord::starting_configuration,ItemLifecycleProtocol,high,CORE/EXACT-115; independent complete native storage/callee protocol; original spelling inferred
-0x0044FD00,th20::Animation::stop,ItemLifecycleProtocol,high,CORE/EXACT-115; independent complete native storage/callee protocol; original spelling inferred
-0x0045DD60,th20::Animation::set_position,ItemLifecycleProtocol,high,CORE/EXACT-115; independent complete native storage/callee protocol; original spelling inferred
-0x0049D5B0,th20::RenderMesh::initialize_surface_grid,RenderMeshSurface,high,CORE/EXACT-116; complete native body and two independent custom mesh consumers; original spelling inferred
-0x0049CF80,th20::RenderMesh::RenderMesh,RenderMeshLifecycle,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
-0x00471CA0,th20::RenderMesh::~RenderMesh,RenderMeshLifecycle,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
+0x0044FD00,th20::SprtInf::stop,ItemLifecycleProtocol,high,CORE/EXACT-115; independent complete native storage/callee protocol; original spelling inferred
+0x0045DD60,th20::SprtInf::set_position,ItemLifecycleProtocol,high,CORE/EXACT-115; independent complete native storage/callee protocol; original spelling inferred
+0x0049D5B0,th20::RenderMeshInf::initialize_surface_grid,RenderMeshSurface,high,CORE/EXACT-116; complete native body and two independent custom mesh consumers; original spelling inferred
+0x0049CF80,th20::RenderMeshInf::RenderMesh,RenderMeshLifecycle,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
+0x00471CA0,th20::RenderMeshInf::~RenderMesh,RenderMeshLifecycle,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
 0x004DE430,th20::Graphics::create_grid_strip,GraphicsMesh,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
 0x004DE360,th20::Graphics::create_surface_strip,GraphicsMesh,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
-0x0042B590,th20::Animation::allocate_geometry,MeshResourceAccess,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
-0x0045D0C0,th20::Animation::variables,MeshResourceAccess,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
-0x00450C70,"th20::AnimationFile::spawn(const char*,int,int,Animation**)",MeshResourceAccess,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
-0x004790E0,"th20::AnimationFile::spawn(const char*,int,const Vector3&,float,int,Animation**)",MeshResourceAccess,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
-0x004ABA30,th20::AnimationFile::spawn_flag8,MeshResourceAccess,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
-0x00450160,th20::Animation::clear_flag0_recursively,AnimationChildren,high,CORE/EXACT-118; full actual owner/ABI/body evidence; original spelling inferred
-0x0044FA70,th20::Animation::set_flag0_recursively,AnimationChildren,high,CORE/EXACT-118; full actual owner/ABI/body evidence; original spelling inferred
-0x0044F170,th20::Animation::clear_flag_4b4_recursively,AnimationChildren,high,CORE/EXACT-118; full actual owner/ABI/body evidence; original spelling inferred
-0x0044F2C0,th20::Animation::set_flag_4b4_recursively,AnimationChildren,high,CORE/EXACT-118; full actual owner/ABI/body evidence; original spelling inferred
+0x0042B590,th20::SprtInf::allocate_geometry,MeshResourceAccess,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
+0x0045D0C0,th20::SprtInf::variables,MeshResourceAccess,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
+0x00450C70,"th20::SprtGroupInf::spawn(const char*,int,int,Animation**)",MeshResourceAccess,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
+0x004790E0,"th20::SprtGroupInf::spawn(const char*,int,const Vector3&,float,int,Animation**)",MeshResourceAccess,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
+0x004ABA30,th20::SprtGroupInf::spawn_flag8,MeshResourceAccess,high,CORE/EXACT-117; full native owner/ABI/body evidence; original spelling inferred
+0x00450160,th20::SprtInf::clear_flag0_recursively,AnimationChildren,high,CORE/EXACT-118; full actual owner/ABI/body evidence; original spelling inferred
+0x0044FA70,th20::SprtInf::set_flag0_recursively,AnimationChildren,high,CORE/EXACT-118; full actual owner/ABI/body evidence; original spelling inferred
+0x0044F170,th20::SprtInf::clear_flag_4b4_recursively,AnimationChildren,high,CORE/EXACT-118; full actual owner/ABI/body evidence; original spelling inferred
+0x0044F2C0,th20::SprtInf::set_flag_4b4_recursively,AnimationChildren,high,CORE/EXACT-118; full actual owner/ABI/body evidence; original spelling inferred
 0x004494B0,th20::AnimationChildLinks::operator[],AnimationChildren,high,CORE/EXACT-118; full actual owner/ABI/body evidence; original spelling inferred
 0x0044B9F0,th20::IntrusiveLink<Animation>::begin,AnimationChildren,high,CORE/EXACT-118; full actual owner/ABI/body evidence; original spelling inferred
-0x0044C6B0,th20::Animation::find_child,AnimationBinding,high,CORE/EXACT-119; actual whole owner/body/ABI; original spelling inferred
-0x004371F0,th20::Animation::copy_base,AnimationBinding,high,CORE/EXACT-119; actual whole owner/body/ABI; original spelling inferred
-0x00429E50,th20::Animation::clear_field_570,AnimationBinding,high,CORE/EXACT-119; actual whole owner/body/ABI; original spelling inferred
-0x00438A50,th20::Animation::set_field_5dc,AnimationBinding,high,CORE/EXACT-119; actual whole owner/body/ABI; original spelling inferred
-0x00438A30,th20::Animation::set_field_5e0,AnimationBinding,high,CORE/EXACT-119; actual whole owner/body/ABI; original spelling inferred
-0x00429E30,th20::Animation::clear_pending_fields,AnimationBinding,high,CORE/EXACT-119; actual whole owner/body/ABI; original spelling inferred
-0x00438B70,th20::AnimationFile::apply_template,AnimationBinding,high,CORE/EXACT-119; actual whole owner/body/ABI; original spelling inferred
-0x004382B0,th20::AnimationFile::bind_animation(parent),AnimationUpdates,high,CORE/EXACT-120; native actual whole owner/ABI; original spelling inferred
-0x004374B0,th20::Animation::slowdown,AnimationUpdates,high,CORE/EXACT-120; native actual whole owner/ABI; original spelling inferred
-0x00435520,th20::Animation::update_motion,AnimationUpdates,high,CORE/EXACT-120; native actual whole owner/ABI; original spelling inferred
-0x004358D0,th20::Animation::update_interpolations,AnimationUpdates,high,CORE/EXACT-120; native actual whole owner/ABI; original spelling inferred
+0x0044C6B0,th20::SprtInf::find_child,AnimationBinding,high,CORE/EXACT-119; actual whole owner/body/ABI; original spelling inferred
+0x004371F0,th20::SprtInf::copy_base,AnimationBinding,high,CORE/EXACT-119; actual whole owner/body/ABI; original spelling inferred
+0x00429E50,th20::SprtInf::clear_field_570,AnimationBinding,high,CORE/EXACT-119; actual whole owner/body/ABI; original spelling inferred
+0x00438A50,th20::SprtInf::set_field_5dc,AnimationBinding,high,CORE/EXACT-119; actual whole owner/body/ABI; original spelling inferred
+0x00438A30,th20::SprtInf::set_field_5e0,AnimationBinding,high,CORE/EXACT-119; actual whole owner/body/ABI; original spelling inferred
+0x00429E30,th20::SprtInf::clear_pending_fields,AnimationBinding,high,CORE/EXACT-119; actual whole owner/body/ABI; original spelling inferred
+0x00438B70,th20::SprtGroupInf::apply_template,AnimationBinding,high,CORE/EXACT-119; actual whole owner/body/ABI; original spelling inferred
+0x004382B0,th20::SprtGroupInf::bind_animation(parent),AnimationUpdates,high,CORE/EXACT-120; native actual whole owner/ABI; original spelling inferred
+0x004374B0,th20::SprtInf::slowdown,AnimationUpdates,high,CORE/EXACT-120; native actual whole owner/ABI; original spelling inferred
+0x00435520,th20::SprtInf::update_motion,AnimationUpdates,high,CORE/EXACT-120; native actual whole owner/ABI; original spelling inferred
+0x004358D0,th20::SprtInf::update_interpolations,AnimationUpdates,high,CORE/EXACT-120; native actual whole owner/ABI; original spelling inferred
 0x00438600,th20::add_angles,Angle,high,CORE/EXACT-120; native actual whole owner/ABI; original spelling inferred
 0x00437750,th20::IntegerTripleInterpolation::current_value,Interpolation,high,CORE/EXACT-120; native actual whole owner/ABI; original spelling inferred
-0x00435C80,th20::Animation::update_geometry,AnimationGeometry,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
-0x004376E0,th20::Animation::position,AnimationGeometry,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
-0x004379E0,th20::Animation::transform_position,AnimationGeometry,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
-0x00437930,th20::Animation::rotation_z_value,AnimationGeometry,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
-0x004379C0,th20::Animation::scale_x_value,AnimationGeometry,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
-0x004379A0,th20::Animation::scale_y_value,AnimationGeometry,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
+0x00435C80,th20::SprtInf::update_geometry,AnimationGeometry,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
+0x004376E0,th20::SprtInf::position,AnimationGeometry,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
+0x004379E0,th20::SprtInf::transform_position,AnimationGeometry,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
+0x00437930,th20::SprtInf::rotation_z_value,AnimationGeometry,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
+0x004379C0,th20::SprtInf::scale_x_value,AnimationGeometry,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
+0x004379A0,th20::SprtInf::scale_y_value,AnimationGeometry,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
 0x00438290,th20::WindowState::scale_value,WindowAnimation,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
 0x00437680,th20::WindowState::field_0060_value,WindowAnimation,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
 0x004376A0,th20::WindowState::field_005c_value,WindowAnimation,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
 0x004376C0,th20::WindowState::field_0064_value,WindowAnimation,high,CORE/EXACT-121; native whole owners and consumers; original spelling inferred
-0x00437220,th20::Animation::integer_argument,AnimationOperands,high,CORE/EXACT-122; native whole operand owners and consumers; original spelling inferred
-0x00437310,th20::Animation::float_argument,AnimationOperands,high,CORE/EXACT-122; native whole operand owners and consumers; original spelling inferred
-0x00437D00,th20::Animation::integer_value,AnimationOperands,high,CORE/EXACT-122; native whole operand owners and consumers; original spelling inferred
-0x00437EB0,th20::Animation::float_value,AnimationOperands,high,CORE/EXACT-122; native whole operand owners and consumers; original spelling inferred
-0x00437770,th20::Animation::rotation_sum,AnimationOperands,high,CORE/EXACT-122; native whole operand owners and consumers; original spelling inferred
-0x00437840,th20::Animation::transform_direction,AnimationOperands,high,CORE/EXACT-122; native whole operand owners and consumers; original spelling inferred
-0x00437490,th20::AnimationFile::script,AnimationOperands,high,CORE/EXACT-122; native whole operand owners and consumers; original spelling inferred
+0x00437220,th20::SprtInf::integer_argument,AnimationOperands,high,CORE/EXACT-122; native whole operand owners and consumers; original spelling inferred
+0x00437310,th20::SprtInf::float_argument,AnimationOperands,high,CORE/EXACT-122; native whole operand owners and consumers; original spelling inferred
+0x00437D00,th20::SprtInf::integer_value,AnimationOperands,high,CORE/EXACT-122; native whole operand owners and consumers; original spelling inferred
+0x00437EB0,th20::SprtInf::float_value,AnimationOperands,high,CORE/EXACT-122; native whole operand owners and consumers; original spelling inferred
+0x00437770,th20::SprtInf::rotation_sum,AnimationOperands,high,CORE/EXACT-122; native whole operand owners and consumers; original spelling inferred
+0x00437840,th20::SprtInf::transform_direction,AnimationOperands,high,CORE/EXACT-122; native whole operand owners and consumers; original spelling inferred
+0x00437490,th20::SprtGroupInf::script,AnimationOperands,high,CORE/EXACT-122; native whole operand owners and consumers; original spelling inferred
 0x00429800,th20::GameRandom::range,AnimationOperands,high,CORE/EXACT-122; native whole operand owners and consumers; original spelling inferred
-0x00446B60,th20::AnimationCallback::AnimationCallback,AnimationCallback,high,CORE/EXACT-123; native full owner/producers/consumers; semantic name inferred
-0x00446BA0,th20::AnimationCallback::~AnimationCallback,AnimationCallback,high,CORE/EXACT-123; native full owner/producers/consumers; semantic name inferred
-0x00446BC0,th20::AnimationCallback::scalar_deleting_destructor,AnimationCallback,high,CORE/EXACT-123; native full owner/producers/consumers; semantic name inferred
-0x00446BF0,th20::Animation::set_callback,AnimationCallback,high,CORE/EXACT-123; native full owner/producers/consumers; semantic name inferred
-0x004388F0,th20::Animation::interrupt,AnimationCallback,high,CORE/EXACT-123; native full owner/producers/consumers; semantic name inferred
+0x00446B60,th20::SprtFuncBaseInf::AnimationCallback,AnimationCallback,high,CORE/EXACT-123; native full owner/producers/consumers; semantic name inferred
+0x00446BA0,th20::SprtFuncBaseInf::~AnimationCallback,AnimationCallback,high,CORE/EXACT-123; native full owner/producers/consumers; semantic name inferred
+0x00446BC0,th20::SprtFuncBaseInf::scalar_deleting_destructor,AnimationCallback,high,CORE/EXACT-123; native full owner/producers/consumers; semantic name inferred
+0x00446BF0,th20::SprtInf::set_callback,AnimationCallback,high,CORE/EXACT-123; native full owner/producers/consumers; semantic name inferred
+0x004388F0,th20::SprtInf::interrupt,AnimationCallback,high,CORE/EXACT-123; native full owner/producers/consumers; semantic name inferred
 0x00485640,th20::Bullet::type,AnimationCallback,high,CORE/EXACT-123; native full owner/producers/consumers; semantic name inferred
 0x00485720,th20::Bullet::color_index,AnimationCallback,high,CORE/EXACT-123; native full owner/producers/consumers; semantic name inferred
 0x0047D580,th20::bullet_animation_script,AnimationCallback,high,CORE/EXACT-123; native full owner/producers/consumers; semantic name inferred
-0x0041F880,std::destroy_at<th20::AnimationCallback>,AnimationCallback,high,CORE/EXACT-123; native full owner/producers/consumers; semantic name inferred
+0x0041F880,std::destroy_at<th20::SprtFuncBaseInf>,AnimationCallback,high,CORE/EXACT-123; native full owner/producers/consumers; semantic name inferred
 0x00539C80,th20::DiagnosticAllocator::allocate_object<Pbg::File>,DiagnosticAllocator,high,CORE/EXACT-141; docs/PBG_FILE_ALLOCATION_PROFILE.md; native Archive caller and complete typed factory protocol
 0x0053B410,th20::DiagnosticAllocator::allocate_object<th20::IntrusiveLink<th20::EclRuntime>>,DiagnosticAllocator,high,CORE/EXACT-142; docs/ECL_NODE_ALLOCATION_EXACT_RECONSTRUCTION.md; actual async caller and complete typed node protocol
 0x004489F0,th20::PooledAnimation::PooledAnimation,AnimationPool,high,CORE/EXACT-143; docs/ANIMATION_POOL_LIFETIME_RECONSTRUCTION.md; full native lifetime role and independent callee/owner identities; C++ spelling inferred
@@ -864,34 +864,34 @@ address,name,module,confidence,evidence
 0x00447C60,th20::AnimationPool::AnimationPool,AnimationPool,high,CORE/EXACT-143; docs/ANIMATION_POOL_LIFETIME_RECONSTRUCTION.md; full native lifetime role and independent callee/owner identities; C++ spelling inferred
 0x004491E0,th20::AnimationPool::~AnimationPool,AnimationPool,high,CORE/EXACT-143; docs/ANIMATION_POOL_LIFETIME_RECONSTRUCTION.md; full native lifetime role and independent callee/owner identities; C++ spelling inferred
 0x00497470,th20::GameRandom::next_word,GameRandom,high,CORE/EXACT-145; docs/ENEMY_DISPATCH_MOVEMENT_RECONSTRUCTION.md; complete raw-word call/field/lock ABI and independent support identities; method spelling inferred
-0x004AFC00,th20::Dialogue::~Dialogue,Dialogue,high,CORE/EXACT-162
-0x004B89A0,th20::Dialogue::follow_box,Dialogue,high,CORE/EXACT-163
+0x004AFC00,th20::MsgInf::~Dialogue,Dialogue,high,CORE/EXACT-162
+0x004B89A0,th20::MsgInf::follow_box,Dialogue,high,CORE/EXACT-163
 0x0044C670,th20::AnimationHandle::find_child,AnimationHandle,high,CORE/EXACT-163
 0x0049C390,PlayerInf::set_entity_flag_10,Player,high,CORE/EXACT-166; typed native Player bit10 owner
 0x00426EB0,th20::SoundInf::request_effect_at,SoundEffects,high,CORE/EXACT-167; independently verified SoundInf coordinate-to-pan owner
 0x0049C490,EnemyCtrlInf::set_field_88,EnemyController,high,CORE/EXACT-171; actual controller +0x98 field; original full write and x86 object layout
 0x0049C970,th20::PlayerTable::set_field_1fc,Session,high,CORE/EXACT-172; actual native game and session typed owners with full cold-compiler proof
-0x0049C940,th20::GameController::set_field_34,GameController,high,CORE/EXACT-172; actual native game and session typed owners with full cold-compiler proof
-0x00486480,th20::BulletController::set_vector_4c,BulletController,high,CORE/EXACT-174; whole native 39B two-float setter and typed BulletInf+0x4C owner
+0x0049C940,th20::GameInf::set_field_34,GameController,high,CORE/EXACT-172; actual native game and session typed owners with full cold-compiler proof
+0x00486480,th20::BulletInf::set_vector_4c,BulletController,high,CORE/EXACT-174; whole native 39B two-float setter and typed BulletInf+0x4C owner
 0x0045D650,th20::PackedColor::operator=(uint32_t),EffectParameters,high,CORE/EXACT-178; full original native method; independent owner and canonical source proof
 0x0049BF00,EnemyCtrlInf::has_identifier,EnemyController,high,CORE/EXACT-178; full original native method; independent owner and canonical source proof
 0x004AC0C0,th20::Graphics::field_b0c_value,Graphics,high,CORE/EXACT-180; docs/ENEMY_OPCODE_548_STAGE_TITLE_EXACT_RECONSTRUCTION.md; complete native owner/address and callable control flow
 0x004B8390,th20::Session::flag5_value,Session,high,CORE/EXACT-180; docs/ENEMY_OPCODE_548_STAGE_TITLE_EXACT_RECONSTRUCTION.md; complete native owner/address and callable control flow
 0x004B96F0,th20::FrontInf::show_stage_title,FrontInf,high,CORE/EXACT-180; docs/ENEMY_OPCODE_548_STAGE_TITLE_EXACT_RECONSTRUCTION.md; complete native owner/address and callable control flow
-0x004D2430,th20::LaserController::reset_all_lasers,LaserController,high,"CORE/EXACT-182; docs/ENEMY_OPCODE_539_LASER_RESET_EXACT_RECONSTRUCTION.md; full native, real owner, fresh scoped strict replay"
-0x004859B0,th20::BulletController::animation_file,BulletController,high,"CORE/EXACT-185; docs/ENEMY_OPCODE_555_EFFECT_RECONSTRUCTION.md; 20B real file pointer view, original name inferred"
+0x004D2430,th20::LaserInf::reset_all_lasers,LaserController,high,"CORE/EXACT-182; docs/ENEMY_OPCODE_539_LASER_RESET_EXACT_RECONSTRUCTION.md; full native, real owner, fresh scoped strict replay"
+0x004859B0,th20::BulletInf::animation_file,BulletController,high,"CORE/EXACT-185; docs/ENEMY_OPCODE_555_EFFECT_RECONSTRUCTION.md; 20B real file pointer view, original name inferred"
 0x004AAE10,EnemyCtrlInf::animation_file,EnemyController,high,"CORE/EXACT-190; docs/ENEMY_RESOURCE_SELECTOR_EXACT_RECONSTRUCTION.md; 151B full four-way native resource selector, stage owner spelling inferred"
-0x004C9300,th20::LaserController::register_laser,LaserController,high,"CORE/EXACT-194; docs/LASER_REGISTRATION_NATIVE_EXACT_RECONSTRUCTION.md; game-specific original Laser list registration, exact complete body, spelling inferred"
-0x004D47F0,th20::LaserController::create_laser,LaserController,high,"CORE/EXACT-195; docs/LASER_CONTROLLER_CREATE_WHOLE_EXACT_RECONSTRUCTION.md; complete four-way native 474B factory, real 4-entry jump table, 21 original relocations, original method name inferred"
+0x004C9300,th20::LaserInf::register_laser,LaserController,high,"CORE/EXACT-194; docs/LASER_REGISTRATION_NATIVE_EXACT_RECONSTRUCTION.md; game-specific original Laser list registration, exact complete body, spelling inferred"
+0x004D47F0,th20::LaserInf::create_laser,LaserController,high,"CORE/EXACT-195; docs/LASER_CONTROLLER_CREATE_WHOLE_EXACT_RECONSTRUCTION.md; complete four-way native 474B factory, real 4-entry jump table, 21 original relocations, original method name inferred"
 0x00498D10,th20::EnemyState::shared_shot,EnemyState,high,"CORE/EXACT-200; docs/ENEMY_QUEUED_SELECTORS_EXACT_RECONSTRUCTION.md; complete native typed queue selection body, symbol spelling inferred"
 0x00498B80,th20::EnemyState::writable_shot,EnemyState,high,"CORE/EXACT-200; docs/ENEMY_QUEUED_SELECTORS_EXACT_RECONSTRUCTION.md; complete native typed queue selection body, symbol spelling inferred"
-0x0049C740,th20::BulletController::set_scalar_48,BulletController,high,"CORE/EXACT-203; docs/ENEMY_BULLET_SCALAR_601_DEPENDENCY.md; native +0x48 float view, full body exact, spelling inferred"
+0x0049C740,th20::BulletInf::set_scalar_48,BulletController,high,"CORE/EXACT-203; docs/ENEMY_BULLET_SCALAR_601_DEPENDENCY.md; native +0x48 float view, full body exact, spelling inferred"
 0x0048BC00,th20::EnemyQueuedRecord::operator=,EnemyQueuedRecord,high,"CORE/EXACT-206; docs/ENEMY_QUEUED_RECORD_ASSIGNMENT_EXACT_RECONSTRUCTION.md; 119B full native typed record assignment and original 0x48BA20 shared_ptr copy, original handwritten/implicit authorship unresolved"
 0x0044AC20,th20::NativeRendererFormattedTextView::draw_formatted_text_44ac20,AnimationText,high,CORE/RECON-1104; docs/ANIMATION_RENDERER_FORMATTED_TEXT_417_STRICT_EXACT.md; original whole native and owner ABI exact; maintained symbol spelling inferred
 0x0044ADD0,th20::NativeRendererFormattedTextView::draw_centered_text_44add0,AnimationText,medium,"CORE/RECON-1105; docs/ANIMATION_RENDERER_CENTERED_TEXT_586_NATIVE_FRONTIER.md; physical native 586B control flow and caller ABI; maintained symbol spelling inferred, whole source not exact"
 0x00437520,th20::particle_effect_info_for_session_437520,ParticleResource,high,"CORE/RECON-1106; docs/PARTICLE_EFFECT_INFO_LOOKUP26_STRICT_EXACT.md; exact original body, inferred maintained method spelling"
-0x0045C360,th20::NativeParticleGridGroup::update,AnimationParticle,high,"GPTWEB/PARTICLE-GRID-EXACT; native virtual slot, independent 99 call and 25 data roles; complete locked compiler replay"
-0x0045D060,th20::NativeParticleGridGroup::interrupt,AnimationParticle,high,CORE/RECON-1108; docs/ANIMATION_PARTICLE_GRID_EVENT51_AGGREGATE_TIMER_STRICT_EXACT.md; original event vtable and strict native body; maintained class name supported by group ctor
+0x0045C360,th20::EffectChargePointInf::update,AnimationParticle,high,"GPTWEB/PARTICLE-GRID-EXACT; native virtual slot, independent 99 call and 25 data roles; complete locked compiler replay"
+0x0045D060,th20::EffectChargePointInf::interrupt,AnimationParticle,high,CORE/RECON-1108; docs/ANIMATION_PARTICLE_GRID_EVENT51_AGGREGATE_TIMER_STRICT_EXACT.md; original event vtable and strict native body; maintained class name supported by group ctor
 0x00449870,th20::animation_list_update_449870,AnimationPool,high,CORE/RECON-1110; docs/ANIMATION_RENDERER_LIST_508_511_STRICT_EXACT.md; whole relocated original class-key ABI and two-pass source
 0x00449B20,th20::animation_list_update_secondary_449b20,AnimationPool,high,CORE/RECON-1110; docs/ANIMATION_RENDERER_LIST_508_511_STRICT_EXACT.md; whole relocated original class-key ABI and two-pass source
 0x004107A0,th20::game_file_exists_4107a0,GameFileIo,high,CORE/RECON-1114; docs/GAME_FILE_EXISTS157_NATIVE_FRONTIER.md; native original source signature inferred char const* from push-format=0 and address of incoming parameter slot
@@ -954,26 +954,26 @@ address,name,module,confidence,evidence
 0x00438AC0,th20::Interpolation<Vector2>::set_end,Interpolation,medium,"CORE/RECON-1152; docs/ANIMATION_VECTOR2_INTERPOLATION_NATIVE_SOURCE_FRONTIER.md; exact source instance, original authorship/compiler origin pending"
 0x00439640,th20::Interpolation<Vector2>::begin,Interpolation,medium,"CORE/RECON-1152; docs/ANIMATION_VECTOR2_INTERPOLATION_NATIVE_SOURCE_FRONTIER.md; exact source instance, original authorship/compiler origin pending"
 0x00438EB0,th20::normalize_coordinates_438eb0,Animation,high,CORE/RECON-1153; docs/ANIMATION_VECTOR2_COORDINATE_NORMALIZE95_STRICT_EXACT.md; whole native 95B screen-coordinate normalizer
-0x00445770,th20::Animation::project_corners,Animation,high,CORE/RECON-1154; docs/ANIMATION_CORNER_PROJECTION_DISPATCH244_SOURCE_FRONTIER.md; native call graph and source-mode semantics recovered; compiler body NONEXACT
-0x00438620,th20::AnimationFile::apply_sprite,AnimationFile,high,CORE/RECON-1155; docs/ANIMATION_FILE_SPRITE_APPLY716_STRICT_EXACT.md; 716B whole strict exact SpriteData-to-Animation operation
-0x00451050,th20::AnimationFile::spawn_child,AnimationFile,high,CORE/RECON-1156; docs/ANIMATION_FILE_SPAWN_CHILD604_STRICT_EXACT.md; VM opcodes 0x72-0x75/0x77/0x7C; complete 604B exact
-0x004512B0,th20::AnimationFile::spawn_child_and_update,AnimationFile,high,CORE/RECON-1158; docs/ANIMATION_FILE_SPAWN_CHILD_UPDATE619_STRICT_EXACT.md; original VM opcodes 0x76/0x78; complete 619B exact
+0x00445770,th20::SprtInf::project_corners,Animation,high,CORE/RECON-1154; docs/ANIMATION_CORNER_PROJECTION_DISPATCH244_SOURCE_FRONTIER.md; native call graph and source-mode semantics recovered; compiler body NONEXACT
+0x00438620,th20::SprtGroupInf::apply_sprite,AnimationFile,high,CORE/RECON-1155; docs/ANIMATION_FILE_SPRITE_APPLY716_STRICT_EXACT.md; 716B whole strict exact SpriteData-to-Animation operation
+0x00451050,th20::SprtGroupInf::spawn_child,AnimationFile,high,CORE/RECON-1156; docs/ANIMATION_FILE_SPAWN_CHILD604_STRICT_EXACT.md; VM opcodes 0x72-0x75/0x77/0x7C; complete 604B exact
+0x004512B0,th20::SprtGroupInf::spawn_child_and_update,AnimationFile,high,CORE/RECON-1158; docs/ANIMATION_FILE_SPAWN_CHILD_UPDATE619_STRICT_EXACT.md; original VM opcodes 0x76/0x78; complete 619B exact
 0x00429150,"th20::Color3::Color3(std::uint8_t,std::uint8_t,std::uint8_t)",Animation,high,"CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; Original opcode 0x55 constructs three-byte RGB values. The natural constructor accepts red/green/blue and writes native B/G/R storage; full 43/43 bytes, RET 0x0C."
 0x00429280,th20::Timer::operator=(const Timer&),Timer,high,"CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; Original VM jump/reset paths copy only the source Timer current frame by invoking the destination Timer::set protocol; full 29/29 bytes, RET 4, original E8 +0x11 to 0x00423F80."
 0x00438AE0,th20::Interpolation<Angle>::set_end,Interpolation,high,"CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; Original opcode 0x53 initializes the AngleInterpolation endpoint through this exact template member; full 24/24 bytes, RET 4."
 0x00438B50,th20::Interpolation<Angle>::set_tangent_end,Interpolation,high,"CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; Original opcode 0x53 initializes the AngleInterpolation end tangent through this exact template member; full 24/24 bytes, RET 4."
 0x00439440,th20::Interpolation<Angle>::set_start,Interpolation,high,"CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; Original opcode 0x53 initializes the AngleInterpolation start through this exact template member; full 23/23 bytes, RET 4."
 0x004394B0,th20::Interpolation<Angle>::set_tangent_start,Interpolation,high,"CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; Original opcode 0x53 initializes the AngleInterpolation start tangent through this exact template member; full 24/24 bytes, RET 4."
-0x00439280,th20::Animation::set_rotation_speed,Animation,high,"CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; Original VM opcode 0x57 sets the three-lane angular-rate vector_44 and native dirty flag 0x80000; full 76/76 bytes, RET 0x0C."
-0x00439390,th20::Animation::set_scale_speed,Animation,high,"CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; Original VM opcode 0x58 sets the two-lane scale-rate vector_60 and native dirty flag 0x80000; full 62/62 bytes, RET 8."
-0x0042B5D0,th20::Animation::update,Animation,high,"CORE/RECON-1161; docs/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; complete natural C++ VM dispatcher; pinned MSVC strict replay exact for 39,470/39,470 function bytes, 40,752/40,752 complete contribution bytes and all 721 relocations."
+0x00439280,th20::SprtInf::set_rotation_speed,Animation,high,"CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; Original VM opcode 0x57 sets the three-lane angular-rate vector_44 and native dirty flag 0x80000; full 76/76 bytes, RET 0x0C."
+0x00439390,th20::SprtInf::set_scale_speed,Animation,high,"CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; Original VM opcode 0x58 sets the two-lane scale-rate vector_60 and native dirty flag 0x80000; full 62/62 bytes, RET 8."
+0x0042B5D0,th20::SprtInf::update,Animation,high,"CORE/RECON-1161; docs/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; complete natural C++ VM dispatcher; pinned MSVC strict replay exact for 39,470/39,470 function bytes, 40,752/40,752 complete contribution bytes and all 721 relocations."
 0x004887D0,th20::NativeCardCaptureTimeoutView::elapsed_4887d0,Card,high,CORE/RECON-1120; docs/CARD_CAPTURE_TIMEOUT35_STRICT_EXACT.md
 0x00487BB0,th20::NativeCardCaptureRefreshView::refresh_487bb0,Card,high,CORE/RECON-1121; docs/CARD_CAPTURE_REFRESH123_STRICT_EXACT.md
 0x00450850,th20::NativeBombEffectHandleView::bind_owner_450850,AnimationHandle,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
 0x00479060,th20::NativeBombPlayerView::set_invulnerability_479060,Player,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
 0x004790A0,th20::NativeBombPlayerView::mark_bomb_used_4790a0,Player,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
 0x00477F40,th20::NativeBombEnemyCounterView::advance_477f40,Enemy,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
-0x00478C00,th20::NativeBombPulse::start,Bomb,high,"GPTWEB/MARISA-BOMB-START; original second virtual slot, two scoped Animation resource callbacks and unique native pl01 literal; complete locked compiler replay"
+0x00478C00,th20::BombMarisaAInf::start,Bomb,high,"GPTWEB/MARISA-BOMB-START; original second virtual slot, two scoped Animation resource callbacks and unique native pl01 literal; complete locked compiler replay"
 0x00478380,th20::bomb_pulse_animation_callback_478380,BombAnimation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00478610,th20::NativeBombPulseAnimationDelegate::update_478610,BombAnimation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00450320,th20::NativeAnimationPositionRelayView::set_position_forward_450320,Animation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
@@ -1012,13 +1012,13 @@ address,name,module,confidence,evidence
 0x004C4900,PlayerInf::motion_parameter_08_value,Player,high,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
 0x004B8050,PlayerInf::motion_parameter_10_value,Player,high,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
 0x004C4F70,th20::ItemInf::set_speed_scale,Item,high,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
-0x004C4F00,th20::BombController::active_for,Bomb,high,CORE/RECON-1149; docs/BOMB_CONTROLLER_ACTIVE_FOR_72_EXACT.md
+0x004C4F00,th20::BombInf::active_for,Bomb,high,CORE/RECON-1149; docs/BOMB_CONTROLLER_ACTIVE_FOR_72_EXACT.md
 0x004C4B30,th20::PlayerRecord::clamped_field_40,PlayerRecord,high,CORE/RECON-1141
 0x004B82C0,th20::PlayerRecord::clamped_field_44,PlayerRecord,high,CORE/RECON-1141
 0x004B8300,th20::PlayerRecord::clamped_field_48,PlayerRecord,high,CORE/RECON-1141
 0x004C46A0,th20::PlayerRecord::add_field_3c_clamped,PlayerRecord,high,CORE/RECON-1141
 0x004E1410,th20::PlayerRecord::add_field_30_and_check,PlayerRecord,high,CORE/RECON-1142; docs/ITEM_UPDATE_PLAYER_RECORD_ACCESSORS_EXACT.md
-0x00510710,th20::ItemRewardPopupQueue::enqueue,Item,high,CORE/RECON-1143
+0x00510710,th20::SmallScoreInf::enqueue,Item,high,CORE/RECON-1143
 0x004BD5A0,th20::item_reward_popup_queue,Item,high,CORE/RECON-1143
 0x0056C8CC,native_one,Constants,high,CORE/RECON-1143; original queue timestamp float 1.0 at 0x0056C8CC
 0x004C47C0,th20::item_award_life_reward,Item,high,CORE/RECON-1145
@@ -1036,7 +1036,7 @@ address,name,module,confidence,evidence
 0x004B7E20,th20::PlayerRecord::clamped_field_d8,PlayerRecord,high,CORE/RECON-1150; docs/PLAYER_RECORD_ITEM_PROGRESS_ACCESSORS_EXACT.md
 0x004B8BF0,th20::FrontInf::update_progress_handles_50,FrontInf,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md
 0x004B8650,th20::FrontInf::update_progress_handles_6c,FrontInf,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md
-0x004B85A0,th20::Animation::interrupt_offset_7,Animation,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md
+0x004B85A0,th20::SprtInf::interrupt_offset_7,Animation,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md
 0x004B8580,th20::interrupt_animation_mode5,Animation,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md
 0x004E10E0,th20::PlayerRecord::advance_progress_cc,PlayerRecord,high,CORE/RECON-1152; docs/PLAYER_RECORD_ITEM_PROGRESS_EXACT.md
 0x004E11A0,th20::PlayerRecord::tick_progress_d0,PlayerRecord,high,CORE/RECON-1152; docs/PLAYER_RECORD_ITEM_PROGRESS_EXACT.md
@@ -1047,8 +1047,8 @@ address,name,module,confidence,evidence
 0x0051B920,th20::PlayerRecord::clamped_field_50,PlayerRecord,high,CORE/RECON-1153; docs/PLAYER_RECORD_STONE_PROGRESS_EXACT.md
 0x00533920,th20::PlayerRecord::add_field_4c_clamped,PlayerRecord,high,CORE/RECON-1153; docs/PLAYER_RECORD_STONE_PROGRESS_EXACT.md
 0x00534390,th20::PlayerRecord::field_a4_value,PlayerRecord,high,CORE/RECON-1153; docs/PLAYER_RECORD_STONE_PROGRESS_EXACT.md
-0x00533780,th20::WeaponStoneInfo::process_item_drop,WeaponStoneInfo,high,CORE/EXACT-1215; complete natural C++ 406-byte body and 29 native relocations; docs/WEAPON_STONE_ITEM_DROP_EXACT.md
-0x00534D00,th20::WeaponStoneInfo::complete_item_progress,WeaponStoneInfo,high,docs/WEAPON_STONE_ITEM_PROGRESS_EXACT.md
+0x00533780,th20::WeaponStoneInf::process_item_drop,WeaponStoneInfo,high,CORE/EXACT-1215; complete natural C++ 406-byte body and 29 native relocations; docs/WEAPON_STONE_ITEM_DROP_EXACT.md
+0x00534D00,th20::WeaponStoneInf::complete_item_progress,WeaponStoneInfo,high,docs/WEAPON_STONE_ITEM_PROGRESS_EXACT.md
 0x0056CD94,native_polygon_radius32,Screen,medium,Native WeaponStone/mesh vertex culling and displacement use the 32.0f screen margin at this original .rdata address
 0x0056CD9C,native_screen_alpha_max_56cd9c,Screen,medium,Native screen alpha and WeaponStone progress-mesh alpha use the original 255.0f data value
 0x0056E0F0,native_pi_56e0f0,Math,medium,Native WeaponStone phase/progress effect and mesh deformation use the original PI float
@@ -1059,26 +1059,26 @@ address,name,module,confidence,evidence
 0x0056E048,native_progress_mesh_wave_period_60_56e048,WeaponStone,medium,Native 1780-byte WeaponStone progress-mesh updater uses this original 60.0f wave period
 0x00576360,native_screen_negative_32_576360,Screen,medium,Native WeaponStone progress-mesh displaced-vertex lower clamp adds the original -32.0f viewport offset
 0x0056E734,native_ten_56e734,Math,medium,Native WeaponStone progress-mesh frame-phase normalization divides Timer times PI by this original 10.0f constant; its floating-point status effects are preserved
-0x004CAAD0,th20::LaserController::cancel_near,LaserController,high,CORE/EXACT-1218; complete natural C++ 288-byte body and 12 native relocations; docs/LASER_CONTROLLER_CANCEL_NEAR_EXACT.md
-0x004CAAC0,th20::Laser::cancel_circle,Laser,high,CORE/EXACT-1219; complete natural C++ 15-byte base default and LaserBeamInf vtable inheritance; docs/LASER_BASE_CANCEL_CIRCLE_DEFAULT_EXACT.md
+0x004CAAD0,th20::LaserInf::cancel_near,LaserController,high,CORE/EXACT-1218; complete natural C++ 288-byte body and 12 native relocations; docs/LASER_CONTROLLER_CANCEL_NEAR_EXACT.md
+0x004CAAC0,th20::LaserDataInf::cancel_circle,Laser,high,CORE/EXACT-1219; complete natural C++ 15-byte base default and LaserBeamInf vtable inheritance; docs/LASER_BASE_CANCEL_CIRCLE_DEFAULT_EXACT.md
 0x004CB060,th20::LaserLineInf::cancel_circle,LaserLineInf,high,"CORE/EXACT-1231; docs/LASER_LINE_CANCEL_CIRCLE_RECONSTRUCTION.md; scripts/verify-laser-line-cancel-circle-native.py; complete 1,170-byte native handler, 30/30 relocations and all ordinary bytes strictly replayed"
-0x004C82C0,th20::LaserCurvePathState::LaserCurvePathState(),LaserCurve,medium,CORE/EXACT-1222; complete 190-byte natural C++ constructor and five original relocations; docs/LASER_CURVE_PATH_STATE_CTOR_EXACT.md
+0x004C82C0,th20::CurveEquationInf::LaserCurvePathState(),LaserCurve,medium,CORE/EXACT-1222; complete 190-byte natural C++ constructor and five original relocations; docs/LASER_CURVE_PATH_STATE_CTOR_EXACT.md
 0x004CA830,th20::LaserCurveInf::cancel_circle,LaserCurveInf,high,"CORE/EXACT-1232; complete 647-byte natural C++ handler, 607 ordinary bytes and 10/10 relocations strictly replayed; docs/LASER_CURVE_CANCEL_CIRCLE_RECONSTRUCTION.md"
 0x004CABF0,th20::LaserInfiniteInf::cancel_circle,LaserInfiniteInf,high,"CORE/EXACT-1233; complete 1,123-byte natural C++ handler, 991 ordinary bytes and 33/33 relocations strictly replayed; docs/LASER_INFINITE_CANCEL_CIRCLE_RECONSTRUCTION.md"
-0x004C85B0,th20::Laser::Laser(),Laser,high,GPT61/EXACT-LASER-BASE-CTOR-01; docs/LASER_BASE_CONSTRUCTOR_RECONSTRUCTION.md
-0x004C8AF0,th20::Laser::~Laser(),Laser,high,CORE/EXACT-1226; docs/LASER_BASE_DESTRUCTOR_EXACT.md; native Laser vtable and shared 0x3C LaserRuntimeState factory/constructor establish the owned +0x6D8 state
-0x004C9210,th20::Laser::scalar_deleting_destructor,Laser,high,CORE/EXACT-1226; docs/LASER_BASE_DESTRUCTOR_EXACT.md; native scalar deleting wrapper and 0x6F8 allocation size
+0x004C85B0,th20::LaserDataInf::Laser(),Laser,high,GPT61/EXACT-LASER-BASE-CTOR-01; docs/LASER_BASE_CONSTRUCTOR_RECONSTRUCTION.md
+0x004C8AF0,th20::LaserDataInf::~Laser(),Laser,high,CORE/EXACT-1226; docs/LASER_BASE_DESTRUCTOR_EXACT.md; native Laser vtable and shared 0x3C LaserRuntimeState factory/constructor establish the owned +0x6D8 state
+0x004C9210,th20::LaserDataInf::scalar_deleting_destructor,Laser,high,CORE/EXACT-1226; docs/LASER_BASE_DESTRUCTOR_EXACT.md; native scalar deleting wrapper and 0x6F8 allocation size
 0x004C8880,th20::LaserInfiniteInf::LaserInfiniteInf(),LaserInfiniteInf,high,"CORE/EXACT-1227; docs/LASER_INFINITE_CONSTRUCTOR_EXACT.md; native family vtable, factory size and all four member-construction relocations"
 0x004C88E0,th20::LaserLineInf::LaserLineInf(),LaserLineInf,high,"CORE/EXACT-1228; docs/LASER_LINE_CONSTRUCTOR_EXACT.md; original diagnostic name, 0x18F8 factory allocation and native vtable 0x00571148"
 0x004C8390,th20::LaserBeamInf::LaserBeamInf(),LaserBeamInf,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004C8410,th20::LaserCurveInf::LaserCurveInf(),LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-CREATION-01; docs/LASER_CURVE_CREATION_EXACT.md
 0x004D3110,th20::LaserBeamInf::initialize_laser,LaserBeamInf,high,CORE/EXACT-1234; complete 275-byte initializer and five original relocations strictly replay; native function boundary and direct call/vtable evidence
-0x004D7D50,th20::Laser::set_position,Laser,high,CORE/EXACT-1235; complete 38-byte body strictly replayed with no relocations; native function boundary and direct call/vtable evidence
+0x004D7D50,th20::LaserDataInf::set_position,Laser,high,CORE/EXACT-1235; complete 38-byte body strictly replayed with no relocations; native function boundary and direct call/vtable evidence
 0x004D67E0,th20::LaserLineInf::point_at_distance,LaserLineInf,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
-0x004D7DD0,th20::Laser::select_context,Laser,high,CORE/EXACT-1237; complete 54-byte body and two original relocations strictly replay; native function boundary and direct call/vtable evidence
+0x004D7DD0,th20::LaserDataInf::select_context,Laser,high,CORE/EXACT-1237; complete 54-byte body and two original relocations strictly replay; native function boundary and direct call/vtable evidence
 0x004856E0,th20::bullet_style,BulletStyle,high,CORE/EXACT-1239; complete 17-byte indexed accessor and original BulletStyle BSS relocation strictly replay
 0x004C7FD0,th20::DiagnosticAllocator::allocate_object<LaserRuntimeState>,LaserRuntimeState,medium,CORE/RECON-1241; docs/LASER_RUNTIME_STATE_RECONSTRUCTION.md; native Line and Infinite callers allocate the same 0x3C state
-0x004C8240,th20::LaserRuntimeState::LaserRuntimeState,LaserRuntimeState,high,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
+0x004C8240,th20::LaserHitDataInf::LaserRuntimeState,LaserRuntimeState,high,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
 0x004C8E90,th20::LaserType1Parameters::operator=,LaserParameters,high,GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md
 0x004CF550,th20::laser_infinite_animation_script_callback,LaserInfiniteInf,high,CORE/EXACT-1238; docs/LASER_INFINITE_ANIMATION_CALLBACK_EXACT.md; original Animation::field_5E0 callback slot and two BulletStyle global relocations
 0x004D3D70,th20::LaserInfiniteInf::initialize_laser,LaserInfiniteInf,high,GPT61/EXACT-LASER-INFINITE-01; docs/LASER_INFINITE_INITIALIZE_RECONSTRUCTION.md
@@ -1092,13 +1092,13 @@ address,name,module,confidence,evidence
 0x004C9AB0,th20::LaserCurveInf::cancel_rectangle,LaserCurveInf,high,"CORE/EXACT-1250; docs/LASER_CURVE_CANCEL_RECTANGLE_EXACT.md; original Curve vtable slot +0x2C and whole 740-byte strict replay"
 0x004C84B0,th20::LaserType2Parameters::LaserType2Parameters(const th20::LaserType2Parameters&),LaserParameters,high,"CORE/EXACT-1251; docs/LASER_TYPE2_PARAMETERS_COPY_EXACT.md; original 256-byte Type2 copy constructor and PMR vector relocation"
 0x00571B14,th20::sound_command_name_571b14,Sound,high,CORE/RECON-1207; native 0x4D9B50 passes the same six-byte "dummy" command-name literal to both SoundInf::enqueue calls
-0x00540200,th20::EclManager::select,EclManager,high,CORE/RECON-1215; docs/ENEMY_41967_800_801_SCRIPT_CONTROL_SOURCE_FRONTIER.md
+0x00540200,th20::SptInf::select,EclManager,high,CORE/RECON-1215; docs/ENEMY_41967_800_801_SCRIPT_CONTROL_SOURCE_FRONTIER.md
 0x0056F00C,native_six_56f00c,Math,high,CORE/RECON-1259; native Enemy opcode 629 Bullet-circle radius is exactly 6.0f at this original .rdata address
 0x00511870,th20::DiagnosticAllocator::allocate_object<StoneEnemyRecord>,CxxAllocator,medium,docs/STONE_ENEMY_RECORD_RECONSTRUCTION.md
-0x00512F60,th20::StoneEnemyController::add_record,StoneEnemyController,medium,config/source-diagnostics.csv; docs/STONE_ENEMY_RECORD_RECONSTRUCTION.md
+0x00512F60,th20::StoneEnemyCtrlInf::add_record,StoneEnemyController,medium,config/source-diagnostics.csv; docs/STONE_ENEMY_RECORD_RECONSTRUCTION.md
 0x004751B0,th20::StageBackgroundFogOwner::execute_script,StageResource,high,GPTWEB/STAGE-VM-EXACT; native opcode and camera tables; complete locked compiler replay; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md
-0x00477480,th20::StageResourceOwner::interrupt_animations,StageResource,high,CORE/RECON-1301; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md; complete 160-byte original body and both original event-bridge relocations strictly replayed
-0x00477790,th20::StageResourceOwner::set_primary_rotation_flag,StageResource,medium,CORE/RECON-1300; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md; original 45-byte Background owner flag helper and opcode-22 caller
+0x00477480,th20::BackGroundInf::interrupt_animations,StageResource,high,CORE/RECON-1301; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md; complete 160-byte original body and both original event-bridge relocations strictly replayed
+0x00477790,th20::BackGroundInf::set_primary_rotation_flag,StageResource,medium,CORE/RECON-1300; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md; original 45-byte Background owner flag helper and opcode-22 caller
 0x004F7430,PlayerInf::update_state_frame,Player,high,"GPTWEB/PLAYER-STATE-EXACT; complete native state protocol, isolated read-only Vector3 boundary, independently attested call roles and locked compiler replay"
 0x004F86C0,PlayerInf::revive_after_bomb,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
 0x004FF3F0,PlayerInf::direction_from,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
@@ -1106,24 +1106,24 @@ address,name,module,confidence,evidence
 0x004FF820,PlayerInf::entity_flag5,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
 0x004FF610,PlayerInf::motion_scale_value,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
 0x004FFEE0,PlayerInf::set_extra_motion,Player,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
-0x004AB2E0,th20::GameController::flag_19_set,GameController,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
+0x004AB2E0,th20::GameInf::flag_19_set,GameController,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
 0x004B58E0,th20::InputButtonState::replay_pressed_bits,InputButtonState,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
 0x004E1680,th20::PlayerRecord::consume_power,PlayerRecord,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
 0x004BD410,th20::PlayerRecord::clamped_field_d4,PlayerRecord,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
 0x004E15E0,th20::PlayerRecord::set_field_cc_clamped,PlayerRecord,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
 0x004FF710,th20::Angle::to_vector,Angle,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
-0x004AB610,th20::Animation::set_secondary_color,Animation,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
+0x004AB610,th20::SprtInf::set_secondary_color,Animation,high,docs/PLAYER_STATE_NATIVE_ACCESSORS_STRICT_EXACT.md
 0x004D1470,th20::LaserLineInf::slot_08,Laser,high,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md
 0x00569C40,th20::LaserLineInf::slot_08::unwind,CxxRuntime,high,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md
 0x00569C4D,th20::LaserLineInf::slot_08::eh_handler,CxxRuntime,high,GPTWEB/EXACT-LASER-LINE-01; docs/LASER_LINE_COMMAND_DISPATCH_RECONSTRUCTION.md
 0x004C7F90,th20::DiagnosticAllocator::allocate_object<LaserCurvePathState>,LaserCurve,high,GPTWEB/EXACT-LASER-CURVE-PATH-01; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
 0x004D5A90,th20::LaserCurveInf::append_path_node,LaserCurve,high,GPTWEB/EXACT-LASER-CURVE-PATH-01; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
-0x004D6390,th20::LaserCurvePathState::evaluate,LaserCurve,high,GPTWEB/EXACT-LASER-CURVE-PATH-01; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
+0x004D6390,th20::CurveEquationInf::evaluate,LaserCurve,high,GPTWEB/EXACT-LASER-CURVE-PATH-01; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
 0x004D0380,th20::LaserCurveInf::slot_08,Laser,high,GPT61/EXACT-LASER-CURVE-01; docs/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md
 0x00569C00,th20::LaserCurveInf::slot_08::unwind,CxxRuntime,high,GPT61/EXACT-LASER-CURVE-01; docs/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md
 0x00569C0D,th20::LaserCurveInf::slot_08::eh_handler,CxxRuntime,high,GPT61/EXACT-LASER-CURVE-01; docs/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md
-0x004D62E0,th20::LaserCurvePathState::evaluate_at,LaserCurvePathState,high,GPT61/EXACT-LASER-CURVE-02; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
-0x004D6830,th20::LaserCurvePathState::evaluate_step,LaserCurvePathState,high,GPT61/EXACT-LASER-CURVE-02; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
+0x004D62E0,th20::CurveEquationInf::evaluate_at,LaserCurvePathState,high,GPT61/EXACT-LASER-CURVE-02; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
+0x004D6830,th20::CurveEquationInf::evaluate_step,LaserCurvePathState,high,GPT61/EXACT-LASER-CURVE-02; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
 0x004C8D70,th20::LaserType2Parameters::operator=,LaserParameters,high,GPT61/EXACT-LASER-CURVE-03; docs/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md
 0x004CF5C0,th20::LaserCurveInf::animation_script_callback,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-04; docs/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md
 0x004D3230,th20::LaserCurveInf::initialize_laser,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-04; docs/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md
@@ -1143,25 +1143,25 @@ address,name,module,confidence,evidence
 0x004C90D0,th20::Angle::operator/,Angle,high,GPT61/EXACT-LASER-FRAME-01; docs/LASER_FRAME_PARENTS_RECONSTRUCTION.md
 0x004C9100,th20::Timer::operator+=(float),Timer,high,GPT61/EXACT-LASER-FRAME-01; docs/LASER_FRAME_PARENTS_RECONSTRUCTION.md
 0x004C9130,th20::Angle::operator+=(const Angle&),Angle,high,GPT61/EXACT-LASER-FRAME-01; docs/LASER_FRAME_PARENTS_RECONSTRUCTION.md
-0x004D6BB0,th20::Animation::texture_v,Animation,high,GPT61/EXACT-LASER-FRAME-01; docs/LASER_FRAME_PARENTS_RECONSTRUCTION.md
+0x004D6BB0,th20::SprtInf::texture_v,Animation,high,GPT61/EXACT-LASER-FRAME-01; docs/LASER_FRAME_PARENTS_RECONSTRUCTION.md
 0x004CF5F0,th20::LaserCurveInf::update,LaserCurveInf,high,GPT61/EXACT-LASER-FRAME-01; docs/LASER_FRAME_PARENTS_RECONSTRUCTION.md
 0x004CFBB0,th20::LaserCurveInf::draw,LaserCurveInf,high,GPT61/EXACT-LASER-FRAME-01; docs/LASER_FRAME_PARENTS_RECONSTRUCTION.md
 0x004D01D0,th20::LaserInfiniteInf::draw,LaserInfiniteInf,high,GPT61/EXACT-LASER-FRAME-01; docs/LASER_FRAME_PARENTS_RECONSTRUCTION.md
 0x004D0290,th20::LaserLineInf::draw,LaserLineInf,high,GPT61/EXACT-LASER-FRAME-01; docs/LASER_FRAME_PARENTS_RECONSTRUCTION.md
-0x004B9B60,std::destroy_at<th20::Laser>,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
+0x004B9B60,std::destroy_at<th20::LaserDataInf>,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
 0x004C7F20,th20::DiagnosticAllocator::release_referenced_object<Laser>,DiagnosticAllocator,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
-0x004CFB80,th20::LaserController::unlink_laser,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
-0x004CF680,th20::LaserController::update,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
-0x00569BC0,th20::LaserController::update::unwind,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
-0x00569BCD,th20::LaserController::update::eh_handler,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
-0x004D00C0,th20::LaserController::draw,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-DRAW-01; docs/LASER_CONTROLLER_DRAW_RECONSTRUCTION.md
-0x00568380,th20::LaserController::draw::unwind,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-DRAW-01; docs/LASER_CONTROLLER_DRAW_RECONSTRUCTION.md
-0x0056838D,th20::LaserController::draw::eh_handler,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-DRAW-01; docs/LASER_CONTROLLER_DRAW_RECONSTRUCTION.md
+0x004CFB80,th20::LaserInf::unlink_laser,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
+0x004CF680,th20::LaserInf::update,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
+0x00569BC0,th20::LaserInf::update::unwind,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
+0x00569BCD,th20::LaserInf::update::eh_handler,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-01; docs/LASER_CONTROLLER_FRAME_RECONSTRUCTION.md
+0x004D00C0,th20::LaserInf::draw,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-DRAW-01; docs/LASER_CONTROLLER_DRAW_RECONSTRUCTION.md
+0x00568380,th20::LaserInf::draw::unwind,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-DRAW-01; docs/LASER_CONTROLLER_DRAW_RECONSTRUCTION.md
+0x0056838D,th20::LaserInf::draw::eh_handler,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-DRAW-01; docs/LASER_CONTROLLER_DRAW_RECONSTRUCTION.md
 0x004B9AA0,th20::DiagnosticAllocator::release_object<Laser>,DiagnosticAllocator,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
-0x004BC480,th20::LaserController::destroy_lasers,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
-0x004C8B70,th20::LaserController::~LaserController,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
-0x004C9250,th20::LaserController::scalar_deleting_destructor,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
-0x00567600,th20::LaserController::destructor::noexcept_eh_handler,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
+0x004BC480,th20::LaserInf::destroy_lasers,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
+0x004C8B70,th20::LaserInf::~LaserController,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
+0x004C9250,th20::LaserInf::scalar_deleting_destructor,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
+0x00567600,th20::LaserInf::destructor::noexcept_eh_handler,CxxRuntime,high,GPT61/EXACT-LASER-CONTROLLER-LIFETIME-01; docs/LASER_CONTROLLER_LIFETIME_RECONSTRUCTION.md
 0x004C8A40,th20::LaserBeamInf::~LaserBeamInf,LaserBeamInf,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
 0x004C9190,th20::LaserBeamInf::scalar_deleting_destructor,LaserBeamInf,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
 0x004C8C00,th20::LaserInfiniteInf::~LaserInfiniteInf,LaserInfiniteInf,high,GPT61/EXACT-LASER-DEFAULT-LIFETIMES-01; docs/LASER_DEFAULT_LIFETIMES_EXACT.md
@@ -1185,10 +1185,10 @@ address,name,module,confidence,evidence
 0x00569B00,th20::LaserCurveInf::cancel_segments::unwind,CxxRuntime,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
 0x00569B0D,th20::LaserCurveInf::cancel_segments::eh_handler,CxxRuntime,high,GPT61/EXACT-LASER-CURVE-SPLIT-01; docs/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md
 0x004C8080,th20::DiagnosticAllocator::allocate_object<LaserCurveInf>,DiagnosticAllocator,high,GPT61/EXACT-LASER-CURVE-CREATION-01; docs/LASER_CURVE_CREATION_EXACT.md
-0x004D2410,th20::Laser::slot_24,Laser,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
-0x004C9DA0,th20::Laser::cancel_rectangle,Laser,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
-0x004CB500,th20::Laser::count_rectangle_hits,Laser,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
-0x004CEBA0,th20::Laser::cancel_star,Laser,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
+0x004D2410,th20::LaserDataInf::slot_24,Laser,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
+0x004C9DA0,th20::LaserDataInf::cancel_rectangle,Laser,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
+0x004CB500,th20::LaserDataInf::count_rectangle_hits,Laser,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
+0x004CEBA0,th20::LaserDataInf::cancel_star,Laser,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004C9350,th20::LaserBeamInf::erase,LaserBeamInf,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004D7D20,th20::LaserBeamInf::set_parameter_flag,LaserBeamInf,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
 0x004C8020,th20::DiagnosticAllocator::allocate_object<LaserBeamInf>,DiagnosticAllocator,high,GPT61/EXACT-LASER-BASE-DISPATCH-01; docs/LASER_BASE_DISPATCH_EXACT.md
@@ -1212,11 +1212,11 @@ address,name,module,confidence,evidence
 0x004D12E0,th20::LaserInfiniteInf::slot_08,LaserInfiniteInf,high,GPT61/EXACT-INFINITE-DISPATCH-01; docs/LASER_INFINITE_COMMAND_DISPATCH_EXACT.md
 0x004C8190,th20::DiagnosticAllocator::allocate_object<LaserLineInf>,DiagnosticAllocator,high,GPT61/EXACT-LINEAR-CREATION-01; docs/LASER_LINEAR_CREATION_EXACT.md
 0x004C8130,th20::DiagnosticAllocator::allocate_object<LaserInfiniteInf>,DiagnosticAllocator,high,GPT61/EXACT-LINEAR-CREATION-01; docs/LASER_LINEAR_CREATION_EXACT.md
-0x00485AE0,th20::GameController::draw_suppressed,GameController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
+0x00485AE0,th20::GameInf::draw_suppressed,GameController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
 0x004C80E0,th20::DiagnosticAllocator::allocate_object<LaserController>,DiagnosticAllocator,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
-0x004D5B10,th20::LaserController::update_callback,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
-0x004D5BB0,th20::LaserController::draw_callback,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
-0x004D3CA0,th20::LaserController::initialize,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
+0x004D5B10,th20::LaserInf::update_callback,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
+0x004D5BB0,th20::LaserInf::draw_callback,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
+0x004D3CA0,th20::LaserInf::initialize,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
 0x004D7E40,th20::create_laser_controller,LaserController,high,GPT61/EXACT-LASER-CONTROLLER-CREATION-01; docs/LASER_CONTROLLER_CREATION_EXACT.md
 0x0044A640,th20::IntrusiveList<Animation>::reset,IntrusiveLink,high,"docs/INTRUSIVE_LIST_SENTINEL_COMPOSITION.md; complete maintained Animation specialization, independently verified native link callees and strict whole-function replay"
 0x004BD1E0,th20::Context::release_bullet_controller,Context,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
@@ -1236,9 +1236,9 @@ address,name,module,confidence,evidence
 0x004D5BE0,th20::destroy_laser_controller,Context,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x00534110,th20::scene_resources::release_weapon_stone,Context,high,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x004BD3D0,th20::destroy_game_controller_4bd3d0,GameController,high,GPT61/EXACT-GAME-CONTROLLER-RELEASE-01; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md#game-owner-release
-0x004B9EF0,th20::GameController::~GameController,GameController,high,GPT61/EXACT-GAME-LIFETIME-01; docs/GAME_CONTROLLER_LIFETIME_EXACT.md
-0x004BA400,th20::GameController::scalar_deleting_destructor,GameController,high,GPT61/EXACT-GAME-LIFETIME-01; docs/GAME_CONTROLLER_LIFETIME_EXACT.md
-0x005682E0,th20::GameController::~GameController::shared_noexcept_handler,CxxRuntime,high,GPT61/EXACT-GAME-LIFETIME-01; docs/GAME_CONTROLLER_LIFETIME_EXACT.md
+0x004B9EF0,th20::GameInf::~GameController,GameController,high,GPT61/EXACT-GAME-LIFETIME-01; docs/GAME_CONTROLLER_LIFETIME_EXACT.md
+0x004BA400,th20::GameInf::scalar_deleting_destructor,GameController,high,GPT61/EXACT-GAME-LIFETIME-01; docs/GAME_CONTROLLER_LIFETIME_EXACT.md
+0x005682E0,th20::GameInf::~GameController::shared_noexcept_handler,CxxRuntime,high,GPT61/EXACT-GAME-LIFETIME-01; docs/GAME_CONTROLLER_LIFETIME_EXACT.md
 0x004BD760,th20::Session::flag2_value,Session,high,GPT61/EXACT-GAME-LIFETIME-01; docs/GAME_CONTROLLER_LIFETIME_EXACT.md
 0x004B8370,th20::Session::flag4_value,Session,high,GPT61/EXACT-GAME-LIFETIME-01; docs/GAME_CONTROLLER_LIFETIME_EXACT.md
 0x004BDAD0,th20::Session::set_flag4,Session,high,GPT61/EXACT-GAME-LIFETIME-01; docs/GAME_CONTROLLER_LIFETIME_EXACT.md
@@ -1247,80 +1247,80 @@ address,name,module,confidence,evidence
 0x004BD960,th20::SoundInf::clear_queued_track,SoundInf,high,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
 0x004BA440,th20::SoundInf::clear_effect_requests,SoundInf,high,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
 0x00443880,th20::AnimationPoolOwner::draw,Animation,high,"CORE/RECON-1162; docs/ANIMATION_DRAW_BOSS_5993_MODE45_MODE46_RETURN_FRONTIER.md; pinned MSVC /Od /Ob1 canonical replay exact: 5,993/5,993 function bytes, 6,316/6,316 complete contribution bytes and 235/235 relocations; 123 ordered E8 roles, 80 switch-table pointers and independent native CFG audit."
-0x00485690,th20::BulletController::get_cancel_handle,BulletController,high,GPTWEB/BULLET-CANCEL-HANDLES; docs/RE_HANDOFF.md; native Bullet::cancel call sites and full strict relocation replay
-0x00486390,th20::BulletController::store_cancel_handle,BulletController,high,GPTWEB/BULLET-CANCEL-HANDLES; docs/RE_HANDOFF.md; native Bullet::cancel call sites and full strict relocation replay
+0x00485690,th20::BulletInf::get_cancel_handle,BulletController,high,GPTWEB/BULLET-CANCEL-HANDLES; docs/RE_HANDOFF.md; native Bullet::cancel call sites and full strict relocation replay
+0x00486390,th20::BulletInf::store_cancel_handle,BulletController,high,GPTWEB/BULLET-CANCEL-HANDLES; docs/RE_HANDOFF.md; native Bullet::cancel call sites and full strict relocation replay
 0x00484850,th20::PlayerRecord::add_bullet_graze,PlayerRecord,high,GPTWEB/BULLET-GRAZE; docs/RE_HANDOFF.md; native Bullet::process_collision call roles and complete locked compiler replay
 0x00485920,th20::PlayerRecord::bullet_graze_count,PlayerRecord,high,GPTWEB/BULLET-GRAZE; docs/RE_HANDOFF.md; native Bullet::process_collision call roles and complete locked compiler replay
 0x00486430,th20::PlayerRecord::set_bullet_graze,PlayerRecord,high,GPTWEB/BULLET-GRAZE; docs/RE_HANDOFF.md; native Bullet::process_collision call roles and complete locked compiler replay
 0x004D8DA0,th20::Graphics::~Graphics,Graphics,high,GPTWEB/GRAPHICS-LIFETIME; native atexit invoker 0x0056B3F0 and complete locked compiler replay
 0x004D7D80,th20::LaserInfiniteInf::set_position,LaserInfiniteInf,high,GPTWEB/INFINITE-POSITION; native vtable 0x005712E8 slot 0 and complete locked compiler replay
-0x00498FF0,th20::LaserController::find_laser,LaserController,high,GPTWEB/LASER-LOOKUP; eight native Enemy ECL calls and complete locked compiler replay
+0x00498FF0,th20::LaserInf::find_laser,LaserController,high,GPTWEB/LASER-LOOKUP; eight native Enemy ECL calls and complete locked compiler replay
 0x00418AC0,th20::WindowState::WindowState,WindowState,high,GPTWEB/WINDOW-LIFETIME; native CRT initializer 0x00401090 and Win32 performance counter callers; complete locked compiler replay
 0x004D9DB0,th20::NativeGraphicsModeAction::set_render_state_4d9db0,Graphics,high,GPTWEB/RENDER-STATE; original device vtable +0xE4 and independent flush_draws target; complete locked compiler replay
-0x00472A30,th20::StageResourceOwner::draw_background_late,StageResource,high,GPTWEB/STAGE-RENDER-LATE; native FunctionChain callback registration and full locked compiler replay
+0x00472A30,th20::BackGroundInf::draw_background_late,StageResource,high,GPTWEB/STAGE-RENDER-LATE; native FunctionChain callback registration and full locked compiler replay
 0x00474860,th20::stage_background_late_callback,StageResource,high,GPTWEB/STAGE-RENDER-LATE; native FunctionChain callback registration and full locked compiler replay
 0x00477640,th20::AnimationRendererStorage::set_draw_tint,AnimationPool,high,GPTWEB/STAGE-RENDER-EARLY; native FunctionChain callback and draw-state consumers; locked compiler replay and complete instruction correspondence
 0x00474870,th20::stage_background_early_callback,StageResource,high,GPTWEB/STAGE-RENDER-EARLY; native FunctionChain callback and draw-state consumers; locked compiler replay and complete instruction correspondence
-0x00472D10,th20::StageResourceOwner::draw_background_early,StageResource,high,GPTWEB/STAGE-RENDER-EARLY; native FunctionChain callback and draw-state consumers; locked compiler replay and complete instruction correspondence
+0x00472D10,th20::BackGroundInf::draw_background_early,StageResource,high,GPTWEB/STAGE-RENDER-EARLY; native FunctionChain callback and draw-state consumers; locked compiler replay and complete instruction correspondence
 0x004395D0,th20::Interpolation<Vector3>::begin,Interpolation,high,GPTWEB/INTERPOLATION-BEGIN; independent Animation position and color callers and five existing native setter targets; complete locked compiler replay
 0x004BD4A0,th20::stage_background_path,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
-0x00474E70,th20::StageResourceOwner::load_background_file,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
-0x00474E40,th20::StageResourceOwner::load_background,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
-0x00473160,th20::StageResourceOwner::initialize_background,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
+0x00474E70,th20::BackGroundInf::load_background_file,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
+0x00474E40,th20::BackGroundInf::load_background,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
+0x00473160,th20::BackGroundInf::initialize_background,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
 0x004739D0,th20::stage_background_update_callback,StageResource,high,GPTWEB/STAGE-BACKGROUND-LOAD; native caller and FunctionChain registration roles; independently anchored locked compiler replay
-0x00472100,th20::StageResourceOwner::update,StageResource,high,GPTWEB/STAGE-UPDATE; native Stage owner and callback roles; complete locked compiler replay; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
-0x004739E0,th20::StageResourceOwner::update_objects,StageResource,high,GPTWEB/STAGE-UPDATE; native Stage owner and callback roles; complete locked compiler replay; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x00472100,th20::BackGroundInf::update,StageResource,high,GPTWEB/STAGE-UPDATE; native Stage owner and callback roles; complete locked compiler replay; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x004739E0,th20::BackGroundInf::update_objects,StageResource,high,GPTWEB/STAGE-UPDATE; native Stage owner and callback roles; complete locked compiler replay; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x004722E0,th20::StageBackgroundFogOwner::update_meshes,StageResource,high,GPTWEB/STAGE-MESH; native two-mode loops and Angle phase fields; complete locked compiler replay; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x00471210,th20::DiagnosticAllocator::release_referenced_object<RenderMesh>,DiagnosticAllocator,high,GPTWEB/STAGE-VM-LEAVES; native Stage VM caller and independently identified template member; full locked compiler replay
 0x00474E20,th20::FogInterpolation::duration_value,Interpolation,high,GPTWEB/STAGE-VM-LEAVES; native Stage VM caller and independently identified template member; full locked compiler replay
 0x004713C0,th20::StageResourceFlags::StageResourceFlags,StageResource,high,GPTWEB/STAGE-LIFETIME; native TaskInf vtable at 0x0056F80C; complete locked compiler replay and EH/FuncInfo evidence
 0x004715C0,th20::StageBackgroundFogOwner::StageBackgroundFogOwner,StageResource,high,GPTWEB/STAGE-LIFETIME; native TaskInf vtable at 0x0056F80C; complete locked compiler replay and EH/FuncInfo evidence
 0x00471C40,th20::StageBackgroundFogOwner::~StageBackgroundFogOwner,CxxRuntime,high,GPTWEB/STAGE-LIFETIME; native TaskInf vtable at 0x0056F80C; complete locked compiler replay and EH/FuncInfo evidence
-0x00471480,th20::StageResourceOwner::StageResourceOwner,StageResource,high,GPTWEB/STAGE-LIFETIME; native TaskInf vtable at 0x0056F80C; complete locked compiler replay and EH/FuncInfo evidence
-0x00471980,th20::StageResourceOwner::~StageResourceOwner,StageResource,high,GPTWEB/STAGE-LIFETIME; native TaskInf vtable at 0x0056F80C; complete locked compiler replay and EH/FuncInfo evidence
-0x00473490,th20::StageResourceOwner::enable,StageResource,high,GPTWEB/STAGE-LIFETIME; native TaskInf vtable at 0x0056F80C; complete locked compiler replay and EH/FuncInfo evidence
-0x00472090,th20::StageResourceOwner::scalar_deleting_destructor,CxxRuntime,high,GPTWEB/STAGE-LIFETIME; native TaskInf vtable at 0x0056F80C; complete locked compiler replay and EH/FuncInfo evidence
+0x00471480,th20::BackGroundInf::StageResourceOwner,StageResource,high,GPTWEB/STAGE-LIFETIME; native TaskInf vtable at 0x0056F80C; complete locked compiler replay and EH/FuncInfo evidence
+0x00471980,th20::BackGroundInf::~StageResourceOwner,StageResource,high,GPTWEB/STAGE-LIFETIME; native TaskInf vtable at 0x0056F80C; complete locked compiler replay and EH/FuncInfo evidence
+0x00473490,th20::BackGroundInf::enable,StageResource,high,GPTWEB/STAGE-LIFETIME; native TaskInf vtable at 0x0056F80C; complete locked compiler replay and EH/FuncInfo evidence
+0x00472090,th20::BackGroundInf::scalar_deleting_destructor,CxxRuntime,high,GPTWEB/STAGE-LIFETIME; native TaskInf vtable at 0x0056F80C; complete locked compiler replay and EH/FuncInfo evidence
 0x00471280,th20::DiagnosticAllocator::allocate_object<StageResourceOwner>,DiagnosticAllocator,high,GPTWEB/STAGE-FACTORY; original RTTI .?AVBackGroundInf@@ and source label; complete locked compiler replay
 0x00477880,th20::create_stage_resource,StageResource,high,GPTWEB/STAGE-FACTORY; original RTTI .?AVBackGroundInf@@ and source label; complete locked compiler replay
-0x00477C20,th20::BombController::update,Bomb,high,"GPTWEB/BOMB-CONTROLLER-UPDATE; original registered update/draw callbacks, complete locked compiler replay"
-0x00477FB0,th20::BombController::update_callback,Bomb,high,"GPTWEB/BOMB-CONTROLLER-UPDATE; original registered update/draw callbacks, complete locked compiler replay"
-0x00477FC0,th20::BombController::draw_callback,Bomb,high,"GPTWEB/BOMB-CONTROLLER-UPDATE; original registered update/draw callbacks, complete locked compiler replay"
-0x004780A0,th20::BombController::can_start,Bomb,high,GPTWEB/BOMB-CAN-START; original Player state callers and HUD receiver; full locked compiler replay
-0x0047A4A0,th20::DamageRegion::enable_flag4,DamageRegion,high,GPTWEB/PLAYER-DAMAGE-FLAG4; native Player state and DamageHandle resolution chain; complete locked compiler replay
+0x00477C20,th20::BombInf::update,Bomb,high,"GPTWEB/BOMB-CONTROLLER-UPDATE; original registered update/draw callbacks, complete locked compiler replay"
+0x00477FB0,th20::BombInf::update_callback,Bomb,high,"GPTWEB/BOMB-CONTROLLER-UPDATE; original registered update/draw callbacks, complete locked compiler replay"
+0x00477FC0,th20::BombInf::draw_callback,Bomb,high,"GPTWEB/BOMB-CONTROLLER-UPDATE; original registered update/draw callbacks, complete locked compiler replay"
+0x004780A0,th20::BombInf::can_start,Bomb,high,GPTWEB/BOMB-CAN-START; original Player state callers and HUD receiver; full locked compiler replay
+0x0047A4A0,th20::HitInf::enable_flag4,DamageRegion,high,GPTWEB/PLAYER-DAMAGE-FLAG4; native Player state and DamageHandle resolution chain; complete locked compiler replay
 0x004C1C10,th20::DamageHandle::enable_damage_flag4,DamageRegion,high,GPTWEB/PLAYER-DAMAGE-FLAG4; native Player state and DamageHandle resolution chain; complete locked compiler replay
 0x00450670,th20::AnimationPoolOwner::set_handle_scale,Animation,high,GPTWEB/ANIMATION-HANDLE-SCALE; independent handle consumers and native pool resolver; complete locked compiler replay
 0x004506B0,th20::AnimationHandle::set_scale,Animation,high,GPTWEB/ANIMATION-HANDLE-SCALE; independent handle consumers and native pool resolver; complete locked compiler replay
 0x004F7210,th20::PlayerFeedback::update,PlayerFeedback,high,GPTWEB/PLAYER-FEEDBACK-UPDATE; native Player state frame receiver and actual feedback draw/storage consumers; complete source probe
-0x00477E30,th20::BombController::start_bomb,Bomb,high,"GPTWEB/BOMB-START; native Player state callers, character factory table and HUD inventory update; complete locked compiler replay"
+0x00477E30,th20::BombInf::start_bomb,Bomb,high,"GPTWEB/BOMB-START; native Player state callers, character factory table and HUD inventory update; complete locked compiler replay"
 0x004E1710,th20::PlayerRecord::consume_bomb,PlayerRecord,high,"GPTWEB/BOMB-START; native Player state callers, character factory table and HUD inventory update; complete locked compiler replay"
 0x004FEDA0,th20::player_state_frame_callback,Player,high,"GPTWEB/PLAYER-STATE-EXACT; complete native state protocol, isolated read-only Vector3 boundary, independently attested call roles and locked compiler replay"
-0x00477D30,th20::Bomb::start,Bomb,high,"GPTWEB/BOMB-BASE-START; native six-slot base vtable and independent Context, Card and EnemyController owners; complete locked compiler replay"
-0x004784E0,th20::NativeBombPulse::NativeBombPulse,Bomb,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
-0x004785C0,th20::NativeBombPulse::~NativeBombPulse,CxxRuntime,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
-0x00478640,th20::NativeBombPulse::scalar_deleting_destructor,CxxRuntime,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
+0x00477D30,th20::BombBaseInf::start,Bomb,high,"GPTWEB/BOMB-BASE-START; native six-slot base vtable and independent Context, Card and EnemyController owners; complete locked compiler replay"
+0x004784E0,th20::BombMarisaAInf::NativeBombPulse,Bomb,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
+0x004785C0,th20::BombMarisaAInf::~NativeBombPulse,CxxRuntime,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
+0x00478640,th20::BombMarisaAInf::scalar_deleting_destructor,CxxRuntime,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
 0x004783A0,th20::DiagnosticAllocator::allocate_object<NativeBombPulse>,Bomb,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
-0x00478E40,th20::NativeBombPulse::finish,Bomb,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
+0x00478E40,th20::BombMarisaAInf::finish,Bomb,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
 0x00479120,th20::create_marisa_bomb,Bomb,high,"GPTWEB/MARISA-BOMB-LIFETIME; native six-slot vtable, actual character factory table and allocator cleanup; complete locked compiler replay"
-0x00478680,th20::NativeBombPulse::update,Bomb,high,GPTWEB/MARISA-BOMB-UPDATE; original six-slot Marisa vtable and independent animation coordinate recursion; complete locked compiler replay
-0x00478F00,th20::Animation::raw_world_position,Animation,high,GPTWEB/MARISA-BOMB-UPDATE; original six-slot Marisa vtable and independent animation coordinate recursion; complete locked compiler replay
-0x00478F70,th20::Animation::transform_raw_position,Animation,high,GPTWEB/MARISA-BOMB-UPDATE; original six-slot Marisa vtable and independent animation coordinate recursion; complete locked compiler replay
+0x00478680,th20::BombMarisaAInf::update,Bomb,high,GPTWEB/MARISA-BOMB-UPDATE; original six-slot Marisa vtable and independent animation coordinate recursion; complete locked compiler replay
+0x00478F00,th20::SprtInf::raw_world_position,Animation,high,GPTWEB/MARISA-BOMB-UPDATE; original six-slot Marisa vtable and independent animation coordinate recursion; complete locked compiler replay
+0x00478F70,th20::SprtInf::transform_raw_position,Animation,high,GPTWEB/MARISA-BOMB-UPDATE; original six-slot Marisa vtable and independent animation coordinate recursion; complete locked compiler replay
 0x00479080,PlayerInf::set_field_20ec,Player,high,GPTWEB/PLAYER-FIELD-20EC; independent Enemy opcode and Marisa Bomb frame consumers; complete locked compiler replay
 0x004BD6E0,th20::Session::capture_load_time,Session,high,GPTWEB/SESSION-LOAD-CLOCK; independent GameController loading call and original WindowState clock owner; complete locked compiler replay
 0x004791D0,th20::ReimuBombOrb::ReimuBombOrb,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x004792F0,th20::ReimuBombOrbs::ReimuBombOrbs,CxxRuntime,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
-0x00479280,th20::ReimuBomb::ReimuBomb,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
-0x00479320,th20::ReimuBomb::scalar_deleting_destructor,CxxRuntime,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x00479280,th20::BombReimuAInf::ReimuBomb,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x00479320,th20::BombReimuAInf::scalar_deleting_destructor,CxxRuntime,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x00479140,th20::DiagnosticAllocator::allocate_object<ReimuBomb>,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x0047A610,th20::create_reimu_bomb,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x00479F90,th20::ReimuBombOrbs::retire_all,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
-0x0047A1B0,th20::ReimuBomb::finish,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
-0x00479FD0,th20::ReimuBomb::start,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x0047A1B0,th20::BombReimuAInf::finish,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
+0x00479FD0,th20::BombReimuAInf::start,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x0047A090,th20::ReimuBombOrb::initialize,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x00479E10,th20::ReimuBombOrb::retire,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x0047A210,th20::ReimuMotionView::add_orbit_radius,Motion,high,GPTWEB/REIMU-ORB-LEAVES; original orb and Reimu update call sites; real Motion and DamageRegion fields; complete locked compiler replay
 0x004C1FF0,th20::ReimuDamageHandleView::set_position,DamageRegion,high,GPTWEB/REIMU-ORB-LEAVES; original orb and Reimu update call sites; real Motion and DamageRegion fields; complete locked compiler replay
 0x00479360,th20::ReimuBombOrb::update,Bomb,high,GPTWEB/REIMU-BOMB-UPDATE; native orb and controller virtual call graph; complete locked compiler replay
-0x00479860,th20::ReimuBomb::update,Bomb,high,GPTWEB/REIMU-BOMB-UPDATE; native orb and controller virtual call graph; complete locked compiler replay
+0x00479860,th20::BombReimuAInf::update,Bomb,high,GPTWEB/REIMU-BOMB-UPDATE; native orb and controller virtual call graph; complete locked compiler replay
 0x004BE250,th20::Graphics::set_next_scene_4be250,Graphics,high,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
 0x004D9A70,th20::Graphics::preload_stage_music,Graphics,high,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
 0x004217C0,th20::release_scene_task_4217c0,TaskInfo,high,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
@@ -1357,38 +1357,38 @@ address,name,module,confidence,evidence
 0x0041DBE0,th20::NativeAnimationResetHooks::frame_lost_41dbe0,AnimationTextureResources,high,"GPTWEB/DEVICE-RESET-TEXTURES; original reset callers, shared 42-slot file array and independently compared STL begin/end bodies, SDK COM release and known texture creators"
 0x0041D9F0,th20::NativeAnimationResetHooks::frame_restored_41d9f0,AnimationTextureResources,high,"GPTWEB/DEVICE-RESET-TEXTURES; original reset callers, shared 42-slot file array and independently compared STL begin/end bodies, SDK COM release and known texture creators"
 0x00416D20,th20::initialize_glyph_fonts,FontDetection,high,"GPTWEB/GLYPH-FONT-INIT; native startup caller, 41 GDI CreateFontW calls, exact array index helper, original font face literals and availability storage"
-0x004125B0,th20::FunctionChainController::shutdown,FunctionChainController,high,"GPTWEB/FUNCTION-CHAIN-LIFETIME; native main allocation/retirement, typed controller and actual iterator/allocator contributions"
-0x00418E40,th20::FunctionChainController::~FunctionChainController,FunctionChainController,high,"GPTWEB/FUNCTION-CHAIN-LIFETIME; native main allocation/retirement, typed controller and actual iterator/allocator contributions"
+0x004125B0,th20::FuncCtrlInf::shutdown,FunctionChainController,high,"GPTWEB/FUNCTION-CHAIN-LIFETIME; native main allocation/retirement, typed controller and actual iterator/allocator contributions"
+0x00418E40,th20::FuncCtrlInf::~FunctionChainController,FunctionChainController,high,"GPTWEB/FUNCTION-CHAIN-LIFETIME; native main allocation/retirement, typed controller and actual iterator/allocator contributions"
 0x004187A0,th20::DiagnosticAllocator::allocate_object<FunctionChainController>,DiagnosticAllocator,high,"GPTWEB/FUNCTION-CHAIN-LIFETIME; native main allocation/retirement, typed controller and actual iterator/allocator contributions"
 0x004186C0,th20::DiagnosticAllocator::release_object<FunctionChainController>,DiagnosticAllocator,high,"GPTWEB/FUNCTION-CHAIN-LIFETIME; native main allocation/retirement, typed controller and actual iterator/allocator contributions"
-0x004596D0,th20::WaveReader::WaveReader,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
-0x00459A30,th20::WaveReader::close_file,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
-0x00459920,th20::WaveReader::~WaveReader,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
-0x0045AC90,th20::WaveReader::open_memory,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
+0x004596D0,th20::CWaveFile::WaveReader,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
+0x00459A30,th20::CWaveFile::close_file,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
+0x00459920,th20::CWaveFile::~WaveReader,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
+0x0045AC90,th20::CWaveFile::open_memory,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
 0x00459530,th20::CSound::CSound,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
 0x004597B0,th20::CSound::~CSound,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
 0x0045BB00,th20::CSound::stop,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
-0x00459630,th20::StreamingSound::StreamingSound,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
-0x00459900,th20::StreamingSound::~StreamingSound,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
+0x00459630,th20::CStreamingSound::StreamingSound,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
+0x00459900,th20::CStreamingSound::~StreamingSound,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
 0x004592E0,th20::DiagnosticAllocator::release_object<WaveReader>,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
-0x004598A0,th20::SoundDeviceOwner::~SoundDeviceOwner,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
+0x004598A0,th20::CSoundManager::~SoundDeviceOwner,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
 0x00425930,th20::DiagnosticAllocator::release_object<SoundDeviceOwner>,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
 0x004259A0,th20::DiagnosticAllocator::allocate_object<SoundDeviceOwner>,SoundStream,high,"GPTWEB/SOUND-STREAM-LIFETIME; native owners and calls, SDK layouts, complete emitted contributions and EH; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
 0x00428990,th20::SoundInf::stop_stream,SoundStream,high,"GPTWEB/SOUND-SHUTDOWN; native main shutdown caller, real SoundInf storage, independent notification imports and typed stream/device retirement; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
 0x00426170,th20::SoundInf::shutdown,SoundStream,high,"GPTWEB/SOUND-SHUTDOWN; native main shutdown caller, real SoundInf storage, independent notification imports and typed stream/device retirement; docs/ORIGIN_SOUND_STREAM_OWNER_REVIEW.md"
-0x0045AB40,th20::WaveReader::open_file,SoundStream,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
-0x0045AFF0,th20::WaveReader::read,SoundStream,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
+0x0045AB40,th20::CWaveFile::open_file,SoundStream,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
+0x0045AFF0,th20::CWaveFile::read,SoundStream,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
 0x0045B780,th20::CSound::restore_buffer,SoundStream,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
-0x0045B490,th20::StreamingSound::reset,SoundStream,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
-0x0045B5F0,th20::WaveReader::reset,SoundStream,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
+0x0045B490,th20::CStreamingSound::reset,SoundStream,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
+0x0045B5F0,th20::CWaveFile::reset,SoundStream,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
 0x0045A240,th20::CSound::fill_buffer,SoundStream,high,"GPTWEB/SOUND-STREAM-IO; native file and COM call roles, typed WaveReader/CSound storage, complete locked MSVC contributions; docs/SOUND_PROTOCOL_RECONSTRUCTION.md"
 0x004594D0,th20::DiagnosticAllocator::allocate_object<WaveReader>,SoundStream,high,"GPTWEB/SOUND-STREAM-FACTORIES; original source labels, SDK notification GUID, original full COM protocol and allocator dependencies"
 0x00459350,th20::DiagnosticAllocator::allocate_array<DSBPOSITIONNOTIFY>,SoundStream,high,"GPTWEB/SOUND-STREAM-FACTORIES; original source labels, SDK notification GUID, original full COM protocol and allocator dependencies"
 0x004593F0,th20::DiagnosticAllocator::allocate_object<StreamingSound>,SoundStream,high,"GPTWEB/SOUND-STREAM-FACTORIES; original source labels, SDK notification GUID, original full COM protocol and allocator dependencies"
-0x00459D70,th20::SoundDeviceOwner::create_memory_stream,SoundStream,high,"GPTWEB/SOUND-STREAM-FACTORIES; original source labels, SDK notification GUID, original full COM protocol and allocator dependencies"
-0x00459A70,th20::SoundDeviceOwner::create_file_stream,SoundStream,high,"GPTWEB/SOUND-STREAM-FACTORIES; original source labels, SDK notification GUID, original full COM protocol and allocator dependencies"
-0x0045AAA0,th20::SoundDeviceOwner::initialize,SoundStream,high,"GPTWEB/SOUND-DEVICE-INITIALIZATION; SDK import thunk, PCM fields and actual COM slots, native SoundInf storage and original resource loader"
-0x0045B850,th20::SoundDeviceOwner::set_primary_format,SoundStream,high,"GPTWEB/SOUND-DEVICE-INITIALIZATION; SDK import thunk, PCM fields and actual COM slots, native SoundInf storage and original resource loader"
+0x00459D70,th20::CSoundManager::create_memory_stream,SoundStream,high,"GPTWEB/SOUND-STREAM-FACTORIES; original source labels, SDK notification GUID, original full COM protocol and allocator dependencies"
+0x00459A70,th20::CSoundManager::create_file_stream,SoundStream,high,"GPTWEB/SOUND-STREAM-FACTORIES; original source labels, SDK notification GUID, original full COM protocol and allocator dependencies"
+0x0045AAA0,th20::CSoundManager::initialize,SoundStream,high,"GPTWEB/SOUND-DEVICE-INITIALIZATION; SDK import thunk, PCM fields and actual COM slots, native SoundInf storage and original resource loader"
+0x0045B850,th20::CSoundManager::set_primary_format,SoundStream,high,"GPTWEB/SOUND-DEVICE-INITIALIZATION; SDK import thunk, PCM fields and actual COM slots, native SoundInf storage and original resource loader"
 0x00428FC0,th20::SoundInf::ready,SoundStream,high,"GPTWEB/SOUND-DEVICE-INITIALIZATION; SDK import thunk, PCM fields and actual COM slots, native SoundInf storage and original resource loader"
 0x00426390,th20::SoundEffectChannel::bind_definition,SoundStream,high,"GPTWEB/SOUND-DEVICE-INITIALIZATION; SDK import thunk, PCM fields and actual COM slots, native SoundInf storage and original resource loader"
 0x00426760,th20::SoundEffectChannel::initialize_buffer,SoundStream,high,"GPTWEB/SOUND-DEVICE-INITIALIZATION; SDK import thunk, PCM fields and actual COM slots, native SoundInf storage and original resource loader"
@@ -1397,8 +1397,8 @@ address,name,module,confidence,evidence
 0x004283B0,th20::find_wave_chunk,SoundStream,high,"GPTWEB/SOUND-DEVICE-INITIALIZATION; SDK import thunk, PCM fields and actual COM slots, native SoundInf storage and original resource loader"
 0x004263E0,th20::SoundInf::initialize,SoundStream,high,"GPTWEB/SOUND-INITIALIZATION; native constructor and startup, typed arrays and aggregate, EH and resource-name table verification"
 0x00425D70,th20::SoundInf::SoundInf,SoundStream,high,"GPTWEB/SOUND-INITIALIZATION; native constructor and startup, typed arrays and aggregate, EH and resource-name table verification"
-0x0045BCC0,th20::WaveReader::file_position,SoundStream,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"
-0x0045AF40,th20::WaveReader::reopen,SoundStream,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"
+0x0045BCC0,th20::CWaveFile::file_position,SoundStream,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"
+0x0045AF40,th20::CWaveFile::reopen,SoundStream,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"
 0x0045AF10,th20::CSound::reopen,SoundStream,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"
 0x0045A460,th20::CSound::get_buffer,SoundStream,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"
 0x0045A4A0,th20::CSound::get_free_buffer,SoundStream,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"
@@ -1411,14 +1411,14 @@ address,name,module,confidence,evidence
 0x00426EF0,th20::SoundEffectChannel::play,SoundStream,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"
 0x00428420,th20::SoundInf::find_track,SoundStream,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"
 0x0045BBE0,th20::CSound::resume,SoundStream,high,"GPTWEB/SOUND-PLAYBACK; attested native caller and COM slots, actual owner layout, clock, CRT, configuration volume producers and constant identities"
-0x0045B150,th20::StreamingSound::recreate,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
-0x0045BD10,th20::StreamingSound::elapsed_seconds,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
-0x0045BEB0,th20::StreamingSound::seek_seconds,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
+0x0045B150,th20::CStreamingSound::recreate,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
+0x0045BD10,th20::CStreamingSound::elapsed_seconds,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
+0x0045BEB0,th20::CStreamingSound::seek_seconds,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
 0x00426BE0,th20::SoundInf::reopen_track,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
-0x0045BAB0,th20::StreamingSound::change_track,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
+0x0045BAB0,th20::CStreamingSound::change_track,SoundStream,high,"GPTWEB/SOUND-STREAM-RECREATE; original COM recreation, typed buffer allocation and original clock math; native direct calls and EH"
 0x004277F0,th20::SoundInf::poll,SoundStream,high,"GPTWEB/SOUND-POLL; original nine-slot dispatch, independently attested Ghidra and complete COFF candidate"
 0x004286B0,th20::SoundInf::start_file_stream,SoundStream,high,"GPTWEB/SOUND-NOTIFICATION; native cursor protocol, worker message loop, file startup caller and original SDK bindings"
-0x0045A580,th20::StreamingSound::handle_notification,SoundStream,high,"GPTWEB/SOUND-NOTIFICATION; native cursor protocol, worker message loop, file startup caller and original SDK bindings"
+0x0045A580,th20::CStreamingSound::handle_notification,SoundStream,high,"GPTWEB/SOUND-NOTIFICATION; native cursor protocol, worker message loop, file startup caller and original SDK bindings"
 0x00426C70,th20::sound_notification_thread,SoundStream,high,"GPTWEB/SOUND-NOTIFICATION; native cursor protocol, worker message loop, file startup caller and original SDK bindings"
 0x00428560,th20::SoundInf::update_levels,SoundStream,high,"GPTWEB/SOUND-LEVELS; independently decoded request traversal, configuration offsets and volume constants"
 0x0045A050,th20::CSound::update_duck_in,SoundStream,high,"GPTWEB/SOUND-FADES; attested native fade-state tests, frame countdown, signed attenuation and actual COM stop slot"
@@ -1443,7 +1443,7 @@ address,name,module,confidence,evidence
 0x0044D020,th20::AnimationRendererStorage::load_resources_44d020,AnimationPool,high,"GPTWEB/RENDERER-RESOURCE-GRID; native corner and world vertex layouts, original nine quad copy destinations, SDK COM slots, initialized template and locked compiler"
 0x0044D9D0,th20::NativeRendererTextureMemoryView::create_embedded_texture,AnimationTextureResources,high,"GPTWEB/ANM-EMBEDDED-TEXTURE; original embedded header fields, D3DX import thunks, renderer texture tables and signed scale conversion"
 0x0044DC20,th20::NativeRendererTextureMemoryView::refresh_texture,AnimationTextureResources,high,"GPTWEB/ANM-EMBEDDED-TEXTURE; original embedded header fields, D3DX import thunks, renderer texture tables and signed scale conversion"
-0x00438940,th20::AnimationFile::prepare_template,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
+0x00438940,th20::SprtGroupInf::prepare_template,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
 0x0044E150,th20::AnimationRendererStorage::postload_file,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
 0x0044D880,th20::AnimationRendererStorage::files_ready,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
 0x0044E350,th20::AnimationRendererStorage::postload_group,AnimationFilePostload,high,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
@@ -1481,22 +1481,22 @@ address,name,module,confidence,evidence
 0x004704F0,th20::ascii_draw_layer3_callback,Ascii,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x00470510,th20::ascii_draw_layer4_callback,Ascii,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
 0x00470530,th20::ascii_draw_main_callback,Ascii,high,"GPTWEB/ASCII-STARTUP; native disassembly, callback and literal identities; exact function contribution"
-0x0046AC80,th20::TextJob::TextJob,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
-0x0046B0D0,th20::TextJob::~TextJob,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
+0x0046AC80,th20::JapaneseStrInf::TextJob,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
+0x0046B0D0,th20::JapaneseStrInf::~TextJob,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
 0x0046A1C0,th20::DiagnosticAllocator::allocate_object<TextJob>,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
 0x0046A100,th20::DiagnosticAllocator::release_object<TextJob>,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
 0x0046A090,th20::DiagnosticAllocator::release_referenced_object<TextJob>,Ascii,high,"GPTWEB/TEXT-JOB-LIFETIME; native JapaneseStrInf 0x684-byte layout, constructor member order, linked job retirement and allocator identities"
-0x00470A80,th20::Animation::set_anchors,Ascii,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
+0x00470A80,th20::SprtInf::set_anchors,Ascii,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
 0x0046D170,th20::AsciiInf::prepare_text_job,Ascii,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
 0x0046BB90,th20::AsciiInf::draw_text_jobs,Ascii,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
 0x00470680,th20::AsciiInf::reserve_text_atlas,Ascii,high,"GPTWEB/TEXT-JOB-DRAW; native job fields, actual animation drawing, atlas overlap, EH and native constants"
-0x00470B80,th20::Animation::set_texture_rectangle,Ascii,high,"GPTWEB/TEXT-ATLAS-RECTANGLE; native SpriteData extents, vertex order and matrix bytes"
+0x00470B80,th20::SprtInf::set_texture_rectangle,Ascii,high,"GPTWEB/TEXT-ATLAS-RECTANGLE; native SpriteData extents, vertex order and matrix bytes"
 0x0046A550,th20::format_japanese_text,Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
 0x0046B390,th20::TextJobTask::operator(),Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
 0x0046C210,th20::AsciiInf::render_japanese_format,Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
 0x0046A5E0,th20::TextJobTask::TextJobTask,Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
-0x00470B40,th20::Animation::set_base_position_y,Animation,high,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
-0x00470E90,th20::Animation::set_sprite_size,Animation,high,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
+0x00470B40,th20::SprtInf::set_base_position_y,Animation,high,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
+0x00470E90,th20::SprtInf::set_sprite_size,Animation,high,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
 0x0046D300,th20::AsciiInf::draw_text_line,Ascii,high,"GPTWEB/ASCII-GLYPH-RENDER; native font dispatch, actual Animation fields and setters, original switch destinations and float values"
 0x004AEF00,th20::Cursor::Cursor,Cursor,high,GPTWEB/CURSOR-CONSTRUCTION; native owner initialization and no-unwind EH
 0x004DEA60,th20::NoticeInf::NoticeInf,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
@@ -1512,7 +1512,7 @@ address,name,module,confidence,evidence
 0x004DEC30,th20::Cursor::minus,Cursor,high,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
 0x004DEC50,th20::Cursor::at_most,Cursor,high,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
 0x004DEC80,th20::Cursor::at_least,Cursor,high,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
-0x004BFAE0,th20::AnimationFile::texture_record,Animation,high,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
+0x004BFAE0,th20::SprtGroupInf::texture_record,Animation,high,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
 0x004BEE40,th20::format_notice_image,Notice,high,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
 0x004DFC50,th20::OptionTaskInf::OptionTaskInf,Option,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
 0x004DFD20,th20::OptionTaskInf::~OptionTaskInf,Option,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle"
@@ -1572,9 +1572,9 @@ address,name,module,confidence,evidence
 0x004A5DF0,th20::EnemyState::update_damage,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
 0x004AA250,EnemyInf::check_life_phase,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
 0x004AA400,EnemyInf::check_timed_phase,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
-0x004AB320,th20::Card::flag_3_value,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
-0x004AB340,th20::Card::reduces_enemy_damage,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
-0x004AB9D0,th20::Card::request_phase_timeout,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
+0x004AB320,th20::CardInf::flag_3_value,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
+0x004AB340,th20::CardInf::reduces_enemy_damage,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
+0x004AB9D0,th20::CardInf::request_phase_timeout,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
 0x004AB5B0,th20::FrontInf::set_phase_time,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
 0x004AAF50,th20::PlayerRecord::enemy_damage_bonus,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
 0x004AA000,th20::PlayerFeedback::extend_enemy_hit_feedback,EnemyDamage,high,docs/ENEMY_DAMAGE_FRAME_FRONTIER.md
@@ -1616,7 +1616,7 @@ address,name,module,confidence,evidence
 0x004A0FF0,th20::EndingMsgInf::allow_fast_forward,EndingMessage,high,docs/ENDING_SCENE_LIFETIME.md
 0x004A1010,th20::create_ending,EndingMessage,high,docs/ENDING_SCENE_LIFETIME.md
 0x004A0600,EndingInf::initialize,EndingMessage,high,docs/ENDING_SCENE_LIFETIME.md
-0x004A0DF0,th20::ProgressSaveManager::ending_seen,EndingMessage,high,docs/ENDING_SCENE_LIFETIME.md
+0x004A0DF0,th20::ScoreInf::ending_seen,EndingMessage,high,docs/ENDING_SCENE_LIFETIME.md
 0x004BD4E0,th20::Session::select_ending,EndingMessage,high,docs/ENDING_SCENE_LIFETIME.md
 0x0044CCC0,th20::AnimationHandle::scale_y,AnimationHandle,high,docs/EFFECT_PYRAMID_DRAW.md
 0x0044CCE0,th20::AnimationHandle::scale_x,AnimationHandle,high,docs/EFFECT_PYRAMID_DRAW.md
@@ -1630,15 +1630,15 @@ address,name,module,confidence,evidence
 0x00462C80,EffectPyramidInf::initialize,SpriteEffect,high,docs/EFFECT_PYRAMID_DRAW.md
 0x00463280,th20::spawn_pyramid_effect,SpriteEffect,high,docs/EFFECT_PYRAMID_DRAW.md
 0x00463310,EffectPyramidInf::interrupt,SpriteEffect,high,docs/EFFECT_PYRAMID_DRAW.md
-0x00464270,th20::WeaponStoneInfo::main_phase_active,WeaponStoneInfo,high,docs/EFFECT_PYRAMID_DRAW.md
+0x00464270,th20::WeaponStoneInf::main_phase_active,WeaponStoneInfo,high,docs/EFFECT_PYRAMID_DRAW.md
 0x004642C0,th20::PlayerRecord::field_2c_value,Player,high,docs/EFFECT_PYRAMID_DRAW.md
-0x004642E0,th20::WeaponStoneInfo::focused_shooting,WeaponStoneInfo,high,docs/EFFECT_PYRAMID_DRAW.md
+0x004642E0,th20::WeaponStoneInf::focused_shooting,WeaponStoneInfo,high,docs/EFFECT_PYRAMID_DRAW.md
 0x00464330,th20::PlayerRecord::field_2d_value,Player,high,docs/EFFECT_PYRAMID_DRAW.md
-0x004643B0,th20::WeaponStoneInfo::passive_active,WeaponStoneInfo,high,docs/EFFECT_PYRAMID_DRAW.md
+0x004643B0,th20::WeaponStoneInf::passive_active,WeaponStoneInfo,high,docs/EFFECT_PYRAMID_DRAW.md
 0x00464420,th20::PlayerRecord::component_state,Player,high,docs/EFFECT_PYRAMID_DRAW.md
-0x00464480,th20::WeaponStoneInfo::unfocused_shooting,WeaponStoneInfo,high,docs/EFFECT_PYRAMID_DRAW.md
+0x00464480,th20::WeaponStoneInf::unfocused_shooting,WeaponStoneInfo,high,docs/EFFECT_PYRAMID_DRAW.md
 0x004644D0,th20::PlayerRecord::field_2e_value,Player,high,docs/EFFECT_PYRAMID_DRAW.md
-0x00464550,th20::Animation::set_flag_4b0_bit1,Animation,high,docs/EFFECT_PYRAMID_DRAW.md
+0x00464550,th20::SprtInf::set_flag_4b0_bit1,Animation,high,docs/EFFECT_PYRAMID_DRAW.md
 0x00464640,th20::DiagnosticAllocator::allocate_object<EffectScreenSwitchInf>,DiagnosticAllocator,high,docs/EFFECT_SCREEN_SWITCH.md
 0x004646E0,EffectScreenSwitchInf::EffectScreenSwitchInf,SpriteEffect,high,docs/EFFECT_SCREEN_SWITCH.md
 0x00464790,EffectScreenSwitchInf::~EffectScreenSwitchInf,SpriteEffect,high,docs/EFFECT_SCREEN_SWITCH.md
@@ -1651,16 +1651,16 @@ address,name,module,confidence,evidence
 0x00526A90,TitleInf::update_replay_save,TitleInf,high,docs/TITLE_REPLAY_SAVE.md
 0x00507190,th20::DiagnosticAllocator::allocate_object<ReplayInputChunk>,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
 0x00507530,th20::ReplayButtonSample::ReplayButtonSample,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
-0x00507720,th20::ReplayInputChunk::ReplayInputChunk,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
+0x00507720,th20::ReplayRecDataInf::ReplayInputChunk,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
 0x00508B00,th20::ReplayUserBlock::initialize,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
 0x00508B60,th20::IntrusiveLink<ReplayInputChunk>::append,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
 0x00509280,ReplayInf::save,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
-0x00509E40,th20::ReplayInputChunk::append_buttons,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
-0x0050A0A0,th20::ReplayInputChunk::button_count,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
+0x00509E40,th20::ReplayRecDataInf::append_buttons,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
+0x0050A0A0,th20::ReplayRecDataInf::button_count,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
 0x0050A0E0,th20::IntrusiveLink<ReplayInputChunk>::back,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
-0x0050A110,th20::ReplayInputChunk::serialized_size,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
-0x0050A170,th20::ReplayInputChunk::auxiliary_size,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
-0x0050A1A0,th20::ReplayInputChunk::buttons_size,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
+0x0050A110,th20::ReplayRecDataInf::serialized_size,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
+0x0050A170,th20::ReplayRecDataInf::auxiliary_size,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
+0x0050A1A0,th20::ReplayRecDataInf::buttons_size,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
 0x0050A1E0,FPSInf::replay_slowdown,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
 0x0050A2E0,ReplayInf::append_chunk,ReplayRecords,high,docs/REPLAY_RECORD_WRITE.md
 0x0051F490,TitleInf::scan_replay_files,TitleInf,high,docs/TITLE_REPLAY_LIST.md
@@ -1671,10 +1671,10 @@ address,name,module,confidence,evidence
 0x00507000,th20::DiagnosticAllocator::allocate_object<ReplayFileHeader>,ReplayRecords,high,docs/REPLAY_RECORD_READ.md
 0x00507080,th20::DiagnosticAllocator::allocate_object<ReplayStageState>,ReplayRecords,high,docs/REPLAY_RECORD_READ.md
 0x00507230,th20::ReplayInfo::Flags::Flags,ReplayRecords,high,docs/REPLAY_RECORD_READ.md
-0x00507260,th20::ReplayStageState::Flags::Flags,ReplayRecords,high,docs/REPLAY_RECORD_READ.md
+0x00507260,th20::ReplayStageDataHeaderInf::Flags::Flags,ReplayRecords,high,docs/REPLAY_RECORD_READ.md
 0x005072B0,th20::ReplayPlayerTable::ReplayPlayerTable,ReplayRecords,high,docs/REPLAY_RECORD_READ.md
 0x00507360,th20::ReplayInfo::ReplayInfo,ReplayRecords,high,docs/REPLAY_RECORD_READ.md
-0x005077D0,th20::ReplayStageState::ReplayStageState,ReplayRecords,high,docs/REPLAY_RECORD_READ.md
+0x005077D0,th20::ReplayStageDataHeaderInf::ReplayStageState,ReplayRecords,high,docs/REPLAY_RECORD_READ.md
 0x00508480,ReplayInf::initialize,ReplayRecords,high,docs/REPLAY_RECORD_READ.md
 0x00508B20,th20::IntrusiveLink<ReplayInputChunk>::reset_links,ReplayRecords,high,docs/REPLAY_RECORD_READ.md
 0x00508B90,ReplayInf::read_file,ReplayRecords,high,docs/REPLAY_RECORD_READ.md
@@ -1690,16 +1690,16 @@ address,name,module,confidence,evidence
 0x00524C10,TitleInf::update_player_data,TitleInf,high,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
 0x0052A8A0,TitleInf::update_achievements,TitleInf,high,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
 0x0052CE80,StoneMenuInf::set_preview_character,StoneMenuInfo,high,docs/TITLE_RECORDS_AND_ACHIEVEMENTS.md
-0x004BC570,th20::GameController::conclude_dialogue,GameController,high,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x004BC570,th20::GameInf::conclude_dialogue,GameController,high,docs/DIALOGUE_STAGE_CONCLUSION.md
 0x004BCE10,th20::Session::commit_elapsed_play_time,Session,high,docs/DIALOGUE_STAGE_CONCLUSION.md
 0x004BCEF0,th20::ProgressProfile::add_play_time,ProgressProfile,high,docs/DIALOGUE_STAGE_CONCLUSION.md
 0x004BCF30,th20::ProgressMetadata::add_play_time,ProgressMetadata,high,docs/DIALOGUE_STAGE_CONCLUSION.md
-0x004BCF60,th20::ProgressSaveManager::increment_continue_statistic,ProgressSaveManager,high,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x004BCF60,th20::ScoreInf::increment_continue_statistic,ProgressSaveManager,high,docs/DIALOGUE_STAGE_CONCLUSION.md
 0x004BD000,th20::ProgressMetadata::increment_stone,ProgressMetadata,high,docs/DIALOGUE_STAGE_CONCLUSION.md
-0x004BD780,th20::ProgressSaveManager::continue_flag,ProgressSaveManager,high,docs/DIALOGUE_STAGE_CONCLUSION.md
-0x004BD980,th20::GameController::request_stage_finish,GameController,high,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x004BD780,th20::ScoreInf::continue_flag,ProgressSaveManager,high,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x004BD980,th20::GameInf::request_stage_finish,GameController,high,docs/DIALOGUE_STAGE_CONCLUSION.md
 0x004BDBD0,th20::FrontInf::mark_stage_finished,FrontInf,high,docs/DIALOGUE_STAGE_CONCLUSION.md
-0x004BDDC0,th20::ProgressSaveManager::mark_continue_flag,ProgressSaveManager,high,docs/DIALOGUE_STAGE_CONCLUSION.md
+0x004BDDC0,th20::ScoreInf::mark_continue_flag,ProgressSaveManager,high,docs/DIALOGUE_STAGE_CONCLUSION.md
 0x004BE2D0,th20::ProgressSpell::record_practice_score,ProgressSpell,high,docs/DIALOGUE_STAGE_CONCLUSION.md
 0x00515250,th20::DiagnosticAllocator::allocate_object<StoneMenuInf>,DiagnosticAllocator,high,docs/STONE_MENU_INITIALIZATION.md
 0x00515B90,StoneMenuInf::StoneMenuInf,StoneMenuInf,high,docs/STONE_MENU_INITIALIZATION.md
@@ -1713,7 +1713,7 @@ address,name,module,confidence,evidence
 0x005114A0,th20::PlayerRecord::stone_level_green,PlayerRecord,high,docs/STONE_ENEMY_UPDATE.md
 0x005114F0,th20::PlayerRecord::stone_level_red,PlayerRecord,high,docs/STONE_ENEMY_UPDATE.md
 0x00511530,th20::PlayerRecord::stone_level_yellow,PlayerRecord,high,docs/STONE_ENEMY_UPDATE.md
-0x005120D0,th20::StoneEnemyController::update,StoneEnemyController,high,docs/STONE_ENEMY_UPDATE.md
+0x005120D0,th20::StoneEnemyCtrlInf::update,StoneEnemyController,high,docs/STONE_ENEMY_UPDATE.md
 0x00512980,StoneEnemyInf::update,StoneEnemyRecord,high,docs/STONE_ENEMY_UPDATE.md
 0x00512F30,StoneEnemyInf::retire,StoneEnemyRecord,high,docs/STONE_ENEMY_UPDATE.md
 0x00513DE0,th20::PlayerRecord::clamped_field_68,PlayerRecord,high,docs/STONE_ENEMY_UPDATE.md
@@ -1731,15 +1731,15 @@ address,name,module,confidence,evidence
 0x00507B70,ReplayInf::play_frame,ReplayRecord,high,docs/REPLAY_FRAME_CALLBACKS.md
 0x00507F80,ReplayInf::record_frame,ReplayRecord,high,docs/REPLAY_FRAME_CALLBACKS.md
 0x004E6790,ReplayInf::playback_stopped,ReplayRecord,high,docs/REPLAY_FRAME_CALLBACKS.md
-0x00509EE0,th20::ReplayInputChunk::append_auxiliary,ReplayInputChunk,high,docs/REPLAY_FRAME_CALLBACKS.md
+0x00509EE0,th20::ReplayRecDataInf::append_auxiliary,ReplayInputChunk,high,docs/REPLAY_FRAME_CALLBACKS.md
 0x004E5F30,PauseInf::open_replay_result,PauseInf,high,docs/REPLAY_RESULT_TRANSITION.md
 0x004E60C0,PauseInf::build_replay_result_panel,PauseInf,high,docs/REPLAY_RESULT_TRANSITION.md
 0x004E60A0,th20::SoundInf::queue_pause_music,SoundInf,high,docs/REPLAY_RESULT_TRANSITION.md
 0x004E69D0,ReplayInf::mark_playback_stopped,ReplayRecord,high,docs/REPLAY_RESULT_TRANSITION.md
 0x004E6B30,th20::FrontInf::clear_replay_front_panels,FrontInf,high,docs/REPLAY_RESULT_TRANSITION.md
 0x004B8810,th20::FrontInf::clear_replay_front_handle,FrontInf,high,docs/REPLAY_RESULT_TRANSITION.md
-0x004B8B30,th20::Dialogue::clear_replay_dialogue_handles,Dialogue,high,docs/REPLAY_RESULT_TRANSITION.md
-0x004E6740,th20::Animation::sprite_texture_index,Animation,high,docs/REPLAY_RESULT_TRANSITION.md
+0x004B8B30,th20::MsgInf::clear_replay_dialogue_handles,Dialogue,high,docs/REPLAY_RESULT_TRANSITION.md
+0x004E6740,th20::SprtInf::sprite_texture_index,Animation,high,docs/REPLAY_RESULT_TRANSITION.md
 0x0050A430,PlayerInf::restore_replay_position,Player,high,docs/PLAYER_REPLAY_STATE.md
 0x0050A410,PlayerInf::restore_replay_focus,Player,high,docs/PLAYER_REPLAY_STATE.md
 0x0050A340,PlayerInf::reset_position_history,Player,high,docs/PLAYER_REPLAY_STATE.md
@@ -1749,7 +1749,7 @@ address,name,module,confidence,evidence
 0x0050A3C0,ReplayInf::clear_playback_stopped,ReplayRecord,high,docs/REPLAY_ACTIVATION.md
 0x00509FA0,ReplayInf::release_stage_chunks,ReplayRecord,high,docs/REPLAY_ACTIVATION.md
 0x00506F10,th20::DiagnosticAllocator::release_object<ReplayInputChunk>,DiagnosticAllocator,high,docs/REPLAY_ACTIVATION.md
-0x00507A80,th20::ReplayInputChunk::~ReplayInputChunk,ReplayInputChunk,high,docs/REPLAY_ACTIVATION.md
+0x00507A80,th20::ReplayRecDataInf::~ReplayInputChunk,ReplayInputChunk,high,docs/REPLAY_ACTIVATION.md
 0x004F9520,PlayerInf::initialize,Player,high,docs/PLAYER_RESOURCE_INITIALIZE.md
 0x004F9470,th20::PlayerFeedback::initialize,PlayerFeedback,high,docs/PLAYER_RESOURCE_INITIALIZE.md
 0x004FFE40,PlayerInf::select_context,Player,high,docs/PLAYER_RESOURCE_INITIALIZE.md
@@ -1767,7 +1767,7 @@ address,name,module,confidence,evidence
 0x0052E210,th20::scene_resources::initialize_trophies,scene_resources,high,docs/TROPHY_RESOURCE_INITIALIZE.md
 0x0052D5C0,th20::DiagnosticAllocator::allocate_array<th20::trophy_text::Message>,DiagnosticAllocator,high,docs/TROPHY_RESOURCE_INITIALIZE.md
 0x0052F100,th20::trophy_text::store_encoded,TrophyInfo,high,docs/TROPHY_RESOURCE_INITIALIZE.md
-0x00512AA0,th20::StoneEnemyController::draw_announcement,StoneEnemyController,high,docs/STONE_ENEMY_ANNOUNCEMENT.md
+0x00512AA0,th20::StoneEnemyCtrlInf::draw_announcement,StoneEnemyController,high,docs/STONE_ENEMY_ANNOUNCEMENT.md
 0x0052E730,th20::scene_resources::release_trophies,scene_resources,high,docs/TROPHY_RESOURCE_INITIALIZE.md
 0x004E4D50,PauseInf::draw,PauseInf,high,docs/PAUSE_RESULT_DRAW.md
 0x004E5020,PauseInf::draw_name_entry,PauseInf,high,docs/PAUSE_RESULT_DRAW.md
@@ -1781,7 +1781,7 @@ address,name,module,confidence,evidence
 0x004E6A70,th20::PlayerTable::set_stage_unclamped,PlayerTable,high,docs/PAUSE_RESULT_PREPARATION.md
 0x0050F2F0,th20::ProgressProfile::record_current_practice_score,ProgressProfile,high,docs/PAUSE_RESULT_PREPARATION.md
 0x004E64A0,th20::SoundInf::queue_resume_music,SoundInf,high,docs/PAUSE_RESULT_PREPARATION.md
-0x004B8880,th20::Dialogue::resume_animation,Dialogue,high,docs/PAUSE_RESULT_TRANSITIONS.md
+0x004B8880,th20::MsgInf::resume_animation,Dialogue,high,docs/PAUSE_RESULT_TRANSITIONS.md
 0x004E58F0,PauseInf::finish_pause,PauseInf,high,docs/PAUSE_RESULT_TRANSITIONS.md
 0x004E6710,th20::SoundInf::music_elapsed_seconds,SoundInf,high,docs/PAUSE_RESULT_TRANSITIONS.md
 0x004E5BD0,PauseInf::open_stage_result,PauseInf,high,docs/PAUSE_RESULT_TRANSITIONS.md
@@ -1802,7 +1802,7 @@ address,name,module,confidence,evidence
 0x004FB420,PlayerInf::enable,PlayerInf,high,docs/PLAYER_TASK_LIFETIME.md
 0x004F32B0,th20::DiagnosticAllocator::allocate_object<PlayerInf>,DiagnosticAllocator,high,docs/PLAYER_TASK_LIFETIME.md
 0x004FFFF0,th20::create_player,create_player,high,docs/PLAYER_TASK_LIFETIME.md
-0x00438F10,th20::Animation::crop_sprite,Animation,high,docs/ANIMATION_SPRITE_CROP.md
+0x00438F10,th20::SprtInf::crop_sprite,Animation,high,docs/ANIMATION_SPRITE_CROP.md
 0x00460180,EffectLineStoneInf::EffectLineStoneInf,EffectLineStoneInf,high,docs/EFFECT_LINE_STONE.md
 0x00460240,EffectLineStoneInf::update,EffectLineStoneInf,high,docs/EFFECT_LINE_STONE.md
 0x00460570,EffectLineStoneInf::draw,EffectLineStoneInf,high,docs/EFFECT_LINE_STONE.md
@@ -1880,7 +1880,7 @@ address,name,module,confidence,evidence
 0x0052F740,th20::TrophyQueue::take,TrophyQueue,high,docs/TROPHY_TASK.md
 0x0052F4A0,th20::TrophyQueue::count,TrophyQueue,high,docs/TROPHY_TASK.md
 0x0052F4C0,th20::TrophyQueue::count_forward,TrophyQueue,high,docs/TROPHY_TASK.md
-0x0052F840,th20::ProgressSaveManager::unlock_trophy,ProgressSaveManager,high,docs/TROPHY_TASK.md
+0x0052F840,th20::ScoreInf::unlock_trophy,ProgressSaveManager,high,docs/TROPHY_TASK.md
 0x0052F900,th20::show_ending_trophy,show_ending_trophy,high,docs/TROPHY_TASK.md
 0x0052D690,th20::DiagnosticAllocator::allocate_object<TrophyInf>,DiagnosticAllocator,high,docs/TROPHY_TASK.md
 0x0052F030,th20::trophy_update_callback,trophy_update_callback,high,docs/TROPHY_TASK.md
@@ -1890,13 +1890,13 @@ address,name,module,confidence,evidence
 0x004AA930,th20::enemy_controller_draw_callback,enemy_controller_draw_callback,high,docs/ENEMY_CONTROLLER_STARTUP.md
 0x004AA1B0,th20::enemy_controller_update_callback,enemy_controller_update_callback,high,docs/ENEMY_CONTROLLER_STARTUP.md
 0x004ABA70,th20::create_enemy_controller,create_enemy_controller,high,docs/ENEMY_CONTROLLER_STARTUP.md
-0x004A2870,th20::DiagnosticAllocator::allocate_object<th20::EclFileLoader>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_STARTUP.md
+0x004A2870,th20::DiagnosticAllocator::allocate_object<th20::EclResourceInf>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_STARTUP.md
 0x004A7040,EnemyCtrlInf::reset_for_stage,EnemyController,high,docs/ENEMY_CONTROLLER_STARTUP.md
 0x004A3920,EnemyCtrlInf::~EnemyCtrlInf,EnemyCtrlInf,high,docs/ENEMY_CONTROLLER_LIFETIME.md
-0x004A2790,th20::DiagnosticAllocator::release_object<th20::EclLoader>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_LIFETIME.md
+0x004A2790,th20::DiagnosticAllocator::release_object<th20::SptResourceInf>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_LIFETIME.md
 0x004A28C0,th20::DiagnosticAllocator::allocate_object<EnemyCtrlInf>,DiagnosticAllocator,high,docs/ENEMY_CONTROLLER_LIFETIME.md
-0x00504E90,th20::PlayerShot::initialize,PlayerShot,high,docs/PLAYER_SHOT_INITIALIZATION_SOURCE.md
-0x004A5BE0,th20::EclFileLoader::include_resources,EclFileLoader,high,docs/ECL_INCLUDE_RESOURCES.md
+0x00504E90,th20::ShotInf::initialize,PlayerShot,high,docs/PLAYER_SHOT_INITIALIZATION_SOURCE.md
+0x004A5BE0,th20::EclResourceInf::include_resources,EclFileLoader,high,docs/ECL_INCLUDE_RESOURCES.md
 0x004AAEB0,th20::AnimationRendererStorage::find_file,AnimationRendererStorage,high,docs/ECL_INCLUDE_RESOURCES.md
 0x004AB880,EnemyCtrlInf::set_animation_file,EnemyCtrlInf,high,docs/ECL_INCLUDE_RESOURCES.md
 0x004672E0,EffectStoneGaugeLineInf::EffectStoneGaugeLineInf,EffectStoneGaugeLineInf,high,docs/EFFECT_STONE_GAUGE_LINE.md
@@ -1968,7 +1968,7 @@ address,name,module,confidence,evidence
 0x005305C0,th20::PlayerOption::set_orbit_angle,PlayerOption,high,docs/STONE_BLUE_OPTION_MOTION.md
 0x00530010,th20::PlayerOption::update_blue_reimu_motion,PlayerOption,high,docs/STONE_BLUE_OPTION_MOTION.md
 0x00530E80,th20::PlayerOption::update_blue_marisa_motion,PlayerOption,high,docs/STONE_BLUE_OPTION_MOTION.md
-0x005305A0,th20::WeaponStoneInfo::set_field_78,WeaponStoneInfo,high,docs/STONE_BLUE_FIRST_PHASE.md
+0x005305A0,th20::WeaponStoneInf::set_field_78,WeaponStoneInfo,high,docs/STONE_BLUE_FIRST_PHASE.md
 0x00530350,th20::PlayerShotController::emitted_shot_this_frame,PlayerShotController,high,docs/STONE_BLUE_FIRST_PHASE.md
 0x0052FB40,StoneBlueReimuInf::StoneBlueReimuInf,StoneBlueReimuInf,high,docs/STONE_BLUE_FIRST_PHASE.md
 0x00530D40,StoneBlueMarisaInf::StoneBlueMarisaInf,StoneBlueMarisaInf,high,docs/STONE_BLUE_FIRST_PHASE.md
@@ -2060,7 +2060,7 @@ address,name,module,confidence,evidence
 0x0049CC90,th20::DiagnosticAllocator::allocate_object<EffectInf>,DiagnosticAllocator,high,docs/EFFECT_TASK_STARTUP.md
 0x0050A6B0,ReplayInf::begin_stage,ReplayInf,high,docs/REPLAY_BEGIN_STAGE.md
 0x004F86F0,PlayerInf::apply_player_hit,PlayerInf,high,docs/PLAYER_HIT_ENTRY.md
-0x004FFEC0,th20::WeaponStoneInfo::set_phase,WeaponStoneInfo,high,docs/PLAYER_HIT_ENTRY.md
+0x004FFEC0,th20::WeaponStoneInf::set_phase,WeaponStoneInfo,high,docs/PLAYER_HIT_ENTRY.md
 0x004FFD00,PlayerInf::set_field_2204,PlayerInf,high,docs/PLAYER_HIT_ENTRY.md
 0x004D94E0,th20::Graphics::fail_load,Graphics,high,docs/GRAPHICS_LOAD_TRANSITIONS.md
 0x004D95B0,th20::Graphics::finish_load,Graphics,high,docs/GRAPHICS_LOAD_TRANSITIONS.md
@@ -2078,8 +2078,8 @@ address,name,module,confidence,evidence
 0x0046CE00,th20::AsciiInf::render_number(float),AsciiInf,high,docs/FPS_TASK_LIFETIME.md
 0x004BDCB0,FPSInf::set_expected_frame_total,FPSInf,high,docs/FPS_TASK_LIFETIME.md
 0x004BE200,FPSInf::set_presented_frame_total,FPSInf,high,docs/FPS_TASK_LIFETIME.md
-0x00486D20,th20::Card::~Card,Card,high,docs/CARD_DESTRUCTION.md
-0x00513F70,th20::StoneEnemyController::dominant_stone_class,StoneEnemyController,high,docs/STONE_ENEMY_DOMINANT_CLASS.md
+0x00486D20,th20::CardInf::~Card,Card,high,docs/CARD_DESTRUCTION.md
+0x00513F70,th20::StoneEnemyCtrlInf::dominant_stone_class,StoneEnemyController,high,docs/STONE_ENEMY_DOMINANT_CLASS.md
 0x0046B6E0,th20::AsciiInf::update_text_queue,AsciiInf,high,docs/ASCII_FRAME_UPDATE_EXACT.md
 0x00538AF0,Pbg::File::read_buffer,PbgFile,high,docs/PBG_FILE_READ_BUFFER.md
 0x005405B0,th20::ScriptStack::enter_frame,ScriptStack,high,docs/SCRIPT_STACK_ENTER_FRAME.md
@@ -2118,9 +2118,9 @@ address,name,module,confidence,evidence
 0x00539CF0,th20::ArchiveEntry::~ArchiveEntry,Archive,high,docs/ARCHIVE_CATALOG_LIFETIME.md
 0x00539D60,th20::ArchiveOwner::~ArchiveOwner,Archive,high,docs/ARCHIVE_CATALOG_LIFETIME.md
 0x00539CD0,std::destroy_at<Pbg::File>,Archive,high,docs/ARCHIVE_CATALOG_LIFETIME.md
-0x004B0720,th20::Dialogue::execute_frame,Dialogue,high,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
+0x004B0720,th20::MsgInf::execute_frame,Dialogue,high,docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md
 0x004BD730,th20::delay_before_loading,GameController,high,docs/GAME_LOADING_LEAVES.md
-0x004BD9B0,th20::GameController::set_flag_23,GameController,high,docs/GAME_LOADING_LEAVES.md
+0x004BD9B0,th20::GameInf::set_flag_23,GameController,high,docs/GAME_LOADING_LEAVES.md
 0x004A2910,th20::DiagnosticAllocator::allocate_object<EnemyInf>,DiagnosticAllocator,high,docs/ENEMY_INF_ALLOCATION.md
 0x0050A820,th20::PlayerTable::set_practice_spell,Session,high,docs/SESSION_PRACTICE_SPELL.md
 0x0050A7F0,th20::Session::set_practice_spell,Session,high,docs/SESSION_PRACTICE_SPELL.md
@@ -2129,8 +2129,8 @@ address,name,module,confidence,evidence
 0x004B6560,th20::scene_resources::release_hud,FrontInf,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md
 0x0040A9C0,th20::front_resource_worker::dynamic_initializer,FrontInf,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md
 0x0056B3E0,th20::front_resource_worker::dynamic_atexit,FrontInf,high,docs/FRONT_HUD_RESOURCE_LIFETIME.md
-0x00449790,th20::Animation::scalar_deleting_destructor,Animation,high,docs/ANIMATION_SCALAR_RELEASE.md
-0x00447860,std::destroy_at<th20::Animation>,Animation,high,docs/ANIMATION_SCALAR_RELEASE.md
+0x00449790,th20::SprtInf::scalar_deleting_destructor,Animation,high,docs/ANIMATION_SCALAR_RELEASE.md
+0x00447860,std::destroy_at<th20::SprtInf>,Animation,high,docs/ANIMATION_SCALAR_RELEASE.md
 0x00447410,th20::DiagnosticAllocator::release_object<Animation>,Animation,high,docs/ANIMATION_SCALAR_RELEASE.md
 0x004FFD20,PlayerInf::enter_special_state,Player,high,docs/PLAYER_SPECIAL_STATE_BRIDGES.md
 0x004FF6B0,PlayerInf::shot_controller,Player,high,docs/PLAYER_SPECIAL_STATE_BRIDGES.md
@@ -2190,7 +2190,7 @@ address,name,module,confidence,evidence
 0x004ABB20,std::chrono::duration_cast<seconds>(system_clock::duration),ChronoRuntime,high,docs/ORIGIN_SYSTEM_CLOCK_PIPELINE_REVIEW.md
 0x00421970,th20::InputDevice::button_state,Input,high,docs/ORIGIN_FINAL_GAME_FOLDED_ROLES_REVIEW.md
 0x004A0DA0,StoneEnemyInf::enemy_handle_ref,StoneEnemy,high,docs/ORIGIN_FINAL_GAME_FOLDED_ROLES_REVIEW.md
-0x0040E5E0,th20::Animation::update_layer,Animation,high,docs/ORIGIN_FINAL_GAME_FOLDED_ROLES_REVIEW.md
+0x0040E5E0,th20::SprtInf::update_layer,Animation,high,docs/ORIGIN_FINAL_GAME_FOLDED_ROLES_REVIEW.md
 0x0040B120,DebugAllocator<EtamaArgInfControlBlock>::DebugAllocator,DebugAllocator,high,docs/ORIGIN_FINAL_SHARED_LIFETIME_ROLES_REVIEW.md
 0x0053B4A0,th20::EclScriptInterpolation::EclScriptInterpolation,EclRuntime,high,docs/ECL_INTERPOLATION_FRAME_DEFAULT_EXACT.md
 0x0052C190,"std::array<ReplayInf*,100>::_Unchecked_end",StlArray,high,docs/TITLE_REPLAY_ARRAY_ORIGIN_CORRECTION.md

@@ -16,11 +16,11 @@ int EnemyState::tick() {
     update_mesh();
     if (!flags.fields_04.viewport_relative) {
         for (auto& link : animations) {
-            Animation* animation = link.handle.resolve();
+            SprtInf* animation = link.handle.resolve();
             if (animation) {
-                Vector3 position = link.offset + motion_110.position_ref();
+                FVector position = link.offset + motion_110.position_ref();
                 if (link.parent >= 0) {
-                    Animation* parent = animations[link.parent].handle.resolve();
+                    SprtInf* parent = animations[link.parent].handle.resolve();
                     if (parent) position += parent->position_ref();
                 }
                 animation->set_position(position);

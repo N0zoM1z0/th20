@@ -15,4 +15,4 @@ char* ReplayInf::version_text() {
 }
 
 th20::ReplayInfo* ReplayInf::info() const { return summary; }
-th20::ReplayStageState* ReplayInf::stage(std::int32_t index) { return stages[index].state; }
+th20::ReplayStageDataHeaderInf* ReplayInf::stage(std::int32_t index) { return stages[index].state; }

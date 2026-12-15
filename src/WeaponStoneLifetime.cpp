@@ -7,7 +7,7 @@
 #include "EclDiagnostic.hpp"
 
 namespace th20 {
-WeaponStoneInfo::~WeaponStoneInfo() {
+WeaponStoneInf::~WeaponStoneInf() {
     process_allocator->release_object(weapon_28);
     weapon_28=nullptr;
     process_allocator->release_object(weapon_2c);

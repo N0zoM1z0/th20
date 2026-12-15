@@ -7,7 +7,7 @@ namespace th20 {
 extern GameRandom script_random;
 extern const float native_pi;
 void shot_hit_notification(std::int32_t);
-std::int32_t PlayerShot::hit_effect(const Vector3&,const Vector2*,float,float) {
+std::int32_t ShotInf::hit_effect(const FVector&,const Vector2*,float,float) {
     auto* effects=context->effect_info();
     auto* file=effects->animation_file(0);
     float spread;

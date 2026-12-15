@@ -70,7 +70,7 @@ int EnemyState::update_damage() {
         entity->terminate_async();
         entity->reset();
         entity->select(timeout_script);
-        if (entity->EclManager::tick(timer_a8.step())) return -1;
+        if (entity->SptInf::tick(timer_a8.step())) return -1;
     }
     int secondary_damage = 0;
     flags.word_04 &= ~0x20u;
@@ -134,7 +134,7 @@ int EnemyState::update_damage() {
                 entity->terminate_async();
                 entity->reset();
                 entity->select(life_script);
-                if (entity->EclManager::tick(timer_a8.step())) return -1;
+                if (entity->SptInf::tick(timer_a8.step())) return -1;
             }
             if (!flags.fields_00.bit_7 && !health.positive()) {
                 if (secondary_damage) pattern.on_secondary_damage();
@@ -154,8 +154,8 @@ int EnemyState::update_damage() {
             if (!flags.fields_00.bit_12) {
                 collision = context->player()->collision_circle(motion_110.position_ref(), bounds_64.x / native_two, 0);
             } else {
-                Vector3 center;
-                Animation* base = animations[0].handle.resolve();
+                FVector center;
+                SprtInf* base = animations[0].handle.resolve();
                 center.x = 0.0f;
                 center.y = 0.0f;
                 center.z = 0.0f;
@@ -167,7 +167,7 @@ int EnemyState::update_damage() {
                 context->player()->record_bullet_graze(context->player()->position_ref(), 0);
         }
     }
-    Animation* animation = animations[0].handle.resolve();
+    SprtInf* animation = animations[0].handle.resolve();
     if (animation) {
         if (field_25c == 0) {
             if (flags.fields_04.bit_15) {

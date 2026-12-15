@@ -5,7 +5,7 @@
 
 namespace th20 {
 
-std::int32_t WeaponStoneInfo::retire_for_transition() {
+std::int32_t WeaponStoneInf::retire_for_transition() {
     static_cast<NativeFileClearPoolView*>(current_animation_pool)
         ->retire_file_animations(23, 0);
     phase = 0;

@@ -6,9 +6,9 @@
 #include "AnimationRuntimeOwner.hpp"
 #include "Vector3.hpp"
 namespace th20 {
-std::int32_t NativeRibbonSoloGroup::draw() {
+std::int32_t EffectFanSparkInf::draw() {
     reinterpret_cast<AnimationQuadSubmitOwner*>(current_animation_pool)->bind_native_texture_state(animation);
-    Vector3 position;
+    FVector position;
     animation->position(position);
     {
         auto* const segment_array = &segments_08;

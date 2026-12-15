@@ -38,7 +38,7 @@ StoneMenuInf* create_stone_menu(std::int32_t view) {
     return menu;
 failed:
     if (menu) {
-        process_allocator->release_object(static_cast<TaskInfo*>(menu));
+        process_allocator->release_object(static_cast<TaskInf*>(menu));
         menu = nullptr;
     }
     return nullptr;
@@ -46,7 +46,7 @@ failed:
 
 void release_stone_menu(int) {
     if (process_stone_menu) {
-        process_allocator->release_object(static_cast<TaskInfo*>(process_stone_menu));
+        process_allocator->release_object(static_cast<TaskInf*>(process_stone_menu));
         process_stone_menu = nullptr;
     }
 }

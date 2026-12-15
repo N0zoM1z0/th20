@@ -16,15 +16,15 @@ extern std::int32_t native_starting_mode_5afcfc;
 std::int32_t starting_new_game();
 
 // Borrow the native receivers for methods used only by this reader.
-struct EnemyMarkedCountView : EnemyController {
+struct EnemyMarkedCountView : EnemyCtrlInf {
     std::int32_t marked_enemy_count();
 };
 
-struct EnemyAnimationScriptView : Animation {
+struct EnemyAnimationScriptView : SprtInf {
     std::int32_t script_index() const;
 };
-static_assert(sizeof(EnemyMarkedCountView) == sizeof(EnemyController));
-static_assert(sizeof(EnemyAnimationScriptView) == sizeof(Animation));
+static_assert(sizeof(EnemyMarkedCountView) == sizeof(EnemyCtrlInf));
+static_assert(sizeof(EnemyAnimationScriptView) == sizeof(SprtInf));
 
 std::int32_t EnemyAnimationScriptView::script_index() const {
     return static_cast<std::int16_t>(base.field_440);

@@ -17,7 +17,7 @@
 namespace th20 {
 void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
 
-void Dialogue::resume_animation() {
+void MsgInf::resume_animation() {
     for (std::int32_t i = 0; i < 4; ++i) {
         portraits[i].set_flag0_recursively();
         portrait_overlays[i].set_flag0_recursively();

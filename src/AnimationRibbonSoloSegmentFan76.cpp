@@ -7,7 +7,7 @@
 #include "Vector2.hpp"
 #include <cstdint>
 namespace th20 {
-void NativeRibbonSegment::draw_45dae0(const Vector3* position) {
+void NativeRibbonSegment::draw_45dae0(const FVector* position) {
     auto* const color_array = &color_cells_1e0;
     const std::uint32_t* const colors = &(*color_array)[0].value;
     const Vector2* const points = perimeter_00._Unchecked_begin();

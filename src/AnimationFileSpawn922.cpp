@@ -1,4 +1,4 @@
-// CORE/RECON-958: complete original 922B AnimationFile spawn Boss.
+// CORE/RECON-958: complete original 922B SprtGroupInf spawn Boss.
 // The original EH RAII, return-object ABI, mode-bit writes and unreachable
 // source-level zero-position branch are all intentionally retained.
 // Renderer/stem helper receiver names remain provisional physical ABIs;
@@ -15,12 +15,12 @@
 namespace th20 {
 extern const float native_screen_rect_inner_width_384_56cda4;
 extern const char native_spawn_bad_name_hint[];
-AnimationHandle AnimationFile::spawn(const char* expected_stem,std::int32_t script,
-    const Vector3* position,float rotation,std::int32_t layer,
-    std::uint32_t flags,Animation** output) {
+AnimationHandle SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
+    const FVector* position,float rotation,std::int32_t layer,
+    std::uint32_t flags,SprtInf** output) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));
     ++field_68;
-    Animation* anim=current_animation_pool->allocate_animation();
+    SprtInf* anim=current_animation_pool->allocate_animation();
     if (output) *output=anim;
     if (expected_stem && !native_spawn_stem_equals_446de0(&stem,expected_stem))
         ecl_diagnostic_hint(native_spawn_bad_name_hint);
@@ -49,14 +49,14 @@ AnimationHandle AnimationFile::spawn(const char* expected_stem,std::int32_t scri
             if (position) anim->vector_5bc=*position;
         }
     } else {
-        anim->vector_5bc=Vector3(0.0f,0.0f,0.0f);
+        anim->vector_5bc=FVector(0.0f,0.0f,0.0f);
         if (position) anim->base.vector_2c=*position;
     }
     anim->base.vector_38.z=rotation;
     if ((flags&4u)!=0) anim->base.flags.word_04 |= 0x40000u;
     else anim->base.flags.word_04 &= ~0x40000u;
     anim->update();
-    Vector3 world;
+    FVector world;
     anim->position(world);
     AnimationHandle result;
     anim->field_574=flags;

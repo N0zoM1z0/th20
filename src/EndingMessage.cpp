@@ -49,8 +49,8 @@ const char* stage_background_path(const char* name);
 namespace {
 template<bool Ruby>
 struct EndingTextReady {
-    Animation* animation;
-    explicit EndingTextReady(Animation* const& target) : animation(target) {}
+    SprtInf* animation;
+    explicit EndingTextReady(SprtInf* const& target) : animation(target) {}
     void operator()() const {
         reinterpret_cast<NativeHudAnimationView*>(animation)->start_stage_4888e0();
     }
@@ -58,17 +58,17 @@ struct EndingTextReady {
 struct EndingText {
     EndingMsgInf* owner;
     std::pmr::string text;
-    Animation* animation;
-    EndingText(EndingMsgInf* owner, const std::pmr::string& text, Animation* animation);
+    SprtInf* animation;
+    EndingText(EndingMsgInf* owner, const std::pmr::string& text, SprtInf* animation);
     void operator()() const;
 };
 struct EndingRubyText {
     EndingMsgInf* owner;
     std::pmr::string text;
     int horizontal, spacing;
-    Animation* animation;
+    SprtInf* animation;
     EndingRubyText(EndingMsgInf* owner, const std::pmr::string& text,
-                   const int& horizontal, const int& spacing, Animation* animation);
+                   const int& horizontal, const int& spacing, SprtInf* animation);
     void operator()() const;
 };
 }
@@ -276,17 +276,17 @@ int EndingMsgInf::tick() {
     return 0;
 }
 
-EndingText::EndingText(EndingMsgInf* m, const std::pmr::string& line, Animation* draw)
+EndingText::EndingText(EndingMsgInf* m, const std::pmr::string& line, SprtInf* draw)
     : owner(m), text(line), animation(draw) {}
 EndingRubyText::EndingRubyText(EndingMsgInf* m, const std::pmr::string& line,
-                               const int& x, const int& width, Animation* draw)
+                               const int& x, const int& width, SprtInf* draw)
     : owner(m), text(line), horizontal(x), spacing(width), animation(draw) {}
 void EndingRubyText::operator()() const {
     const char* contents = text.c_str();
     const int align = spacing;
     const int x = horizontal;
     const auto style = owner->text_color;
-    Animation* const target = animation;
+    SprtInf* const target = animation;
     reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
         target, style, 0x20ffffffu, 18, x, align, 0,
         std::function<void()>(EndingTextReady<true>(animation)), contents);
@@ -295,7 +295,7 @@ void EndingText::operator()() const {
     const char* contents = text.c_str();
     const auto color = owner->text_color;
     const auto style = owner->text_style;
-    Animation* const target = animation;
+    SprtInf* const target = animation;
     reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
         target, style, color, 4, 0, 0, 0,
         std::function<void()>(EndingTextReady<false>(animation)), contents);

@@ -7,7 +7,7 @@
 namespace th20 {
 
 
-void WeaponStoneInfo::process_item_drop(std::int32_t amount) {
+void WeaponStoneInf::process_item_drop(std::int32_t amount) {
     if (current_front->has_dialogue()!=0)
         return;
     if (phase!=0)

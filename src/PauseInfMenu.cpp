@@ -29,7 +29,7 @@ namespace th20 {
 extern InputButtonState* process_input_views[4];
 extern const char* name_entry_characters;
 void release_scene_task_4217c0(void* task);
-TaskInfo* front_task();
+TaskInf* front_task();
 
 #define PAUSE_INPUT(query, mask) \
     (!(((0 & 1) == 1) || !process_input_views[0]) ? process_input_views[0]->query(mask) : 0)
@@ -512,10 +512,10 @@ void PauseInf::update_menu() {
         if (substate_timer.equals(20)) {
             { menu_animation.clear_flag0_recursively(); }
             // The SDK type keeps the position in the native stack buffer region.
-            static_assert(sizeof(D3DXVECTOR3) == sizeof(Vector3));
-            static_assert(alignof(D3DXVECTOR3) == alignof(Vector3));
+            static_assert(sizeof(D3DXVECTOR3) == sizeof(FVector));
+            static_assert(alignof(D3DXVECTOR3) == alignof(FVector));
             D3DXVECTOR3 position(52.0f, 76.0f, 0.0f);
-            create_option_task(reinterpret_cast<const Vector3*>(&position));
+            create_option_task(reinterpret_cast<const FVector*>(&position));
             current_option->set_field_9c(1);
         }
         if (substate_timer.greater_than(20) && !current_option) {

@@ -9,7 +9,7 @@ std::int32_t keyconfig_update_callback(void* task) {
 std::int32_t keyconfig_draw_callback(void* task) {
     return static_cast<KeyConfigTaskInf*>(task)->draw();
 }
-std::int32_t KeyConfigTaskInf::initialize(const Vector3* origin) {
+std::int32_t KeyConfigTaskInf::initialize(const FVector* origin) {
     update_node = register_update(10,keyconfig_update_callback,this);
     draw_node = register_draw(94,keyconfig_draw_callback,this);
     enable();

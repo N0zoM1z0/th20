@@ -41,7 +41,7 @@ template<class T, std::size_t Count>
 T** NativePointerArray<T,Count>::slot(std::int32_t index) {
     return reinterpret_cast<T**>(reinterpret_cast<unsigned char*>(this) + index * sizeof(T*));
 }
-using FrontProgressArray = NativePointerArray<Animation, 7>;
+using FrontProgressArray = NativePointerArray<SprtInf, 7>;
 #if defined(_M_IX86)
 static_assert(sizeof(FrontProgressArray) == 0x1c);
 static_assert(offsetof(FrontProgressArray, remaining) == 4);
@@ -57,18 +57,18 @@ struct FrontFlags {
     FrontFlags() noexcept;
 };
 
-class AnimationFile;
-class Dialogue;
+class SprtGroupInf;
+class MsgInf;
 
 // Complete native FrontInf storage. Resource startup and destruction remain
 // separate protocols; construction retains the as-yet-unloaded front_file.
-class FrontInf : public TaskInfo {
+class FrontInf : public TaskInf {
 public:
     std::array<AnimationHandle, 7> handles_10, handles_2c;
     std::array<AnimationHandle, 2> handles_48;
-    NativePointerArray<Animation, 7> progress_handles_50;
-    NativePointerArray<Animation, 7> progress_handles_6c;
-    NativePointerArray<Animation, 2> animations_88;
+    NativePointerArray<SprtInf, 7> progress_handles_50;
+    NativePointerArray<SprtInf, 7> progress_handles_6c;
+    NativePointerArray<SprtInf, 2> animations_88;
     AnimationHandle handle_90;
     std::array<AnimationHandle, 10> handles_94;
     std::array<AnimationHandle, 3> handles_bc;
@@ -81,20 +81,20 @@ public:
     std::int32_t field_128, field_12c, field_130, field_134, field_138;
     AnimationHandle handle_13c;
     Timer timer_140;
-    FunctionChainNode* field_150;
+    funcChainInf* field_150;
     std::uint64_t field_158, field_160, field_168;
-    AnimationFile* message_file;
+    SprtGroupInf* message_file;
     float field_174, field_178;
     std::int32_t field_17c, field_180;
     HudGauge gauges_184[4];
     FrontFlags front_flags;
     Timer timer_1a8;
     std::int32_t field_1b8;
-    Dialogue* dialogue;
+    MsgInf* dialogue;
     std::uint8_t* message_bytes;
     std::int32_t field_1c4, field_1c8, field_1cc;
     FrontBossPanel boss_panels[3];
-    AnimationFile* front_file;
+    SprtGroupInf* front_file;
     std::int32_t field_2d0;
 
     FrontInf();
@@ -105,8 +105,8 @@ public:
     void snapshot_score();
     void resume_animation();
     void reset_transition();
-    AnimationFile* front_animation_file();
-    AnimationFile* message_animation_file();
+    SprtGroupInf* front_animation_file();
+    SprtGroupInf* message_animation_file();
     void ensure_boss_profile_marker();
     void spawn_dialogue_marker();
     void report_spell_result_4b90e0(std::int32_t mode, std::int32_t capture_bonus);
@@ -129,7 +129,7 @@ public:
     void clear_replay_front_handle();
     void clear_replay_front_panels();
     void mark_stage_finished();
-    Dialogue* dialogue_value();
+    MsgInf* dialogue_value();
     void set_field_180(std::int32_t value);
     void set_boss_gauge(std::int32_t boss, std::int32_t marker, float fraction,
                         std::int32_t value);

@@ -51,7 +51,7 @@ using IntegerTripleInterpolation = Interpolation<IntegerTriple>;
 using AngleInterpolation = Interpolation<Angle>;
 using FogInterpolation = Interpolation<FogValue>;
 using Vector2Interpolation = Interpolation<Vector2>;
-using VectorInterpolation = Interpolation<Vector3>;
+using VectorInterpolation = Interpolation<FVector>;
 static_assert(sizeof(ByteInterpolation) == 32);
 static_assert(offsetof(ByteInterpolation, timer) == 8);
 static_assert(sizeof(FloatInterpolation) == 44);
@@ -80,6 +80,6 @@ extern template struct Interpolation<IntegerTriple>;
 extern template struct Interpolation<Angle>;
 extern template struct Interpolation<FogValue>;
 extern template struct Interpolation<Vector2>;
-extern template struct Interpolation<Vector3>;
+extern template struct Interpolation<FVector>;
 
 } // namespace th20

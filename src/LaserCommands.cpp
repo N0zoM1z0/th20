@@ -1,4 +1,4 @@
-// Laser extended-command steppers. They follow the same timer-gated pattern
+// LaserDataInf extended-command steppers. They follow the same timer-gated pattern
 // as the Bullet commands: command 1 and 10 accelerate the velocity vector,
 // command 2 turns and accelerates, command 3 performs counted turns.
 #include "Angle.hpp"
@@ -20,17 +20,17 @@ ExtendedCommand& LaserExtendedCommands::at(std::int32_t index) {
     return slots[index];
 }
 
-std::int32_t Laser::advance_command1() { return 0; }
-std::int32_t Laser::advance_command10() { return 0; }
-std::int32_t Laser::advance_command2() { return 0; }
-std::int32_t Laser::advance_command3() { return 0; }
-std::int32_t Laser::slot_50() { return 0; }
-std::int32_t Laser::slot_64() { return 0; }
-std::int32_t Laser::slot_68() { return 0; }
-std::int32_t Laser::slot_6c() { return 0; }
-std::int32_t Laser::slot_70() { return 0; }
-std::int32_t Laser::slot_74() { return 0; }
-Laser* Laser::clone() { return nullptr; }
+std::int32_t LaserDataInf::advance_command1() { return 0; }
+std::int32_t LaserDataInf::advance_command10() { return 0; }
+std::int32_t LaserDataInf::advance_command2() { return 0; }
+std::int32_t LaserDataInf::advance_command3() { return 0; }
+std::int32_t LaserDataInf::slot_50() { return 0; }
+std::int32_t LaserDataInf::slot_64() { return 0; }
+std::int32_t LaserDataInf::slot_68() { return 0; }
+std::int32_t LaserDataInf::slot_6c() { return 0; }
+std::int32_t LaserDataInf::slot_70() { return 0; }
+std::int32_t LaserDataInf::slot_74() { return 0; }
+LaserDataInf* LaserDataInf::clone() { return nullptr; }
 
 std::int32_t LaserLineInf::advance_command1() {
     if (commands.at(1).timer.at_least(commands.at(1).word_30)) {
@@ -168,7 +168,7 @@ std::int32_t LaserCurveInf::slot_78() {
         float relative_direction = context->player()->direction_to(position);
         float offset = commands.at(7).scalar_14;
         float target_direction = add_angles(offset, relative_direction);
-        Vector3 target_velocity;
+        FVector target_velocity;
         polar(target_velocity, target_direction, commands.at(7).scalar_10);
         velocity += (target_velocity - velocity) * commands.at(7).vector_24.x;
         velocity.z = 0.0f;

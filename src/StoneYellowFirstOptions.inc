@@ -1,6 +1,6 @@
 void YELLOW_FIRST_OWNER::update_options(int count) {
     for (int index = 0; index < count; ++index) {
-        const Vector3 position = player(0)->option(index)->previous_position_ref();
+        const FVector position = player(0)->option(index)->previous_position_ref();
         if (YELLOW_FIRST_ANIMATIONS[index] == 0) {
             EffectParameters parameters;
             parameters.vector_00 = player(0)->position_ref();

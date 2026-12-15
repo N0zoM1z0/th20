@@ -7,7 +7,7 @@
 #include <d3d9.h>
 namespace th20 {
 std::int32_t NativeRendererTextureOwner::create_render_target_44c150(
-    TextureRecord* record, std::int32_t width, std::int32_t height) {
+    SprtGroupTexInf* record, std::int32_t width, std::int32_t height) {
     record->flags.bits = (record->flags.bits & ~3u) | 1u;
     auto* device = process_graphics.get_device();
     if (device->CreateTexture(width, height, 1, D3DUSAGE_RENDERTARGET,

@@ -8,10 +8,10 @@ namespace th20 {
 // World-space diffuse vertices preserve their color lane while the corner
 // resource initializes the position and UV fields.
 SpriteWorldTexturedVertex native_resource_quad_vertices[4] = {
-    {Vector3::zero(), 0xffffffffu, 0.0f, 0.0f},
-    {Vector3::zero(), 0xffffffffu, 0.0f, 0.0f},
-    {Vector3::zero(), 0xffffffffu, 0.0f, 0.0f},
-    {Vector3::zero(), 0xffffffffu, 0.0f, 0.0f},
+    {FVector::zero(), 0xffffffffu, 0.0f, 0.0f},
+    {FVector::zero(), 0xffffffffu, 0.0f, 0.0f},
+    {FVector::zero(), 0xffffffffu, 0.0f, 0.0f},
+    {FVector::zero(), 0xffffffffu, 0.0f, 0.0f},
 };
 
 void AnimationRendererStorage::load_resources_44d020() {

@@ -25,7 +25,7 @@ void AnimationPoolOwner::flush_draws() {
                 reinterpret_cast<std::uint8_t*>(this) + 0x6000E70) * 2),
             (stream = *reinterpret_cast<void**>(
                 reinterpret_cast<std::uint8_t*>(this) + 0x7C00E78)),
-            sizeof(SpriteTexturedVertex));
+            sizeof(sprtVERTEXC));
         *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(this) + 0x7C00E78) =
             *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(this) + 0x7C00E74);
         *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this) + 0x6000E70) = 0;

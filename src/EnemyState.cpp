@@ -62,7 +62,7 @@ int EnemyState::initialize() {
 }
 
 void EnemyState::combine_movements() {
-    Vector3 total;
+    FVector total;
     for (auto& movement : movements) total += movement.motion.position_ref();
     total -= motion_110.position_ref();
     auto& combined = motion_110;

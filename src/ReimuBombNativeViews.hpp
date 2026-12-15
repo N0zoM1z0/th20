@@ -13,7 +13,7 @@ struct ReimuDamageRegionView {
     std::int32_t accumulated_damage() const;
 };
 struct ReimuDamageHandleView : DamageHandle {
-    void set_position(const Vector3& position);
+    void set_position(const FVector& position);
 };
 
 } // namespace th20

@@ -9,7 +9,7 @@
 namespace th20 {
 extern const char native_front_resource_error_56f610[];
 
-void Context::set_effect_info(EffectInfo* value) { object_20 = value; }
+void Context::set_effect_info(EffectInf* value) { object_20 = value; }
 
 } // namespace th20
 
@@ -50,10 +50,10 @@ std::int32_t EffectInf::draw() { return 1; }
 namespace th20 {
 
 std::int32_t __cdecl effect_update_callback(void* owner) {
-    return static_cast<EffectInfo*>(owner)->process_queued_effects();
+    return static_cast<EffectInf*>(owner)->process_queued_effects();
 }
 std::int32_t __cdecl effect_draw_callback(void* owner) {
-    return static_cast<EffectInfo*>(owner)->draw();
+    return static_cast<EffectInf*>(owner)->draw();
 }
 
 } // namespace th20
@@ -86,15 +86,15 @@ void EffectInf::wait_until_ready() {
 namespace th20 {
 
 namespace scene_resources {
-EffectInfo* create_effects(int view) {
-    auto* task = process_allocator->allocate_object<EffectInfo>(
+EffectInf* create_effects(int view) {
+    auto* task = process_allocator->allocate_object<EffectInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\effect.cpp:213 EffectInf");
     if (!task) return nullptr;
     if (task->initialize(view) != 0) goto failed;
     return task;
 failed:
     if (task) {
-        process_allocator->release_object(static_cast<TaskInfo*>(task));
+        process_allocator->release_object(static_cast<TaskInf*>(task));
         task = nullptr;
     }
     return nullptr;

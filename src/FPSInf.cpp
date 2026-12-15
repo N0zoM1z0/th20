@@ -11,7 +11,7 @@ namespace th20 {
 FPSInf* native_frame_device_5c4a00;
 bool PlayerTable::display_fps() const { return false; }
 
-void AsciiInf::render_number(const Vector3& position, float value, std::string_view suffix, int precision) {
+void AsciiInf::render_number(const FVector& position, float value, std::string_view suffix, int precision) {
     char* buffer = next_text_buffer();
     auto result = std::to_chars(&buffer[0], &buffer[255], value, std::chars_format::fixed, precision);
     suffix.copy(result.ptr, suffix.size());
@@ -31,7 +31,7 @@ FPSInf* create_fps_task() {
     return task;
 failed:
     if (task) {
-        process_allocator->release_object(static_cast<TaskInfo*>(task));
+        process_allocator->release_object(static_cast<TaskInf*>(task));
         task = nullptr;
     }
     return nullptr;
@@ -70,7 +70,7 @@ std::int32_t FPSInf::draw() {
         const float fps = estimated_fps_value;
         if (current_ascii) {
             current_ascii->set_color(fps < 30.0f ? 0xff5050ffu : fps < 40.0f ? 0xffa0a0ffu : 0xffffffffu);
-            Vector3 position(588.0f, 470.0f, 0.0f);
+            FVector position(588.0f, 470.0f, 0.0f);
             current_ascii->set_font(1);
             { current_ascii->render_number(position, static_cast<float>(fps + 0.05), "fps", 1); }
             current_ascii->set_color(0xffffffffu);

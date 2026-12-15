@@ -6,10 +6,10 @@
 #include "ScalarMath.hpp"
 
 namespace th20 {
-float __cdecl animation_depth_squared(const Vector3& delta) {
+float __cdecl animation_depth_squared(const FVector& delta) {
     return delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
 }
-float __cdecl animation_depth(const Vector3& delta) {
+float __cdecl animation_depth(const FVector& delta) {
     return scalar_math::square_root(animation_depth_squared(delta));
 }
 }

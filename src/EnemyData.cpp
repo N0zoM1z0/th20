@@ -12,7 +12,7 @@ EnemyData::EnemyData() : field_30(0), field_34(0), field_38(0), field_3c(0), fie
 
 using namespace th20;
 
-void EnemyCtrlInf::set_selected(std::uint32_t index, Enemy* enemy) {
+void EnemyCtrlInf::set_selected(std::uint32_t index, EnemyInf* enemy) {
     data.handles.at(index) = enemy ? enemy->identifier_value().get() : 0u;
 }
 

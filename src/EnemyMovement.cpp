@@ -13,7 +13,7 @@ float EnemyMotionInterpolation::factor() const {
 float EnemyMotionInterpolation::factor(std::int32_t axis) const {
     return easing(axis_modes.values[axis], timer.fraction(), static_cast<float>(duration));
 }
-Vector3 EnemyMotionInterpolation::sample() {
+FVector EnemyMotionInterpolation::sample() {
     if (duration > 0) {
         ++timer;
         if (timer.at_least(duration)) {
@@ -28,10 +28,10 @@ Vector3 EnemyMotionInterpolation::sample() {
     }
     if ((flags.bits & 1) == 0) {
         if (mode == 7) {
-            start = Vector3(start) + end;
+            start = FVector(start) + end;
             current = start;
         } else if (mode == 17) {
-            start = Vector3(start) + tangent_end;
+            start = FVector(start) + tangent_end;
             tangent_end = tangent_end + end;
             current = start;
         } else if (mode == 8) {

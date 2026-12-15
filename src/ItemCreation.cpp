@@ -11,7 +11,7 @@ ItemInf* create_item_controller(std::int32_t index) {
     return owner;
 failed:
     if (owner) {
-        process_allocator->release_object<TaskInfo>(owner);
+        process_allocator->release_object<TaskInf>(owner);
         owner = nullptr;
     }
     return nullptr;

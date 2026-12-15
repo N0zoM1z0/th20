@@ -13,7 +13,7 @@
 #include <array>
 #include <cstdint>
 namespace th20 {
-std::int32_t AnimationPoolOwner::release_animation(Animation* animation) {
+std::int32_t AnimationPoolOwner::release_animation(SprtInf* animation) {
     if(animation->callback) {
         animation->callback->slot_0c();
         process_allocator->release_object(animation->callback);
