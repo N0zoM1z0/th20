@@ -76,8 +76,8 @@ std::int32_t GameInf::initialize_first_frame() {
         }
         if (!session.is_spell_practice() && !(session.flags.bits >> 5 & 1u))
             process_graphics.play_front_dialogue_voice(0,current_stage_definition->voice_ids[0]);
-        session.set_flag0(0);
-        session.set_flag1(0);
+        session.set_stage_restart(0);
+        session.set_unused_restart_flag(0);
         cancel_animation_handle(current_ascii->animation_handle);
         current_ascii->clear_loading_animation();
         cancel_animation_handle(process_graphics.title_transition_effect);

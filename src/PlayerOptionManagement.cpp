@@ -10,8 +10,8 @@ std::int32_t PlayerInf::active_option_count() const {
 
 namespace th20 {
 
-void PlayerShotController::set_flag0(std::uint32_t flag) {
-    flags_1255c.bit0_view.bit0 = flag;
+void PlayerShotController::set_options_rebuilt(std::uint32_t flag) {
+    shot_flags.marker_view.marker = flag;
 }
 
 } // namespace th20
@@ -31,7 +31,7 @@ namespace th20 {
 using namespace th20;
 
 std::uint32_t PlayerInf::movement_mode() const {
-    return entity_flags.mode_6_view.mode;
+    return entity_flags.movement_mode_view.mode;
 }
 
 namespace th20 {
@@ -43,7 +43,7 @@ using namespace th20;
 
 std::uint32_t PlayerInf::set_movement_mode(std::uint32_t value) {
     movement_mode_timer = 0;
-    return entity_flags.mode_6_view.mode = value;
+    return entity_flags.movement_mode_view.mode = value;
 }
 
 namespace th20 {

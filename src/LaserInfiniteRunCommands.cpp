@@ -1,8 +1,8 @@
 #include "LaserInfiniteInf.hpp"
 
 namespace th20 {
-void __fastcall set_animation_flag_byte_01_zero(SprtInf*);
-void __fastcall set_animation_flag_byte_01_one(SprtInf*);
+void __fastcall set_animation_blend_normal(SprtInf*);
+void __fastcall set_animation_blend_additive(SprtInf*);
 
 void LaserInfiniteInf::run_commands() {
     for (;;) {
@@ -25,9 +25,9 @@ void LaserInfiniteInf::run_commands() {
             break;
         case 20:
             if (command->int_a != 0)
-                set_animation_flag_byte_01_one(&animation_0);
+                set_animation_blend_additive(&animation_0);
             else
-                set_animation_flag_byte_01_zero(&animation_0);
+                set_animation_blend_normal(&animation_0);
             ++command_index;
             continue;
         case 33:

@@ -11,7 +11,7 @@ namespace th20 {
 
 
 std::int32_t laser_infinite_animation_script_callback(SprtInf*, std::int32_t);
-void __fastcall set_animation_flag_byte_01_one(SprtInf*);
+void __fastcall set_animation_blend_additive(SprtInf*);
 
 std::int32_t LaserLineInf::initialize_laser(const void* input) {
     parameters = *static_cast<const LaserType0Parameters*>(input);
@@ -38,7 +38,7 @@ std::int32_t LaserLineInf::initialize_laser(const void* input) {
     context->laser_controller()->file->load_script(&animation_0, type_to_script(bullet_type));
     animation_0.interrupt(2);
     animation_0.update();
-    set_animation_flag_byte_01_one(&animation_0);
+    set_animation_blend_additive(&animation_0);
     animation_0.base.flags.modes.animation_mode = 1;
     animation_0.base.flags.horizontal_anchor = 0;
     animation_0.base.flags.vertical_anchor = 2;
@@ -47,13 +47,13 @@ std::int32_t LaserLineInf::initialize_laser(const void* input) {
     context->laser_controller()->file->bind_animation(&animation_1, parameters.color + 0x3a);
     animation_1.interrupt(2);
     animation_1.update();
-    set_animation_flag_byte_01_one(&animation_1);
+    set_animation_blend_additive(&animation_1);
     animation_1.base.flags.modes.animation_mode = 1;
     animation_1.base.flags.placement_bits.viewport_placement_mode = 1;
 
     if (bullet_type <= 0x11 || bullet_type == 0x26) {
         context->laser_controller()->file->bind_animation(&animation_2, parameters.color+0x5d);
-        set_animation_flag_byte_01_one(&animation_2);
+        set_animation_blend_additive(&animation_2);
     } else {
         context->laser_controller()->file->bind_animation(&animation_2, parameters.color+0x55);
     }

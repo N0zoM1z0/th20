@@ -1,4 +1,4 @@
-#include "AnimationHandleSetFlag0Recursive.hpp"
+#include "AnimationHandleEnableDrawing.hpp"
 #include "Graphics.hpp"
 #include "HudGauge.hpp"
 #include "OptionTaskInf.hpp"
@@ -26,7 +26,7 @@ void FrontInf::snapshot_score() {
 }
 
 void FrontInf::resume_animation() {
-    tally_animation.set_flag0_recursively();
+    tally_animation.enable_drawing_recursively();
 }
 
 void OptionTaskInf::set_opened_from_pause(std::int32_t value) {

@@ -23,9 +23,9 @@ void FrontInf::advance_frame() {
         {
             session.set_high_score(displayed_score);
             session.set_high_score_continues(session.clamped_continue_count());
-            session.set_flag3();
+            session.mark_high_score_beaten();
         }
-        if (session.flag3_value() == 0)
+        if (session.high_score_beaten_value() == 0)
             current_front->report_spell_result(3,0);
     }
 }
@@ -38,9 +38,9 @@ std::uint64_t PlayerTable::score() { return players[0].current_score(); }
 std::int32_t Session::clamped_continue_count() {
     return table.clamped_continue_count();
 }
-std::uint32_t Session::flag3_value() const {
+std::uint32_t Session::high_score_beaten_value() const {
     return flags.bits >> 3 & 1u;
 }
-void Session::set_flag3() { flags.bits |= 8u; }
+void Session::mark_high_score_beaten() { flags.bits |= 8u; }
 
 } // namespace th20

@@ -7,7 +7,7 @@ struct RibbonSoloGroupOptions;
 class EffectFanSparkInf : public SprtFuncBaseInf {
 public:
     std::array<RibbonSegment,1> segments;
-    union { std::uint32_t unread_length_bits; float control_3c8_float; };
+    union { std::uint32_t unread_length_bits; float length_float; };
     Timer age;
     void* resource_token_3dc;
     explicit EffectFanSparkInf(SprtInf* owner);

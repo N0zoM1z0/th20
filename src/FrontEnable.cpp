@@ -14,7 +14,7 @@ std::int32_t starting_new_game();
 void __fastcall cancel_animation_handle(const SprtID& handle);
 void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
 
-SprtID SprtGroupInf::spawn_flag4(const char* expected_stem,
+SprtID SprtGroupInf::spawn_secondary(const char* expected_stem,
         std::int32_t script, std::int32_t layer, SprtInf** output) {
     return spawn(expected_stem, script, nullptr, 0.0f, layer, 4, output);
 }
@@ -37,18 +37,18 @@ void FrontInf::enable() {
     TaskInf::enable();
     if (secondary_draw_node) secondary_draw_node->enable();
     if (base_panel == 0)
-        base_panel = front_file->spawn_flag4("front", 0, nullptr);
+        base_panel = front_file->spawn_secondary("front", 0, nullptr);
     if (life_icons[0] == nullptr) {
         for (std::int32_t i = 0; i < 7; ++i)
-            life_icon_handles[i] = front_file->spawn_flag4("front", i + 32, -1,
+            life_icon_handles[i] = front_file->spawn_secondary("front", i + 32, -1,
                                                    &life_icons[i]);
         for (std::int32_t i = 0; i < 7; ++i)
-            bomb_icon_handles[i] = front_file->spawn_flag4("front", i + 40, -1,
+            bomb_icon_handles[i] = front_file->spawn_secondary("front", i + 40, -1,
                                                    &bomb_icons[i]);
         for (std::int32_t i = 0; i < 2; ++i) {
             timer_digit_handles[i] = current_ascii->current_animation_file()->spawn(
                 nullptr, i + 2, -1, &timer_digits[i]);
-            (timer_digits[i])->clear_flag0_recursively();
+            (timer_digits[i])->disable_drawing_recursively();
             AnimationFlagByte0B& placement = (timer_digits[i])->base.flags.placement_bits;
             placement.viewport_placement_mode = 0;
         }
@@ -59,10 +59,10 @@ void FrontInf::enable() {
     update_bomb_icons(player_record(0)->clamped_bombs(),
                                player_record(0)->clamped_bomb_pieces(),
                                player_record(0)->clamped_max_bombs());
-    if (process_graphics.next_scene_value() != 8 && session.flag5_value() == 0 &&
+    if (process_graphics.next_scene_value() != 8 && session.demo_playing_value() == 0 &&
         !session.is_spell_practice())
         message_file->spawn(nullptr, 1, -1, nullptr);
-    if (session.flag5_value() != 0)
+    if (session.demo_playing_value() != 0)
         front_file->spawn("front", 110, -1, nullptr);
     if (enemy_marker_handle == 0)
         enemy_marker_handle = front_file->spawn("front", 100, -1, nullptr);

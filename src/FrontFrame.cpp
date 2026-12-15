@@ -57,9 +57,9 @@ std::int32_t FrontInf::update() {
     if (enemy_controller(0)!=nullptr && timer_seconds>=0 &&
         enemy_controller(0)->selected(0)!=nullptr &&
         enemy_controller(0)->hud_disabled()==0 && has_dialogue()==0 &&
-        current_game_controller->flag16_value()==0) {
-        (timer_digits[0])->set_flag0_recursively();
-        (timer_digits[1])->set_flag0_recursively();
+        current_game_controller->pause_blocked()==0) {
+        (timer_digits[0])->enable_drawing_recursively();
+        (timer_digits[1])->enable_drawing_recursively();
         if (front_flags.fields.timer_digits_state==0) {
             if ((card(0)->info_at_bottom()==0 &&
                  player(0)->position_ref().y<constants::one_hundred_twenty_eight) ||
@@ -110,8 +110,8 @@ std::int32_t FrontInf::update() {
         }
         shown_timer_seconds=timer_seconds;
     } else {
-        (timer_digits[0])->clear_flag0_recursively();
-        (timer_digits[1])->clear_flag0_recursively();
+        (timer_digits[0])->disable_drawing_recursively();
+        (timer_digits[1])->disable_drawing_recursively();
         front_flags.fields.timer_digits_state=2;
     }
 
@@ -176,10 +176,10 @@ std::int32_t FrontInf::update() {
                 animation=boss_panels[i].handles[j+3].resolve();
                 if (boss_panels[i].gauges[j].fraction==constants::zero ||
                     boss_panels[i].gauges[j].fraction>=boss_panels[i].displayed_health) {
-                    animation->clear_flag0_recursively();
+                    animation->disable_drawing_recursively();
                     continue;
                 }
-                animation->set_flag0_recursively();
+                animation->enable_drawing_recursively();
                 const float fraction=boss_panels[i].gauges[j].fraction;
                 float angle=normalize_angle(-(constants::pi*2.0f)/2.0f-
                     (constants::pi*2.0f)*fraction);
@@ -225,7 +225,7 @@ std::int32_t FrontInf::update() {
         EnemyInf* enemy=enemy_controller(0)->selected(0);
         if (enemy!=nullptr && enemy->is_tangible() && enemy->has_hurtbox()) {
             SprtInf* animation=enemy_marker_handle.resolve();
-            animation->set_flag0_recursively();
+            animation->enable_drawing_recursively();
             if (card(0)->active()) {
                 if (front_flags.fields.enemy_marker_level==0) {
                     if (enemy->health_value()->phase_health_value()<2000) {
@@ -269,7 +269,7 @@ std::int32_t FrontInf::update() {
             if (enemy->position_ref().x<constants::negative_half_playfield_width || enemy->position_ref().x>popup_half_width)
                 animation->set_alpha(0);
         } else {
-            enemy_marker_handle.clear_flag0_recursively();
+            enemy_marker_handle.disable_drawing_recursively();
         }
     }
     stage_timer++;

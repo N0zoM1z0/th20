@@ -176,16 +176,16 @@ static_assert((opcode27_type1_command_index_mask & opcode27_type1_cancel_after_c
 // This bit is copied to child Type-0 flag bit 0 when Infinite segments split.
 constexpr std::uint32_t laser_type1_child_segment_flag = 0x2u;
 // Type-0 bit 0 is the destination for the Infinite Type-1 child-segment bit.
-constexpr std::uint32_t laser_type0_flag_bit_0 = 0x1u;
+constexpr std::uint32_t laser_line_bullet_spawned_flag = 0x1u;
 }
 
 extern GameRandom script_random;
 extern const FVector bullet_zero_vector;
 extern std::int32_t bullet_cancel_scripts_by_color[8];
 void __fastcall interrupt_animation_mode2(SprtInf* animation);
-void __fastcall set_animation_flag_byte_01_zero(SprtInf* animation);
-void __fastcall set_animation_flag_byte_01_one(SprtInf* animation);
-void __fastcall set_animation_flag_byte_01_two(SprtInf* animation);
+void __fastcall set_animation_blend_normal(SprtInf* animation);
+void __fastcall set_animation_blend_additive(SprtInf* animation);
+void __fastcall set_animation_blend_mode_two(SprtInf* animation);
 void Bullet::run_extended_commands() {
     for (;;) {
         if (static_cast<std::int32_t>(extended_command_index) >= max_extended_command_records)
@@ -577,7 +577,7 @@ void Bullet::run_extended_commands() {
                     // length, width, radial offset and the child command index.
                     command += 1;
                     ++extended_command_index;
-                    line_laser_parameters.flags |= laser_type0_flag_bit_0;
+                    line_laser_parameters.flags |= laser_line_bullet_spawned_flag;
                     line_laser_parameters.initial_sound = command->int_a_word;
                     line_laser_parameters.motion_sound = command->int_b_word;
                     line_laser_parameters.length_limit = command->float_r;
@@ -728,11 +728,11 @@ void Bullet::run_extended_commands() {
             break;
         case BulletOpcode::set_blend_mode:
             if (command->int_a_word == static_cast<std::uint32_t>(BulletBlendMode::reverse_subtract))
-                set_animation_flag_byte_01_two(animation);
+                set_animation_blend_mode_two(animation);
             else if (command->int_a_word == static_cast<std::uint32_t>(BulletBlendMode::additive))
-                set_animation_flag_byte_01_one(animation);
+                set_animation_blend_additive(animation);
             else
-                set_animation_flag_byte_01_zero(animation);
+                set_animation_blend_normal(animation);
             ++extended_command_index;
             continue;
         case BulletOpcode::configure_scale_interpolation:
@@ -792,7 +792,7 @@ void Bullet::run_extended_commands() {
         }
         case BulletOpcode::set_graze_visual_suppression:
             // Sets only bit 33, from the operand's low bit.
-            command_flags.fields.high_bit_1 = command->int_a_word;
+            command_flags.fields.graze_tint_suppressed = command->int_a_word;
             [[fallthrough]];
         case BulletOpcode::reserved_5:
         case BulletOpcode::ignored_after_spawn_shot:

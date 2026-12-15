@@ -6,7 +6,7 @@
 namespace th20 {
 
 struct StageSpellBackground {
-    std::int32_t file, script, flag9;
+    std::int32_t file, script, keep_stage_background;
 };
 struct StageAnimationReference {
     enum Word { File, Script };

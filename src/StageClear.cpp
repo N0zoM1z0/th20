@@ -1,5 +1,5 @@
 #include "AnimationHandle.hpp"
-#include "AnimationHandleSetFlag0Recursive.hpp"
+#include "AnimationHandleEnableDrawing.hpp"
 #include "SprtCtrlInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
@@ -228,10 +228,10 @@ std::int32_t StageClearInf::draw() {
         return 1;
     }
     if (current_game_controller->hide_clear_status() || state != 4) {
-        panel_handle.clear_flag0_recursively();
+        panel_handle.disable_drawing_recursively();
         return 1;
     } else {
-        panel_handle.set_flag0_recursively();
+        panel_handle.enable_drawing_recursively();
     }
     return 1;
 }

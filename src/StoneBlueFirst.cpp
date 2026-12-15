@@ -14,7 +14,7 @@ std::uint8_t weapon_shooting_suppressed();
 
 void WeaponStoneInf::set_phase_shot_active() { phase_shot_active = 1; }
 std::uint32_t PlayerShotController::emitted_shot_this_frame() const {
-    return (flags_1255c.bits >> 1) & 1u;
+    return (shot_flags.bits >> 1) & 1u;
 }
 }
 

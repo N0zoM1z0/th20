@@ -20,13 +20,13 @@ struct PlayerWordFlags {
     union {
         std::uint32_t bits;
         struct { std::uint32_t lower:10, respawn_cancels_bullets:1, upper:21; } fields;
-        struct { std::uint32_t low5:5, bit_5:1, high26:26; } flag5_view;
-        struct { std::uint32_t bit0:1, remaining:31; } bit0_view;
-        struct { std::uint32_t low3:3, reduced_scale:1, high28:28; } shot_scale_view;
-        struct { std::uint32_t low1:1, focused:1, high30:30; } focus_view;
+        struct { std::uint32_t lower:5, clock_accelerated:1, upper:26; } clock_accelerated_view;
+        struct { std::uint32_t marker:1, upper:31; } marker_view;
+        struct { std::uint32_t lower:3, reduced_scale:1, upper:28; } shot_scale_view;
+        struct { std::uint32_t lower:1, focused:1, upper:30; } focus_view;
         // Bits 6..7 store the two-bit Player movement mode.
-        struct { std::uint32_t low6:6, mode:2, high24:24; } mode_6_view;
-        struct { std::uint32_t low2:2, mode:4, high26:26; } shot_target_view;
+        struct { std::uint32_t lower:6, mode:2, upper:24; } movement_mode_view;
+        struct { std::uint32_t lower:2, mode:4, upper:26; } shot_target_view;
     };
 };
 static_assert(sizeof(PlayerWordFlags) == 4);
@@ -223,7 +223,7 @@ struct PlayerShotController {
     std::array<std::uint32_t,30> group_shot_counts;
     std::array<ShotInf*,30> group_shots;
     PlayerShotData* field_12558;
-    PlayerWordFlags flags_1255c;
+    PlayerWordFlags shot_flags;
     Angle fire_angle;
     float field_12564;
     Timer timer_12568;
@@ -258,9 +258,9 @@ struct PlayerShotController {
     void advance_identifier();
     // Returns a pool-owned shot to the free list.
     void return_to_free(ShotInf* shot);
-    void set_flag0(std::uint32_t flag);
+    void set_options_rebuilt(std::uint32_t flag);
     ShotInf* find(std::int32_t identifier);
-    std::uint32_t flag0_value() const;
+    std::uint32_t options_rebuilt() const;
     std::uint32_t emitted_shot_this_frame() const;
     // Callers pass three stack words; the last is ignored.
     void set_group_count(std::int32_t group,std::uint32_t count,std::uint32_t);

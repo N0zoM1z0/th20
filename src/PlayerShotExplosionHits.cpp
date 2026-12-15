@@ -14,7 +14,7 @@ std::int32_t ShotInf::hit_explosion(const FVector&, const Vector2*, float, float
     region->set_hit_interval(2);
     region->set_speed(0.3f);
     region->set_beam_angle(constants::negative_pi/constants::two);
-    region->set_bit6(1);
+    region->set_marks_enemy(1);
     cancel_animation_handle(animation_handle());
     state=2;
     region=damage.resolve();
@@ -33,7 +33,7 @@ std::int32_t ShotInf::hit_expanding_explosion(const FVector&, const Vector2*, fl
         motion.position_ref(),24.0f,record->hit_radius_growth,20,record->damage));
     if (!region) return 0;
     region->set_hit_interval(4);
-    region->set_bit6(1);
+    region->set_marks_enemy(1);
     cancel_animation_handle(animation_handle());
     state=2;
     auto& movement=motion; movement.set_speed(2.0f);

@@ -35,7 +35,7 @@ std::int32_t starting_new_game();
 std::int32_t delay_before_loading() { return starting_new_game() == 0 ? 1 : 0; }
 
 void GameInf::set_unread_game_flag(std::uint32_t value) {
-    game_flags.flag23.bit23 = value;
+    game_flags.unread_flag_view.unread_flag = value;
 }
 Player* create_player(std::int32_t index);
 class BackGroundInf;
@@ -59,7 +59,7 @@ std::int32_t GameInf::load() {
 
     current_fps->reset_time_slot(0);
     load_stage = 0;
-    clear_flag_6();
+    clear_stage_clearing();
     ++load_stage;
     game_flags.bits |= 4u;
     // Read the signed field at +0x18 of the first 0x28-byte renderer slot.
@@ -121,7 +121,7 @@ std::int32_t GameInf::load() {
             session.set_high_score_continues(static_cast<std::int8_t>(progress_save_manager
                 ->primary_profile()->scores[session.mode()][0].continues));
         }
-        if (!session.flag4_value()) session.set_continue_count(0);
+        if (!session.continuing_value()) session.set_continue_count(0);
         {
             player_record(0)->set_graze_count(0);
             session.set_primary_score(0);
@@ -160,7 +160,7 @@ std::int32_t GameInf::load() {
             player_record(0)->set_power(player_record(0)->starting_power());
         else
             player_record(0)->set_power(player_record(0)->starting_power() * 4);
-        session.clear_flag3();
+        session.clear_high_score_beaten();
         if (!restart() && achievement_stage_mode < 0 &&
             static_cast<std::int32_t>(progress_save_manager->primary_profile()->play_count) < 9999999)
             ++progress_save_manager->primary_profile()->play_count;
@@ -186,7 +186,7 @@ std::int32_t GameInf::load() {
         case 7: background_filename = "st04a.std"; break;
         }
     }
-    if (!session.flag2_value()) {
+    if (!session.advancing_stage_value()) {
         if (!create_replay(restart_mode, selected_replay_path)) goto failed;
         if (!create_stage_resource(background_filename, 0)) goto failed;
         if (!create_front_controller()) goto failed;
@@ -201,7 +201,7 @@ std::int32_t GameInf::load() {
         current_front->load_stage_resources();
         if (!create_stage_resource(background_filename, 0)) goto failed;
     }
-    if (!session.flag0_value() && !session.flag4_value()) {
+    if (!session.stage_restart_value() && !session.continuing_value()) {
         if (!create_enemy_controller(0, current_stage_definition->ecl_file)) goto failed;
     } else {
         enemy_controller(0)->reset_for_stage(current_stage_definition->ecl_file);
@@ -224,9 +224,9 @@ std::int32_t GameInf::load() {
     unread_load_value = 60;
     process_graphics.finish_load();
     game_flags.bits &= ~4u;
-    session.set_flag0(0);
-    session.set_flag2(0);
-    session.set_flag4(0);
+    session.set_stage_restart(0);
+    session.set_advancing_stage(0);
+    session.set_continuing(0);
     process_graphics.worker_0.close_and_detach();
     screen_effect_cancel_frames = 0;
     graphics_scene_draw_hook = nullptr;

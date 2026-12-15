@@ -42,15 +42,15 @@ int GREEN_SECOND_OWNER::OnStoneAttack() {
         phase_animation.retire();
         return 1;
     } else {
-        phase_animation.clear_flag_4b4_recursively();
-        phase_animation.set_flag0_recursively();
+        phase_animation.resume_recursively();
+        phase_animation.enable_drawing_recursively();
         player_record(0)->set_weapon_gauge(
             (player_record(0)->clamped_weapon_gauge_max() * static_cast<std::int32_t>(phase_timer)) /
             weapon_phase_duration());
         bullet_controller(0)->cancel_near_limited(center, radius, 0, 99999, 0);
         laser_controller(0)->cancel_near(center, radius, 0, 1);
         auto damage = hit_controller(0)->create_circle(center, radius, 0.0f, 2, 20);
-        damage.resolve()->set_bit6(1);
+        damage.resolve()->set_marks_enemy(1);
     }
     phase_timer--;
     return 0;

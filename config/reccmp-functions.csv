@@ -556,8 +556,8 @@ th20::Session::clamped_practice_spell,0x00499460,function
 th20::enemy_controller,0x00478060,function
 th20::PlayerTable::add_continue_count,0x004BCCF0,function
 th20::Session::increment_continue_count,0x004BCCC0,function
-th20::Session::set_flag0,0x004BE220,function
-th20::Session::set_flag1,0x004BDD60,function
+th20::Session::set_stage_restart,0x004BE220,function
+th20::Session::set_unused_restart_flag,0x004BDD60,function
 th20::player_record,0x00464080,function
 th20::TaskInf::TaskInfo,0x0041FD20,function
 EnemyCtrlInf::EnemyCtrlInf,0x004A2E80,function
@@ -578,7 +578,7 @@ th20::GameInf::GameController,0x004B9DF0,function
 th20::GameInf::update_suppressed,0x00424030,function
 th20::GameInf::animation_frozen,0x00424060,function
 th20::GameInf::restart,0x00488830,function
-th20::GameInf::clear_flag_6,0x004BD920,function
+th20::GameInf::clear_stage_clearing,0x004BD920,function
 th20::Bullet::Bullet,0x0047BE00,function
 th20::Bullet::~Bullet,0x0047C470,function
 th20::BulletExtendedCommands::BulletExtendedCommands,0x0047B740,function
@@ -795,9 +795,9 @@ th20::SprtInf::allocate_geometry,0x0042B590,function
 th20::SprtInf::variables,0x0045D0C0,function
 "th20::SprtGroupInf::spawn(const char*,int,int,Animation**)",0x00450C70,function
 "th20::SprtGroupInf::spawn(const char*,int,const Vector3&,float,int,Animation**)",0x004790E0,function
-th20::SprtGroupInf::spawn_flag8,0x004ABA30,function
-th20::SprtInf::clear_flag0_recursively,0x00450160,function
-th20::SprtInf::set_flag0_recursively,0x0044FA70,function
+th20::SprtGroupInf::spawn_entity_positioned,0x004ABA30,function
+th20::SprtInf::disable_drawing_recursively,0x00450160,function
+th20::SprtInf::enable_drawing_recursively,0x0044FA70,function
 th20::SprtInf::resume_recursively,0x0044F170,function
 th20::SprtInf::suspend_recursively,0x0044F2C0,function
 th20::AnimationChildLinks::operator[],0x004494B0,function
@@ -1011,7 +1011,7 @@ th20::BulletInf::set_reflection_bounds,0x00486480,function
 th20::PackedColor::operator=(uint32_t),0x0045D650,function
 EnemyCtrlInf::has_identifier,0x0049BF00,function
 th20::Graphics::next_scene_value,0x004AC0C0,function
-th20::Session::flag5_value,0x004B8390,function
+th20::Session::demo_playing_value,0x004B8390,function
 th20::FrontInf::show_stage_title,0x004B96F0,function
 th20::LaserInf::reset_all_lasers,0x004D2430,function
 th20::BulletInf::animation_file,0x004859B0,function
@@ -1104,11 +1104,11 @@ PlayerInf::fixed_position_ref,0x004FF690,function
 PlayerInf::set_clock_scale,0x004AB590,function
 "th20::PlayerValues<IntPoint, 33>::end",0x004FCE40,function
 th20::PlayerTable::clamped_second_player_enabled,0x004C5DB0,function
-th20::Session::flag0_value,0x00474E00,function
-PlayerInf::clear_entity_flag2,0x004790C0,function
+th20::Session::stage_restart_value,0x00474E00,function
+PlayerInf::clear_bomb_used,0x004790C0,function
 PlayerInf::reset_initial_state,0x004FB450,function
 PlayerInf::active_option_count,0x004FF670,function
-th20::PlayerShotController::set_flag0,0x004FFD50,function
+th20::PlayerShotController::set_options_rebuilt,0x004FFD50,function
 th20::IntPoint::assign_scaled,0x004FEE50,function
 PlayerInf::set_option_snap_frames,0x004FB290,function
 "th20::PlayerValues<PlayerOption, 10>::end",0x004FCE60,function
@@ -1120,7 +1120,7 @@ th20::WeaponStoneInf::focused_offset,0x004FF630,function
 th20::WeaponStoneInf::unfocused_offset,0x004FF760,function
 th20::WeaponStoneInf::option_script_variant,0x00534130,function
 th20::WeaponStoneInf::initialize_option_pair,0x00533180,function
-th20::SprtGroupInf::spawn_flag2,0x0049CBF0,function
+th20::SprtGroupInf::spawn_front,0x0049CBF0,function
 PlayerInf::animation_file_ref,0x00421810,function
 PlayerInf::rebuild_option_animations,0x004FACA0,function
 th20::clear_animation_handle_value,0x0049DA50,function
@@ -1130,7 +1130,7 @@ EffectInf::queue_effect,0x0049DC60,function
 EnemyCtrlInf::graze_reward_active,0x0049BE20,function
 EffectInf::process_queued_effects,0x0049D4A0,function
 EffectInf::spawn_effect,0x0049DB70,function
-th20::SprtGroupInf::spawn_flag4,0x0049E080,function
+th20::SprtGroupInf::spawn_secondary,0x0049E080,function
 EffectInf::spawn_effect_variant,0x0049DCF0,function
 th20::PlayerShotController::reset_all,0x00504950,function
 th20::PlayerShotController::set_shot_frame,0x00506CD0,function
@@ -1203,9 +1203,9 @@ th20::FloatInterpolation::reset_timer,0x004395B0,function
 th20::VectorInterpolation::reset_timer,0x004396A0,function
 std::_Ptr_base<EtamaArgInf>::_Move_construct_from(std::shared_ptr<EtamaArgInf>&&),0x0047ADA0,function
 std::shared_ptr<EtamaArgInf>::shared_ptr(std::shared_ptr<EtamaArgInf>&&),0x0047B820,function
-th20::set_animation_flag_byte_01_zero,0x0045E590,function
-th20::set_animation_flag_byte_01_one,0x0045E5B0,function
-th20::set_animation_flag_byte_01_two,0x004865D0,function
+th20::set_animation_blend_normal,0x0045E590,function
+th20::set_animation_blend_additive,0x0045E5B0,function
+th20::set_animation_blend_mode_two,0x004865D0,function
 th20::interrupt_animation_mode2,0x00486330,function
 th20::SprtCtrlInf::mark_animation_tree_for_retirement,0x0044FB80,function
 th20::SprtCtrlInf::retire_handle,0x0044FCA0,function
@@ -1397,7 +1397,7 @@ th20::SprtGroupInf::spawn_with_renderer_choice,0x0045D210,function
 th20::SprtGroupInf::spawn(full 7-arg protocol),0x00450CB0,function
 th20::RendererGroup::spawn_normal,0x0044B7F0,function
 th20::RendererGroup::spawn_main_front,0x0044B840,function
-th20::RendererGroup::spawn_flag6,0x0044B890,function
+th20::RendererGroup::spawn_secondary_front,0x0044B890,function
 th20::RendererGroup::spawn_secondary_back,0x0044B8E0,function
 th20::RendererGroupArray::operator[],0x00449490,function
 th20::SprtCtrlInf::prefer_alternate,0x0044C8A0,function
@@ -1760,7 +1760,7 @@ th20::LaserInf::cancel_near,0x004CAAD0,function
 th20::funcChainInf::enabled,0x00464390,function
 th20::GameInf::update_node_enabled,0x00464350,function
 th20::WeaponStoneInf::update_main,0x00532B20,function
-th20::GameInf::flag_6_set,0x00534300,function
+th20::GameInf::stage_clearing,0x00534300,function
 th20::LaserDataInf::cancel_circle,0x004CAAC0,function
 th20::LaserLineInf::cancel_circle,0x004CB060,function
 th20::CurveEquationInf::LaserCurvePathState(),0x004C82C0,function
@@ -1810,10 +1810,10 @@ th20::CardTickCallback::operator(),0x00486E50,function
 th20::SprtID::update_descendants_event4,0x00488920,function
 th20::IntrusiveList<Animation>::prepend,0x0044A6B0,function
 th20::EnemyState::execute_opcode,0x0048C010,function
-th20::SprtID::clear_flag0_recursively,0x00450120,function
+th20::SprtID::disable_drawing_recursively,0x00450120,function
 th20::EnemyState::spawn_animation,0x00496A00,function
-th20::SprtGroupInf::spawn_flag2_position,0x0049CBB0,function
-th20::set_enemy_state_flag_04_bit_9,0x00497240,function
+th20::SprtGroupInf::spawn_front_at,0x0049CBB0,function
+th20::mark_enemy_for_release,0x00497240,function
 EffectInf::spawn_effect_at_position,0x004974D0,function
 "std::array<uint8_t,32>::operator[]",0x00411C10,function
 th20::ScoreInf::metadata,0x004640E0,function
@@ -1877,10 +1877,10 @@ PlayerInf::update_state_frame,0x004F7430,function
 PlayerInf::revive_after_bomb,0x004F86C0,function
 PlayerInf::direction_from,0x004FF3F0,function
 PlayerInf::set_position_xy,0x004FFD80,function
-PlayerInf::entity_flag5,0x004FF820,function
+PlayerInf::clock_accelerated,0x004FF820,function
 PlayerInf::motion_scale_value,0x004FF610,function
 PlayerInf::set_extra_motion,0x004FFEE0,function
-th20::GameInf::flag_19_set,0x004AB2E0,function
+th20::GameInf::combat_frozen,0x004AB2E0,function
 th20::InputButtonState::replay_pressed_bits,0x004B58E0,function
 th20::PlayerRecord::consume_power,0x004E1680,function
 th20::PlayerRecord::clamped_default_bombs,0x004BD410,function
@@ -2125,9 +2125,9 @@ th20::destroy_game_controller,0x004BD3D0,function
 th20::GameInf::~GameController,0x004B9EF0,function
 th20::GameInf::scalar_deleting_destructor,0x004BA400,function
 th20::GameInf::~GameController::shared_noexcept_handler,0x005682E0,function
-th20::Session::flag2_value,0x004BD760,function
-th20::Session::flag4_value,0x004B8370,function
-th20::Session::set_flag4,0x004BDAD0,function
+th20::Session::advancing_stage_value,0x004BD760,function
+th20::Session::continuing_value,0x004B8370,function
+th20::Session::set_continuing,0x004BDAD0,function
 th20::PlayerTable::clamped_start_stage,0x004BD5C0,function
 th20::SoundEffectChannel::stop,0x00428810,function
 th20::SoundInf::clear_queued_track,0x004BD960,function
@@ -2198,8 +2198,8 @@ th20::PlayerTable::set_bounded_maximum,0x004BDCD0,function
 th20::PlayerTable::bounded_minimum_value,0x004BD570,function
 th20::PlayerTable::set_scaled_bounded_value,0x004BDFD0,function
 th20::Session::is_practice,0x004BD820,function
-th20::Session::clear_flag3,0x004BD940,function
-th20::Session::set_flag2,0x004BDD90,function
+th20::Session::clear_high_score_beaten,0x004BD940,function
+th20::Session::set_advancing_stage,0x004BDD90,function
 th20::Session::set_high_score,0x004B8960,function
 th20::Session::high_score_value,0x004B8030,function
 th20::Session::set_high_score_continues,0x004B8940,function
@@ -2237,8 +2237,8 @@ th20::SprtCtrlInf::reset_draw_cache,0x00475120,function
 th20::SprtCtrlInf::invalidate_draw_owner,0x00475150,function
 th20::SprtCtrlInf::set_draw_mode,0x00477770,function
 th20::SprtCtrlInf::reset_after_stage_draw,0x004750A0,function
-th20::GameInf::flag_7_value,0x004AB270,function
-th20::BackGroundInf::flag_3_value,0x004BD710,function
+th20::GameInf::stage_finish_requested,0x004AB270,function
+th20::BackGroundInf::hidden_value,0x004BD710,function
 th20::PlayerTable::add_stage_frames,0x004BCDB0,function
 th20::PlayerTable::add_music_frames,0x004BCD50,function
 th20::Graphics::request_scene,0x004A0FB0,function
@@ -2257,14 +2257,14 @@ th20::GameInf::prepare_stage_frame,0x004BBF90,function
 th20::GameInf::initialize_first_frame,0x004BA940,function
 th20::PlayerTable::clamped_continue_count,0x004B7FC0,function
 th20::Session::clamped_continue_count,0x004B7FA0,function
-th20::Session::flag3_value,0x004B8410,function
-th20::Session::set_flag3,0x004B8980,function
+th20::Session::high_score_beaten_value,0x004B8410,function
+th20::Session::mark_high_score_beaten,0x004B8980,function
 th20::FrontInf::advance_frame,0x004B4490,function
 th20::FrontInf::update,0x004B2C90,function
 th20::FrontInf::reset_transition,0x004B57D0,function
 th20::FrontInf::front_animation_file,0x004B8250,function
 EnemyCtrlInf::hud_disabled,0x004B83F0,function
-th20::GameInf::flag16_value,0x004B8450,function
+th20::GameInf::pause_blocked,0x004B8450,function
 EnemyInf::hud_hidden,0x0049C050,function
 EnemyInf::is_tangible,0x004B83B0,function
 EnemyInf::has_hurtbox,0x004B8470,function
@@ -2299,7 +2299,7 @@ th20::PlayerFeedback::draw,0x004F8840,function
 th20::format_padded_integer,0x004703C0,function
 th20::FrontInf::enable,0x004B5BB0,function
 th20::FrontInf::clear_dialogue_marker,0x004B7DD0,function
-"th20::SprtGroupInf::spawn_flag4(const char*,int,int,Animation**)",0x004B8E30,function
+"th20::SprtGroupInf::spawn_secondary(const char*,int,int,Animation**)",0x004B8E30,function
 th20::Session::primary_profile_kind_forward,0x004B7F40,function
 th20::PlayerRecord::profile_kind,0x004989D0,function
 th20::AsciiInf::enqueue_text,0x0046CA40,function
@@ -2323,7 +2323,7 @@ th20::ProgressMetadata::register_used_stone,0x0051B160,function
 th20::PlayerRecord::set_starting_configuration,0x0051C8B0,function
 "th20::SprtInf::interpolate_color(int,int,uint32_t,uint32_t)",0x0051C6F0,function
 th20::SprtID::set_packed_color,0x0044F9E0,function
-"th20::SprtGroupInf::spawn_flag4(const char*,int,const Vector3&,Animation**)",0x00464600,function
+"th20::SprtGroupInf::spawn_secondary(const char*,int,const Vector3&,Animation**)",0x00464600,function
 th20::Cursor::operator=(int32_t),0x004BED50,function
 "std::array<uint32_t,9>::at",0x004BD080,function
 th20::begin(ProgressComponents),0x00461510,function
@@ -2449,7 +2449,7 @@ th20::Motion::add_position,0x00506010,function
 th20::HitInf::set_length,0x00470B20,function
 th20::HitInf::set_beam_angle,0x00506C80,function
 th20::SprtInf::set_beam_fraction,0x00506E40,function
-th20::PlayerShotController::flag0_value,0x00506880,function
+th20::PlayerShotController::options_rebuilt,0x00506880,function
 th20::PlayerShotController::set_group_count,0x00506BF0,function
 th20::WeaponStoneInf::shot_script_index,0x00534210,function
 th20::WeaponStoneInf::beam_suppressed,0x00506950,function
@@ -2490,7 +2490,7 @@ th20::ShotInf::finish_hit,0x00504AF0,function
 th20::ShotInf::hit_effect,0x005032D0,function
 th20::HitInf::damage_value,0x00506120,function
 th20::HitInf::set_hit_interval,0x0047A4E0,function
-th20::HitInf::set_bit6,0x00506CF0,function
+th20::HitInf::set_marks_enemy,0x00506CF0,function
 th20::HitInf::set_speed,0x00506E10,function
 th20::HitInf::set_motion,0x004C2060,function
 th20::ShotInf::hit_continuous,0x00503AD0,function
@@ -2584,7 +2584,7 @@ th20::PlayerTable::add_miss_count,0x004FEB00,function
 EffectInf::spawn_script,0x004FB820,function
 EnemyCtrlInf::notify_player_death,0x00478190,function
 PlayerInf::enter_death_state,0x004F8420,function
-th20::SprtID::set_flag0_recursively,0x0044FA30,function
+th20::SprtID::enable_drawing_recursively,0x0044FA30,function
 th20::Timer::add_unscaled,0x00454110,function
 th20::SprtInf::hide,0x00472A10,function
 th20::BackGroundInf::draw_objects_for_layer,0x00474880,function
@@ -2640,11 +2640,11 @@ StoneMenuInf::visible_nonzero,0x0052C700,function
 StoneMenuInf::visible_is_3,0x0052C9C0,function
 th20::ScoreInf::has_saved_metadata,0x0052C9F0,function
 th20::Session::set_title_idle_frames,0x0052CD80,function
-th20::Session::set_flag5,0x0052CDA0,function
+th20::Session::set_demo_playing,0x0052CDA0,function
 th20::Session::set_demo_replay_index,0x0052CDD0,function
 th20::Session::set_saved_difficulty,0x0052CE30,function
 th20::Session::set_practice_lives,0x0052CEB0,function
-th20::Session::set_flag6,0x0052CF10,function
+th20::Session::set_unused_demo_flag,0x0052CF10,function
 th20::title_sample_keyboard,0x0051F310,function
 TitleInf::load,0x0051F3C0,function
 TitleInf::select_entry,0x0051FD80,function
@@ -2751,8 +2751,8 @@ th20::BombInf::update,0x00477C20,function
 th20::BombInf::update_callback,0x00477FB0,function
 th20::BombInf::draw_callback,0x00477FC0,function
 th20::BombInf::can_start,0x004780A0,function
-th20::HitInf::enable_flag4,0x0047A4A0,function
-th20::DamageHandle::enable_damage_flag4,0x004C1C10,function
+th20::HitInf::enable_bomb_damage,0x0047A4A0,function
+th20::DamageHandle::enable_bomb_damage,0x004C1C10,function
 th20::SprtCtrlInf::set_handle_scale,0x00450670,function
 th20::SprtID::set_scale,0x004506B0,function
 th20::PlayerFeedback::update,0x004F7210,function
@@ -3151,7 +3151,7 @@ th20::create_stage_clear,0x005115C0,FUNCTION
 th20::EnemyState::update_damage,0x004A5DF0,FUNCTION
 EnemyInf::check_life_phase,0x004AA250,FUNCTION
 EnemyInf::check_timed_phase,0x004AA400,FUNCTION
-th20::CardInf::flag_3_value,0x004AB320,FUNCTION
+th20::CardInf::bonus_frozen,0x004AB320,FUNCTION
 th20::CardInf::reduces_enemy_damage,0x004AB340,FUNCTION
 th20::CardInf::request_phase_timeout,0x004AB9D0,FUNCTION
 th20::FrontInf::set_phase_time,0x004AB5B0,FUNCTION
@@ -3443,7 +3443,7 @@ th20::LoadingInf::elapsed_frames,0x0052C280,function
 "th20::Worker::start<int(__stdcall)(TitleInf*),TitleInf*>",0x0051D230,function
 th20::FrontInf::retire_for_transition,0x004B6220,function
 th20::Timer::operator/,0x004A3F00,function
-PlayerInf::set_entity_flag5,0x004AB850,function
+PlayerInf::set_clock_accelerated,0x004AB850,function
 th20::DiagnosticAllocator::release_referenced_object<EnemyInf>,0x004A2720,function
 EnemyCtrlInf::update,0x004A5040,function
 TrophyInf::TrophyInf,0x0052DA70,function
@@ -3475,7 +3475,7 @@ th20::EclResourceInf::include_resources,0x004A5BE0,function
 th20::SprtCtrlInf::find_file,0x004AAEB0,function
 EnemyCtrlInf::set_animation_file,0x004AB880,function
 EffectStoneGaugeLineInf::EffectStoneGaugeLineInf,0x004672E0,function
-th20::SprtID::clear_flag_4b4_recursively,0x0044F130,function
+th20::SprtID::resume_recursively,0x0044F130,function
 StoneGreenReimu2Inf::reset,0x00531760,function
 StoneGreenReimu2Inf::start_phase,0x00531A50,function
 StoneGreenReimu2Inf::OnStoneAttack,0x00531850,function
@@ -3497,7 +3497,7 @@ StoneBaseInf::phase_active,0x00530500,function
 StoneBaseInf::unfocused_shooting,0x005343B0,function
 StoneBaseInf::focused_shooting,0x00534320,function
 StoneBaseInf::passive_active,0x00530540,function
-th20::SprtID::set_flag_4b4_recursively,0x0044F280,function
+th20::SprtID::suspend_recursively,0x0044F280,function
 StoneGreenReimu2Inf::StoneGreenReimu2Inf,0x00531650,function
 StoneGreenMarisa2Inf::StoneGreenMarisa2Inf,0x00531CC0,function
 th20::DiagnosticAllocator::allocate_object<StoneGreenReimu2Inf>,0x005315C0,function

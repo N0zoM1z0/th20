@@ -10,7 +10,7 @@ struct DamageHandle {
     std::uint32_t get() const;
     void operator=(std::uint32_t input);
     int equals(const DamageHandle& other) const;
-    DamageHandle enable_damage_flag4();
+    DamageHandle enable_bomb_damage();
     HitInf* resolve();
     void retire();
     void set_position(const FVector& position);

@@ -2,7 +2,7 @@
 
 namespace th20 {
 
-void __fastcall set_animation_flag_byte_01_one(SprtInf* animation);
+void __fastcall set_animation_blend_additive(SprtInf* animation);
 
 std::int32_t LaserBeamInf::initialize_laser(const void* input) {
     parameters=*static_cast<const LaserType3Parameters*>(input);
@@ -19,7 +19,7 @@ std::int32_t LaserBeamInf::initialize_laser(const void* input) {
     width=1.0f;
     unread_scalar=0.0f;
     animation_0.reset();
-    set_animation_flag_byte_01_one(&animation_0);
+    set_animation_blend_additive(&animation_0);
     return 0;
 }
 

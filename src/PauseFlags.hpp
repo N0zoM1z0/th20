@@ -9,7 +9,7 @@ namespace th20 {
 struct PauseFlags {
     std::uint32_t mode : 2;
     std::uint32_t practice : 1;
-    std::uint32_t retained : 29;
+    std::uint32_t unused_bits : 29;
     PauseFlags();
 };
 

@@ -68,12 +68,12 @@ int HitCtrlInf::query_damage(const FVector& position, const Vector2* bounds, flo
                 if (link->node_access()->target.get() == target.get()) continue;
                 link->node_access()->target = target.get();
                 auto* enemy = target.resolve();
-                if (enemy && link->node_access()->flags.fields.bit5) {
+                if (enemy && link->node_access()->flags.fields.forces_defeat) {
                     enemy->health_value()->force_defeat();
                     continue;
                 }
             }
-            if (secondary_damage && link->node_access()->flags.fields.bit4) *secondary_damage = 1;
+            if (secondary_damage && link->node_access()->flags.fields.bomb_damage) *secondary_damage = 1;
             HitInf* region = link->node_access();
             if (link->node_access()->damage_limit < 9999999 &&
                 link->node_access()->damage_limit <= link->node_access()->accumulated_damage) {
@@ -100,7 +100,7 @@ int HitCtrlInf::query_damage(const FVector& position, const Vector2* bounds, flo
                     reward_position += position;
                     weapon_stone_info(0)->record_damage(&reward_position,
                         !enemy->reward_multiplier_enabled() ? total : total * 10, 13);
-                    if (region->flags.fields.bit6) enemy->set_damage_marker(1);
+                    if (region->flags.fields.marks_enemy) enemy->set_damage_marker(1);
                 }
             }
         }

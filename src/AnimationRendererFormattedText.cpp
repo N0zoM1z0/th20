@@ -28,10 +28,10 @@ TextExtent __cdecl SprtCtrlInf::draw_formatted_text(
         animation->base.source_right, animation->base.source_bottom
     };
     animation->base.flags.visibility_bits.visible = 1;
-    std::uint32_t bit10 = (animation->base.flags.state_flags >> 10) & 1;
+    std::uint32_t outline_disabled = (animation->base.flags.state_flags >> 10) & 1;
     auto* texture = this->texture_for_sprite(sprite->texture_id);
     return submit_text(texture, sprite, horizontal << 1, layer, color,
-        formatted, bit10, font, align << 1,
+        formatted, outline_disabled, font, align << 1,
         &transform, mode, callback);
 }
 }

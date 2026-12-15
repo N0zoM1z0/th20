@@ -129,7 +129,7 @@ static_assert(sizeof(ReplayStageSlot) == 0x2C);
 struct ReplayFlagWord {
     union {
         std::uint32_t bits;
-        struct { std::uint32_t finalized:1, stopped:1, remaining:30; } fields;
+        struct { std::uint32_t finalized:1, stopped:1, unused_bits:30; } fields;
     };
     ReplayFlagWord() noexcept;
 };

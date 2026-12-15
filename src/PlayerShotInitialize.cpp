@@ -133,9 +133,9 @@ std::int32_t ShotInf::initialize(std::int32_t packed_record, std::int32_t frame,
     if (auto* region = damage.resolve()) {
         region->set_callback_index(1);
         region->set_shot_id(identifier);
-        region->set_bit6(1);
+        region->set_marks_enemy(1);
     }
-    flags.bit0_view.bit0 = 1;
+    flags.marker_view.marker = 1;
     if (initialize_callback && (this->*initialize_callback)(frame) != 0) {
         retire();
         return -1;

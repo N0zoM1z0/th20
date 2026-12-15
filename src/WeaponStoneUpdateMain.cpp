@@ -16,7 +16,7 @@ extern GameInf* current_game_controller;
 
 std::int32_t WeaponStoneInf::update_main() {
     if (current_game_controller!=nullptr &&
-        current_game_controller->flag_6_set()!=0 && phase!=0) {
+        current_game_controller->stage_clearing()!=0 && phase!=0) {
         aura.interrupt(1);
         aura=0u;
         phase=0;

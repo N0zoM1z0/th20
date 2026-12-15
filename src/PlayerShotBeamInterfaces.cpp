@@ -13,7 +13,7 @@ void Motion::add_position(const FVector& input) { position+=input; }
 void HitInf::set_length(float value) { dimensions.x=value; }
 void HitInf::set_beam_angle(float value) { motion.set_angle(value); angle=value; }
 void SprtInf::set_beam_fraction(float value) { base.uv_scale.x=value; base.flags.state_flags|=8; }
-std::uint32_t PlayerShotController::flag0_value() const { return flags_1255c.bits&1; }
+std::uint32_t PlayerShotController::options_rebuilt() const { return shot_flags.bits&1; }
 void PlayerShotController::set_group_count(std::int32_t group,std::uint32_t count,std::uint32_t) {
     auto& entries=group_shot_counts;
     entries[group]=count;

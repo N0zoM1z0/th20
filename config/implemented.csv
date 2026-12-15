@@ -555,8 +555,8 @@ th20::Session::clamped_practice_spell
 th20::enemy_controller
 th20::PlayerTable::add_continue_count
 th20::Session::increment_continue_count
-th20::Session::set_flag0
-th20::Session::set_flag1
+th20::Session::set_stage_restart
+th20::Session::set_unused_restart_flag
 th20::player_record
 th20::TaskInf::TaskInfo
 EnemyCtrlInf::EnemyCtrlInf
@@ -577,7 +577,7 @@ th20::GameInf::GameController
 th20::GameInf::update_suppressed
 th20::GameInf::animation_frozen
 th20::GameInf::restart
-th20::GameInf::clear_flag_6
+th20::GameInf::clear_stage_clearing
 th20::Bullet::Bullet
 th20::Bullet::~Bullet
 th20::BulletExtendedCommands::BulletExtendedCommands
@@ -794,9 +794,9 @@ th20::SprtInf::allocate_geometry
 th20::SprtInf::variables
 "th20::SprtGroupInf::spawn(const char*,int,int,Animation**)"
 "th20::SprtGroupInf::spawn(const char*,int,const Vector3&,float,int,Animation**)"
-th20::SprtGroupInf::spawn_flag8
-th20::SprtInf::clear_flag0_recursively
-th20::SprtInf::set_flag0_recursively
+th20::SprtGroupInf::spawn_entity_positioned
+th20::SprtInf::disable_drawing_recursively
+th20::SprtInf::enable_drawing_recursively
 th20::SprtInf::resume_recursively
 th20::SprtInf::suspend_recursively
 th20::AnimationChildLinks::operator[]
@@ -1009,7 +1009,7 @@ th20::BulletInf::set_reflection_bounds
 th20::PackedColor::operator=(uint32_t)
 EnemyCtrlInf::has_identifier
 th20::Graphics::next_scene_value
-th20::Session::flag5_value
+th20::Session::demo_playing_value
 th20::FrontInf::show_stage_title
 th20::LaserInf::reset_all_lasers
 th20::BulletInf::animation_file
@@ -1102,11 +1102,11 @@ PlayerInf::fixed_position_ref
 PlayerInf::set_clock_scale
 "th20::PlayerValues<IntPoint, 33>::end"
 th20::PlayerTable::clamped_second_player_enabled
-th20::Session::flag0_value
-PlayerInf::clear_entity_flag2
+th20::Session::stage_restart_value
+PlayerInf::clear_bomb_used
 PlayerInf::reset_initial_state
 PlayerInf::active_option_count
-th20::PlayerShotController::set_flag0
+th20::PlayerShotController::set_options_rebuilt
 th20::IntPoint::assign_scaled
 PlayerInf::set_option_snap_frames
 "th20::PlayerValues<PlayerOption, 10>::end"
@@ -1118,7 +1118,7 @@ th20::WeaponStoneInf::focused_offset
 th20::WeaponStoneInf::unfocused_offset
 th20::WeaponStoneInf::option_script_variant
 th20::WeaponStoneInf::initialize_option_pair
-th20::SprtGroupInf::spawn_flag2
+th20::SprtGroupInf::spawn_front
 PlayerInf::animation_file_ref
 PlayerInf::rebuild_option_animations
 th20::clear_animation_handle_value
@@ -1128,7 +1128,7 @@ EffectInf::queue_effect
 EnemyCtrlInf::graze_reward_active
 EffectInf::process_queued_effects
 EffectInf::spawn_effect
-th20::SprtGroupInf::spawn_flag4
+th20::SprtGroupInf::spawn_secondary
 EffectInf::spawn_effect_variant
 th20::PlayerShotController::reset_all
 th20::PlayerShotController::set_shot_frame
@@ -1201,9 +1201,9 @@ th20::FloatInterpolation::reset_timer
 th20::VectorInterpolation::reset_timer
 std::_Ptr_base<EtamaArgInf>::_Move_construct_from(std::shared_ptr<EtamaArgInf>&&)
 std::shared_ptr<EtamaArgInf>::shared_ptr(std::shared_ptr<EtamaArgInf>&&)
-th20::set_animation_flag_byte_01_zero
-th20::set_animation_flag_byte_01_one
-th20::set_animation_flag_byte_01_two
+th20::set_animation_blend_normal
+th20::set_animation_blend_additive
+th20::set_animation_blend_mode_two
 th20::interrupt_animation_mode2
 th20::SprtCtrlInf::mark_animation_tree_for_retirement
 th20::SprtCtrlInf::retire_handle
@@ -1395,7 +1395,7 @@ th20::SprtGroupInf::spawn_with_renderer_choice
 th20::SprtGroupInf::spawn(full 7-arg protocol)
 th20::RendererGroup::spawn_normal
 th20::RendererGroup::spawn_main_front
-th20::RendererGroup::spawn_flag6
+th20::RendererGroup::spawn_secondary_front
 th20::RendererGroup::spawn_secondary_back
 th20::RendererGroupArray::operator[]
 th20::SprtCtrlInf::prefer_alternate
@@ -1744,7 +1744,7 @@ th20::LaserInf::cancel_near
 th20::funcChainInf::enabled
 th20::GameInf::update_node_enabled
 th20::WeaponStoneInf::update_main
-th20::GameInf::flag_6_set
+th20::GameInf::stage_clearing
 th20::LaserDataInf::cancel_circle
 th20::LaserLineInf::cancel_circle
 th20::CurveEquationInf::LaserCurvePathState()
@@ -1793,10 +1793,10 @@ th20::CardTickCallback::operator()
 th20::SprtID::update_descendants_event4
 th20::IntrusiveList<Animation>::prepend
 th20::EnemyState::execute_opcode
-th20::SprtID::clear_flag0_recursively
+th20::SprtID::disable_drawing_recursively
 th20::EnemyState::spawn_animation
-th20::SprtGroupInf::spawn_flag2_position
-th20::set_enemy_state_flag_04_bit_9
+th20::SprtGroupInf::spawn_front_at
+th20::mark_enemy_for_release
 EffectInf::spawn_effect_at_position
 "std::array<uint8_t,32>::operator[]"
 th20::ScoreInf::metadata
@@ -1874,10 +1874,10 @@ PlayerInf::update_state_frame
 PlayerInf::revive_after_bomb
 PlayerInf::direction_from
 PlayerInf::set_position_xy
-PlayerInf::entity_flag5
+PlayerInf::clock_accelerated
 PlayerInf::motion_scale_value
 PlayerInf::set_extra_motion
-th20::GameInf::flag_19_set
+th20::GameInf::combat_frozen
 th20::InputButtonState::replay_pressed_bits
 th20::PlayerRecord::consume_power
 th20::PlayerRecord::clamped_default_bombs
@@ -2122,9 +2122,9 @@ th20::destroy_game_controller
 th20::GameInf::~GameController
 th20::GameInf::scalar_deleting_destructor
 th20::GameInf::~GameController::shared_noexcept_handler
-th20::Session::flag2_value
-th20::Session::flag4_value
-th20::Session::set_flag4
+th20::Session::advancing_stage_value
+th20::Session::continuing_value
+th20::Session::set_continuing
 th20::PlayerTable::clamped_start_stage
 th20::SoundEffectChannel::stop
 th20::SoundInf::clear_queued_track
@@ -2195,8 +2195,8 @@ th20::PlayerTable::set_bounded_maximum
 th20::PlayerTable::bounded_minimum_value
 th20::PlayerTable::set_scaled_bounded_value
 th20::Session::is_practice
-th20::Session::clear_flag3
-th20::Session::set_flag2
+th20::Session::clear_high_score_beaten
+th20::Session::set_advancing_stage
 th20::Session::set_high_score
 th20::Session::high_score_value
 th20::Session::set_high_score_continues
@@ -2234,8 +2234,8 @@ th20::SprtCtrlInf::reset_draw_cache
 th20::SprtCtrlInf::invalidate_draw_owner
 th20::SprtCtrlInf::set_draw_mode
 th20::SprtCtrlInf::reset_after_stage_draw
-th20::GameInf::flag_7_value
-th20::BackGroundInf::flag_3_value
+th20::GameInf::stage_finish_requested
+th20::BackGroundInf::hidden_value
 th20::PlayerTable::add_stage_frames
 th20::PlayerTable::add_music_frames
 th20::Graphics::request_scene
@@ -2254,14 +2254,14 @@ th20::GameInf::prepare_stage_frame
 th20::GameInf::initialize_first_frame
 th20::PlayerTable::clamped_continue_count
 th20::Session::clamped_continue_count
-th20::Session::flag3_value
-th20::Session::set_flag3
+th20::Session::high_score_beaten_value
+th20::Session::mark_high_score_beaten
 th20::FrontInf::advance_frame
 th20::FrontInf::update
 th20::FrontInf::reset_transition
 th20::FrontInf::front_animation_file
 EnemyCtrlInf::hud_disabled
-th20::GameInf::flag16_value
+th20::GameInf::pause_blocked
 EnemyInf::hud_hidden
 EnemyInf::is_tangible
 EnemyInf::has_hurtbox
@@ -2296,7 +2296,7 @@ th20::PlayerFeedback::draw
 th20::format_padded_integer
 th20::FrontInf::enable
 th20::FrontInf::clear_dialogue_marker
-"th20::SprtGroupInf::spawn_flag4(const char*,int,int,Animation**)"
+"th20::SprtGroupInf::spawn_secondary(const char*,int,int,Animation**)"
 th20::Session::primary_profile_kind_forward
 th20::PlayerRecord::profile_kind
 th20::AsciiInf::enqueue_text
@@ -2320,7 +2320,7 @@ th20::ProgressMetadata::register_used_stone
 th20::PlayerRecord::set_starting_configuration
 "th20::SprtInf::interpolate_color(int,int,uint32_t,uint32_t)"
 th20::SprtID::set_packed_color
-"th20::SprtGroupInf::spawn_flag4(const char*,int,const Vector3&,Animation**)"
+"th20::SprtGroupInf::spawn_secondary(const char*,int,const Vector3&,Animation**)"
 th20::Cursor::operator=(int32_t)
 "std::array<uint32_t,9>::at"
 th20::begin(ProgressComponents)
@@ -2446,7 +2446,7 @@ th20::Motion::add_position
 th20::HitInf::set_length
 th20::HitInf::set_beam_angle
 th20::SprtInf::set_beam_fraction
-th20::PlayerShotController::flag0_value
+th20::PlayerShotController::options_rebuilt
 th20::PlayerShotController::set_group_count
 th20::WeaponStoneInf::shot_script_index
 th20::WeaponStoneInf::beam_suppressed
@@ -2487,7 +2487,7 @@ th20::ShotInf::finish_hit
 th20::ShotInf::hit_effect
 th20::HitInf::damage_value
 th20::HitInf::set_hit_interval
-th20::HitInf::set_bit6
+th20::HitInf::set_marks_enemy
 th20::HitInf::set_speed
 th20::HitInf::set_motion
 th20::ShotInf::hit_continuous
@@ -2581,7 +2581,7 @@ th20::PlayerTable::add_miss_count
 EffectInf::spawn_script
 EnemyCtrlInf::notify_player_death
 PlayerInf::enter_death_state
-th20::SprtID::set_flag0_recursively
+th20::SprtID::enable_drawing_recursively
 th20::Timer::add_unscaled
 th20::SprtInf::hide
 th20::BackGroundInf::draw_objects_for_layer
@@ -2637,11 +2637,11 @@ StoneMenuInf::visible_nonzero
 StoneMenuInf::visible_is_3
 th20::ScoreInf::has_saved_metadata
 th20::Session::set_title_idle_frames
-th20::Session::set_flag5
+th20::Session::set_demo_playing
 th20::Session::set_demo_replay_index
 th20::Session::set_saved_difficulty
 th20::Session::set_practice_lives
-th20::Session::set_flag6
+th20::Session::set_unused_demo_flag
 th20::title_sample_keyboard
 TitleInf::load
 TitleInf::select_entry
@@ -2748,8 +2748,8 @@ th20::BombInf::update
 th20::BombInf::update_callback
 th20::BombInf::draw_callback
 th20::BombInf::can_start
-th20::HitInf::enable_flag4
-th20::DamageHandle::enable_damage_flag4
+th20::HitInf::enable_bomb_damage
+th20::DamageHandle::enable_bomb_damage
 th20::SprtCtrlInf::set_handle_scale
 th20::SprtID::set_scale
 th20::PlayerFeedback::update
@@ -3149,7 +3149,7 @@ th20::create_stage_clear
 th20::EnemyState::update_damage
 EnemyInf::check_life_phase
 EnemyInf::check_timed_phase
-th20::CardInf::flag_3_value
+th20::CardInf::bonus_frozen
 th20::CardInf::reduces_enemy_damage
 th20::CardInf::request_phase_timeout
 th20::FrontInf::set_phase_time
@@ -3441,7 +3441,7 @@ th20::LoadingInf::elapsed_frames
 "th20::Worker::start<int(__stdcall)(TitleInf*),TitleInf*>"
 th20::FrontInf::retire_for_transition
 th20::Timer::operator/
-PlayerInf::set_entity_flag5
+PlayerInf::set_clock_accelerated
 th20::DiagnosticAllocator::release_referenced_object<EnemyInf>
 EnemyCtrlInf::update
 TrophyInf::TrophyInf
@@ -3473,7 +3473,7 @@ th20::EclResourceInf::include_resources
 th20::SprtCtrlInf::find_file
 EnemyCtrlInf::set_animation_file
 EffectStoneGaugeLineInf::EffectStoneGaugeLineInf
-th20::SprtID::clear_flag_4b4_recursively
+th20::SprtID::resume_recursively
 StoneGreenReimu2Inf::reset
 StoneGreenReimu2Inf::start_phase
 StoneGreenReimu2Inf::OnStoneAttack
@@ -3495,7 +3495,7 @@ StoneBaseInf::phase_active
 StoneBaseInf::unfocused_shooting
 StoneBaseInf::focused_shooting
 StoneBaseInf::passive_active
-th20::SprtID::set_flag_4b4_recursively
+th20::SprtID::suspend_recursively
 StoneGreenReimu2Inf::StoneGreenReimu2Inf
 StoneGreenMarisa2Inf::StoneGreenMarisa2Inf
 th20::DiagnosticAllocator::allocate_object<StoneGreenReimu2Inf>

@@ -55,7 +55,7 @@ struct WriteLiveText {
     void operator()() const {
         const char* text = dialogue_text::decode(reinterpret_cast<const char*>(dialogue->script + 4));
         int font;
-        if (dialogue->flags.flag_1) {
+        if (dialogue->flags.alternate_font) {
             font = 13;
         } else {
             font = 4;
@@ -105,7 +105,7 @@ struct WriteTextCopy {
         set_next_text_outline_scale(0.6f);
         const char* contents = text.c_str();
         int font;
-        if (dialogue->flags.flag_1) {
+        if (dialogue->flags.alternate_font) {
             font = 13;
         } else {
             font = 4;

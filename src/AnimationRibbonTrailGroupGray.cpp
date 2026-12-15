@@ -5,7 +5,7 @@
 #include <cstdint>
 namespace th20 {
 extern GameRandom progress_random;
-void __fastcall set_animation_flag_byte_01_zero(SprtInf* animation);
+void __fastcall set_animation_blend_normal(SprtInf* animation);
 std::int32_t EffectLineEffectInf::configure_gray(const FVector& position, std::int32_t unused_token) {
     points[0].x=0.0f;
     points[0].y=0.0f;
@@ -24,7 +24,7 @@ std::int32_t EffectLineEffectInf::configure_gray(const FVector& position, std::i
     }
     animation->set_position(position);
     animation->set_layer(19);
-    set_animation_flag_byte_01_zero(animation);
+    set_animation_blend_normal(animation);
     return 0;
 }
 }

@@ -24,11 +24,11 @@ const char* EnemyInf::check_timed_phase() {
                 phase.life = -1;
                 state.phase_timer = 0;
                 state.flags.state_word |= 0x100u;
-                if (!context->card()->flag_3_value()) {
+                if (!context->card()->bonus_frozen()) {
                     context->card()->request_phase_timeout();
                     context->card()->refresh();
                     context->enemy_controller()->set_capture_eligible(0);
-                } else if (context->card()->flag_3_value() && context->card()->active()) {
+                } else if (context->card()->bonus_frozen() && context->card()->active()) {
                     state.flags.state_word &= ~0x100u;
                     context->player_record()->add_phase_bonus_earned(state.section_credit);
                 }

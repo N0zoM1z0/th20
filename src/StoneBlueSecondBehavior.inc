@@ -21,6 +21,6 @@ int BLUE_SECOND_OWNER::end_phase() {
     return 0;
 }
 int BLUE_SECOND_OWNER::cancel_phase() {
-    phase_animation.clear_flag0_recursively();
+    phase_animation.disable_drawing_recursively();
     return 0;
 }

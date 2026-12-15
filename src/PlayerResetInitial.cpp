@@ -24,7 +24,7 @@ void PlayerInf::reset_initial_state() {
     clear_option_animations();
     rebuild_option_animations(-1);
     movement_scale = constants::one;
-    clear_entity_flag2();
+    clear_bomb_used();
     interpolation.stop();
     collision_expansion = constants::one;
     // Establish the default clock before refreshing the recent position history.
@@ -63,13 +63,13 @@ void PlayerInf::reset_initial_state() {
     animation_scripts[3]=3;
     animation_scripts[4]=4;
     if (player_table().clamped_second_player_enabled() == 0 &&
-        session.flag0_value() == 0 && view_index == 1)
+        session.stage_restart_value() == 0 && view_index == 1)
         enter_special_state();
 }
 
 
 void PlayerInf::enter_special_state() {
-    animation.clear_flag0_recursively();
+    animation.disable_drawing_recursively();
     set_state_value(6);
     suspend_option_animations();
 }

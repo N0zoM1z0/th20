@@ -43,7 +43,7 @@ struct RendererGroup {
     SprtID spawn_normal(SprtInf* anim);
     SprtID spawn_main_front(SprtInf* anim);
     SprtID spawn_secondary_back(SprtInf* anim);
-    SprtID spawn_flag6(SprtInf* anim);
+    SprtID spawn_secondary_front(SprtInf* anim);
     int classify_primary(int identifier);
     int classify_secondary(int identifier);
 };
@@ -167,7 +167,7 @@ public:
     void detach_file(SprtGroupInf* file, char flag);
     void cleanup_texture(SprtGroupTexInf* record);
     void release_file_slot(std::int32_t index);
-    void retire_file_animations(std::int32_t index, char preserve_flag1);
+    void retire_file_animations(std::int32_t index, char preserve_kept_animations);
     void finalize_uploaded_texture(IDirect3DTexture9* texture);
     std::int32_t create_embedded_texture(SprtGroupTexInf*, const EmbeddedTextureHeader*,
         std::int32_t, std::int32_t, std::int32_t);
@@ -197,7 +197,7 @@ public:
         IDirect3DBaseTexture9* texture, SprtDataInf* sprite,
         std::int32_t horizontal_offset, std::int32_t layer,
         std::uint32_t color, const char* formatted,
-        std::int32_t bit10, std::int32_t font, std::int32_t align,
+        std::int32_t outline_disabled, std::int32_t font, std::int32_t align,
         const TextRect* transform, std::int32_t mode,
         std::function<void()> callback);
     TextExtent __cdecl draw_right_aligned_text(

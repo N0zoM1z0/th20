@@ -12,7 +12,7 @@ void YELLOW_FIRST_OWNER::update_options(int count) {
                 hit_controller(0)->create_circle(position, 32.0f, 0.0f, 9999999, 2).value;
             YELLOW_FIRST_DAMAGE[index].resolve()->set_hit_interval(3);
             YELLOW_FIRST_DAMAGE[index].resolve()->set_damage_limit(9999999);
-            YELLOW_FIRST_DAMAGE[index].resolve()->set_bit6(1);
+            YELLOW_FIRST_DAMAGE[index].resolve()->set_marks_enemy(1);
         }
         YELLOW_FIRST_ANIMATIONS[index].set_position_forward(position);
         YELLOW_FIRST_DAMAGE[index].set_position(position);

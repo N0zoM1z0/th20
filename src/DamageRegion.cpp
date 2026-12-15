@@ -62,8 +62,8 @@ std::uint32_t HitInf::configure_rectangle(const FVector& center,float width,floa
                                                std::int32_t duration,std::int32_t input_damage) {
     flags.fields.active=1;
     flags.fields.kind=0;
-    flags.fields.bit4=0;
-    flags.fields.bit6=0;
+    flags.fields.bomb_damage=0;
+    flags.fields.marks_enemy=0;
     motion.clear();
     set_position(center);
     dimensions.x=width;
@@ -85,8 +85,8 @@ std::uint32_t HitInf::configure_circle(const FVector& center,float radius,float 
                                             std::int32_t duration,std::int32_t input_damage) {
     flags.fields.active=1;
     flags.fields.kind=1;
-    flags.fields.bit4=0;
-    flags.fields.bit6=0;
+    flags.fields.bomb_damage=0;
+    flags.fields.marks_enemy=0;
     motion.clear();
     set_position(center);
     radius_a=radius;

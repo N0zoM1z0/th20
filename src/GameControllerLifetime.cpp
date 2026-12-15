@@ -30,15 +30,15 @@ TaskInf* pause_task();
 
 GameInf::~GameInf() {
     ecl_diagnostic_hint("shutdown GameTaskInf\n");
-    clear_flag_6();
+    clear_stage_clearing();
     if (progress_save_manager) progress_save_manager->commit();
     default_timer_clock.set(1.0f);
     graphics_scene_draw_hook = nullptr;
     graphics_overlay_draw_hook = nullptr;
     if (process_graphics.next_scene_value() == 10 || process_graphics.next_scene_value() == 11) {
         current_ascii->create_transition_animation(480.0f, 392.0f);
-        if (process_graphics.next_scene_value() == 22) session.set_flag1(1);
-        session.set_flag0(1);
+        if (process_graphics.next_scene_value() == 22) session.set_unused_restart_flag(1);
+        session.set_stage_restart(1);
     } else if (process_graphics.next_scene_value() == 4) {
         current_ascii->create_transition_animation(480.0f, 392.0f);
         ecl_diagnostic_hint(" Goto Title\n");
@@ -50,13 +50,13 @@ GameInf::~GameInf() {
         ecl_diagnostic_hint(" Continue\n");
         if (player_table().clamped_start_stage() != player_table().clamped_stage()) {
             session.increment_continue_count();
-            session.set_flag4(1);
+            session.set_continuing(1);
         }
-        session.set_flag0(1);
+        session.set_stage_restart(1);
     } else if (process_graphics.next_scene_value()) {
         // A pending scene takes no action here.
     }
-    if (!session.flag2_value()) {
+    if (!session.advancing_stage_value()) {
         if (process_graphics.next_scene_value() != 15 && process_graphics.next_scene_value() != 16)
             release_scene_task(current_replay_record);
         release_scene_task(process_stage_resource);
@@ -80,7 +80,7 @@ GameInf::~GameInf() {
         static_cast<TaskInf*>(current_replay_record)->disable();
         item_controller(0)->initialize_pool();
     }
-    if (!session.flag0_value() && !session.flag4_value()) {
+    if (!session.stage_restart_value() && !session.continuing_value()) {
         destroy_enemy_controller(0);
     } else {
         enemy_controller(0)->retire_for_transition();
@@ -96,13 +96,13 @@ GameInf::~GameInf() {
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
     current_game_controller = nullptr;
-    if (!(session.is_spell_practice() && session.flag0_value()) && !session.flag2_value()
+    if (!(session.is_spell_practice() && session.stage_restart_value()) && !session.advancing_stage_value()
             && !((session.flags.bits >> 5) & 1u)) {
         process_graphics.stop_background_music();
         process_sound.clear_queued_track();
     }
     process_sound.clear_effect_requests();
-    if (session.flag0_value()) process_graphics.clear_color = 0;
+    if (session.stage_restart_value()) process_graphics.clear_color = 0;
     else process_graphics.clear_color = 0xff000000;
     release_scene_task(current_stage_clear);
 }

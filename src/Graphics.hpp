@@ -29,7 +29,7 @@ struct GraphicsFlags {
     std::uint32_t unused_after_redirect:1, unused_before_joystick:1;
     // Set when joyGetPosEx answers for either legacy joystick.
     std::uint32_t legacy_joystick_present:1;
-    std::uint32_t unused_after_joystick:1, retained:18;
+    std::uint32_t unused_after_joystick:1, unused_bits:18;
     GraphicsFlags();
 };
 // Graphics state: two matrices, three presentation records, six viewports

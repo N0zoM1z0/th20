@@ -34,14 +34,14 @@ TextExtent __cdecl SprtCtrlInf::draw_centered_text(
     transform.right = animation->base.source_right;
     transform.bottom = animation->base.source_bottom;
     animation->base.flags.visibility_bits.visible = 1;
-    std::uint32_t bit10 = (animation->base.flags.state_flags >> 10) & 1;
+    std::uint32_t outline_disabled = (animation->base.flags.state_flags >> 10) & 1;
     std::int32_t offset = static_cast<std::int32_t>(
         sprite->width / 2.0f -
         ((static_cast<float>(std::strlen(formatted)) *
           (glyph_width * 2.0f - constants::one)) / 4.0f));
     auto* texture = this->texture_for_sprite(sprite->texture_id);
     return submit_text(texture, sprite, offset, layer, color,
-        formatted, bit10, font, align << 1,
+        formatted, outline_disabled, font, align << 1,
         &transform, mode, callback);
 }
 }

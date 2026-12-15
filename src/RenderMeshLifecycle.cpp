@@ -27,7 +27,7 @@ RenderMeshInf::RenderMeshInf(std::int32_t num_columns,std::int32_t num_rows,
         root=process_graphics.create_grid_strip(2,0);
         SprtInf* animation=root.resolve();
         animation->user_data=this;
-        animation->clear_flag0_recursively();
+        animation->disable_drawing_recursively();
         for (std::int32_t column=0;column<columns-1;++column) {
             SprtInf* animation=(strip_handles[column]=process_graphics.create_grid_strip(num_rows,0)).resolve();
             strips[column]=animation;
@@ -40,7 +40,7 @@ RenderMeshInf::RenderMeshInf(std::int32_t num_columns,std::int32_t num_rows,
         root=process_graphics.create_surface_strip(2,script);
         SprtInf* animation=root.resolve();
         animation->user_data=this;
-        animation->clear_flag0_recursively();
+        animation->disable_drawing_recursively();
         animation->set_layer(27);
         for (std::int32_t column=0;column<columns-1;++column) {
             SprtInf* animation=(strip_handles[column]=process_graphics.create_surface_strip(num_rows,script)).resolve();

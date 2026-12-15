@@ -88,7 +88,7 @@ void StoneMenuInf::transition(std::int32_t mode) {
     case 2:
         age = 0;
         state = 8;
-        character_preview = animation_file()->spawn_flag4("stone", 1,
+        character_preview = animation_file()->spawn_secondary("stone", 1,
             FVector(1e+03f, 8e+02f, 0), nullptr);
         character_preview.update_descendants_event4();
         break;

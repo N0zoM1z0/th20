@@ -16,10 +16,10 @@ union WindowFlags {
         std::uint32_t device_reset : 1 = 0;
         std::uint32_t unlimited : 1 = 0;
         std::uint32_t startup_dialog_state : 2 = 0;
-        std::uint32_t bit5 : 1 = 0;
-        std::uint32_t bit6 : 1 = 0;
-        std::uint32_t bit7 : 1 = 0;
-        std::uint32_t retained : 24;
+        std::uint32_t unused_flag : 1 = 0;
+        std::uint32_t snapshot_disabled : 1 = 0;
+        std::uint32_t background_painted : 1 = 0;
+        std::uint32_t unused_bits : 24;
         Bits();
     } bits;
 };

@@ -20,28 +20,28 @@ std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
 // The half-width is computed while the renderer arguments are evaluated;
 // the forced inline keeps the scale-first, width-second order.
-static __forceinline std::int32_t draw_shape_43c780_with_expanded_width(
+static __forceinline std::int32_t draw_rotated_ring_with_expanded_width(
         SprtCtrlInf* renderer, const FVector& position,
         float scale, float width, float height, float angle, int count,
         std::uint32_t color0, std::uint32_t color1) {
     return renderer->draw_rotated_ring(position.x, position.y, scale,
         width + (height / 2.0f), height, angle, count, color0, color1);
 }
-static __forceinline std::int32_t draw_shape_43c780_with_reduced_width(
+static __forceinline std::int32_t draw_rotated_ring_with_reduced_width(
         SprtCtrlInf* renderer, const FVector& position,
         float scale, float width, float height, float angle, int count,
         std::uint32_t color0, std::uint32_t color1) {
     return renderer->draw_rotated_ring(position.x, position.y, scale,
         width - (height / 2.0f), height, angle, count, color0, color1);
 }
-static __forceinline std::int32_t draw_shape_43df30_with_expanded_width(
+static __forceinline std::int32_t draw_alternate_strip_with_expanded_width(
         SprtCtrlInf* renderer, const FVector& position,
         float scale, float width, float height, float angle, int count,
         std::uint32_t color0, std::uint32_t color1) {
     return renderer->draw_alternate_strip(position.x, position.y,
         width + (height / 2.0f), scale, height, angle, count, color0, color1);
 }
-static __forceinline std::int32_t draw_shape_43df30_with_reduced_width(
+static __forceinline std::int32_t draw_alternate_strip_with_reduced_width(
         SprtCtrlInf* renderer, const FVector& position,
         float scale, float width, float height, float angle, int count,
         std::uint32_t color0, std::uint32_t color1) {
@@ -246,7 +246,7 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
         const auto second_color=animation_draw_secondary_color(animation);
         const auto first_color=animation_draw_color(animation);
         const auto quad_count=animation->base.variables.draw_shape_count;
-        draw_shape_43c780_with_expanded_width(
+        draw_rotated_ring_with_expanded_width(
             this,position,
             animation_inherited_aux_scale_x(animation)+(height/2.0f),
             width,height,angle,quad_count,first_color,second_color);
@@ -257,7 +257,7 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
         const auto second_color=animation_draw_secondary_color(animation);
         const auto first_color=animation_draw_color(animation);
         const auto quad_count=animation->base.variables.draw_shape_count;
-        draw_shape_43c780_with_reduced_width(
+        draw_rotated_ring_with_reduced_width(
             this,position,
             animation_inherited_aux_scale_x(animation)-(height/2.0f),
             width,height,angle,quad_count,first_color,second_color);
@@ -304,7 +304,7 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
         const auto secondary_color=animation_draw_secondary_color(animation);
         const auto primary_color=animation_draw_color(animation);
         const auto quad_count=animation->base.variables.draw_shape_count;
-        draw_shape_43df30_with_expanded_width(
+        draw_alternate_strip_with_expanded_width(
             this,position,
             animation_inherited_aux_scale_x(animation)+(height/2.0f),
             width,height,angle,quad_count,primary_color,secondary_color);
@@ -314,7 +314,7 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
         const auto secondary_color=animation_draw_secondary_color(animation);
         const auto primary_color=animation_draw_color(animation);
         const auto quad_count=animation->base.variables.draw_shape_count;
-        draw_shape_43df30_with_reduced_width(
+        draw_alternate_strip_with_reduced_width(
             this,position,
             animation_inherited_aux_scale_x(animation)-(height/2.0f),
             width,height,angle,quad_count,primary_color,secondary_color);

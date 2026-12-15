@@ -6,7 +6,7 @@
 namespace th20 {
 struct RibbonSoloGroupOptions {
     FVector position;
-    std::uint8_t unknown_0c_to_24[0x18];
+    std::uint8_t unused_parameter_lanes[0x18];
     std::uint32_t length_bits;
 };
 static_assert(offsetof(RibbonSoloGroupOptions,length_bits)==0x24);

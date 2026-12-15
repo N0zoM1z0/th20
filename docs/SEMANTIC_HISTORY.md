@@ -593,3 +593,21 @@ PI unchanged; link-time aliases 78 to 57; the debt report is zero in every
 source category. The Lunatic all-clear replay gives the original's state
 sequence (153,333 runs; 7 load-wait runs differ in length, as between two runs
 of the original).
+
+### Numbered bits and flag methods — 2026-12-15
+
+The last placeholders were numbered bit-fields and methods that named a flag
+by its bit (`SessionFlags::bit4`, `DialogueFlags::flag_1`,
+`Session::set_flag3`, `SprtID::set_flag_4b4_recursively`,
+`set_animation_flag_byte_01_one`). Proposals with their evidence are in
+[round4-bits.tsv](semantic-name-proposals/round4-bits.tsv); examples:
+`Session::mark_high_score_beaten`, `continuing`, `demo_playing`,
+`GameInf::stage_clearing`, `DamageRegionFlags::bomb_damage`,
+`marks_enemy`, `SprtID::suspend_recursively`/`resume_recursively`,
+`enable_drawing_recursively`, `SprtGroupInf::spawn_front`,
+`set_animation_blend_additive`, and the text `outline_disabled` parameter.
+Bits nothing reads are `unused_*`. Six source files that carried bit numbers
+in their names were renamed to match.
+
+Oracles: all 3,815 units exact (closure rebuilt); game links and runs; PI
+unchanged.

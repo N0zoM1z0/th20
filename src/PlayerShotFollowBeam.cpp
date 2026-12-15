@@ -55,7 +55,7 @@ std::int32_t ShotInf::update_follow_beam() {
         if (record->beam_lifetime==0 && owner->shot_frame()<0) goto retire_beam;
         if (context->player()->state_value()==2) goto retire_beam;
         if (context->player()->state_value()==4) goto retire_beam;
-        if (owner->flag0_value()) goto retire_beam;
+        if (owner->options_rebuilt()) goto retire_beam;
         if (current_front && current_front->has_dialogue()) goto retire_beam;
         if (!context->enemy_controller()) goto retire_beam;
         if (record->beam_lifetime>0) {

@@ -7,8 +7,8 @@
 
 using namespace th20;
 
-void PlayerInf::set_entity_flag5(std::uint32_t value) {
-    entity_flags.flag5_view.bit_5 = value;
+void PlayerInf::set_clock_accelerated(std::uint32_t value) {
+    entity_flags.clock_accelerated_view.clock_accelerated = value;
 }
 
 namespace th20 {
@@ -51,9 +51,9 @@ std::int32_t EnemyCtrlInf::update() {
     }
     { stone_enemy_controller()->update(); }
     if (context->player()->clock_scale_value() > 1.01f) {
-        context->player()->set_entity_flag5(1);
+        context->player()->set_clock_accelerated(1);
     } else {
-        context->player()->set_entity_flag5(0);
+        context->player()->set_clock_accelerated(0);
     }
     context->player()->set_clock_scale(1.0f);
     data.unread_update_clock++;

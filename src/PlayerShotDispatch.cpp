@@ -12,6 +12,6 @@ void WeaponStoneInf::shoot(std::int32_t frame,std::int32_t secondary_frame,std::
 }
 std::int32_t PlayerShotController::shot_frame() const { return timer_12400; }
 void PlayerShotController::set_reduced_shot_scale(std::uint32_t value) {
-    flags_1255c.shot_scale_view.reduced_scale=value;
+    shot_flags.shot_scale_view.reduced_scale=value;
 }
 }

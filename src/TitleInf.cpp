@@ -542,16 +542,16 @@ std::int32_t TitleInf::update_difficulty_menu() {
         set_substate(1);
         if (session.mode() < 4) {
             if (!progress_save_manager->statistic_complete(0))
-                find_child(slot, 0x11).clear_flag0_recursively();
+                find_child(slot, 0x11).disable_drawing_recursively();
             if (!progress_save_manager->statistic_complete(1))
-                find_child(slot, 0x12).clear_flag0_recursively();
+                find_child(slot, 0x12).disable_drawing_recursively();
             if (!progress_save_manager->statistic_complete(2))
-                find_child(slot, 0x13).clear_flag0_recursively();
+                find_child(slot, 0x13).disable_drawing_recursively();
             if (!progress_save_manager->statistic_complete(3))
-                find_child(slot, 0x14).clear_flag0_recursively();
+                find_child(slot, 0x14).disable_drawing_recursively();
         } else {
             if (!progress_save_manager->statistic_complete(4))
-                find_child(slot, 0x15).clear_flag0_recursively();
+                find_child(slot, 0x15).disable_drawing_recursively();
         }
     case 1:
         if (mode_timer.greater_than(6)) set_substate(2);
@@ -661,13 +661,13 @@ std::int32_t TitleInf::update_character_menu() {
         }
         set_substate(1);
         if (!progress_save_manager->statistic_in_all_profiles(session.mode(), 0))
-            find_child(slot, 0xF).clear_flag0_recursively();
+            find_child(slot, 0xF).disable_drawing_recursively();
         else
-            find_child(slot, 0xF).set_flag0_recursively();
+            find_child(slot, 0xF).enable_drawing_recursively();
         if (!progress_save_manager->statistic_in_all_profiles(session.mode(), 1))
-            find_child(slot, 0x10).clear_flag0_recursively();
+            find_child(slot, 0x10).disable_drawing_recursively();
         else
-            find_child(slot, 0x10).set_flag0_recursively();
+            find_child(slot, 0x10).enable_drawing_recursively();
         if (title_return_menu == 4 || title_return_menu == 5) {
             menu_cursor = session.primary_profile_kind();
             send_event(slot, static_cast<std::int16_t>(menu_cursor.current_value() + 7));
@@ -732,8 +732,8 @@ std::int32_t TitleInf::update_character_menu() {
                 progress_save_manager->configuration_choice(2, session.primary_profile_kind()));
             weapon_stone_info(0)->configure_passive_weapon(session.primary_profile_kind(),
                 progress_save_manager->configuration_choice(3, session.primary_profile_kind()));
-            find_child(slot, 0xF).clear_flag0_recursively();
-            find_child(slot, 0x10).clear_flag0_recursively();
+            find_child(slot, 0xF).disable_drawing_recursively();
+            find_child(slot, 0x10).disable_drawing_recursively();
             interrupt_handle(slot, 6);
             interrupt_and_clear_handle(0x23);
         }
@@ -1705,7 +1705,7 @@ std::int32_t TitleInf::update_stone_select() {
         for (auto stone : ProgressProfiles::all) {
             if (!progress_save_manager->profile_statistic(session.mode(),
                     session.primary_profile_kind(), stone))
-                find_child(stone_slot, stone + 0x16).clear_flag0_recursively();
+                find_child(stone_slot, stone + 0x16).disable_drawing_recursively();
         }
         last_stone = -1;
         last_stone_page = -1;
@@ -1796,7 +1796,7 @@ std::int32_t TitleInf::update_stone_select() {
     case 4:
         if (mode_timer.at_least(6)) {
             for (auto stone : ProgressProfiles::all)
-                find_child(stone_slot, stone + 0x16).clear_flag0_recursively();
+                find_child(stone_slot, stone + 0x16).disable_drawing_recursively();
             title_profile_selection = session.primary_character_index();
             interrupt_and_clear_handle(stone_slot);
             find_child(slot, player_record(0)->character_value() + 6)
@@ -2053,8 +2053,8 @@ std::int32_t TitleInf::update_frame() {
         if (TITLE_INPUT(current_bits, 0xFFFF))
             session.set_title_idle_frames(0);
         if (session.title_idle_frames_value() >= 1800) {
-            session.set_flag5(1);
-            session.set_flag6(0);
+            session.set_demo_playing(1);
+            session.set_unused_demo_flag(0);
             strcpy_s(selected_replay_path, 256, title_demo_replays[session.demo_replay_index_value()]);
             ReplayRecord* const demo = load_replay(selected_replay_path);
             session.set_demo_replay_index((session.demo_replay_index_value() + 1) % 4);
@@ -2116,14 +2116,14 @@ std::int32_t TitleInf::update_frame() {
             draw_node->enable();
             goto score_entry;
         }
-        if (!session.flag5_value()) {
+        if (!session.demo_playing_value()) {
             title_flags.music_pending = 1;
             music_restart_frames = 0;
         } else {
             title_flags.music_pending = 0;
             session.set_mode(session.saved_difficulty_value());
         }
-        session.set_flag5(0);
+        session.set_demo_playing(0);
         if (title_return_menu == 0)
             title_flags.initial_menu = 1;
         else

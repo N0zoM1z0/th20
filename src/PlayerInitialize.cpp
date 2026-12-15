@@ -107,7 +107,7 @@ std::int32_t PlayerInf::initialize(std::int32_t view) {
         option.previous_fixed_position.y = -400 * 128;
         option.select_context(view_index);
     }
-    clear_entity_flag2();
+    clear_bomb_used();
     interpolation.stop();
     collision_expansion = 1.0f;
     feedback.initialize(view);

@@ -106,7 +106,7 @@ MsgInf::MsgInf(std::uint8_t* input)
     text_position.y = 640.0f;
     text_position.z = 0.0f;
     text_width = 320.0f;
-    flags.flag_6 = 0;
+    flags.skip_requested = 0;
     skip_cooldown = 0;
 }
 

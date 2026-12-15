@@ -87,14 +87,14 @@ LRESULT CALLBACK window_procedure(HWND window, UINT message, WPARAM wparam, LPAR
     case WM_ERASEBKGND:
         return 1;
     case WM_PAINT:
-        if (!window_state.flags.bits.bit7) {
+        if (!window_state.flags.bits.background_painted) {
             PAINTSTRUCT paint;
             HDC context = BeginPaint(window, &paint);
             HBRUSH brush = CreateSolidBrush(RGB(0, 0, 0));
             FillRect(context, &paint.rcPaint, brush);
             DeleteObject(brush);
             EndPaint(window, &paint);
-            window_state.flags.bits.bit7 = 1;
+            window_state.flags.bits.background_painted = 1;
         }
         break;
         break;

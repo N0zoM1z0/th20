@@ -22,7 +22,7 @@ SprtID SprtGroupInf::spawn_child(std::int32_t script,SprtInf* parent,std::uint32
     animation->spawn_flags=flags;
     if(renderer_value!=0) {
         if((flags&4u)!=0 && (flags&2u)!=0) {
-            result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_flag6(animation);
+            result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_secondary_front(animation);
             animation->base.flags.render_bits.mode=0;
         } else if((flags&4u)!=0) {
             result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_secondary_back(animation);

@@ -30,27 +30,27 @@ void ReplayInf::mark_playback_stopped() {
 namespace th20 {
 
 void FrontInf::clear_replay_front_handle() {
-    tally_animation.clear_flag0_recursively();
+    tally_animation.disable_drawing_recursively();
 }
 
 void FrontInf::clear_replay_front_panels() {
-    (timer_digits[0])->clear_flag0_recursively();
-    (timer_digits[1])->clear_flag0_recursively();
+    (timer_digits[0])->disable_drawing_recursively();
+    (timer_digits[1])->disable_drawing_recursively();
 }
 
 void MsgInf::clear_replay_dialogue_handles() {
     for (std::int32_t i = 0; i < 4; ++i) {
-        portraits[i].clear_flag0_recursively();
-        portrait_overlays[i].clear_flag0_recursively();
+        portraits[i].disable_drawing_recursively();
+        portrait_overlays[i].disable_drawing_recursively();
     }
-    unspawned_speaker_handle.clear_flag0_recursively();
-    first_line.clear_flag0_recursively();
-    second_line.clear_flag0_recursively();
-    first_ruby.clear_flag0_recursively();
-    second_ruby.clear_flag0_recursively();
-    boss_name_animation.clear_flag0_recursively();
-    unspawned_pause_handle.clear_flag0_recursively();
-    box.clear_flag0_recursively();
+    unspawned_speaker_handle.disable_drawing_recursively();
+    first_line.disable_drawing_recursively();
+    second_line.disable_drawing_recursively();
+    first_ruby.disable_drawing_recursively();
+    second_ruby.disable_drawing_recursively();
+    boss_name_animation.disable_drawing_recursively();
+    unspawned_pause_handle.disable_drawing_recursively();
+    box.disable_drawing_recursively();
 }
 
 } // namespace th20
@@ -65,7 +65,7 @@ void PauseInf::open_replay_result() {
     build_replay_result_panel();
     front_file = current_front->front_animation_file();
     { menu_animation.retire(); }
-    menu_animation = front_file->spawn_flag4("front", 146, nullptr);
+    menu_animation = front_file->spawn_secondary("front", 146, nullptr);
     cancel_animation_handle_mode3(menu_animation);
     process_sound.clear_effect_requests();
     process_sound.queue_pause_music();
@@ -94,7 +94,7 @@ using namespace th20;
 
 void PauseInf::build_replay_result_panel() {
     { secondary_animation.retire(); }
-    secondary_animation = current_ascii->text_animation_file()->spawn_flag4("text", 87, nullptr);
+    secondary_animation = current_ascii->text_animation_file()->spawn_secondary("text", 87, nullptr);
     auto* animation = secondary_animation.resolve();
     auto* sprite = animation->sprite_data();
     const RECT destination{

@@ -8,7 +8,7 @@
 namespace th20 {
 extern GameRandom progress_random;
 void polar2(Vector2& destination, float direction, float length);
-void __fastcall set_animation_flag_byte_01_zero(SprtInf* animation);
+void __fastcall set_animation_blend_normal(SprtInf* animation);
 }
 
 using namespace th20;
@@ -64,7 +64,7 @@ std::int32_t EffectShortLineEffectInf::configure(const EffectParameters& paramet
     }
     animation->set_position(parameters.position);
     animation->set_layer(19);
-    set_animation_flag_byte_01_zero(animation);
+    set_animation_blend_normal(animation);
     return 0;
 }
 
@@ -128,7 +128,7 @@ std::int32_t EffectShortLineEffect2Inf::configure(const EffectParameters& parame
     }
     animation->set_position(parameters.position);
     animation->set_layer(5);
-    set_animation_flag_byte_01_zero(animation);
+    set_animation_blend_normal(animation);
     return 0;
 }
 

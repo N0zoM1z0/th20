@@ -41,7 +41,7 @@ FrontInf::FrontInf()
 }
 
 void FrontInf::show_stage_title() {
-    if (process_graphics.next_scene_value() != 8 && !session.flag5_value()) {
+    if (process_graphics.next_scene_value() != 8 && !session.demo_playing_value()) {
         message_file->spawn(nullptr, 0, -1, nullptr);
     }
 }

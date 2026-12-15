@@ -2,7 +2,7 @@
 #include "FloatConstants.hpp"
 #include "EnemyState.hpp"
 #include "ScreenInf.hpp"
-#include "AnimationHandleSetFlag0Recursive.hpp"
+#include "AnimationHandleEnableDrawing.hpp"
 #include "Enemy.hpp"
 #include "GameController.hpp"
 #include "Player.hpp"
@@ -80,7 +80,7 @@ static_assert(offsetof(ShotParameters, speed_step) == 0x20);
 static_assert(offsetof(ShotMetadata, alternate_sound) == 0x40);
 #endif
 
-void TH20_FASTCALL set_enemy_state_flag_04_bit_9(EnemyInf* enemy);
+void TH20_FASTCALL mark_enemy_for_release(EnemyInf* enemy);
 
 int EnemyState::execute_opcode() {
     // EclRuntime::tick only calls this with a live current runtime. The
@@ -206,7 +206,7 @@ int EnemyState::execute_opcode() {
             auto* file = controller->animation_file(file_index);
             const float rotation = float_argument(4);
             const auto script = integer_argument(1);
-            const auto handle = file->spawn_flag2_position(
+            const auto handle = file->spawn_front_at(
                 nullptr, script, position, rotation, -1, nullptr).value;
             effects->publish_handle(handle);
         }
@@ -219,7 +219,7 @@ int EnemyState::execute_opcode() {
         auto* file = controller->animation_file(file_index);
         auto& position = position_ref();
         const auto script = integer_argument(1);
-        const auto handle = file->spawn_flag2_position(
+        const auto handle = file->spawn_front_at(
             nullptr, script, position, 0.0f, -1, nullptr).value;
         effects->publish_handle(handle);
         break;
@@ -241,7 +241,7 @@ int EnemyState::execute_opcode() {
         auto* controller = context->enemy_controller();
         auto* file = controller->animation_file(file_index);
         const auto script = integer_argument(1);
-        const SprtID handle = file->spawn_flag2(nullptr, script, -1, nullptr);
+        const SprtID handle = file->spawn_front(nullptr, script, -1, nullptr);
         {
             context->effect_info()->publish_handle(handle.value);
         }
@@ -252,7 +252,7 @@ int EnemyState::execute_opcode() {
         auto* controller = context->enemy_controller();
         auto* file = controller->animation_file(file_index);
         const auto script = integer_argument(1);
-        SprtID handle = file->spawn_flag2(nullptr, script, -1, nullptr);
+        SprtID handle = file->spawn_front(nullptr, script, -1, nullptr);
         {
             auto* effects = context->effect_info();
             const auto value = handle.value;
@@ -271,7 +271,7 @@ int EnemyState::execute_opcode() {
             auto* file = controller->animation_file(file_index);
             auto& position = position_ref();
             const auto script = integer_argument(1);
-            handle = file->spawn_flag2_position(nullptr, script, position, 0.0f, -1, nullptr);
+            handle = file->spawn_front_at(nullptr, script, position, 0.0f, -1, nullptr);
         }
         if (auto* animation = handle.resolve()) {
             animation->set_position(position_ref());
@@ -299,14 +299,14 @@ int EnemyState::execute_opcode() {
         const auto file_index = animation_file_index;
         auto* file = owner->animation_file(file_index);
         const auto layer = static_cast<std::int32_t>(static_cast<std::uint32_t>(animation_layer) + 7u);
-        animations[index].handle = file->spawn_flag2(nullptr, script, layer, nullptr);
+        animations[index].handle = file->spawn_front(nullptr, script, layer, nullptr);
         auto* animation = animations[index].handle.resolve();
         if (index == 0) {
             main_animation_extent.x = animation->height();
             main_animation_extent.y = animation->width();
         }
         if (flags.script_bits.intangible)
-            animations[index].handle.clear_flag0_recursively();
+            animations[index].handle.disable_drawing_recursively();
         if (index == 0) {
             flags.state_word |= 0x10u;
             base_animation_script = script;
@@ -325,7 +325,7 @@ int EnemyState::execute_opcode() {
         auto* file = owner->animation_file(file_index);
         const auto layer = static_cast<std::int32_t>(static_cast<std::uint32_t>(animation_layer) + 7u);
         const auto script = base_animation_script;
-        animations[0].handle = file->spawn_flag2(nullptr, script, layer, nullptr);
+        animations[0].handle = file->spawn_front(nullptr, script, layer, nullptr);
         horizontal_direction = 0;
         main_animation_script = base_animation_script;
         main_animation_file = animation_file_index;
@@ -344,14 +344,14 @@ int EnemyState::execute_opcode() {
         auto* file = owner->animation_file(file_index);
         const auto layer = static_cast<std::int32_t>(static_cast<std::uint32_t>(animation_layer) + 7u);
         const auto script = static_cast<std::int32_t>(static_cast<std::uint32_t>(base_animation_script) + 5u);
-        animations[index].handle = file->spawn_flag2(nullptr, script, layer, nullptr);
+        animations[index].handle = file->spawn_front(nullptr, script, layer, nullptr);
         auto* animation = animations[index].handle.resolve();
         if (index == 0) {
             main_animation_extent.x = animation->height();
             main_animation_extent.y = animation->width();
         }
         if (flags.script_bits.intangible)
-            animations[index].handle.clear_flag0_recursively();
+            animations[index].handle.disable_drawing_recursively();
         break;
     }
     case 316: {
@@ -367,14 +367,14 @@ int EnemyState::execute_opcode() {
             const auto layer = static_cast<std::int32_t>(static_cast<std::uint32_t>(animation_layer) + 7u);
             const auto script = static_cast<std::int32_t>(static_cast<std::uint32_t>(base_animation_script) +
                 static_cast<std::uint32_t>(selector) + 5u);
-            animations[index].handle = file->spawn_flag2(nullptr, script, layer, nullptr);
+            animations[index].handle = file->spawn_front(nullptr, script, layer, nullptr);
         } else {
             auto* owner = context->enemy_controller();
             const auto file_index = animation_file_index;
             auto* file = owner->animation_file(file_index);
             const auto layer = static_cast<std::int32_t>(static_cast<std::uint32_t>(animation_layer) + 7u);
             const auto script = base_animation_script;
-            animations[index].handle = file->spawn_flag2(nullptr, script, layer, nullptr);
+            animations[index].handle = file->spawn_front(nullptr, script, layer, nullptr);
         }
         auto* animation = animations[index].handle.resolve();
         if (index == 0) {
@@ -382,7 +382,7 @@ int EnemyState::execute_opcode() {
             main_animation_extent.y = animation->width();
         }
         if (flags.script_bits.intangible)
-            animations[index].handle.clear_flag0_recursively();
+            animations[index].handle.disable_drawing_recursively();
         break;
     }
     case 317: {
@@ -1072,7 +1072,7 @@ int EnemyState::execute_opcode() {
         flags.script_bits.no_damage_flash |= (bits & 0x2000u) ? 1u : 0u;
         if (flags.script_bits.intangible) {
             for (auto& link : animations)
-                link.handle.clear_flag0_recursively();
+                link.handle.disable_drawing_recursively();
         }
         break;
     }
@@ -1094,7 +1094,7 @@ int EnemyState::execute_opcode() {
         flags.script_bits.no_damage_flash &= (bits & 0x2000u) == 0 ? 1u : 0u;
         if (!flags.script_bits.intangible) {
             for (auto& link : animations)
-                link.handle.set_flag0_recursively();
+                link.handle.enable_drawing_recursively();
         }
         break;
     }
@@ -2134,7 +2134,7 @@ int EnemyState::execute_opcode() {
         auto* controller = context->enemy_controller();
         const auto identifier = integer_argument(0);
         if (auto* found = controller->find(identifier))
-            set_enemy_state_flag_04_bit_9(found);
+            mark_enemy_for_release(found);
         break;
     }
     case 1001: {

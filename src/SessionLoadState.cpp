@@ -86,8 +86,8 @@ void PlayerTable::set_scaled_bounded_value(float value) {
 }
 
 bool Session::is_practice() { return practice_mode != 0; }
-void Session::clear_flag3() { flags.bits &= ~8u; }
-void Session::set_flag2(std::uint32_t value) { flags.fields.bit2 = value; }
+void Session::clear_high_score_beaten() { flags.bits &= ~8u; }
+void Session::set_advancing_stage(std::uint32_t value) { flags.fields.advancing_stage = value; }
 void Session::set_high_score(std::uint64_t value) { high_score = value; }
 std::uint64_t Session::high_score_value() { return high_score; }
 void Session::set_high_score_continues(std::int32_t value) { high_score_continues = value; }

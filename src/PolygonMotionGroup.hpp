@@ -24,7 +24,7 @@ static_assert(offsetof(PolygonGroupOptions,follow_animation)==0x28);
 class EffectLineSpark2Inf : public SprtFuncBaseInf {
 public:
     std::array<PolygonSegment,3> segments;
-    union { std::uint32_t unread_length_bits; float control_b84_float; };
+    union { std::uint32_t unread_length_bits; float length_float; };
     Timer age;
     // Opaque resource token at +0xB98; its pointer type is a guess.
     void* unread_effect_token;

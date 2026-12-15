@@ -2,7 +2,7 @@
 #include "WindowState.hpp"
 
 #include "AnimationFile.hpp"
-#include "AnimationHandleSetFlag0Recursive.hpp"
+#include "AnimationHandleEnableDrawing.hpp"
 #include "ClockScalar.hpp"
 #include "DialogueText.hpp"
 #include "GameController.hpp"
@@ -94,7 +94,7 @@ void PauseInf::update_menu() {
             }
             if (skip_name_entry == 0) {
                 change_substate(15);
-                menu_animation.clear_flag0_recursively();
+                menu_animation.disable_drawing_recursively();
             } else {
             show_result:
                 {
@@ -103,7 +103,7 @@ void PauseInf::update_menu() {
                     menu_cursor.set_wrapping(1);
                 }
                 if (!pause_flags.practice && !session.is_practice()) {
-                    menu_animation = front_file->spawn_flag4("front", 0x93, nullptr);
+                    menu_animation = front_file->spawn_secondary("front", 0x93, nullptr);
                     if (session.clamped_continue_count() > 0) {
                         menu_cursor.exclude(2u);
                     }
@@ -115,7 +115,7 @@ void PauseInf::update_menu() {
                     }
                 } else {
                     {
-                        menu_animation = front_file->spawn_flag4("front", 0x94, nullptr);
+                        menu_animation = front_file->spawn_secondary("front", 0x94, nullptr);
                         menu_cursor.exclude(0u);
                         menu_cursor.exclude(3u);
                         menu_cursor = 0;
@@ -323,7 +323,7 @@ void PauseInf::update_menu() {
         if (substate_timer.at_least(20)) {
             pause_flags.mode = 1;
             change_substate(11);
-            menu_animation.clear_flag0_recursively();
+            menu_animation.disable_drawing_recursively();
             menu_cursor.save();
             menu_cursor.set_count(25);
             menu_cursor.set_wrapping(1);
@@ -487,7 +487,7 @@ void PauseInf::update_menu() {
                 menu_cursor = 1;
             } else {
                 change_substate(6);
-                menu_animation.set_flag0_recursively();
+                menu_animation.enable_drawing_recursively();
                 if (session.is_practice()) {
                     menu_cursor.exclude(0u);
                     menu_cursor.exclude(3u);
@@ -498,19 +498,19 @@ void PauseInf::update_menu() {
         break;
     case 14:
         if (substate_timer.equals(20)) {
-            menu_animation.clear_flag0_recursively();
+            menu_animation.disable_drawing_recursively();
             create_help_task();
             current_help->set_image_x(32.0f);
         }
         if (current_help && current_help->finished()) {
             release_scene_task(current_help);
             change_substate(6);
-            menu_animation.set_flag0_recursively();
+            menu_animation.enable_drawing_recursively();
         }
         break;
     case 16:
         if (substate_timer.equals(20)) {
-            { menu_animation.clear_flag0_recursively(); }
+            { menu_animation.disable_drawing_recursively(); }
             // D3DXVECTOR3 and FVector must share a layout.
             static_assert(sizeof(D3DXVECTOR3) == sizeof(FVector));
             static_assert(alignof(D3DXVECTOR3) == alignof(FVector));
@@ -520,7 +520,7 @@ void PauseInf::update_menu() {
         }
         if (substate_timer.greater_than(20) && !current_option) {
             change_substate(6);
-            menu_animation.set_flag0_recursively();
+            menu_animation.enable_drawing_recursively();
         }
         break;
     case 18:

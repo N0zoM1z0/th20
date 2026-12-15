@@ -19,15 +19,15 @@ SprtID SprtGroupInf::spawn(const char* expected,std::int32_t script,
                                     std::int32_t layer,SprtInf** output) {
     return spawn(expected,script,&position,rotation,layer,0,output);
 }
-SprtID SprtGroupInf::spawn_flag4(const char* expected, std::int32_t script,
+SprtID SprtGroupInf::spawn_secondary(const char* expected, std::int32_t script,
                                      SprtInf** output) {
     return spawn(expected,script,nullptr,0.0f,-1,4,output);
 }
-SprtID SprtGroupInf::spawn_flag2(const char* expected,std::int32_t script,
+SprtID SprtGroupInf::spawn_front(const char* expected,std::int32_t script,
                                     std::int32_t layer,SprtInf** output) {
     return spawn(expected,script,nullptr,0.0f,layer,2,output);
 }
-SprtID SprtGroupInf::spawn_flag8(const char* expected,std::int32_t script,
+SprtID SprtGroupInf::spawn_entity_positioned(const char* expected,std::int32_t script,
                                     const FVector& position,float rotation,
                                     std::int32_t layer,SprtInf** output) {
     return spawn(expected,script,&position,rotation,layer,8,output);

@@ -12,7 +12,7 @@
 namespace th20 {
 
 extern const FVector curve_laser_zero_velocity;
-void __fastcall set_animation_flag_byte_01_one(SprtInf* animation);
+void __fastcall set_animation_blend_additive(SprtInf* animation);
 
 std::int32_t LaserCurveInf::initialize_laser(const void* input) {
     parameters = *static_cast<const LaserType2Parameters*>(input);
@@ -51,7 +51,7 @@ std::int32_t LaserCurveInf::initialize_laser(const void* input) {
     }
     animation_0.interrupt(2);
     animation_0.update();
-    set_animation_flag_byte_01_one(&animation_0);
+    set_animation_blend_additive(&animation_0);
     animation_0.base.flags.modes.animation_mode = 1;
     animation_0.base.flags.horizontal_anchor = 0;
     animation_0.base.flags.vertical_anchor = 2;
@@ -60,7 +60,7 @@ std::int32_t LaserCurveInf::initialize_laser(const void* input) {
     context->laser_controller()->file->bind_animation(&animation_1, parameters.color + 0x3a);
     animation_1.interrupt(2);
     animation_1.update();
-    set_animation_flag_byte_01_one(&animation_1);
+    set_animation_blend_additive(&animation_1);
     animation_1.base.flags.modes.animation_mode = 1;
     animation_1.base.flags.placement_bits.viewport_placement_mode = 1;
     vertices = static_cast<sprtVERTEXC*>(process_allocator->allocate_bytes(

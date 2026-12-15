@@ -1,7 +1,7 @@
 #include "Card.hpp"
 
 namespace th20 {
-std::uint32_t CardInf::flag_3_value() {
+std::uint32_t CardInf::bonus_frozen() {
     return (spell_flags.bits >> 3) & 1u;
 }
 

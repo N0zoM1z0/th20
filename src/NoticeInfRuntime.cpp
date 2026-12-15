@@ -44,7 +44,7 @@ void NoticeInf::interrupt_notice(std::int32_t index) {
 
 void NoticeInf::spawn_notice(std::int32_t index) {
     auto* file = notice_file;
-    animations[index].value = file->spawn_flag4("notice", index, nullptr).value;
+    animations[index].value = file->spawn_secondary("notice", index, nullptr).value;
 }
 
 } // namespace th20

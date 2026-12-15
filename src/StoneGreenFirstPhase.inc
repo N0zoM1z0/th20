@@ -41,8 +41,8 @@ int GREEN_SECOND_OWNER::OnStoneAttack() {
         phase_animation.retire();
         return 1;
     } else {
-        phase_animation.clear_flag_4b4_recursively();
-        phase_animation.set_flag0_recursively();
+        phase_animation.resume_recursively();
+        phase_animation.enable_drawing_recursively();
         player_record(0)->set_weapon_gauge(
             (player_record(0)->clamped_weapon_gauge_max() * static_cast<std::int32_t>(phase_timer)) /
             weapon_phase_duration());

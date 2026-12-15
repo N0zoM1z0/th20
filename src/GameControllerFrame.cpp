@@ -20,7 +20,7 @@ std::int32_t GameInf::update() {
     ++load_stage;
     player_table().add_music_frames(1);
     if (process_graphics.flags.shutdown_request != 0) return 0;
-    if (flag_7_value()) {
+    if (stage_finish_requested()) {
         if (game_flags.bits >> 4 & 1u) return 3;
         ++finish_frames;
         if (restart() != 0 && finish_frames == 120)
@@ -37,7 +37,7 @@ std::int32_t GameInf::update() {
     } else if (frame_timer.equals(30)) {
         prepare_stage_frame();
     }
-    if (secondary_stage_background && static_cast<BackGroundInf*>(secondary_stage_background)->flag_3_value())
+    if (secondary_stage_background && static_cast<BackGroundInf*>(secondary_stage_background)->hidden_value())
         release_scene_task(secondary_stage_background);
     if (frame_timer.equals(5)) window_state.present_sleep_profile = 2;
     if (game_flags.bits >> 2 & 1u) {
@@ -87,10 +87,10 @@ std::int32_t __cdecl game_draw_callback(void* owner) {
     return static_cast<GameInf*>(owner)->draw();
 }
 
-std::uint8_t GameInf::flag_7_value() const {
+std::uint8_t GameInf::stage_finish_requested() const {
     return game_flags.bits >> 7 & 1u;
 }
-std::uint32_t BackGroundInf::flag_3_value() const {
+std::uint32_t BackGroundInf::hidden_value() const {
     return state_flags.hidden;
 }
 

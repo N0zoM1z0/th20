@@ -21,7 +21,7 @@ void LaserInfiniteInf::set_angular_velocity(float value) {
     parameters.angular_velocity = value;
 }
 void LaserBeamInf::set_parameter_flag(std::uint32_t value) {
-    parameters.flag_fields.bit_0 = value;
+    parameters.flag_fields.parameter_flag = value;
 }
 
 } // namespace th20

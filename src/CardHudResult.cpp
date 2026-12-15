@@ -25,9 +25,9 @@ void FrontInf::report_spell_result(std::int32_t mode,
             if(remaining/divisor!=0) visible=1;
             bonus_digit_handles[i].apply_previous_file_sprite(remaining/divisor+0xEF);
             if (!visible) {
-                bonus_digit_handles[i].clear_flag0_recursively();
+                bonus_digit_handles[i].disable_drawing_recursively();
             } else {
-                bonus_digit_handles[i].set_flag0_recursively();
+                bonus_digit_handles[i].enable_drawing_recursively();
             }
             remaining%=divisor;
             divisor/=10;

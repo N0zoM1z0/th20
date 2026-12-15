@@ -1,0 +1,129 @@
+class	old	new	rung	evidence
+SessionFlags.fields	bit0	stage_restart	4	src/Session.cpp:63 via set_flag0; src/GameControllerLifetime.cpp:41,55 set when leaving for scene 10/11 (retry) or 14 (continue); :83 and src/GameControllerLoading.cpp:204 keep the enemy controller, :105 black clear colour; cleared after load at src/GameControllerLoading.cpp:227
+SessionFlags.fields	bit1	unused_restart_flag	1	src/Session.cpp:64 via set_flag1; only set at src/GameControllerLifetime.cpp:40 when scene 22 is pending inside the scene 10/11 branch (cannot hold), cleared at src/GameControllerStart.cpp:80 and src/GraphicsScenes.cpp:48; no reader
+SessionFlags.fields	bit2	advancing_stage	4	src/SessionLoadState.cpp:90 via set_flag2; set with scene 12 and advance_stage at src/GameControllerConclusion.cpp:110; src/GameControllerLifetime.cpp:59 and src/GameControllerLoading.cpp:189 keep replay/front/bullet tasks alive across the stage change
+SessionFlags.fields	retained	upper	3	src/Session.hpp:9 bits 3..31 are read through the other views and masks (high score bit 3, demo bit 5); matches PlayerWordFlags.fields lower/upper
+SessionFlags.flag4_fields	retained_low	lower	3	src/Session.hpp:11 overlay remainder below bit 4
+SessionFlags.flag4_fields	bit4	continuing	4	src/Session.cpp:69 via set_flag4; set on scene 14 (" Continue") when the stage differs from the start stage, src/GameControllerLifetime.cpp:53; src/GameControllerLoading.cpp:124 then keeps continue_count; cleared at :229
+SessionFlags.flag4_fields	retained_high	upper	3	src/Session.hpp:11 overlay remainder above bit 4
+SessionFlags	flag4_fields	continuing_fields	4	src/Session.hpp:12 view that exists only for the continuing bit
+SessionFlags.flag56_fields	retained_low	lower	3	src/Session.hpp:14 overlay remainder below bit 5
+SessionFlags.flag56_fields	bit5	demo_playing	5	src/Session.cpp:84 via set_flag5; src/TitleInf.cpp:2056 set when the 1800-frame title idle timer loads a demo replay; src/GameControllerFrame.cpp:47 any input returns to the title and the demo ends at 3600 frames; src/PauseInfUpdate.cpp:26 no pause
+SessionFlags.flag56_fields	bit6	unused_demo_flag	1	src/Session.cpp:85 via set_flag6; only cleared at demo start src/TitleInf.cpp:2057; no reader of bit 6 in source
+SessionFlags.flag56_fields	retained_high	upper	3	src/Session.hpp:14 overlay remainder above bit 6
+SessionFlags	flag56_fields	demo_fields	4	src/Session.hpp:15 view holding demo_playing and unused_demo_flag
+Session	set_flag0	set_stage_restart	4	src/Session.cpp:63 writes stage_restart (bit0)
+Session	flag0_value	stage_restart_value	4	src/PlayerResetStateAccessors.cpp:10 reads bit 0; getter convention as demo_replay_index_value
+Session	set_flag1	set_unused_restart_flag	1	src/Session.cpp:64 writes bit 1 (no reader)
+Session	set_flag2	set_advancing_stage	4	src/SessionLoadState.cpp:90 writes bit 2
+Session	flag2_value	advancing_stage_value	4	src/Session.cpp:66 reads bit 2
+Session	set_flag3	mark_high_score_beaten	4	src/FrontScoreAdvance.cpp:44 sets bit 3 when the rolled score passes the high score (:26)
+Session	clear_flag3	clear_high_score_beaten	4	src/SessionLoadState.cpp:89 clears bit 3; called at new-game load src/GameControllerLoading.cpp:163
+Session	flag3_value	high_score_beaten_value	4	src/FrontScoreAdvance.cpp:41 reads bit 3; :28 guards the high-score report
+Session	set_flag4	set_continuing	4	src/Session.cpp:68 writes bit 4
+Session	flag4_value	continuing_value	4	src/Session.cpp:67 reads bit 4
+Session	set_flag5	set_demo_playing	5	src/Session.cpp:84 writes bit 5
+Session	flag5_value	demo_playing_value	5	src/Session.cpp:23 reads bit 5; also open-coded at src/GameControllerLoading.cpp:212, src/GameControllerStart.cpp:77, src/GameControllerLifetime.cpp:100
+Session	set_flag6	set_unused_demo_flag	1	src/Session.cpp:85 writes bit 6 (no reader)
+DialogueFlags	flag_0	skip_allowed	4	src/DialogueExecuteFrame.cpp:324 opcode 10 sets it from the script; :74 and :352 hold-to-skip only when it and skip_requested are set
+DialogueFlags	flag_1	alternate_font	3	src/DialogueExecuteFrame.cpp:83 opcode 26 sets it; cleared on every speaker change (:276,:295,:306,:321); src/DialogueFrameTasks.hpp:58,108 pick font 13 instead of 4
+DialogueFlags	bits_2_5	box_style	3	src/DialogueExecuteFrame.cpp:391 opcode 29 stores it; :120-121,151-152 offsets the text-box rebuild/size scripts by style*3 and style*2
+DialogueFlags	flag_6	skip_requested	4	src/DialogueExecuteFrame.cpp:68 set when skip input (0x200 or 1) is pressed after the cooldown, :72 cleared during skip_cooldown, src/DialogueText.cpp:109 reset with skip_cooldown
+DialogueFlags	retained	unused_bits	3	src/DialogueFlags.hpp:13 no reader of bits 7..31
+Bits	bit5	unused_flag	2	src/WindowState.hpp:19 (WindowFlags::Bits) no reader or writer of bit 5 by field or mask
+Bits	bit6	snapshot_disabled	3	src/WindowSnapshotScene.cpp:29 screenshot key is ignored while bit 6 is set; no writer found
+Bits	bit7	background_painted	5	src/WindowCreation.cpp:90-97 WM_PAINT fills the client area black once, then sets the bit
+Bits	retained	unused_bits	3	src/WindowState.hpp:22 no reader of bits 8..31
+PlayerWordFlags	flag5_view	clock_accelerated_view	4	src/PlayerStorage.hpp:23 used only for Player::entity_flags bit 5
+PlayerWordFlags.flag5_view	low5	lower	3	src/PlayerStorage.hpp:23 overlay remainder; same as fields.lower
+PlayerWordFlags.flag5_view	bit_5	clock_accelerated	4	src/EnemyControllerFrame.cpp:11,54-56 set each frame while the player clock scale exceeds 1.01; src/PlayerStateFrame.cpp:183 flashes the player red while set
+PlayerWordFlags.flag5_view	high26	upper	3	src/PlayerStorage.hpp:23 overlay remainder
+PlayerWordFlags	bit0_view	marker_view	2	src/PlayerStorage.hpp:24 shared view; bit 0 has a different meaning per owner (ShotInf vs PlayerShotController); a per-owner split would read better
+PlayerWordFlags.bit0_view	bit0	marker	2	ShotInf: src/PlayerShotInitialize.cpp:138 set after the damage region is created, src/PlayerShotFrame.cpp:40 keeps the region in sync; PlayerShotController: src/PlayerOptionManagement.cpp:14 options_rebuilt (see set_flag0)
+PlayerWordFlags.bit0_view	remaining	upper	3	src/PlayerStorage.hpp:24 overlay remainder
+PlayerWordFlags.shot_scale_view	low3	lower	3	src/PlayerStorage.hpp:25 overlay remainder
+PlayerWordFlags.shot_scale_view	high28	upper	3	src/PlayerStorage.hpp:25 overlay remainder
+PlayerWordFlags.focus_view	low1	lower	3	src/PlayerStorage.hpp:26 overlay remainder
+PlayerWordFlags.focus_view	high30	upper	3	src/PlayerStorage.hpp:26 overlay remainder
+PlayerWordFlags	mode_6_view	movement_mode_view	4	src/PlayerStorage.hpp:27-28 comment and src/PlayerOptionManagement.cpp:34,46 PlayerInf::movement_mode/set_movement_mode
+PlayerWordFlags.mode_6_view	low6	lower	3	src/PlayerStorage.hpp:28 overlay remainder
+PlayerWordFlags.mode_6_view	high24	upper	3	src/PlayerStorage.hpp:28 overlay remainder
+PlayerWordFlags.shot_target_view	low2	lower	3	src/PlayerStorage.hpp:29 overlay remainder
+PlayerWordFlags.shot_target_view	high26	upper	3	src/PlayerStorage.hpp:29 overlay remainder
+PlayerInf	entity_flag5	clock_accelerated	4	src/PlayerStateAccessors.cpp:40 reads bit 5 (see clock_accelerated_view)
+PlayerInf	set_entity_flag5	set_clock_accelerated	4	src/EnemyControllerFrame.cpp:10-11, called with clock_scale_value() > 1.01 at :53-56
+PlayerInf	clear_entity_flag2	clear_bomb_used	4	src/PlayerResetStateAccessors.cpp:15 clears bit 2, the bit mark_bomb_used sets (src/BombPulsePlayerFlags.cpp:6); src/PlayerShotActivityInterfaces.cpp:17 shot_enabled while clear; cleared at bomb end src/BombPulseUpdate.cpp:27
+PlayerShotController	set_flag0	set_options_rebuilt	4	src/PlayerOptionRebuild.cpp:23 set by rebuild_option_animations; src/PlayerShotControllerFrame.cpp:41 cleared at end of frame
+PlayerShotController	flag0_value	options_rebuilt	4	src/PlayerShotBeamInterfaces.cpp:16; src/PlayerShotFollowBeam.cpp:58 follow beams retire when options were rebuilt this frame
+PlayerShotController	flags_1255c	shot_flags	3	src/PlayerStorage.hpp:226 offset name; bit 0 options_rebuilt, bit 1 shot input this frame (src/PlayerShotControllerUpdate.cpp:14, cleared src/PlayerShotControllerFrame.cpp:10), bit 3 reduced_scale (src/PlayerShotDispatch.cpp:15)
+DamageRegionFlags.fields	bit4	bomb_damage	4	set only by bomb regions: src/ReimuBombOrbLifecycle.cpp:24,33, src/BombPulseUpdate.cpp:45-57, src/PlayerStateFrame.cpp:57; src/HitCtrlDamageQuery.cpp:76 reports secondary damage, which src/EnemyDamageFrame.cpp:65 uses for bomb_defeats and :105 books as bomb damage
+DamageRegionFlags.fields	bit5	forces_defeat	3	src/HitCtrlDamageQuery.cpp:71-73 hitting a targeted enemy calls force_defeat; no setter in source
+DamageRegionFlags.fields	bit6	marks_enemy	4	src/HitCtrlDamageQuery.cpp:103 sets the enemy damage_marked bit, which src/EnemySpawnApplication.cpp:99 uses for defeat feedback/multiplier; set by player shots and stone weapons (src/PlayerShotInitialize.cpp:136, src/PlayerShotExplosionHits.cpp:17)
+HitInf	enable_flag4	enable_bomb_damage	4	src/DamageHandleFlag4.cpp:5-6 sets bit 4 (bomb_damage)
+HitInf	set_bit6	set_marks_enemy	4	src/PlayerShotHitInterfaces.cpp:5 writes bit 6 (marks_enemy)
+DamageHandle	enable_damage_flag4	enable_bomb_damage	4	src/DamageHandleFlag4.cpp:9-11 resolves and calls HitInf::enable_flag4
+Identifier32	enable_damage_flag4	enable_bomb_damage	3	src/Identifier32.hpp:14 declaration only; same protocol as DamageHandle
+LaserType0FlagFields	bit_0	bullet_spawned	2	src/BulletRunExtendedCommands.cpp:580 set on bullet-created line lasers; src/LaserInfiniteSegmentCancellation.cpp:50 forwarded from Infinite bit 1 (also always set by bullets, :603); no reader in Line source
+LaserType0Parameters	flags_alias_34	flag_fields	4	src/LaserParameters.hpp:33 offset-named view; Type3 already calls its bit view flag_fields (:87)
+LaserType1Parameters	flags_alias_5c	flag_word	3	src/LaserParameters.hpp:47 offset-named LaserParameterFlags alias, used only in the copy
+LaserType3Parameters	flags_alias_38	flag_word	3	src/LaserParameters.hpp:83 offset-named LaserParameterFlags alias, copied at src/LaserParameters.cpp:84
+LaserType3Parameters.flag_fields	bit_0	parameter_flag	1	src/LaserCommandMethods.cpp:24 LaserBeamInf::set_parameter_flag, called by ECL opcode 714 (src/EnemyStateExecuteOpcode.cpp:1902); no reader in reconstructed Beam source
+LaserDataInf.flag_fields	bit_4	path_frozen	4	src/LaserCurveRunCommands.cpp:240 curve command 28 sets it; src/LaserCurveRebuildSamples.cpp:62 skips re-evaluating curve samples while set
+LaserDataInf.frame_flags	remaining	upper	3	src/LaserParameters.hpp:257 covers bits 4..31 that other views and masks use (path_frozen, 0x20/0x40 in src/LaserCurveRebuildSamples.cpp:10-13)
+::	laser_type0_flag_bit_0	laser_line_bullet_spawned_flag	2	src/BulletRunExtendedCommands.cpp:179,580 constant for LaserType0FlagFields bit 0
+GameFlagWord	flag23	unread_flag_view	3	src/GameController.hpp:15 view only for bit 23
+GameFlagWord.flag23	bit23	unread_flag	3	src/GameControllerLoading.cpp:38 written only by set_unread_game_flag (cleared at :78); no reader
+GameInf	flag_7_value	stage_finish_requested	4	src/GameControllerFrame.cpp:90-91 bit 7, set by request_stage_finish (src/GameControllerConclusion.cpp:15); :23 drives the finish countdown; stops enemies/shots (src/EnemyControllerStartup.cpp:49, src/PlayerShotControllerFrame.cpp:14)
+GameInf	flag_6_set	stage_clearing	4	src/GameControllerFlag6.cpp:5-6 bit 6, set by begin_stage_clear (src/StageClear.cpp:130); src/WeaponStoneUpdateMain.cpp:19 ends the stone phase
+GameInf	clear_flag_6	clear_stage_clearing	4	src/GameController.cpp:16 clears bit 6; called at load (src/GameControllerLoading.cpp:62) and shutdown
+GameInf	flag16_value	pause_blocked	2	src/FrontFrameSupport.cpp:26 bit 16; src/PauseInfUpdate.cpp:26 no pause and src/FrontFrame.cpp:60, src/FrontDraw.cpp:167 no boss timer while set; no writer in source
+GameInf	flag_19_set	combat_frozen	2	src/PlayerStateAccessors.cpp:47 bit 19; skips enemy updates (src/EnemyControllerStartup.cpp:50), player shots (src/PlayerShotControllerUpdate.cpp:10) and bomb start (src/PlayerStateFrame.cpp:77); no writer in source
+BackGroundInf	flag_3_value	hidden_value	5	src/GameControllerFrame.cpp:93-94 returns state_flags.hidden; :40 releases the secondary background once hidden
+CardInf	flag_3_value	bonus_frozen	4	src/CardEnemyDamage.cpp:4-5 bit 3, set by freeze_bonus (src/Card.cpp:31); src/CardTick.cpp:19 stops bonus decay; src/EnemyPhaseTransitions.cpp:27-31 timeout counts as capture
+StageSpellBackground	flag9	keep_stage_background	4	src/CardStartSpell.cpp:128-129 word 2 feeds CardInf::set_keep_stage_background; src/CardTick.cpp:17 stage background is deactivated only when clear
+ConfigurationFlags	retained	unused_bits	3	src/Configuration.hpp:43 bits 9..31 preserved, never read
+ConfigurationByteFlag	bit0	enabled	1	src/Configuration.hpp:52 only instance Configuration::unread_option_flag (:62) has no reader
+ConfigurationByteFlag	retained	unused_bits	3	src/Configuration.hpp:52 no reader
+GraphicsFlags	retained	unused_bits	3	src/Graphics.hpp:32 no reader of bits 14..31
+PauseFlags	retained	unused_bits	3	src/PauseFlags.hpp:12 preserved by construction, never read
+TitleFlags	retained	unused_bits	3	src/TitleFlags.hpp:13 preserved by construction, never read
+StageResourceInstanceFlagBits	retained	unused_bits	3	src/StageResource.hpp:105 only visible is read (src/StageResourceObjectDraw.cpp:51,140)
+ReplayFlagWord.fields	remaining	unused_bits	3	src/ReplayRecords.hpp:132 only bits 0-1 used (src/ReplayFrameCallbacks.cpp:20, src/ReplayResult.cpp:27)
+BulletCommandFlags.fields	high_bit_0	scale_speed_active	3	src/Bullet.hpp:47 bit 32 of the opcode-indexed active-command mask; opcode 32 is scale_speed_over_time (src/BulletRunExtendedCommands.cpp:67); laser counterpart is scale_speed_command_bit (src/LaserParameters.hpp:276)
+BulletCommandFlags.fields	high_bit_1	graze_tint_suppressed	5	src/BulletRunExtendedCommands.cpp:795 opcode 33 set_graze_visual_suppression; src/BulletCollision.cpp:112 skips the graze tint; same name as the laser field (src/LaserParameters.hpp:277)
+param:SprtCtrlInf::submit_text	bit10	outline_disabled	5	src/AsciiTextSubmit.cpp:22 selects the outlined render_gdi_text path; callers pass AnimationWord04Bits::text_outline_disabled (bit 10, src/Animation.hpp:52)
+local:SprtCtrlInf::draw_centered_text	bit10	outline_disabled	5	src/AnimationRendererCenteredText.cpp:37 reads state_flags bit 10 = text_outline_disabled
+local:SprtCtrlInf::draw_formatted_text	bit10	outline_disabled	5	src/AnimationRendererFormattedText.cpp:31 reads state_flags bit 10 = text_outline_disabled
+SprtInf	set_flag0_recursively	enable_drawing_recursively	4	src/AnimationChildren.cpp:17-18 sets state bit 0 on the tree; draw paths return early when it is clear (src/AnimationDraw.cpp:63, src/AnimationDrawMesh.cpp:21)
+SprtInf	clear_flag0_recursively	disable_drawing_recursively	4	src/AnimationChildren.cpp:5-6 clears state bit 0 on the tree; distinct from hide() (visibility_bits.visible)
+SprtID	set_flag0_recursively	enable_drawing_recursively	4	src/AnimationHandleSetFlag0Recursive.cpp:7 forwards to SprtInf; e.g. boss timer digits src/FrontFrame.cpp:61
+SprtID	clear_flag0_recursively	disable_drawing_recursively	4	src/EnemyAnimationLinkClearFlag.cpp:7-11 forwards to SprtInf
+SprtID	set_flag_4b4_recursively	suspend_recursively	5	src/StoneGreenSecondBehavior.cpp:15-18 calls SprtInf::suspend_recursively
+SprtID	clear_flag_4b4_recursively	resume_recursively	5	src/StoneGreenSecondPhase.cpp:21-24 calls SprtInf::resume_recursively
+SprtGroupInf	spawn_flag4	spawn_secondary	4	src/MeshResourceAccess.cpp:22, src/FrontEnable.cpp:17, src/StoneMenuSupport.cpp:22 pass spawn flag 4; src/AnimationFileSpawn.cpp:52,61-63 flag 4 sets state bit 18 and appends to the renderer's secondary list
+SprtGroupInf	spawn_flag2	spawn_front	4	src/MeshResourceAccess.cpp:26 passes flag 2; src/AnimationFileSpawn.cpp:64-65 prepends to the main list (spawn_main_front)
+SprtGroupInf	spawn_flag2_position	spawn_front_at	4	src/AnimationFileSpawnFlag2Position.cpp:5-8 positioned spawn with flag 2
+SprtGroupInf	spawn_flag8	spawn_entity_positioned	3	src/MeshResourceAccess.cpp:30 passes flag 8; src/AnimationFileSpawn.cpp:36-45 flag 8 stores the position as entity_position instead of base.position
+RendererGroup	spawn_flag6	spawn_secondary_front	5	src/AnimationSpawnRendererFourModes.cpp:28-32 prepends to the secondary list; siblings spawn_normal/spawn_main_front/spawn_secondary_back
+param:SprtCtrlInf::retire_file_animations	preserve_flag1	preserve_kept_animations	4	src/AnimationFileRetirement.cpp:7-9 forwarded to detach_file; src/AnimationRendererFileDetach.cpp:20 nonzero spares animations with lifetime_bits.keep_on_file_detach
+::	set_enemy_state_flag_04_bit_9	mark_enemy_for_release	4	src/EnemyStateFlagBit9.cpp:6-7 sets state bit 9; src/EnemyControllerFrame.cpp:44 releases enemies with bit 9 set; used for children of a destroyed parent (src/EnemyLifetime.cpp:34) and ECL 340 (src/EnemyStateExecuteOpcode.cpp:2137)
+::	set_animation_flag_byte_01_zero	set_animation_blend_normal	3	src/BulletCommandAnimationHelpers.cpp:7-8 writes blend_mode 0; Curve command toggles 0/1 at src/LaserCurveRunCommands.cpp:232-235
+::	set_animation_flag_byte_01_one	set_animation_blend_additive	3	src/BulletCommandAnimationHelpers.cpp:11-12 writes blend_mode 1; laser and spark effects (src/LaserBeamInitialize.cpp:22); 1 = additive in the ANM blend convention
+::	set_animation_flag_byte_01_two	set_animation_blend_mode_two	2	src/BulletCommandAnimationHelpers.cpp:15-16 writes blend_mode 2; the mode-2 blend state is not traced here, so the name keeps the protocol number
+::	draw_shape_43c780_with_expanded_width	draw_rotated_ring_with_expanded_width	5	src/AnimationDraw.cpp:23-28 wraps draw_rotated_ring (0x0043C780) with width + height/2; mode 35
+::	draw_shape_43c780_with_reduced_width	draw_rotated_ring_with_reduced_width	5	src/AnimationDraw.cpp:30-35 wraps draw_rotated_ring with width - height/2; mode 36
+::	draw_shape_43df30_with_expanded_width	draw_alternate_strip_with_expanded_width	5	src/AnimationDraw.cpp:37-42 wraps draw_alternate_strip (0x0043DF30); mode 45
+::	draw_shape_43df30_with_reduced_width	draw_alternate_strip_with_reduced_width	5	src/AnimationDraw.cpp:44-49 wraps draw_alternate_strip; mode 46
+EffectLineSpark2Inf	control_b84_float	length_float	2	src/PolygonMotionGroup.hpp:27 float view of unread_length_bits; only the constructor writes it (0.0f, src/AnimationPolygonGroupCtor.cpp:6)
+EffectLineSparkInf	control_b48_float	length_float	2	src/RibbonPolygonGroup.hpp:41 float view of unread_length_bits; only the constructor writes it (src/AnimationRibbonGroupCtor.cpp:7)
+EffectFanSparkInf	control_3c8_float	length_float	2	src/RibbonSoloGroup.hpp:10 float view of unread_length_bits; only the constructor writes it (src/AnimationRibbonSoloGroupCtor.cpp:4)
+RibbonSoloGroupOptions	unknown_0c_to_24	unused_parameter_lanes	4	src/AnimationRibbonSoloGroupConfig.cpp:9 same unread 0x18-byte block that RibbonGroupOptions and PolygonGroupOptions call unused_parameter_lanes
+local:SmallScoreInf::draw	remaining	remaining	5	keep: src/ItemRewardPopupRuntime.cpp:88 genuine countdown of digits left
+param:::find_wave_chunk	remaining	remaining	5	keep: src/SoundEffectInitialization.cpp:55 bytes left in the RIFF chunk walk
+local:ArchiveOwner::find	remaining	remaining	5	keep: src/ArchiveOwner.cpp:89 entries left to scan
+local:ScoreInf::parse	remaining	remaining	5	keep: src/ProgressFileParse.cpp:60 decoded bytes left
+local:InputButtonState::update	remaining	remaining	5	keep: src/InputState.cpp:59 bits left to shift (also update_replay :102)
+local:FrontInf::report_spell_result	remaining	remaining	5	keep: src/CardHudResult.cpp:19 score left to split into digits
+local:Bullet::advance_command0	remaining	remaining	5	keep: src/BulletCommand0.cpp:8 remaining trail length
+local:HitInf::update	remaining	remaining	5	keep: src/DamageRegion.cpp:116 lifetime timer reference
+local:AsciiInf::compact_text_queue	retained	retained	5	keep: src/AsciiFrame.cpp:18 count of lines kept by compaction

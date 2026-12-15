@@ -2,7 +2,7 @@
 #include "StoneGreenSecond.hpp"
 #include "Animation.hpp"
 #include "SprtCtrlInf.hpp"
-#include "AnimationHandleSetFlag0Recursive.hpp"
+#include "AnimationHandleEnableDrawing.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
 #include "Session.hpp"
@@ -18,7 +18,7 @@ namespace th20 {
 std::int32_t weapon_phase_duration();
 extern const float green_phase_travel;
 
-void SprtID::clear_flag_4b4_recursively() {
+void SprtID::resume_recursively() {
     auto* animation = current_animation_pool->getSprt(value);
     if (!animation) return;
     animation->resume_recursively();

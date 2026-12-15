@@ -7,11 +7,11 @@ namespace th20 {
 extern void* current_stage_clear;
 std::int32_t PlayerShotController::update_frame() {
     {
-        flags_1255c.bits &= ~2u;
+        shot_flags.bits &= ~2u;
         if (!current_front->has_dialogue() &&
             !current_game_controller->primary_enemies_empty() &&
             !current_stage_clear &&
-            !current_game_controller->flag_7_value() &&
+            !current_game_controller->stage_finish_requested() &&
             timer_12420.at_least(20) && context->player()->shot_enabled() &&
             !context->player()->movement_mode() &&
             !context->player()->collision_expansion_enabled()) {
@@ -38,7 +38,7 @@ std::int32_t PlayerShotController::update_frame() {
         }
     }
     field_12464 = count;
-    set_flag0(0);
+    set_options_rebuilt(0);
     timer_12420++;
     timer_12580++;
     return 0;

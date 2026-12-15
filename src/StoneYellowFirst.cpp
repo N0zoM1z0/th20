@@ -10,7 +10,7 @@
 #include "ItemResourceOwners.hpp"
 #include "ParticleEffectInfoLookup.hpp"
 #include "BombPulse.hpp"
-#include "AnimationHandleSetFlag0Recursive.hpp"
+#include "AnimationHandleEnableDrawing.hpp"
 #include "Bullet.hpp"
 #include "LaserParameters.hpp"
 

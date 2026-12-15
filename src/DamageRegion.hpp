@@ -16,9 +16,9 @@ struct DamageRegionFlags {
         struct {
             std::uint32_t active:1;
             std::uint32_t kind:3;
-            std::uint32_t bit4:1;
-            std::uint32_t bit5:1;
-            std::uint32_t bit6:1;
+            std::uint32_t bomb_damage:1;
+            std::uint32_t forces_defeat:1;
+            std::uint32_t marks_enemy:1;
             std::uint32_t reserved:25;
         } fields;
     };
@@ -69,8 +69,8 @@ public:
     void set_damage_limit(std::int32_t value);
     void set_callback_index(std::int32_t value);
     void set_shot_id(std::int32_t value);
-    void enable_flag4();
-    void set_bit6(std::uint32_t value);
+    void enable_bomb_damage();
+    void set_marks_enemy(std::uint32_t value);
     void set_speed(float value);
     void set_motion(const Motion& value);
 };

@@ -32,7 +32,7 @@ std::int32_t ReplayInf::read_file(const char* filename) {
     const auto narrow = path.string();
     const char* full_path = narrow.c_str();
     std::uint8_t* packed = nullptr;
-    if (!session.flag5_value()) {
+    if (!session.demo_playing_value()) {
         if (!game_file_exists(full_path)) goto failed;
         if (open_game_input_cp932(full_path)) goto failed;
         header = static_cast<ReplayFileHeaderInf*>(read_game_input_bytes(sizeof(ReplayFileHeaderInf)));
@@ -69,7 +69,7 @@ std::int32_t ReplayInf::read_file(const char* filename) {
                 state->stream_size + sizeof(ReplayStageDataHeaderInf));
         }
     }
-    if (!session.flag5_value()) {
+    if (!session.demo_playing_value()) {
         TH20_RELEASE_BYTES_AND_RESET(packed);
     }
     return 0;

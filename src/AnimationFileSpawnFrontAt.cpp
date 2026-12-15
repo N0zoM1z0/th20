@@ -2,7 +2,7 @@
 
 namespace th20 {
 
-SprtID SprtGroupInf::spawn_flag2_position(
+SprtID SprtGroupInf::spawn_front_at(
     const char* expected_stem, std::int32_t script, const FVector& position,
     float rotation, std::int32_t layer, SprtInf** output) {
     return spawn(expected_stem, script, &position, rotation, layer, 2, output);

@@ -46,8 +46,8 @@ std::int32_t __cdecl enemy_controller_update_callback(void* owner) {
     if (current_game_controller->update_suppressed()) return 1;
     if ((current_game_controller->game_flags.bits >> 11) & 1u) return 1;
     if (current_game_controller->animation_frozen()) return 1;
-    if (current_game_controller->flag_7_value()) return 1;
-    if (current_game_controller->flag_19_set()) return 1;
+    if (current_game_controller->stage_finish_requested()) return 1;
+    if (current_game_controller->combat_frozen()) return 1;
     return static_cast<EnemyCtrlInf*>(owner)->update();
 }
 

@@ -69,7 +69,7 @@ SprtID EffectInf::spawn_effect(std::int32_t kind, const EffectParameters& parame
             const std::int32_t script = spec->script_index;
             result = file->spawn(nullptr,script,view,nullptr);
             existing_animation = result.resolve();
-            existing_animation->set_flag0_recursively();
+            existing_animation->enable_drawing_recursively();
         } else {
             result = 0;
         }
@@ -98,7 +98,7 @@ SprtID EffectInf::spawn_effect_variant(std::int32_t kind,const EffectParameters*
         if (!existing_animation) {
             SprtGroupInf* file = files[spec->file_index];
             const std::int32_t script = spec->script_index;
-            result = file->spawn_flag4(nullptr,script,nullptr);
+            result = file->spawn_secondary(nullptr,script,nullptr);
             existing_animation = result.resolve();
         } else {
             result = 0;

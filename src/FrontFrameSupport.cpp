@@ -23,7 +23,7 @@ using namespace th20;
 std::uint32_t EnemyCtrlInf::hud_disabled() { return data.hud_flags.value&1u; }
 
 namespace th20 {
-std::uint32_t GameInf::flag16_value() { return game_flags.bits>>16&1u; }
+std::uint32_t GameInf::pause_blocked() { return game_flags.bits>>16&1u; }
 } // namespace th20
 
 using namespace th20;

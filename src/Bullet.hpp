@@ -44,8 +44,8 @@ struct BulletCommandFlags {
         struct { std::uint32_t low, high; } words;
         struct {
             std::uint32_t low;
-            std::uint32_t high_bit_0 : 1;
-            std::uint32_t high_bit_1 : 1;
+            std::uint32_t scale_speed_active : 1;
+            std::uint32_t graze_tint_suppressed : 1;
             std::uint32_t high_reserved : 30;
         } fields;
     };

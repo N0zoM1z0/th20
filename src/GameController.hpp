@@ -10,9 +10,9 @@ union GameFlagWord {
     std::uint32_t bits;
     struct {
         std::uint32_t lower : 23;
-        std::uint32_t bit23 : 1;
+        std::uint32_t unread_flag : 1;
         std::uint32_t upper : 8;
-    } flag23;
+    } unread_flag_view;
 };
 class GameInf final : public TaskInf {
 public:
@@ -28,10 +28,10 @@ public:
     // Coordinates scene and Session shutdown.
     ~GameInf() override;
     std::int32_t load();
-    std::uint32_t flag16_value();
+    std::uint32_t pause_blocked();
     std::int32_t update();
     std::int32_t draw();
-    std::uint8_t flag_7_value() const;
+    std::uint8_t stage_finish_requested() const;
     std::int32_t initialize_first_frame();
     std::int32_t prepare_stage_frame();
     void set_unread_game_flag(std::uint32_t value);
@@ -46,11 +46,11 @@ public:
     std::uint32_t draw_suppressed() const;
     std::int32_t update_node_enabled() const;
     std::int32_t elapsed_frames() const;
-    std::uint8_t flag_6_set() const;
-    std::uint32_t flag_19_set() const;
+    std::uint8_t stage_clearing() const;
+    std::uint32_t combat_frozen() const;
     std::int32_t primary_enemies_empty();
     std::int32_t restart() const;
-    void clear_flag_6();
+    void clear_stage_clearing();
     void set_chapter(std::uint32_t value);
 };
 extern GameInf* current_game_controller;

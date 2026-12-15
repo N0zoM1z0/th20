@@ -85,20 +85,20 @@ public:
                           std::int32_t layer,SprtInf** output);
     // Non-spatial spawn with flag bit 1 set.
     // Non-spatial spawn at draw layer -1 with flag 4.
-    SprtID spawn_flag4(const char* expected_stem, std::int32_t script,
+    SprtID spawn_secondary(const char* expected_stem, std::int32_t script,
                                 std::int32_t layer, SprtInf** output);
-    SprtID spawn_flag4(const char* expected_stem, std::int32_t script,
+    SprtID spawn_secondary(const char* expected_stem, std::int32_t script,
                                 SprtInf** output);
-    SprtID spawn_flag2(const char* expected_stem,std::int32_t script,
+    SprtID spawn_front(const char* expected_stem,std::int32_t script,
                                 std::int32_t layer,SprtInf** output);
     // Positioned spawn with flag 2 (0x0049CBB0).
-    SprtID spawn_flag2_position(const char* expected_stem,std::int32_t script,
+    SprtID spawn_front_at(const char* expected_stem,std::int32_t script,
                                          const FVector& position,float rotation,
                                          std::int32_t layer,SprtInf** output);
-    SprtID spawn_flag8(const char* expected_stem,std::int32_t script,
+    SprtID spawn_entity_positioned(const char* expected_stem,std::int32_t script,
                                const FVector& position,float rotation,
                                std::int32_t layer,SprtInf** output);
-    SprtID spawn_flag4(const char* expected_stem, std::int32_t script,
+    SprtID spawn_secondary(const char* expected_stem, std::int32_t script,
                                 const FVector& position, SprtInf** output);
     // Full VM creation; accepts a null position and an optional output.
     SprtID spawn(const char* expected_stem,std::int32_t script,

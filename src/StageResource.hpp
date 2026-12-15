@@ -102,7 +102,7 @@ static_assert(std::is_trivially_copyable_v<StageResourceObjectTableEntry>);
 // The instance visibility bit shares its short with the remaining flags.
 struct StageResourceInstanceFlagBits {
     std::uint16_t visible : 1;
-    std::uint16_t retained : 15;
+    std::uint16_t unused_bits : 15;
 };
 static_assert(sizeof(StageResourceInstanceFlagBits) == 2);
 
@@ -283,7 +283,7 @@ public:
     funcChainInf* additional_draw;
 
     SprtGroupInf* animation_file();
-    std::uint32_t flag_3_value() const;
+    std::uint32_t hidden_value() const;
     void begin_fade_out();
     void begin_fade_in();
     void select_record(std::int32_t identifier);

@@ -57,7 +57,7 @@ SprtID SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
     SprtID result;
     anim->spawn_flags=flags;
     if ((flags&4u)!=0 && (flags&2u)!=0) {
-        result=renderer->spawn_flag6(anim);
+        result=renderer->spawn_secondary_front(anim);
         anim->base.flags.render_bits.mode = 0;
     } else if ((flags&4u)!=0) {
         result=renderer->spawn_secondary_back(anim);

@@ -119,8 +119,8 @@ public:
     float direction_from(const th20::FVector& target);
     th20::FVector& frame_velocity_ref();
     void set_position_xy(float x, float y);
-    std::uint32_t entity_flag5() const;
-    void set_entity_flag5(std::uint32_t value);
+    std::uint32_t clock_accelerated() const;
+    void set_clock_accelerated(std::uint32_t value);
     float motion_scale_value() const;
     void set_extra_motion(const th20::FVector& value);
     std::int32_t active_option_count() const;
@@ -129,7 +129,7 @@ public:
     std::uint32_t movement_mode() const;
     std::uint32_t set_movement_mode(std::uint32_t mode);
     void enter_special_state();
-    void clear_entity_flag2();
+    void clear_bomb_used();
     th20::IntPoint& fixed_position_ref();
     void restore_replay_position(const th20::IntPoint& value);
     bool restore_replay_focus(bool value);

@@ -54,7 +54,7 @@ std::int32_t PlayerInf::update_state_frame() {
                 position_ref(), 640.0f, 0, 99999, 0);
             context->laser_controller()->cancel_near(position_ref(), 640.0f, 0, 0);
             context->hit_controller()->create_circle(
-                position_ref(), 120.0f, 0.0f, 1, 10).enable_damage_flag4();
+                position_ref(), 120.0f, 0.0f, 1, 10).enable_bomb_damage();
         } else {
             const float radius = (static_cast<float>(static_cast<std::int32_t>(state_timer)) *
                                   constants::five_hundred_twelve) / constants::thirty +
@@ -74,7 +74,7 @@ std::int32_t PlayerInf::update_state_frame() {
 active_state:
         if (state_timer.at_most(1))
             animation_file->bind_animation(&animation, animation_scripts[0]);
-        if (current_game_controller->flag_19_set() == 0 &&
+        if (current_game_controller->combat_frozen() == 0 &&
             context->bomb_controller() != nullptr && context->bomb_controller()->can_start()) {
             if (((input_view < 0 || process_input_views[input_view] == nullptr)
                  ? 0 : process_input_views[input_view]->replay_pressed_bits(4)) != 0)
@@ -180,7 +180,7 @@ death_state:
         } else animation.base.flags.script_bits.color_mode = 0;
     } else {
         animation.base.flags.script_bits.color_mode = 0;
-        if (entity_flag5() != 0) {
+        if (clock_accelerated() != 0) {
             auto& display = animation;
             if (state_timer % 8 < 4) {
                 display.set_secondary_color(0xffff0000u);

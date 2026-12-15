@@ -184,7 +184,7 @@ int EnemyState::update_damage() {
                 damage_flash_timer = 4;
                 if (damage_sound < 0) {
                     if ((((flags.state_word >> 14) & 1u) || ((flags.state_word >> 7) & 1u)) &&
-                        (!context->card()->active() || !context->card()->flag_3_value()) &&
+                        (!context->card()->active() || !context->card()->bonus_frozen()) &&
                         ((context->card()->active() && entity->health_value()->phase_health_value() < 200) ||
                          (!context->card()->active() && entity->health_value()->phase_health_value() < 900))) {
                         process_sound.request_effect_at(0x23, position_ref().x);
@@ -197,7 +197,7 @@ int EnemyState::update_damage() {
             } else {
                 if (phase_timer % 4 == 0) {
                     if ((((flags.state_word >> 14) & 1u) || ((flags.state_word >> 7) & 1u)) &&
-                        (!context->card()->active() || !context->card()->flag_3_value()) &&
+                        (!context->card()->active() || !context->card()->bonus_frozen()) &&
                         ((context->card()->active() && entity->health_value()->phase_health_value() < 100) ||
                          (!context->card()->active() && entity->health_value()->phase_health_value() < 500))) {
                         animation->set_secondary_color(0xff0000ffu);

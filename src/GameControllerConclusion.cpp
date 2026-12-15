@@ -107,7 +107,7 @@ std::int32_t GameInf::conclude_dialogue() {
         }
         process_graphics.set_next_scene(12);
         player_table().advance_stage();
-        session.set_flag2(1);
+        session.set_advancing_stage(1);
     }
     return 0;
 }

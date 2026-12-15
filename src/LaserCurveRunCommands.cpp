@@ -17,8 +17,8 @@
 namespace th20 {
 
 
-void __fastcall set_animation_flag_byte_01_zero(SprtInf*);
-void __fastcall set_animation_flag_byte_01_one(SprtInf*);
+void __fastcall set_animation_blend_normal(SprtInf*);
+void __fastcall set_animation_blend_additive(SprtInf*);
 
 void LaserCurveInf::run_commands() {
     for (;;) {
@@ -230,14 +230,14 @@ void LaserCurveInf::run_commands() {
 
         case 20:
             if (command->int_a_word != 0)
-                set_animation_flag_byte_01_one(&animation_0);
+                set_animation_blend_additive(&animation_0);
             else
-                set_animation_flag_byte_01_zero(&animation_0);
+                set_animation_blend_normal(&animation_0);
             ++command_index;
             continue;
 
         case 28:
-            flag_fields.bit_4 = command->int_a_word;
+            flag_fields.path_frozen = command->int_a_word;
             break;
 
         case 33:

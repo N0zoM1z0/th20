@@ -19,17 +19,17 @@ void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
 
 void MsgInf::resume_animation() {
     for (std::int32_t i = 0; i < 4; ++i) {
-        portraits[i].set_flag0_recursively();
-        portrait_overlays[i].set_flag0_recursively();
+        portraits[i].enable_drawing_recursively();
+        portrait_overlays[i].enable_drawing_recursively();
     }
-    unspawned_speaker_handle.set_flag0_recursively();
-    first_line.set_flag0_recursively();
-    second_line.set_flag0_recursively();
-    first_ruby.set_flag0_recursively();
-    second_ruby.set_flag0_recursively();
-    boss_name_animation.set_flag0_recursively();
-    unspawned_pause_handle.set_flag0_recursively();
-    box.set_flag0_recursively();
+    unspawned_speaker_handle.enable_drawing_recursively();
+    first_line.enable_drawing_recursively();
+    second_line.enable_drawing_recursively();
+    first_ruby.enable_drawing_recursively();
+    second_ruby.enable_drawing_recursively();
+    boss_name_animation.enable_drawing_recursively();
+    unspawned_pause_handle.enable_drawing_recursively();
+    box.enable_drawing_recursively();
 }
 
 } // namespace th20
@@ -93,9 +93,9 @@ void PauseInf::open_pause_menu() {
     front_file = current_front->front_animation_file();
     { menu_animation.retire(); }
     if (current_game_controller->restart()) {
-        menu_animation = front_file->spawn_flag4("front", 145, nullptr);
+        menu_animation = front_file->spawn_secondary("front", 145, nullptr);
     } else {
-        menu_animation = front_file->spawn_flag4("front", 144, nullptr);
+        menu_animation = front_file->spawn_secondary("front", 144, nullptr);
     }
     cancel_animation_handle_mode3(menu_animation);
     process_sound.clear_effect_requests();
@@ -123,7 +123,7 @@ void PauseInf::open_practice_result() {
         change_substate(3);
         if (session.is_spell_practice()) change_substate(5);
         if (!session.is_practice() && !session.is_spell_practice()) {
-            secondary_animation = current_ascii->text_animation_file()->spawn_flag4("text", 87, nullptr);
+            secondary_animation = current_ascii->text_animation_file()->spawn_secondary("text", 87, nullptr);
             current_animation_pool->queue_sprite_capture(
                 secondary_animation, static_cast<std::int32_t>(32.0f * window_state.scale),
                 static_cast<std::int32_t>(16.0f * window_state.scale),

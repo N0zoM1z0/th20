@@ -7,7 +7,7 @@
 using namespace th20;
 
 namespace th20 {
-void __fastcall set_enemy_state_flag_04_bit_9(EnemyInf* enemy);
+void __fastcall mark_enemy_for_release(EnemyInf* enemy);
 
 } // namespace th20
 
@@ -31,7 +31,7 @@ EnemyInf::~EnemyInf() {
         auto& list = children;
         for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
             auto* link = it.get();
-            set_enemy_state_flag_04_bit_9(link->node_value());
+            mark_enemy_for_release(link->node_value());
         }
     }
     parent_link.detach();

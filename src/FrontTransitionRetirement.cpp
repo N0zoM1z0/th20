@@ -8,7 +8,7 @@ namespace th20 {
 extern std::uint8_t* prefetched_front_message;
 
 void FrontInf::retire_for_transition() {
-    if (!session.flag0_value() && !session.flag4_value()) {
+    if (!session.stage_restart_value() && !session.continuing_value()) {
         current_animation_pool->release_file_slot(6);
     } else {
         current_animation_pool->retire_file_animations(6, 0);
@@ -19,7 +19,7 @@ void FrontInf::retire_for_transition() {
         dialogue = nullptr;
         dialogue = nullptr;
     }
-    if (!session.flag0_value() && !session.flag4_value()) {
+    if (!session.stage_restart_value() && !session.continuing_value()) {
         TH20_RELEASE_BYTES_AND_RESET(message_bytes);
         message_bytes = nullptr;
         prefetched_front_message = nullptr;

@@ -15,11 +15,11 @@ TextExtent SprtCtrlInf::submit_text(
     IDirect3DBaseTexture9* texture, SprtDataInf* sprite,
     std::int32_t horizontal_offset, std::int32_t layer,
     std::uint32_t color, const char* formatted,
-    std::int32_t bit10, std::int32_t font,
+    std::int32_t outline_disabled, std::int32_t font,
     std::int32_t align, const TextRect* transform,
     std::int32_t mode, std::function<void()> callback)
 {
-    if (bit10 == 0) {
+    if (outline_disabled == 0) {
         return render_gdi_text(
             transform, horizontal_offset, layer, color, formatted,
             texture, font, align, 1, reinterpret_cast<std::uint8_t*>(mode), callback);

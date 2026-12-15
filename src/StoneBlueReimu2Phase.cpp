@@ -5,7 +5,7 @@
 #include "Session.hpp"
 #include "Bullet.hpp"
 #include "LaserParameters.hpp"
-#include "AnimationHandleSetFlag0Recursive.hpp"
+#include "AnimationHandleEnableDrawing.hpp"
 
 namespace th20 {
 extern const float blue_reimu2_phase_follow_rate;
@@ -19,7 +19,7 @@ int StoneBlueReimu2Inf::OnStoneAttack() {
     if (phase_timer.at_most(0)) {
         return 1;
     } else {
-        phase_animation.set_flag0_recursively();
+        phase_animation.enable_drawing_recursively();
         player_record(0)->set_weapon_gauge(
             (player_record(0)->clamped_weapon_gauge_max() * static_cast<std::int32_t>(phase_timer)) /
             weapon_phase_duration());
@@ -42,7 +42,7 @@ int StoneBlueMarisa2Inf::OnStoneAttack() {
     if (phase_timer.at_most(0)) {
         return 1;
     } else {
-        phase_animation.set_flag0_recursively();
+        phase_animation.enable_drawing_recursively();
         player_record(0)->set_weapon_gauge(
             (player_record(0)->clamped_weapon_gauge_max() * static_cast<std::int32_t>(phase_timer)) /
             weapon_phase_duration());

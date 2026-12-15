@@ -75,8 +75,8 @@ int YELLOW_FIRST_OWNER::OnStoneAttack() {
     if (phase_timer.at_most(0)) {
         return 1;
     } else {
-        YELLOW_FIRST_PHASE_ANIMATION.clear_flag_4b4_recursively();
-        YELLOW_FIRST_PHASE_ANIMATION.set_flag0_recursively();
+        YELLOW_FIRST_PHASE_ANIMATION.resume_recursively();
+        YELLOW_FIRST_PHASE_ANIMATION.enable_drawing_recursively();
         player_record(0)->set_weapon_gauge(
             (player_record(0)->clamped_weapon_gauge_max() * static_cast<int>(phase_timer)) /
             weapon_phase_duration());
@@ -97,7 +97,7 @@ int YELLOW_FIRST_OWNER::end_phase() {
 }
 
 int YELLOW_FIRST_OWNER::cancel_phase() {
-    YELLOW_FIRST_PHASE_ANIMATION.set_flag_4b4_recursively();
-    YELLOW_FIRST_PHASE_ANIMATION.clear_flag0_recursively();
+    YELLOW_FIRST_PHASE_ANIMATION.suspend_recursively();
+    YELLOW_FIRST_PHASE_ANIMATION.disable_drawing_recursively();
     return 0;
 }

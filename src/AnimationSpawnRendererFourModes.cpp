@@ -25,7 +25,7 @@ SprtID RendererGroup::spawn_secondary_back(SprtInf* anim) {
     list->append(&anim->renderer_link);
     return current_animation_pool->assign_handle(anim);
 }
-SprtID RendererGroup::spawn_flag6(SprtInf* anim) {
+SprtID RendererGroup::spawn_secondary_front(SprtInf* anim) {
     anim->renderer_group=reinterpret_cast<std::uintptr_t>(this);
     auto* const list=&secondary;
     list->prepend(&anim->renderer_link);

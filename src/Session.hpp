@@ -6,13 +6,13 @@ namespace th20 {
 struct SessionFlags {
     union {
         std::uint32_t bits;
-        struct { std::uint32_t bit0:1, bit1:1, bit2:1, retained:29; } fields;
+        struct { std::uint32_t stage_restart:1, unused_restart_flag:1, advancing_stage:1, upper:29; } fields;
         struct {
-            std::uint32_t retained_low:4, bit4:1, retained_high:27;
-        } flag4_fields;
+            std::uint32_t lower:4, continuing:1, upper:27;
+        } continuing_fields;
         struct {
-            std::uint32_t retained_low:5, bit5:1, bit6:1, retained_high:25;
-        } flag56_fields;
+            std::uint32_t lower:5, demo_playing:1, unused_demo_flag:1, upper:25;
+        } demo_fields;
     };
 };
 // Two PlayerRecord values; alignment adds a trailing four-byte gap.
@@ -79,16 +79,16 @@ struct Session {
     void set_stage(std::int32_t value);
     void set_stage_unclamped(std::int32_t value);
     bool is_practice();
-    void clear_flag3();
+    void clear_high_score_beaten();
     void capture_load_time();
     void commit_elapsed_play_time();
     std::int32_t clamped_continue_count();
     std::int32_t select_ending();
     std::int32_t credits_value();
     void set_credits(std::int32_t value);
-    std::uint32_t flag3_value() const;
-    void set_flag3();
-    void set_flag2(std::uint32_t value);
+    std::uint32_t high_score_beaten_value() const;
+    void mark_high_score_beaten();
+    void set_advancing_stage(std::uint32_t value);
     void set_high_score(std::uint64_t value);
     std::uint64_t high_score_value();
     void set_high_score_continues(std::int32_t value);
@@ -98,15 +98,15 @@ struct Session {
     void set_mode(std::int32_t value);
     void set_continue_count(std::int32_t value);
     void set_start_stage(std::int32_t value);
-    std::int32_t flag5_value() const;
-    std::uint32_t flag2_value() const;
-    std::uint32_t flag4_value() const;
-    void set_flag4(std::uint32_t value);
-    std::uint32_t flag0_value() const;
+    std::int32_t demo_playing_value() const;
+    std::uint32_t advancing_stage_value() const;
+    std::uint32_t continuing_value() const;
+    void set_continuing(std::uint32_t value);
+    std::uint32_t stage_restart_value() const;
     void add_score(std::uint32_t amount);
     void increment_continue_count();
-    void set_flag0(std::uint32_t value);
-    void set_flag1(std::uint32_t value);
+    void set_stage_restart(std::uint32_t value);
+    void set_unused_restart_flag(std::uint32_t value);
     Context& context(std::int32_t index);
     PlayerTable& player_table();
     std::int32_t mode();
@@ -122,8 +122,8 @@ struct Session {
     std::int32_t saved_difficulty_value();
     void set_saved_difficulty(std::int32_t value);
     void set_practice_lives(std::int32_t value);
-    void set_flag5(std::uint32_t value);
-    void set_flag6(std::uint32_t value);
+    void set_demo_playing(std::uint32_t value);
+    void set_unused_demo_flag(std::uint32_t value);
     // Forward to the primary context's PlayerRecord.
     void set_primary_character(std::int32_t value);
     void set_primary_main_stone(std::int32_t value);

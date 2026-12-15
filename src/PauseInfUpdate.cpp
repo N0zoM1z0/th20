@@ -23,7 +23,7 @@ using namespace th20;
 std::int32_t PauseInf::update() {
     switch (mode) {
     case 0:
-        if (!session.flag5_value() && !(current_game_controller->game_flags.bits >> 16 & 1u) &&
+        if (!session.demo_playing_value() && !(current_game_controller->game_flags.bits >> 16 & 1u) &&
             achievement_stage_mode < 0 &&
             (PAUSE_PRESSED(0x100) || process_graphics.flags.device_recreated) &&
             current_game_controller->update_node_enabled() && current_game_controller->elapsed_frames() >= 30) {

@@ -44,8 +44,8 @@ extern InputInf* process_input_inf;
 
 
 void Graphics::release_scenes() {
-    session.set_flag0(0);
-    session.set_flag1(0);
+    session.set_stage_restart(0);
+    session.set_unused_restart_flag(0);
     if (process_graphics.flags.shutdown_request == 0) {
         process_graphics.flags.shutdown_request = 1;
     }

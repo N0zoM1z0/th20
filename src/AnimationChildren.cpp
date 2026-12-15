@@ -2,7 +2,7 @@
 #include "Animation.hpp"
 namespace th20 {
 IntrusiveLink<SprtInf>& AnimationChildLinks::operator[](std::int32_t index) { return nodes[index]; }
-void SprtInf::clear_flag0_recursively() {
+void SprtInf::disable_drawing_recursively() {
     base.flags.state_flags &= ~1u;
     if (child_links[1].next_value()) {
         IntrusiveLink<SprtInf>* children = child_links[1].next_value();
@@ -10,11 +10,11 @@ void SprtInf::clear_flag0_recursively() {
         IntrusiveIterator<SprtInf>* end = children->end();
         for (; it.differs(end); it.advance()) {
             IntrusiveLink<SprtInf>* link = it.get();
-            link->node_access()->clear_flag0_recursively();
+            link->node_access()->disable_drawing_recursively();
         }
     }
 }
-void SprtInf::set_flag0_recursively() {
+void SprtInf::enable_drawing_recursively() {
     base.flags.state_flags |= 1u;
     if (child_links[1].next_value()) {
         IntrusiveLink<SprtInf>* children = child_links[1].next_value();
@@ -22,7 +22,7 @@ void SprtInf::set_flag0_recursively() {
         IntrusiveIterator<SprtInf>* end = children->end();
         for (; it.differs(end); it.advance()) {
             IntrusiveLink<SprtInf>* link = it.get();
-            link->node_access()->set_flag0_recursively();
+            link->node_access()->enable_drawing_recursively();
         }
     }
 }

@@ -6553,7 +6553,7 @@ relocations = [
   { offset = 0x67F, type = "REL32", symbol = "?animation_file@EnemyCtrlInf@@QAEPAVSprtGroupInf@th20@@H@Z", target = 0x004AAE10 },
   { offset = 0x692, type = "REL32", symbol = "?float_argument@EnemyState@th20@@QAEMH@Z", target = 0x004AAFB0 },
   { offset = 0x6A5, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
-  { offset = 0x6DF, type = "REL32", symbol = "?spawn_flag2_position@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@MHPAPAVSprtInf@2@@Z", target = 0x0049CBB0 },
+  { offset = 0x6DF, type = "REL32", symbol = "?spawn_front_at@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@MHPAPAVSprtInf@2@@Z", target = 0x0049CBB0 },
   { offset = 0x6F9, type = "REL32", symbol = "?publish_handle@EffectInf@@QAEII@Z", target = 0x00497D20 },
   { offset = 0x710, type = "REL32", symbol = "?effect_info@Context@th20@@QAEPAVEffectInf@@XZ", target = 0x0041CAD0 },
   { offset = 0x727, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x00412730 },
@@ -6561,7 +6561,7 @@ relocations = [
   { offset = 0x752, type = "REL32", symbol = "?animation_file@EnemyCtrlInf@@QAEPAVSprtGroupInf@th20@@H@Z", target = 0x004AAE10 },
   { offset = 0x763, type = "REL32", symbol = "?position_ref@EnemyState@th20@@QAEAAUFVector@2@XZ", target = 0x00499350 },
   { offset = 0x776, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
-  { offset = 0x7AB, type = "REL32", symbol = "?spawn_flag2_position@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@MHPAPAVSprtInf@2@@Z", target = 0x0049CBB0 },
+  { offset = 0x7AB, type = "REL32", symbol = "?spawn_front_at@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@MHPAPAVSprtInf@2@@Z", target = 0x0049CBB0 },
   { offset = 0x7C5, type = "REL32", symbol = "?publish_handle@EffectInf@@QAEII@Z", target = 0x00497D20 },
   { offset = 0x7DC, type = "REL32", symbol = "?effect_info@Context@th20@@QAEPAVEffectInf@@XZ", target = 0x0041CAD0 },
   { offset = 0x7F3, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x00412730 },
@@ -6575,14 +6575,14 @@ relocations = [
   { offset = 0x8BB, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x00412730 },
   { offset = 0x8D3, type = "REL32", symbol = "?animation_file@EnemyCtrlInf@@QAEPAVSprtGroupInf@th20@@H@Z", target = 0x004AAE10 },
   { offset = 0x8E6, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
-  { offset = 0x90B, type = "REL32", symbol = "?spawn_flag2@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
+  { offset = 0x90B, type = "REL32", symbol = "?spawn_front@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
   { offset = 0x91D, type = "REL32", symbol = "?effect_info@Context@th20@@QAEPAVEffectInf@@XZ", target = 0x0041CAD0 },
   { offset = 0x941, type = "REL32", symbol = "?publish_handle@EffectInf@@QAEII@Z", target = 0x00497D20 },
   { offset = 0x954, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
   { offset = 0x96B, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x00412730 },
   { offset = 0x983, type = "REL32", symbol = "?animation_file@EnemyCtrlInf@@QAEPAVSprtGroupInf@th20@@H@Z", target = 0x004AAE10 },
   { offset = 0x996, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
-  { offset = 0x9BB, type = "REL32", symbol = "?spawn_flag2@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
+  { offset = 0x9BB, type = "REL32", symbol = "?spawn_front@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
   { offset = 0x9CD, type = "REL32", symbol = "?effect_info@Context@th20@@QAEPAVEffectInf@@XZ", target = 0x0041CAD0 },
   { offset = 0x9F1, type = "REL32", symbol = "?publish_handle@EffectInf@@QAEII@Z", target = 0x00497D20 },
   { offset = 0x9FD, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
@@ -6594,7 +6594,7 @@ relocations = [
   { offset = 0xA8E, type = "REL32", symbol = "?animation_file@EnemyCtrlInf@@QAEPAVSprtGroupInf@th20@@H@Z", target = 0x004AAE10 },
   { offset = 0xA9F, type = "REL32", symbol = "?position_ref@EnemyState@th20@@QAEAAUFVector@2@XZ", target = 0x00499350 },
   { offset = 0xAB2, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
-  { offset = 0xAE7, type = "REL32", symbol = "?spawn_flag2_position@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@MHPAPAVSprtInf@2@@Z", target = 0x0049CBB0 },
+  { offset = 0xAE7, type = "REL32", symbol = "?spawn_front_at@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@MHPAPAVSprtInf@2@@Z", target = 0x0049CBB0 },
   { offset = 0xAFA, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
   { offset = 0xB14, type = "REL32", symbol = "?position_ref@EnemyState@th20@@QAEAAUFVector@2@XZ", target = 0x00499350 },
   { offset = 0xB20, type = "REL32", symbol = "?set_position@SprtInf@th20@@QAEXABUFVector@2@@Z", target = 0x0045DD60 },
@@ -6614,19 +6614,19 @@ relocations = [
   { offset = 0xC62, type = "REL32", symbol = "?retire@SprtID@th20@@QAEXXZ", target = 0x0044FCD0 },
   { offset = 0xC74, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x00412730 },
   { offset = 0xC9B, type = "REL32", symbol = "?animation_file@EnemyCtrlInf@@QAEPAVSprtGroupInf@th20@@H@Z", target = 0x004AAE10 },
-  { offset = 0xCD7, type = "REL32", symbol = "?spawn_flag2@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
+  { offset = 0xCD7, type = "REL32", symbol = "?spawn_front@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
   { offset = 0xD00, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
   { offset = 0xD29, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
   { offset = 0xD30, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
   { offset = 0xD4A, type = "REL32", symbol = "?height@SprtInf@th20@@QAEMXZ", target = 0x004459A0 },
   { offset = 0xD61, type = "REL32", symbol = "?width@SprtInf@th20@@QAEMXZ", target = 0x004459D0 },
   { offset = 0xDA2, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
-  { offset = 0xDA9, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0xDA9, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0xE2C, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
   { offset = 0xE33, type = "REL32", symbol = "?retire@SprtID@th20@@QAEXXZ", target = 0x0044FCD0 },
   { offset = 0xE45, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x00412730 },
   { offset = 0xE6C, type = "REL32", symbol = "?animation_file@EnemyCtrlInf@@QAEPAVSprtGroupInf@th20@@H@Z", target = 0x004AAE10 },
-  { offset = 0xEB7, type = "REL32", symbol = "?spawn_flag2@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
+  { offset = 0xEB7, type = "REL32", symbol = "?spawn_front@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
   { offset = 0xEDB, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
   { offset = 0xF41, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
   { offset = 0xF55, type = "REL32", symbol = "?size@?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QBEIXZ", target = 0x0049CB30 },
@@ -6635,14 +6635,14 @@ relocations = [
   { offset = 0xFAF, type = "REL32", symbol = "?retire@SprtID@th20@@QAEXXZ", target = 0x0044FCD0 },
   { offset = 0xFC1, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x00412730 },
   { offset = 0xFE8, type = "REL32", symbol = "?animation_file@EnemyCtrlInf@@QAEPAVSprtGroupInf@th20@@H@Z", target = 0x004AAE10 },
-  { offset = 0x1036, type = "REL32", symbol = "?spawn_flag2@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
+  { offset = 0x1036, type = "REL32", symbol = "?spawn_front@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
   { offset = 0x105F, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
   { offset = 0x1088, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
   { offset = 0x108F, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
   { offset = 0x10A9, type = "REL32", symbol = "?height@SprtInf@th20@@QAEMXZ", target = 0x004459A0 },
   { offset = 0x10C0, type = "REL32", symbol = "?width@SprtInf@th20@@QAEMXZ", target = 0x004459D0 },
   { offset = 0x1101, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
-  { offset = 0x1108, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x1108, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x111B, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
   { offset = 0x112E, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
   { offset = 0x1142, type = "REL32", symbol = "?size@?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QBEIXZ", target = 0x0049CB30 },
@@ -6651,18 +6651,18 @@ relocations = [
   { offset = 0x119C, type = "REL32", symbol = "?retire@SprtID@th20@@QAEXXZ", target = 0x0044FCD0 },
   { offset = 0x11BB, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x00412730 },
   { offset = 0x11E2, type = "REL32", symbol = "?animation_file@EnemyCtrlInf@@QAEPAVSprtGroupInf@th20@@H@Z", target = 0x004AAE10 },
-  { offset = 0x1237, type = "REL32", symbol = "?spawn_flag2@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
+  { offset = 0x1237, type = "REL32", symbol = "?spawn_front@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
   { offset = 0x1260, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
   { offset = 0x127E, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x00412730 },
   { offset = 0x12A5, type = "REL32", symbol = "?animation_file@EnemyCtrlInf@@QAEPAVSprtGroupInf@th20@@H@Z", target = 0x004AAE10 },
-  { offset = 0x12F0, type = "REL32", symbol = "?spawn_flag2@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
+  { offset = 0x12F0, type = "REL32", symbol = "?spawn_front@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
   { offset = 0x1319, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
   { offset = 0x1342, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
   { offset = 0x1349, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
   { offset = 0x1363, type = "REL32", symbol = "?height@SprtInf@th20@@QAEMXZ", target = 0x004459A0 },
   { offset = 0x137A, type = "REL32", symbol = "?width@SprtInf@th20@@QAEMXZ", target = 0x004459D0 },
   { offset = 0x13BB, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
-  { offset = 0x13C2, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x13C2, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x13D5, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
   { offset = 0x13FC, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
   { offset = 0x140F, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
@@ -7249,11 +7249,11 @@ relocations = [
   { offset = 0x4E02, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
   { offset = 0x5360, type = "REL32", symbol = "?_Unchecked_begin@?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEPAUEnemyAnimationLink@th20@@XZ", target = 0x00414F30 },
   { offset = 0x5371, type = "REL32", symbol = "?_Unchecked_end@?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEPAUEnemyAnimationLink@th20@@XZ", target = 0x00414F70 },
-  { offset = 0x53AD, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x53AD, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x53C2, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
   { offset = 0x5920, type = "REL32", symbol = "?_Unchecked_begin@?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEPAUEnemyAnimationLink@th20@@XZ", target = 0x00414F30 },
   { offset = 0x5931, type = "REL32", symbol = "?_Unchecked_end@?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEPAUEnemyAnimationLink@th20@@XZ", target = 0x00414F70 },
-  { offset = 0x596D, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x596D, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0x5986, type = "REL32", symbol = "?clear_counts@EnemyPattern@th20@@QAEXXZ", target = 0x00497270 },
   { offset = 0x5999, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
   { offset = 0x59BE, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
@@ -7922,7 +7922,7 @@ relocations = [
   { offset = 0xA23C, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x00412730 },
   { offset = 0xA24F, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
   { offset = 0xA267, type = "REL32", symbol = "?find@EnemyCtrlInf@@QAEPAVEnemyInf@@I@Z", target = 0x00498A80 },
-  { offset = 0xA281, type = "REL32", symbol = "?set_enemy_state_flag_04_bit_9@th20@@YIXPAVEnemyInf@@@Z", target = 0x00497240 },
+  { offset = 0xA281, type = "REL32", symbol = "?mark_enemy_for_release@th20@@YIXPAVEnemyInf@@@Z", target = 0x00497240 },
   { offset = 0xA28C, type = "REL32", symbol = "?stone_enemy_controller@th20@@YAPAVStoneEnemyCtrlInf@1@XZ", target = 0x00513DD0 },
   { offset = 0xA29F, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
   { offset = 0xA2B7, type = "REL32", symbol = "?identifier_value@EnemyState@th20@@QBE?AVEnemyID@@XZ", target = 0x00498F70 },
@@ -8730,7 +8730,7 @@ relocations = [
   { offset = 0x3CA, type = "REL32", symbol = "?position_ref@SprtInf@th20@@QAEAAUFVector@2@XZ", target = 0x0044CB60 },
   { offset = 0x3F4, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
   { offset = 0x3FB, type = "REL32", symbol = "?retire@SprtID@th20@@QAEXXZ", target = 0x0044FCD0 },
-  { offset = 0x433, type = "REL32", symbol = "?spawn_flag8@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@MHPAPAVSprtInf@2@@Z", target = 0x004ABA30 },
+  { offset = 0x433, type = "REL32", symbol = "?spawn_entity_positioned@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@MHPAPAVSprtInf@2@@Z", target = 0x004ABA30 },
   { offset = 0x454, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
   { offset = 0x47E, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
   { offset = 0x485, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
@@ -10759,8 +10759,8 @@ relocations = [
 source = "src/Session.cpp"
 object = "build/gpt61-player-state-canonical/Session.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Session::set_flag0"]
-symbol = "?set_flag0@Session@th20@@QAEXI@Z"
+functions = ["th20::Session::set_stage_restart"]
+symbol = "?set_stage_restart@Session@th20@@QAEXI@Z"
 target_address = 0x004BE220
 size = 36
 relocations = []
@@ -10769,8 +10769,8 @@ relocations = []
 source = "src/Session.cpp"
 object = "build/gpt61-player-state-canonical/Session.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Session::set_flag1"]
-symbol = "?set_flag1@Session@th20@@QAEXI@Z"
+functions = ["th20::Session::set_unused_restart_flag"]
+symbol = "?set_unused_restart_flag@Session@th20@@QAEXI@Z"
 target_address = 0x004BDD60
 size = 38
 relocations = []
@@ -11097,8 +11097,8 @@ relocations = [
 source = "src/GameController.cpp"
 object = "build/gpt61-player-state-canonical/GameController.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::GameInf::clear_flag_6"]
-symbol = "?clear_flag_6@GameInf@th20@@QAEXXZ"
+functions = ["th20::GameInf::clear_stage_clearing"]
+symbol = "?clear_stage_clearing@GameInf@th20@@QAEXXZ"
 target_address = 0x004BD920
 size = 32
 relocations = [
@@ -14667,7 +14667,7 @@ relocations = [
   { offset = 305, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 310, type = "REL32", symbol = "?create_grid_strip@Graphics@th20@@QAE?AUSprtID@2@HH@Z", target = 0x004DE430 },
   { offset = 329, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
-  { offset = 352, type = "REL32", symbol = "?clear_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
+  { offset = 352, type = "REL32", symbol = "?disable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
   { offset = 403, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 408, type = "REL32", symbol = "?create_grid_strip@Graphics@th20@@QAE?AUSprtID@2@HH@Z", target = 0x004DE430 },
   { offset = 445, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
@@ -14676,7 +14676,7 @@ relocations = [
   { offset = 607, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 612, type = "REL32", symbol = "?create_surface_strip@Graphics@th20@@QAE?AUSprtID@2@HH@Z", target = 0x004DE360 },
   { offset = 631, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
-  { offset = 654, type = "REL32", symbol = "?clear_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
+  { offset = 654, type = "REL32", symbol = "?disable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
   { offset = 664, type = "REL32", symbol = "?set_layer@SprtInf@th20@@QAEXH@Z", target = 0x00450350 },
   { offset = 717, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 722, type = "REL32", symbol = "?create_surface_strip@Graphics@th20@@QAE?AUSprtID@2@HH@Z", target = 0x004DE360 },
@@ -14779,8 +14779,8 @@ relocations = [
 source = "src/MeshResourceAccess.cpp"
 object = "build/gpt61-player-state-canonical/MeshResourceAccess.obj"
 profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
-functions = ["th20::SprtGroupInf::spawn_flag8"]
-symbol = "?spawn_flag8@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@MHPAPAVSprtInf@2@@Z"
+functions = ["th20::SprtGroupInf::spawn_entity_positioned"]
+symbol = "?spawn_entity_positioned@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@MHPAPAVSprtInf@2@@Z"
 target_address = 0x004ABA30
 size = 61
 relocations = [
@@ -14791,12 +14791,12 @@ relocations = [
 source = "src/AnimationChildren.cpp"
 object = "build/gpt61-player-state-canonical/AnimationChildren.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
-functions = ["th20::SprtInf::clear_flag0_recursively"]
-symbol = "?clear_flag0_recursively@SprtInf@th20@@QAEXXZ"
+functions = ["th20::SprtInf::disable_drawing_recursively"]
+symbol = "?disable_drawing_recursively@SprtInf@th20@@QAEXXZ"
 target_address = 0x00450160
 size = 272
 relocations = [
-  { offset = 6, type = "DIR32", symbol = "__ehhandler$?clear_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x0056863D },
+  { offset = 6, type = "DIR32", symbol = "__ehhandler$?disable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x0056863D },
   { offset = 21, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
   { offset = 81, type = "REL32", symbol = "??AAnimationChildLinks@th20@@QAEAAV?$IntrusiveLink@VSprtInf@th20@@@1@H@Z", target = 0x004494B0 },
   { offset = 88, type = "REL32", symbol = "?next_value@?$IntrusiveLink@VSprtInf@th20@@@th20@@QAEPAV12@XZ", target = 0x0040FF90 },
@@ -14809,7 +14809,7 @@ relocations = [
   { offset = 191, type = "REL32", symbol = "?differs@?$IntrusiveIterator@VSprtInf@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
   { offset = 206, type = "REL32", symbol = "?get@?$IntrusiveIterator@VSprtInf@th20@@@th20@@QAEPAV?$IntrusiveLink@VSprtInf@th20@@@2@XZ", target = 0x0040C300 },
   { offset = 217, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VSprtInf@th20@@@th20@@QAEAAPAVSprtInf@2@XZ", target = 0x0040F160 },
-  { offset = 224, type = "REL32", symbol = "?clear_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
+  { offset = 224, type = "REL32", symbol = "?disable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
   { offset = 242, type = "REL32", symbol = "??1?$IntrusiveIterator@VSprtInf@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
   { offset = 264, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
@@ -14818,12 +14818,12 @@ relocations = [
 source = "src/AnimationChildren.cpp"
 object = "build/gpt61-player-state-canonical/AnimationChildren.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
-functions = ["th20::SprtInf::set_flag0_recursively"]
-symbol = "?set_flag0_recursively@SprtInf@th20@@QAEXXZ"
+functions = ["th20::SprtInf::enable_drawing_recursively"]
+symbol = "?enable_drawing_recursively@SprtInf@th20@@QAEXXZ"
 target_address = 0x0044FA70
 size = 272
 relocations = [
-  { offset = 6, type = "DIR32", symbol = "__ehhandler$?set_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x0056863D },
+  { offset = 6, type = "DIR32", symbol = "__ehhandler$?enable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x0056863D },
   { offset = 21, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
   { offset = 81, type = "REL32", symbol = "??AAnimationChildLinks@th20@@QAEAAV?$IntrusiveLink@VSprtInf@th20@@@1@H@Z", target = 0x004494B0 },
   { offset = 88, type = "REL32", symbol = "?next_value@?$IntrusiveLink@VSprtInf@th20@@@th20@@QAEPAV12@XZ", target = 0x0040FF90 },
@@ -14836,7 +14836,7 @@ relocations = [
   { offset = 191, type = "REL32", symbol = "?differs@?$IntrusiveIterator@VSprtInf@th20@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
   { offset = 206, type = "REL32", symbol = "?get@?$IntrusiveIterator@VSprtInf@th20@@@th20@@QAEPAV?$IntrusiveLink@VSprtInf@th20@@@2@XZ", target = 0x0040C300 },
   { offset = 217, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VSprtInf@th20@@@th20@@QAEAAPAVSprtInf@2@XZ", target = 0x0040F160 },
-  { offset = 224, type = "REL32", symbol = "?set_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x0044FA70 },
+  { offset = 224, type = "REL32", symbol = "?enable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x0044FA70 },
   { offset = 242, type = "REL32", symbol = "??1?$IntrusiveIterator@VSprtInf@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
   { offset = 264, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
@@ -18559,8 +18559,8 @@ relocations = [
 source = "src/Session.cpp"
 object = "build/gpt61-player-state-canonical/Session.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Session::flag5_value"]
-symbol = "?flag5_value@Session@th20@@QBEHXZ"
+functions = ["th20::Session::demo_playing_value"]
+symbol = "?demo_playing_value@Session@th20@@QBEHXZ"
 target_address = 4948880
 size = 23
 relocations = [
@@ -18579,7 +18579,7 @@ relocations = [
   { offset = 10, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 15, type = "REL32", symbol = "?next_scene_value@Graphics@th20@@QBEHXZ", target = 0x004AC0C0 },
   { offset = 25, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 30, type = "REL32", symbol = "?flag5_value@Session@th20@@QBEHXZ", target = 0x004B8390 },
+  { offset = 30, type = "REL32", symbol = "?demo_playing_value@Session@th20@@QBEHXZ", target = 0x004B8390 },
   { offset = 66, type = "REL32", symbol = "?spawn@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x00450C70 },
 ]
 
@@ -19159,9 +19159,9 @@ relocations = [
   { offset = 0x2A53, type = "REL32", symbol = "?at@BulletExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
   { offset = 0x2A7D, type = "REL32", symbol = "?at@BulletExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
   { offset = 0x2A84, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
-  { offset = 0x2AA4, type = "REL32", symbol = "?set_animation_flag_byte_01_two@th20@@YIXPAVSprtInf@1@@Z", target = 0x004865D0 },
-  { offset = 0x2AC1, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
-  { offset = 0x2AD2, type = "REL32", symbol = "?set_animation_flag_byte_01_zero@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
+  { offset = 0x2AA4, type = "REL32", symbol = "?set_animation_blend_mode_two@th20@@YIXPAVSprtInf@1@@Z", target = 0x004865D0 },
+  { offset = 0x2AC1, type = "REL32", symbol = "?set_animation_blend_additive@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
+  { offset = 0x2AD2, type = "REL32", symbol = "?set_animation_blend_normal@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
   { offset = 0x2B2E, type = "REL32", symbol = "?set_start@?$Interpolation@M@th20@@QAEXABM@Z", target = 0x004393D0 },
   { offset = 0x2B55, type = "REL32", symbol = "?set_end@?$Interpolation@M@th20@@QAEXABM@Z", target = 0x00438A70 },
   { offset = 0x2B84, type = "REL32", symbol = "?set_tangent_start@?$Interpolation@M@th20@@QAEXABM@Z", target = 0x00439460 },
@@ -20906,8 +20906,8 @@ relocations = [
 source = "src/PlayerResetStateAccessors.cpp"
 object = "build/gpt61-player-state-canonical/PlayerResetStateAccessors.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Session::flag0_value"]
-symbol = "?flag0_value@Session@th20@@QBEIXZ"
+functions = ["th20::Session::stage_restart_value"]
+symbol = "?stage_restart_value@Session@th20@@QBEIXZ"
 target_address = 0x00474E00
 size = 20
 relocations = []
@@ -20916,8 +20916,8 @@ relocations = []
 source = "src/PlayerResetStateAccessors.cpp"
 object = "build/gpt61-player-state-canonical/PlayerResetStateAccessors.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["PlayerInf::clear_entity_flag2"]
-symbol = "?clear_entity_flag2@PlayerInf@@QAEXXZ"
+functions = ["PlayerInf::clear_bomb_used"]
+symbol = "?clear_bomb_used@PlayerInf@@QAEXXZ"
 target_address = 0x004790C0
 size = 26
 relocations = []
@@ -20943,7 +20943,7 @@ relocations = [
   { offset = 0x09F, type = "REL32", symbol = "?clear_option_animations@PlayerInf@@QAEXXZ", target = 0x004FF8F0 },
   { offset = 0x0A9, type = "REL32", symbol = "?rebuild_option_animations@PlayerInf@@QAEXH@Z", target = 0x004FACA0 },
   { offset = 0x0B4, type = "DIR32", symbol = "?one@constants@th20@@3MB", target = 0x0056C8CC },
-  { offset = 0x0C4, type = "REL32", symbol = "?clear_entity_flag2@PlayerInf@@QAEXXZ", target = 0x004790C0 },
+  { offset = 0x0C4, type = "REL32", symbol = "?clear_bomb_used@PlayerInf@@QAEXXZ", target = 0x004790C0 },
   { offset = 0x0D2, type = "REL32", symbol = "?stop@?$Interpolation@M@th20@@QAEXXZ", target = 0x00429970 },
   { offset = 0x0DD, type = "DIR32", symbol = "?one@constants@th20@@3MB", target = 0x0056C8CC },
   { offset = 0x0EE, type = "DIR32", symbol = "?one@constants@th20@@3MB", target = 0x0056C8CC },
@@ -20971,7 +20971,7 @@ relocations = [
   { offset = 0x390, type = "REL32", symbol = "?player_table@th20@@YAAAUPlayerTable@1@XZ", target = 0x00498F40 },
   { offset = 0x397, type = "REL32", symbol = "?clamped_second_player_enabled@PlayerTable@th20@@QAEHXZ", target = 0x004C5DB0 },
   { offset = 0x3A0, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x3A5, type = "REL32", symbol = "?flag0_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
+  { offset = 0x3A5, type = "REL32", symbol = "?stage_restart_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
   { offset = 0x3BD, type = "REL32", symbol = "?enter_special_state@PlayerInf@@QAEXXZ", target = 0x004FFD20 },
 ]
 
@@ -21008,8 +21008,8 @@ relocations = [
 source = "src/PlayerOptionManagement.cpp"
 object = "build/gpt61-player-state-canonical/PlayerOptionManagement.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::PlayerShotController::set_flag0"]
-symbol = "?set_flag0@PlayerShotController@th20@@QAEXI@Z"
+functions = ["th20::PlayerShotController::set_options_rebuilt"]
+symbol = "?set_options_rebuilt@PlayerShotController@th20@@QAEXI@Z"
 target_address = 0x004FFD50
 size = 42
 relocations = [
@@ -21164,8 +21164,8 @@ relocations = [
 source = "src/MeshResourceAccess.cpp"
 object = "build/gpt61-player-state-canonical/MeshResourceAccess.obj"
 profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
-functions = ["th20::SprtGroupInf::spawn_flag2"]
-symbol = "?spawn_flag2@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z"
+functions = ["th20::SprtGroupInf::spawn_front"]
+symbol = "?spawn_front@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z"
 target_address = 0x0049CBF0
 size = 57
 relocations = [
@@ -21309,7 +21309,7 @@ relocations = [
   { offset = 0x51, type = "REL32", symbol = "??A?$array@PAVSprtGroupInf@th20@@$02@std@@QAEAAPAVSprtGroupInf@th20@@I@Z", target = 0x00414580 },
   { offset = 0x84, type = "REL32", symbol = "?spawn@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x00450C70 },
   { offset = 0x93, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
-  { offset = 0x9E, type = "REL32", symbol = "?set_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x0044FA70 },
+  { offset = 0x9E, type = "REL32", symbol = "?enable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x0044FA70 },
   { offset = 0xAB, type = "REL32", symbol = "??4SprtID@th20@@QAEXI@Z", target = 0x004117A0 },
 ]
 
@@ -21318,8 +21318,8 @@ relocations = [
 source = "src/MeshResourceAccess.cpp"
 object = "build/gpt61-player-state-canonical/MeshResourceAccess.obj"
 profile = ["/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
-functions = ["th20::SprtGroupInf::spawn_flag4"]
-symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z"
+functions = ["th20::SprtGroupInf::spawn_secondary"]
+symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z"
 target_address = 0x0049E080
 size = 55
 relocations = [
@@ -21340,7 +21340,7 @@ relocations = [
   { offset = 0x1B, type = "REL32", symbol = "??0SprtID@th20@@QAE@XZ", target = 0x00425CC0 },
   { offset = 0x23, type = "REL32", symbol = "?clear_animation_handle_value@th20@@YIXAAUSprtID@1@@Z", target = 0x0049DA50 },
   { offset = 0x51, type = "REL32", symbol = "??A?$array@PAVSprtGroupInf@th20@@$02@std@@QAEAAPAVSprtGroupInf@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x74, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
+  { offset = 0x74, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
   { offset = 0x83, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
   { offset = 0x92, type = "REL32", symbol = "??4SprtID@th20@@QAEXI@Z", target = 0x004117A0 },
 ]
@@ -21358,7 +21358,7 @@ size = 1518
 relocations = [
   { offset = 0x2C, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAVSprtCtrlInf@1@A", target = 0x005C0028 },
   { offset = 0x31, type = "REL32", symbol = "?select_view@SprtCtrlInf@th20@@QAEXH@Z", target = 0x004776A0 },
-  { offset = 0x47, type = "REL32", symbol = "?set_flag0@PlayerShotController@th20@@QAEXI@Z", target = 0x004FFD50 },
+  { offset = 0x47, type = "REL32", symbol = "?set_options_rebuilt@PlayerShotController@th20@@QAEXI@Z", target = 0x004FFD50 },
   { offset = 0x5C, type = "REL32", symbol = "?player_record@Context@th20@@QAEPAUPlayerRecord@2@XZ", target = 0x0041CAF0 },
   { offset = 0x63, type = "REL32", symbol = "?available_option_count@PlayerRecord@th20@@QAEHXZ", target = 0x004B81A0 },
   { offset = 0x74, type = "REL32", symbol = "?player_record@Context@th20@@QAEPAUPlayerRecord@2@XZ", target = 0x0041CAF0 },
@@ -21375,7 +21375,7 @@ relocations = [
   { offset = 0x131, type = "REL32", symbol = "?animation_file_ref@PlayerInf@@QBEPAVSprtGroupInf@th20@@XZ", target = 0x00421810 },
   { offset = 0x14D, type = "REL32", symbol = "?weapon_stone_info@th20@@YAPAVWeaponStoneInf@1@H@Z", target = 0x00464230 },
   { offset = 0x157, type = "REL32", symbol = "?option_script_variant@WeaponStoneInf@th20@@QAEHXZ", target = 0x00534130 },
-  { offset = 0x181, type = "REL32", symbol = "?spawn_flag2@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
+  { offset = 0x181, type = "REL32", symbol = "?spawn_front@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
   { offset = 0x19A, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
   { offset = 0x1A1, type = "REL32", symbol = "?entity_position_ref@SprtInf@th20@@QAEAAUFVector@2@XZ", target = 0x0044CB20 },
   { offset = 0x1A9, type = "DIR32", symbol = "__real@c479c000", target = 0x0056FD7C },
@@ -23029,8 +23029,8 @@ relocations = [
 source = "src/BulletCommandAnimationHelpers.cpp"
 object = "build/gpt61-player-state-canonical/BulletCommandAnimationHelpers.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::set_animation_flag_byte_01_zero"]
-symbol = "?set_animation_flag_byte_01_zero@th20@@YIXPAVSprtInf@1@@Z"
+functions = ["th20::set_animation_blend_normal"]
+symbol = "?set_animation_blend_normal@th20@@YIXPAVSprtInf@1@@Z"
 target_address = 0x0045E590
 size = 21
 relocations = [
@@ -23041,8 +23041,8 @@ relocations = [
 source = "src/BulletCommandAnimationHelpers.cpp"
 object = "build/gpt61-player-state-canonical/BulletCommandAnimationHelpers.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::set_animation_flag_byte_01_one"]
-symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVSprtInf@1@@Z"
+functions = ["th20::set_animation_blend_additive"]
+symbol = "?set_animation_blend_additive@th20@@YIXPAVSprtInf@1@@Z"
 target_address = 0x0045E5B0
 size = 21
 relocations = [
@@ -23053,8 +23053,8 @@ relocations = [
 source = "src/BulletCommandAnimationHelpers.cpp"
 object = "build/gpt61-player-state-canonical/BulletCommandAnimationHelpers.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::set_animation_flag_byte_01_two"]
-symbol = "?set_animation_flag_byte_01_two@th20@@YIXPAVSprtInf@1@@Z"
+functions = ["th20::set_animation_blend_mode_two"]
+symbol = "?set_animation_blend_mode_two@th20@@YIXPAVSprtInf@1@@Z"
 target_address = 0x004865D0
 size = 21
 relocations = [
@@ -24551,7 +24551,7 @@ relocations = [
 # CORE/RECON-854: full original game-owned 78B cdecl XY rotate/translate.
 # Source independent 20 native i386 heads; zero original PE relocations.
 [units.animation_shape_xy_78]
-source = "src/AnimationShapeXY78.cpp"
+source = "src/AnimationShapeXY.cpp"
 object = "build/core854-canonical/AnimationShapeXY78.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
 functions = ["th20::animation_shape_xy"]
@@ -26861,7 +26861,7 @@ relocations = [
  { offset = 0x103, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0EA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
  { offset = 0x129, type = "REL32", symbol = "?set_position@SprtInf@th20@@QAEXABUFVector@2@@Z", target = 0x0045DD60 },
  { offset = 0x13C, type = "REL32", symbol = "?set_layer@SprtInf@th20@@QAEXH@Z", target = 0x00450350 },
- { offset = 0x147, type = "REL32", symbol = "?set_animation_flag_byte_01_zero@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
+ { offset = 0x147, type = "REL32", symbol = "?set_animation_blend_normal@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
 ]
 
 # CORE/RECON-941: original whole 382B magenta ribbon configuration Boss.
@@ -26885,7 +26885,7 @@ relocations = [
  { offset = 0x111, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0EA@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
  { offset = 0x137, type = "REL32", symbol = "?set_position@SprtInf@th20@@QAEXABUFVector@2@@Z", target = 0x0045DD60 },
  { offset = 0x14A, type = "REL32", symbol = "?set_layer@SprtInf@th20@@QAEXH@Z", target = 0x00450350 },
- { offset = 0x155, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
+ { offset = 0x155, type = "REL32", symbol = "?set_animation_blend_additive@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
  { offset = 0x171, type = "REL32", symbol = "?fade_alpha@SprtInf@th20@@QAEXHHEE@Z", target = 0x00438C60 },
 ]
 
@@ -27239,7 +27239,7 @@ relocations = [
   { offset = 0x29E, type = "REL32", symbol = "??0FVector@th20@@QAE@XZ", target = 0x00422E10 },
   { offset = 0x2AA, type = "REL32", symbol = "?position@SprtInf@th20@@QAEAAUFVector@2@AAU32@@Z", target = 0x004376E0 },
   { offset = 0x2B2, type = "REL32", symbol = "??0SprtID@th20@@QAE@XZ", target = 0x00425CC0 },
-  { offset = 0x2DE, type = "REL32", symbol = "?spawn_flag6@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z", target = 0x0044B890 },
+  { offset = 0x2DE, type = "REL32", symbol = "?spawn_secondary_front@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z", target = 0x0044B890 },
   { offset = 0x313, type = "REL32", symbol = "?spawn_secondary_back@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z", target = 0x0044B8E0 },
   { offset = 0x349, type = "REL32", symbol = "?spawn_main_front@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z", target = 0x0044B840 },
   { offset = 0x362, type = "REL32", symbol = "?spawn_normal@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z", target = 0x0044B7F0 },
@@ -27301,8 +27301,8 @@ relocations = [
 source = "src/AnimationSpawnRendererFourModes.cpp"
 object = "build/gpt61-player-state-canonical/AnimationSpawnRendererFourModes.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::RendererGroup::spawn_flag6"]
-symbol = "?spawn_flag6@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z"
+functions = ["th20::RendererGroup::spawn_secondary_front"]
+symbol = "?spawn_secondary_front@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z"
 target_address = 0x0044B890
 size = 75
 relocations = [
@@ -28576,9 +28576,9 @@ relocations = [
   { offset = 0x14C, type = "REL32", symbol = "??A?$array@USprtID@th20@@$09@std@@QAEAAUSprtID@th20@@I@Z", target = 0x00414580 },
   { offset = 0x164, type = "REL32", symbol = "?apply_previous_file_sprite@SprtID@th20@@QAEXH@Z", target = 0x0044BD70 },
   { offset = 0x183, type = "REL32", symbol = "??A?$array@USprtID@th20@@$09@std@@QAEAAUSprtID@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x18A, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x18A, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x1A4, type = "REL32", symbol = "??A?$array@USprtID@th20@@$09@std@@QAEAAUSprtID@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x1AB, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x1AB, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0x1DF, type = "REL32", symbol = "??A?$array@USprtID@th20@@$09@std@@QAEAAUSprtID@th20@@I@Z", target = 0x00414580 },
   { offset = 0x1E6, type = "REL32", symbol = "?retire@SprtID@th20@@QAEXXZ", target = 0x0044FCD0 },
   { offset = 0x1F6, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
@@ -32179,7 +32179,7 @@ relocations = [
   { offset = 0x0B2, type = "REL32", symbol = "??0FVector@th20@@QAE@MMM@Z", target = 0x00422DD0 },
   { offset = 0x125, type = "REL32", symbol = "?bind_animation@SprtGroupInf@th20@@QAEXPAVSprtInf@2@H0@Z", target = 0x004382B0 },
   { offset = 0x12D, type = "REL32", symbol = "??0SprtID@th20@@QAE@XZ", target = 0x00425CC0 },
-  { offset = 0x163, type = "REL32", symbol = "?spawn_flag6@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z", target = 0x0044B890 },
+  { offset = 0x163, type = "REL32", symbol = "?spawn_secondary_front@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z", target = 0x0044B890 },
   { offset = 0x199, type = "REL32", symbol = "?spawn_secondary_back@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z", target = 0x0044B8E0 },
   { offset = 0x1CE, type = "REL32", symbol = "?spawn_main_front@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z", target = 0x0044B840 },
   { offset = 0x1E7, type = "REL32", symbol = "?spawn_normal@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z", target = 0x0044B7F0 },
@@ -32210,7 +32210,7 @@ relocations = [
   { offset = 0x125, type = "REL32", symbol = "?world_position_for_spawn@SprtInf@th20@@QAEAAUFVector@2@AAU32@@Z", target = 0x0044CB80 },
   { offset = 0x170, type = "REL32", symbol = "?update@SprtInf@th20@@QAEHXZ", target = 0x0042B5D0 },
   { offset = 0x178, type = "REL32", symbol = "??0SprtID@th20@@QAE@XZ", target = 0x00425CC0 },
-  { offset = 0x1AE, type = "REL32", symbol = "?spawn_flag6@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z", target = 0x0044B890 },
+  { offset = 0x1AE, type = "REL32", symbol = "?spawn_secondary_front@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z", target = 0x0044B890 },
   { offset = 0x1E4, type = "REL32", symbol = "?spawn_secondary_back@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z", target = 0x0044B8E0 },
   { offset = 0x21A, type = "REL32", symbol = "?spawn_main_front@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z", target = 0x0044B840 },
   { offset = 0x233, type = "REL32", symbol = "?spawn_normal@RendererGroup@th20@@QAE?AUSprtID@2@PAVSprtInf@2@@Z", target = 0x0044B7F0 },
@@ -33584,11 +33584,11 @@ relocations = [{ offset = 0x19, type = "REL32", symbol = "?enabled@funcChainInf@
 
 # CORE/EXACT-1210: native GameController bit-6 phase-cancellation reader.
 [units.game_controller_flag6]
-source = "src/GameControllerFlag6.cpp"
+source = "src/GameControllerStageClearing.cpp"
 object = "build/gpt61-player-state-canonical/GameControllerFlag6.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS-", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/EHsc"]
-functions = ["th20::GameInf::flag_6_set"]
-symbol = "?flag_6_set@GameInf@th20@@QBEEXZ"
+functions = ["th20::GameInf::stage_clearing"]
+symbol = "?stage_clearing@GameInf@th20@@QBEEXZ"
 target_address = 0x00534300
 size = 26
 relocations = []
@@ -33915,7 +33915,7 @@ relocations = [
   { offset = 0x5B, type = "REL32", symbol = "?select_context@LaserDataInf@th20@@QAEXH@Z", target = 0x004D7DD0 },
   { offset = 0xD8, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
   { offset = 0xF9, type = "REL32", symbol = "?reset@SprtInf@th20@@QAEXXZ", target = 0x004299D0 },
-  { offset = 0x107, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
+  { offset = 0x107, type = "REL32", symbol = "?set_animation_blend_additive@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
 ]
 
 # CORE/EXACT-1235: shared base position setter.
@@ -34310,14 +34310,14 @@ relocations = [
 source = "src/EnemyAnimationLinkClearFlag.cpp"
 object = "build/gpt61-player-state-canonical/EnemyAnimationLinkClearFlag.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::SprtID::clear_flag0_recursively"]
-symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ"
+functions = ["th20::SprtID::disable_drawing_recursively"]
+symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ"
 target_address = 0x00450120
 size = 50
 relocations = [
   { offset = 0x11, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAVSprtCtrlInf@1@A", target = 0x005C0028 },
   { offset = 0x16, type = "REL32", symbol = "?getSprt@SprtCtrlInf@th20@@QAEPAVSprtInf@2@I@Z", target = 0x0044CD00 },
-  { offset = 0x29, type = "REL32", symbol = "?clear_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
+  { offset = 0x29, type = "REL32", symbol = "?disable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
 ]
 
 # GPT-WEB: original EnemyState opcode-303 animation creation Boss.
@@ -34339,7 +34339,7 @@ relocations = [
   { offset = 0x82, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x00412730 },
   { offset = 0x9A, type = "REL32", symbol = "?animation_file@EnemyCtrlInf@@QAEPAVSprtGroupInf@th20@@H@Z", target = 0x004AAE10 },
   { offset = 0xB3, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
-  { offset = 0xCE, type = "REL32", symbol = "?spawn_flag2@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
+  { offset = 0xCE, type = "REL32", symbol = "?spawn_front@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x0049CBF0 },
   { offset = 0xE8, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
   { offset = 0xFD, type = "REL32", symbol = "?integer_argument@EnemyState@th20@@QAEHH@Z", target = 0x004AB080 },
   { offset = 0x124, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
@@ -34347,16 +34347,16 @@ relocations = [
   { offset = 0x13C, type = "REL32", symbol = "?height@SprtInf@th20@@QAEMXZ", target = 0x004459A0 },
   { offset = 0x14D, type = "REL32", symbol = "?width@SprtInf@th20@@QAEMXZ", target = 0x004459D0 },
   { offset = 0x17C, type = "REL32", symbol = "??A?$vector@UEnemyAnimationLink@th20@@V?$polymorphic_allocator@UEnemyAnimationLink@th20@@@pmr@std@@@std@@QAEAAUEnemyAnimationLink@th20@@I@Z", target = 0x0048BCE0 },
-  { offset = 0x183, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x183, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
 ]
 
 # GPT-WEB: native positioned flag-2 AnimationFile spawn wrapper.
 [units.animation_file_spawn_flag2_position]
-source = "src/AnimationFileSpawnFlag2Position.cpp"
+source = "src/AnimationFileSpawnFrontAt.cpp"
 object = "build/gpt-web-enemy-canonical/AnimationFileSpawnFlag2Position.obj"
 profile = ["/nologo", "/c", "/std:c++17", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
-functions = ["th20::SprtGroupInf::spawn_flag2_position"]
-symbol = "?spawn_flag2_position@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@MHPAPAVSprtInf@2@@Z"
+functions = ["th20::SprtGroupInf::spawn_front_at"]
+symbol = "?spawn_front_at@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@MHPAPAVSprtInf@2@@Z"
 target_address = 0x0049CBB0
 size = 61
 relocations = [
@@ -34365,11 +34365,11 @@ relocations = [
 
 # GPT-WEB: native Enemy flag-word bit-9 setter used by opcode 340.
 [units.enemy_state_flag_04_bit_9]
-source = "src/EnemyStateFlagBit9.cpp"
+source = "src/EnemyReleaseMark.cpp"
 object = "build/gpt61-player-state-canonical/EnemyStateFlagBit9.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::set_enemy_state_flag_04_bit_9"]
-symbol = "?set_enemy_state_flag_04_bit_9@th20@@YIXPAVEnemyInf@@@Z"
+functions = ["th20::mark_enemy_for_release"]
+symbol = "?mark_enemy_for_release@th20@@YIXPAVEnemyInf@@@Z"
 target_address = 0x00497240
 size = 35
 relocations = []
@@ -34391,17 +34391,17 @@ relocations = [
 
 # GPT-WEB: shared AnimationHandle view restoring flag zero recursively.
 [units.animation_handle_set_flag0_recursive]
-source = "src/AnimationHandleSetFlag0Recursive.cpp"
+source = "src/AnimationHandleEnableDrawing.cpp"
 object = "build/gpt61-player-state-canonical/AnimationHandleSetFlag0Recursive.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::SprtID::set_flag0_recursively"]
-symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ"
+functions = ["th20::SprtID::enable_drawing_recursively"]
+symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ"
 target_address = 0x0044FA30
 size = 50
 relocations = [
   { offset = 0x11, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAVSprtCtrlInf@1@A", target = 0x005C0028 },
   { offset = 0x16, type = "REL32", symbol = "?getSprt@SprtCtrlInf@th20@@QAEPAVSprtInf@2@I@Z", target = 0x0044CD00 },
-  { offset = 0x29, type = "REL32", symbol = "?set_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x0044FA70 },
+  { offset = 0x29, type = "REL32", symbol = "?enable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x0044FA70 },
 ]
 
 # GPT-WEB: original Dialogue release wrapper, using its true destroy_at helper.
@@ -36085,8 +36085,8 @@ relocations = [
 source = "src/PlayerStateAccessors.cpp"
 object = "build/gpt61-origin-tangent-canonical/PlayerStateNativeAccessors.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["PlayerInf::entity_flag5"]
-symbol = "?entity_flag5@PlayerInf@@QBEIXZ"
+functions = ["PlayerInf::clock_accelerated"]
+symbol = "?clock_accelerated@PlayerInf@@QBEIXZ"
 target_address = 0x004FF820
 size = 23
 relocations = [
@@ -36118,8 +36118,8 @@ relocations = [
 source = "src/PlayerStateAccessors.cpp"
 object = "build/gpt61-origin-tangent-canonical/PlayerStateNativeAccessors.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::GameInf::flag_19_set"]
-symbol = "?flag_19_set@GameInf@th20@@QBEIXZ"
+functions = ["th20::GameInf::combat_frozen"]
+symbol = "?combat_frozen@GameInf@th20@@QBEIXZ"
 target_address = 0x004AB2E0
 size = 26
 relocations = [
@@ -38203,9 +38203,9 @@ target_address = 0x004DD730
 size = 234
 relocations = [
   { offset = 0xA, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0xF, type = "REL32", symbol = "?set_flag0@Session@th20@@QAEXI@Z", target = 0x004BE220 },
+  { offset = 0xF, type = "REL32", symbol = "?set_stage_restart@Session@th20@@QAEXI@Z", target = 0x004BE220 },
   { offset = 0x16, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x1B, type = "REL32", symbol = "?set_flag1@Session@th20@@QAEXI@Z", target = 0x004BDD60 },
+  { offset = 0x1B, type = "REL32", symbol = "?set_unused_restart_flag@Session@th20@@QAEXI@Z", target = 0x004BDD60 },
   { offset = 0x21, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x2F, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x3B, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
@@ -38756,8 +38756,8 @@ relocations = [
   { offset = 0xCB0, type = "REL32", symbol = "?fire@BulletInf@th20@@QAEHABUShotParameters@2@V?$shared_ptr@UEtamaArgInf@@@std@@@Z", target = 0x00481780 },
   { offset = 0xCF9, type = "REL32", symbol = "??1?$shared_ptr@UEtamaArgInf@@@std@@QAE@XZ", target = 0x0047C300 },
   { offset = 0xD0E, type = "REL32", symbol = "??1?$shared_ptr@UEtamaArgInf@@@std@@QAE@XZ", target = 0x0047C300 },
-  { offset = 0xDF4, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
-  { offset = 0xE05, type = "REL32", symbol = "?set_animation_flag_byte_01_zero@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
+  { offset = 0xDF4, type = "REL32", symbol = "?set_animation_blend_additive@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
+  { offset = 0xE05, type = "REL32", symbol = "?set_animation_blend_normal@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
   { offset = 0xE72, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
   { offset = 0xE7C, type = "DIR32", symbol = "$LN10", target = 0x004D1541 },
   { offset = 0xE80, type = "DIR32", symbol = "$LN11", target = 0x004D159D },
@@ -38981,8 +38981,8 @@ relocations = [
   { offset = 0xDF1, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
   { offset = 0xDF8, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
   { offset = 0xE1F, type = "REL32", symbol = "?at@LaserExtendedCommands@th20@@QAEAAUExtendedCommand@2@H@Z", target = 0x0047C680 },
-  { offset = 0xE44, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
-  { offset = 0xE55, type = "REL32", symbol = "?set_animation_flag_byte_01_zero@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
+  { offset = 0xE44, type = "REL32", symbol = "?set_animation_blend_additive@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
+  { offset = 0xE55, type = "REL32", symbol = "?set_animation_blend_normal@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
   { offset = 0xEE1, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
   { offset = 0xEEC, type = "DIR32", symbol = "$LN13", target = 0x004D049C },
   { offset = 0xEF0, type = "DIR32", symbol = "$LN14", target = 0x004D04F8 },
@@ -39141,12 +39141,12 @@ relocations = [
   { offset = 0x201, type = "REL32", symbol = "?bullet_style@th20@@YAPAUBulletStyle@1@H@Z", target = 0x004856E0 },
   { offset = 0x247, type = "REL32", symbol = "?interrupt@SprtInf@th20@@QAEXH@Z", target = 0x004388F0 },
   { offset = 0x255, type = "REL32", symbol = "?update@SprtInf@th20@@QAEHXZ", target = 0x0042B5D0 },
-  { offset = 0x263, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
+  { offset = 0x263, type = "REL32", symbol = "?set_animation_blend_additive@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
   { offset = 0x2BD, type = "REL32", symbol = "?laser_controller@Context@th20@@QAEPAVLaserInf@2@XZ", target = 0x0041CA90 },
   { offset = 0x2E8, type = "REL32", symbol = "?bind_animation@SprtGroupInf@th20@@QAEXPAVSprtInf@2@H@Z", target = 0x00438380 },
   { offset = 0x2FE, type = "REL32", symbol = "?interrupt@SprtInf@th20@@QAEXH@Z", target = 0x004388F0 },
   { offset = 0x30C, type = "REL32", symbol = "?update@SprtInf@th20@@QAEHXZ", target = 0x0042B5D0 },
-  { offset = 0x31A, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
+  { offset = 0x31A, type = "REL32", symbol = "?set_animation_blend_additive@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
   { offset = 0x341, type = "DIR32", symbol = "$SG205728", target = 0x00571628 },
   { offset = 0x354, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x359, type = "REL32", symbol = "?allocate_bytes@DiagnosticAllocator@th20@@QAEPAXHPBD@Z", target = 0x0041F610 },
@@ -39243,15 +39243,15 @@ relocations = [
   { offset = 0x14C, type = "REL32", symbol = "?load_script@SprtGroupInf@th20@@QAEXPAVSprtInf@2@H@Z", target = 0x004383A0 },
   { offset = 0x162, type = "REL32", symbol = "?interrupt@SprtInf@th20@@QAEXH@Z", target = 0x004388F0 },
   { offset = 0x170, type = "REL32", symbol = "?update@SprtInf@th20@@QAEHXZ", target = 0x0042B5D0 },
-  { offset = 0x17E, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
+  { offset = 0x17E, type = "REL32", symbol = "?set_animation_blend_additive@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
   { offset = 0x1C8, type = "REL32", symbol = "?laser_controller@Context@th20@@QAEPAVLaserInf@2@XZ", target = 0x0041CA90 },
   { offset = 0x1F3, type = "REL32", symbol = "?bind_animation@SprtGroupInf@th20@@QAEXPAVSprtInf@2@H@Z", target = 0x00438380 },
   { offset = 0x208, type = "REL32", symbol = "?interrupt@SprtInf@th20@@QAEXH@Z", target = 0x004388F0 },
   { offset = 0x216, type = "REL32", symbol = "?update@SprtInf@th20@@QAEHXZ", target = 0x0042B5D0 },
-  { offset = 0x224, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
+  { offset = 0x224, type = "REL32", symbol = "?set_animation_blend_additive@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
   { offset = 0x26A, type = "REL32", symbol = "?laser_controller@Context@th20@@QAEPAVLaserInf@2@XZ", target = 0x0041CA90 },
   { offset = 0x294, type = "REL32", symbol = "?bind_animation@SprtGroupInf@th20@@QAEXPAVSprtInf@2@H@Z", target = 0x00438380 },
-  { offset = 0x2A2, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
+  { offset = 0x2A2, type = "REL32", symbol = "?set_animation_blend_additive@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
   { offset = 0x2B3, type = "REL32", symbol = "?laser_controller@Context@th20@@QAEPAVLaserInf@2@XZ", target = 0x0041CA90 },
   { offset = 0x2DD, type = "REL32", symbol = "?bind_animation@SprtGroupInf@th20@@QAEXPAVSprtInf@2@H@Z", target = 0x00438380 },
   { offset = 0x306, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
@@ -39295,12 +39295,12 @@ relocations = [
   { offset = 0x14C, type = "REL32", symbol = "?load_script@SprtGroupInf@th20@@QAEXPAVSprtInf@2@H@Z", target = 0x004383A0 },
   { offset = 0x162, type = "REL32", symbol = "?interrupt@SprtInf@th20@@QAEXH@Z", target = 0x004388F0 },
   { offset = 0x170, type = "REL32", symbol = "?update@SprtInf@th20@@QAEHXZ", target = 0x0042B5D0 },
-  { offset = 0x17E, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
+  { offset = 0x17E, type = "REL32", symbol = "?set_animation_blend_additive@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
   { offset = 0x1C8, type = "REL32", symbol = "?laser_controller@Context@th20@@QAEPAVLaserInf@2@XZ", target = 0x0041CA90 },
   { offset = 0x1F3, type = "REL32", symbol = "?bind_animation@SprtGroupInf@th20@@QAEXPAVSprtInf@2@H@Z", target = 0x00438380 },
   { offset = 0x208, type = "REL32", symbol = "?interrupt@SprtInf@th20@@QAEXH@Z", target = 0x004388F0 },
   { offset = 0x216, type = "REL32", symbol = "?update@SprtInf@th20@@QAEHXZ", target = 0x0042B5D0 },
-  { offset = 0x224, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
+  { offset = 0x224, type = "REL32", symbol = "?set_animation_blend_additive@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
   { offset = 0x268, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x26D, type = "REL32", symbol = "?request_effect_at@SoundInf@th20@@QAEXHM@Z", target = 0x00426EB0 },
   { offset = 0x29F, type = "DIR32", symbol = "__real@00000000", target = 0x0056E0E8 },
@@ -41158,8 +41158,8 @@ relocations = [
   { offset = 0x51, type = "REL32", symbol = "??A?$vector@UBulletCommand@th20@@V?$polymorphic_allocator@UBulletCommand@th20@@@pmr@std@@@std@@QAEAAUBulletCommand@th20@@I@Z", target = 0x0047C6C0 },
   { offset = 0xB3, type = "DIR32", symbol = "$LN18", target = 0x004D1454 },
   { offset = 0xBA, type = "DIR32", symbol = "$LN19", target = 0x004D1440 },
-  { offset = 0xEE, type = "REL32", symbol = "?set_animation_flag_byte_01_one@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
-  { offset = 0xFF, type = "REL32", symbol = "?set_animation_flag_byte_01_zero@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
+  { offset = 0xEE, type = "REL32", symbol = "?set_animation_blend_additive@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E5B0 },
+  { offset = 0xFF, type = "REL32", symbol = "?set_animation_blend_normal@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
   { offset = 0x160, type = "DIR32", symbol = "$LN12", target = 0x004D13AA },
   { offset = 0x164, type = "DIR32", symbol = "$LN11", target = 0x004D139E },
   { offset = 0x168, type = "DIR32", symbol = "$LN13", target = 0x004D13BB },
@@ -41548,7 +41548,7 @@ relocations = [
   { offset = 0x2E, type = "DIR32", symbol = "??_7GameInf@th20@@6B@", target = 0x00570B04 },
   { offset = 0x33, type = "DIR32", symbol = "$SG219152", target = 0x00570B58 },
   { offset = 0x38, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
-  { offset = 0x43, type = "REL32", symbol = "?clear_flag_6@GameInf@th20@@QAEXXZ", target = 0x004BD920 },
+  { offset = 0x43, type = "REL32", symbol = "?clear_stage_clearing@GameInf@th20@@QAEXXZ", target = 0x004BD920 },
   { offset = 0x4A, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
   { offset = 0x53, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
   { offset = 0x58, type = "REL32", symbol = "?commit@ScoreInf@th20@@QAEHXZ", target = 0x0050F660 },
@@ -41568,9 +41568,9 @@ relocations = [
   { offset = 0xD0, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0xD5, type = "REL32", symbol = "?next_scene_value@Graphics@th20@@QBEHXZ", target = 0x004AC0C0 },
   { offset = 0xE1, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0xE6, type = "REL32", symbol = "?set_flag1@Session@th20@@QAEXI@Z", target = 0x004BDD60 },
+  { offset = 0xE6, type = "REL32", symbol = "?set_unused_restart_flag@Session@th20@@QAEXI@Z", target = 0x004BDD60 },
   { offset = 0xEE, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0xF3, type = "REL32", symbol = "?set_flag0@Session@th20@@QAEXI@Z", target = 0x004BE220 },
+  { offset = 0xF3, type = "REL32", symbol = "?set_stage_restart@Session@th20@@QAEXI@Z", target = 0x004BE220 },
   { offset = 0xFE, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x103, type = "REL32", symbol = "?next_scene_value@Graphics@th20@@QBEHXZ", target = 0x004AC0C0 },
   { offset = 0x111, type = "DIR32", symbol = "__real@43c40000", target = 0x00570388 },
@@ -41602,13 +41602,13 @@ relocations = [
   { offset = 0x1EF, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x1F4, type = "REL32", symbol = "?increment_continue_count@Session@th20@@QAEXXZ", target = 0x004BCCC0 },
   { offset = 0x1FB, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x200, type = "REL32", symbol = "?set_flag4@Session@th20@@QAEXI@Z", target = 0x004BDAD0 },
+  { offset = 0x200, type = "REL32", symbol = "?set_continuing@Session@th20@@QAEXI@Z", target = 0x004BDAD0 },
   { offset = 0x208, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x20D, type = "REL32", symbol = "?set_flag0@Session@th20@@QAEXI@Z", target = 0x004BE220 },
+  { offset = 0x20D, type = "REL32", symbol = "?set_stage_restart@Session@th20@@QAEXI@Z", target = 0x004BE220 },
   { offset = 0x215, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x21A, type = "REL32", symbol = "?next_scene_value@Graphics@th20@@QBEHXZ", target = 0x004AC0C0 },
   { offset = 0x21F, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x224, type = "REL32", symbol = "?flag2_value@Session@th20@@QBEIXZ", target = 0x004BD760 },
+  { offset = 0x224, type = "REL32", symbol = "?advancing_stage_value@Session@th20@@QBEIXZ", target = 0x004BD760 },
   { offset = 0x231, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x236, type = "REL32", symbol = "?next_scene_value@Graphics@th20@@QBEHXZ", target = 0x004AC0C0 },
   { offset = 0x240, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
@@ -41642,9 +41642,9 @@ relocations = [
   { offset = 0x33C, type = "REL32", symbol = "?item_controller@th20@@YAPAVItemInf@1@H@Z", target = 0x00498FD0 },
   { offset = 0x346, type = "REL32", symbol = "?initialize_pool@ItemInf@th20@@QAEXXZ", target = 0x004BC220 },
   { offset = 0x34C, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x351, type = "REL32", symbol = "?flag0_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
+  { offset = 0x351, type = "REL32", symbol = "?stage_restart_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
   { offset = 0x35A, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x35F, type = "REL32", symbol = "?flag4_value@Session@th20@@QBEIXZ", target = 0x004B8370 },
+  { offset = 0x35F, type = "REL32", symbol = "?continuing_value@Session@th20@@QBEIXZ", target = 0x004B8370 },
   { offset = 0x36A, type = "REL32", symbol = "?destroy_enemy_controller@th20@@YAXH@Z", target = 0x004AA940 },
   { offset = 0x376, type = "REL32", symbol = "?enemy_controller@th20@@YAPAVEnemyCtrlInf@@H@Z", target = 0x00478060 },
   { offset = 0x380, type = "REL32", symbol = "?retire_for_transition@EnemyCtrlInf@@QAEXXZ", target = 0x004A80F0 },
@@ -41664,9 +41664,9 @@ relocations = [
   { offset = 0x419, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x41E, type = "REL32", symbol = "?is_spell_practice@Session@th20@@QAE_NXZ", target = 0x00488850 },
   { offset = 0x42A, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x42F, type = "REL32", symbol = "?flag0_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
+  { offset = 0x42F, type = "REL32", symbol = "?stage_restart_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
   { offset = 0x438, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x43D, type = "REL32", symbol = "?flag2_value@Session@th20@@QBEIXZ", target = 0x004BD760 },
+  { offset = 0x43D, type = "REL32", symbol = "?advancing_stage_value@Session@th20@@QBEIXZ", target = 0x004BD760 },
   { offset = 0x446, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x453, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x458, type = "REL32", symbol = "?stop_background_music@Graphics@th20@@QAEHXZ", target = 0x004D9BC0 },
@@ -41675,7 +41675,7 @@ relocations = [
   { offset = 0x468, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x46D, type = "REL32", symbol = "?clear_effect_requests@SoundInf@th20@@QAEXXZ", target = 0x004BA440 },
   { offset = 0x473, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x478, type = "REL32", symbol = "?flag0_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
+  { offset = 0x478, type = "REL32", symbol = "?stage_restart_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
   { offset = 0x482, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x48E, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x498, type = "DIR32", symbol = "?current_stage_clear@th20@@3PAXA", target = 0x005C6114 },
@@ -41714,8 +41714,8 @@ relocations = [
 source = "src/Session.cpp"
 object = "build/gpt61-player-state-canonical/Session.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Session::flag2_value"]
-symbol = "?flag2_value@Session@th20@@QBEIXZ"
+functions = ["th20::Session::advancing_stage_value"]
+symbol = "?advancing_stage_value@Session@th20@@QBEIXZ"
 target_address = 0x004BD760
 size = 23
 relocations = [
@@ -41725,8 +41725,8 @@ relocations = [
 source = "src/Session.cpp"
 object = "build/gpt61-player-state-canonical/Session.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Session::flag4_value"]
-symbol = "?flag4_value@Session@th20@@QBEIXZ"
+functions = ["th20::Session::continuing_value"]
+symbol = "?continuing_value@Session@th20@@QBEIXZ"
 target_address = 0x004B8370
 size = 23
 relocations = [
@@ -41736,8 +41736,8 @@ relocations = [
 source = "src/Session.cpp"
 object = "build/gpt61-player-state-canonical/Session.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Session::set_flag4"]
-symbol = "?set_flag4@Session@th20@@QAEXI@Z"
+functions = ["th20::Session::set_continuing"]
+symbol = "?set_continuing@Session@th20@@QAEXI@Z"
 target_address = 0x004BDAD0
 size = 39
 relocations = [
@@ -41806,9 +41806,9 @@ relocations = [
   { offset = 0x1F, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x24, type = "REL32", symbol = "??$release_object@VMsgInf@th20@@@DiagnosticAllocator@th20@@QAEXPAVMsgInf@1@@Z", target = 0x004AE830 },
   { offset = 0x43, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x48, type = "REL32", symbol = "?flag0_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
+  { offset = 0x48, type = "REL32", symbol = "?stage_restart_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
   { offset = 0x51, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x56, type = "REL32", symbol = "?flag4_value@Session@th20@@QBEIXZ", target = 0x004B8370 },
+  { offset = 0x56, type = "REL32", symbol = "?continuing_value@Session@th20@@QBEIXZ", target = 0x004B8370 },
   { offset = 0x62, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAVSprtCtrlInf@1@A", target = 0x005C0028 },
   { offset = 0x67, type = "REL32", symbol = "?release_file_slot@SprtCtrlInf@th20@@QAEXH@Z", target = 0x0044C430 },
   { offset = 0x90, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
@@ -42888,8 +42888,8 @@ relocations = [
 source = "src/SessionLoadState.cpp"
 object = "build/gpt61-game-load-state/State.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Session::clear_flag3"]
-symbol = "?clear_flag3@Session@th20@@QAEXXZ"
+functions = ["th20::Session::clear_high_score_beaten"]
+symbol = "?clear_high_score_beaten@Session@th20@@QAEXXZ"
 target_address = 0x004BD940
 size = 26
 relocations = [
@@ -42899,8 +42899,8 @@ relocations = [
 source = "src/SessionLoadState.cpp"
 object = "build/gpt61-game-load-state/State.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Session::set_flag2"]
-symbol = "?set_flag2@Session@th20@@QAEXI@Z"
+functions = ["th20::Session::set_advancing_stage"]
+symbol = "?set_advancing_stage@Session@th20@@QAEXI@Z"
 target_address = 0x004BDD90
 size = 39
 relocations = [
@@ -43388,7 +43388,7 @@ compare_size = 4152
 relocations = [
   { offset = 0x12, type = "DIR32", symbol = "?current_fps@th20@@3PAVFPSInf@@A", target = 0x005C4A00 },
   { offset = 0x17, type = "REL32", symbol = "?reset_time_slot@FPSInf@@QAEXH@Z", target = 0x00451520 },
-  { offset = 0x29, type = "REL32", symbol = "?clear_flag_6@GameInf@th20@@QAEXXZ", target = 0x004BD920 },
+  { offset = 0x29, type = "REL32", symbol = "?clear_stage_clearing@GameInf@th20@@QAEXXZ", target = 0x004BD920 },
   { offset = 0x5A, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAVSprtCtrlInf@1@A", target = 0x005C0028 },
   { offset = 0x67, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x81, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x0056C16C },
@@ -43537,7 +43537,7 @@ relocations = [
   { offset = 0x693, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x698, type = "REL32", symbol = "?set_high_score_continues@Session@th20@@QAEXH@Z", target = 0x004B8940 },
   { offset = 0x69E, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x6A3, type = "REL32", symbol = "?flag4_value@Session@th20@@QBEIXZ", target = 0x004B8370 },
+  { offset = 0x6A3, type = "REL32", symbol = "?continuing_value@Session@th20@@QBEIXZ", target = 0x004B8370 },
   { offset = 0x6AE, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x6B3, type = "REL32", symbol = "?set_continue_count@Session@th20@@QAEXH@Z", target = 0x004BDB00 },
   { offset = 0x6BB, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
@@ -43619,7 +43619,7 @@ relocations = [
   { offset = 0xA53, type = "REL32", symbol = "?starting_power@PlayerRecord@th20@@QAEHXZ", target = 0x004B81D0 },
   { offset = 0xA6E, type = "REL32", symbol = "?set_power@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE0A0 },
   { offset = 0xA74, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0xA79, type = "REL32", symbol = "?clear_flag3@Session@th20@@QAEXXZ", target = 0x004BD940 },
+  { offset = 0xA79, type = "REL32", symbol = "?clear_high_score_beaten@Session@th20@@QAEXXZ", target = 0x004BD940 },
   { offset = 0xA82, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0xA8C, type = "DIR32", symbol = "?achievement_stage_mode@th20@@3HA", target = 0x005AFCFC },
   { offset = 0xA95, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
@@ -43652,7 +43652,7 @@ relocations = [
   { offset = 0xBD7, type = "DIR32", symbol = "$SG219837", target = 0x00570B40 },
   { offset = 0xBE0, type = "DIR32", symbol = "$SG219840", target = 0x00570B4C },
   { offset = 0xBE5, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0xBEA, type = "REL32", symbol = "?flag2_value@Session@th20@@QBEIXZ", target = 0x004BD760 },
+  { offset = 0xBEA, type = "REL32", symbol = "?advancing_stage_value@Session@th20@@QBEIXZ", target = 0x004BD760 },
   { offset = 0xBF7, type = "DIR32", symbol = "?selected_replay_path@th20@@3PADA", target = 0x005C4B20 },
   { offset = 0xC06, type = "REL32", symbol = "?create_replay@th20@@YAPAVReplayInf@@HPBD@Z", target = 0x0050A930 },
   { offset = 0xC22, type = "REL32", symbol = "?create_stage_resource@th20@@YAPAVBackGroundInf@1@PBDH@Z", target = 0x00477880 },
@@ -43669,9 +43669,9 @@ relocations = [
   { offset = 0xCD7, type = "REL32", symbol = "?load_stage_resources@FrontInf@th20@@QAEHXZ", target = 0x004B5960 },
   { offset = 0xCE3, type = "REL32", symbol = "?create_stage_resource@th20@@YAPAVBackGroundInf@1@PBDH@Z", target = 0x00477880 },
   { offset = 0xCF9, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0xCFE, type = "REL32", symbol = "?flag0_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
+  { offset = 0xCFE, type = "REL32", symbol = "?stage_restart_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
   { offset = 0xD07, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0xD0C, type = "REL32", symbol = "?flag4_value@Session@th20@@QBEIXZ", target = 0x004B8370 },
+  { offset = 0xD0C, type = "REL32", symbol = "?continuing_value@Session@th20@@QBEIXZ", target = 0x004B8370 },
   { offset = 0xD15, type = "DIR32", symbol = "?current_stage_definition@th20@@3PAUStageDefinition@1@A", target = 0x005C6110 },
   { offset = 0xD20, type = "REL32", symbol = "?create_enemy_controller@th20@@YAPAVEnemyCtrlInf@@HPBD@Z", target = 0x004ABA70 },
   { offset = 0xD3A, type = "REL32", symbol = "?enemy_controller@th20@@YAPAVEnemyCtrlInf@@H@Z", target = 0x00478060 },
@@ -43707,11 +43707,11 @@ relocations = [
   { offset = 0xEA2, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0xEA7, type = "REL32", symbol = "?finish_load@Graphics@th20@@QAEXXZ", target = 0x004D95B0 },
   { offset = 0xEC3, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0xEC8, type = "REL32", symbol = "?set_flag0@Session@th20@@QAEXI@Z", target = 0x004BE220 },
+  { offset = 0xEC8, type = "REL32", symbol = "?set_stage_restart@Session@th20@@QAEXI@Z", target = 0x004BE220 },
   { offset = 0xECF, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0xED4, type = "REL32", symbol = "?set_flag2@Session@th20@@QAEXI@Z", target = 0x004BDD90 },
+  { offset = 0xED4, type = "REL32", symbol = "?set_advancing_stage@Session@th20@@QAEXI@Z", target = 0x004BDD90 },
   { offset = 0xEDB, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0xEE0, type = "REL32", symbol = "?set_flag4@Session@th20@@QAEXI@Z", target = 0x004BDAD0 },
+  { offset = 0xEE0, type = "REL32", symbol = "?set_continuing@Session@th20@@QAEXI@Z", target = 0x004BDAD0 },
   { offset = 0xEE5, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0xEEA, type = "REL32", symbol = "?close_and_detach@Worker@th20@@QAEXXZ", target = 0x004BA8B0 },
   { offset = 0xEF0, type = "DIR32", symbol = "?screen_effect_cancel_frames@th20@@3HA", target = 0x005BA518 },
@@ -43820,8 +43820,8 @@ relocations = [
 source = "src/GameControllerFrame.cpp"
 object = "build/gpt61-game-frame/Frame.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::GameInf::flag_7_value"]
-symbol = "?flag_7_value@GameInf@th20@@QBEEXZ"
+functions = ["th20::GameInf::stage_finish_requested"]
+symbol = "?stage_finish_requested@GameInf@th20@@QBEEXZ"
 target_address = 0x004AB270
 size = 26
 relocations = [
@@ -43831,8 +43831,8 @@ relocations = [
 source = "src/GameControllerFrame.cpp"
 object = "build/gpt61-game-frame/Frame.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::BackGroundInf::flag_3_value"]
-symbol = "?flag_3_value@BackGroundInf@th20@@QBEIXZ"
+functions = ["th20::BackGroundInf::hidden_value"]
+symbol = "?hidden_value@BackGroundInf@th20@@QBEIXZ"
 target_address = 0x004BD710
 size = 26
 relocations = [
@@ -43897,7 +43897,7 @@ relocations = [
   { offset = 0x19, type = "REL32", symbol = "?player_table@th20@@YAAAUPlayerTable@1@XZ", target = 0x00498F40 },
   { offset = 0x26, type = "REL32", symbol = "?add_music_frames@PlayerTable@th20@@QAEXH@Z", target = 0x004BCD50 },
   { offset = 0x2C, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
-  { offset = 0x43, type = "REL32", symbol = "?flag_7_value@GameInf@th20@@QBEEXZ", target = 0x004AB270 },
+  { offset = 0x43, type = "REL32", symbol = "?stage_finish_requested@GameInf@th20@@QBEEXZ", target = 0x004AB270 },
   { offset = 0x86, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x9C, type = "DIR32", symbol = "?current_pause@th20@@3PAVPauseInf@@A", target = 0x005C60BC },
   { offset = 0xA1, type = "REL32", symbol = "?open_replay_result@PauseInf@@QAEXXZ", target = 0x004E5F30 },
@@ -43916,7 +43916,7 @@ relocations = [
   { offset = 0x16B, type = "REL32", symbol = "?prepare_stage_frame@GameInf@th20@@QAEHXZ", target = 0x004BBF90 },
   { offset = 0x172, type = "DIR32", symbol = "?secondary_stage_background@th20@@3PAXA", target = 0x005C06A0 },
   { offset = 0x17B, type = "DIR32", symbol = "?secondary_stage_background@th20@@3PAXA", target = 0x005C06A0 },
-  { offset = 0x180, type = "REL32", symbol = "?flag_3_value@BackGroundInf@th20@@QBEIXZ", target = 0x004BD710 },
+  { offset = 0x180, type = "REL32", symbol = "?hidden_value@BackGroundInf@th20@@QBEIXZ", target = 0x004BD710 },
   { offset = 0x18A, type = "DIR32", symbol = "?secondary_stage_background@th20@@3PAXA", target = 0x005C06A0 },
   { offset = 0x190, type = "REL32", symbol = "?release_scene_task@th20@@YAXPAX@Z", target = 0x004217C0 },
   { offset = 0x1A6, type = "REL32", symbol = "?equals@Timer@th20@@QBE_NH@Z", target = 0x004785E0 },
@@ -44181,9 +44181,9 @@ relocations = [
   { offset = 0x35B, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x360, type = "REL32", symbol = "?play_front_dialogue_voice@Graphics@th20@@QAEHHH@Z", target = 0x004D9B50 },
   { offset = 0x368, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x36D, type = "REL32", symbol = "?set_flag0@Session@th20@@QAEXI@Z", target = 0x004BE220 },
+  { offset = 0x36D, type = "REL32", symbol = "?set_stage_restart@Session@th20@@QAEXI@Z", target = 0x004BE220 },
   { offset = 0x374, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x379, type = "REL32", symbol = "?set_flag1@Session@th20@@QAEXI@Z", target = 0x004BDD60 },
+  { offset = 0x379, type = "REL32", symbol = "?set_unused_restart_flag@Session@th20@@QAEXI@Z", target = 0x004BDD60 },
   { offset = 0x37F, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x38A, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUSprtID@1@@Z", target = 0x00479040 },
   { offset = 0x390, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
@@ -44223,8 +44223,8 @@ relocations = [
 source = "src/FrontScoreAdvance.cpp"
 object = "build/gpt61-front-score/Advance.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Session::flag3_value"]
-symbol = "?flag3_value@Session@th20@@QBEIXZ"
+functions = ["th20::Session::high_score_beaten_value"]
+symbol = "?high_score_beaten_value@Session@th20@@QBEIXZ"
 target_address = 0x004B8410
 size = 23
 relocations = [
@@ -44234,8 +44234,8 @@ relocations = [
 source = "src/FrontScoreAdvance.cpp"
 object = "build/gpt61-front-score/Advance.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Session::set_flag3"]
-symbol = "?set_flag3@Session@th20@@QAEXXZ"
+functions = ["th20::Session::mark_high_score_beaten"]
+symbol = "?mark_high_score_beaten@Session@th20@@QAEXXZ"
 target_address = 0x004B8980
 size = 26
 relocations = [
@@ -44274,9 +44274,9 @@ relocations = [
   { offset = 0x263, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x268, type = "REL32", symbol = "?set_high_score_continues@Session@th20@@QAEXH@Z", target = 0x004B8940 },
   { offset = 0x26D, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x272, type = "REL32", symbol = "?set_flag3@Session@th20@@QAEXXZ", target = 0x004B8980 },
+  { offset = 0x272, type = "REL32", symbol = "?mark_high_score_beaten@Session@th20@@QAEXXZ", target = 0x004B8980 },
   { offset = 0x278, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x27D, type = "REL32", symbol = "?flag3_value@Session@th20@@QBEIXZ", target = 0x004B8410 },
+  { offset = 0x27D, type = "REL32", symbol = "?high_score_beaten_value@Session@th20@@QBEIXZ", target = 0x004B8410 },
   { offset = 0x28B, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
   { offset = 0x290, type = "REL32", symbol = "?report_spell_result@FrontInf@th20@@QAEXHH@Z", target = 0x004B90E0 },
 ]
@@ -44312,11 +44312,11 @@ relocations = [
   { offset = 0x268, type = "REL32", symbol = "?hud_disabled@EnemyCtrlInf@@QAEIXZ", target = 0x004B83F0 },
   { offset = 0x278, type = "REL32", symbol = "?has_dialogue@FrontInf@th20@@QAEHXZ", target = 0x00478160 },
   { offset = 0x286, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x28B, type = "REL32", symbol = "?flag16_value@GameInf@th20@@QAEIXZ", target = 0x004B8450 },
+  { offset = 0x28B, type = "REL32", symbol = "?pause_blocked@GameInf@th20@@QAEIXZ", target = 0x004B8450 },
   { offset = 0x2A9, type = "REL32", symbol = "??A?$array@PAVSprtInf@th20@@$01@std@@QAEAAPAVSprtInf@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x2B0, type = "REL32", symbol = "?set_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x0044FA70 },
+  { offset = 0x2B0, type = "REL32", symbol = "?enable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x0044FA70 },
   { offset = 0x2C5, type = "REL32", symbol = "??A?$array@PAVSprtInf@th20@@$01@std@@QAEAAPAVSprtInf@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x2CC, type = "REL32", symbol = "?set_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x0044FA70 },
+  { offset = 0x2CC, type = "REL32", symbol = "?enable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x0044FA70 },
   { offset = 0x2E9, type = "REL32", symbol = "?card@th20@@YAPAVCardInf@1@H@Z", target = 0x00478EA0 },
   { offset = 0x2F3, type = "REL32", symbol = "?info_at_bottom@CardInf@th20@@QBEIXZ", target = 0x004888A0 },
   { offset = 0x2FE, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
@@ -44382,9 +44382,9 @@ relocations = [
   { offset = 0x7C4, type = "REL32", symbol = "??A?$array@PAVSprtInf@th20@@$01@std@@QAEAAPAVSprtInf@th20@@I@Z", target = 0x00414580 },
   { offset = 0x7FB, type = "REL32", symbol = "?set_sprite_from_previous_file@SprtInf@th20@@QAEXH@Z", target = 0x0044BDC0 },
   { offset = 0x82B, type = "REL32", symbol = "??A?$array@PAVSprtInf@th20@@$01@std@@QAEAAPAVSprtInf@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x832, type = "REL32", symbol = "?clear_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
+  { offset = 0x832, type = "REL32", symbol = "?disable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
   { offset = 0x84E, type = "REL32", symbol = "??A?$array@PAVSprtInf@th20@@$01@std@@QAEAAPAVSprtInf@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x855, type = "REL32", symbol = "?clear_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
+  { offset = 0x855, type = "REL32", symbol = "?disable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
   { offset = 0x878, type = "REL32", symbol = "?enemy_controller@th20@@YAPAVEnemyCtrlInf@@H@Z", target = 0x00478060 },
   { offset = 0x88A, type = "REL32", symbol = "?enemy_controller@th20@@YAPAVEnemyCtrlInf@@H@Z", target = 0x00478060 },
   { offset = 0x894, type = "REL32", symbol = "?hud_disabled@EnemyCtrlInf@@QAEIXZ", target = 0x004B83F0 },
@@ -44443,8 +44443,8 @@ relocations = [
   { offset = 0xEBD, type = "DIR32", symbol = "?two@constants@th20@@3MB", target = 0x0056C8D0 },
   { offset = 0xF08, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
   { offset = 0xF29, type = "DIR32", symbol = "?zero@constants@th20@@3MB", target = 0x0056E0E8 },
-  { offset = 0xF5F, type = "REL32", symbol = "?clear_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
-  { offset = 0xF6D, type = "REL32", symbol = "?set_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x0044FA70 },
+  { offset = 0xF5F, type = "REL32", symbol = "?disable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
+  { offset = 0xF6D, type = "REL32", symbol = "?enable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x0044FA70 },
   { offset = 0xF94, type = "DIR32", symbol = "?pi@constants@th20@@3MB", target = 0x0056E0F0 },
   { offset = 0xF9C, type = "DIR32", symbol = "__real@40000000", target = 0x0056C8D0 },
   { offset = 0xFA3, type = "DIR32", symbol = "__xmm@80000000800000008000000080000000", target = 0x0056D7D0 },
@@ -44495,7 +44495,7 @@ relocations = [
   { offset = 0x13BD, type = "REL32", symbol = "?is_tangible@EnemyInf@@QAEHXZ", target = 0x004B83B0 },
   { offset = 0x13CD, type = "REL32", symbol = "?has_hurtbox@EnemyInf@@QAEHXZ", target = 0x004B8470 },
   { offset = 0x13E3, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
-  { offset = 0x13EE, type = "REL32", symbol = "?set_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x0044FA70 },
+  { offset = 0x13EE, type = "REL32", symbol = "?enable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x0044FA70 },
   { offset = 0x13F6, type = "REL32", symbol = "?card@th20@@YAPAVCardInf@1@H@Z", target = 0x00478EA0 },
   { offset = 0x1400, type = "REL32", symbol = "?active@CardInf@th20@@QAE_NXZ", target = 0x004887A0 },
   { offset = 0x1423, type = "REL32", symbol = "?health_value@EnemyInf@@QAEPAUEnemyHealth@th20@@XZ", target = 0x004AABD0 },
@@ -44543,7 +44543,7 @@ relocations = [
   { offset = 0x175C, type = "REL32", symbol = "?position_ref@EnemyInf@@QAEAAUFVector@th20@@XZ", target = 0x0047A2C0 },
   { offset = 0x1767, type = "DIR32", symbol = "?popup_half_width@th20@@3MB", target = 0x0056E050 },
   { offset = 0x1773, type = "REL32", symbol = "?set_alpha@SprtInf@th20@@QAEXE@Z", target = 0x00470B60 },
-  { offset = 0x1784, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x1784, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x17A1, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
   { offset = 0x17B1, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
@@ -44587,8 +44587,8 @@ relocations = [
 source = "src/FrontFrameSupport.cpp"
 object = "build/gpt61-front-frame/Support.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::GameInf::flag16_value"]
-symbol = "?flag16_value@GameInf@th20@@QAEIXZ"
+functions = ["th20::GameInf::pause_blocked"]
+symbol = "?pause_blocked@GameInf@th20@@QAEIXZ"
 target_address = 0x004B8450
 size = 26
 relocations = [
@@ -45057,7 +45057,7 @@ relocations = [
   { offset = 0xE58, type = "DIR32", symbol = "?current_pause@th20@@3PAVPauseInf@@A", target = 0x005C60BC },
   { offset = 0xE5D, type = "REL32", symbol = "?hud_hidden_value@PauseInf@@QAEHXZ", target = 0x004B8430 },
   { offset = 0xE6B, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0xE70, type = "REL32", symbol = "?flag16_value@GameInf@th20@@QAEIXZ", target = 0x004B8450 },
+  { offset = 0xE70, type = "REL32", symbol = "?pause_blocked@GameInf@th20@@QAEIXZ", target = 0x004B8450 },
   { offset = 0xE94, type = "REL32", symbol = "??A?$array@PAVSprtInf@th20@@$01@std@@QAEAAPAVSprtInf@th20@@I@Z", target = 0x00414580 },
   { offset = 0xE9B, type = "REL32", symbol = "?position_ref@SprtInf@th20@@QAEAAUFVector@2@XZ", target = 0x0044CB60 },
   { offset = 0xEA8, type = "DIR32", symbol = "__real@40e00000", target = 0x0056F7A0 },
@@ -45457,15 +45457,15 @@ relocations = [
   { offset = 0x35, type = "REL32", symbol = "?enable@funcChainInf@th20@@QAEXXZ", target = 0x00412D80 },
   { offset = 0x52, type = "REL32", symbol = "??8SprtID@th20@@QBE_NI@Z", target = 0x00449430 },
   { offset = 0x71, type = "DIR32", symbol = "$SG189788", target = 0x00570638 },
-  { offset = 0x83, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
+  { offset = 0x83, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
   { offset = 0xA1, type = "REL32", symbol = "??A?$array@PAVSprtInf@th20@@$06@std@@QAEAAPAVSprtInf@th20@@I@Z", target = 0x00414580 },
   { offset = 0xE3, type = "REL32", symbol = "??A?$array@PAVSprtInf@th20@@$06@std@@QAEAAPAVSprtInf@th20@@I@Z", target = 0x00414580 },
   { offset = 0xF8, type = "DIR32", symbol = "$SG189790", target = 0x00570638 },
-  { offset = 0x107, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x004B8E30 },
+  { offset = 0x107, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x004B8E30 },
   { offset = 0x121, type = "REL32", symbol = "??A?$array@USprtID@th20@@$06@std@@QAEAAUSprtID@th20@@I@Z", target = 0x00414580 },
   { offset = 0x161, type = "REL32", symbol = "??A?$array@PAVSprtInf@th20@@$06@std@@QAEAAPAVSprtInf@th20@@I@Z", target = 0x00414580 },
   { offset = 0x176, type = "DIR32", symbol = "$SG189791", target = 0x00570638 },
-  { offset = 0x185, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x004B8E30 },
+  { offset = 0x185, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x004B8E30 },
   { offset = 0x19F, type = "REL32", symbol = "??A?$array@USprtID@th20@@$06@std@@QAEAAUSprtID@th20@@I@Z", target = 0x00414580 },
   { offset = 0x1C8, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x1CD, type = "REL32", symbol = "?current_animation_file@AsciiInf@th20@@QAEPAVSprtGroupInf@2@XZ", target = 0x00437950 },
@@ -45473,7 +45473,7 @@ relocations = [
   { offset = 0x208, type = "REL32", symbol = "?spawn@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x00450C70 },
   { offset = 0x222, type = "REL32", symbol = "??A?$array@USprtID@th20@@$01@std@@QAEAAUSprtID@th20@@I@Z", target = 0x00414580 },
   { offset = 0x23E, type = "REL32", symbol = "??A?$array@PAVSprtInf@th20@@$01@std@@QAEAAPAVSprtInf@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x245, type = "REL32", symbol = "?clear_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
+  { offset = 0x245, type = "REL32", symbol = "?disable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
   { offset = 0x25D, type = "REL32", symbol = "??A?$array@PAVSprtInf@th20@@$01@std@@QAEAAPAVSprtInf@th20@@I@Z", target = 0x00414580 },
   { offset = 0x280, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x28A, type = "REL32", symbol = "?clamped_max_lives@PlayerRecord@th20@@QAEHXZ", target = 0x004B8100 },
@@ -45492,12 +45492,12 @@ relocations = [
   { offset = 0x32B, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x330, type = "REL32", symbol = "?next_scene_value@Graphics@th20@@QBEHXZ", target = 0x004AC0C0 },
   { offset = 0x33A, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x33F, type = "REL32", symbol = "?flag5_value@Session@th20@@QBEHXZ", target = 0x004B8390 },
+  { offset = 0x33F, type = "REL32", symbol = "?demo_playing_value@Session@th20@@QBEHXZ", target = 0x004B8390 },
   { offset = 0x348, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x34D, type = "REL32", symbol = "?is_spell_practice@Session@th20@@QAE_NXZ", target = 0x00488850 },
   { offset = 0x37D, type = "REL32", symbol = "?spawn@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x00450C70 },
   { offset = 0x383, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x388, type = "REL32", symbol = "?flag5_value@Session@th20@@QBEHXZ", target = 0x004B8390 },
+  { offset = 0x388, type = "REL32", symbol = "?demo_playing_value@Session@th20@@QBEHXZ", target = 0x004B8390 },
   { offset = 0x3A6, type = "DIR32", symbol = "$SG189794", target = 0x00570638 },
   { offset = 0x3B8, type = "REL32", symbol = "?spawn@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z", target = 0x00450C70 },
   { offset = 0x3D4, type = "REL32", symbol = "??8SprtID@th20@@QBE_NI@Z", target = 0x00449430 },
@@ -45556,8 +45556,8 @@ relocations = [
 source = "src/FrontEnable.cpp"
 object = "build/gpt61-front-enable/Enable.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::SprtGroupInf::spawn_flag4(const char*,int,int,Animation**)"]
-symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z"
+functions = ["th20::SprtGroupInf::spawn_secondary(const char*,int,int,Animation**)"]
+symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHHPAPAVSprtInf@2@@Z"
 target_address = 0x004B8E30
 size = 57
 relocations = [
@@ -45925,7 +45925,7 @@ relocations = [
   { offset = 0x56C, type = "DIR32", symbol = "__real@447a0000", target = 0x0056CDB0 },
   { offset = 0x57C, type = "REL32", symbol = "??0FVector@th20@@QAE@MMM@Z", target = 0x00422DD0 },
   { offset = 0x592, type = "DIR32", symbol = "$SG85954", target = 0x0056F02C },
-  { offset = 0x5A4, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z", target = 0x00464600 },
+  { offset = 0x5A4, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z", target = 0x00464600 },
   { offset = 0x5BD, type = "REL32", symbol = "?update_descendants_event4@SprtID@th20@@QAEXXZ", target = 0x00488920 },
   { offset = 0x5C8, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
@@ -46121,8 +46121,8 @@ relocations = [
 source = "src/StoneMenuSupport.cpp"
 object = "build/gpt61-stone-menu-transition/Support.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::SprtGroupInf::spawn_flag4(const char*,int,const Vector3&,Animation**)"]
-symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z"
+functions = ["th20::SprtGroupInf::spawn_secondary(const char*,int,const Vector3&,Animation**)"]
+symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z"
 target_address = 0x00464600
 size = 57
 relocations = [
@@ -47219,7 +47219,7 @@ size = 1018
 relocations = [
   { offset = 0xB, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
   { offset = 0x14, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x19, type = "REL32", symbol = "?flag_6_set@GameInf@th20@@QBEEXZ", target = 0x00534300 },
+  { offset = 0x19, type = "REL32", symbol = "?stage_clearing@GameInf@th20@@QBEEXZ", target = 0x00534300 },
   { offset = 0x3C, type = "REL32", symbol = "?interrupt@SprtID@th20@@QAEXH@Z", target = 0x0044EF90 },
   { offset = 0x49, type = "REL32", symbol = "??4SprtID@th20@@QAEXI@Z", target = 0x004117A0 },
   { offset = 0x6D, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
@@ -47630,7 +47630,7 @@ size = 493
 relocations = [
   { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
   { offset = 0x23, type = "REL32", symbol = "?at_most@Timer@th20@@QBE_NH@Z", target = 0x00423590 },
-  { offset = 0x44, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x44, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0x4B, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x58, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x62, type = "REL32", symbol = "?clamped_weapon_gauge_max@PlayerRecord@th20@@QAEHXZ", target = 0x0051B920 },
@@ -48701,8 +48701,8 @@ relocations = [
 source = "src/PlayerShotBeamInterfaces.cpp"
 object = "build/gpt61-shot-frame/Interfaces.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::PlayerShotController::flag0_value"]
-symbol = "?flag0_value@PlayerShotController@th20@@QBEIXZ"
+functions = ["th20::PlayerShotController::options_rebuilt"]
+symbol = "?options_rebuilt@PlayerShotController@th20@@QBEIXZ"
 target_address = 0x00506880
 size = 23
 relocations = [
@@ -48864,7 +48864,7 @@ relocations = [
   { offset = 0x427, type = "REL32", symbol = "?state_value@PlayerInf@@QBEHXZ", target = 0x00411700 },
   { offset = 0x444, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayerInf@@XZ", target = 0x0040FF90 },
   { offset = 0x44B, type = "REL32", symbol = "?state_value@PlayerInf@@QBEHXZ", target = 0x00411700 },
-  { offset = 0x468, type = "REL32", symbol = "?flag0_value@PlayerShotController@th20@@QBEIXZ", target = 0x00506880 },
+  { offset = 0x468, type = "REL32", symbol = "?options_rebuilt@PlayerShotController@th20@@QBEIXZ", target = 0x00506880 },
   { offset = 0x47C, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
   { offset = 0x485, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
   { offset = 0x48A, type = "REL32", symbol = "?has_dialogue@FrontInf@th20@@QAEHXZ", target = 0x00478160 },
@@ -49274,7 +49274,7 @@ target_address = 0x00505A30
 size = 853
 relocations = [
   { offset = 0xB, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x10, type = "REL32", symbol = "?flag_19_set@GameInf@th20@@QBEIXZ", target = 0x004AB2E0 },
+  { offset = 0x10, type = "REL32", symbol = "?combat_frozen@GameInf@th20@@QBEIXZ", target = 0x004AB2E0 },
   { offset = 0x2B, type = "DIR32", symbol = "?process_input_inf@th20@@3PAVInputInf@1@A", target = 0x005B8898 },
   { offset = 0x30, type = "REL32", symbol = "?for_view@InputInf@th20@@QAEHH@Z", target = 0x00498FB0 },
   { offset = 0x43, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
@@ -49639,8 +49639,8 @@ relocations = [
 source = "src/PlayerShotHitInterfaces.cpp"
 object = "build/gpt61-shot-secondary-hit/Interfaces.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::HitInf::set_bit6"]
-symbol = "?set_bit6@HitInf@th20@@QAEXI@Z"
+functions = ["th20::HitInf::set_marks_enemy"]
+symbol = "?set_marks_enemy@HitInf@th20@@QAEXI@Z"
 target_address = 0x00506CF0
 size = 39
 relocations = [
@@ -49782,7 +49782,7 @@ relocations = [
   { offset = 0xE6, type = "DIR32", symbol = "?negative_pi@constants@th20@@3MB", target = 0x0056E0F8 },
   { offset = 0xEE, type = "DIR32", symbol = "?two@constants@th20@@3MB", target = 0x0056C8D0 },
   { offset = 0xFC, type = "REL32", symbol = "?set_beam_angle@HitInf@th20@@QAEXM@Z", target = 0x00506C80 },
-  { offset = 0x106, type = "REL32", symbol = "?set_bit6@HitInf@th20@@QAEXI@Z", target = 0x00506CF0 },
+  { offset = 0x106, type = "REL32", symbol = "?set_marks_enemy@HitInf@th20@@QAEXI@Z", target = 0x00506CF0 },
   { offset = 0x113, type = "REL32", symbol = "?animation_handle@ShotInf@th20@@QAE?AUSprtID@2@XZ", target = 0x005064B0 },
   { offset = 0x11A, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUSprtID@1@@Z", target = 0x00479040 },
   { offset = 0x136, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVHitInf@2@XZ", target = 0x004C0E10 },
@@ -49815,7 +49815,7 @@ relocations = [
   { offset = 0xA7, type = "REL32", symbol = "?create_circle@HitCtrlInf@th20@@QAE?AUDamageHandle@2@ABUFVector@2@MMHH@Z", target = 0x004C1B80 },
   { offset = 0xB8, type = "REL32", symbol = "?find@HitCtrlInf@th20@@QAEPAVHitInf@2@UDamageHandle@2@@Z", target = 0x004C0D00 },
   { offset = 0xD2, type = "REL32", symbol = "?set_hit_interval@HitInf@th20@@QAEXH@Z", target = 0x0047A4E0 },
-  { offset = 0xDC, type = "REL32", symbol = "?set_bit6@HitInf@th20@@QAEXI@Z", target = 0x00506CF0 },
+  { offset = 0xDC, type = "REL32", symbol = "?set_marks_enemy@HitInf@th20@@QAEXI@Z", target = 0x00506CF0 },
   { offset = 0xE9, type = "REL32", symbol = "?animation_handle@ShotInf@th20@@QAE?AUSprtID@2@XZ", target = 0x005064B0 },
   { offset = 0xF0, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUSprtID@1@@Z", target = 0x00479040 },
   { offset = 0x110, type = "DIR32", symbol = "__real@40000000", target = 0x0056C8D0 },
@@ -51142,7 +51142,7 @@ relocations = [
   { offset = 0x5A, type = "REL32", symbol = "?primary_enemies_empty@GameInf@th20@@QAEHXZ", target = 0x004BD850 },
   { offset = 0x68, type = "DIR32", symbol = "?current_stage_clear@th20@@3PAXA", target = 0x005C6114 },
   { offset = 0x75, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x7A, type = "REL32", symbol = "?flag_7_value@GameInf@th20@@QBEEXZ", target = 0x004AB270 },
+  { offset = 0x7A, type = "REL32", symbol = "?stage_finish_requested@GameInf@th20@@QBEEXZ", target = 0x004AB270 },
   { offset = 0x97, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
   { offset = 0xAC, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayerInf@@XZ", target = 0x0040FF90 },
   { offset = 0xB3, type = "REL32", symbol = "?shot_enabled@PlayerInf@@QAEHXZ", target = 0x00506970 },
@@ -51169,7 +51169,7 @@ relocations = [
   { offset = 0x1E7, type = "REL32", symbol = "?node_access@?$IntrusiveLink@VShotInf@th20@@@th20@@QAEAAPAVShotInf@2@XZ", target = 0x0040F160 },
   { offset = 0x1EE, type = "REL32", symbol = "?update@ShotInf@th20@@QAEHXZ", target = 0x00504480 },
   { offset = 0x208, type = "REL32", symbol = "??1?$IntrusiveIterator@VShotInf@th20@@@th20@@QAE@XZ", target = 0x00411B00 },
-  { offset = 0x21F, type = "REL32", symbol = "?set_flag0@PlayerShotController@th20@@QAEXI@Z", target = 0x004FFD50 },
+  { offset = 0x21F, type = "REL32", symbol = "?set_options_rebuilt@PlayerShotController@th20@@QAEXI@Z", target = 0x004FFD50 },
   { offset = 0x234, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
   { offset = 0x24A, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
   { offset = 0x261, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
@@ -51883,8 +51883,8 @@ relocations = []
 source = "src/Session.cpp"
 object = "build/gpt61-player-state-canonical/Session.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Session::set_flag5"]
-symbol = "?set_flag5@Session@th20@@QAEXI@Z"
+functions = ["th20::Session::set_demo_playing"]
+symbol = "?set_demo_playing@Session@th20@@QAEXI@Z"
 target_address = 0x0052CDA0
 size = 39
 relocations = []
@@ -51893,8 +51893,8 @@ relocations = []
 source = "src/Session.cpp"
 object = "build/gpt61-player-state-canonical/Session.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::Session::set_flag6"]
-symbol = "?set_flag6@Session@th20@@QAEXI@Z"
+functions = ["th20::Session::set_unused_demo_flag"]
+symbol = "?set_unused_demo_flag@Session@th20@@QAEXI@Z"
 target_address = 0x0052CF10
 size = 39
 relocations = []
@@ -52816,23 +52816,23 @@ relocations = [
   { offset = 0x1F4, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
   { offset = 0x1F9, type = "REL32", symbol = "?statistic_complete@ScoreInf@th20@@QAE_NH@Z", target = 0x0052C640 },
   { offset = 0x215, type = "REL32", symbol = "?find_child@TitleInf@@QAE?AUSprtID@th20@@HH@Z", target = 0x0052C240 },
-  { offset = 0x21C, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x21C, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x225, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
   { offset = 0x22A, type = "REL32", symbol = "?statistic_complete@ScoreInf@th20@@QAE_NH@Z", target = 0x0052C640 },
   { offset = 0x246, type = "REL32", symbol = "?find_child@TitleInf@@QAE?AUSprtID@th20@@HH@Z", target = 0x0052C240 },
-  { offset = 0x24D, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x24D, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x256, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
   { offset = 0x25B, type = "REL32", symbol = "?statistic_complete@ScoreInf@th20@@QAE_NH@Z", target = 0x0052C640 },
   { offset = 0x277, type = "REL32", symbol = "?find_child@TitleInf@@QAE?AUSprtID@th20@@HH@Z", target = 0x0052C240 },
-  { offset = 0x27E, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x27E, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x287, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
   { offset = 0x28C, type = "REL32", symbol = "?statistic_complete@ScoreInf@th20@@QAE_NH@Z", target = 0x0052C640 },
   { offset = 0x2A8, type = "REL32", symbol = "?find_child@TitleInf@@QAE?AUSprtID@th20@@HH@Z", target = 0x0052C240 },
-  { offset = 0x2AF, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x2AF, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x2BA, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
   { offset = 0x2BF, type = "REL32", symbol = "?statistic_complete@ScoreInf@th20@@QAE_NH@Z", target = 0x0052C640 },
   { offset = 0x2DB, type = "REL32", symbol = "?find_child@TitleInf@@QAE?AUSprtID@th20@@HH@Z", target = 0x0052C240 },
-  { offset = 0x2E2, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x2E2, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x2F9, type = "REL32", symbol = "?greater_than@Timer@th20@@QBE_NH@Z", target = 0x00461070 },
   { offset = 0x30A, type = "REL32", symbol = "?set_substate@TitleInf@@QAEXH@Z", target = 0x0052CE50 },
   { offset = 0x315, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
@@ -53072,17 +53072,17 @@ relocations = [
   { offset = 0x268, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
   { offset = 0x26D, type = "REL32", symbol = "?statistic_in_all_profiles@ScoreInf@th20@@QAEHHH@Z", target = 0x0052C4F0 },
   { offset = 0x286, type = "REL32", symbol = "?find_child@TitleInf@@QAE?AUSprtID@th20@@HH@Z", target = 0x0052C240 },
-  { offset = 0x28D, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x28D, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x2A5, type = "REL32", symbol = "?find_child@TitleInf@@QAE?AUSprtID@th20@@HH@Z", target = 0x0052C240 },
-  { offset = 0x2AC, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x2AC, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0x2B2, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x2B7, type = "REL32", symbol = "?mode@Session@th20@@QAEHXZ", target = 0x004640A0 },
   { offset = 0x2C6, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
   { offset = 0x2CB, type = "REL32", symbol = "?statistic_in_all_profiles@ScoreInf@th20@@QAEHHH@Z", target = 0x0052C4F0 },
   { offset = 0x2E4, type = "REL32", symbol = "?find_child@TitleInf@@QAE?AUSprtID@th20@@HH@Z", target = 0x0052C240 },
-  { offset = 0x2EB, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x2EB, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x303, type = "REL32", symbol = "?find_child@TitleInf@@QAE?AUSprtID@th20@@HH@Z", target = 0x0052C240 },
-  { offset = 0x30A, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x30A, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0x311, type = "DIR32", symbol = "?title_return_menu@th20@@3HA", target = 0x005C6128 },
   { offset = 0x31A, type = "DIR32", symbol = "?title_return_menu@th20@@3HA", target = 0x005C6128 },
   { offset = 0x326, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
@@ -53201,9 +53201,9 @@ relocations = [
   { offset = 0x9D1, type = "REL32", symbol = "?primary_profile_kind@Session@th20@@QAEHXZ", target = 0x004B7F70 },
   { offset = 0x9F0, type = "REL32", symbol = "?configure_passive_weapon@WeaponStoneInf@th20@@QAEXHH@Z", target = 0x00534600 },
   { offset = 0xA06, type = "REL32", symbol = "?find_child@TitleInf@@QAE?AUSprtID@th20@@HH@Z", target = 0x0052C240 },
-  { offset = 0xA0D, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0xA0D, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0xA23, type = "REL32", symbol = "?find_child@TitleInf@@QAE?AUSprtID@th20@@HH@Z", target = 0x0052C240 },
-  { offset = 0xA2A, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0xA2A, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0xA39, type = "REL32", symbol = "?interrupt_handle@TitleInf@@QAEXHH@Z", target = 0x0052CCD0 },
   { offset = 0xA43, type = "REL32", symbol = "?interrupt_and_clear_handle@TitleInf@@QAEXH@Z", target = 0x0052CC30 },
   { offset = 0xA65, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
@@ -54368,9 +54368,9 @@ relocations = [
   { offset = 0xCE, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0xD3, type = "REL32", symbol = "?title_idle_frames_value@Session@th20@@QAEHXZ", target = 0x0052C2C0 },
   { offset = 0xE5, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0xEA, type = "REL32", symbol = "?set_flag5@Session@th20@@QAEXI@Z", target = 0x0052CDA0 },
+  { offset = 0xEA, type = "REL32", symbol = "?set_demo_playing@Session@th20@@QAEXI@Z", target = 0x0052CDA0 },
   { offset = 0xF1, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0xF6, type = "REL32", symbol = "?set_flag6@Session@th20@@QAEXI@Z", target = 0x0052CF10 },
+  { offset = 0xF6, type = "REL32", symbol = "?set_unused_demo_flag@Session@th20@@QAEXI@Z", target = 0x0052CF10 },
   { offset = 0xFB, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x100, type = "REL32", symbol = "?demo_replay_index_value@Session@th20@@QAEHXZ", target = 0x0052C2E0 },
   { offset = 0x107, type = "DIR32", symbol = "?title_demo_replays@th20@@3PAPBDA", target = 0x005B0A64 },
@@ -54450,13 +54450,13 @@ relocations = [
   { offset = 0x47A, type = "DIR32", symbol = "?title_return_menu@th20@@3HA", target = 0x005C6128 },
   { offset = 0x489, type = "REL32", symbol = "?enable@funcChainInf@th20@@QAEXXZ", target = 0x00412D80 },
   { offset = 0x499, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x49E, type = "REL32", symbol = "?flag5_value@Session@th20@@QBEHXZ", target = 0x004B8390 },
+  { offset = 0x49E, type = "REL32", symbol = "?demo_playing_value@Session@th20@@QBEHXZ", target = 0x004B8390 },
   { offset = 0x4E0, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x4E5, type = "REL32", symbol = "?saved_difficulty_value@Session@th20@@QAEHXZ", target = 0x0052C3E0 },
   { offset = 0x4EB, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x4F0, type = "REL32", symbol = "?set_mode@Session@th20@@QAEXH@Z", target = 0x004BE1B0 },
   { offset = 0x4F8, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x4FD, type = "REL32", symbol = "?set_flag5@Session@th20@@QAEXI@Z", target = 0x0052CDA0 },
+  { offset = 0x4FD, type = "REL32", symbol = "?set_demo_playing@Session@th20@@QAEXI@Z", target = 0x0052CDA0 },
   { offset = 0x504, type = "DIR32", symbol = "?title_return_menu@th20@@3HA", target = 0x005C6128 },
   { offset = 0x539, type = "DIR32", symbol = "?title_return_menu@th20@@3HA", target = 0x005C6128 },
   { offset = 0x546, type = "REL32", symbol = "?set_mode@TitleInf@@QAEXH@Z", target = 0x0052CED0 },
@@ -55199,7 +55199,7 @@ relocations = [
   { offset = 0x101, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
   { offset = 0x106, type = "REL32", symbol = "?profile_statistic@ScoreInf@th20@@QAEIHHH@Z", target = 0x0052C440 },
   { offset = 0x124, type = "REL32", symbol = "?find_child@TitleInf@@QAE?AUSprtID@th20@@HH@Z", target = 0x0052C240 },
-  { offset = 0x12B, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x12B, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x14E, type = "DIR32", symbol = "?title_return_menu@th20@@3HA", target = 0x005C6128 },
   { offset = 0x157, type = "DIR32", symbol = "?title_return_menu@th20@@3HA", target = 0x005C6128 },
   { offset = 0x169, type = "REL32", symbol = "?stone_menu_info@th20@@YAPAVStoneMenuInf@@XZ", target = 0x0051B960 },
@@ -55295,7 +55295,7 @@ relocations = [
   { offset = 0x645, type = "REL32", symbol = "??9IntegerIterator@th20@@QBE_NABU01@@Z", target = 0x00449460 },
   { offset = 0x654, type = "REL32", symbol = "??DIntegerIterator@th20@@QBEHXZ", target = 0x0040C300 },
   { offset = 0x671, type = "REL32", symbol = "?find_child@TitleInf@@QAE?AUSprtID@th20@@HH@Z", target = 0x0052C240 },
-  { offset = 0x678, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x678, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x680, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x685, type = "REL32", symbol = "?primary_character_index@Session@th20@@QAEHXZ", target = 0x004B8340 },
   { offset = 0x68A, type = "DIR32", symbol = "?title_profile_selection@th20@@3HA", target = 0x005C6144 },
@@ -57042,7 +57042,7 @@ relocations = [
   { offset = 0x21D, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x222, type = "REL32", symbol = "??$release_referenced_object@VRenderMeshInf@th20@@@DiagnosticAllocator@th20@@QAEXABQAVRenderMeshInf@1@@Z", target = 0x00471210 },
   { offset = 0x23D, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x242, type = "REL32", symbol = "?flag0_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
+  { offset = 0x242, type = "REL32", symbol = "?stage_restart_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
   { offset = 0x25C, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAVSprtCtrlInf@1@A", target = 0x005C0028 },
   { offset = 0x261, type = "REL32", symbol = "?release_file_slot@SprtCtrlInf@th20@@QAEXH@Z", target = 0x0044C430 },
   { offset = 0x268, type = "DIR32", symbol = "?process_stage_resource@th20@@3PAVBackGroundInf@1@A", target = 0x005C069C },
@@ -57628,28 +57628,28 @@ relocations = [
 ]
 
 [units.damage_region_enable_flag4]
-source = "src/DamageHandleFlag4.cpp"
+source = "src/DamageHandleBombDamage.cpp"
 object = "build/gptweb-player-damage/DamageHandleFlag4.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::HitInf::enable_flag4"]
-symbol = "?enable_flag4@HitInf@th20@@QAEXXZ"
+functions = ["th20::HitInf::enable_bomb_damage"]
+symbol = "?enable_bomb_damage@HitInf@th20@@QAEXXZ"
 target_address = 0x0047A4A0
 size = 26
 relocations = [
 ]
 
 [units.damage_handle_enable_flag4]
-source = "src/DamageHandleFlag4.cpp"
+source = "src/DamageHandleBombDamage.cpp"
 object = "build/gptweb-player-damage/DamageHandleFlag4.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::DamageHandle::enable_damage_flag4"]
-symbol = "?enable_damage_flag4@DamageHandle@th20@@QAE?AU12@XZ"
+functions = ["th20::DamageHandle::enable_bomb_damage"]
+symbol = "?enable_bomb_damage@DamageHandle@th20@@QAE?AU12@XZ"
 target_address = 0x004C1C10
 size = 54
 relocations = [
   { offset = 0xB, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVHitInf@2@XZ", target = 0x004C0E10 },
   { offset = 0x17, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVHitInf@2@XZ", target = 0x004C0E10 },
-  { offset = 0x1E, type = "REL32", symbol = "?enable_flag4@HitInf@th20@@QAEXXZ", target = 0x0047A4A0 },
+  { offset = 0x1E, type = "REL32", symbol = "?enable_bomb_damage@HitInf@th20@@QAEXXZ", target = 0x0047A4A0 },
 ]
 
 [units.animation_pool_set_handle_scale]
@@ -57762,7 +57762,7 @@ relocations = [
   { offset = 0x2B2, type = "REL32", symbol = "?position_ref@PlayerInf@@QAEAAUFVector@th20@@XZ", target = 0x00460850 },
   { offset = 0x2CB, type = "DIR32", symbol = "__real@42f00000", target = 0x00570AD0 },
   { offset = 0x2E3, type = "REL32", symbol = "?create_circle@HitCtrlInf@th20@@QAE?AUDamageHandle@2@ABUFVector@2@MMHH@Z", target = 0x004C1B80 },
-  { offset = 0x2F5, type = "REL32", symbol = "?enable_damage_flag4@DamageHandle@th20@@QAE?AU12@XZ", target = 0x004C1C10 },
+  { offset = 0x2F5, type = "REL32", symbol = "?enable_bomb_damage@DamageHandle@th20@@QAE?AU12@XZ", target = 0x004C1C10 },
   { offset = 0x309, type = "REL32", symbol = "??BTimer@th20@@QBEHXZ", target = 0x0040FF90 },
   { offset = 0x315, type = "DIR32", symbol = "?five_hundred_twelve@constants@th20@@3MB", target = 0x0056F114 },
   { offset = 0x31D, type = "DIR32", symbol = "?thirty@constants@th20@@3MB", target = 0x0056F280 },
@@ -57779,7 +57779,7 @@ relocations = [
   { offset = 0x40C, type = "REL32", symbol = "?at_most@Timer@th20@@QBE_NH@Z", target = 0x00423590 },
   { offset = 0x444, type = "REL32", symbol = "?bind_animation@SprtGroupInf@th20@@QAEXPAVSprtInf@2@H@Z", target = 0x00438380 },
   { offset = 0x44B, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x450, type = "REL32", symbol = "?flag_19_set@GameInf@th20@@QBEIXZ", target = 0x004AB2E0 },
+  { offset = 0x450, type = "REL32", symbol = "?combat_frozen@GameInf@th20@@QBEIXZ", target = 0x004AB2E0 },
   { offset = 0x466, type = "REL32", symbol = "?bomb_controller@Context@th20@@QAEPAVBombInf@2@XZ", target = 0x00424010 },
   { offset = 0x478, type = "REL32", symbol = "?bomb_controller@Context@th20@@QAEPAVBombInf@2@XZ", target = 0x00424010 },
   { offset = 0x47F, type = "REL32", symbol = "?can_start@BombInf@th20@@QAE_NXZ", target = 0x004780A0 },
@@ -57896,7 +57896,7 @@ relocations = [
   { offset = 0xCE2, type = "REL32", symbol = "??FTimer@th20@@QAEXH@Z", target = 0x00429420 },
   { offset = 0xD06, type = "REL32", symbol = "?every@Timer@th20@@QBEHH@Z", target = 0x00478E00 },
   { offset = 0xD17, type = "REL32", symbol = "?set_secondary_color@SprtInf@th20@@QAEXI@Z", target = 0x004AB610 },
-  { offset = 0xD68, type = "REL32", symbol = "?entity_flag5@PlayerInf@@QBEIXZ", target = 0x004FF820 },
+  { offset = 0xD68, type = "REL32", symbol = "?clock_accelerated@PlayerInf@@QBEIXZ", target = 0x004FF820 },
   { offset = 0xD91, type = "REL32", symbol = "??LTimer@th20@@QBEHH@Z", target = 0x00472040 },
   { offset = 0xDA3, type = "REL32", symbol = "?set_secondary_color@SprtInf@th20@@QAEXI@Z", target = 0x004AB610 },
   { offset = 0xDC5, type = "REL32", symbol = "?motion_scale_value@PlayerInf@@QBEMXZ", target = 0x004FF610 },
@@ -58106,7 +58106,7 @@ relocations = [
   { offset = 0xCA, type = "DIR32", symbol = "?one@constants@th20@@3MB", target = 0x0056C8CC },
   { offset = 0xD7, type = "REL32", symbol = "?set_movement_scale@PlayerInf@@QAEXM@Z", target = 0x00479080 },
   { offset = 0xDE, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
-  { offset = 0xE8, type = "REL32", symbol = "?clear_entity_flag2@PlayerInf@@QAEXXZ", target = 0x004790C0 },
+  { offset = 0xE8, type = "REL32", symbol = "?clear_bomb_used@PlayerInf@@QAEXXZ", target = 0x004790C0 },
   { offset = 0xF7, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
   { offset = 0x103, type = "REL32", symbol = "?set_rotation@SprtInf@th20@@QAEXM@Z", target = 0x00450590 },
   { offset = 0x10B, type = "REL32", symbol = "?player@th20@@YAPAVPlayerInf@@H@Z", target = 0x00460830 },
@@ -58137,7 +58137,7 @@ relocations = [
   { offset = 0x27B, type = "DIR32", symbol = "__real@42000000", target = 0x0056CD94 },
   { offset = 0x289, type = "DIR32", symbol = "__real@44000000", target = 0x0056F114 },
   { offset = 0x2A1, type = "REL32", symbol = "?create_rectangle@HitCtrlInf@th20@@QAE?AUDamageHandle@2@ABUFVector@2@MMMHH@Z", target = 0x004C1AE0 },
-  { offset = 0x2B5, type = "REL32", symbol = "?enable_damage_flag4@DamageHandle@th20@@QAE?AU12@XZ", target = 0x004C1C10 },
+  { offset = 0x2B5, type = "REL32", symbol = "?enable_bomb_damage@DamageHandle@th20@@QAE?AU12@XZ", target = 0x004C1C10 },
   { offset = 0x2BF, type = "DIR32", symbol = "__real@43700000", target = 0x0056F108 },
   { offset = 0x2D2, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
   { offset = 0x2DF, type = "REL32", symbol = "?polar@th20@@YAXAAUFVector@1@MM@Z", target = 0x00439330 },
@@ -58147,7 +58147,7 @@ relocations = [
   { offset = 0x32A, type = "DIR32", symbol = "__real@43000000", target = 0x0056CD98 },
   { offset = 0x338, type = "DIR32", symbol = "__real@44000000", target = 0x0056F114 },
   { offset = 0x350, type = "REL32", symbol = "?create_rectangle@HitCtrlInf@th20@@QAE?AUDamageHandle@2@ABUFVector@2@MMMHH@Z", target = 0x004C1AE0 },
-  { offset = 0x364, type = "REL32", symbol = "?enable_damage_flag4@DamageHandle@th20@@QAE?AU12@XZ", target = 0x004C1C10 },
+  { offset = 0x364, type = "REL32", symbol = "?enable_bomb_damage@DamageHandle@th20@@QAE?AU12@XZ", target = 0x004C1C10 },
   { offset = 0x36E, type = "DIR32", symbol = "__real@43980000", target = 0x0056FB88 },
   { offset = 0x381, type = "REL32", symbol = "??BAngle@th20@@QBEMXZ", target = 0x004292E0 },
   { offset = 0x38E, type = "REL32", symbol = "?polar@th20@@YAXAAUFVector@1@MM@Z", target = 0x00439330 },
@@ -58157,7 +58157,7 @@ relocations = [
   { offset = 0x3E2, type = "DIR32", symbol = "__real@43800000", target = 0x0056CDA0 },
   { offset = 0x3F0, type = "DIR32", symbol = "__real@44000000", target = 0x0056F114 },
   { offset = 0x40B, type = "REL32", symbol = "?create_rectangle@HitCtrlInf@th20@@QAE?AUDamageHandle@2@ABUFVector@2@MMMHH@Z", target = 0x004C1AE0 },
-  { offset = 0x41F, type = "REL32", symbol = "?enable_damage_flag4@DamageHandle@th20@@QAE?AU12@XZ", target = 0x004C1C10 },
+  { offset = 0x41F, type = "REL32", symbol = "?enable_bomb_damage@DamageHandle@th20@@QAE?AU12@XZ", target = 0x004C1C10 },
   { offset = 0x428, type = "REL32", symbol = "??0FVector@th20@@QAE@XZ", target = 0x00422E10 },
   { offset = 0x430, type = "REL32", symbol = "??0FVector@th20@@QAE@XZ", target = 0x00422E10 },
   { offset = 0x460, type = "REL32", symbol = "?find_child@SprtID@th20@@QAEPAVSprtInf@2@HH@Z", target = 0x0044C670 },
@@ -58410,7 +58410,7 @@ relocations = [
   { offset = 0xDC, type = "REL32", symbol = "?create_circle@HitCtrlInf@th20@@QAE?AUDamageHandle@2@ABUFVector@2@MMHH@Z", target = 0x004C1B80 },
   { offset = 0xF5, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVHitInf@2@XZ", target = 0x004C0E10 },
   { offset = 0x102, type = "REL32", symbol = "?set_hit_interval@HitInf@th20@@QAEXH@Z", target = 0x0047A4E0 },
-  { offset = 0x10A, type = "REL32", symbol = "?enable_flag4@HitInf@th20@@QAEXXZ", target = 0x0047A4A0 },
+  { offset = 0x10A, type = "REL32", symbol = "?enable_bomb_damage@HitInf@th20@@QAEXXZ", target = 0x0047A4A0 },
 ]
 
 [units.reimu_bomb_orb_retire]
@@ -58438,7 +58438,7 @@ relocations = [
   { offset = 0xE6, type = "DIR32", symbol = "__real@41000000", target = 0x0056D7BC },
   { offset = 0xF4, type = "DIR32", symbol = "__real@42800000", target = 0x0056FA28 },
   { offset = 0x109, type = "REL32", symbol = "?create_circle@HitCtrlInf@th20@@QAE?AUDamageHandle@2@ABUFVector@2@MMHH@Z", target = 0x004C1B80 },
-  { offset = 0x118, type = "REL32", symbol = "?enable_damage_flag4@DamageHandle@th20@@QAE?AU12@XZ", target = 0x004C1C10 },
+  { offset = 0x118, type = "REL32", symbol = "?enable_bomb_damage@DamageHandle@th20@@QAE?AU12@XZ", target = 0x004C1C10 },
   { offset = 0x121, type = "REL32", symbol = "?cancel_animation_handle@th20@@YIXABUSprtID@1@@Z", target = 0x00479040 },
   { offset = 0x13C, type = "REL32", symbol = "?get@DamageHandle@th20@@QBEIXZ", target = 0x0040C300 },
   { offset = 0x14E, type = "REL32", symbol = "?retire@DamageHandle@th20@@QAEXXZ", target = 0x004C1F00 },
@@ -63955,7 +63955,7 @@ target_address = 0x004DFB30
 size = 81
 relocations = [
   { offset = 0x1C, type = "DIR32", symbol = "$SG179454", target = 0x00571ECC },
-  { offset = 0x28, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
+  { offset = 0x28, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
   { offset = 0x42, type = "REL32", symbol = "??A?$array@USprtID@th20@@$06@std@@QAEAAUSprtID@th20@@I@Z", target = 0x00414580 },
 ]
 
@@ -65996,7 +65996,7 @@ target_address = 0x004BFC20
 size = 66
 relocations = [
   { offset = 0x20, type = "DIR32", symbol = "$SG179394", target = 0x00570C04 },
-  { offset = 0x2C, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z", target = 0x00464600 },
+  { offset = 0x2C, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z", target = 0x00464600 },
 ]
 
 [units.help_finished]
@@ -66146,7 +66146,7 @@ compare_size = 396
 relocations = [
   { offset = 0x025, type = "DIR32", symbol = "$LN16", target = 0x004E224C },
   { offset = 0x02A, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x02F, type = "REL32", symbol = "?flag5_value@Session@th20@@QBEHXZ", target = 0x004B8390 },
+  { offset = 0x02F, type = "REL32", symbol = "?demo_playing_value@Session@th20@@QBEHXZ", target = 0x004B8390 },
   { offset = 0x03C, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
   { offset = 0x054, type = "DIR32", symbol = "?achievement_stage_mode@th20@@3HA", target = 0x005AFCFC },
   { offset = 0x069, type = "DIR32", symbol = "?process_input_views@th20@@3PAPAUInputButtonState@1@A", target = 0x005B889C },
@@ -66305,14 +66305,14 @@ relocations = [
   { offset = 0x03A1, type = "REL32", symbol = "?snapshot_score@FrontInf@th20@@QAEXXZ", target = 0x004B5AE0 },
   { offset = 0x03AC, type = "REL32", symbol = "?prepare_name_entry@PauseInf@@QAEXXZ", target = 0x004E6250 },
   { offset = 0x03C9, type = "REL32", symbol = "?change_substate@PauseInf@@QAEXH@Z", target = 0x004E69A0 },
-  { offset = 0x03DA, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x03DA, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x03ED, type = "REL32", symbol = "?change_substate@PauseInf@@QAEXH@Z", target = 0x004E69A0 },
   { offset = 0x0409, type = "REL32", symbol = "?set_count@Cursor@th20@@QAEXH@Z", target = 0x0049C4E0 },
   { offset = 0x0425, type = "REL32", symbol = "?set_wrapping@Cursor@th20@@QAEXH@Z", target = 0x004BFBE0 },
   { offset = 0x0443, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x0448, type = "REL32", symbol = "?is_practice@Session@th20@@QAE_NXZ", target = 0x004BD820 },
   { offset = 0x0471, type = "DIR32", symbol = "$SG196297", target = 0x00570638 },
-  { offset = 0x0483, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
+  { offset = 0x0483, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
   { offset = 0x0496, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x049B, type = "REL32", symbol = "?clamped_continue_count@Session@th20@@QAEHXZ", target = 0x004B7FA0 },
   { offset = 0x04BB, type = "REL32", symbol = "?exclude@Cursor@th20@@QAEXI@Z", target = 0x004E1AB0 },
@@ -66322,7 +66322,7 @@ relocations = [
   { offset = 0x04F6, type = "REL32", symbol = "??4Cursor@th20@@QAEHH@Z", target = 0x004BED50 },
   { offset = 0x0509, type = "REL32", symbol = "??4Cursor@th20@@QAEHH@Z", target = 0x004BED50 },
   { offset = 0x052D, type = "DIR32", symbol = "$SG196301", target = 0x00570638 },
-  { offset = 0x053F, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
+  { offset = 0x053F, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
   { offset = 0x0569, type = "REL32", symbol = "?exclude@Cursor@th20@@QAEXI@Z", target = 0x004E1AB0 },
   { offset = 0x0585, type = "REL32", symbol = "?exclude@Cursor@th20@@QAEXI@Z", target = 0x004E1AB0 },
   { offset = 0x0595, type = "REL32", symbol = "??4Cursor@th20@@QAEHH@Z", target = 0x004BED50 },
@@ -66490,7 +66490,7 @@ relocations = [
   { offset = 0x1425, type = "REL32", symbol = "?change_substate@PauseInf@@QAEXH@Z", target = 0x004E69A0 },
   { offset = 0x1447, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
   { offset = 0x147D, type = "REL32", symbol = "?change_substate@PauseInf@@QAEXH@Z", target = 0x004E69A0 },
-  { offset = 0x148E, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x148E, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x149C, type = "REL32", symbol = "?save@Cursor@th20@@QAEXXZ", target = 0x004C60B0 },
   { offset = 0x14B8, type = "REL32", symbol = "?set_count@Cursor@th20@@QAEXH@Z", target = 0x0049C4E0 },
   { offset = 0x14D4, type = "REL32", symbol = "?set_wrapping@Cursor@th20@@QAEXH@Z", target = 0x004BFBE0 },
@@ -66627,7 +66627,7 @@ relocations = [
   { offset = 0x2267, type = "REL32", symbol = "?change_substate@PauseInf@@QAEXH@Z", target = 0x004E69A0 },
   { offset = 0x2277, type = "REL32", symbol = "??4Cursor@th20@@QAEHH@Z", target = 0x004BED50 },
   { offset = 0x2287, type = "REL32", symbol = "?change_substate@PauseInf@@QAEXH@Z", target = 0x004E69A0 },
-  { offset = 0x2298, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x2298, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0x229E, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x22A3, type = "REL32", symbol = "?is_practice@Session@th20@@QAE_NXZ", target = 0x004BD820 },
   { offset = 0x22C6, type = "REL32", symbol = "?exclude@Cursor@th20@@QAEXI@Z", target = 0x004E1AB0 },
@@ -66635,7 +66635,7 @@ relocations = [
   { offset = 0x22EC, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0x22F1, type = "REL32", symbol = "?request_effect@SoundInf@th20@@QAEXHH@Z", target = 0x00426D70 },
   { offset = 0x2313, type = "REL32", symbol = "?equals@Timer@th20@@QBE_NH@Z", target = 0x004785E0 },
-  { offset = 0x232B, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x232B, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x2330, type = "REL32", symbol = "?create_help_task@th20@@YAPAVHelpInf@1@XZ", target = 0x004BFC70 },
   { offset = 0x2339, type = "DIR32", symbol = "__real@42000000", target = 0x0056CD94 },
   { offset = 0x2344, type = "DIR32", symbol = "?current_help@th20@@3PAVHelpInf@1@A", target = 0x005C4D24 },
@@ -66646,9 +66646,9 @@ relocations = [
   { offset = 0x2367, type = "DIR32", symbol = "?current_help@th20@@3PAVHelpInf@1@A", target = 0x005C4D24 },
   { offset = 0x236D, type = "REL32", symbol = "?release_scene_task@th20@@YAXPAX@Z", target = 0x004217C0 },
   { offset = 0x237D, type = "REL32", symbol = "?change_substate@PauseInf@@QAEXH@Z", target = 0x004E69A0 },
-  { offset = 0x238E, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x238E, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0x23B0, type = "REL32", symbol = "?equals@Timer@th20@@QBE_NH@Z", target = 0x004785E0 },
-  { offset = 0x23C8, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x23C8, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x23DB, type = "DIR32", symbol = "__real@42980000", target = 0x00572654 },
   { offset = 0x23E9, type = "DIR32", symbol = "__real@42500000", target = 0x0057264C },
   { offset = 0x23F9, type = "REL32", symbol = "??0D3DXVECTOR3@@QAE@MMM@Z", target = 0x00422DD0 },
@@ -66658,7 +66658,7 @@ relocations = [
   { offset = 0x2432, type = "REL32", symbol = "?greater_than@Timer@th20@@QBE_NH@Z", target = 0x00461070 },
   { offset = 0x243F, type = "DIR32", symbol = "?current_option@th20@@3PAVOptionTaskInf@1@A", target = 0x005C60B8 },
   { offset = 0x244F, type = "REL32", symbol = "?change_substate@PauseInf@@QAEXH@Z", target = 0x004E69A0 },
-  { offset = 0x2460, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x2460, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0x2482, type = "REL32", symbol = "?at_least@Timer@th20@@QBE_NH@Z", target = 0x004235C0 },
   { offset = 0x24A7, type = "REL32", symbol = "?finish_pause@PauseInf@@QAEXXZ", target = 0x004E58F0 },
   { offset = 0x24C4, type = "REL32", symbol = "?finish_result@PauseInf@@QAEXXZ", target = 0x004E58A0 },
@@ -66867,7 +66867,7 @@ symbol = "?resume_animation@FrontInf@th20@@QAEXXZ"
 target_address = 0x004B87F0
 size = 26
 relocations = [
-  { offset = 0x11, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x11, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
 ]
 
 # StoneMenu update and its directly used gauge and callback leaves.
@@ -69290,8 +69290,8 @@ relocations = [
   { offset = 0x389, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
   { offset = 0x399, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
   { offset = 0x39E, type = "REL32", symbol = "?hide_clear_status@GameInf@th20@@QBE_NXZ", target = 0x00511570 },
-  { offset = 0x3BF, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
-  { offset = 0x3D6, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x3BF, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x3D6, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0x3E6, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
 
@@ -69608,7 +69608,7 @@ relocations = [
   { offset = 0xF7B, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCardInf@2@XZ", target = 0x411700 },
   { offset = 0xF82, type = "REL32", symbol = "?active@CardInf@th20@@QAE_NXZ", target = 0x4887A0 },
   { offset = 0xF97, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCardInf@2@XZ", target = 0x411700 },
-  { offset = 0xF9E, type = "REL32", symbol = "?flag_3_value@CardInf@th20@@QAEIXZ", target = 0x4AB320 },
+  { offset = 0xF9E, type = "REL32", symbol = "?bonus_frozen@CardInf@th20@@QAEIXZ", target = 0x4AB320 },
   { offset = 0xFB4, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCardInf@2@XZ", target = 0x411700 },
   { offset = 0xFBB, type = "REL32", symbol = "?active@CardInf@th20@@QAE_NXZ", target = 0x4887A0 },
   { offset = 0xFCD, type = "REL32", symbol = "?health_value@EnemyInf@@QAEPAUEnemyHealth@th20@@XZ", target = 0x4AABD0 },
@@ -69630,7 +69630,7 @@ relocations = [
   { offset = 0x10F2, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCardInf@2@XZ", target = 0x411700 },
   { offset = 0x10F9, type = "REL32", symbol = "?active@CardInf@th20@@QAE_NXZ", target = 0x4887A0 },
   { offset = 0x110E, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCardInf@2@XZ", target = 0x411700 },
-  { offset = 0x1115, type = "REL32", symbol = "?flag_3_value@CardInf@th20@@QAEIXZ", target = 0x4AB320 },
+  { offset = 0x1115, type = "REL32", symbol = "?bonus_frozen@CardInf@th20@@QAEIXZ", target = 0x4AB320 },
   { offset = 0x112B, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCardInf@2@XZ", target = 0x411700 },
   { offset = 0x1132, type = "REL32", symbol = "?active@CardInf@th20@@QAE_NXZ", target = 0x4887A0 },
   { offset = 0x1144, type = "REL32", symbol = "?health_value@EnemyInf@@QAEPAUEnemyHealth@th20@@XZ", target = 0x4AABD0 },
@@ -69664,7 +69664,7 @@ relocations = [
   { offset = 0x10F, type = "REL32", symbol = "??4EnemyHealth@th20@@QAEII@Z", target = 0x45D650 },
   { offset = 0x128, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x423520 },
   { offset = 0x14D, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCardInf@2@XZ", target = 0x411700 },
-  { offset = 0x154, type = "REL32", symbol = "?flag_3_value@CardInf@th20@@QAEIXZ", target = 0x4AB320 },
+  { offset = 0x154, type = "REL32", symbol = "?bonus_frozen@CardInf@th20@@QAEIXZ", target = 0x4AB320 },
   { offset = 0x166, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCardInf@2@XZ", target = 0x411700 },
   { offset = 0x16D, type = "REL32", symbol = "?request_phase_timeout@CardInf@th20@@QAEXXZ", target = 0x4AB9D0 },
   { offset = 0x17B, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCardInf@2@XZ", target = 0x411700 },
@@ -69672,7 +69672,7 @@ relocations = [
   { offset = 0x190, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x412730 },
   { offset = 0x19D, type = "REL32", symbol = "?set_capture_eligible@EnemyCtrlInf@@QAEXI@Z", target = 0x4AB630 },
   { offset = 0x1AE, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCardInf@2@XZ", target = 0x411700 },
-  { offset = 0x1B5, type = "REL32", symbol = "?flag_3_value@CardInf@th20@@QAEIXZ", target = 0x4AB320 },
+  { offset = 0x1B5, type = "REL32", symbol = "?bonus_frozen@CardInf@th20@@QAEIXZ", target = 0x4AB320 },
   { offset = 0x1C7, type = "REL32", symbol = "?card@Context@th20@@QAEPAVCardInf@2@XZ", target = 0x411700 },
   { offset = 0x1CE, type = "REL32", symbol = "?active@CardInf@th20@@QAE_NXZ", target = 0x4887A0 },
   { offset = 0x1FB, type = "REL32", symbol = "?player_record@Context@th20@@QAEPAUPlayerRecord@2@XZ", target = 0x41CAF0 },
@@ -69683,8 +69683,8 @@ relocations = [
 source = "src/CardEnemyDamage.cpp"
 object = "build/gpt62-enemy-damage/CardEnemyDamage.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::CardInf::flag_3_value"]
-symbol = "?flag_3_value@CardInf@th20@@QAEIXZ"
+functions = ["th20::CardInf::bonus_frozen"]
+symbol = "?bonus_frozen@CardInf@th20@@QAEIXZ"
 target_address = 0x004AB320
 size = 23
 relocations = []
@@ -71179,7 +71179,7 @@ relocations = [
   { offset = 0x448, type = "REL32", symbol = "?animation_file@StoneMenuInf@@QAEPAVSprtGroupInf@th20@@XZ", target = 0x00411700 },
   { offset = 0x474, type = "REL32", symbol = "??0FVector@th20@@QAE@MMM@Z", target = 0x00422DD0 },
   { offset = 0x48A, type = "DIR32", symbol = "?stone_stem@?A0x5ae88a58@@3QBDB", target = 0x0056F02C },
-  { offset = 0x49C, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z", target = 0x00464600 },
+  { offset = 0x49C, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z", target = 0x00464600 },
   { offset = 0x4AA, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x4C2, type = "REL32", symbol = "?starting_configuration@PlayerRecord@th20@@QAEHH@Z", target = 0x004641D0 },
   { offset = 0x4CE, type = "REL32", symbol = "?update_descendants_event@SprtID@th20@@QAEXH@Z", target = 0x0044F0D0 },
@@ -71187,12 +71187,12 @@ relocations = [
   { offset = 0x4E8, type = "REL32", symbol = "?animation_file@StoneMenuInf@@QAEPAVSprtGroupInf@th20@@XZ", target = 0x00411700 },
   { offset = 0x514, type = "REL32", symbol = "??0FVector@th20@@QAE@MMM@Z", target = 0x00422DD0 },
   { offset = 0x52A, type = "DIR32", symbol = "?stone_stem@?A0x5ae88a58@@3QBDB", target = 0x0056F02C },
-  { offset = 0x53C, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z", target = 0x00464600 },
+  { offset = 0x53C, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z", target = 0x00464600 },
   { offset = 0x54C, type = "REL32", symbol = "?stone_menu_info@th20@@YAPAVStoneMenuInf@@XZ", target = 0x0051B960 },
   { offset = 0x553, type = "REL32", symbol = "?animation_file@StoneMenuInf@@QAEPAVSprtGroupInf@th20@@XZ", target = 0x00411700 },
   { offset = 0x57F, type = "REL32", symbol = "??0FVector@th20@@QAE@MMM@Z", target = 0x00422DD0 },
   { offset = 0x595, type = "DIR32", symbol = "?stone_stem@?A0x5ae88a58@@3QBDB", target = 0x0056F02C },
-  { offset = 0x5A7, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z", target = 0x00464600 },
+  { offset = 0x5A7, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z", target = 0x00464600 },
   { offset = 0x5C2, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
   { offset = 0x5D2, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
   { offset = 0x5EB, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
@@ -71311,7 +71311,7 @@ relocations = [
   { offset = 0x904, type = "REL32", symbol = "?animation_file@StoneMenuInf@@QAEPAVSprtGroupInf@th20@@XZ", target = 0x00411700 },
   { offset = 0x930, type = "REL32", symbol = "??0FVector@th20@@QAE@MMM@Z", target = 0x00422DD0 },
   { offset = 0x946, type = "DIR32", symbol = "?stone_stem@?A0x5ae88a58@@3QBDB", target = 0x0056F02C },
-  { offset = 0x958, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z", target = 0x00464600 },
+  { offset = 0x958, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z", target = 0x00464600 },
   { offset = 0x977, type = "REL32", symbol = "?_Unchecked_begin@?$array@USprtID@th20@@$03@std@@QAEPAUSprtID@th20@@XZ", target = 0x0040BDA0 },
   { offset = 0x982, type = "REL32", symbol = "?_Unchecked_end@?$array@USprtID@th20@@$03@std@@QAEPAUSprtID@th20@@XZ", target = 0x00421970 },
   { offset = 0x9AC, type = "REL32", symbol = "?retire@SprtID@th20@@QAEXXZ", target = 0x0044FCD0 },
@@ -71319,7 +71319,7 @@ relocations = [
   { offset = 0x9B9, type = "REL32", symbol = "?animation_file@StoneMenuInf@@QAEPAVSprtGroupInf@th20@@XZ", target = 0x00411700 },
   { offset = 0x9E5, type = "REL32", symbol = "??0FVector@th20@@QAE@MMM@Z", target = 0x00422DD0 },
   { offset = 0x9FB, type = "DIR32", symbol = "?stone_stem@?A0x5ae88a58@@3QBDB", target = 0x0056F02C },
-  { offset = 0xA0D, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z", target = 0x00464600 },
+  { offset = 0xA0D, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHABUFVector@2@PAPAVSprtInf@2@@Z", target = 0x00464600 },
   { offset = 0xA35, type = "REL32", symbol = "?begin@th20@@YA?AUIntegerIterator@1@W4ProgressComponents@1@@Z", target = 0x00461510 },
   { offset = 0xA47, type = "REL32", symbol = "?end@th20@@YA?AUIntegerIterator@1@W4ProgressComponents@1@@Z", target = 0x004615D0 },
   { offset = 0xA54, type = "REL32", symbol = "??EIntegerIterator@th20@@QAEAAU01@XZ", target = 0x00461860 },
@@ -72495,7 +72495,7 @@ relocations = [
   { offset = 0x7E, type = "REL32", symbol = "?string@path@filesystem@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@XZ", target = 0x0041E790 },
   { offset = 0x8A, type = "REL32", symbol = "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ", target = 0x0040FF30 },
   { offset = 0x99, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x9E, type = "REL32", symbol = "?flag5_value@Session@th20@@QBEHXZ", target = 0x004B8390 },
+  { offset = 0x9E, type = "REL32", symbol = "?demo_playing_value@Session@th20@@QBEHXZ", target = 0x004B8390 },
   { offset = 0xAF, type = "REL32", symbol = "?game_file_exists@th20@@YA_NPBD@Z", target = 0x004107A0 },
   { offset = 0xC7, type = "REL32", symbol = "?open_game_input_cp932@th20@@YAHPBD@Z", target = 0x00410CF0 },
   { offset = 0xDA, type = "REL32", symbol = "?read_game_input_bytes@th20@@YAPAXI@Z", target = 0x00410990 },
@@ -72516,7 +72516,7 @@ relocations = [
   { offset = 0x2F0, type = "REL32", symbol = "??A?$array@UReplayStageSlot@th20@@$07@std@@QAEAAUReplayStageSlot@th20@@I@Z", target = 0x00486E30 },
   { offset = 0x321, type = "REL32", symbol = "??A?$array@UReplayStageSlot@th20@@$07@std@@QAEAAUReplayStageSlot@th20@@I@Z", target = 0x00486E30 },
   { offset = 0x344, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x349, type = "REL32", symbol = "?flag5_value@Session@th20@@QBEHXZ", target = 0x004B8390 },
+  { offset = 0x349, type = "REL32", symbol = "?demo_playing_value@Session@th20@@QBEHXZ", target = 0x004B8390 },
   { offset = 0x35D, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x362, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x0041F670 },
   { offset = 0x37C, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ", target = 0x0040E5A0 },
@@ -73688,7 +73688,7 @@ relocations = [
   { offset = 0x70D, type = "REL32", symbol = "?player_table@th20@@YAAAUPlayerTable@1@XZ", target = 0x00498F40 },
   { offset = 0x714, type = "REL32", symbol = "?advance_stage@PlayerTable@th20@@QAEXXZ", target = 0x004BD8A0 },
   { offset = 0x71B, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x720, type = "REL32", symbol = "?set_flag2@Session@th20@@QAEXI@Z", target = 0x004BDD90 },
+  { offset = 0x720, type = "REL32", symbol = "?set_advancing_stage@Session@th20@@QAEXI@Z", target = 0x004BDD90 },
 ]
 
 [units.game_controller_request_stage_finish]
@@ -74727,7 +74727,7 @@ relocations = [
   { offset = 0x5A, type = "REL32", symbol = "?front_animation_file@FrontInf@th20@@QAEPAVSprtGroupInf@2@XZ", target = 0x004B8250 },
   { offset = 0x71, type = "REL32", symbol = "?retire@SprtID@th20@@QAEXXZ", target = 0x0044FCD0 },
   { offset = 0x8A, type = "DIR32", symbol = "$SG192956", target = 0x00570638 },
-  { offset = 0x96, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
+  { offset = 0x96, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
   { offset = 0xAF, type = "REL32", symbol = "?cancel_animation_handle_mode3@th20@@YIXABUSprtID@1@@Z", target = 0x00486350 },
   { offset = 0xB4, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0xB9, type = "REL32", symbol = "?clear_effect_requests@SoundInf@th20@@QAEXXZ", target = 0x004BA440 },
@@ -74767,7 +74767,7 @@ relocations = [
   { offset = 0x24, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0x29, type = "REL32", symbol = "?text_animation_file@AsciiInf@th20@@QAEPAVSprtGroupInf@2@XZ", target = 0x00470670 },
   { offset = 0x35, type = "DIR32", symbol = "$SG192983", target = 0x0056FE1C },
-  { offset = 0x41, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
+  { offset = 0x41, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
   { offset = 0x5A, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
   { offset = 0x65, type = "REL32", symbol = "?sprite_data@SprtInf@th20@@QAEPAUSprtDataInf@2@XZ", target = 0x00437CD0 },
   { offset = 0x96, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
@@ -74817,9 +74817,9 @@ target_address = 0x004E6B30
 size = 71
 relocations = [
   { offset = 0x1A, type = "REL32", symbol = "??A?$array@PAVSprtInf@th20@@$01@std@@QAEAAPAVSprtInf@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x21, type = "REL32", symbol = "?clear_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
+  { offset = 0x21, type = "REL32", symbol = "?disable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
   { offset = 0x37, type = "REL32", symbol = "??A?$array@PAVSprtInf@th20@@$01@std@@QAEAAPAVSprtInf@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x3E, type = "REL32", symbol = "?clear_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
+  { offset = 0x3E, type = "REL32", symbol = "?disable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x00450160 },
 ]
 
 [units.front_clear_replay_handle]
@@ -74831,7 +74831,7 @@ symbol = "?clear_replay_front_handle@FrontInf@th20@@QAEXXZ"
 target_address = 0x004B8810
 size = 26
 relocations = [
-  { offset = 0x11, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x11, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
 ]
 
 [units.dialogue_clear_replay_handles]
@@ -74844,17 +74844,17 @@ target_address = 0x004B8B30
 size = 185
 relocations = [
   { offset = 0x32, type = "REL32", symbol = "??A?$array@USprtID@th20@@$03@std@@QAEAAUSprtID@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x39, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x39, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
   { offset = 0x4E, type = "REL32", symbol = "??A?$array@USprtID@th20@@$03@std@@QAEAAUSprtID@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x55, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
-  { offset = 0x63, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
-  { offset = 0x6E, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
-  { offset = 0x79, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
-  { offset = 0x84, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
-  { offset = 0x8F, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
-  { offset = 0x9A, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
-  { offset = 0xA5, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
-  { offset = 0xB0, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x55, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x63, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x6E, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x79, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x84, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x8F, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x9A, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0xA5, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0xB0, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
 ]
 
 [units.animation_sprite_texture_index]
@@ -75116,7 +75116,7 @@ relocations = [
   { offset = 0x59B, type = "REL32", symbol = "?begin@?$PlayerValues@UPlayerOption@th20@@$0M@@th20@@QAEPAUPlayerOption@2@XZ", target = 0x0040BDA0 },
   { offset = 0x5A6, type = "REL32", symbol = "?end@?$PlayerValues@UPlayerOption@th20@@$0M@@th20@@QAEPAUPlayerOption@2@XZ", target = 0x004FCE80 },
   { offset = 0x5E7, type = "REL32", symbol = "?select_context@PlayerOption@th20@@QAEXH@Z", target = 0x004FFE80 },
-  { offset = 0x5F2, type = "REL32", symbol = "?clear_entity_flag2@PlayerInf@@QAEXXZ", target = 0x004790C0 },
+  { offset = 0x5F2, type = "REL32", symbol = "?clear_bomb_used@PlayerInf@@QAEXXZ", target = 0x004790C0 },
   { offset = 0x600, type = "REL32", symbol = "?stop@?$Interpolation@M@th20@@QAEXXZ", target = 0x00429970 },
   { offset = 0x60B, type = "DIR32", symbol = "__real@3f800000", target = 0x0056C8CC },
   { offset = 0x630, type = "REL32", symbol = "?initialize@PlayerFeedback@th20@@QAEXH@Z", target = 0x004F9470 },
@@ -75940,17 +75940,17 @@ target_address = 0x004B8880
 size = 185
 relocations = [
   { offset = 0x32, type = "REL32", symbol = "??A?$array@USprtID@th20@@$03@std@@QAEAAUSprtID@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x39, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x39, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0x4E, type = "REL32", symbol = "??A?$array@USprtID@th20@@$03@std@@QAEAAUSprtID@th20@@I@Z", target = 0x00414580 },
-  { offset = 0x55, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
-  { offset = 0x63, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
-  { offset = 0x6E, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
-  { offset = 0x79, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
-  { offset = 0x84, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
-  { offset = 0x8F, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
-  { offset = 0x9A, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
-  { offset = 0xA5, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
-  { offset = 0xB0, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x55, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x63, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x6E, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x79, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x84, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x8F, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x9A, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0xA5, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0xB0, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
 ]
 
 [units.pause_finish_pause]
@@ -76062,9 +76062,9 @@ relocations = [
   { offset = 0x5C, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
   { offset = 0x61, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x7D, type = "DIR32", symbol = "$SG192600", target = 0x00570638 },
-  { offset = 0x89, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
+  { offset = 0x89, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
   { offset = 0xAE, type = "DIR32", symbol = "$SG192601", target = 0x00570638 },
-  { offset = 0xBA, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
+  { offset = 0xBA, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
   { offset = 0xD3, type = "REL32", symbol = "?cancel_animation_handle_mode3@th20@@YIXABUSprtID@1@@Z", target = 0x00486350 },
   { offset = 0xD8, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
   { offset = 0xDD, type = "REL32", symbol = "?clear_effect_requests@SoundInf@th20@@QAEXXZ", target = 0x004BA440 },
@@ -76123,7 +76123,7 @@ relocations = [
   { offset = 0xAB, type = "DIR32", symbol = "?current_ascii@th20@@3PAVAsciiInf@1@A", target = 0x005C0698 },
   { offset = 0xB0, type = "REL32", symbol = "?text_animation_file@AsciiInf@th20@@QAEPAVSprtGroupInf@2@XZ", target = 0x00470670 },
   { offset = 0xBC, type = "DIR32", symbol = "$SG192618", target = 0x0056FE1C },
-  { offset = 0xC8, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
+  { offset = 0xC8, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
   { offset = 0xDB, type = "DIR32", symbol = "__real@43e00000", target = 0x0056D7C0 },
   { offset = 0xE3, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0xF0, type = "DIR32", symbol = "__real@43c00000", target = 0x0056CDA4 },
@@ -76376,7 +76376,7 @@ relocations = [
   { offset = 0x5C, type = "REL32", symbol = "?remove@FuncCtrlInf@th20@@QAEXPAVfuncChainInf@2@@Z", target = 0x004124B0 },
   { offset = 0x6A, type = "REL32", symbol = "?reset_all@PlayerShotController@th20@@QAEXXZ", target = 0x00504950 },
   { offset = 0x70, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x75, type = "REL32", symbol = "?flag0_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
+  { offset = 0x75, type = "REL32", symbol = "?stage_restart_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
   { offset = 0xA0, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAVSprtCtrlInf@1@A", target = 0x005C0028 },
   { offset = 0xA5, type = "REL32", symbol = "?retire_file_animations@SprtCtrlInf@th20@@QAEXHD@Z", target = 0x004863F0 },
   { offset = 0xBA, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAVSprtCtrlInf@1@A", target = 0x005C0028 },
@@ -76785,7 +76785,7 @@ relocations = [
   { offset = 0xDF, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0BE@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
   { offset = 0x102, type = "REL32", symbol = "?set_position@SprtInf@th20@@QAEXABUFVector@2@@Z", target = 0x0045DD60 },
   { offset = 0x115, type = "REL32", symbol = "?set_layer@SprtInf@th20@@QAEXH@Z", target = 0x00450350 },
-  { offset = 0x120, type = "REL32", symbol = "?set_animation_flag_byte_01_zero@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
+  { offset = 0x120, type = "REL32", symbol = "?set_animation_blend_normal@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
 ]
 
 [units.effect_short_line_spawn]
@@ -76892,7 +76892,7 @@ relocations = [
   { offset = 0xE1, type = "REL32", symbol = "??A?$array@UPackedColor@th20@@$0BO@@std@@QAEAAUPackedColor@th20@@I@Z", target = 0x00414580 },
   { offset = 0x104, type = "REL32", symbol = "?set_position@SprtInf@th20@@QAEXABUFVector@2@@Z", target = 0x0045DD60 },
   { offset = 0x117, type = "REL32", symbol = "?set_layer@SprtInf@th20@@QAEXH@Z", target = 0x00450350 },
-  { offset = 0x122, type = "REL32", symbol = "?set_animation_flag_byte_01_zero@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
+  { offset = 0x122, type = "REL32", symbol = "?set_animation_blend_normal@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
 ]
 
 [units.effect_short_line2_spawn]
@@ -76937,7 +76937,7 @@ relocations = [
   { offset = 0x15E, type = "REL32", symbol = "??XAngle@th20@@QAEAAU01@M@Z", target = 0x00466A20 },
   { offset = 0x179, type = "REL32", symbol = "?set_position@SprtInf@th20@@QAEXABUFVector@2@@Z", target = 0x0045DD60 },
   { offset = 0x18C, type = "REL32", symbol = "?set_layer@SprtInf@th20@@QAEXH@Z", target = 0x00450350 },
-  { offset = 0x197, type = "REL32", symbol = "?set_animation_flag_byte_01_zero@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
+  { offset = 0x197, type = "REL32", symbol = "?set_animation_blend_normal@th20@@YIXPAVSprtInf@1@@Z", target = 0x0045E590 },
   { offset = 0x1A3, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
 
@@ -77099,7 +77099,7 @@ relocations = [
   { offset = 0x74, type = "REL32", symbol = "?differs@?$IntrusiveIterator@VEnemyInf@@@th20@@QBE_NPBV12@@Z", target = 0x00411BB0 },
   { offset = 0x83, type = "REL32", symbol = "?get@?$IntrusiveIterator@VEnemyInf@@@th20@@QAEPAV?$IntrusiveLink@VEnemyInf@@@2@XZ", target = 0x0040C300 },
   { offset = 0x8E, type = "REL32", symbol = "?node_value@?$IntrusiveLink@VEnemyInf@@@th20@@QAEPAVEnemyInf@@XZ", target = 0x0040C300 },
-  { offset = 0x95, type = "REL32", symbol = "?set_enemy_state_flag_04_bit_9@th20@@YIXPAVEnemyInf@@@Z", target = 0x00497240 },
+  { offset = 0x95, type = "REL32", symbol = "?mark_enemy_for_release@th20@@YIXPAVEnemyInf@@@Z", target = 0x00497240 },
   { offset = 0xA0, type = "REL32", symbol = "??1?$IntrusiveIterator@VEnemyInf@@@th20@@QAE@XZ", target = 0x00411B00 },
   { offset = 0xAF, type = "REL32", symbol = "?detach@?$IntrusiveLink@VEnemyInf@@@th20@@QAEXXZ", target = 0x00411CE0 },
   { offset = 0xBD, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x00412730 },
@@ -77841,9 +77841,9 @@ target_address = 0x004B6220
 size = 568
 relocations = [
   { offset = 0xA, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0xF, type = "REL32", symbol = "?flag0_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
+  { offset = 0xF, type = "REL32", symbol = "?stage_restart_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
   { offset = 0x18, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x1D, type = "REL32", symbol = "?flag4_value@Session@th20@@QBEIXZ", target = 0x004B8370 },
+  { offset = 0x1D, type = "REL32", symbol = "?continuing_value@Session@th20@@QBEIXZ", target = 0x004B8370 },
   { offset = 0x29, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAVSprtCtrlInf@1@A", target = 0x005C0028 },
   { offset = 0x2E, type = "REL32", symbol = "?release_file_slot@SprtCtrlInf@th20@@QAEXH@Z", target = 0x0044C430 },
   { offset = 0x3B, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAVSprtCtrlInf@1@A", target = 0x005C0028 },
@@ -77852,9 +77852,9 @@ relocations = [
   { offset = 0x6A, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0x6F, type = "REL32", symbol = "??$release_object@VMsgInf@th20@@@DiagnosticAllocator@th20@@QAEXPAVMsgInf@1@@Z", target = 0x004AE830 },
   { offset = 0x8E, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0x93, type = "REL32", symbol = "?flag0_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
+  { offset = 0x93, type = "REL32", symbol = "?stage_restart_value@Session@th20@@QBEIXZ", target = 0x00474E00 },
   { offset = 0x9C, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
-  { offset = 0xA1, type = "REL32", symbol = "?flag4_value@Session@th20@@QBEIXZ", target = 0x004B8370 },
+  { offset = 0xA1, type = "REL32", symbol = "?continuing_value@Session@th20@@QBEIXZ", target = 0x004B8370 },
   { offset = 0xC1, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
   { offset = 0xC6, type = "REL32", symbol = "?release_bytes@DiagnosticAllocator@th20@@QAEXPAX@Z", target = 0x0041F670 },
   { offset = 0xE6, type = "DIR32", symbol = "?prefetched_front_message@th20@@3PAEA", target = 0x005C4A14 },
@@ -77887,8 +77887,8 @@ relocations = [
 source = "src/EnemyControllerFrame.cpp"
 object = "build/gptweb-enemy-controller/EnemyControllerFrame.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["PlayerInf::set_entity_flag5"]
-symbol = "?set_entity_flag5@PlayerInf@@QAEXI@Z"
+functions = ["PlayerInf::set_clock_accelerated"]
+symbol = "?set_clock_accelerated@PlayerInf@@QAEXI@Z"
 target_address = 0x004AB850
 size = 39
 relocations = [
@@ -78021,11 +78021,11 @@ relocations = [
   { offset = 0x53, type = "REL32", symbol = "?take@TrophyQueue@th20@@QAEHI@Z", target = 0x0052F740 },
   { offset = 0x60, type = "REL32", symbol = "?set_mode@TrophyInf@@QAEXH@Z", target = 0x0052F800 },
   { offset = 0x73, type = "DIR32", symbol = "$SG182180", target = 0x005757C4 },
-  { offset = 0x7F, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
+  { offset = 0x7F, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
   { offset = 0x99, type = "DIR32", symbol = "$SG182181", target = 0x005757C4 },
-  { offset = 0xA5, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
+  { offset = 0xA5, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
   { offset = 0xBF, type = "DIR32", symbol = "$SG182182", target = 0x005757C4 },
-  { offset = 0xCB, type = "REL32", symbol = "?spawn_flag4@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
+  { offset = 0xCB, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
   { offset = 0xE0, type = "DIR32", symbol = "?messages@trophy_text@th20@@3PAUTrophyMsgInf@12@A", target = 0x005C685C },
   { offset = 0xEA, type = "REL32", symbol = "?decode@trophy_text@th20@@YAPBDPBE@Z", target = 0x0052F060 },
   { offset = 0xFB, type = "REL32", symbol = "?resolve@SprtID@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044CED0 },
@@ -78244,9 +78244,9 @@ relocations = [
   { offset = 0x45, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
   { offset = 0x4A, type = "REL32", symbol = "?animation_frozen@GameInf@th20@@QBEHXZ", target = 0x00424060 },
   { offset = 0x5B, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x60, type = "REL32", symbol = "?flag_7_value@GameInf@th20@@QBEEXZ", target = 0x004AB270 },
+  { offset = 0x60, type = "REL32", symbol = "?stage_finish_requested@GameInf@th20@@QBEEXZ", target = 0x004AB270 },
   { offset = 0x74, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x79, type = "REL32", symbol = "?flag_19_set@GameInf@th20@@QBEIXZ", target = 0x004AB2E0 },
+  { offset = 0x79, type = "REL32", symbol = "?combat_frozen@GameInf@th20@@QBEIXZ", target = 0x004AB2E0 },
   { offset = 0x8C, type = "REL32", symbol = "?update@EnemyCtrlInf@@QAEHXZ", target = 0x004A5040 },
 ]
 
@@ -78437,8 +78437,8 @@ relocations = [
 source = "src/StoneGreenSecondPhase.cpp"
 object = "build/gptweb-green-stone/StoneGreenSecondPhase.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::SprtID::clear_flag_4b4_recursively"]
-symbol = "?clear_flag_4b4_recursively@SprtID@th20@@QAEXXZ"
+functions = ["th20::SprtID::resume_recursively"]
+symbol = "?resume_recursively@SprtID@th20@@QAEXXZ"
 target_address = 0x0044F130
 size = 50
 relocations = [
@@ -78509,8 +78509,8 @@ relocations = [
   { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
   { offset = 0x23, type = "REL32", symbol = "?at_most@Timer@th20@@QBE_NH@Z", target = 0x00423590 },
   { offset = 0x35, type = "REL32", symbol = "?retire@SprtID@th20@@QAEXXZ", target = 0x0044FCD0 },
-  { offset = 0x4F, type = "REL32", symbol = "?clear_flag_4b4_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F130 },
-  { offset = 0x5A, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x4F, type = "REL32", symbol = "?resume_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F130 },
+  { offset = 0x5A, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0x61, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x6E, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x78, type = "REL32", symbol = "?clamped_weapon_gauge_max@PlayerRecord@th20@@QAEHXZ", target = 0x0051B920 },
@@ -78524,7 +78524,7 @@ relocations = [
   { offset = 0x11F, type = "REL32", symbol = "?hit_controller@th20@@YAPAVHitCtrlInf@1@H@Z", target = 0x00478EC0 },
   { offset = 0x15D, type = "REL32", symbol = "?create_circle@HitCtrlInf@th20@@QAE?AUDamageHandle@2@ABUFVector@2@MMHH@Z", target = 0x004C1B80 },
   { offset = 0x165, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVHitInf@2@XZ", target = 0x004C0E10 },
-  { offset = 0x172, type = "REL32", symbol = "?set_bit6@HitInf@th20@@QAEXI@Z", target = 0x00506CF0 },
+  { offset = 0x172, type = "REL32", symbol = "?set_marks_enemy@HitInf@th20@@QAEXI@Z", target = 0x00506CF0 },
   { offset = 0x186, type = "REL32", symbol = "??FTimer@th20@@QAEXH@Z", target = 0x00429420 },
   { offset = 0x193, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
@@ -78619,8 +78619,8 @@ relocations = [
   { offset = 0x7, type = "DIR32", symbol = "___security_cookie", target = 0x005B25C0 },
   { offset = 0x23, type = "REL32", symbol = "?at_most@Timer@th20@@QBE_NH@Z", target = 0x00423590 },
   { offset = 0x35, type = "REL32", symbol = "?retire@SprtID@th20@@QAEXXZ", target = 0x0044FCD0 },
-  { offset = 0x4F, type = "REL32", symbol = "?clear_flag_4b4_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F130 },
-  { offset = 0x5A, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x4F, type = "REL32", symbol = "?resume_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F130 },
+  { offset = 0x5A, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0x61, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x6E, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x78, type = "REL32", symbol = "?clamped_weapon_gauge_max@PlayerRecord@th20@@QAEHXZ", target = 0x0051B920 },
@@ -78634,7 +78634,7 @@ relocations = [
   { offset = 0x124, type = "REL32", symbol = "?hit_controller@th20@@YAPAVHitCtrlInf@1@H@Z", target = 0x00478EC0 },
   { offset = 0x165, type = "REL32", symbol = "?create_circle@HitCtrlInf@th20@@QAE?AUDamageHandle@2@ABUFVector@2@MMHH@Z", target = 0x004C1B80 },
   { offset = 0x16D, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVHitInf@2@XZ", target = 0x004C0E10 },
-  { offset = 0x17A, type = "REL32", symbol = "?set_bit6@HitInf@th20@@QAEXI@Z", target = 0x00506CF0 },
+  { offset = 0x17A, type = "REL32", symbol = "?set_marks_enemy@HitInf@th20@@QAEXI@Z", target = 0x00506CF0 },
   { offset = 0x18E, type = "REL32", symbol = "??FTimer@th20@@QAEXH@Z", target = 0x00429420 },
   { offset = 0x19B, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
@@ -78821,8 +78821,8 @@ relocations = [
 source = "src/StoneGreenSecondBehavior.cpp"
 object = "build/gptweb-green-close/StoneGreenSecondBehavior.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::SprtID::set_flag_4b4_recursively"]
-symbol = "?set_flag_4b4_recursively@SprtID@th20@@QAEXXZ"
+functions = ["th20::SprtID::suspend_recursively"]
+symbol = "?suspend_recursively@SprtID@th20@@QAEXXZ"
 target_address = 0x0044F280
 size = 50
 relocations = [
@@ -79010,8 +79010,8 @@ symbol = "?cancel_phase@StoneGreenReimu2Inf@@UAEHXZ"
 target_address = 0x00531550
 size = 35
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?set_flag_4b4_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F280 },
-  { offset = 0x19, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0xE, type = "REL32", symbol = "?suspend_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F280 },
+  { offset = 0x19, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
 ]
 
 [units.green_second_passive_active]
@@ -79192,8 +79192,8 @@ relocations = [
   { offset = 0x80, type = "DIR32", symbol = "__real@40000000", target = 0x0056C8D0 },
   { offset = 0x96, type = "REL32", symbol = "?spawn@ItemInf@th20@@QAEPAUItem@2@HABUFVector@2@IMMHIH@Z", target = 0x004C3C90 },
   { offset = 0xA2, type = "REL32", symbol = "?retire@SprtID@th20@@QAEXXZ", target = 0x0044FCD0 },
-  { offset = 0xB6, type = "REL32", symbol = "?clear_flag_4b4_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F130 },
-  { offset = 0xC1, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0xB6, type = "REL32", symbol = "?resume_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F130 },
+  { offset = 0xC1, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0xC8, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0xD5, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0xDF, type = "REL32", symbol = "?clamped_weapon_gauge_max@PlayerRecord@th20@@QAEHXZ", target = 0x0051B920 },
@@ -79465,7 +79465,7 @@ symbol = "?cancel_phase@StoneBlueReimu2Inf@@UAEHXZ"
 target_address = 0x00530AC0
 size = 24
 relocations = [
-  { offset = 0xE, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0xE, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
 ]
 
 [units.player_option_blue_orbit_angle]
@@ -80093,7 +80093,7 @@ relocations = [
   { offset = 0x1E1, type = "DIR32", symbol = "?yellow_reimu_option_damage@th20@@3V?$array@UDamageHandle@th20@@$03@std@@A", target = 0x005C6974 },
   { offset = 0x1E6, type = "REL32", symbol = "??A?$array@UDamageHandle@th20@@$03@std@@QAEAAUDamageHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0x1ED, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVHitInf@2@XZ", target = 0x004C0E10 },
-  { offset = 0x1FA, type = "REL32", symbol = "?set_bit6@HitInf@th20@@QAEXI@Z", target = 0x00506CF0 },
+  { offset = 0x1FA, type = "REL32", symbol = "?set_marks_enemy@HitInf@th20@@QAEXI@Z", target = 0x00506CF0 },
   { offset = 0x204, type = "DIR32", symbol = "?yellow_reimu_option_animations@th20@@3V?$array@USprtID@th20@@$03@std@@A", target = 0x005C6960 },
   { offset = 0x209, type = "REL32", symbol = "??A?$array@USprtID@th20@@$03@std@@QAEAAUSprtID@th20@@I@Z", target = 0x00414580 },
   { offset = 0x218, type = "REL32", symbol = "?set_position_forward@SprtID@th20@@QAEXABUFVector@2@@Z", target = 0x004645E0 },
@@ -80156,7 +80156,7 @@ relocations = [
   { offset = 0x1E1, type = "DIR32", symbol = "?yellow_marisa_option_damage@th20@@3V?$array@UDamageHandle@th20@@$03@std@@A", target = 0x005C69E0 },
   { offset = 0x1E6, type = "REL32", symbol = "??A?$array@UDamageHandle@th20@@$03@std@@QAEAAUDamageHandle@th20@@I@Z", target = 0x00414580 },
   { offset = 0x1ED, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVHitInf@2@XZ", target = 0x004C0E10 },
-  { offset = 0x1FA, type = "REL32", symbol = "?set_bit6@HitInf@th20@@QAEXI@Z", target = 0x00506CF0 },
+  { offset = 0x1FA, type = "REL32", symbol = "?set_marks_enemy@HitInf@th20@@QAEXI@Z", target = 0x00506CF0 },
   { offset = 0x204, type = "DIR32", symbol = "?yellow_marisa_option_animations@th20@@3V?$array@USprtID@th20@@$03@std@@A", target = 0x005C69CC },
   { offset = 0x209, type = "REL32", symbol = "??A?$array@USprtID@th20@@$03@std@@QAEAAUSprtID@th20@@I@Z", target = 0x00414580 },
   { offset = 0x218, type = "REL32", symbol = "?set_position_forward@SprtID@th20@@QAEXABUFVector@2@@Z", target = 0x004645E0 },
@@ -80434,9 +80434,9 @@ size = 165
 relocations = [
   { offset = 0x19, type = "REL32", symbol = "?at_most@Timer@th20@@QBE_NH@Z", target = 0x00423590 },
   { offset = 0x2E, type = "DIR32", symbol = "?yellow_reimu_phase_animation@th20@@3USprtID@1@A", target = 0x005C6970 },
-  { offset = 0x33, type = "REL32", symbol = "?clear_flag_4b4_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F130 },
+  { offset = 0x33, type = "REL32", symbol = "?resume_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F130 },
   { offset = 0x38, type = "DIR32", symbol = "?yellow_reimu_phase_animation@th20@@3USprtID@1@A", target = 0x005C6970 },
-  { offset = 0x3D, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x3D, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0x44, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x51, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x5B, type = "REL32", symbol = "?clamped_weapon_gauge_max@PlayerRecord@th20@@QAEHXZ", target = 0x0051B920 },
@@ -80484,9 +80484,9 @@ target_address = 0x00535740
 size = 33
 relocations = [
   { offset = 0x8, type = "DIR32", symbol = "?yellow_reimu_phase_animation@th20@@3USprtID@1@A", target = 0x005C6970 },
-  { offset = 0xD, type = "REL32", symbol = "?set_flag_4b4_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F280 },
+  { offset = 0xD, type = "REL32", symbol = "?suspend_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F280 },
   { offset = 0x12, type = "DIR32", symbol = "?yellow_reimu_phase_animation@th20@@3USprtID@1@A", target = 0x005C6970 },
-  { offset = 0x17, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x17, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
 ]
 
 [units.yellow_first_initialize_passive]
@@ -80638,9 +80638,9 @@ size = 165
 relocations = [
   { offset = 0x19, type = "REL32", symbol = "?at_most@Timer@th20@@QBE_NH@Z", target = 0x00423590 },
   { offset = 0x2E, type = "DIR32", symbol = "?yellow_marisa_phase_animation@th20@@3USprtID@1@A", target = 0x005C69DC },
-  { offset = 0x33, type = "REL32", symbol = "?clear_flag_4b4_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F130 },
+  { offset = 0x33, type = "REL32", symbol = "?resume_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F130 },
   { offset = 0x38, type = "DIR32", symbol = "?yellow_marisa_phase_animation@th20@@3USprtID@1@A", target = 0x005C69DC },
-  { offset = 0x3D, type = "REL32", symbol = "?set_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
+  { offset = 0x3D, type = "REL32", symbol = "?enable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x0044FA30 },
   { offset = 0x44, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x51, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x5B, type = "REL32", symbol = "?clamped_weapon_gauge_max@PlayerRecord@th20@@QAEHXZ", target = 0x0051B920 },
@@ -80688,9 +80688,9 @@ target_address = 0x00538980
 size = 33
 relocations = [
   { offset = 0x8, type = "DIR32", symbol = "?yellow_marisa_phase_animation@th20@@3USprtID@1@A", target = 0x005C69DC },
-  { offset = 0xD, type = "REL32", symbol = "?set_flag_4b4_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F280 },
+  { offset = 0xD, type = "REL32", symbol = "?suspend_recursively@SprtID@th20@@QAEXXZ", target = 0x0044F280 },
   { offset = 0x12, type = "DIR32", symbol = "?yellow_marisa_phase_animation@th20@@3USprtID@1@A", target = 0x005C69DC },
-  { offset = 0x17, type = "REL32", symbol = "?clear_flag0_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
+  { offset = 0x17, type = "REL32", symbol = "?disable_drawing_recursively@SprtID@th20@@QAEXXZ", target = 0x00450120 },
 ]
 
 [units.yellow_reimu2_reset]
@@ -82141,9 +82141,9 @@ relocations = [
   { offset = 0x235, type = "REL32", symbol = "?clock_scale_value@PlayerInf@@QBEMXZ", target = 0x4aaa40 },
   { offset = 0x244, type = "DIR32", symbol = "__real@3f8147ae", target = 0x56e730 },
   { offset = 0x254, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayerInf@@XZ", target = 0x40ff90 },
-  { offset = 0x261, type = "REL32", symbol = "?set_entity_flag5@PlayerInf@@QAEXI@Z", target = 0x4ab850 },
+  { offset = 0x261, type = "REL32", symbol = "?set_clock_accelerated@PlayerInf@@QAEXI@Z", target = 0x4ab850 },
   { offset = 0x272, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayerInf@@XZ", target = 0x40ff90 },
-  { offset = 0x27f, type = "REL32", symbol = "?set_entity_flag5@PlayerInf@@QAEXI@Z", target = 0x4ab850 },
+  { offset = 0x27f, type = "REL32", symbol = "?set_clock_accelerated@PlayerInf@@QAEXI@Z", target = 0x4ab850 },
   { offset = 0x28e, type = "REL32", symbol = "?player@Context@th20@@QAEPAVPlayerInf@@XZ", target = 0x40ff90 },
   { offset = 0x29a, type = "DIR32", symbol = "__real@3f800000", target = 0x56c8cc },
   { offset = 0x2a7, type = "REL32", symbol = "?set_clock_scale@PlayerInf@@QAEXM@Z", target = 0x4ab590 },
@@ -83349,7 +83349,7 @@ symbol = "?enter_special_state@PlayerInf@@QAEXXZ"
 target_address = 0x004FFD20
 size = 41
 relocations = [
-  { offset = 0xe, type = "REL32", symbol = "?clear_flag0_recursively@SprtInf@th20@@QAEXXZ", target = 0x450160 },
+  { offset = 0xe, type = "REL32", symbol = "?disable_drawing_recursively@SprtInf@th20@@QAEXXZ", target = 0x450160 },
   { offset = 0x18, type = "REL32", symbol = "?set_state_value@PlayerInf@@QAEXH@Z", target = 0x412da0 },
   { offset = 0x20, type = "REL32", symbol = "?suspend_option_animations@PlayerInf@@QAEXXZ", target = 0x4bd0c0 },
 ]
@@ -84991,7 +84991,7 @@ relocations = [
   { offset = 0xA8D, type = "REL32", symbol = "?resolve@DamageHandle@th20@@QAEPAVHitInf@2@XZ", target = 0x004C0E10 },
   { offset = 0xAA0, type = "REL32", symbol = "?set_callback_index@HitInf@th20@@QAEXH@Z", target = 0x00506BA0 },
   { offset = 0xAAF, type = "REL32", symbol = "?set_shot_id@HitInf@th20@@QAEXH@Z", target = 0x00506D20 },
-  { offset = 0xAB9, type = "REL32", symbol = "?set_bit6@HitInf@th20@@QAEXI@Z", target = 0x00506CF0 },
+  { offset = 0xAB9, type = "REL32", symbol = "?set_marks_enemy@HitInf@th20@@QAEXI@Z", target = 0x00506CF0 },
   { offset = 0xAF7, type = "REL32", symbol = "?retire@ShotInf@th20@@QAEXXZ", target = 0x00506AF0 },
   { offset = 0xB12, type = "REL32", symbol = "?position_ref@Motion@th20@@QAEAAUFVector@2@XZ", target = 0x0040BDA0 },
   { offset = 0xB45, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },

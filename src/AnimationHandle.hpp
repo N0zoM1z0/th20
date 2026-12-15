@@ -58,10 +58,10 @@ struct SprtID {
     void set_packed_color(std::uint32_t color);
     void update_descendants_event4();
     // Resolve the handle and set or clear flag zero on its SprtInf subtree.
-    void set_flag0_recursively();
-    void clear_flag0_recursively();
-    void clear_flag_4b4_recursively();
-    void set_flag_4b4_recursively();
+    void enable_drawing_recursively();
+    void disable_drawing_recursively();
+    void resume_recursively();
+    void suspend_recursively();
     void rebind_animation(std::int32_t script);
     SprtID resolve_child_handle(int identifier, int ordinal);
     void bind_owner(void* owner);

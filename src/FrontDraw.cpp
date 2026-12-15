@@ -164,7 +164,7 @@ std::int32_t FrontInf::draw_secondary() {
     if (enemy_controller(0)!=nullptr && timer_seconds>=0 &&
         enemy_controller(0)->selected(0)!=nullptr && enemy_controller(0)->hud_disabled()==0 &&
         has_dialogue()==0 && current_pause->hud_hidden_value()==0 &&
-        current_game_controller->flag16_value()==0) {
+        current_game_controller->pause_blocked()==0) {
         FVector timer_position((timer_digits[0])->position_ref().x+16.0f,
                                (timer_digits[0])->position_ref().y-7.0f,0.0f);
         current_ascii->set_color(animation_draw_color(timer_digits[0]));

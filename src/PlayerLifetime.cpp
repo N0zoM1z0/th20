@@ -19,7 +19,7 @@ PlayerInf::~PlayerInf() {
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
     shots.reset_all();
-    if (session.flag0_value()) {
+    if (session.stage_restart_value()) {
         if (((entity_flags.bits >> 8) & 3) == 0) {
             current_animation_pool->retire_file_animations(view_index + 9, 0);
             current_animation_pool->retire_file_animations(view_index + 10, 0);

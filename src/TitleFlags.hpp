@@ -10,7 +10,7 @@ struct TitleFlags {
     std::uint32_t initial_menu : 1;
     std::uint32_t replay_read_cancelled : 1;
     std::uint32_t replay_read_finished : 1;
-    std::uint32_t retained : 28;
+    std::uint32_t unused_bits : 28;
 
     TitleFlags();
 };

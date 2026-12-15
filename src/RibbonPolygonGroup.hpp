@@ -38,7 +38,7 @@ static_assert(offsetof(RibbonGroupOptions, length_bits) == 0x24);
 class EffectLineSparkInf : public SprtFuncBaseInf {
 public:
     std::array<RibbonSegment, 3> segments;
-    union { std::uint32_t unread_length_bits; float control_b48_float; };
+    union { std::uint32_t unread_length_bits; float length_float; };
     Timer age;
     // Zeroed by the constructor.
     void* resource_token_b5c;

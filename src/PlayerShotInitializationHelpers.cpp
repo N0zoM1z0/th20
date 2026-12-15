@@ -37,7 +37,7 @@ void PlayerShotController::set_group_shot(std::int32_t index, ShotInf* shot) {
     group_shots[index] = shot;
 }
 bool PlayerShotController::reduced_shot_scale() {
-    return flags_1255c.shot_scale_view.reduced_scale != 0;
+    return shot_flags.shot_scale_view.reduced_scale != 0;
 }
 void HitInf::set_callback_index(std::int32_t value) { callback_index = value; }
 void HitInf::set_shot_id(std::int32_t value) { shot_id = value; }

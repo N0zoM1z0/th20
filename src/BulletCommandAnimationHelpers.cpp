@@ -4,15 +4,15 @@
 
 namespace th20 {
 
-void __fastcall set_animation_flag_byte_01_zero(SprtInf* animation) {
+void __fastcall set_animation_blend_normal(SprtInf* animation) {
     animation->base.flags.modes.blend_mode = 0;
 }
 
-void __fastcall set_animation_flag_byte_01_one(SprtInf* animation) {
+void __fastcall set_animation_blend_additive(SprtInf* animation) {
     animation->base.flags.modes.blend_mode = 1;
 }
 
-void __fastcall set_animation_flag_byte_01_two(SprtInf* animation) {
+void __fastcall set_animation_blend_mode_two(SprtInf* animation) {
     animation->base.flags.modes.blend_mode = 2;
 }
 

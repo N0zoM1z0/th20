@@ -106,9 +106,9 @@ std::int32_t TrophyInf::Calc() {
         if (queue.count_forward()) {
             const auto id = queue.take(0);
             set_mode(1);
-            panel = file->spawn_flag4("trophy", 0, nullptr);
-            title = file->spawn_flag4("trophy", 7, nullptr);
-            caption = file->spawn_flag4("trophy", 8, nullptr);
+            panel = file->spawn_secondary("trophy", 0, nullptr);
+            title = file->spawn_secondary("trophy", 7, nullptr);
+            caption = file->spawn_secondary("trophy", 8, nullptr);
             current_animation_pool->draw_centered_text(
                 title.resolve(), 0x80c0c0, 0, 2, 0, 0, [] {}, "『%s』",
                 trophy_text::decode(trophy_text::messages[id].title));

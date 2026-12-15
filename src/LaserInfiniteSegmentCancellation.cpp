@@ -47,7 +47,7 @@ split_remaining:
             child.type = parameters.type;
             child.color = parameters.color;
             child.length_limit = parameters.length_limit - static_cast<float>(start) * constants::sixteen;
-            child.flags_alias_34.bit_0 = (parameters.flags >> 1) & 1u;
+            child.flag_fields.bullet_spawned = (parameters.flags >> 1) & 1u;
             child.radial_offset = 0.0f;
             child.initial_sound = -1;
             child.motion_sound = -1;

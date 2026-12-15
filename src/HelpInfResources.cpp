@@ -50,7 +50,7 @@ void HelpInf::page_transition(std::int32_t index,std::int16_t event) {
 }
 void HelpInf::spawn_entry(std::int32_t index,const FVector& position) {
     auto* anm = file;
-    animations[index] = anm->spawn_flag4("help",index,position,nullptr);
+    animations[index] = anm->spawn_secondary("help",index,position,nullptr);
 }
 void HelpInf::set_image_x(float value) { image_x = value; }
 std::int32_t HelpInf::finished() { return finished_flag; }

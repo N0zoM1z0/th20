@@ -7,16 +7,16 @@ namespace th20 {
 extern InputInf* process_input_inf;
 extern InputButtonState* process_input_views[4];
 std::int32_t PlayerShotController::update() {
-    if (current_game_controller->flag_19_set()) return 0;
+    if (current_game_controller->combat_frozen()) return 0;
     const std::int32_t input_view=process_input_inf->for_view(player_index);
     if (((input_view<0 || process_input_views[input_view]==nullptr) ?
         0 : process_input_views[input_view]->replay_current_bits(1))!=0)
-        flags_1255c.bits|=2;
+        shot_flags.bits|=2;
     if (context->player()->state_value()==1) {
         if (shot_frame()<0) {
             if (((input_view<0 || process_input_views[input_view]==nullptr) ?
                 0 : process_input_views[input_view]->replay_current_bits(1))!=0 &&
-                ((flags_1255c.bits>>2)&1)==0) {
+                ((shot_flags.bits>>2)&1)==0) {
                 if (timer_12410.less_than(0)) timer_12410=0;
                 set_shot_frame(0);
                 goto advance_primary;
@@ -30,7 +30,7 @@ advance_primary:
             if (timer_12400.at_least(14)) {
                 if (((input_view<0 || process_input_views[input_view]==nullptr) ?
                     0 : process_input_views[input_view]->replay_current_bits(1))!=0 &&
-                    ((flags_1255c.bits>>2)&1)==0)
+                    ((shot_flags.bits>>2)&1)==0)
                     timer_12400-=14;
                 else
                     timer_12400=-1;
@@ -42,7 +42,7 @@ advance_primary:
             if (timer_12410.at_least(119)) {
                 if (((input_view<0 || process_input_views[input_view]==nullptr) ?
                     0 : process_input_views[input_view]->replay_current_bits(1))!=0 &&
-                    ((flags_1255c.bits>>2)&1)==0)
+                    ((shot_flags.bits>>2)&1)==0)
                     timer_12410-=119;
                 else
                     timer_12410=-1;

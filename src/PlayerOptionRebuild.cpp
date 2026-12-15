@@ -20,7 +20,7 @@ using namespace th20;
 void PlayerInf::rebuild_option_animations(std::int32_t requested_count) {
     PlayerOption* option;
     current_animation_pool->select_view(view_index);
-    shots.set_flag0(1);
+    shots.set_options_rebuilt(1);
     std::uint32_t i;
 
     if (requested_count < 0) {
@@ -39,7 +39,7 @@ void PlayerInf::rebuild_option_animations(std::int32_t requested_count) {
                 const std::int32_t* script_table = shot_data->full_power_option_scripts;
                 const std::int32_t displacement = weapon_stone_info(0)->option_script_variant() * 4;
                 const std::int32_t script = *reinterpret_cast<const std::int32_t*>(reinterpret_cast<const std::uint8_t*>(script_table)+displacement);
-                option->full_power_animation = file->spawn_flag2(nullptr,script,-1,nullptr);
+                option->full_power_animation = file->spawn_front(nullptr,script,-1,nullptr);
             }
             option->full_power_animation.resolve()->entity_position_ref().y = -999.0f;
         }

@@ -17,7 +17,7 @@ static_assert(sizeof(LaserParameterFlags) == 4);
 
 // Type-0 flag fields used by the Infinite-to-Line segment transfer.
 struct LaserType0FlagFields {
-    std::uint32_t bit_0 : 1;
+    std::uint32_t bullet_spawned : 1;
     std::uint32_t remaining_bits : 31;
 };
 static_assert(sizeof(LaserType0FlagFields) == 4);
@@ -30,7 +30,7 @@ struct LaserType0Parameters {
     std::uint32_t type, color;
     float radial_offset;
     std::uint32_t command_index;
-    union { LaserType0FlagFields flags_alias_34; std::uint32_t flags; };
+    union { LaserType0FlagFields flag_fields; std::uint32_t flags; };
     std::pmr::vector<BulletCommand> commands;
     std::int32_t initial_sound, motion_sound, view_index;
     LaserType0Parameters() noexcept;
@@ -44,7 +44,7 @@ struct LaserType1Parameters {
     std::uint32_t handle;
     float radial_offset;
     std::uint32_t command_index, type, color;
-    union { std::uint32_t flags; LaserParameterFlags flags_alias_5c; };
+    union { std::uint32_t flags; LaserParameterFlags flag_word; };
     std::pmr::vector<BulletCommand> commands;
     std::int32_t view_index;
     LaserType1Parameters() noexcept;
@@ -80,9 +80,9 @@ struct LaserType3Parameters {
     std::uint32_t delay;
     union {
         std::uint32_t flags;
-        LaserParameterFlags flags_alias_38;
+        LaserParameterFlags flag_word;
         struct {
-            std::uint32_t bit_0 : 1;
+            std::uint32_t parameter_flag : 1;
             std::uint32_t remaining_bits : 31;
         } flag_fields;
     };
@@ -247,14 +247,14 @@ public:
         std::uint32_t flags;
         struct {
             std::uint32_t reserved_0 : 4;
-            std::uint32_t bit_4 : 1;
+            std::uint32_t path_frozen : 1;
             std::uint32_t reserved_5 : 27;
         } flag_fields;
         struct {
             std::uint32_t updated : 1;
             std::uint32_t retirement_phase : 2;
             std::uint32_t collision_only : 1;
-            std::uint32_t remaining : 28;
+            std::uint32_t upper : 28;
         } frame_flags;
     };
     std::int32_t state;

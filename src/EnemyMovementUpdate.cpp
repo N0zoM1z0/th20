@@ -49,7 +49,7 @@ int EnemyState::update_movements() {
                 position = previous->position_ref();
                 animations[0].handle.retire();
             }
-            animations[0].handle = file->spawn_flag8(nullptr, base_animation_script + transition, position,
+            animations[0].handle = file->spawn_entity_positioned(nullptr, base_animation_script + transition, position,
                                                 0.0f, animation_layer + 7, 0);
             horizontal_direction = direction;
         }

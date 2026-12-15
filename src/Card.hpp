@@ -38,7 +38,7 @@ public:
     void encode_time(std::int32_t seconds, std::int32_t hundredths);
     std::int32_t invalid_encoded_time();
     bool active();
-    std::uint32_t flag_3_value();
+    std::uint32_t bonus_frozen();
     bool reduces_enemy_damage();
     void request_phase_timeout();
     std::int32_t last_frames_value();

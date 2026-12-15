@@ -2,13 +2,13 @@
 
 namespace th20 {
 
-void HitInf::enable_flag4() {
+void HitInf::enable_bomb_damage() {
     flags.bits |= 0x10u;
 }
 
-DamageHandle DamageHandle::enable_damage_flag4() {
+DamageHandle DamageHandle::enable_bomb_damage() {
     if (resolve())
-        resolve()->enable_flag4();
+        resolve()->enable_bomb_damage();
     return *this;
 }
 

@@ -40,7 +40,7 @@ struct ConfigurationFlags {
     std::uint32_t disable_text_detection : 1;
     std::uint32_t show_startup_dialog : 1;
     std::uint32_t hold_shot_to_focus : 1;
-    std::uint32_t retained : 23;
+    std::uint32_t unused_bits : 23;
     ConfigurationFlags();
 };
 
@@ -49,7 +49,7 @@ static_assert(sizeof(ConfigurationFlags) == 4);
 // Two words, read through an array index by InputInf::initialize_devices.
 struct ConfigurationCounterPair { std::uint32_t values[2]; };
 static_assert(sizeof(ConfigurationCounterPair) == 8);
-struct ConfigurationByteFlag { std::uint8_t bit0:1, retained:7; };
+struct ConfigurationByteFlag { std::uint8_t enabled:1, unused_bits:7; };
 struct Configuration {
     std::uint32_t version, size;
     InputBindings bindings[2];

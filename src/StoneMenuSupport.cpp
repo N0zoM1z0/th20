@@ -19,7 +19,7 @@ void SprtID::set_packed_color(std::uint32_t color) {
     SprtInf* animation = resolve();
     if (animation) animation->set_packed_color(color);
 }
-SprtID SprtGroupInf::spawn_flag4(const char* expected_stem, std::int32_t script,
+SprtID SprtGroupInf::spawn_secondary(const char* expected_stem, std::int32_t script,
                                           const FVector& position, SprtInf** output) {
     return spawn(expected_stem, script, &position, 0.0f, -1, 4, output);
 }

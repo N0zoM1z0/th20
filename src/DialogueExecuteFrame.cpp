@@ -65,13 +65,13 @@ std::int32_t MsgInf::execute_frame() {
     }
     if (skip_cooldown <= 0) {
         if (DIALOGUE_INPUT(replay_pressed_bits, 0, 0x200) || DIALOGUE_INPUT(replay_pressed_bits, 0, 1)) {
-            flags.flag_6 = 1;
+            flags.skip_requested = 1;
         }
     } else {
         --skip_cooldown;
-        flags.flag_6 = 0;
+        flags.skip_requested = 0;
     }
-    if (flags.flag_0 && flags.flag_6 &&
+    if (flags.skip_allowed && flags.skip_requested &&
         (DIALOGUE_INPUT(replay_held_frame_count, 0, 9) >= 20 || DIALOGUE_INPUT(replay_held_frame_count, 0, 0) >= 20)) {
         script_time = *reinterpret_cast<const std::uint16_t*>(script);
     }
@@ -80,7 +80,7 @@ std::int32_t MsgInf::execute_frame() {
         case 0:
             return -1;
         case 26:
-            flags.flag_1 = 1;
+            flags.alternate_font = 1;
             break;
         case 15:
             {
@@ -117,8 +117,8 @@ std::int32_t MsgInf::execute_frame() {
                 } else {
                     const float width = static_cast<float>((line.size() * 8 / 16) * 16 - 24) * constants::two;
                     text_width = width > text_width ? width : text_width;
-                    rebuild_box(text_position.x, text_position.y, text_width, flags.bits_2_5 * 3 + speaker);
-                    size_box(text_width, speaker + flags.bits_2_5 * 2);
+                    rebuild_box(text_position.x, text_position.y, text_width, flags.box_style * 3 + speaker);
+                    size_box(text_width, speaker + flags.box_style * 2);
                     DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(
                         WriteTextCopy<&MsgInf::first_line, false>(this, line, first_line.resolve())));
                     switch (speaker) {
@@ -148,8 +148,8 @@ std::int32_t MsgInf::execute_frame() {
                 } else {
                     const float width = static_cast<float>((line.size() * 8 / 16) * 16 - 24) * constants::two;
                     text_width = width > text_width ? width : text_width;
-                    rebuild_box(text_position.x, text_position.y, text_width, (speaker + flags.bits_2_5 * 3) + 24);
-                    size_box(text_width, speaker + flags.bits_2_5 * 2 + 8);
+                    rebuild_box(text_position.x, text_position.y, text_width, (speaker + flags.box_style * 3) + 24);
+                    size_box(text_width, speaker + flags.box_style * 2 + 8);
                     DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(
                         WriteTextCopy<&MsgInf::second_line, true>(this, line, second_line.resolve())));
                     switch (speaker) {
@@ -273,7 +273,7 @@ std::int32_t MsgInf::execute_frame() {
             second_ruby.resolve()->position_offset_ref().y = 0.0f;
             line_index = 0;
             continue_box = 0;
-            flags.flag_1 = 0;
+            flags.alternate_font = 0;
             break;
         case 8:
             for (int i = 0; i < 4; ++i) {
@@ -292,7 +292,7 @@ std::int32_t MsgInf::execute_frame() {
             second_ruby.resolve()->position_offset_ref().y = 0.0f;
             line_index = 0;
             continue_box = 0;
-            flags.flag_1 = 0;
+            flags.alternate_font = 0;
             break;
         case 32:
             cancel_animation_handle_mode3(unspawned_speaker_handle);
@@ -303,7 +303,7 @@ std::int32_t MsgInf::execute_frame() {
             second_ruby.resolve()->position_offset_ref().y = 0.0f;
             line_index = 0;
             continue_box = 0;
-            flags.flag_1 = 0;
+            flags.alternate_font = 0;
             break;
         case 9:
             for (int i = 0; i < 4; ++i) {
@@ -318,10 +318,10 @@ std::int32_t MsgInf::execute_frame() {
             second_ruby.resolve()->position_offset_ref().y = 0.0f;
             line_index = 0;
             continue_box = 0;
-            flags.flag_1 = 0;
+            flags.alternate_font = 0;
             break;
         case 10:
-            flags.flag_0 = DIALOGUE_ARGUMENT(std::int8_t, 0);
+            flags.skip_allowed = DIALOGUE_ARGUMENT(std::int8_t, 0);
             break;
         case 13:
             {
@@ -349,7 +349,7 @@ std::int32_t MsgInf::execute_frame() {
                 continue_box = 0;
                 break;
             }
-            if (flags.flag_0 && flags.flag_6 &&
+            if (flags.skip_allowed && flags.skip_requested &&
                 (DIALOGUE_INPUT(replay_held_frame_count, 0, 9) >= 20 || DIALOGUE_INPUT(replay_held_frame_count, 0, 0) >= 20)) {
                 wait = 0;
                 line_index = 0;
@@ -388,7 +388,7 @@ std::int32_t MsgInf::execute_frame() {
             }
             break;
         case 29:
-            flags.bits_2_5 = DIALOGUE_ARGUMENT(std::int32_t, 0);
+            flags.box_style = DIALOGUE_ARGUMENT(std::int32_t, 0);
             break;
         case 35:
             current_front->spawn_dialogue_marker();

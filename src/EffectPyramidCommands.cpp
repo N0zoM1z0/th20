@@ -55,12 +55,12 @@ std::int32_t EffectPyramidInf::initialize(const EffectParameters& parameters, st
     }
     int component = 0;
     for (auto& marker : markers) {
-        marker = stone_menu_info()->animation_file()->spawn_flag4(stone_stem, 1, FVector(0.0f, 0.0f, 0.0f), nullptr);
+        marker = stone_menu_info()->animation_file()->spawn_secondary(stone_stem, 1, FVector(0.0f, 0.0f, 0.0f), nullptr);
         marker.update_descendants_event(player_record(0)->starting_configuration(component) + 7);
         ++component;
     }
-    center_marker = stone_menu_info()->animation_file()->spawn_flag4(stone_stem, 15, FVector(0.0f, 0.0f, 0.0f), nullptr);
-    driver = stone_menu_info()->animation_file()->spawn_flag4(stone_stem, 0, FVector(0.0f, 0.0f, 0.0f), nullptr);
+    center_marker = stone_menu_info()->animation_file()->spawn_secondary(stone_stem, 15, FVector(0.0f, 0.0f, 0.0f), nullptr);
+    driver = stone_menu_info()->animation_file()->spawn_secondary(stone_stem, 0, FVector(0.0f, 0.0f, 0.0f), nullptr);
     age = 0;
     fade_timer = -1;
     highlighted = 0;
@@ -152,10 +152,10 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         draw_center = 1;
         center_marker.retire();
         driver.retire();
-        driver = stone_menu_info()->animation_file()->spawn_flag4(stone_stem, 4, FVector(0.0f, 0.0f, 0.0f), nullptr);
+        driver = stone_menu_info()->animation_file()->spawn_secondary(stone_stem, 4, FVector(0.0f, 0.0f, 0.0f), nullptr);
         for (auto& marker : markers) {
             marker.retire();
-            marker = stone_menu_info()->animation_file()->spawn_flag4(stone_stem, 5, FVector(0.0f, 0.0f, 0.0f), nullptr);
+            marker = stone_menu_info()->animation_file()->spawn_secondary(stone_stem, 5, FVector(0.0f, 0.0f, 0.0f), nullptr);
         }
         for (int component : ProgressComponents::all) {
             if (!player_record(0)->component_state(component)) {

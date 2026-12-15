@@ -13,7 +13,7 @@ int GameInf::update_suppressed() const {
 }
 int GameInf::animation_frozen() const {return (game_flags.bits>>1)&1u;}
 std::int32_t GameInf::restart() const {return restart_mode;}
-void GameInf::clear_flag_6() {game_flags.bits&=~0x40u;}
+void GameInf::clear_stage_clearing() {game_flags.bits&=~0x40u;}
 void GameInf::set_chapter(std::uint32_t value) {
     session.table.set_chapter(static_cast<std::int32_t>(value));
     chapter = value;

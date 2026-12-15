@@ -23,7 +23,7 @@ int EnemyState::spawn_animation() {
         const std::int32_t layer =
             static_cast<std::int32_t>(static_cast<std::uint32_t>(animation_layer) + 7u);
         const std::int32_t spawn_script = integer_argument(1);
-        animations[index].handle = file->spawn_flag2(nullptr, spawn_script, layer, nullptr);
+        animations[index].handle = file->spawn_front(nullptr, spawn_script, layer, nullptr);
 
         if (index == 0) {
             main_animation_script = integer_argument(1);
@@ -37,7 +37,7 @@ int EnemyState::spawn_animation() {
         }
 
         if ((flags.script_word >> 5) & 1u)
-            animations[index].handle.clear_flag0_recursively();
+            animations[index].handle.disable_drawing_recursively();
     }
     return 0;
 }

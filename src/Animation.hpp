@@ -212,8 +212,8 @@ public:
     void* allocate_geometry(std::int32_t bytes);
     AnmVariables& variables();
     SprtInf* find_child(std::int32_t identifier, std::int32_t ordinal);
-    void clear_flag0_recursively();
-    void set_flag0_recursively();
+    void disable_drawing_recursively();
+    void enable_drawing_recursively();
     void resume_recursively();
     void suspend_recursively();
     void copy_base(const SprtInf* source);

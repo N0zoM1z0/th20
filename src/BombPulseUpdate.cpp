@@ -24,7 +24,7 @@ std::int32_t BombMarisaAInf::update() {
             cancel_animation_handle(bomb_animation);
             Player* target = player(0);
             target->set_movement_scale(constants::one);
-            player(0)->clear_entity_flag2();
+            player(0)->clear_bomb_used();
         }
         animation->set_rotation(static_cast<float>(spawn_heading));
         if (0.0f > player(0)->frame_velocity_ref().x)
@@ -42,19 +42,19 @@ std::int32_t BombMarisaAInf::update() {
             DamageHandle damage;
             damage = hit_controller(0)->create_rectangle(center, 512.0f,
                 32.0f, static_cast<float>(spawn_heading), 0, 50);
-            damage.enable_damage_flag4();
+            damage.enable_bomb_damage();
 
             polar(center, static_cast<float>(spawn_heading), 240.0f);
             center += spawn_position;
             damage = hit_controller(0)->create_rectangle(center, 512.0f,
                 128.0f, static_cast<float>(spawn_heading), 0, 15);
-            damage.enable_damage_flag4();
+            damage.enable_bomb_damage();
 
             polar(center, static_cast<float>(spawn_heading), 304.0f);
             center += spawn_position;
             damage = hit_controller(0)->create_rectangle(center, 512.0f,
                 256.0f, static_cast<float>(spawn_heading), 0, 15);
-            damage.enable_damage_flag4();
+            damage.enable_bomb_damage();
         }
     }
 
