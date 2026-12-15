@@ -4,7 +4,6 @@
 #include "DiagnosticObjectFactories.hpp"
 #include "Session.hpp"
 #include "AnimationFile.hpp"
-#include "SprtCtrlInf.hpp"
 #include "FunctionChainController.hpp"
 #include "Graphics.hpp"
 #include "Player.hpp"

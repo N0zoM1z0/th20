@@ -4,12 +4,6 @@
 #include "Animation.hpp"
 #include "AnimationHandle.hpp"
 namespace th20 {
-struct NativeAnimationHandleLookupView : SprtInf {
-    SprtID find_child_handle_44c830(int identifier, int ordinal);
-};
-struct NativeAnimationHandleForwardView : SprtID {
-    SprtID find_child_handle_44c7b0(int identifier, int ordinal);
-};
-static_assert(sizeof(NativeAnimationHandleLookupView)==sizeof(SprtInf));
-static_assert(sizeof(NativeAnimationHandleForwardView)==sizeof(SprtID));
+static_assert(sizeof(SprtInf)==sizeof(SprtInf));
+static_assert(sizeof(SprtID)==sizeof(SprtID));
 }

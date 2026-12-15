@@ -6,7 +6,7 @@
 #include "HitCtrlInf.hpp"
 #include "HudGauge.hpp"
 #include "MotionMath.hpp"
-#include "NativeAnimationHandleRefreshView.hpp"
+#include "SprtID.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
 #include "SoundInf.hpp"
@@ -26,7 +26,7 @@ int EnemyState::update_damage() {
         if (context->bomb_controller()->active() && !((flags.word_04 >> 13) & 1u)) {
             if (field_54 >= 0) {
                 field_28 = field_54;
-                reinterpret_cast<NativeAnimationHandleRefreshView&>(animations[0].handle)
+                animations[0].handle
                     .rebind_animation_44bcd0(field_28);
             }
             flags.word_04 |= 0x2000u;
@@ -34,7 +34,7 @@ int EnemyState::update_damage() {
         } else if (!context->bomb_controller()->active() && ((flags.word_04 >> 13) & 1u)) {
             if (field_54 >= 0) {
                 field_28 = field_58;
-                reinterpret_cast<NativeAnimationHandleRefreshView&>(animations[0].handle)
+                animations[0].handle
                     .rebind_animation_44bcd0(field_28);
             }
             flags.word_04 &= ~0x2000u;
@@ -43,7 +43,7 @@ int EnemyState::update_damage() {
     } else if (!context->bomb_controller()->active() && ((flags.word_04 >> 13) & 1u)) {
         if (field_54 >= 0) {
             field_28 = field_58;
-            reinterpret_cast<NativeAnimationHandleRefreshView&>(animations[0].handle)
+            animations[0].handle
                 .rebind_animation_44bcd0(field_28);
         }
         flags.word_04 &= ~0x2000u;

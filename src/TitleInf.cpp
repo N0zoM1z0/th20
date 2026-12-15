@@ -2372,7 +2372,7 @@ std::int32_t TitleInf::handle_alive(std::int32_t slot) {
 }
 
 SprtID TitleInf::find_child(std::int32_t slot, std::int32_t identifier) {
-    return static_cast<NativeAnimationHandleForwardView&>(handles[slot])
+    return handles[slot]
         .find_child_handle_44c7b0(identifier, 0);
 }
 

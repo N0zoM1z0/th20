@@ -24,7 +24,7 @@ void GREEN_SECOND_OWNER::start_phase() {
     center = player(0)->position_ref();
     { radius_curve.begin(20, 4, 16.0f, 96.0f); }
     {
-        reinterpret_cast<NativeBombEffectHandleView*>(&phase_animation)->bind_owner_450850(this);
+        (&phase_animation)->bind_owner_450850(this);
         phase_animation.set_entry_callback_forward_44f100([](SprtInf* animation) {
             auto* owner = static_cast<GREEN_SECOND_OWNER*>(animation->user_data);
             owner->radius = owner->radius_curve.sample();

@@ -12,7 +12,7 @@
 #include <string>
 #include <cstdint>
 namespace th20 {
-std::int32_t NativeAnimationFileLoadView::load_resource_44a700(const char* requested) {
+std::int32_t SprtGroupInf::load_resource_44a700(const char* requested) {
     char file_path[260];
     sprintf_s(file_path,"%s",requested);
     std::uint8_t* raw=read_game_resource(file_path,nullptr,0);

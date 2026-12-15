@@ -4,7 +4,7 @@
 #include "SprtCtrlInf.hpp"
 #include "DiagnosticAllocator.hpp"
 namespace th20 {
-void NativeAnimationGeometryReleaseView::release_geometry_44c5f0() {
+void SprtInf::release_geometry_44c5f0() {
     if (geometry != nullptr) {
         if (geometry != nullptr) {
             process_allocator->release_bytes(geometry);

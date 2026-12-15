@@ -8,9 +8,6 @@
 namespace th20 {
 class SprtInf;
 std::int32_t __cdecl bomb_pulse_animation_callback_478380(SprtInf* animation);
-struct NativeBombEffectHandleView : SprtID {
-    void bind_owner_450850(void* owner);
-};
 struct NativeBombPlayerView {
     void set_invulnerability_479060(std::int32_t frames);
     void mark_bomb_used_4790a0();

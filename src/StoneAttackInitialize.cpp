@@ -43,7 +43,7 @@ void StoneEnemyInf::Start(EnemyID origin, std::int32_t color) {
         effect.color = colors[color];
         particle_effect_info_for_session_437520(0)->spawn_effect(11, effect, nullptr);
     }
-    reinterpret_cast<NativeBombEffectHandleView*>(&handle_18)->bind_owner_450850(this);
+    (&handle_18)->bind_owner_450850(this);
     handle_18.set_entry_callback_forward_44f100([](SprtInf* animation) {
         animation->set_position(static_cast<StoneEnemyRecord*>(animation->user_data)->enemy_handle_ref().position());
         return 0;

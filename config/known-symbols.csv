@@ -896,8 +896,8 @@ address,name,module,confidence,evidence
 0x00449B20,th20::animation_list_update_secondary_449b20,AnimationPool,high,CORE/RECON-1110; docs/ANIMATION_RENDERER_LIST_508_511_STRICT_EXACT.md; whole relocated original class-key ABI and two-pass source
 0x004107A0,th20::game_file_exists_4107a0,GameFileIo,high,CORE/RECON-1114; docs/GAME_FILE_EXISTS157_NATIVE_FRONTIER.md; native original source signature inferred char const* from push-format=0 and address of incoming parameter slot
 0x00445A40,th20::SprtCtrlInf::reset_staging_buffers_445a40,Animation,high,CORE/RECON-1115; docs/ANIMATION_POOL_STAGING_RESET111_STRICT_EXACT.md
-0x0044C650,th20::NativeAnimationReadView::color_alpha_44c650,Animation,high,CORE/RECON-1116; docs/ANIMATION_FIELD_READ_LEAVES_21_19_STRICT_EXACT.md
-0x0044CB00,th20::NativeAnimationReadView::vector_484_44cb00,Animation,high,CORE/RECON-1116; docs/ANIMATION_FIELD_READ_LEAVES_21_19_STRICT_EXACT.md
+0x0044C650,th20::SprtInf::color_alpha_44c650,Animation,high,CORE/RECON-1116; docs/ANIMATION_FIELD_READ_LEAVES_21_19_STRICT_EXACT.md
+0x0044CB00,th20::SprtInf::vector_484_44cb00,Animation,high,CORE/RECON-1116; docs/ANIMATION_FIELD_READ_LEAVES_21_19_STRICT_EXACT.md
 0x004888A0,th20::NativeCardBit8GetterView::flag8_value_4888a0,CardSpell,high,CORE/RECON-1117; docs/CARD_FLAG8_GETTER23_STRICT_EXACT.md
 0x00486F60,th20::NativeCardTickView::update_486f60,CardSpell,high,CORE/RECON-1118; docs/CARD_TICK_BOSS875_AND_UI32_STRICT_EXACT.md
 0x00487B90,th20::NativeCardTickUiView::clear_ui_flag0_487b90,CardSpell,high,CORE/RECON-1118; docs/CARD_TICK_BOSS875_AND_UI32_STRICT_EXACT.md
@@ -942,12 +942,12 @@ address,name,module,confidence,evidence
 0x0041DBA0,th20::SprtCtrlInf::restart_state_41dba0,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
 0x0041DBC0,th20::SprtCtrlInf::restart_state_41dbc0,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
 0x00438C60,th20::NativeAnimationFadeConfig86::interpolate_channel_438c60,Animation,high,CORE/RECON-1148; docs/ANIMATION_FADE_CONFIG86_STRICT_EXACT.md
-0x00438DB0,th20::NativeAnimationVector2ConfigView::interpolate_secondary_scale_438db0,Animation,high,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md
-0x00438DF0,th20::NativeAnimationVector2ConfigView::interpolate_primary_scale_438df0,Animation,high,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md
-0x00438E30,th20::NativeAnimationVector2ConfigView::interpolate_uv_scale_438e30,Animation,high,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md
-0x00438BD0,th20::NativeAnimationColorConfigView::interpolate_secondary_alpha_438bd0,Animation,high,CORE/RECON-1150; docs/ANIMATION_COLOR_CONFIG274_STRICT_EXACT.md
-0x00438CC0,th20::NativeAnimationColorConfigView::interpolate_rgb_438cc0,Animation,high,CORE/RECON-1150; docs/ANIMATION_COLOR_CONFIG274_STRICT_EXACT.md
-0x00438D50,th20::NativeAnimationColorConfigView::interpolate_primary_rgb_438d50,Animation,high,CORE/RECON-1151; docs/ANIMATION_PRIMARY_RGB96_STRICT_EXACT.md
+0x00438DB0,th20::SprtInf::interpolate_secondary_scale_438db0,Animation,high,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md
+0x00438DF0,th20::SprtInf::interpolate_primary_scale_438df0,Animation,high,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md
+0x00438E30,th20::SprtInf::interpolate_uv_scale_438e30,Animation,high,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md
+0x00438BD0,th20::SprtInf::interpolate_secondary_alpha_438bd0,Animation,high,CORE/RECON-1150; docs/ANIMATION_COLOR_CONFIG274_STRICT_EXACT.md
+0x00438CC0,th20::SprtInf::interpolate_rgb_438cc0,Animation,high,CORE/RECON-1150; docs/ANIMATION_COLOR_CONFIG274_STRICT_EXACT.md
+0x00438D50,th20::SprtInf::interpolate_primary_rgb_438d50,Animation,high,CORE/RECON-1151; docs/ANIMATION_PRIMARY_RGB96_STRICT_EXACT.md
 0x00438E90,th20::Interpolation<Vector2>::set_duration,Interpolation,medium,"CORE/RECON-1152; docs/ANIMATION_VECTOR2_INTERPOLATION_NATIVE_SOURCE_FRONTIER.md; exact source instance, original authorship/compiler origin pending"
 0x00439510,th20::Interpolation<Vector2>::set_mode,Interpolation,medium,"CORE/RECON-1152; docs/ANIMATION_VECTOR2_INTERPOLATION_NATIVE_SOURCE_FRONTIER.md; exact source instance, original authorship/compiler origin pending"
 0x00439420,th20::Interpolation<Vector2>::set_start,Interpolation,medium,"CORE/RECON-1152; docs/ANIMATION_VECTOR2_INTERPOLATION_NATIVE_SOURCE_FRONTIER.md; exact source instance, original authorship/compiler origin pending"
@@ -969,14 +969,14 @@ address,name,module,confidence,evidence
 0x0042B5D0,th20::SprtInf::update,Animation,high,"CORE/RECON-1161; docs/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; complete natural C++ VM dispatcher; pinned MSVC strict replay exact for 39,470/39,470 function bytes, 40,752/40,752 complete contribution bytes and all 721 relocations."
 0x004887D0,th20::NativeCardCaptureTimeoutView::elapsed_4887d0,Card,high,CORE/RECON-1120; docs/CARD_CAPTURE_TIMEOUT35_STRICT_EXACT.md
 0x00487BB0,th20::NativeCardCaptureRefreshView::refresh_487bb0,Card,high,CORE/RECON-1121; docs/CARD_CAPTURE_REFRESH123_STRICT_EXACT.md
-0x00450850,th20::NativeBombEffectHandleView::bind_owner_450850,AnimationHandle,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
+0x00450850,th20::SprtID::bind_owner_450850,AnimationHandle,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
 0x00479060,th20::NativeBombPlayerView::set_invulnerability_479060,Player,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
 0x004790A0,th20::NativeBombPlayerView::mark_bomb_used_4790a0,Player,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
 0x00477F40,th20::NativeBombEnemyCounterView::advance_477f40,Enemy,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
 0x00478C00,th20::BombMarisaAInf::start,Bomb,high,"GPTWEB/MARISA-BOMB-START; original second virtual slot, two scoped Animation resource callbacks and unique native pl01 literal; complete locked compiler replay"
 0x00478380,th20::bomb_pulse_animation_callback_478380,BombAnimation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00478610,th20::NativeBombPulseAnimationDelegate::update_478610,BombAnimation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
-0x00450320,th20::NativeAnimationPositionRelayView::set_position_forward_450320,Animation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
+0x00450320,th20::SprtInf::set_position_forward_450320,Animation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x004502F0,th20::SprtCtrlInf::set_animation_position_4502f0,AnimationPool,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00423BF0,ScreenInf::initialize_423bf0,Screen,high,CORE/RECON-1124; docs/SCREEN_INITIALIZE_BOSS637_STRICT_EXACT.md
 0x00425090,th20::screen_effect_default_425090,Screen,high,CORE/RECON-1125; docs/SCREEN_EFFECT_FACTORY_37_81_STRICT_EXACT.md

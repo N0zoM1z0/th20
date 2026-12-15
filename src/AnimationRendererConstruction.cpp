@@ -1,5 +1,4 @@
 #include "SprtCtrlInf.hpp"
-#include "SprtCtrlInf.hpp"
 #include "NativeAnimationRendererUpdate.hpp"
 #include "FunctionChainController.hpp"
 #include "Graphics.hpp"

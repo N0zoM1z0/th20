@@ -1,7 +1,6 @@
-#include "NativeAnimationVector2ConfigView.hpp"
 #include "Animation.hpp"
 namespace th20 {
-void NativeAnimationVector2ConfigView::interpolate_secondary_scale_438db0(
+void SprtInf::interpolate_secondary_scale_438db0(
         std::int32_t frames, std::int32_t curve,
         const Vector2& from, const Vector2& to) {
     Vector2Interpolation* interpolation=
@@ -15,7 +14,7 @@ void SprtInf::interpolate_scale_range(
         &base.interpolation_1e0;
     interpolation->begin(frames,curve,from,to);
 }
-void NativeAnimationVector2ConfigView::interpolate_uv_scale_438e30(
+void SprtInf::interpolate_uv_scale_438e30(
         std::int32_t frames, std::int32_t curve,
         const Vector2& from, const Vector2& to) {
     Vector2Interpolation* interpolation=

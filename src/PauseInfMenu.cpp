@@ -56,11 +56,11 @@ void PauseInf::update_menu() {
                     menu_cursor.exclude(2u);
                     menu_animation.interrupt(static_cast<std::int16_t>(menu_cursor.current_value() + 7));
                 }
-                pause_child_event5(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event5(menu_animation
                                        .find_child_handle_44c7b0(0x79, 0));
-                pause_child_event5(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event5(menu_animation
                                        .find_child_handle_44c7b0(0x7f, 0));
-                pause_child_event5(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event5(menu_animation
                                        .find_child_handle_44c7b0(0x8a, 0));
             }
             menu_cursor.set_wrapping(1);
@@ -155,15 +155,15 @@ void PauseInf::update_menu() {
                 change_substate(18);
                 break;
             case 1:
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x78, 0));
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x7e, 0));
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x84, 0));
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x87, 0));
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x89, 0));
                 if (!current_game_controller->restart() && mode == 1) {
                     change_substate(7);
@@ -172,11 +172,11 @@ void PauseInf::update_menu() {
                 }
                 break;
             case 2:
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x79, 0));
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x7f, 0));
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x8a, 0));
                 if (mode == 1) {
                     change_substate(9);
@@ -185,16 +185,16 @@ void PauseInf::update_menu() {
                 }
                 break;
             case 3:
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x7a, 0));
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x80, 0));
                 change_substate(14);
                 break;
             case 4:
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x7b, 0));
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x81, 0));
                 change_substate(16);
                 break;
@@ -207,7 +207,7 @@ void PauseInf::update_menu() {
             if (PAUSE_INPUT(pressed_bits, 0x200000) && !menu_cursor.is_excluded(5)) {
             select_quit:
                 { process_sound.request_effect(7, 0); }
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x7c, 0));
                 { menu_cursor = 5; }
                 if (!current_game_controller->restart() && mode == 1) {
@@ -229,7 +229,7 @@ void PauseInf::update_menu() {
         }
         if (PAUSE_INPUT(pressed_bits, 0x10000)) {
             { process_sound.request_effect(7, 0); }
-            pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+            pause_child_event6(menu_animation
                                    .find_child_handle_44c7b0(0x78, 0));
             menu_cursor = 1;
             change_substate(18);
@@ -265,7 +265,7 @@ void PauseInf::update_menu() {
         if (PAUSE_INPUT(pressed_bits, 0x80001)) {
             switch (menu_cursor.current_value()) {
             case 0:
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x8e, 0));
                 if (substate == 9) {
                     change_substate(10);
@@ -275,7 +275,7 @@ void PauseInf::update_menu() {
                 process_sound.request_effect(7, 0);
                 break;
             case 1:
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x8f, 0));
                 change_substate(8);
                 process_sound.request_effect(9, 0);
@@ -290,7 +290,7 @@ void PauseInf::update_menu() {
                 menu_animation.interrupt(static_cast<std::int16_t>(menu_cursor.current_value() + 15));
                 break;
             case 1:
-                pause_child_event6(reinterpret_cast<NativeAnimationHandleForwardView&>(menu_animation)
+                pause_child_event6(menu_animation
                                        .find_child_handle_44c7b0(0x8f, 0));
                 change_substate(8);
                 break;

@@ -1389,9 +1389,9 @@ th20::EffectChargePointInf::configure_45cfe0
 th20::EffectChargePointInf::slot_0c
 th20::normalize_vector3_45cf10
 "std::array<th20::FVector,200>::operator[]"
-th20::NativeVectorInterpolationConfigView::configure_45d190
-th20::NativeAnimationInterpolationForwardView::configure_45d150
-th20::NativeParticleSpawnFileView::spawn_45d210
+th20::Interpolation<th20::FVector>::begin_with_tangents
+th20::SprtInf::configure_45d150
+th20::SprtGroupInf::spawn_45d210
 th20::SprtGroupInf::spawn(full 7-arg protocol)
 th20::RendererGroup::spawn_normal_44b7f0
 th20::RendererGroup::spawn_flag2_44b840
@@ -1411,8 +1411,8 @@ th20::native_stem_compare_bytes_44be00
 th20::SprtInf::world_position_for_spawn
 th20::NativeParticleAnimationAccess::age_45d0a0
 th20::NativeParticleAnimationAccess::color_ref_45d0e0
-th20::NativeAnimationHandleForwardView::find_child_handle_44c7b0
-th20::NativeAnimationHandleLookupView::find_child_handle_44c830
+th20::SprtID::find_child_handle_44c7b0
+th20::SprtInf::find_child_handle_44c830
 th20::SprtGroupInf::clear
 th20::SprtCtrlInf::cleanup_texture_44c510
 th20::SprtCtrlInf::release_file_slot_44c430
@@ -1421,7 +1421,7 @@ th20::NativeDiagnosticFileAllocator::release_file_entry_447330
 "std::array<th20::SprtGroupInf*,42>::size"
 th20::format_text_447940
 th20::SprtCtrlInf::release_animation
-th20::NativeAnimationGeometryReleaseView::release_geometry_44c5f0
+th20::SprtInf::release_geometry_44c5f0
 th20::SprtCtrlInf::belongs_to_pool_44d970
 th20::AnimationPool::operator[]
 th20::animation_renderer_update_4497d0
@@ -1552,12 +1552,12 @@ std::pmr::vector<GlyphMaskOffset>::_Orphan_range
 th20::open_game_input_cp932_410cf0
 th20::write_game_cp932_file_410e70
 th20::read_game_input_bytes_410990
-th20::NativeAnimationLegacyFileView::previous_file_437470
-th20::NativeAnimationHandleRefreshView::rebind_animation_44bcd0
+th20::SprtInf::previous_file_437470
+th20::SprtID::rebind_animation_44bcd0
 th20::SprtCtrlInf::file_by_index
 th20::SprtCtrlInf::blit_surface_rect_44bb10
 th20::SprtCtrlInf::blit_surface_effect_44be40
-th20::NativeAnimationFileLoadView::load_resource_44a700
+th20::SprtGroupInf::load_resource_44a700
 std::sprintf_s<260>
 std::filesystem::path::path<char const*>
 std::filesystem::path::filename
@@ -1587,8 +1587,8 @@ th20::animation_list_update_449870
 th20::animation_list_update_secondary_449b20
 th20::game_file_exists_4107a0
 th20::SprtCtrlInf::reset_staging_buffers_445a40
-th20::NativeAnimationReadView::color_alpha_44c650
-th20::NativeAnimationReadView::vector_484_44cb00
+th20::SprtInf::color_alpha_44c650
+th20::SprtInf::vector_484_44cb00
 th20::NativeCardBit8GetterView::flag8_value_4888a0
 th20::NativeCardTickView::update_486f60
 th20::NativeCardTickUiView::clear_ui_flag0_487b90
@@ -1633,12 +1633,12 @@ th20::SprtCtrlInf::restart_state_41db80
 th20::SprtCtrlInf::restart_state_41dba0
 th20::SprtCtrlInf::restart_state_41dbc0
 th20::NativeAnimationFadeConfig86::interpolate_channel_438c60
-th20::NativeAnimationVector2ConfigView::interpolate_secondary_scale_438db0
+th20::SprtInf::interpolate_secondary_scale_438db0
 th20::SprtInf::interpolate_scale_range
-th20::NativeAnimationVector2ConfigView::interpolate_uv_scale_438e30
-th20::NativeAnimationColorConfigView::interpolate_secondary_alpha_438bd0
-th20::NativeAnimationColorConfigView::interpolate_rgb_438cc0
-th20::NativeAnimationColorConfigView::interpolate_primary_rgb_438d50
+th20::SprtInf::interpolate_uv_scale_438e30
+th20::SprtInf::interpolate_secondary_alpha_438bd0
+th20::SprtInf::interpolate_rgb_438cc0
+th20::SprtInf::interpolate_primary_rgb_438d50
 th20::Interpolation<Vector2>::set_duration
 th20::Interpolation<Vector2>::set_mode
 th20::Interpolation<Vector2>::set_start
@@ -1664,14 +1664,14 @@ th20::polar_components
 th20::scalar_math::floating_remainder
 th20::NativeCardCaptureTimeoutView::elapsed_4887d0
 th20::NativeCardCaptureRefreshView::refresh_487bb0
-th20::NativeBombEffectHandleView::bind_owner_450850
+th20::SprtID::bind_owner_450850
 th20::NativeBombPlayerView::set_invulnerability_479060
 th20::NativeBombPlayerView::mark_bomb_used_4790a0
 th20::NativeBombEnemyCounterView::advance_477f40
 th20::BombMarisaAInf::start
 th20::bomb_pulse_animation_callback_478380
 th20::NativeBombPulseAnimationDelegate::update_478610
-th20::NativeAnimationPositionRelayView::set_position_forward_450320
+th20::SprtInf::set_position_forward_450320
 th20::SprtCtrlInf::set_animation_position_4502f0
 ScreenInf::initialize_423bf0
 th20::screen_effect_default_425090

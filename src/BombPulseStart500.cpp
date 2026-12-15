@@ -24,13 +24,13 @@ std::int32_t BombMarisaAInf::start(std::int32_t) {
     {
         SprtGroupInf* first_file=player(0)->animation_file_ref();
         pulse_handle=first_file->spawn("pl01",0x33,spawn_position,0.0f,-1,nullptr);
-        reinterpret_cast<NativeBombEffectHandleView*>(&pulse_handle)->bind_owner_450850(this);
+        (&pulse_handle)->bind_owner_450850(this);
         pulse_handle.set_entry_callback_forward_44f100(bomb_pulse_animation_callback_478380);
     }
 
     SprtGroupInf* second_file=player(0)->animation_file_ref();
     handle_74=second_file->spawn("pl01",0x41,spawn_position,0.0f,-1,nullptr);
-    reinterpret_cast<NativeBombEffectHandleView*>(&handle_74)->bind_owner_450850(this);
+    (&handle_74)->bind_owner_450850(this);
     handle_74.set_entry_callback_forward_44f100(bomb_pulse_animation_callback_478380);
 
     current_position=spawn_position;

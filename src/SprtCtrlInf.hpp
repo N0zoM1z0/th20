@@ -23,7 +23,7 @@ struct SprtGroupTexInf;
 struct Vector2;
 struct EmbeddedTextureHeader;
 struct NativeAnmGroupHeader;
-struct NativeAnimationFileLoadView;
+struct SprtGroupInf;
 
 // One of four pending surface copies at +0x18: a rectangle of a loaded
 // file texture copied into a destination rectangle at the next frame.
@@ -161,8 +161,8 @@ public:
     // Files and textures.
     SprtGroupInf* load_file(std::int32_t index, const char* filename);
     SprtGroupInf* find_or_load_file_44eb30(std::int32_t index, const char* filename);
-    NativeAnimationFileLoadView* preload_anm_44ed40(std::uint32_t index, const char* filename);
-    std::int32_t parse_group_44ebf0(NativeAnimationFileLoadView* file,
+    SprtGroupInf* preload_anm_44ed40(std::uint32_t index, const char* filename);
+    std::int32_t parse_group_44ebf0(SprtGroupInf* file,
         std::int32_t index, const NativeAnmGroupHeader* header);
     void detach_file_44fd30(SprtGroupInf* file, char flag);
     void cleanup_texture_44c510(SprtGroupTexInf* record);

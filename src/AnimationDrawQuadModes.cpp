@@ -5,7 +5,6 @@
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "SpriteVertices.hpp"
-#include "SprtCtrlInf.hpp"
 
 namespace th20 {
 static_assert(sizeof(sprtVERTEXC) == 0x1C);

@@ -2,7 +2,7 @@
 
 #include "SprtCtrlInf.hpp"
 #include "MotionMath.hpp"
-#include "NativeAnimationReadView.hpp"
+#include "Animation.hpp"
 #include "WindowState.hpp"
 
 namespace th20 {
@@ -12,7 +12,7 @@ std::uint32_t __fastcall animation_draw_color_490(SprtInf* animation);
 using namespace th20;
 
 #define PYRAMID_DRAW current_animation_pool
-#define PYRAMID_ALPHA(a) static_cast<NativeAnimationReadView*>(a)->color_alpha_44c650()
+#define PYRAMID_ALPHA(a) a->color_alpha_44c650()
 
 std::int32_t EffectPyramidInf::draw() {
     auto* facing = driver.resolve();

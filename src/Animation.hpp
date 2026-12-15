@@ -344,6 +344,25 @@ public:
     void update_layer();
     void set_flag_byte_01(std::uint32_t value);
     void set_flag_4b0_bit1(std::uint8_t value);
+    std::uint8_t color_alpha_44c650() const;
+    FVector& vector_484_44cb00();
+    SprtGroupInf* previous_file_437470();
+    void interpolate_secondary_alpha_438bd0(std::int32_t frames, std::int32_t curve,
+    std::uint8_t start, std::uint8_t end);
+    void interpolate_rgb_438cc0(std::int32_t frames, std::int32_t curve,
+    const Color3& start, const Color3& end);
+    void interpolate_primary_rgb_438d50(std::int32_t frames, std::int32_t curve,
+    const Color3& start, const Color3& end);
+    void interpolate_secondary_scale_438db0(std::int32_t frames, std::int32_t curve,
+    const Vector2& from, const Vector2& to);
+    void interpolate_uv_scale_438e30(std::int32_t frames, std::int32_t curve,
+    const Vector2& from, const Vector2& to);
+    void configure_45d150(std::int32_t frames, const FVector& from,
+    const FVector& tangent_first, const FVector& to,
+    const FVector& tangent_last);
+    SprtID find_child_handle_44c830(int identifier, int ordinal);
+    void release_geometry_44c5f0();
+    void set_position_forward_450320(const FVector& position);
 };
 // Actual pooled storage; its constructor retains the shared child contracts.
 // The whole fixed-capacity owner follows the native array lifetime protocol.

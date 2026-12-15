@@ -15,7 +15,7 @@ SprtGroupInf* SprtCtrlInf::find_or_load_file_44eb30(
         ecl_diagnostic_hint("::preloadAnim already : %s\n", filename);
         return file_by_index(index);
     }
-    NativeAnimationFileLoadView* file=preload_anm_44ed40(index,filename);
+    SprtGroupInf* file=preload_anm_44ed40(index,filename);
     if (file==nullptr) return nullptr;
     file->stage=1;
     // The original uses std::atomic<uint32_t>::operator bool for the

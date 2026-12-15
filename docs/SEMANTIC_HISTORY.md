@@ -351,3 +351,26 @@ follows the rest of the game.
 
 Oracles: all stale objects rebuilt; all 3815 units exact; PI unchanged; a
 headless run reaches gameplay. View-overlay uses fell from 582 to 364.
+
+### SprtInf, SprtID and SprtGroupInf views — 2026-12-15
+
+Question: which classes own the fourteen remaining animation views?
+
+Observed:
+- The receivers are animation pointers (`child`, `animation`,
+  `handle.resolve()`, or `this` inside the SprtInf VM), handle values
+  (`menu_animation`, `phase_animation`, `animations[0].handle`) and file
+  pointers.
+- The handle-refresh view's only data member was the SprtID itself at +0.
+- `NativeVectorInterpolationConfigView` is `Interpolation<FVector>`.
+
+Result:
+- SprtInf, SprtID and SprtGroupInf now declare these methods directly.
+- The vector interpolation setter is the template member
+  `begin_with_tangents`, specialized for FVector.
+- `SprtInf::configure_45d150` takes `&base.interpolation_8c` instead of a
+  byte-offset cast.
+- Six header shells were removed.
+
+Oracles: all 3815 units exact after one back-reference name was taken from
+the rebuilt object; PI unchanged.

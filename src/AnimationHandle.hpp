@@ -64,6 +64,9 @@ struct SprtID {
     void clear_flag0_recursively();
     void clear_flag_4b4_recursively();
     void set_flag_4b4_recursively();
+    void rebind_animation_44bcd0(std::int32_t script);
+    SprtID find_child_handle_44c7b0(int identifier, int ordinal);
+    void bind_owner_450850(void* owner);
 };
 
 static_assert(sizeof(SprtID) == 4);

@@ -104,6 +104,10 @@ public:
     SprtID spawn(const char* expected_stem,std::int32_t script,
                           const FVector* position,float rotation,std::int32_t layer,
                           std::uint32_t flags,SprtInf** output);
+    std::int32_t load_resource_44a700(const char* path);
+    SprtID spawn_45d210(const char* expected_stem,
+    std::int32_t script, const FVector* position, float rotation,
+    std::int32_t special);
 };
 #if defined(_M_IX86)
 static_assert(sizeof(SprtGroupTexInf)==0x18);

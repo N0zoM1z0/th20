@@ -2,7 +2,6 @@
 #include "WindowState.hpp"
 #include "AnimationFile.hpp"
 #include "SprtCtrlInf.hpp"
-#include "SprtCtrlInf.hpp"
 #include "MotionMath.hpp"
 #include "AsciiFontMetrics.hpp"
 #include <cstring>

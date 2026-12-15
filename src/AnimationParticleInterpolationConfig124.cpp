@@ -1,6 +1,6 @@
 #include "NativeAnimationInterpolationConfig.hpp"
 namespace th20 {
-void NativeVectorInterpolationConfigView::configure_45d190(
+template<> void Interpolation<FVector>::begin_with_tangents(
         std::int32_t duration_value, std::int32_t mode_value,
         const FVector& from, const FVector& to,
         const FVector& tangent_first, const FVector& tangent_last) {

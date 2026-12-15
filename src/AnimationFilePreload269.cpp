@@ -13,21 +13,21 @@
 namespace th20 {
 extern const char native_anm_preload_format_56e378[];
 extern const char native_anm_slots_error_56e38c[];
-NativeAnimationFileLoadView* SprtCtrlInf::preload_anm_44ed40(
+SprtGroupInf* SprtCtrlInf::preload_anm_44ed40(
         std::uint32_t index,const char* filename) {
     ecl_diagnostic_hint(native_anm_preload_format_56e378,filename);
     if (static_cast<std::int32_t>(index)>=42) {
         report_log_error(&diagnostic_log,native_anm_slots_error_56e38c);
         return nullptr;
     }
-    NativeAnimationFileLoadView* result;
+    SprtGroupInf* result;
     {
         std::lock_guard<std::recursive_mutex> guard(process_locks.slot(0x11));
         SprtGroupInf* file=process_allocator->allocate_object<SprtGroupInf>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\sprtlib.cpp:950 SprtGroupInf");
         auto& files=static_cast<SprtCtrlInf*>(this)->files;
         files.at(index)=file;
-        result=static_cast<NativeAnimationFileLoadView*>(file);
+        result=file;
         result->id=index;
     }
     if (result->load_resource_44a700(filename)!=0) {

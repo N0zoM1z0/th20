@@ -42,6 +42,11 @@ template<class T> struct Interpolation {
     void reset_timer();
     void begin(std::int32_t duration, std::int32_t mode,
                const T& from, const T& to);
+    // Like begin, with explicit tangents for the cubic modes; also restarts
+    // the timer and sets current to from. Bound for FVector (0x0045D190).
+    void begin_with_tangents(std::int32_t duration, std::int32_t mode,
+                             const T& from, const T& to,
+                             const T& tangent_first, const T& tangent_last);
 };
 
 using ByteInterpolation = Interpolation<std::uint8_t>;

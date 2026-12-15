@@ -6,10 +6,7 @@
 #include <array>
 #include <cstdint>
 namespace th20 {
-struct NativeAnimationGeometryReleaseView : SprtInf {
-    void release_geometry_44c5f0();
-};
-static_assert(sizeof(NativeAnimationGeometryReleaseView)==sizeof(SprtInf));
+static_assert(sizeof(SprtInf)==sizeof(SprtInf));
 #if defined(_M_IX86)
 static_assert(sizeof(PooledAnimation)==0x600);
 #endif

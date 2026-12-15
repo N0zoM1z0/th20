@@ -19,7 +19,7 @@ std::int32_t SprtCtrlInf::release_animation(SprtInf* animation) {
         process_allocator->release_object(animation->callback);
         animation->callback=nullptr;
     }
-    reinterpret_cast<NativeAnimationGeometryReleaseView*>(animation)->release_geometry_44c5f0();
+    animation->release_geometry_44c5f0();
     animation->link_4ec.detach();
     animation->link_53c.detach();
     animation->parent_558=nullptr;

@@ -5,7 +5,7 @@
 #include "AnimationFile.hpp"
 #include "ItemResourceOwners.hpp"
 #include "ParticleEffectInfoLookup26.hpp"
-#include "NativeParticleSpawnFileView.hpp"
+#include "NativeAnimationFileLoadView.hpp"
 #include "NativeParticleAnimationAccess.hpp"
 #include "GameRandom.hpp"
 #include "MotionMath.hpp"
@@ -36,25 +36,25 @@ int EffectChargePointInf::update() {
             // Physical original particle handle creation 1/4.
             {
                 EffectInf* effects = particle_effect_info_for_session_437520(effect_index);
-                auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));
+                auto* file = effects->animation_file(0);
                 colors_08[emission_index+0]=file->spawn_45d210("effect",0x95,nullptr,0.0f,effect_index);
             }
             // Physical original particle handle creation 2/4.
             {
                 EffectInf* effects = particle_effect_info_for_session_437520(effect_index);
-                auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));
+                auto* file = effects->animation_file(0);
                 colors_08[emission_index+1]=file->spawn_45d210("effect",0x95,nullptr,0.0f,effect_index);
             }
             // Physical original particle handle creation 3/4.
             {
                 EffectInf* effects = particle_effect_info_for_session_437520(effect_index);
-                auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));
+                auto* file = effects->animation_file(0);
                 colors_08[emission_index+2]=file->spawn_45d210("effect",0x95,nullptr,0.0f,effect_index);
             }
             // Physical original particle handle creation 4/4.
             {
                 EffectInf* effects = particle_effect_info_for_session_437520(effect_index);
-                auto* file = reinterpret_cast<NativeParticleSpawnFileView*>(effects->animation_file(0));
+                auto* file = effects->animation_file(0);
                 colors_08[emission_index+3]=file->spawn_45d210("effect",0x96,nullptr,0.0f,effect_index);
             }
             union { std::uint32_t word; struct { std::uint8_t blue, green, red, alpha; }; } initial_color;
@@ -121,7 +121,7 @@ int EffectChargePointInf::update() {
             normalize_to_length(tangent,basis,
                 progress_random.unit()*100.0f+
                 100.0f);
-            reinterpret_cast<NativeAnimationInterpolationForwardView*>(child)->configure_45d150(
+            child->configure_45d150(
                 static_cast<int>(animation->variables().particle_grid_count),position,tangent,gradient,velocity);
             positions_328[index]=gradient;
             vectors_c88[index]=velocity;
@@ -137,7 +137,7 @@ int EffectChargePointInf::update() {
                 polar(tangent,progress_random.radians(),
                     progress_random.unit()*20.0f);
                 tangent.z=0.0f;
-                reinterpret_cast<NativeAnimationInterpolationForwardView*>(child)->configure_45d150(
+                child->configure_45d150(
                     static_cast<int>(animation->variables().particle_grid_count),
                     positions_328[index],vectors_c88[index],gradient,tangent);
                 stages_15e8[index]=2;

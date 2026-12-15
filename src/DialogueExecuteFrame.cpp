@@ -9,7 +9,6 @@
 #include "Graphics.hpp"
 #include "HudGauge.hpp"
 #include "InputState.hpp"
-#include "NativeAnimationReadView.hpp"
 #include "NativeCardAsciiTaskQueueView.hpp"
 #include "NativeCardFinishViews.hpp"
 #include "PauseAnimationEvents.hpp"
@@ -208,10 +207,10 @@ std::int32_t MsgInf::execute_frame() {
             field_138 = 0;
             break;
         case 25:
-            reinterpret_cast<NativeAnimationReadView*>(handle_58.resolve())->vector_484_44cb00().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
-            reinterpret_cast<NativeAnimationReadView*>(handle_5c.resolve())->vector_484_44cb00().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
-            reinterpret_cast<NativeAnimationReadView*>(handle_60.resolve())->vector_484_44cb00().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
-            reinterpret_cast<NativeAnimationReadView*>(handle_64.resolve())->vector_484_44cb00().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
+            handle_58.resolve()->vector_484_44cb00().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
+            handle_5c.resolve()->vector_484_44cb00().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
+            handle_60.resolve()->vector_484_44cb00().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
+            handle_64.resolve()->vector_484_44cb00().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
             break;
         case 23:
             portraits[0].interrupt(7);
@@ -268,10 +267,10 @@ std::int32_t MsgInf::execute_frame() {
             }
             cancel_animation_handle_mode2(handle_54);
             field_114 = 0;
-            reinterpret_cast<NativeAnimationReadView*>(handle_58.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_5c.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_60.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_64.resolve())->vector_484_44cb00().y = 0.0f;
+            handle_58.resolve()->vector_484_44cb00().y = 0.0f;
+            handle_5c.resolve()->vector_484_44cb00().y = 0.0f;
+            handle_60.resolve()->vector_484_44cb00().y = 0.0f;
+            handle_64.resolve()->vector_484_44cb00().y = 0.0f;
             field_108 = 0;
             field_10c = 0;
             flags.flag_1 = 0;
@@ -287,10 +286,10 @@ std::int32_t MsgInf::execute_frame() {
             }
             cancel_animation_handle_mode3(handle_54);
             field_114 = 1;
-            reinterpret_cast<NativeAnimationReadView*>(handle_58.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_5c.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_60.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_64.resolve())->vector_484_44cb00().y = 0.0f;
+            handle_58.resolve()->vector_484_44cb00().y = 0.0f;
+            handle_5c.resolve()->vector_484_44cb00().y = 0.0f;
+            handle_60.resolve()->vector_484_44cb00().y = 0.0f;
+            handle_64.resolve()->vector_484_44cb00().y = 0.0f;
             field_108 = 0;
             field_10c = 0;
             flags.flag_1 = 0;
@@ -298,10 +297,10 @@ std::int32_t MsgInf::execute_frame() {
         case 32:
             cancel_animation_handle_mode3(handle_54);
             field_114 = DIALOGUE_ARGUMENT(std::int32_t, 0);
-            reinterpret_cast<NativeAnimationReadView*>(handle_58.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_5c.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_60.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_64.resolve())->vector_484_44cb00().y = 0.0f;
+            handle_58.resolve()->vector_484_44cb00().y = 0.0f;
+            handle_5c.resolve()->vector_484_44cb00().y = 0.0f;
+            handle_60.resolve()->vector_484_44cb00().y = 0.0f;
+            handle_64.resolve()->vector_484_44cb00().y = 0.0f;
             field_108 = 0;
             field_10c = 0;
             flags.flag_1 = 0;
@@ -313,10 +312,10 @@ std::int32_t MsgInf::execute_frame() {
             }
             cancel_animation_handle_mode3(handle_54);
             field_114 = 2;
-            reinterpret_cast<NativeAnimationReadView*>(handle_58.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_5c.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_60.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_64.resolve())->vector_484_44cb00().y = 0.0f;
+            handle_58.resolve()->vector_484_44cb00().y = 0.0f;
+            handle_5c.resolve()->vector_484_44cb00().y = 0.0f;
+            handle_60.resolve()->vector_484_44cb00().y = 0.0f;
+            handle_64.resolve()->vector_484_44cb00().y = 0.0f;
             field_108 = 0;
             field_10c = 0;
             flags.flag_1 = 0;

@@ -9,7 +9,4 @@ class NativeBombPulseAnimationDelegate {
 public:
     std::int32_t update_478610(SprtInf* animation);
 };
-struct NativeAnimationPositionRelayView {
-    void set_position_forward_450320(const FVector& position);
-};
 }
