@@ -113,7 +113,7 @@ void Graphics::request_scene(std::int32_t scene) {
     else field_b0c = 2;
 }
 
-NativeScreenInf* screen_effect_priority(std::int32_t mode, std::uint32_t p1,
+ScreenInf* screen_effect_priority(std::int32_t mode, std::uint32_t p1,
     std::uint32_t p2, std::uint32_t p3, std::uint32_t p4, std::int32_t priority) {
     return screen_factory_4250f0(mode,p1,p2,p3,p4,priority,0);
 }

@@ -20,11 +20,11 @@ std::int32_t SprtCtrlInf::draw_shape_43a2b0(
         float x,float y,float width,float height,float radius,float rotation,
         std::int32_t segment_count,std::uint32_t center_color,std::uint32_t outer_color) {
     if (reinterpret_cast<std::uintptr_t>(
-            &static_cast<SprtCtrlInf*>(this)->colored_current[segment_count+2])
+            &this->colored_current[segment_count+2])
             >= reinterpret_cast<std::uintptr_t>(
-                &static_cast<SprtCtrlInf*>(this)->colored_vertices[0x10000])) return 0;
+                &this->colored_vertices[0x10000])) return 0;
     if (segment_count<2) return 0;
-    SpriteColoredVertex* current=static_cast<SprtCtrlInf*>(this)->colored_current;
+    SpriteColoredVertex* current=this->colored_current;
     float current_angle=native_negative_pi;
     const float step=(native_pi*native_two)/static_cast<float>(segment_count);
     flush_draws();
@@ -33,8 +33,8 @@ std::int32_t SprtCtrlInf::draw_shape_43a2b0(
     current[0].position.z=0.0f;
     current[0].reciprocal_w=native_one;
     current[0].color=center_color;
-    current[0].position.x+=static_cast<SprtCtrlInf*>(this)->field_d0;
-    current[0].position.y+=static_cast<SprtCtrlInf*>(this)->field_d4;
+    current[0].position.x+=this->field_d0;
+    current[0].position.y+=this->field_d4;
     ++current;
     width -= radius*native_two;
     height -= radius*native_two;
@@ -60,21 +60,21 @@ std::int32_t SprtCtrlInf::draw_shape_43a2b0(
                   *reinterpret_cast<const Vector2*>(&current->position),rotation);
         current->position.x+=x;
         current->position.y+=y;
-        current->position.x+=static_cast<SprtCtrlInf*>(this)->field_d0;
-        current->position.y+=static_cast<SprtCtrlInf*>(this)->field_d4;
+        current->position.x+=this->field_d0;
+        current->position.y+=this->field_d4;
         ++current;
         current_angle=add_angles(current_angle,step);
     }
     graphics_disable_depth_writes(&process_graphics);
     process_graphics.set_render_state_4d9db0(0x17,8);
-    static_cast<SprtCtrlInf*>(this)->field_6000e0e=1;
+    this->field_6000e0e=1;
     this->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLEFAN,segment_count,
-        static_cast<SprtCtrlInf*>(this)->colored_current,
+        this->colored_current,
         sizeof(SpriteColoredVertex));
-    static_cast<SprtCtrlInf*>(this)->colored_current+=segment_count+2;
-    ++static_cast<SprtCtrlInf*>(this)->field_c4;
+    this->colored_current+=segment_count+2;
+    ++this->field_c4;
     return 0;
 }
 }

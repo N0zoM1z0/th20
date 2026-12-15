@@ -27599,7 +27599,7 @@ relocations = [
  { offset = 0x62, type = "REL32", symbol = "?clear@SprtGroupInf@th20@@QAEXXZ", target = 0x0044AB00 },
  { offset = 0x7A, type = "REL32", symbol = "??A?$array@PAVSprtGroupInf@th20@@$0CK@@std@@QAEAAPAVSprtGroupInf@th20@@I@Z", target = 0x00414580 },
  { offset = 0x87, type = "DIR32", symbol = "?process_allocator@th20@@3PAVDiagnosticAllocator@1@A", target = 0x005B8894 },
- { offset = 0x8C, type = "REL32", symbol = "?release_file_entry_447330@NativeDiagnosticFileAllocator@th20@@QAEXPAPAVSprtGroupInf@2@@Z", target = 0x00447330 },
+ { offset = 0x8C, type = "REL32", symbol = "?release_file_entry_447330@DiagnosticAllocator@th20@@QAEXPAPAVSprtGroupInf@2@@Z", target = 0x00447330 },
  { offset = 0xA4, type = "REL32", symbol = "??A?$array@PAVSprtGroupInf@th20@@$0CK@@std@@QAEAAPAVSprtGroupInf@th20@@I@Z", target = 0x00414580 },
  { offset = 0xC1, type = "REL32", symbol = "??A?$array@PAVSprtGroupInf@th20@@$0CK@@std@@QAEAAPAVSprtGroupInf@th20@@I@Z", target = 0x00414580 },
 ]
@@ -27656,8 +27656,8 @@ relocations = [
 source = "src/AnimationFileEntryRelease103.cpp"
 object = "build/core973-canonical/AnimationFileEntryRelease103.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeDiagnosticFileAllocator::release_file_entry_447330"]
-symbol = "?release_file_entry_447330@NativeDiagnosticFileAllocator@th20@@QAEXPAPAVSprtGroupInf@2@@Z"
+functions = ["th20::DiagnosticAllocator::release_file_entry_447330"]
+symbol = "?release_file_entry_447330@DiagnosticAllocator@th20@@QAEXPAPAVSprtGroupInf@2@@Z"
 target_address = 0x00447330
 size = 103
 relocations = [

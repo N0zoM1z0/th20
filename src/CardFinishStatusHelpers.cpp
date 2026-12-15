@@ -8,6 +8,6 @@ std::int32_t ReplayInf::is_paused_488800() const {
 }
 namespace th20 {
 std::uint32_t CardInf::requires_extra_sound_488880() {
-    return (reinterpret_cast<CardInf*>(this)->spell_flags.bits>>7)&1u;
+    return (this->spell_flags.bits>>7)&1u;
 }
 }

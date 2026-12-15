@@ -20,44 +20,44 @@ extern const float native_card_y_edge_128_56cd98;
 extern const float native_screen_height_448_56d7c0;
 
 std::int32_t CardInf::update_486f60() {
-    if ((reinterpret_cast<CardInf*>(this)->spell_flags.bits&1u)!=0) {
-    ++reinterpret_cast<CardInf*>(this)->frames;
-    if (reinterpret_cast<CardInf*>(this)->age.at_least(60) && ((reinterpret_cast<CardInf*>(this)->spell_flags.bits >> 9)&1u)==0)
+    if ((this->spell_flags.bits&1u)!=0) {
+    ++this->frames;
+    if (this->age.at_least(60) && ((this->spell_flags.bits >> 9)&1u)==0)
         process_stage_resource->clear_ui_flag0_487b90();
-    if (reinterpret_cast<CardInf*>(this)->age.at_least(300) && ((reinterpret_cast<CardInf*>(this)->spell_flags.bits>>3)&1u)==0) {
-        reinterpret_cast<CardInf*>(this)->bonus-= (reinterpret_cast<CardInf*>(this)->initial_bonus-reinterpret_cast<CardInf*>(this)->initial_bonus/3)/(reinterpret_cast<CardInf*>(this)->duration-300);
-        reinterpret_cast<CardInf*>(this)->bonus-=reinterpret_cast<CardInf*>(this)->bonus%10;
+    if (this->age.at_least(300) && ((this->spell_flags.bits>>3)&1u)==0) {
+        this->bonus-= (this->initial_bonus-this->initial_bonus/3)/(this->duration-300);
+        this->bonus-=this->bonus%10;
     }
-    reinterpret_cast<CardInf*>(this)->age++;
-    if (reinterpret_cast<CardInf*>(this)->age.at_least(120)) {
-        if (((reinterpret_cast<CardInf*>(this)->spell_flags.bits>>2)&1u)==0) {
+    this->age++;
+    if (this->age.at_least(120)) {
+        if (((this->spell_flags.bits>>2)&1u)==0) {
             if ((this->flag8_value_4888a0()==0 &&
-                 native_card_y_edge_96_56fe7c>reinterpret_cast<CardInf*>(this)->context->player()->position_ref().y) ||
+                 native_card_y_edge_96_56fe7c>this->context->player()->position_ref().y) ||
                 (this->flag8_value_4888a0()!=0 &&
-                 reinterpret_cast<CardInf*>(this)->context->player()->position_ref().y>
+                 this->context->player()->position_ref().y>
                     native_screen_height_448_56d7c0-native_card_y_edge_96_56fe7c)) {
-                for (std::int32_t i=0;i<3;++i) reinterpret_cast<CardInf*>(this)->info_handles[i].interrupt(3);
-                reinterpret_cast<CardInf*>(this)->spell_flags.bits|=4u;
+                for (std::int32_t i=0;i<3;++i) this->info_handles[i].interrupt(3);
+                this->spell_flags.bits|=4u;
             }
         } else {
-            if (((reinterpret_cast<CardInf*>(this)->spell_flags.bits>>8)&1u)==0 &&
-                    reinterpret_cast<CardInf*>(this)->context->player()->position_ref().y>native_card_y_edge_128_56cd98 ||
-                ((reinterpret_cast<CardInf*>(this)->spell_flags.bits>>8)&1u)!=0 &&
-                    reinterpret_cast<CardInf*>(this)->context->player()->position_ref().y<
+            if (((this->spell_flags.bits>>8)&1u)==0 &&
+                    this->context->player()->position_ref().y>native_card_y_edge_128_56cd98 ||
+                ((this->spell_flags.bits>>8)&1u)!=0 &&
+                    this->context->player()->position_ref().y<
                     native_screen_height_448_56d7c0-native_card_y_edge_128_56cd98) {
-                for (std::int32_t i=0;i<3;++i) reinterpret_cast<CardInf*>(this)->info_handles[i].interrupt(2);
-                reinterpret_cast<CardInf*>(this)->spell_flags.bits&=~4u;
+                for (std::int32_t i=0;i<3;++i) this->info_handles[i].interrupt(2);
+                this->spell_flags.bits&=~4u;
             }
         }
     }
-    if (reinterpret_cast<CardInf*>(this)->context->enemy_controller()->selected(0)!=nullptr) {
-        reinterpret_cast<CardInf*>(this)->position+=(reinterpret_cast<CardInf*>(this)->context->enemy_controller()->selected(0)->position_ref()-reinterpret_cast<CardInf*>(this)->position)*
+    if (this->context->enemy_controller()->selected(0)!=nullptr) {
+        this->position+=(this->context->enemy_controller()->selected(0)->position_ref()-this->position)*
             0.05f;
     }
-    reinterpret_cast<CardInf*>(this)->effect_handle.set_position(reinterpret_cast<CardInf*>(this)->position);
-    if (((reinterpret_cast<CardInf*>(this)->spell_flags.bits>>5)&1u)!=0 &&
-        !reinterpret_cast<CardInf*>(this)->context->bomb_controller()->active())
-        reinterpret_cast<CardInf*>(this)->spell_flags.bits&=~0x20u;
+    this->effect_handle.set_position(this->position);
+    if (((this->spell_flags.bits>>5)&1u)!=0 &&
+        !this->context->bomb_controller()->active())
+        this->spell_flags.bits&=~0x20u;
     }
     return 1;
 }

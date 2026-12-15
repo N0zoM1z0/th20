@@ -17,11 +17,11 @@ std::int32_t SprtCtrlInf::draw_polygon_outline_43d370(
         std::int32_t count, const Vector2* origin, const Vector2* points,
         const std::uint32_t* colors, float thickness, std::uint8_t closed) {
     if (reinterpret_cast<std::uintptr_t>(
-            &static_cast<SprtCtrlInf*>(this)->colored_current[count+1])
+            &this->colored_current[count+1])
             >= reinterpret_cast<std::uintptr_t>(
-                &static_cast<SprtCtrlInf*>(this)->colored_vertices[0x10000])) return 0;
+                &this->colored_vertices[0x10000])) return 0;
     if (count<2) return 0;
-    SpriteColoredVertex* current=static_cast<SprtCtrlInf*>(this)->colored_current;
+    SpriteColoredVertex* current=this->colored_current;
     flush_draws();
     Vector2 direction;
     Vector2 next;
@@ -53,26 +53,26 @@ std::int32_t SprtCtrlInf::draw_polygon_outline_43d370(
         current->position.z=0.0f;
         current->reciprocal_w=native_one;
         current->color=*colors;
-        current->position.x+=static_cast<SprtCtrlInf*>(this)->field_d0;
-        current->position.y+=static_cast<SprtCtrlInf*>(this)->field_d4;
+        current->position.x+=this->field_d0;
+        current->position.y+=this->field_d4;
         ++current;
         current->position.x=(points[i].x+origin->x)-direction.x;
         current->position.y=(points[i].y+origin->y)-direction.y;
         current->position.z=0.0f;
         current->reciprocal_w=native_one;
         current->color=*colors;
-        current->position.x+=static_cast<SprtCtrlInf*>(this)->field_d0;
-        current->position.y+=static_cast<SprtCtrlInf*>(this)->field_d4;
+        current->position.x+=this->field_d0;
+        current->position.y+=this->field_d4;
         ++current;
         ++colors;
     }
-    static_cast<SprtCtrlInf*>(this)->field_6000e0e=1;
+    this->field_6000e0e=1;
     this->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,count*2-2,
-        static_cast<SprtCtrlInf*>(this)->colored_current,sizeof(SpriteColoredVertex));
-    static_cast<SprtCtrlInf*>(this)->colored_current+=count;
-    ++static_cast<SprtCtrlInf*>(this)->field_c4;
+        this->colored_current,sizeof(SpriteColoredVertex));
+    this->colored_current+=count;
+    ++this->field_c4;
     return 0;
 }
 }

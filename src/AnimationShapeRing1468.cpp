@@ -25,11 +25,11 @@ std::int32_t SprtCtrlInf::draw_shape_43ab20(
     std::uint32_t inside_color,std::uint32_t outside_color) {
     // The original owner has a fixed pool of 0x10000 typed 20B vertices
     // starting at this+0x7C00E80, with a live write cursor at +0x7D40E80.
-    if (reinterpret_cast<std::uintptr_t>(static_cast<SprtCtrlInf*>(this)->colored_current+(segment_count+2))>=
-        reinterpret_cast<std::uintptr_t>(&static_cast<SprtCtrlInf*>(this)->colored_vertices[0x10000])) return 0;
+    if (reinterpret_cast<std::uintptr_t>(this->colored_current+(segment_count+2))>=
+        reinterpret_cast<std::uintptr_t>(&this->colored_vertices[0x10000])) return 0;
     if (segment_count<2) return 0;
 
-    SpriteColoredVertex* current=static_cast<SprtCtrlInf*>(this)->colored_current;
+    SpriteColoredVertex* current=this->colored_current;
     float current_angle=native_negative_pi;
     const float step=(native_pi*native_two)/static_cast<float>(segment_count);
     flush_draws();
@@ -57,8 +57,8 @@ std::int32_t SprtCtrlInf::draw_shape_43ab20(
                   *reinterpret_cast<const Vector2*>(&current->position),rotation);
         current->position.x+=x;
         current->position.y+=y;
-        current->position.x+=static_cast<SprtCtrlInf*>(this)->field_d0;
-        current->position.y+=static_cast<SprtCtrlInf*>(this)->field_d4;
+        current->position.x+=this->field_d0;
+        current->position.y+=this->field_d4;
 
         ++current;  // original cursor now designates the second strip vertex
         polar2(*reinterpret_cast<Vector2*>(&current->position),current_angle,radius+half_thickness);
@@ -82,20 +82,20 @@ std::int32_t SprtCtrlInf::draw_shape_43ab20(
                   *reinterpret_cast<const Vector2*>(&current->position),rotation);
         current->position.x+=x;
         current->position.y+=y;
-        current->position.x+=static_cast<SprtCtrlInf*>(this)->field_d0;
-        current->position.y+=static_cast<SprtCtrlInf*>(this)->field_d4;
+        current->position.x+=this->field_d0;
+        current->position.y+=this->field_d4;
         ++current;
         current_angle=add_angles(current_angle,step);
     }
     graphics_disable_depth_writes(&process_graphics);
     process_graphics.set_render_state_4d9db0(0x17,8);
-    static_cast<SprtCtrlInf*>(this)->field_6000e0e=1;
+    this->field_6000e0e=1;
     this->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,
-        segment_count*2,static_cast<SprtCtrlInf*>(this)->colored_current,sizeof(SpriteColoredVertex));
-    static_cast<SprtCtrlInf*>(this)->colored_current+=segment_count*2+2;
-    ++static_cast<SprtCtrlInf*>(this)->field_c4;
+        segment_count*2,this->colored_current,sizeof(SpriteColoredVertex));
+    this->colored_current+=segment_count*2+2;
+    ++this->field_c4;
     return 0;
 }
 } // namespace th20

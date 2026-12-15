@@ -23,57 +23,57 @@ std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {
         return 1;
     }
 
-    reinterpret_cast<NativeScreenInf*>(task)->timer_30++;
+    reinterpret_cast<ScreenInf*>(task)->timer_30++;
     float progress;
-    if (reinterpret_cast<NativeScreenInf*>(task)->timer_30.less_than(
-            static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_20))) {
-        progress=reinterpret_cast<NativeScreenInf*>(task)->timer_30.fraction()/
-            static_cast<float>(static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_20));
+    if (reinterpret_cast<ScreenInf*>(task)->timer_30.less_than(
+            static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->field_20))) {
+        progress=reinterpret_cast<ScreenInf*>(task)->timer_30.fraction()/
+            static_cast<float>(static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->field_20));
     } else {
-        if (static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->timer_30)<
-            static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_20)+
-            static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_24)) {
+        if (static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->timer_30)<
+            static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->field_20)+
+            static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->field_24)) {
             progress=1.0f;
         } else {
-            if (static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->timer_30)<
-                static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_20)+
-                static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_24)+
-                static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_28)) {
+            if (static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->timer_30)<
+                static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->field_20)+
+                static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->field_24)+
+                static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->field_28)) {
                 progress=static_cast<float>(
-                    reinterpret_cast<NativeScreenInf*>(task)->field_20+
-                    reinterpret_cast<NativeScreenInf*>(task)->field_24+
-                    reinterpret_cast<NativeScreenInf*>(task)->field_28-
-                    static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->timer_30))/
-                    static_cast<float>(reinterpret_cast<NativeScreenInf*>(task)->field_28);
+                    reinterpret_cast<ScreenInf*>(task)->field_20+
+                    reinterpret_cast<ScreenInf*>(task)->field_24+
+                    reinterpret_cast<ScreenInf*>(task)->field_28-
+                    static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->timer_30))/
+                    static_cast<float>(reinterpret_cast<ScreenInf*>(task)->field_28);
             } else {
                 return 7;
             }
         }
     }
-    progress=static_cast<float>(static_cast<std::int32_t>(reinterpret_cast<NativeScreenInf*>(task)->field_1c))*progress;
+    progress=static_cast<float>(static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->field_1c))*progress;
 
     switch (progress_random.bounded(3)) {
     case 0:
     default:
-        process_graphics.viewports[3].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=0.0f;
-        process_graphics.viewports[1].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=0.0f;
-        process_graphics.viewports[0].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=0.0f;
-        process_graphics.viewports[5].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=0.0f;
+        process_graphics.viewports[3].points[reinterpret_cast<ScreenInf*>(task)->view_40].x=0.0f;
+        process_graphics.viewports[1].points[reinterpret_cast<ScreenInf*>(task)->view_40].x=0.0f;
+        process_graphics.viewports[0].points[reinterpret_cast<ScreenInf*>(task)->view_40].x=0.0f;
+        process_graphics.viewports[5].points[reinterpret_cast<ScreenInf*>(task)->view_40].x=0.0f;
         break;
     case 1: {
-        process_graphics.viewports[3].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=progress;
+        process_graphics.viewports[3].points[reinterpret_cast<ScreenInf*>(task)->view_40].x=progress;
         const float scaled=progress*window_state.scale;
-        process_graphics.viewports[1].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=scaled;
-        process_graphics.viewports[0].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=scaled;
-        process_graphics.viewports[5].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=scaled;
+        process_graphics.viewports[1].points[reinterpret_cast<ScreenInf*>(task)->view_40].x=scaled;
+        process_graphics.viewports[0].points[reinterpret_cast<ScreenInf*>(task)->view_40].x=scaled;
+        process_graphics.viewports[5].points[reinterpret_cast<ScreenInf*>(task)->view_40].x=scaled;
         break;
     }
     case 2: {
-        process_graphics.viewports[3].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=-progress;
+        process_graphics.viewports[3].points[reinterpret_cast<ScreenInf*>(task)->view_40].x=-progress;
         const float scaled=(-progress)*window_state.scale;
-        process_graphics.viewports[1].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=scaled;
-        process_graphics.viewports[0].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=scaled;
-        process_graphics.viewports[5].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=scaled;
+        process_graphics.viewports[1].points[reinterpret_cast<ScreenInf*>(task)->view_40].x=scaled;
+        process_graphics.viewports[0].points[reinterpret_cast<ScreenInf*>(task)->view_40].x=scaled;
+        process_graphics.viewports[5].points[reinterpret_cast<ScreenInf*>(task)->view_40].x=scaled;
         break;
     }
     }
@@ -81,25 +81,25 @@ std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {
     switch (progress_random.bounded(3)) {
     case 0:
     default:
-        process_graphics.viewports[3].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=0.0f;
-        process_graphics.viewports[1].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=0.0f;
-        process_graphics.viewports[0].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=0.0f;
-        process_graphics.viewports[5].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=0.0f;
+        process_graphics.viewports[3].points[reinterpret_cast<ScreenInf*>(task)->view_40].y=0.0f;
+        process_graphics.viewports[1].points[reinterpret_cast<ScreenInf*>(task)->view_40].y=0.0f;
+        process_graphics.viewports[0].points[reinterpret_cast<ScreenInf*>(task)->view_40].y=0.0f;
+        process_graphics.viewports[5].points[reinterpret_cast<ScreenInf*>(task)->view_40].y=0.0f;
         break;
     case 1: {
-        process_graphics.viewports[3].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=progress;
+        process_graphics.viewports[3].points[reinterpret_cast<ScreenInf*>(task)->view_40].y=progress;
         const float scaled=progress*window_state.scale;
-        process_graphics.viewports[1].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=scaled;
-        process_graphics.viewports[0].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=scaled;
-        process_graphics.viewports[5].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=scaled;
+        process_graphics.viewports[1].points[reinterpret_cast<ScreenInf*>(task)->view_40].y=scaled;
+        process_graphics.viewports[0].points[reinterpret_cast<ScreenInf*>(task)->view_40].y=scaled;
+        process_graphics.viewports[5].points[reinterpret_cast<ScreenInf*>(task)->view_40].y=scaled;
         break;
     }
     case 2: {
-        process_graphics.viewports[3].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=-progress;
+        process_graphics.viewports[3].points[reinterpret_cast<ScreenInf*>(task)->view_40].y=-progress;
         const float scaled=(-progress)*window_state.scale;
-        process_graphics.viewports[1].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=scaled;
-        process_graphics.viewports[0].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=scaled;
-        process_graphics.viewports[5].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=scaled;
+        process_graphics.viewports[1].points[reinterpret_cast<ScreenInf*>(task)->view_40].y=scaled;
+        process_graphics.viewports[0].points[reinterpret_cast<ScreenInf*>(task)->view_40].y=scaled;
+        process_graphics.viewports[5].points[reinterpret_cast<ScreenInf*>(task)->view_40].y=scaled;
         break;
     }
     }

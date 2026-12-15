@@ -10,8 +10,11 @@ namespace th20 {
 // Native startup allocates eight bytes: an observed zero word followed by the
 // real four-slot PMR resource. The word's meaning and startup body remain open.
 class LaserDataInf;
+class SprtGroupInf;
 class DiagnosticAllocator {
 public:
+    // Releases a loaded file slot (0x00447330).
+    void release_file_entry_447330(SprtGroupInf** entry);
     // Four original 92-byte native concrete LaserDataInf factory boundaries.
     // Only the ABI/call targets are established here; their C++ bodies and
     // the four large concrete beam constructors remain open.

@@ -8,7 +8,7 @@
 #include <cstdint>
 namespace th20 {
 SprtGroupInf* SprtCtrlInf::file_by_index(std::int32_t index) {
-    auto& loaded=static_cast<SprtCtrlInf*>(this)->files;
+    auto& loaded=this->files;
     return loaded[index];
 }
 }

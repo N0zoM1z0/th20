@@ -16,7 +16,7 @@ std::int32_t __cdecl screen_draw_hold_424e80(void* task) {
         float right;
         float bottom;
     } locals;
-    locals.view_slot=static_cast<NativeScreenInf*>(task)->view_40;
+    locals.view_slot=static_cast<ScreenInf*>(task)->view_40;
     locals.left=(native_screen_rect_width_640_56cdac-
                  native_screen_rect_inner_width_384_56cda4)/native_screen_half_2_56c8d0;
     locals.top=native_screen_top_16_56cd90;
@@ -25,8 +25,8 @@ std::int32_t __cdecl screen_draw_hold_424e80(void* task) {
                   native_screen_rect_inner_width_384_56cda4;
     locals.bottom=native_screen_top_16_56cd90+native_screen_height_448_56d7c0;
     screen_draw_rect_423650(&locals.left,
-        (static_cast<NativeScreenInf*>(task)->alpha_18<<24)|
-        static_cast<NativeScreenInf*>(task)->field_20);
+        (static_cast<ScreenInf*>(task)->alpha_18<<24)|
+        static_cast<ScreenInf*>(task)->field_20);
     return 1;
 }
 }

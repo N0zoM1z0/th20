@@ -19,14 +19,14 @@ void SprtCtrlInf::blit_surface_effect_44be40(
         std::int32_t file_index,std::int32_t texture_index,
         IDirect3DSurface9* source,const RECT* dest_rect,
         const RECT* source_rect,std::int32_t effect) {
-    auto& files=static_cast<SprtCtrlInf*>(this)->files;
+    auto& files=this->files;
     if (files[file_index]->textures[texture_index].texture==nullptr)
         return;
     flush_draws();
     // The acquired D3D9 surface and its optional locked pixel storage
     // belong to a single nested lifetime scope after the draw flush.
     {
-        auto& second_files=static_cast<SprtCtrlInf*>(this)->files;
+        auto& second_files=this->files;
         IDirect3DSurface9* dest_surface;
         if (second_files[file_index]->textures[texture_index].texture
                 ->GetSurfaceLevel(0,&dest_surface)!=D3D_OK)

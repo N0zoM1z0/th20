@@ -3,7 +3,7 @@
 // The original scoped fog-density value and reused fog-distance value
 // preserve the actual float bit representation and compiler stack lifetime.
 #include "Graphics.hpp"
-#include "NativeAnimationResetHooksView.hpp"
+#include "SprtCtrlInf.hpp"
 #include <cstdint>
 #include <d3d9.h>
 namespace th20 {

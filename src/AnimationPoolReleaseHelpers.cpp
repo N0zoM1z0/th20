@@ -14,8 +14,8 @@ void SprtInf::release_geometry_44c5f0() {
     }
 }
 int SprtCtrlInf::belongs_to_pool_44d970(SprtInf* animation) {
-    return animation >= &static_cast<SprtCtrlInf*>(this)->pool[0].animation &&
-           animation <= &static_cast<SprtCtrlInf*>(this)->pool[65535].animation;
+    return animation >= &this->pool[0].animation &&
+           animation <= &this->pool[65535].animation;
 }
 
 }

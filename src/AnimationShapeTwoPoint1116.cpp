@@ -17,10 +17,10 @@ std::int32_t SprtCtrlInf::draw_shape_43cd40(
        std::uint32_t color_first,std::uint32_t color_second,
        std::int32_t horizontal_anchor,std::int32_t /*reserved*/) {
     if (reinterpret_cast<std::uintptr_t>(
-          &static_cast<SprtCtrlInf*>(this)->colored_current[2])
+          &this->colored_current[2])
           >= reinterpret_cast<std::uintptr_t>(
-              &static_cast<SprtCtrlInf*>(this)->colored_vertices[0x10000])) return 0;
-    auto* vertices=static_cast<SprtCtrlInf*>(this)->colored_current;
+              &this->colored_vertices[0x10000])) return 0;
+    auto* vertices=this->colored_current;
     flush_draws();
     const float sine=scalar_math::sine(angle);
     const float cosine=scalar_math::cosine(angle);
@@ -49,10 +49,10 @@ std::int32_t SprtCtrlInf::draw_shape_43cd40(
                        anchors_x[1],anchors_y[1],sine,cosine,x,y);
     vertices[1].position.z=0.0f;
     vertices[0].position.z=0.0f;
-    vertices[0].position.x+=static_cast<SprtCtrlInf*>(this)->field_d0;
-    vertices[0].position.y+=static_cast<SprtCtrlInf*>(this)->field_d4;
-    vertices[1].position.x+=static_cast<SprtCtrlInf*>(this)->field_d0;
-    vertices[1].position.y+=static_cast<SprtCtrlInf*>(this)->field_d4;
+    vertices[0].position.x+=this->field_d0;
+    vertices[0].position.y+=this->field_d4;
+    vertices[1].position.x+=this->field_d0;
+    vertices[1].position.y+=this->field_d4;
     vertices[4].reciprocal_w=1.0f;
     vertices[3].reciprocal_w=1.0f;
     vertices[2].reciprocal_w=1.0f;
@@ -61,13 +61,13 @@ std::int32_t SprtCtrlInf::draw_shape_43cd40(
     vertices[0].color=color_first;
     vertices[1].color=color_second;
     graphics_disable_depth_writes(&process_graphics);
-    static_cast<SprtCtrlInf*>(this)->field_6000e0e=1;
+    this->field_6000e0e=1;
     this->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_LINESTRIP,1,
-           static_cast<SprtCtrlInf*>(this)->colored_current,sizeof(SpriteColoredVertex));
-    static_cast<SprtCtrlInf*>(this)->colored_current+=2;
-    ++static_cast<SprtCtrlInf*>(this)->field_c4;
+           this->colored_current,sizeof(SpriteColoredVertex));
+    this->colored_current+=2;
+    ++this->field_c4;
     return 0;
 }
 }

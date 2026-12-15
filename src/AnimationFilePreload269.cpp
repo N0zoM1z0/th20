@@ -25,7 +25,7 @@ SprtGroupInf* SprtCtrlInf::preload_anm_44ed40(
         std::lock_guard<std::recursive_mutex> guard(process_locks.slot(0x11));
         SprtGroupInf* file=process_allocator->allocate_object<SprtGroupInf>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\sprtlib.cpp:950 SprtGroupInf");
-        auto& files=static_cast<SprtCtrlInf*>(this)->files;
+        auto& files=this->files;
         files.at(index)=file;
         result=file;
         result->id=index;

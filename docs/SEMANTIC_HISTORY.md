@@ -438,3 +438,22 @@ Result:
 - The hand-written stand-ins and their headers were removed.
 
 Oracles: all 3815 units exact; link aliases 109 to 105; PI unchanged.
+
+### Self-casts and the last small views — 2026-12-15
+
+- 357 casts of `this` to the member function's own class were redundant, a
+  leftover of the folded views. They now read `this->member`; `this->` stays
+  where a local shares the member's name.
+- `NativeDiagnosticFileAllocator::release_file_entry_447330` is a
+  DiagnosticAllocator method.
+- `NativeScreenInf` and `NativeFrameDeviceClockView` were aliases of
+  ScreenInf and FPSInf; the sources use those names.
+- `NativeScreenMemoryView` had no user and was removed.
+
+The only overlay views left are `NativeGlyphQueueView` and the
+`NativeWindowFrameClockView` header name. The glyph queue view is a thiscall
+wrapper over the `std::pmr::list` at 0x005B66E0. Its 56-byte submit body
+calls `std::_Unfancy`, which `list::push_back` does not, so the original
+wrapper type is not yet identified.
+
+Oracles: all 3815 units exact; PI unchanged.

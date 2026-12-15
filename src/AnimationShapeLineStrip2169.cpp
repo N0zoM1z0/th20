@@ -22,10 +22,10 @@ std::int32_t SprtCtrlInf::draw_shape_43b0e0(
     // receiver +0x7D40E80 holds the mutable vertex write cursor.
     // This five-vertex closed line strip checks the same real 65,536x20B pool.
     if (reinterpret_cast<std::uintptr_t>(
-            &static_cast<SprtCtrlInf*>(this)->colored_current[5])
+            &this->colored_current[5])
             >= reinterpret_cast<std::uintptr_t>(
-            &static_cast<SprtCtrlInf*>(this)->colored_vertices[0x10000])) return 0;
-    SpriteColoredVertex* vertices=static_cast<SprtCtrlInf*>(this)->colored_current;
+            &this->colored_vertices[0x10000])) return 0;
+    SpriteColoredVertex* vertices=this->colored_current;
     flush_draws();
     const float sine=scalar_math::sine(angle);
     const float cosine=scalar_math::cosine(angle);
@@ -85,16 +85,16 @@ std::int32_t SprtCtrlInf::draw_shape_43b0e0(
     vertices[1].position.z=0.0f;
     vertices[0].position.z=0.0f;
     // Native emits eight separate 20B indexed vertex XY offset updates.
-    vertices[0].position.x+=static_cast<SprtCtrlInf*>(this)->field_d0;
-    vertices[0].position.y+=static_cast<SprtCtrlInf*>(this)->field_d4;
-    vertices[1].position.x+=static_cast<SprtCtrlInf*>(this)->field_d0;
-    vertices[1].position.y+=static_cast<SprtCtrlInf*>(this)->field_d4;
-    vertices[2].position.x+=static_cast<SprtCtrlInf*>(this)->field_d0;
-    vertices[2].position.y+=static_cast<SprtCtrlInf*>(this)->field_d4;
-    vertices[3].position.x+=static_cast<SprtCtrlInf*>(this)->field_d0;
-    vertices[3].position.y+=static_cast<SprtCtrlInf*>(this)->field_d4;
-    vertices[4].position.x+=static_cast<SprtCtrlInf*>(this)->field_d0;
-    vertices[4].position.y+=static_cast<SprtCtrlInf*>(this)->field_d4;
+    vertices[0].position.x+=this->field_d0;
+    vertices[0].position.y+=this->field_d4;
+    vertices[1].position.x+=this->field_d0;
+    vertices[1].position.y+=this->field_d4;
+    vertices[2].position.x+=this->field_d0;
+    vertices[2].position.y+=this->field_d4;
+    vertices[3].position.x+=this->field_d0;
+    vertices[3].position.y+=this->field_d4;
+    vertices[4].position.x+=this->field_d0;
+    vertices[4].position.y+=this->field_d4;
     vertices[4].reciprocal_w=1.0f;
     vertices[3].reciprocal_w=1.0f;
     vertices[2].reciprocal_w=1.0f;
@@ -106,12 +106,12 @@ std::int32_t SprtCtrlInf::draw_shape_43b0e0(
     vertices[2].color=second_color;
     vertices[1].color=second_color;
     graphics_disable_depth_writes(&process_graphics);
-    static_cast<SprtCtrlInf*>(this)->field_6000e0e=1;
+    this->field_6000e0e=1;
     this->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);
-    process_graphics.get_device()->DrawPrimitiveUP(D3DPT_LINESTRIP,4,static_cast<SprtCtrlInf*>(this)->colored_current,sizeof(SpriteColoredVertex));
-    static_cast<SprtCtrlInf*>(this)->colored_current+=5;
-    ++static_cast<SprtCtrlInf*>(this)->field_c4;
+    process_graphics.get_device()->DrawPrimitiveUP(D3DPT_LINESTRIP,4,this->colored_current,sizeof(SpriteColoredVertex));
+    this->colored_current+=5;
+    ++this->field_c4;
     return 0;
 }
 }

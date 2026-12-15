@@ -8,7 +8,7 @@
 #include <cstdint>
 namespace th20 {
 void SprtInf::finish_stage_488900() {
-    reinterpret_cast<SprtInf*>(this)->activate_display(3);
+    this->activate_display(3);
 }
 void FrontInf::clear_spell_effects_488ab0() {
     (*reinterpret_cast<std::array<SprtInf*,2>*>(

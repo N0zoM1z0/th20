@@ -6,7 +6,7 @@
 #include "Graphics.hpp"
 #include "Matrix4.hpp"
 #include "NativeGraphicsModeAction.hpp"
-#include "NativeAnimationResetHooksView.hpp"
+#include "SprtCtrlInf.hpp"
 
 #include <d3dx9math.h>
 #include <cstddef>

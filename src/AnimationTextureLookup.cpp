@@ -16,7 +16,7 @@ static_assert(sizeof(SprtGroupTexInf) == 0x18);
 static_assert(offsetof(SprtGroupInf, textures) == 0x58);
 #endif
 IDirect3DBaseTexture9* SprtCtrlInf::texture_for_sprite(std::uint32_t id) {
-    auto& files = static_cast<SprtCtrlInf*>(this)->files;
+    auto& files = this->files;
     return files.at(static_cast<std::int32_t>(id) >> 8)->textures[id & 0xffu].texture;
 }
 } // namespace th20

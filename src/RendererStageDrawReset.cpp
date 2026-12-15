@@ -1,4 +1,4 @@
-#include "NativeAnimationResetHooksView.hpp"
+#include "SprtCtrlInf.hpp"
 
 #include <cstdint>
 

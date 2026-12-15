@@ -9,7 +9,7 @@
 namespace th20 {
 void AsciiInf::enqueue_470180(std::function<void()> task) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(18));
-    reinterpret_cast<AsciiInf*>(this)->pending_tasks.push_back(std::move(task));
+    this->pending_tasks.push_back(std::move(task));
 }
 #if defined(_M_IX86)
 static_assert(sizeof(std::function<void()>)==0x28);

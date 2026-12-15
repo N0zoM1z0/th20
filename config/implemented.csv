@@ -1417,7 +1417,7 @@ th20::SprtGroupInf::clear
 th20::SprtCtrlInf::cleanup_texture_44c510
 th20::SprtCtrlInf::release_file_slot_44c430
 th20::SprtCtrlInf::detach_file_44fd30
-th20::NativeDiagnosticFileAllocator::release_file_entry_447330
+th20::DiagnosticAllocator::release_file_entry_447330
 "std::array<th20::SprtGroupInf*,42>::size"
 th20::format_text_447940
 th20::SprtCtrlInf::release_animation

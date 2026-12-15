@@ -14,22 +14,22 @@
 #include <cstdint>
 #include <string_view>
 namespace th20 {
-#define CARD_RECORD() (progress_save_manager_5c6108->primary_profile()->spells[reinterpret_cast<CardInf*>(this)->spell_index])
+#define CARD_RECORD() (progress_save_manager_5c6108->primary_profile()->spells[this->spell_index])
 #define CARD_CAPTURE() CARD_RECORD().captures[which]
 #define CARD_ATTEMPT() CARD_RECORD().attempts[which]
 
 std::int32_t CardInf::draw_487590() {
-    if ((reinterpret_cast<CardInf*>(this)->spell_flags.bits&1u)!=0) {
-        SprtInf* animation=reinterpret_cast<CardInf*>(this)->info_handles[2].resolve();
+    if ((this->spell_flags.bits&1u)!=0) {
+        SprtInf* animation=this->info_handles[2].resolve();
         if (animation!=nullptr) {
             current_ascii->set_font(2);
             current_ascii->set_layer(2);
             std::uint8_t alpha=reinterpret_cast<AnimationColorChannels*>(
                 &reinterpret_cast<NativeParticleAnimationAccess*>(animation)->color_ref_45d0e0())->alpha;
             current_ascii->set_alpha(alpha);
-            if ((reinterpret_cast<CardInf*>(this)->spell_flags.bits>>1)&1u) {
+            if ((this->spell_flags.bits>>1)&1u) {
                 FVector count_position(266.0f,37.0f,0.0f);
-                current_ascii->render_number(count_position,static_cast<std::uint32_t>(reinterpret_cast<CardInf*>(this)->bonus),8,' ');
+                current_ascii->render_number(count_position,static_cast<std::uint32_t>(this->bonus),8,' ');
             } else {
                 FVector dollar_position(282.0f,37.0f,0.0f);
                 current_ascii->render_text(dollar_position,"$");

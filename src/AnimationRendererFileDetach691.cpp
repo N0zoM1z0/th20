@@ -13,7 +13,7 @@ struct NativeAnimationFlagByte4b0 { std::uint8_t bit0 : 1; std::uint8_t bit1 : 1
 void SprtCtrlInf::detach_file_44fd30(SprtGroupInf* file,char flag) {
     if(file == nullptr) { } else {
         for(std::int32_t view=0;view<1;++view) {
-            auto* renderer = &static_cast<SprtCtrlInf*>(this)->renderers[view];
+            auto* renderer = &this->renderers[view];
             {
                 IntrusiveIterator<SprtInf> iterator=reinterpret_cast<IntrusiveList<SprtInf>*>(renderer)->begin();
                 IntrusiveIterator<SprtInf>* end=renderer->main.end();
@@ -29,7 +29,7 @@ void SprtCtrlInf::detach_file_44fd30(SprtGroupInf* file,char flag) {
                 }
             }
             {
-                auto* secondary = &static_cast<SprtCtrlInf*>(this)->renderers[view].secondary;
+                auto* secondary = &this->renderers[view].secondary;
                 IntrusiveIterator<SprtInf> iterator=secondary->begin();
                 IntrusiveIterator<SprtInf>* end=secondary->end();
                 for(;iterator.differs(end);iterator.advance()) {

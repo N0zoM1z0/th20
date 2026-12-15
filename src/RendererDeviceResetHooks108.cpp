@@ -2,7 +2,7 @@
 // original 1954B Window D3D9 state restoration Boss.
 // Each literal is an authentic store into the large native
 // SprtCtrlInf record, not a temporary or hand-inserted opcode.
-#include "NativeAnimationResetHooksView.hpp"
+#include "SprtCtrlInf.hpp"
 #include <cstdint>
 namespace th20 {
 void SprtCtrlInf::restart_state_41db40() {

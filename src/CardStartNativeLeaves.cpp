@@ -18,7 +18,7 @@ struct NativeCardBit9Field {
 };
 static_assert(sizeof(NativeCardBit9Field)==4);
 void CardInf::clear_capture_effect_flag_4888c0() {
-    reinterpret_cast<CardInf*>(this)->spell_flags.bits &= ~0x80u;
+    this->spell_flags.bits &= ~0x80u;
 }
 void CardInf::set_spell_flag9_488960(std::uint32_t value) {
     reinterpret_cast<NativeCardBit9Field*>(
@@ -29,7 +29,7 @@ void ProgressSpell::increment_attempt(std::int32_t kind) {
         ++attempts[kind];
 }
 void SprtInf::start_stage_4888e0() {
-    reinterpret_cast<SprtInf*>(this)->activate_display(2);
+    this->activate_display(2);
 }
 void FrontInf::start_spell_effects_488a60() {
     (*reinterpret_cast<std::array<SprtInf*,2>*>(

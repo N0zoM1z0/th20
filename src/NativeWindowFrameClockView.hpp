@@ -48,7 +48,6 @@ static_assert(offsetof(FPSInf,frame_timestamp)==0xd0);
 static_assert(offsetof(FPSInf,frame_breakdown)==0xe0);
 #endif
 namespace th20 {
-using NativeFrameDeviceClockView = ::FPSInf;
 extern FPSInf* native_frame_device_5c4a00;
 FPSInf* create_fps_task();
 }

@@ -3,7 +3,7 @@
 // triangle strip. The Graphics and SprtCtrlInf objects are the real
 // process globals; no replacement device/cache storage is introduced.
 #include "NativeArrayConstruct.hpp"
-#include "NativeAnimationResetHooksView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "SprtCtrlInf.hpp"
 #include "ColoredVertex.hpp"
 #include "Graphics.hpp"

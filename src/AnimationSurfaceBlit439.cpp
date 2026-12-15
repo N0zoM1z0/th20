@@ -9,7 +9,7 @@
 #include <cstdint>
 namespace th20 {
 void SprtCtrlInf::blit_surface_rect_44bb10(const SurfaceCaptureRequest* command) {
-    auto& files=static_cast<SprtCtrlInf*>(this)->files;
+    auto& files=this->files;
     if (files[command->file_index]->textures[command->texture_index].texture == nullptr)
         return;
     flush_draws();
@@ -18,7 +18,7 @@ void SprtCtrlInf::blit_surface_rect_44bb10(const SurfaceCaptureRequest* command)
     // This genuine surface-owner scope also restores the native /Od NOP
     // after the flush call; do not substitute a synthetic empty statement.
     {
-        auto& second_files=static_cast<SprtCtrlInf*>(this)->files;
+        auto& second_files=this->files;
         IDirect3DSurface9* surface;
         if (second_files[command->file_index]->textures[command->texture_index].texture
                 ->GetSurfaceLevel(0,&surface)!=D3D_OK)
@@ -32,7 +32,7 @@ void SprtCtrlInf::blit_surface_rect_44bb10(const SurfaceCaptureRequest* command)
             surface->Release();
             return;
         }
-        auto& third_files=static_cast<SprtCtrlInf*>(this)->files;
+        auto& third_files=this->files;
         third_files[command->file_index]->textures[command->texture_index].texture->AddDirtyRect(nullptr);
         surface->Release();
     }

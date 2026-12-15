@@ -18,17 +18,17 @@ public:
                            std::uint32_t p3,std::uint32_t p4,std::int32_t draw_priority);
 };
 namespace th20 {
-using NativeScreenInf = ::ScreenInf;
+using ScreenInf = ::ScreenInf;
 #if defined(_M_IX86)
-static_assert(sizeof(NativeScreenInf)==0x44);
-static_assert(offsetof(NativeScreenInf,timer_30)==0x30);
-static_assert(offsetof(NativeScreenInf,view_40)==0x40);
+static_assert(sizeof(ScreenInf)==0x44);
+static_assert(offsetof(ScreenInf,timer_30)==0x30);
+static_assert(offsetof(ScreenInf,view_40)==0x40);
 #endif
-NativeScreenInf* __cdecl screen_factory_4250f0(std::int32_t mode,std::uint32_t p1,
+ScreenInf* __cdecl screen_factory_4250f0(std::int32_t mode,std::uint32_t p1,
     std::uint32_t p2,std::uint32_t p3,std::uint32_t p4,std::int32_t priority,std::uint32_t view);
-NativeScreenInf* screen_effect_priority(std::int32_t mode, std::uint32_t p1,
+ScreenInf* screen_effect_priority(std::int32_t mode, std::uint32_t p1,
     std::uint32_t p2, std::uint32_t p3, std::uint32_t p4, std::int32_t priority);
 // Native 37B default-priority wrapper, selected by BombBaseInf/Screen callers.
-NativeScreenInf* __cdecl screen_effect_default_425090(std::int32_t mode,std::uint32_t p1,
+ScreenInf* __cdecl screen_effect_default_425090(std::int32_t mode,std::uint32_t p1,
     std::uint32_t p2,std::uint32_t p3,std::uint32_t p4);
 }
