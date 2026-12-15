@@ -14,8 +14,8 @@ struct Context;
 class RenderMeshInf {
 public:
     std::int32_t columns, rows;
-    AnimationHandle root;
-    AnimationHandle* strip_handles;
+    SprtID root;
+    SprtID* strip_handles;
     SprtInf** strips;
     sprtVERTEXC* vertices;
     FVector* positions;

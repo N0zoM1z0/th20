@@ -194,7 +194,7 @@ static_assert(offsetof(AnimationBase, flags) + offsetof(AnimationFlags, byte_02)
 class SprtInf {
 public:
     AnimationBase base;
-    AnimationHandle handle;
+    SprtID handle;
     std::uint32_t index;
     Timer timer_4c8, timer_4d8;
     std::uint32_t field_4e8;

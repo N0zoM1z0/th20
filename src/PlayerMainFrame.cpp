@@ -137,7 +137,7 @@ std::int32_t PlayerInf::update_main_frame() {
     dx = native_player_direction_table[field_67c][0];
     dy = native_player_direction_table[field_67c][1];
     if (focused_mode()) {
-        // Native Player+0x60C is constructed as a real AnimationHandle.
+        // Native Player+0x60C is constructed as a real SprtID.
         // Its equality call has the exact 45-byte original physical code
         // also used by EffectAnimationHandle::matches_value at 0x00449430.
         if (handle_60c == std::uint32_t{0}) {

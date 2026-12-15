@@ -12,7 +12,7 @@ std::int32_t ShotInf::hit_visual(const FVector&, const Vector2*, float, float) {
     float spread;
     auto& angle=motion.angle_ref();
     spread=progress_random.signed_range(native_pi/180.0f*20.0f);
-    AnimationHandle handle=file->spawn("effect",148,motion.position_ref(),static_cast<float>(angle+spread),-1,nullptr);
+    SprtID handle=file->spawn("effect",148,motion.position_ref(),static_cast<float>(angle+spread),-1,nullptr);
     return finish_hit();
 }
 std::int32_t ShotInf::hit_growing_visual(const FVector&, const Vector2*, float, float) {
@@ -21,7 +21,7 @@ std::int32_t ShotInf::hit_growing_visual(const FVector&, const Vector2*, float, 
     float spread;
     auto& angle=motion.angle_ref();
     spread=progress_random.signed_range(native_pi/180.0f*20.0f);
-    AnimationHandle handle=file->spawn("effect",148,motion.position_ref(),static_cast<float>(angle+spread),-1,nullptr);
+    SprtID handle=file->spawn("effect",148,motion.position_ref(),static_cast<float>(angle+spread),-1,nullptr);
     auto* animation=handle.resolve();
     animation->interpolate_scale_range(20,0,{1.0f,1.0f},{3.0f,3.0f});
     animation->set_red(static_cast<std::uint8_t>(progress_random.bounded(128))+127);

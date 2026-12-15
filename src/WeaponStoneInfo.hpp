@@ -39,7 +39,7 @@ class RenderMeshInf;
 class WeaponStoneInf : public TaskInf {
 public:
     Timer timer_10;
-    AnimationHandle handle_20;
+    SprtID handle_20;
     SprtGroupInf* animation_file;
     Weapon* weapon_28;
     Weapon* weapon_2c;

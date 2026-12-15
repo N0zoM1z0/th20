@@ -4,7 +4,7 @@ void YELLOW_FIRST_OWNER::reset() {
     field_10 = 1;
     timer_24 = 0;
     auxiliary_timer = 0;
-    YELLOW_FIRST_ANIMATIONS.fill(AnimationHandle(0));
+    YELLOW_FIRST_ANIMATIONS.fill(SprtID(0));
     YELLOW_FIRST_DAMAGE.fill(DamageHandle(0));
     YELLOW_FIRST_PHASE_ANIMATION = 0;
 }

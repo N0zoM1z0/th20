@@ -8,7 +8,7 @@ namespace th20 {
 
 // Each original Reimu BombBaseInf object owns 24 independently animated orbs.
 struct ReimuBombOrb {
-    AnimationHandle animation;
+    SprtID animation;
     Motion motion;
     VectorInterpolation interpolation;
     std::int32_t active;

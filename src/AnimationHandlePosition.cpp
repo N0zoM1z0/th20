@@ -1,5 +1,5 @@
 #include "IntrusiveListAnimation.hpp"
-// Complete original AnimationHandle comparison and position protocol.
+// Complete original SprtID comparison and position protocol.
 // Uses the real four-byte handle, external Renderer handle resolution and
 // the original full SprtInf FVector position value owner at +0x5BC.
 #include "AnimationHandle.hpp"
@@ -7,10 +7,10 @@
 #include "Animation.hpp"
 #include "Vector3.hpp"
 namespace th20 {
-bool AnimationHandle::operator!=(std::uint32_t input) const {
+bool SprtID::operator!=(std::uint32_t input) const {
     return value != input;
 }
-void AnimationHandle::set_position(const FVector& position) {
+void SprtID::set_position(const FVector& position) {
     current_animation_pool->set_handle_position(value,position);
 }
 // Entire native 246-byte pool-owned animation interruption, including

@@ -11,10 +11,10 @@
 namespace th20 {
 
 std::int32_t starting_new_game();
-void __fastcall cancel_animation_handle(const AnimationHandle& handle);
-void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle(const SprtID& handle);
+void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
 
-AnimationHandle SprtGroupInf::spawn_flag4(const char* expected_stem,
+SprtID SprtGroupInf::spawn_flag4(const char* expected_stem,
         std::int32_t script, std::int32_t layer, SprtInf** output) {
     return spawn(expected_stem, script, nullptr, 0.0f, layer, 4, output);
 }
@@ -68,7 +68,7 @@ void FrontInf::enable() {
         handle_90 = front_file->spawn("front", 100, -1, nullptr);
     if ((session.clamped_field_1f4() == 1 && current_game_controller->restart() == 0 &&
          session.clamped_continue_count() == 0) || ((front_flags.bits >> 13) & 1) != 0) {
-        AnimationHandle marker = front_file->spawn("front", 57, -1, nullptr);
+        SprtID marker = front_file->spawn("front", 57, -1, nullptr);
         FVector position;
         position.x = 0.0f;
         position.y = player(0)->motion_parameter_10_value() * 2.0f - 80.0f;

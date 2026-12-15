@@ -30,7 +30,7 @@ public:
     std::uint32_t field_20;
     th20::SprtGroupInf* shot_animation_file_value;
     th20::SprtInf animation;
-    th20::AnimationHandle handle_60c, handle_610;
+    th20::SprtID handle_60c, handle_610;
     th20::FVector position;
     th20::IntPoint fixed_position, point_628, point_630;
     th20::FVector vector_638;

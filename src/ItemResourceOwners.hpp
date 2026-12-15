@@ -14,7 +14,7 @@ namespace th20 {
 // Native storage corroborated by constructors, array strides and deleting sizes.
 // Effect handle composition follows the native four-byte storage.
 struct EffectAnimationHandle {
-    AnimationHandle handle;
+    SprtID handle;
     EffectAnimationHandle() noexcept;
     bool matches_value(std::uint32_t input);
     bool missing();
@@ -55,11 +55,11 @@ public:
     std::int32_t process_queued_effects();
     void queue_effect(std::int32_t delay_frames, std::int32_t kind,
                       const th20::EffectParameters& parameters, th20::SprtInf* existing_animation);
-    th20::AnimationHandle spawn_effect(std::int32_t kind, const th20::EffectParameters& parameters,
+    th20::SprtID spawn_effect(std::int32_t kind, const th20::EffectParameters& parameters,
                                  th20::SprtInf* existing_animation);
     // Alternate original effect spawn: flag-4 SprtGroupInf creation and
     // the same callback table, but no recursive SprtInf flag setting.
-    th20::AnimationHandle spawn_effect_variant(std::int32_t kind,
+    th20::SprtID spawn_effect_variant(std::int32_t kind,
                                          const th20::EffectParameters* parameters,
                                          th20::SprtInf* existing_animation);
     // Nonzero once the effect files are loaded (+0x38; folded getter 0x00438520).
@@ -76,8 +76,8 @@ public:
     th20::Timer age;
     th20::Cursor category, selection;
     std::int32_t saved_selection;
-    th20::AnimationHandle handle_c4, handle_c8, handle_cc, handle_d0, handle_d4;
-    th20::AnimationHandle handle_d8, handle_dc, handle_e0, handle_e4;
+    th20::SprtID handle_c4, handle_c8, handle_cc, handle_d0, handle_d4;
+    th20::SprtID handle_d8, handle_dc, handle_e0, handle_e4;
     th20::FVector selection_position;
     char names[88][256];
     char descriptions[88][5][256];

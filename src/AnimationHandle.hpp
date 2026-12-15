@@ -8,13 +8,14 @@ namespace th20 {
 class SprtInf;
 struct FVector;
 
-// REF-017: four-byte values constructed in Notice's seven-element array and
-// secondary member. Native resolve clears a value when its lookup fails.
-struct AnimationHandle {
+// The original four-byte animation handle, named SprtID by the allocation
+// label effect.cpp:430 and by SprtCtrlInf::getSprt(SprtID). The low 16 bits
+// index the pool record; resolve clears a handle whose lookup fails.
+struct SprtID {
     std::uint32_t value;
 
-    AnimationHandle() noexcept;
-    explicit AnimationHandle(std::uint32_t input);
+    SprtID() noexcept;
+    explicit SprtID(std::uint32_t input);
     // Native word assignment; the shared physical head is audited separately.
     void operator=(std::uint32_t input);
     SprtInf* resolve();
@@ -45,6 +46,9 @@ struct AnimationHandle {
     // EffectAnimationHandle equality (possible original COMDAT folding);
     // no second physical original body is credited.
     bool operator==(std::uint32_t input) const;
+    std::uint32_t operator&(std::uint32_t mask) const;
+    bool operator==(const SprtID& other) const;
+    bool operator!=(const SprtID& other) const;
     void apply_previous_file_sprite(std::int32_t script);
     void set_rotation(float value);
     void set_position(const FVector& position);
@@ -62,7 +66,7 @@ struct AnimationHandle {
     void set_flag_4b4_recursively();
 };
 
-static_assert(sizeof(AnimationHandle) == 4);
-static_assert(offsetof(AnimationHandle, value) == 0);
+static_assert(sizeof(SprtID) == 4);
+static_assert(offsetof(SprtID, value) == 0);
 
 } // namespace th20

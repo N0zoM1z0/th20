@@ -15,7 +15,7 @@
 #include <cstring>
 
 namespace th20 {
-void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
 
 void MsgInf::resume_animation() {
     for (std::int32_t i = 0; i < 4; ++i) {
@@ -146,7 +146,7 @@ std::int32_t PauseInf::hud_hidden_value() { return mode; }
 
 namespace th20 {
 
-std::int32_t NativeWindowCaptureRenderer::queue_sprite_capture(AnimationHandle handle, std::int32_t x,
+std::int32_t NativeWindowCaptureRenderer::queue_sprite_capture(SprtID handle, std::int32_t x,
     std::int32_t y, std::int32_t width, std::int32_t height) {
     auto* animation = handle.resolve();
     auto* sprite = animation->sprite_data();

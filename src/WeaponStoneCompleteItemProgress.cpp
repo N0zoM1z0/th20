@@ -6,7 +6,7 @@
 #include "Animation.hpp"
 
 namespace th20 {
-void __fastcall cancel_animation_handle(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle(const SprtID& handle);
 
 void WeaponStoneInf::complete_item_progress() {
     process_sound.request_effect_at(0x1c,player(0)->position_ref().x);

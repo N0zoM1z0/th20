@@ -2,7 +2,7 @@
 // Original 0x004FACA0: 1,518 bytes, 418 native instructions, 60 independently
 // audited original E8/HIGHLOW relocation fields. The real shot-data script
 // bases +0x88/+0xA8 are observed; their larger serialized schema is open.
-// The shared option pointer/counter and full AnimationHandle assignments
+// The shared option pointer/counter and full SprtID assignments
 // reproduce the original MSVC i386 aggregate-return/position ABI.
 #include "Player.hpp"
 #include "AnimationFile.hpp"
@@ -14,8 +14,8 @@
 #include <utility>
 
 namespace th20 {
-void __fastcall cancel_animation_handle(const AnimationHandle&);
-void __fastcall clear_animation_handle_value(AnimationHandle&);
+void __fastcall cancel_animation_handle(const SprtID&);
+void __fastcall clear_animation_handle_value(SprtID&);
 
 } // namespace th20
 

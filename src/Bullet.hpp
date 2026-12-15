@@ -74,7 +74,7 @@ struct Bullet {
     std::int32_t state;
     std::uint32_t field_54;
     BulletStyle* style;
-    AnimationHandle animation_handle;
+    SprtID animation_handle;
     Bullet* draw_next;
     FVector position,velocity;
     Vector2 size;
@@ -126,7 +126,7 @@ struct Bullet {
     std::int32_t reflect_at_left_x();
 };
 using BulletPool = std::array<Bullet,2001>;
-using BulletHandles = std::array<AnimationHandle,2001>;
+using BulletHandles = std::array<SprtID,2001>;
 class BulletInf final : public TaskInf {
 public:
     Bullet* next_bullet;
@@ -161,7 +161,7 @@ public:
     IntrusiveList<Bullet>& free_list();
     IntrusiveList<Bullet>& active_list();
     void store_cancel_handle(std::int32_t index, std::uint32_t value);
-    AnimationHandle get_cancel_handle(std::int32_t index);
+    SprtID get_cancel_handle(std::int32_t index);
     Vector2& vector_4c_ref();
     std::int32_t fire(const ShotParameters& parameters, std::shared_ptr<ShotMetadata> metadata);
     std::int32_t emit(const ShotParameters& parameters, std::shared_ptr<ShotMetadata> metadata,

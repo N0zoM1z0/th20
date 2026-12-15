@@ -5,7 +5,7 @@
 #define TH20_DECLARE_GREEN_FIRST(Name) \
 class Name : public th20::Weapon { \
 public: \
-    th20::AnimationHandle phase_animation; \
+    th20::SprtID phase_animation; \
     th20::Timer phase_timer, secondary_timer; \
     Name() = default; \
     void reset() override; \

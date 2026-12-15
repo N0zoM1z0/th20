@@ -1,5 +1,5 @@
 // Original whole 60B ribbon segment constructor at 0x0045D610.
-// Real 60 Vector2 positions and 60 AnimationHandle color cells are
+// Real 60 Vector2 positions and 60 SprtID color cells are
 // default-constructed before the 60 float radius values are zeroed.
 // Only radius is value-initialized; this is the native no-EH ABI.
 #include "NativeRibbonPolygonGroup.hpp"

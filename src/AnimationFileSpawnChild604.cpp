@@ -7,7 +7,7 @@
 
 namespace th20 {
 
-AnimationHandle SprtGroupInf::spawn_child(std::int32_t script,SprtInf* parent,std::uint32_t flags) {
+SprtID SprtGroupInf::spawn_child(std::int32_t script,SprtInf* parent,std::uint32_t flags) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));
     ++field_68;
     SprtInf* const animation=current_animation_pool->allocate_animation();
@@ -19,7 +19,7 @@ AnimationHandle SprtGroupInf::spawn_child(std::int32_t script,SprtInf* parent,st
     if((flags&4u)!=0) animation->base.flags.word_04|=0x40000u;
     else animation->base.flags.word_04&=~0x40000u;
     bind_animation(animation,script,parent);
-    AnimationHandle result;
+    SprtID result;
     animation->field_574=flags;
     if(renderer_value!=0) {
         if((flags&4u)!=0 && (flags&2u)!=0) {

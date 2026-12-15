@@ -9,8 +9,8 @@
 #include "MotionMath.hpp"
 #include "ScalarMath.hpp"
 namespace th20 {
-void __fastcall cancel_animation_handle(const AnimationHandle&);
-void __fastcall cancel_animation_handle_mode3(const AnimationHandle&);
+void __fastcall cancel_animation_handle(const SprtID&);
+void __fastcall cancel_animation_handle_mode3(const SprtID&);
 std::int32_t ShotInf::update_follow_beam() {
     auto* record=context->player()->shot_record(record_index);
     FVector position,offset;

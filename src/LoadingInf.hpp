@@ -16,7 +16,7 @@ public:
     Worker worker;
     std::uint32_t field_20 = 0;
     SprtInf resident;
-    AnimationHandle signal;
+    SprtID signal;
     SprtGroupInf* signal_file = nullptr;
     std::int32_t signal_stage = 0;
     std::int32_t text_stage = 0;

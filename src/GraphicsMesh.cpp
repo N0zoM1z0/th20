@@ -3,8 +3,8 @@
 #include "Animation.hpp"
 #include "SpriteVertices.hpp"
 namespace th20 {
-AnimationHandle Graphics::create_grid_strip(std::int32_t rows,std::int32_t script) {
-    AnimationHandle handle=process_graphics.text_anm->spawn(nullptr,script,41,nullptr);
+SprtID Graphics::create_grid_strip(std::int32_t rows,std::int32_t script) {
+    SprtID handle=process_graphics.text_anm->spawn(nullptr,script,41,nullptr);
     SprtInf* animation=handle.resolve();
     animation->allocate_geometry(sizeof(sprtVERTEXC)*rows*2);
     if (rows>2) {
@@ -19,8 +19,8 @@ AnimationHandle Graphics::create_grid_strip(std::int32_t rows,std::int32_t scrip
     } else animation->base.flags.bytes_00.animation_mode=0;
     return handle;
 }
-AnimationHandle Graphics::create_surface_strip(std::int32_t rows,std::int32_t script) {
-    AnimationHandle handle=process_graphics.text_anm->spawn(nullptr,script,42,nullptr);
+SprtID Graphics::create_surface_strip(std::int32_t rows,std::int32_t script) {
+    SprtID handle=process_graphics.text_anm->spawn(nullptr,script,42,nullptr);
     SprtInf* animation=handle.resolve();
     animation->allocate_geometry(sizeof(sprtVERTEXC)*rows*2);
     if (rows>2) {

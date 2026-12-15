@@ -1,5 +1,5 @@
 // Original complete 662-byte game-owned Bullet cancellation path. Genuine
-// AnimationHandle return objects, distinct handle-mode forwarders, actual
+// SprtID return objects, distinct handle-mode forwarders, actual
 // context effects, positional sound, item drops and float Timer assignments.
 #include "Bullet.hpp"
 #include "Animation.hpp"
@@ -10,8 +10,8 @@
 
 namespace th20 {
 
-void __fastcall cancel_animation_handle(const AnimationHandle& handle);
-void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle(const SprtID& handle);
+void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
 
 std::int32_t Bullet::cancel(std::int32_t mode) {
     const std::int32_t original_view=view_index;

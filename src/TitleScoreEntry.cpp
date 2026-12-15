@@ -13,7 +13,7 @@ namespace th20 {
 extern InputButtonState* process_input_views[4];
 extern const char* name_entry_characters;
 void release_scene_task_4217c0(void* task);
-void __fastcall cancel_animation_handle(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle(const SprtID& handle);
 
 std::int32_t ProgressProfile::insert_current_score() {
     auto* entry = scores[session.mode()];

@@ -10,7 +10,7 @@ namespace th20 {
 class SprtInf;
 class EffectChargePointInf : public SprtFuncBaseInf {
 public:
-    std::array<AnimationHandle,200> colors_08;
+    std::array<SprtID,200> colors_08;
     std::array<FVector,200> positions_328;
     std::array<FVector,200> vectors_c88;
     // Update treats all 200 words as integer stages (0, 1, 2), not floats.

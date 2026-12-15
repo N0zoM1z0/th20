@@ -5,7 +5,7 @@
 // real free-list offset 0x06000718. This source does not invent a padded
 // 96-MiB class or claim full Renderer startup/whole-game linkage.
 // Pool reuse acts on actual typed PooledAnimation (0x600B stride), copies
-// its real +0x5FC index into SprtInf+0x4C4, not AnimationHandle+0x4C0.
+// its real +0x5FC index into SprtInf+0x4C4, not SprtID+0x4C0.
 // Two original physical list-head/front calls intentionally stay distinct;
 // the second result feeds node_value() directly as in the original PE.
 #include "AnimationRuntimeOwner.hpp"

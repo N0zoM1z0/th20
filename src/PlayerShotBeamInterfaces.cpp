@@ -8,7 +8,7 @@
 namespace th20 {
 IntPoint& PlayerOption::previous_fixed_ref() { return previous_fixed_position; }
 std::uint32_t PlayerOption::slot_index() const { return field_f8; }
-AnimationHandle ShotInf::animation_handle() { return handle_18; }
+SprtID ShotInf::animation_handle() { return handle_18; }
 void Motion::add_position(const FVector& input) { position+=input; }
 void HitInf::set_length(float value) { dimensions.x=value; }
 void HitInf::set_beam_angle(float value) { motion.set_angle(value); angle=value; }

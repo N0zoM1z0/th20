@@ -13,7 +13,7 @@ void AnimationPoolOwner::set_handle_scale(std::uint32_t index, float x, float y)
     animation->base.vector_50.y = y;
 }
 
-void AnimationHandle::set_scale(float x, float y) {
+void SprtID::set_scale(float x, float y) {
     current_animation_pool->set_handle_scale(value, x, y);
 }
 
@@ -24,15 +24,15 @@ void AnimationPoolOwner::set_handle_scale_58(std::uint32_t index, float x, float
     animation->base.vector_58.y = y;
 }
 
-void AnimationHandle::set_scale_58(float x, float y) {
+void SprtID::set_scale_58(float x, float y) {
     current_animation_pool->set_handle_scale_58(value, x, y);
 }
 
-float AnimationHandle::scale_x() {
+float SprtID::scale_x() {
     return resolve_or_resident_44cf10()->scale_x_value();
 }
 
-float AnimationHandle::scale_y() {
+float SprtID::scale_y() {
     return resolve_or_resident_44cf10()->scale_y_value();
 }
 

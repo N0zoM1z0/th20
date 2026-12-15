@@ -67,7 +67,7 @@ th20::SoundEffectChannel::release
 th20::Timer::at_least
 th20::Timer::equals
 th20::Timer::less_than
-th20::AnimationHandle::AnimationHandle
+th20::SprtID::AnimationHandle
 th20::FVector::Vector3()
 "th20::FVector::Vector3(float,float,float)"
 th20::FVector::operator-
@@ -582,7 +582,7 @@ th20::Bullet::Bullet
 th20::Bullet::~Bullet
 th20::BulletExtendedCommands::BulletExtendedCommands
 "std::array<th20::Bullet,2001>::array"
-"std::array<th20::AnimationHandle,2001>::array"
+"std::array<th20::SprtID,2001>::array"
 th20::BulletInf::BulletController
 "std::array<th20::Bullet,2001>::~array"
 th20::BulletInf::disable
@@ -978,17 +978,17 @@ th20::FrontInf::FrontInf
 th20::FrontInf::has_dialogue
 th20::FrontInf::set_field_180
 th20::FrontInf::set_boss_gauge
-"std::array<th20::AnimationHandle,2>::array"
-"std::array<th20::AnimationHandle,3>::array"
-"std::array<th20::AnimationHandle,7>::array"
-"std::array<th20::AnimationHandle,10>::array"
+"std::array<th20::SprtID,2>::array"
+"std::array<th20::SprtID,3>::array"
+"std::array<th20::SprtID,7>::array"
+"std::array<th20::SprtID,10>::array"
 th20::AsciiInf::AsciiInf
 "std::array<th20::TextLine,320>::array"
 std::list<std::function<void()>>::list
 th20::AsciiInf::text_animation_file
 th20::MsgInf::Dialogue
 th20::MsgInf::ready
-"std::array<th20::AnimationHandle,4>::array"
+"std::array<th20::SprtID,4>::array"
 Dialogue follow callback static invoker
 Dialogue follow callback operator
 th20::FrontInf::dialogue_ready
@@ -996,10 +996,10 @@ th20::FrontInf::dialogue_value
 th20::LaserInf::LaserController
 th20::LaserInf::select_context
 th20::laser_controller
-th20::AnimationHandle::interrupt_offset_7
+th20::SprtID::interrupt_offset_7
 th20::MsgInf::~Dialogue
 th20::MsgInf::follow_box
-th20::AnimationHandle::find_child
+th20::SprtID::find_child
 PlayerInf::set_entity_flag_10
 th20::SoundInf::request_effect_at
 EnemyCtrlInf::set_field_88
@@ -1064,8 +1064,8 @@ th20::SprtInf::sprite_data
 th20::Bullet::wrap_screen
 th20::Bullet::cancel
 th20::Bullet::step_update
-th20::AnimationHandle::operator!=
-th20::AnimationHandle::set_position
+th20::SprtID::operator!=
+th20::SprtID::set_position
 th20::AnimationPoolOwner::set_handle_position
 std::pmr::vector<th20::BulletCommand>::operator[]
 std::pmr::vector<th20::BulletCommand>::size
@@ -1084,7 +1084,7 @@ PlayerInf::collision_rectangle
 PlayerInf::collision_circle
 th20::PlayerRecord::collision_radius_multiplier
 PlayerInf::collision_expansion_enabled
-th20::AnimationHandle::resolve
+th20::SprtID::resolve
 th20::bullet_animation_handle_valid
 th20::Timer::operator*(int)
 th20::Timer::operator!=(int)
@@ -1151,11 +1151,11 @@ PlayerInf::apply_move_delta
 "th20::PlayerValues<IntPoint,33>::at"
 th20::InputButtonState::replay_current_bits
 PlayerInf::suspend_option_animations
-th20::AnimationHandle::is_valid
-th20::AnimationHandle::set_position_forward
+th20::SprtID::is_valid
+th20::SprtID::set_position_forward
 th20::SoundInf::request_effect
 th20::AnimationPoolOwner::interrupt_handle
-th20::AnimationHandle::interrupt
+th20::SprtID::interrupt
 th20::InputInf::for_view
 th20::InputButtonState::InputButtonState
 th20::InputDevice::InputDevice
@@ -1207,7 +1207,7 @@ th20::set_animation_flag_byte_01_two
 th20::interrupt_animation_mode2
 th20::AnimationPoolOwner::mark_animation_tree_for_retirement
 th20::AnimationPoolOwner::retire_handle
-th20::AnimationHandle::retire
+th20::SprtID::retire
 th20::AnimationPoolOwner::resolve_handle
 th20::SprtID::operator!=(const SprtID&)
 th20::SprtID::operator==(const SprtID&)
@@ -1380,7 +1380,7 @@ th20::create_trail_gray_45e520
 th20::create_trail_pink_45e550
 "std::array<th20::PackedColor,64>::array"
 "std::array<th20::FVector,200>::array"
-"std::array<th20::AnimationHandle,200>::array"
+"std::array<th20::SprtID,200>::array"
 th20::EffectChargePointInf::NativeParticleGridGroup
 th20::EffectChargePointInf::scalar_deleting_destructor
 "th20::DiagnosticAllocator::allocate_object<NativeParticleGridGroup,Animation*>"
@@ -1439,10 +1439,10 @@ th20::NativeGraphicsModeAction::set_mode_44f720
 th20::NativeGraphicsModeAction::set_mode_44f700
 th20::retire_all_renderer_44a3a0
 th20::NativeEventDescendantPoolView::update_descendants_44efc0
-th20::AnimationHandle::update_descendants_event_44f0d0
+th20::SprtID::update_descendants_event_44f0d0
 th20::AnimationRendererStorage::~AnimationRendererStorage
-th20::AnimationHandle::resolve_or_resident_44cf10
-th20::AnimationHandle::set_entry_callback_forward_44f100
+th20::SprtID::resolve_or_resident_44cf10
+th20::SprtID::set_entry_callback_forward_44f100
 th20::particle_float_is_zero
 th20::NativeRendererTextureOwner::create_render_target_44c150
 th20::NativeCardUiDirtyView::mark_finished_4883a0
@@ -1790,10 +1790,10 @@ std::_Func_impl_no_alloc<NativeCardTickCallback>::_Get
 std::_Func_impl_no_alloc<NativeCardTickCallback>::_Delete_this
 std::invoke<NativeCardTickCallback>
 th20::NativeCardTickCallback::operator()
-th20::AnimationHandle::update_descendants_event4
+th20::SprtID::update_descendants_event4
 th20::IntrusiveList<Animation>::prepend
 th20::EnemyState::execute_opcode
-th20::AnimationHandle::clear_flag0_recursively
+th20::SprtID::clear_flag0_recursively
 th20::EnemyState::spawn_animation
 th20::SprtGroupInf::spawn_flag2_position
 th20::set_enemy_state_flag_04_bit_9
@@ -2319,7 +2319,7 @@ th20::ProgressMetadata::set_used_stones
 th20::ProgressMetadata::register_used_stone
 th20::PlayerRecord::set_starting_configuration
 "th20::SprtInf::interpolate_color(int,int,uint32_t,uint32_t)"
-th20::AnimationHandle::set_packed_color
+th20::SprtID::set_packed_color
 "th20::SprtGroupInf::spawn_flag4(const char*,int,const Vector3&,Animation**)"
 th20::Cursor::operator=(int32_t)
 "std::array<uint32_t,9>::at"
@@ -2334,13 +2334,13 @@ std::counted_iterator<Bullet pool>::counted_iterator
 std::ranges::begin<Bullet pool>
 "std::array<th20::Bullet,2001>::size"
 "std::array<th20::Bullet,2001>::operator[]"
-"std::array<th20::AnimationHandle,2001>::fill"
+"std::array<th20::SprtID,2001>::fill"
 std::counted_iterator<Bullet pool>::operator++
 std::counted_iterator<Bullet pool>::operator*
 "std::operator==<CountedBulletIterator,default_sentinel>"
 "std::ranges::subrange<CountedBulletIterator,default_sentinel>::begin"
 "std::ranges::subrange<CountedBulletIterator,default_sentinel>::end"
-std::_Seek_wrapped<th20::AnimationHandle*>
+std::_Seek_wrapped<th20::SprtID*>
 "std::array<th20::Bullet,2001>::begin"
 "std::_Array_iterator<th20::Bullet,2001>::_Array_iterator"
 "std::_Array_const_iterator<th20::Bullet,2001>::_Array_const_iterator"
@@ -2497,7 +2497,7 @@ th20::ShotInf::hit_explosion
 th20::ShotInf::hit_expanding_explosion
 th20::HitInf::width_value
 th20::AnimationPoolOwner::set_handle_rotation
-th20::AnimationHandle::set_rotation
+th20::SprtID::set_rotation
 th20::geometry::beam_circle_intersections
 th20::ShotInf::hit_beam
 th20::geometry::line_circle_intersections
@@ -2581,7 +2581,7 @@ th20::PlayerTable::add_field_208_clamped
 EffectInf::spawn_script
 EnemyCtrlInf::notify_player_death
 PlayerInf::enter_death_state
-th20::AnimationHandle::set_flag0_recursively
+th20::SprtID::set_flag0_recursively
 th20::Timer::add_unscaled
 th20::SprtInf::clear_flag_02
 th20::BackGroundInf::draw_objects_for_layer
@@ -2702,7 +2702,7 @@ TitleInf::update_frame
 TitleInf::update_main_menu
 TitleInf::update_help
 TitleInf::update_options
-th20::AnimationHandle::interrupt_plus_7
+th20::SprtID::interrupt_plus_7
 TitleInf::update_music_room
 TitleInf::update_practice_select
 TitleInf::update_spell_practice
@@ -2751,7 +2751,7 @@ th20::BombInf::can_start
 th20::HitInf::enable_flag4
 th20::DamageHandle::enable_damage_flag4
 th20::AnimationPoolOwner::set_handle_scale
-th20::AnimationHandle::set_scale
+th20::SprtID::set_scale
 th20::PlayerFeedback::update
 th20::BombInf::start_bomb
 th20::PlayerRecord::consume_bomb
@@ -3070,9 +3070,9 @@ th20::Session::set_result_counter
 StoneMenuInf::update
 th20::stone_menu_update_callback
 th20::SprtInf::set_rgb
-th20::AnimationHandle::interrupt_event4
-th20::AnimationHandle::render_position
-th20::AnimationHandle::script_position
+th20::SprtID::interrupt_event4
+th20::SprtID::render_position
+th20::SprtID::script_position
 th20::PlayerRecord::clamped_field_54
 th20::PlayerRecord::stone_gauge_limit
 StoneMenuInf::draw
@@ -3080,7 +3080,7 @@ th20::stone_menu_draw_callback
 "th20::FVector::Vector3(float,float)"
 th20::Cursor::operator!=
 th20::AsciiInf::clear_text_queue
-th20::AnimationHandle::world_position
+th20::SprtID::world_position
 th20::ScoreInf::continue_statistic
 th20::ScoreInf::used_stone_count
 th20::ProgressMetadata::stone_count
@@ -3195,10 +3195,10 @@ th20::create_ending
 EndingInf::initialize
 th20::ScoreInf::ending_seen
 th20::Session::select_ending
-th20::AnimationHandle::scale_y
-th20::AnimationHandle::scale_x
+th20::SprtID::scale_y
+th20::SprtID::scale_x
 th20::AnimationPoolOwner::set_handle_scale_58
-th20::AnimationHandle::set_scale_58
+th20::SprtID::set_scale_58
 EffectPyramidInf::draw
 th20::PackedColor::average_rgb
 EffectPyramidInf::EffectPyramidInf
@@ -3473,7 +3473,7 @@ th20::EclResourceInf::include_resources
 th20::AnimationRendererStorage::find_file
 EnemyCtrlInf::set_animation_file
 EffectStoneGaugeLineInf::EffectStoneGaugeLineInf
-th20::AnimationHandle::clear_flag_4b4_recursively
+th20::SprtID::clear_flag_4b4_recursively
 StoneGreenReimu2Inf::reset
 StoneGreenReimu2Inf::start_phase
 StoneGreenReimu2Inf::OnStoneAttack
@@ -3495,7 +3495,7 @@ StoneBaseInf::phase_active
 StoneBaseInf::unfocused_shooting
 StoneBaseInf::focused_shooting
 StoneBaseInf::passive_active
-th20::AnimationHandle::set_flag_4b4_recursively
+th20::SprtID::set_flag_4b4_recursively
 StoneGreenReimu2Inf::StoneGreenReimu2Inf
 StoneGreenMarisa2Inf::StoneGreenMarisa2Inf
 th20::DiagnosticAllocator::allocate_object<StoneGreenReimu2Inf>
@@ -3679,7 +3679,7 @@ std::__d2d_small_int
 th20::create_task_514240
 th20::load_front_animation
 th20::DiagnosticAllocator::allocate_object<StoneEnemyController>
-th20::AnimationHandle::apply_previous_file_sprite
+th20::SprtID::apply_previous_file_sprite
 ScreenInf::~ScreenInf
 ScreenInf::scalar_deleting_destructor
 th20::SprtInf::set_rotation_y

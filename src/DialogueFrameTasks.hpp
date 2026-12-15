@@ -12,17 +12,17 @@
 
 namespace th20 {
 
-void __fastcall cancel_animation_handle_mode2(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
 
 namespace dialogue_frame {
 
 // The two event bridges have identical receiver conventions but dispatch
 // different animation operations. The bodies are separate native entries.
-void __fastcall play_text_ready_event(AnimationHandle& handle);
+void __fastcall play_text_ready_event(SprtID& handle);
 
 extern const char text_clear_spaces[];
 
-using TextSlot = AnimationHandle MsgInf::*;
+using TextSlot = SprtID MsgInf::*;
 
 template<TextSlot Slot, bool Immediate, bool Reset = false>
 struct NotifyTextReady {

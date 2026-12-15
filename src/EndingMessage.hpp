@@ -35,7 +35,7 @@ class EndingMsgInf {
 public:
     std::int32_t ending_index;
     Timer age, script_time, wait;
-    std::array<AnimationHandle, 5> lines, ruby_lines;
+    std::array<SprtID, 5> lines, ruby_lines;
     const EndingInstruction* cursor;
     FVector positions[2];
     const char* pending_filename;
@@ -43,7 +43,7 @@ public:
     std::int32_t line_index;
     std::uint32_t text_style, text_color;
     std::array<SprtGroupInf*, 4> files;
-    std::array<AnimationHandle, 16> spawned;
+    std::array<SprtID, 16> spawned;
     Worker worker;
     std::int32_t pending_file_index;
 

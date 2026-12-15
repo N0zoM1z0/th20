@@ -9,7 +9,7 @@
 namespace th20 {
 
 namespace dialogue_frame {
-void __fastcall play_text_ready_event(AnimationHandle& handle) {
+void __fastcall play_text_ready_event(SprtID& handle) {
     handle.update_descendants_event_44f0d0(2);
 }
 }

@@ -15,7 +15,7 @@
 namespace th20 {
 extern const float native_screen_rect_inner_width_384_56cda4;
 extern const char native_spawn_bad_name_hint[];
-AnimationHandle SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
+SprtID SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
     const FVector* position,float rotation,std::int32_t layer,
     std::uint32_t flags,SprtInf** output) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));
@@ -58,7 +58,7 @@ AnimationHandle SprtGroupInf::spawn(const char* expected_stem,std::int32_t scrip
     anim->update();
     FVector world;
     anim->position(world);
-    AnimationHandle result;
+    SprtID result;
     anim->field_574=flags;
     if ((flags&4u)!=0 && (flags&2u)!=0) {
         result=renderer->spawn_flag6_44b890(anim);

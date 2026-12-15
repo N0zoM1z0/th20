@@ -1,17 +1,17 @@
-// Two full original native 108B/127B child AnimationHandle lookups.
+// Two full original native 108B/127B child SprtID lookups.
 // Real hidden return-by-value ABI, original recursive find_child/resolve,
 // original zero-Handle fallback. No manual x86, fake NOP or stack padding.
 #include "NativeAnimationChildHandleLookup.hpp"
 namespace th20 {
-AnimationHandle NativeAnimationHandleLookupView::find_child_handle_44c830(int identifier,int ordinal) {
+SprtID NativeAnimationHandleLookupView::find_child_handle_44c830(int identifier,int ordinal) {
     SprtInf* const child=find_child(identifier,ordinal);
     if(child) return child->handle;
-    AnimationHandle empty;
+    SprtID empty;
     empty = 0u;
     return empty;
 }
-AnimationHandle NativeAnimationHandleForwardView::find_child_handle_44c7b0(int identifier,int ordinal) {
-    AnimationHandle empty;
+SprtID NativeAnimationHandleForwardView::find_child_handle_44c7b0(int identifier,int ordinal) {
+    SprtID empty;
     SprtInf* child=resolve();
     empty=0u;
     return child ? reinterpret_cast<NativeAnimationHandleLookupView*>(child)->find_child_handle_44c830(identifier,ordinal) : empty;

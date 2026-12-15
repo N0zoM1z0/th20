@@ -31,7 +31,7 @@ public:
 };
 namespace th20 {
 using StoneYellowReimu2Inf = ::StoneYellowReimu2Inf;
-extern std::array<AnimationHandle,4> yellow_reimu2_phase_animations;
+extern std::array<SprtID,4> yellow_reimu2_phase_animations;
 struct DamageHandle;
 extern std::array<DamageHandle,4> yellow_reimu2_damage_handles;
 std::int32_t weapon_phase_duration();

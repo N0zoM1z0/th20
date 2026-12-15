@@ -8,7 +8,7 @@
 
 namespace th20 {
 std::uint32_t __fastcall animation_draw_color_490(SprtInf* animation);
-void __fastcall cancel_animation_handle(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle(const SprtID& handle);
 
 } // namespace th20
 

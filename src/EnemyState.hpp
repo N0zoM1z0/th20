@@ -23,7 +23,7 @@ struct Context;
 struct EnemyMeshOwner;
 
 struct EnemyAnimationLink {
-    AnimationHandle handle;
+    SprtID handle;
     FVector offset;
     std::int32_t parent;
     EnemyAnimationLink();

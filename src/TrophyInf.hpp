@@ -23,7 +23,7 @@ public:
     th20::TrophyQueue queue;
     std::int32_t previous_mode, mode, substate;
     th20::Timer timer;
-    th20::AnimationHandle panel, title, caption;
+    th20::SprtID panel, title, caption;
     TrophyInf() noexcept;
     ~TrophyInf() override;
     void enable() override;

@@ -133,7 +133,7 @@ LAB_0042b831:
         break;
       }
       case 0x1f9: {
-        AnimationHandle local_handle =
+        SprtID local_handle =
             reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470()->spawn_child(
                 (instruction->operand_flags & 1U) != 0
                     ? this->integer_value((&instruction->first_operand)[0])
@@ -149,7 +149,7 @@ LAB_0042b831:
         break;
       }
       case 0x1fe: {
-        AnimationHandle local_handle =
+        SprtID local_handle =
             reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470()->spawn_child(
                 (instruction->operand_flags & 1U) != 0
                     ? this->integer_value((&instruction->first_operand)[0])
@@ -218,7 +218,7 @@ LAB_0042b831:
         break;
       }
       case 0x1fa: {
-        AnimationHandle local_handle = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470()->spawn_child_and_update(
+        SprtID local_handle = reinterpret_cast<NativeAnimationLegacyFileView*>(this)->previous_file_437470()->spawn_child_and_update(
             (instruction->operand_flags & 1U) != 0
                 ? this->integer_value((&instruction->first_operand)[0])
                 : (&instruction->first_operand)[0], this, 0);

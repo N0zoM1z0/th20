@@ -8,6 +8,6 @@
 
 namespace th20 {
 
-struct AnimationHandle;
+struct SprtID;
 
 } // namespace th20

@@ -11,7 +11,7 @@ struct NativeWindowCaptureRenderer {
     std::uint8_t retained_00[0x18];
     NativeSurfaceBlitCommand pending[4];
     void prepare_frame_41bfc0();
-    std::int32_t queue_sprite_capture(AnimationHandle handle, std::int32_t x, std::int32_t y,
+    std::int32_t queue_sprite_capture(SprtID handle, std::int32_t x, std::int32_t y,
         std::int32_t width, std::int32_t height);
     std::int32_t queue_capture(std::int32_t file, std::int32_t texture,
         std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height,

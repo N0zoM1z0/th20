@@ -8,7 +8,7 @@ struct Item {
     IntrusiveLink<Item> link;
     IntrusiveList<Item>* free_list;
     SprtInf animation,secondary_animation;
-    AnimationHandle attachment;
+    SprtID attachment;
     FVector position,velocity;
     float speed,angle;
     Timer timer,secondary_timer;

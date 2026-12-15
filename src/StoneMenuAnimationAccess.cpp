@@ -3,7 +3,7 @@
 
 namespace th20 {
 
-void AnimationHandle::interrupt_event4() {
+void SprtID::interrupt_event4() {
     interrupt(4);
 }
 

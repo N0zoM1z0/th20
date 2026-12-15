@@ -22,10 +22,10 @@ public:
     std::uint32_t field_04;
     Timer age,secondary_age;
     Motion motion;
-    AnimationHandle handle_70,handle_74;
+    SprtID handle_70,handle_74;
     std::uint32_t field_78,field_7c;
     IntegerInterpolation interpolation;
-    AnimationHandle handle_ac;
+    SprtID handle_ac;
     std::int32_t view_index;
     Context* context;
     BombBaseInf();

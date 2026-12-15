@@ -18,8 +18,8 @@ namespace th20 {
 extern const FVector native_zero_position;
 extern GameRandom script_random, process_bullet_visual_random;
 PlayerRecord* player_record(std::int32_t index);
-void __fastcall cancel_animation_handle_mode2(const AnimationHandle& handle);
-void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
+void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
 void __fastcall interrupt_animation_mode3(SprtInf* animation);
 
 std::int32_t Bullet::process_collision(std::int32_t mode) {

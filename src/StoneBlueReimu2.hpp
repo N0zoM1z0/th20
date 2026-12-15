@@ -5,7 +5,7 @@
 // Native diagnostic identity, 0x40-byte allocation and thirty-slot vtable.
 class StoneBlueReimu2Inf : public th20::Weapon {
 public:
-    th20::AnimationHandle phase_animation;
+    th20::SprtID phase_animation;
     float phase_y = 0.0f;
 
     StoneBlueReimu2Inf() = default;
@@ -26,7 +26,7 @@ public:
 // Native diagnostic identity, 0x40-byte allocation and thirty-slot vtable.
 class StoneBlueMarisa2Inf : public th20::Weapon {
 public:
-    th20::AnimationHandle phase_animation;
+    th20::SprtID phase_animation;
     float phase_y = 0.0f;
 
     StoneBlueMarisa2Inf() = default;

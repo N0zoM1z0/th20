@@ -18,7 +18,7 @@ std::int32_t title_saved_replay_slot;
 extern char native_replay_filename_5c4b20[256];
 
 void release_scene_task_4217c0(void* task);
-void __fastcall cancel_animation_handle(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle(const SprtID& handle);
 
 } // namespace th20
 

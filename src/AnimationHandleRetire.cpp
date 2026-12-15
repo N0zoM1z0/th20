@@ -1,5 +1,5 @@
 #include "IntrusiveListAnimation.hpp"
-// Native AnimationHandle retirement and recursive pool-owned subtree marking.
+// Native SprtID retirement and recursive pool-owned subtree marking.
 // Original handle index and pool owner have distinct, observed lifetimes.
 #include "AnimationHandle.hpp"
 #include "AnimationRuntimeOwner.hpp"
@@ -26,7 +26,7 @@ void AnimationPoolOwner::retire_handle(std::uint32_t index) {
     mark_animation_tree_for_retirement(animation);
 }
 
-void AnimationHandle::retire() {
+void SprtID::retire() {
     current_animation_pool->retire_handle(value);
     value = 0;
 }

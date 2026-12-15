@@ -7,7 +7,7 @@
 #include <algorithm>
 namespace th20 {
 struct NativeCardCaptureRefreshView { void refresh_487bb0(); };
-void __fastcall cancel_animation_handle(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle(const SprtID& handle);
 } // namespace th20
 
 using namespace th20;

@@ -5,7 +5,7 @@
 #include "NativeCardSpellViews.hpp"
 #include <cstdint>
 namespace th20 {
-struct AnimationHandle;
+struct SprtID;
 struct NativeCardHudView {
     void start_spell_effects_488a60();
     void clear_spell_effects_488ab0();
@@ -20,5 +20,5 @@ struct NativeCardEndFlagView {
 extern NativeCardUiDirtyView* native_card_ui_5c069c;
 extern NativeCardHudView* native_card_hud_5c06a4;
 extern NativeCardPlayView* native_card_play_5c60fc;
-void __fastcall cancel_animation_handle(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle(const SprtID& handle);
 }

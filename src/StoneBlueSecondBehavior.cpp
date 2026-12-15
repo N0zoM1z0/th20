@@ -10,7 +10,7 @@
 
 namespace th20 {
 std::uint8_t weapon_shooting_suppressed();
-void __fastcall cancel_animation_handle(const AnimationHandle&);
+void __fastcall cancel_animation_handle(const SprtID&);
 extern const float native_screen_height_448_56d7c0;
 }
 using namespace th20;

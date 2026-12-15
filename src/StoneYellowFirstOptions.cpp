@@ -5,9 +5,9 @@
 #include "ItemResourceOwners.hpp"
 
 namespace th20 {
-std::array<AnimationHandle,4> yellow_reimu_option_animations;
+std::array<SprtID,4> yellow_reimu_option_animations;
 std::array<DamageHandle,4> yellow_reimu_option_damage;
-std::array<AnimationHandle,4> yellow_marisa_option_animations;
+std::array<SprtID,4> yellow_marisa_option_animations;
 std::array<DamageHandle,4> yellow_marisa_option_damage;
 
 void HitInf::set_value_9c(std::int32_t value) { value_9c = value; }

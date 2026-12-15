@@ -18,9 +18,9 @@ struct CardFlags {
 // aligned double clocks and a real FVector. Alignment supplies the gaps.
 class CardInf final : public TaskInf {
 public:
-    AnimationHandle background_handle;
-    AnimationHandle info_handles[3];
-    AnimationHandle effect_handle;
+    SprtID background_handle;
+    SprtID info_handles[3];
+    SprtID effect_handle;
     Timer age;
     char name[64];
     std::int32_t spell_index;

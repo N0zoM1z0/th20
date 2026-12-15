@@ -15,7 +15,7 @@ namespace th20 {
 TitleInf* current_title;
 extern InputInf* process_input_inf;
 void release_scene_task_4217c0(void*);
-void __fastcall cancel_animation_handle(const AnimationHandle&);
+void __fastcall cancel_animation_handle(const SprtID&);
 }
 
 using namespace th20;

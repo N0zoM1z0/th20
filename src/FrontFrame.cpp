@@ -32,8 +32,8 @@ extern const float front_left_edge_56fa6c;
 void __fastcall interrupt_animation_mode5(SprtInf* animation);
 void __fastcall interrupt_animation_mode4(SprtInf* animation);
 void __fastcall restart_hud_animation(SprtInf* animation);
-void __fastcall cancel_animation_handle_mode2(const AnimationHandle& handle);
-void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
+void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
 
 
 std::int32_t FrontInf::update() {

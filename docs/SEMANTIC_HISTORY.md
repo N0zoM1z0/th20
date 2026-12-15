@@ -304,3 +304,19 @@ Names: those methods now use the original names. ItemInf::update_main and
 WeaponStoneInf::update_main keep theirs, since no evidence names them.
 
 Oracles: 137 stale objects rebuilt; all 3815 units exact; PI unchanged.
+
+### SprtID handle type — 2026-12-15
+
+Question: are `AnimationHandle` and the separate `SprtID` struct one type?
+
+Observed: their word assignment (0x004117A0) and word equality (0x00449430)
+resolve to the same addresses. The allocation label `effect.cpp:430 SprtID`
+allocates an array of the handle, and RTTI shows `getSprt(SprtID)` taking
+it. SprtID's own handle-to-handle comparisons (0x00449400, 0x00449460) and
+mask (0x004495A0) operate on the same four-byte value.
+
+Result: one `SprtID` type, declared in AnimationHandle.hpp with all members.
+SprtID.hpp now forwards to it, and the duplicate word assignment and
+equality definitions in SprtID.cpp were removed.
+
+Oracles: 697 stale objects rebuilt; all 3815 units exact; PI unchanged.

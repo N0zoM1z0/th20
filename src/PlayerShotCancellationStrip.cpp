@@ -5,7 +5,7 @@
 #include "SoundInf.hpp"
 #include "MotionMath.hpp"
 namespace th20 {
-void __fastcall cancel_animation_handle_mode2(const AnimationHandle&);
+void __fastcall cancel_animation_handle_mode2(const SprtID&);
 std::int32_t ShotInf::update_cancellation_strip() {
     auto* record=context->player()->shot_record(record_index);
     if (auto& clock=timer_1c; clock.equals(record->cancellation_frame)) {

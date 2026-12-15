@@ -12,7 +12,7 @@ namespace th20 {
 extern InputButtonState* process_input_views[4];
 extern const char* name_entry_characters;
 void release_scene_task_4217c0(void* task);
-void __fastcall cancel_animation_handle(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle(const SprtID& handle);
 
 #define TITLE_REPLAY_INPUT(query, mask) \
     (!(((0 & 1) == 1) || !process_input_views[0]) ? process_input_views[0]->query(mask) : 0)

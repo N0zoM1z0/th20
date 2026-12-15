@@ -41,13 +41,13 @@ struct PlayerOption {
     // Native motion assigns radians and rotates through this Angle value.
     Angle direction_d4;
     float field_d8;
-    AnimationHandle handle_dc,handle_e0;
+    SprtID handle_dc,handle_e0;
     Timer timer_e4;
     std::uint32_t field_f4,field_f8,field_fc;
     PlayerOptionState state_100;
     std::uint32_t field_108,field_10c;
     float field_110;
-    AnimationHandle handle_114;
+    SprtID handle_114;
     std::uint32_t field_118;
     // Native ECX-receiver callbacks in the per-option frame method.
     // These are single-inheritance 4-byte *member* function pointers,
@@ -77,7 +77,7 @@ struct PlayerFeedback : Timer {
     Timer timer_10,timer_20;
     std::uint32_t field_30,field_34,field_38,field_3c;
     FVector vector_40;
-    AnimationHandle handle_4c;
+    SprtID handle_4c;
     std::uint8_t enabled;
     std::int32_t player_index;
     Context* context;
@@ -117,7 +117,7 @@ class ShotInf {
 public:
     IntrusiveLink<ShotInf> link;
     std::uint32_t state_14 = 0;
-    AnimationHandle handle_18;
+    SprtID handle_18;
     Timer timer_1c,timer_2c;
     PlayerWordFlags flags_3c{};
     int (ShotInf::*field_40)(std::int32_t) = nullptr;
@@ -199,7 +199,7 @@ public:
     Timer& timer_ref();
     std::int32_t update_follow_beam();
     std::int32_t update_phase_beam();
-    AnimationHandle animation_handle();
+    SprtID animation_handle();
     void initialize_storage(std::int32_t index);
     void select_player(std::int32_t index);
     std::int32_t update();

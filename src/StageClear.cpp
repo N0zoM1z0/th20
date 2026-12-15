@@ -25,7 +25,7 @@ using namespace th20;
 class StageClearInf final : public TaskInf {
 public:
     SprtGroupInf* file;
-    AnimationHandle panel_handle, secondary_handle;
+    SprtID panel_handle, secondary_handle;
     std::int32_t field_1c, kind, state, bonus;
     Timer age, secondary_age;
     std::int32_t field_4c;

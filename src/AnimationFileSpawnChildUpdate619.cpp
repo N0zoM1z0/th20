@@ -7,7 +7,7 @@
 
 namespace th20 {
 
-AnimationHandle SprtGroupInf::spawn_child_and_update(
+SprtID SprtGroupInf::spawn_child_and_update(
     std::int32_t script,SprtInf* parent,std::uint32_t flags) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));
     ++field_68;
@@ -26,7 +26,7 @@ AnimationHandle SprtGroupInf::spawn_child_and_update(
     animation->base.vector_38.z=parent->base.vector_38.z;
     animation->base.vector_484=parent->base.vector_2c;
     animation->update();
-    AnimationHandle result;
+    SprtID result;
     animation->field_574=flags;
     if(renderer_value!=0) {
         if((flags&4u)!=0 && (flags&2u)!=0) {

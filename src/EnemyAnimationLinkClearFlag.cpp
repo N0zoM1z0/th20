@@ -4,7 +4,7 @@
 
 namespace th20 {
 
-void AnimationHandle::clear_flag0_recursively() {
+void SprtID::clear_flag0_recursively() {
     SprtInf* animation = current_animation_pool->resolve_handle(value);
     if (!animation)
         return;

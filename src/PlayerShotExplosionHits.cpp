@@ -4,7 +4,7 @@
 #include "SoundInf.hpp"
 namespace th20 {
 extern const float native_negative_pi, native_two;
-void __fastcall cancel_animation_handle(const AnimationHandle&);
+void __fastcall cancel_animation_handle(const SprtID&);
 void shot_hit_notification(std::int32_t);
 std::int32_t ShotInf::hit_explosion(const FVector&, const Vector2*, float, float) {
     auto* record=context->player()->shot_record(record_index);

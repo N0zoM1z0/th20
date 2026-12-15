@@ -13,7 +13,7 @@
 #include "TextLine.hpp"
 
 namespace th20 {
-void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
 
 void SoundInf::queue_pause_music() {
     enqueue(6, 0, "Pause");

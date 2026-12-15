@@ -3,7 +3,7 @@ void YELLOW_SECOND_OWNER::reset() {
     timer_14 = 0;
     field_10 = 1;
     timer_24 = 0;
-    YELLOW_SECOND_ANIMATIONS.fill(AnimationHandle(0));
+    YELLOW_SECOND_ANIMATIONS.fill(SprtID(0));
     YELLOW_SECOND_DAMAGE.fill(DamageHandle(0));
     YELLOW_SECOND_END_ANIMATION = 0;
     shot_timer = 0;

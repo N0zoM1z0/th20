@@ -24,7 +24,7 @@ class PauseInf : public th20::TaskInf {
 public:
     th20::Timer substate_timer, mode_timer;
     th20::Cursor menu_cursor, name_cursor;
-    th20::AnimationHandle menu_animation, secondary_animation;
+    th20::SprtID menu_animation, secondary_animation;
     std::int32_t mode, previous_mode, substate;
     std::int32_t name_length, field_e0, field_e4, field_e8;
     std::uint32_t saved_present_sleep_profile;

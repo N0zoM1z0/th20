@@ -8,7 +8,7 @@
 namespace th20 {
 class SprtInf;
 std::int32_t __cdecl bomb_pulse_animation_callback_478380(SprtInf* animation);
-struct NativeBombEffectHandleView : AnimationHandle {
+struct NativeBombEffectHandleView : SprtID {
     void bind_owner_450850(void* owner);
 };
 struct NativeBombPlayerView {
@@ -22,7 +22,7 @@ class BombMarisaAInf : public BombBaseInf {
 public:
     FVector spawn_position;
     Angle spawn_heading;
-    AnimationHandle pulse_handle;
+    SprtID pulse_handle;
     BombMarisaAInf();
     ~BombMarisaAInf() override = default;
     std::int32_t start(std::int32_t index) override;

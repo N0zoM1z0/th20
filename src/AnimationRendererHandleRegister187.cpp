@@ -1,6 +1,6 @@
-// Original complete 187B game-owned AnimationHandle registration.
+// Original complete 187B game-owned SprtID registration.
 // The native large pool offset, increment/mask/match/high-word generation
-// and hidden AnimationHandle return are PE-attested. The actual renderer owns the generation counter.
+// and hidden SprtID return are PE-attested. The actual renderer owns the generation counter.
 #include "Animation.hpp"
 #include "AnimationRuntimeOwner.hpp"
 #include "AnimationRendererStorage.hpp"
@@ -8,7 +8,7 @@
 #include <cstdint>
 #include <cstddef>
 namespace th20 {
-AnimationHandle AnimationRendererStorage::register_44c8f0(SprtInf* anim) {
+SprtID AnimationRendererStorage::register_44c8f0(SprtInf* anim) {
     this->generation.operator++(0);
     this->generation &= 0xFFFFu;
     if (this->generation.slot_matches_449430(0)) {

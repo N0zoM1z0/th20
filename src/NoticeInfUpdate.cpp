@@ -16,7 +16,7 @@ extern std::pmr::string notice_text[25][2];
 extern InputButtonState* process_input_views[4];
 
 void __fastcall clear_texture_surface_449d80(IDirect3DTexture9** texture);
-void __fastcall cancel_animation_handle(const AnimationHandle&);
+void __fastcall cancel_animation_handle(const SprtID&);
 void format_notice_image(char*, const char*, ...);
 
 std::int32_t NoticeInf::Calc() {

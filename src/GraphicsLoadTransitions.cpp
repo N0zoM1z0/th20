@@ -4,7 +4,7 @@
 #include "SoundInf.hpp"
 
 namespace th20 {
-AnimationHandle loading_transition_handles[3];
+SprtID loading_transition_handles[3];
 std::int32_t loading_transition_pending;
 
 void Graphics::fail_load() {

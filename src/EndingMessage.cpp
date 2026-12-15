@@ -42,7 +42,7 @@ const char* ending_message_paths[23] = {
     "e00b.msg", "e01b.msg", "staff1.msg", "staff2.msg", "staff3.msg",
     "staff4.msg", "staff5.msg",
 };
-void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
 int __cdecl ending_load_worker(void* argument);
 const char* stage_background_path(const char* name);
 

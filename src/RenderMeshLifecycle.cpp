@@ -15,8 +15,8 @@ RenderMeshInf::RenderMeshInf(std::int32_t num_columns,std::int32_t num_rows,
     }
     select_context(view);
     columns=num_columns;rows=num_rows;
-    strip_handles=static_cast<AnimationHandle*>(process_allocator->allocate_bytes(
-        sizeof(AnimationHandle)*num_columns-1,"D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\effect.cpp:430 SprtID"));
+    strip_handles=static_cast<SprtID*>(process_allocator->allocate_bytes(
+        sizeof(SprtID)*num_columns-1,"D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\effect.cpp:430 SprtID"));
     strips=static_cast<SprtInf**>(process_allocator->allocate_bytes(
         sizeof(SprtInf*)*num_columns-1,"D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\effect.cpp:431 SprtInf*"));
     vertices=static_cast<sprtVERTEXC*>(process_allocator->allocate_bytes(

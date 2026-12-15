@@ -4,14 +4,14 @@
 
 namespace th20 {
 
-AnimationHandle::AnimationHandle() noexcept : value(0) {}
+SprtID::SprtID() noexcept : value(0) {}
 
 // This four-byte value constructor shares the existing PackedColor head.
-AnimationHandle::AnimationHandle(std::uint32_t input) : value(input) {}
+SprtID::SprtID(std::uint32_t input) : value(input) {}
 
-void AnimationHandle::operator=(std::uint32_t input) { value = input; }
+void SprtID::operator=(std::uint32_t input) { value = input; }
 
-SprtInf* AnimationHandle::find_child(std::int32_t identifier, std::int32_t ordinal) {
+SprtInf* SprtID::find_child(std::int32_t identifier, std::int32_t ordinal) {
     SprtInf* animation = resolve();
     SprtInf* result;
     if (animation) result = animation->find_child(identifier, ordinal);
@@ -21,27 +21,27 @@ SprtInf* AnimationHandle::find_child(std::int32_t identifier, std::int32_t ordin
 
 // Original 45-byte member validity: full resolve() (including stale-ID
 // clearing) is observed, and the returned pointer is tested for null.
-bool AnimationHandle::is_valid() {
+bool SprtID::is_valid() {
     return resolve() != nullptr;
 }
 
 // The native 26-byte wrapper forwards the live position through the
-// actual AnimationHandle member position setter. This is not an alias
+// actual SprtID member position setter. This is not an alias
 // for the underlying setter's separate original physical entry.
-void AnimationHandle::set_position_forward(const FVector& position) {
+void SprtID::set_position_forward(const FVector& position) {
     set_position(position);
 }
 
-// Native 35-byte bridge from a four-byte AnimationHandle to the
+// Native 35-byte bridge from a four-byte SprtID to the
 // genuine pool owner's two-argument handle/event interruption protocol.
-void AnimationHandle::interrupt(std::int32_t event) {
+void SprtID::interrupt(std::int32_t event) {
     current_animation_pool->interrupt_handle(value, event);
 }
 
-void AnimationHandle::interrupt_plus_7(std::int32_t event) { interrupt(event + 7); }
-void AnimationHandle::interrupt_offset_7(std::int32_t event) {
+void SprtID::interrupt_plus_7(std::int32_t event) { interrupt(event + 7); }
+void SprtID::interrupt_offset_7(std::int32_t event) {
     // Native 0x00464510 E8 targets 0x0044F0D0 child-event traversal,
-    // not 0x0044EF90 AnimationHandle::interrupt/246B pool interrupt.
+    // not 0x0044EF90 SprtID::interrupt/246B pool interrupt.
     update_descendants_event_44f0d0(static_cast<std::int32_t>(static_cast<std::uint32_t>(event) + 7u));
 }
 } // namespace th20

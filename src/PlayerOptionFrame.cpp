@@ -16,7 +16,7 @@
 #include <utility>
 
 namespace th20 {
-void __fastcall cancel_animation_handle(const AnimationHandle&);
+void __fastcall cancel_animation_handle(const SprtID&);
 
 } // namespace th20
 

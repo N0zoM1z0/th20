@@ -74,34 +74,34 @@ public:
     void bind_animation(SprtInf* animation, std::int32_t script, SprtInf* parent);
     // VM child-spawn helper: creates a child SprtInf under the supplied
     // parent and returns its renderer registration by value.
-    AnimationHandle spawn_child(std::int32_t script,SprtInf* parent,std::uint32_t flags);
+    SprtID spawn_child(std::int32_t script,SprtInf* parent,std::uint32_t flags);
     // VM variant that applies a template, inherits parent transform state,
     // and executes the new SprtInf before renderer registration.
-    AnimationHandle spawn_child_and_update(std::int32_t script,SprtInf* parent,std::uint32_t flags);
-    AnimationHandle spawn(const char* expected_stem, std::int32_t script,
+    SprtID spawn_child_and_update(std::int32_t script,SprtInf* parent,std::uint32_t flags);
+    SprtID spawn(const char* expected_stem, std::int32_t script,
                           const FVector& position, float rotation,
                           std::int32_t layer, SprtInf** output);
-    AnimationHandle spawn(const char* expected_stem,std::int32_t script,
+    SprtID spawn(const char* expected_stem,std::int32_t script,
                           std::int32_t layer,SprtInf** output);
     // Real 57-byte native wrapper: non-spatial spawn with flag bit 1 set.
     // Native 55-byte wrapper: non-spatial spawn at draw layer -1 with flag 4.
-    AnimationHandle spawn_flag4(const char* expected_stem, std::int32_t script,
+    SprtID spawn_flag4(const char* expected_stem, std::int32_t script,
                                 std::int32_t layer, SprtInf** output);
-    AnimationHandle spawn_flag4(const char* expected_stem, std::int32_t script,
+    SprtID spawn_flag4(const char* expected_stem, std::int32_t script,
                                 SprtInf** output);
-    AnimationHandle spawn_flag2(const char* expected_stem,std::int32_t script,
+    SprtID spawn_flag2(const char* expected_stem,std::int32_t script,
                                 std::int32_t layer,SprtInf** output);
     // Native 61-byte positioned flag-2 wrapper at 0x0049CBB0.
-    AnimationHandle spawn_flag2_position(const char* expected_stem,std::int32_t script,
+    SprtID spawn_flag2_position(const char* expected_stem,std::int32_t script,
                                          const FVector& position,float rotation,
                                          std::int32_t layer,SprtInf** output);
-    AnimationHandle spawn_flag8(const char* expected_stem,std::int32_t script,
+    SprtID spawn_flag8(const char* expected_stem,std::int32_t script,
                                const FVector& position,float rotation,
                                std::int32_t layer,SprtInf** output);
-    AnimationHandle spawn_flag4(const char* expected_stem, std::int32_t script,
+    SprtID spawn_flag4(const char* expected_stem, std::int32_t script,
                                 const FVector& position, SprtInf** output);
     // Full native VM creation supports a null position and optional output.
-    AnimationHandle spawn(const char* expected_stem,std::int32_t script,
+    SprtID spawn(const char* expected_stem,std::int32_t script,
                           const FVector* position,float rotation,std::int32_t layer,
                           std::uint32_t flags,SprtInf** output);
 };

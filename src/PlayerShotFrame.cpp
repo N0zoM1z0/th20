@@ -6,7 +6,7 @@
 #include "ScalarMath.hpp"
 namespace th20 {
 extern const float native_pi, native_negative_pi;
-void __fastcall cancel_animation_handle(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle(const SprtID& handle);
 std::int32_t ShotInf::update() {
     auto* record=context->player()->shot_record(record_index);
     if (record->animation_end_frame>0) {

@@ -44,8 +44,8 @@
 namespace th20 {
 
 extern InputInf* process_input_inf;
-void __fastcall cancel_animation_handle_mode2(const AnimationHandle& handle);
-void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
+void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
 extern const char native_front_resource_error_56f610[];
 // Five-entry spell groups, each terminated by a negative index.
 extern const std::int32_t title_spell_groups[][13][5];
@@ -87,7 +87,7 @@ extern const char* stage_short_names[];
 // Characters offered by the replay-name entry; the last three are commands.
 extern const char* name_entry_characters;
 extern InputButtonState* process_input_views[4];
-void __fastcall cancel_animation_handle(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle(const SprtID& handle);
 extern std::int32_t native_stage_entry_mode_5c6128;
 // Menu selection to restore on the next entry, or -1.
 extern std::int32_t title_resume_selection;
@@ -2376,7 +2376,7 @@ std::int32_t TitleInf::handle_alive(std::int32_t slot) {
     return current_animation_pool->resolve_handle(handles[slot].value) != nullptr;
 }
 
-AnimationHandle TitleInf::find_child(std::int32_t slot, std::int32_t identifier) {
+SprtID TitleInf::find_child(std::int32_t slot, std::int32_t identifier) {
     return static_cast<NativeAnimationHandleForwardView&>(handles[slot])
         .find_child_handle_44c7b0(identifier, 0);
 }

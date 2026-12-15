@@ -26,7 +26,7 @@ struct FrontBossPanel {
     float field_00, field_04;
     std::int32_t field_08, field_0c;
     HudGauge gauges[4];
-    AnimationHandle handles[7];
+    SprtID handles[7];
     std::int32_t field_4c, field_50;
     FrontBossPanel() noexcept;
 };
@@ -64,22 +64,22 @@ class MsgInf;
 // separate protocols; construction retains the as-yet-unloaded front_file.
 class FrontInf : public TaskInf {
 public:
-    std::array<AnimationHandle, 7> handles_10, handles_2c;
-    std::array<AnimationHandle, 2> handles_48;
+    std::array<SprtID, 7> handles_10, handles_2c;
+    std::array<SprtID, 2> handles_48;
     NativePointerArray<SprtInf, 7> progress_handles_50;
     NativePointerArray<SprtInf, 7> progress_handles_6c;
     NativePointerArray<SprtInf, 2> animations_88;
-    AnimationHandle handle_90;
-    std::array<AnimationHandle, 10> handles_94;
-    std::array<AnimationHandle, 3> handles_bc;
-    AnimationHandle handle_c8, handle_cc;
-    std::array<AnimationHandle, 10> handles_d0;
-    AnimationHandle handle_f8, handle_fc, handle_100, handle_104, handle_108;
-    AnimationHandle handle_10c, handle_110, handle_114, handle_118;
+    SprtID handle_90;
+    std::array<SprtID, 10> handles_94;
+    std::array<SprtID, 3> handles_bc;
+    SprtID handle_c8, handle_cc;
+    std::array<SprtID, 10> handles_d0;
+    SprtID handle_f8, handle_fc, handle_100, handle_104, handle_108;
+    SprtID handle_10c, handle_110, handle_114, handle_118;
     std::int32_t field_11c;
     float field_120, field_124;
     std::int32_t field_128, field_12c, field_130, field_134, field_138;
-    AnimationHandle handle_13c;
+    SprtID handle_13c;
     Timer timer_140;
     funcChainInf* field_150;
     std::uint64_t field_158, field_160, field_168;

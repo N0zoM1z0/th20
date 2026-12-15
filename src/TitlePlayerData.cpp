@@ -12,7 +12,7 @@ void StoneMenuInf::set_preview_character(std::int32_t character) {
 namespace th20 {
 extern InputButtonState* process_input_views[4];
 std::int32_t __cdecl title_sample_keyboard(std::uint8_t* state);
-void __fastcall cancel_animation_handle(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle(const SprtID& handle);
 
 // The player-data key sequence has its own current, previous and pressed banks.
 std::uint8_t player_data_pressed_keys[256];

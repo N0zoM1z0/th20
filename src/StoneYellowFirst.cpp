@@ -15,12 +15,12 @@
 #include "LaserParameters.hpp"
 
 namespace th20 {
-extern std::array<AnimationHandle,4> yellow_reimu_option_animations;
+extern std::array<SprtID,4> yellow_reimu_option_animations;
 extern std::array<DamageHandle,4> yellow_reimu_option_damage;
-extern std::array<AnimationHandle,4> yellow_marisa_option_animations;
+extern std::array<SprtID,4> yellow_marisa_option_animations;
 extern std::array<DamageHandle,4> yellow_marisa_option_damage;
-AnimationHandle yellow_reimu_phase_animation;
-AnimationHandle yellow_marisa_phase_animation;
+SprtID yellow_reimu_phase_animation;
+SprtID yellow_marisa_phase_animation;
 
 std::int32_t weapon_phase_duration();
 std::uint8_t weapon_shooting_suppressed();

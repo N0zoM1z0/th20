@@ -45,14 +45,14 @@ public:
     // Four menu cursors, constructed in order by Cursor::Cursor (0x004AEF00).
     th20::Cursor cursor_24, cursor_70, cursor_bc, cursor_108;
     th20::Timer mode_timer;
-    std::array<th20::AnimationHandle, 139> handles;
-    th20::AnimationHandle handle_390;
-    std::array<th20::AnimationHandle, 16> entry_handles;
+    std::array<th20::SprtID, 139> handles;
+    th20::SprtID handle_390;
+    std::array<th20::SprtID, 16> entry_handles;
     // Music room: the track-title and comment-line animations.
-    std::array<th20::AnimationHandle, 32> track_handles;
-    std::array<th20::AnimationHandle, 8> comment_handles;
+    std::array<th20::SprtID, 32> track_handles;
+    std::array<th20::SprtID, 8> comment_handles;
     // Main-menu demo animation spawned after 120 idle frames.
-    th20::AnimationHandle handle_474;
+    th20::SprtID handle_474;
     // Set by the music-room loader task when the track list is ready.
     std::atomic<bool> music_loaded;
     std::uint8_t unresolved_479[0x3];
@@ -182,7 +182,7 @@ public:
     void send_event_3(std::int32_t slot);
     void send_event(std::int32_t slot, std::int32_t event);
     std::int32_t handle_alive(std::int32_t slot);
-    th20::AnimationHandle find_child(std::int32_t slot, std::int32_t identifier);
+    th20::SprtID find_child(std::int32_t slot, std::int32_t identifier);
     void release_title_file();
 };
 

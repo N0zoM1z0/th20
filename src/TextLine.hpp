@@ -92,8 +92,8 @@ public:
     std::int32_t font_width;
     std::int32_t field_1a240;
     SprtGroupInf* animation_file;
-    AnimationHandle animation_handle;
-    AnimationHandle loading_handle;
+    SprtID animation_handle;
+    SprtID loading_handle;
     funcChainInf* draw_node_1a250;
     funcChainInf* draw_node_1a254;
     funcChainInf* draw_node_1a258;

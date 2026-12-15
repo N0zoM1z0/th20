@@ -1,11 +1,11 @@
 // Native original 83B/30-i386 SprtGroupInf spawn wrapper.
-// Real C++ return-by-value AnimationHandle and the full native 922B callee;
+// Real C++ return-by-value SprtID and the full native 922B callee;
 // the compiler owns the hidden return-object pointer, not a fake explicit
 // void* output argument. Full scoped strict proof in CORE/RECON-957/958.
 #include "NativeParticleSpawnFileView.hpp"
 #include <cstdint>
 namespace th20 {
-AnimationHandle NativeParticleSpawnFileView::spawn_45d210(
+SprtID NativeParticleSpawnFileView::spawn_45d210(
     const char* expected_stem,std::int32_t script,const FVector* position,
     float rotation,std::int32_t special) {
     std::int32_t flag;

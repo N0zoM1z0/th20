@@ -1,7 +1,7 @@
 #include "PlayerStorage.hpp"
 #include "EnemyController.hpp"
 namespace th20 {
-void __fastcall cancel_animation_handle_mode2(const AnimationHandle&);
+void __fastcall cancel_animation_handle_mode2(const SprtID&);
 std::int32_t ShotInf::update_targeted_sweep() {
     if (field_9c==2) return 0;
     if (flags_3c.shot_target_view.mode==0) {

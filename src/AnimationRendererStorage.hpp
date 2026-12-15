@@ -26,10 +26,10 @@ static_assert(sizeof(RendererRecord) == 0x28);
 struct RendererGroup {
     IntrusiveList<SprtInf> main, secondary, staging;
     RendererGroup();
-    AnimationHandle spawn_normal_44b7f0(SprtInf* anim);
-    AnimationHandle spawn_flag2_44b840(SprtInf* anim);
-    AnimationHandle spawn_flag4_44b8e0(SprtInf* anim);
-    AnimationHandle spawn_flag6_44b890(SprtInf* anim);
+    SprtID spawn_normal_44b7f0(SprtInf* anim);
+    SprtID spawn_flag2_44b840(SprtInf* anim);
+    SprtID spawn_flag4_44b8e0(SprtInf* anim);
+    SprtID spawn_flag6_44b890(SprtInf* anim);
     int classify_primary_44a090(int identifier);
     int classify_secondary_44a210(int identifier);
 };
@@ -97,7 +97,7 @@ public:
     void set_draw_tint(std::uint32_t color);
     int prefer_alternate_44c8a0();
     RendererGroup* choose_renderer_44c8c0(int view);
-    AnimationHandle register_44c8f0(SprtInf* anim);
+    SprtID register_44c8f0(SprtInf* anim);
     int select_renderer_group_449e40(int identifier);
     void clear_view_selection_44ee70();
     void reset_layer_marker_4dd820();

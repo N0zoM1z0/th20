@@ -1,7 +1,7 @@
 #include "PlayerStorage.hpp"
 #include "DamageRegion.hpp"
 namespace th20 {
-void __fastcall cancel_animation_handle_mode2(const AnimationHandle&);
+void __fastcall cancel_animation_handle_mode2(const SprtID&);
 void shot_hit_notification(std::int32_t);
 std::int32_t ShotInf::hit_continuous(const FVector&, const Vector2*, float, float) {
     field_a4=1;

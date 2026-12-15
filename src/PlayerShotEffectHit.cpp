@@ -13,7 +13,7 @@ std::int32_t ShotInf::hit_effect(const FVector&,const Vector2*,float,float) {
     float spread;
     auto& angle=motion.angle_ref();
     spread=script_random.signed_range(native_pi/180.0f*20.0f);
-    AnimationHandle handle=file->spawn("effect",148,motion.position_ref(),
+    SprtID handle=file->spawn("effect",148,motion.position_ref(),
         static_cast<float>(angle+spread+3.14159265358979323846f),-1,nullptr);
     auto* animation=handle.resolve();
     animation->set_red(static_cast<std::uint8_t>(script_random.bounded(128))+127);

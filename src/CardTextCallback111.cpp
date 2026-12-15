@@ -32,7 +32,7 @@ template __declspec(noinline) th20::NativeCardTickCallback&&
 std::move<th20::NativeCardTickCallback&>(th20::NativeCardTickCallback&) noexcept;
 
 // Both CardInf's deferred callback and StoneMenu use the same handle event wrapper.
-void AnimationHandle::update_descendants_event4() {
+void SprtID::update_descendants_event4() {
     update_descendants_event_44f0d0(4);
 }
 void NativeCardTickCallback::operator()() const {

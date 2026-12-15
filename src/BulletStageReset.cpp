@@ -9,14 +9,14 @@ using CountedBulletIterator = std::counted_iterator<BulletIterator>;
 template __declspec(noinline) BulletIterator&& std::move<BulletIterator&>(BulletIterator&) noexcept;
 template __declspec(noinline) CountedBulletIterator&& std::move<CountedBulletIterator&>(CountedBulletIterator&) noexcept;
 template __declspec(noinline) std::default_sentinel_t&& std::move<std::default_sentinel_t&>(std::default_sentinel_t&) noexcept;
-template __declspec(noinline) th20::AnimationHandle*& std::forward<th20::AnimationHandle*&>(th20::AnimationHandle*&) noexcept;
+template __declspec(noinline) th20::SprtID*& std::forward<th20::SprtID*&>(th20::SprtID*&) noexcept;
 namespace th20 {
 void BulletInf::reset_for_stage() {
     static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(7, 0);
     std::memset(pool.data(), 0, sizeof(pool));
     next_bullet = pool.data();
     pool[2000].state = 5;
-    handles.fill(AnimationHandle(0));
+    handles.fill(SprtID(0));
     free.reset(nullptr);
     std::int32_t index = 0;
     for (auto& bullet : std::ranges::subrange{

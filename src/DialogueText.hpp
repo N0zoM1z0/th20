@@ -33,9 +33,9 @@ public:
     void clear_replay_dialogue_handles();
     std::int32_t state;
     Timer timer_04, timer_14, timer_24;
-    std::array<AnimationHandle, 4> portraits, portrait_overlays;
-    AnimationHandle handle_54, handle_58, handle_5c, handle_60;
-    AnimationHandle handle_64, handle_68, handle_6c, handle_70;
+    std::array<SprtID, 4> portraits, portrait_overlays;
+    SprtID handle_54, handle_58, handle_5c, handle_60;
+    SprtID handle_64, handle_68, handle_6c, handle_70;
     std::uint32_t field_74, field_78;
     Cursor cursor;
     std::int32_t field_c8;

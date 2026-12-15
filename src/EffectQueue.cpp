@@ -51,17 +51,17 @@ std::int32_t EffectInf::process_queued_effects() {
 }
 
 namespace th20 {
-void __fastcall clear_animation_handle_value(AnimationHandle& value);
+void __fastcall clear_animation_handle_value(SprtID& value);
 
 
 } // namespace th20
 
 using namespace th20;
 
-AnimationHandle EffectInf::spawn_effect(std::int32_t kind, const EffectParameters& parameters,
+SprtID EffectInf::spawn_effect(std::int32_t kind, const EffectParameters& parameters,
                                          SprtInf* existing_animation) {
     const EffectScriptSetup* spec = &native_effect_scripts[kind].setup;
-    AnimationHandle result;
+    SprtID result;
     clear_animation_handle_value(result);
     if (spec->script_index >= 0) {
         if (!existing_animation) {
@@ -90,10 +90,10 @@ namespace th20 {
 
 using namespace th20;
 
-AnimationHandle EffectInf::spawn_effect_variant(std::int32_t kind,const EffectParameters* parameters,
+SprtID EffectInf::spawn_effect_variant(std::int32_t kind,const EffectParameters* parameters,
                                                  SprtInf* existing_animation) {
     const EffectScriptSetup* spec = &native_effect_scripts[kind].setup;
-    AnimationHandle result;
+    SprtID result;
     clear_animation_handle_value(result);
     if (spec->script_index >= 0) {
         if (!existing_animation) {

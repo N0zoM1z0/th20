@@ -71,7 +71,7 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
     driver.interrupt(event);
     switch (event) {
     case 27:
-        pause_child_event6(static_cast<AnimationHandle&&>(center_marker));
+        pause_child_event6(static_cast<SprtID&&>(center_marker));
         break;
     case 1:
         animation->interpolate_alpha(20, 0, 0);

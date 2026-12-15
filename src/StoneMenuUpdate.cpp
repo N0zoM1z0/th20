@@ -19,7 +19,7 @@ namespace th20 {
 extern InputButtonState* process_input_views[4];
 extern const std::uint32_t stone_configuration_colors[9];
 std::uint32_t __fastcall animation_draw_color_490(SprtInf* animation);
-void __fastcall cancel_animation_handle_mode2(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
 
 namespace {
 const std::uint32_t gauge_colors[9] = {
@@ -308,7 +308,7 @@ std::int32_t StoneMenuInf::update() {
         if (field_210f8 == 0) {
             if (player(0)->position_ref().x < -168.0f && player(0)->position_ref().y > 320.0f) {
                 field_210f8 = 1;
-                pause_child_event5(static_cast<AnimationHandle&&>(handle_e0));
+                pause_child_event5(static_cast<SprtID&&>(handle_e0));
             }
         } else if (!(player(0)->position_ref().x < -160.0f && player(0)->position_ref().y > 304.0f)) {
             field_210f8 = 0;

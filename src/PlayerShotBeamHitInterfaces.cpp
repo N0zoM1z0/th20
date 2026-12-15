@@ -9,7 +9,7 @@ void AnimationPoolOwner::set_handle_rotation(std::uint32_t index,float value) {
     if (!animation) return;
     animation->set_rotation_z(value);
 }
-void AnimationHandle::set_rotation(float value) { current_animation_pool->set_handle_rotation(this->value,value); }
+void SprtID::set_rotation(float value) { current_animation_pool->set_handle_rotation(this->value,value); }
 namespace geometry {
 int line_circle_intersections(float&,float&,const FVector&,float,const FVector&,float);
 void beam_circle_intersections(float& entry,float& exit,const FVector& origin,float direction,

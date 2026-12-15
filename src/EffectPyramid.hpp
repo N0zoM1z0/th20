@@ -25,8 +25,8 @@ public:
 
     std::array<th20::Vector2, 12> points, draw_points;
     std::array<th20::PackedColor, 12> colors, draw_colors;
-    std::array<th20::AnimationHandle, 4> markers;
-    th20::AnimationHandle center_marker, driver;
+    std::array<th20::SprtID, 4> markers;
+    th20::SprtID center_marker, driver;
     float field_140, radius;
     th20::PackedColor base_color;
     th20::Timer age, fade_timer;

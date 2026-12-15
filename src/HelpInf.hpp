@@ -12,7 +12,7 @@ public:
     std::int32_t state = 0;
     Timer timer;
     Cursor cursor;
-    AnimationHandle animations[14];
+    SprtID animations[14];
     std::int32_t finished_flag = 0;
     float image_x = 0.0f;
     SprtGroupInf* file = nullptr;

@@ -12,7 +12,7 @@
 namespace th20 {
 std::uint8_t weapon_shooting_suppressed();
 
-void AnimationHandle::set_flag_4b4_recursively() {
+void SprtID::set_flag_4b4_recursively() {
     auto* animation = current_animation_pool->resolve_handle(value);
     if (!animation) return;
     animation->set_flag_4b4_recursively();

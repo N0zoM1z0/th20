@@ -61,7 +61,7 @@ struct Graphics : NativeGraphicsModeAction {
     std::uint32_t field_1c0;
     // Particle effect spawned with the title transition; GameInf
     // start cancels it.
-    AnimationHandle title_transition_effect;
+    SprtID title_transition_effect;
     Configuration configuration;
     ViewportState viewports[6];
     ViewportState* current_viewport;
@@ -100,8 +100,8 @@ struct Graphics : NativeGraphicsModeAction {
     std::uint32_t clear_color;
     Graphics() noexcept;
     ~Graphics();
-    AnimationHandle create_grid_strip(std::int32_t rows,std::int32_t script);
-    AnimationHandle create_surface_strip(std::int32_t rows,std::int32_t script);
+    SprtID create_grid_strip(std::int32_t rows,std::int32_t script);
+    SprtID create_surface_strip(std::int32_t rows,std::int32_t script);
     std::int32_t uses_preloaded_music() const;
     SprtGroupInf* text_anm_file();
     std::int32_t play_front_dialogue_voice_4d9b50(std::int32_t selector,

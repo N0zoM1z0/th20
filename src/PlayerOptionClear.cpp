@@ -2,8 +2,8 @@
 // The two index instantiations share one original linker-folded 23-byte body.
 #include "Player.hpp"
 namespace th20 {
-void __fastcall cancel_animation_handle_mode2(const AnimationHandle& handle);
-void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
+void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
+void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
 
 template<class T, unsigned Count>
 T& PlayerValues<T,Count>::at(std::int32_t index) { return values[index]; }

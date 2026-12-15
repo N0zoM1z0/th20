@@ -247,7 +247,7 @@ int EnemyState::execute_opcode() {
         auto* controller = context->enemy_controller();
         auto* file = controller->animation_file(file_index);
         const auto script = integer_argument(1);
-        const AnimationHandle handle = file->spawn_flag2(nullptr, script, -1, nullptr);
+        const SprtID handle = file->spawn_flag2(nullptr, script, -1, nullptr);
         {
             context->effect_info()->publish_handle(handle.value);
         }
@@ -258,7 +258,7 @@ int EnemyState::execute_opcode() {
         auto* controller = context->enemy_controller();
         auto* file = controller->animation_file(file_index);
         const auto script = integer_argument(1);
-        AnimationHandle handle = file->spawn_flag2(nullptr, script, -1, nullptr);
+        SprtID handle = file->spawn_flag2(nullptr, script, -1, nullptr);
         {
             auto* effects = context->effect_info();
             const auto value = handle.value;
@@ -270,7 +270,7 @@ int EnemyState::execute_opcode() {
         break;
     }
     case 315: {
-        AnimationHandle handle;
+        SprtID handle;
         {
             auto* controller = context->enemy_controller();
             const auto file_index = integer_argument(0);

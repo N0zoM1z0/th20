@@ -17,8 +17,8 @@ public:
     std::int32_t state = 0;
     Timer timer;
     Cursor cursor;
-    std::array<AnimationHandle, 7> animations;
-    AnimationHandle image_animation;
+    std::array<SprtID, 7> animations;
+    SprtID image_animation;
     std::int32_t finished_flag = 0;
     float image_x = 0.0f;
     std::uint32_t event = 0;

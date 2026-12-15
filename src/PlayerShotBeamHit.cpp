@@ -12,7 +12,7 @@ namespace th20 {
 extern const float native_two, native_pi;
 extern const float native_eight_56d7bc;
 extern const FVector shot_origin;
-void __fastcall cancel_animation_handle_mode2(const AnimationHandle&);
+void __fastcall cancel_animation_handle_mode2(const SprtID&);
 void shot_hit_notification(std::int32_t value);
 namespace geometry {
 void beam_circle_intersections(float&,float&,const FVector&,float,const FVector&,float);
@@ -66,7 +66,7 @@ std::int32_t ShotInf::hit_beam(const FVector& position,const Vector2* size,float
         polar(effect_motion,static_cast<float>(motion.angle_ref()),64.0f);
         effect_position.z=0.0f;
         effect_motion.z=0.0f;
-        AnimationHandle effect;
+        SprtID effect;
         {
             effect=field_10c->spawn(nullptr,record->word_2e,effect_position,0.0f,-1,nullptr);
             context->effect_info()->publish_handle(effect.value);
