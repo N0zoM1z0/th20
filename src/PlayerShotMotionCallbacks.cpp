@@ -1,9 +1,10 @@
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "PlayerStorage.hpp"
 #include "GameRandom.hpp"
 namespace th20 {
 std::int32_t ShotInf::update_boundary_reflection() {
-    if (state!=1) return 0;
+    if (state!=player_shot_state::active) return 0;
     {
         if (motion.position_x()<-192.0f || motion.position_x()>192.0f) {
             auto& movement=motion;
@@ -13,13 +14,13 @@ std::int32_t ShotInf::update_boundary_reflection() {
     return 0;
 }
 std::int32_t ShotInf::update_accelerating() {
-    if (state==1) {
+    if (state==player_shot_state::active) {
         auto& movement=motion; movement.accelerate(0.1f);
     }
     return 0;
 }
 std::int32_t ShotInf::update_short_decelerating() {
-    if (state==1) {
+    if (state==player_shot_state::active) {
         auto& movement=motion; movement.accelerate(-0.22f);
     }
     auto& clock=timer_ref();
@@ -27,7 +28,7 @@ std::int32_t ShotInf::update_short_decelerating() {
     return 0;
 }
 std::int32_t ShotInf::update_downward_steering() {
-    if (state==1) {
+    if (state==player_shot_state::active) {
         auto& movement=motion; movement.accelerate(0.1f);
         motion.advance_angle((constants::negative_pi/constants::two-static_cast<float>(motion.angle_ref()))*0.05f);
     }
@@ -35,7 +36,7 @@ std::int32_t ShotInf::update_downward_steering() {
 }
 extern GameRandom script_random;
 std::int32_t ShotInf::update_delayed_acceleration() {
-    if (state!=1) return 0;
+    if (state!=player_shot_state::active) return 0;
     {
         auto& clock=timer_ref();
         if (clock.less_than(120)) {

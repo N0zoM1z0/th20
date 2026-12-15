@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "Motion.hpp"
 #include "MotionMath.hpp"
 #include "ClockScalar.hpp"
@@ -9,7 +10,7 @@ void Motion::update_velocity() {
     if (flags.fields.frozen) return;
     float delta;
     switch (flags.fields.mode) {
-    case 0:
+    case motion_mode::linear:
         polar(motion_vector(), angle, move_speed * static_cast<float>(default_timer_clock));
         if (damping > 0.0f) mode_vector -= mode_vector * damping;
         if (flags.fields.spin) {
@@ -17,16 +18,16 @@ void Motion::update_velocity() {
             angle = (delta - delta * damping) + static_cast<float>(angle);
         }
         break;
-    case 1:
+    case motion_mode::stationary:
         break;
-    case 2:
-    case 3:
+    case motion_mode::orbit:
+    case motion_mode::elliptic:
         delta = radial_rate * static_cast<float>(default_timer_clock);
         radius += delta - delta * damping;
         delta = move_speed * static_cast<float>(default_timer_clock);
         angle = (delta - delta * damping) + static_cast<float>(angle);
         break;
-    case 4:
+    case motion_mode::wave:
         delta = radial_rate * static_cast<float>(default_timer_clock);
         wave_phase += delta - delta * damping;
         polar(motion_vector(), ellipse_rotation, move_speed * static_cast<float>(default_timer_clock));
@@ -43,23 +44,23 @@ void Motion::update_position() {
     if (flags.fields.frozen) return;
     FVector step;
     switch (flags.fields.mode) {
-    case 0:
+    case motion_mode::linear:
         step = motion_vector();
         position += step;
         break;
-    case 2:
+    case motion_mode::orbit:
         polar(step, angle, radius);
         step.z = 0.0f;
         position = motion_vector() + step;
         break;
-    case 3:
+    case motion_mode::elliptic:
         polar(step, normalize_angle(angle - ellipse_rotation), radius);
         step.x *= ellipse_aspect;
         rotate_xy(step, step, ellipse_rotation);
         step.z = 0.0f;
         position = motion_vector() + step;
         break;
-    case 4: {
+    case motion_mode::wave: {
         FVector displacement;
         FVector previous;
         previous = position;

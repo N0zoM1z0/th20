@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserCurveInf.hpp"
 #include "BulletVelocityMagnitude.hpp"
 #include "MotionMath.hpp"
@@ -9,12 +10,12 @@ void CurveEquationInf::evaluate_step(
     FVector& output, float& speed, float& direction,
     const FVector& input, float input_speed, float input_direction, float time) {
     switch (equation) {
-    case 0:
+    case curve_equation::straight:
         output = input - unit_direction * initial_speed;
         speed = initial_speed;
         direction = static_cast<float>(start_angle);
         break;
-    case 1:
+    case curve_equation::accelerated:
         if ((-9.9e+02f) > angle_operand) {
             output = input - unit_direction * (input_speed - speed_change);
             speed = initial_speed - speed_change;
@@ -32,7 +33,7 @@ void CurveEquationInf::evaluate_step(
             direction = vector_direction(velocity);
         }
         break;
-    case 2: {
+    case curve_equation::turning: {
         FVector step;
         step.z = 0.0f;
         polar(step, input_direction, input_speed);

@@ -1,6 +1,7 @@
 // SprtGroupInf spawn. The RAII scopes, mode-bit writes and the unreachable
 // zero-position branch are intentional. Receiver names of the Renderer and
 // stem helpers are provisional.
+#include "AnimationProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "AnimationFile.hpp"
 #include "Animation.hpp"
@@ -31,7 +32,7 @@ SprtID SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
     anim->base.flags.state_flags |= 0x200u;
     if (layer>=0) {
         anim->base.layer=layer;
-        if (layer<=23) anim->base.flags.placement_bits.viewport_placement_mode=1;
+        if (layer<=23) anim->base.flags.placement_bits.viewport_placement_mode=anm_viewport_placement::centered_playfield;
     }
     if (position != nullptr || (flags&8u)!=0) {
         if ((flags&1u)!=0) {
@@ -58,10 +59,10 @@ SprtID SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
     anim->spawn_flags=flags;
     if ((flags&4u)!=0 && (flags&2u)!=0) {
         result=renderer->spawn_secondary_front(anim);
-        anim->base.flags.render_bits.mode = 0;
+        anim->base.flags.render_bits.mode = anm_update_mode::ignores_game_freeze;
     } else if ((flags&4u)!=0) {
         result=renderer->spawn_secondary_back(anim);
-        anim->base.flags.render_bits.mode = 0;
+        anim->base.flags.render_bits.mode = anm_update_mode::ignores_game_freeze;
     } else if ((flags&2u)!=0) {
         result=renderer->spawn_main_front(anim);
     } else {

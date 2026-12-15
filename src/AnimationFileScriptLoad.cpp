@@ -1,5 +1,6 @@
 // Direct SprtGroupInf VM script load (0x004383A0), distinct from the short
 // bind_animation wrapper.
+#include "AnimationProtocol.hpp"
 #include "AnimationFile.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
@@ -19,7 +20,7 @@ void SprtGroupInf::load_script(SprtInf* animation, std::int32_t script_index) {
         // +0x4A0: first clear the upper two mode bits, then set the low two
         // bits to 2 with a separate byte write.
         animation->base.flags.render_bits.flip_bits = false;
-        animation->base.flags.render_bits.mode = 2;
+        animation->base.flags.render_bits.mode = anm_update_mode::first_update;
         animation->base.script_index = script_index;
         animation->base.instruction_offset = 0;
         animation->age = 0;
@@ -30,8 +31,8 @@ void SprtGroupInf::load_script(SprtInf* animation, std::int32_t script_index) {
 
         current_animation_pool->script_load_count =
         current_animation_pool->script_load_count + 1;
-        if (animation->base.flags.render_bits.mode == 2)
-            animation->base.flags.render_bits.mode = 1;
+        if (animation->base.flags.render_bits.mode == anm_update_mode::first_update)
+            animation->base.flags.render_bits.mode = anm_update_mode::freezes_with_game;
     }
 }
 }

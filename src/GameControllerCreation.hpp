@@ -3,5 +3,5 @@
 
 namespace th20 {
 class GameInf;
-GameInf* create_game_controller(std::int32_t restart_mode);
+GameInf* create_game_controller(std::int32_t replay_mode);
 }

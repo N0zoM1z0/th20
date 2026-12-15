@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "TitleInf.hpp"
 #include "WindowState.hpp"
 #include "DiagnosticObjectFactories.hpp"
@@ -74,7 +75,7 @@ std::int32_t __stdcall title_load_thread(TitleInf*) {
     window_state.present_sleep_profile = 1;
     return 0;
 failed:
-    process_graphics.request_scene(3);
+    process_graphics.request_scene(scene::quit);
     return 0;
 }
 

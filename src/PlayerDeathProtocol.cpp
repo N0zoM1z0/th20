@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "Player.hpp"
 #include "Card.hpp"
 #include "EnemyController.hpp"
@@ -93,7 +94,7 @@ void PlayerInf::enter_death_state() {
         player_record(0)->add_yellow_stone_level(-3);
         player_record(0)->add_green_stone_level(-3);
         player_record(0)->add_stone_gauge(-100);
-        set_state_value(2);
+        set_state_value(player_state::dying);
         state_timer = 0;
         invulnerability_timer = 180;
         animation_file->bind_animation(&animation, 0, nullptr);
@@ -102,7 +103,7 @@ void PlayerInf::enter_death_state() {
         auto& values = options;
         for (auto* current = values.begin(), *end = values.end(); current != end; ++current) {
             auto* option = current;
-            option->state = 0;
+            option->state = player_option_state::inactive;
             cancel_animation_handle(option->body_animation);
             cancel_animation_handle(option->full_power_animation);
         }
@@ -112,7 +113,7 @@ void PlayerInf::enter_death_state() {
         auto& values = secondary_options;
         for (auto* current = values.begin(), *end = values.end(); current != end; ++current) {
             auto* option = current;
-            option->state = 0;
+            option->state = player_option_state::inactive;
             cancel_animation_handle(option->body_animation);
             cancel_animation_handle(option->full_power_animation);
         }

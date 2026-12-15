@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "Item.hpp"
 #include "Session.hpp"
 #include "Bullet.hpp"
@@ -19,7 +20,7 @@ static_assert(std::is_standard_layout_v<Item>);
 static_assert(offsetof(Item,link)==0);
 Item* ItemInf::spawn(std::int32_t type,const FVector& position,std::uint32_t color,float angle,float speed,
                     std::int32_t delay,std::uint32_t extra,std::int32_t sound) {
-    if(type==1&&player_record(0)->item_drop_bonus_enabled_value()) {
+    if(type==item_type::power&&player_record(0)->item_drop_bonus_enabled_value()) {
         bonus_counter=static_cast<std::int32_t>(static_cast<std::uint32_t>(bonus_counter)+1u);
         std::int32_t interval=10;
         if(player_record(0)->passive_uses_main_stone_value())interval=14;
@@ -33,7 +34,7 @@ Item* ItemInf::spawn(std::int32_t type,const FVector& position,std::uint32_t col
     }
     if(type>=16)return nullptr;
     spawn_counter=static_cast<std::int32_t>(static_cast<std::uint32_t>(spawn_counter)+1u);
-    if(type==9||type==10||type==11||type==12||type==13) {
+    if(type==item_type::red_stone||type==item_type::blue_stone||type==item_type::yellow_stone||type==item_type::green_stone||type==item_type::random_stone) {
         // Special list nodes point at the first member of Item.
         auto* item=reinterpret_cast<Item*>(special_free.front());
         if(item) {
@@ -44,7 +45,7 @@ Item* ItemInf::spawn(std::int32_t type,const FVector& position,std::uint32_t col
             else if(special_count>=512)item->delay=spawn_counter%16+8;
             else if(special_count>=256)item->delay=spawn_counter%8+4;
             else item->delay=spawn_counter%4;
-            item->state=5;item->type=type;item->draw_state=0;
+            item->state=item_state::delayed;item->type=type;item->draw_state=0;
             item->position=position;item->position.z=0;
             polar(item->velocity,angle,speed);item->velocity.z=0;
             item->timer=0;item->angle=angle;item->speed=speed;item->extra=extra;item->sound=sound;
@@ -52,21 +53,21 @@ Item* ItemInf::spawn(std::int32_t type,const FVector& position,std::uint32_t col
         }
         return item;
     } else {
-        if(type==15) {
+        if(type==item_type::point_fragment) {
             auto addition=static_cast<std::int32_t>(static_cast<std::uint32_t>(player_table().mode())+1u);
             auto previous=point_counter;
             point_counter=static_cast<std::int32_t>(static_cast<std::uint32_t>(previous)+static_cast<std::uint32_t>(addition));
             if(point_counter<10)return nullptr;
-            point_counter=0;type=2;
+            point_counter=0;type=item_type::point;
         }
         // The game assumes the ordinary free list is not empty.
         auto* item=ordinary_free.front()->node_value();
         if(item) {
             item->link.detach();auto& list=active;list.prepend(&item->link);
-            item->state=1;item->position=position;item->position.z=0;
+            item->state=item_state::falling;item->position=position;item->position.z=0;
             if(item->position.x<=-192.0f)item->position.x=-192.0f;
             else if(item->position.x>=192.0f)item->position.x=192.0f;
-            if(type==14)type=6;
+            if(type==item_type::spawned_bomb_piece)type=item_type::bomb_piece;
             polar(item->velocity,angle,speed);item->velocity.z=0;item->timer=0;
             item->speed=0;item->attraction_speed=0;item->delay=delay;item->type=type;item->sound=sound;
             item->select_context(view_index);if(delay==0)item->spawn_effect();item->draw_state=0;

@@ -1,5 +1,6 @@
 // Player circle hit/graze test: uses the PlayerRecord radius cap and the
 // focused or enlarged bullet radius, and returns 0 (miss), 1 or 2.
+#include "GameplayProtocol.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
 #include "CollisionGeometry.hpp"
@@ -45,9 +46,9 @@ std::int32_t PlayerInf::collision_circle(const FVector& bullet_position,
     }
     if (current_front != nullptr && current_front->has_dialogue()) return 0;
     if (mode != 0) return 2;
-    if (state_value() == 2) return 0;
-    if (state_value() == 4) return 0;
-    if (state_value() == 3) return 0;
+    if (state_value() == player_state::dying) return 0;
+    if (state_value() == player_state::deathbomb_window) return 0;
+    if (state_value() == player_state::clearing_lasers) return 0;
     if (invulnerability_timer.greater_than(0)) return 1;
     apply_player_hit();
     return 1;

@@ -1,4 +1,5 @@
 // Renderer quad submission (0x0043F6A0).
+#include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
@@ -123,9 +124,9 @@ std::int32_t SprtCtrlInf::render_quad(SprtInf* animation,
             SourcePackedColor other_color;
             switch (animation->base.flags.script_bits.color_mode) {
             default: break;
-            case 0:
-            case 1: {
-                main_color.word=animation->base.flags.script_bits.color_mode==0?animation->base.color:animation->base.secondary_color;
+            case anm_color_mode::primary:
+            case anm_color_mode::secondary: {
+                main_color.word=animation->base.flags.script_bits.color_mode==anm_color_mode::primary?animation->base.color:animation->base.secondary_color;
                 if (animation->base.flags.state_bits.inherit_parent_color && animation->parent!=nullptr) {
                     ANM_MUL4_COLOR_INTO(main_color,animation->parent->effective_color,
                                         multiply_color_128_saturating);
@@ -140,8 +141,8 @@ std::int32_t SprtCtrlInf::render_quad(SprtInf* animation,
                 screen_quad_vertices[3].color=main_color.word;
                 break;
             }
-            case 2:
-            case 3: {
+            case anm_color_mode::horizontal_gradient:
+            case anm_color_mode::vertical_gradient: {
                 main_color.word=animation->base.color;
                 other_color.word=animation->base.secondary_color;
                 if (color_override!=0) {
@@ -150,7 +151,7 @@ std::int32_t SprtCtrlInf::render_quad(SprtInf* animation,
                 }
                 // Modes 2 and 3 each store all four vertex colors, even though
                 // two output colors coincide in both branches.
-                if (animation->base.flags.script_bits.color_mode==2) {
+                if (animation->base.flags.script_bits.color_mode==anm_color_mode::horizontal_gradient) {
                     screen_quad_vertices[0].color=main_color.word;
                     screen_quad_vertices[1].color=other_color.word;
                     screen_quad_vertices[2].color=main_color.word;
@@ -163,7 +164,7 @@ std::int32_t SprtCtrlInf::render_quad(SprtInf* animation,
                 }
                 break;
             }
-            case 4: {
+            case anm_color_mode::modulated: {
                 main_color.word=animation->base.color;
                 ANM_MUL4_COLOR_INTO(main_color,animation->base.secondary_color,multiply_color_normalized);
                 if (animation->base.flags.state_bits.inherit_parent_color && animation->parent!=nullptr) {
@@ -184,7 +185,7 @@ std::int32_t SprtCtrlInf::render_quad(SprtInf* animation,
         }
         this->prepare_texture_states(animation);
         this->select_render_color_mode(
-            animation->base.flags.render_bits.texture_combine_mode != 3 ? std::uint8_t{0} : std::uint8_t{3});
+            animation->base.flags.render_bits.texture_combine_mode != anm_texture_combine_mode::modulate_color_diffuse_alpha ? std::uint8_t{0} : std::uint8_t{3});
 
         // U uses base UV indices 0 and 2; V uses 0 and 1. V is written in
         // vertex order 0, 2, 1, 3: the second V derives from V0 and V3 from

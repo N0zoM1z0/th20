@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Regenerate ledger progress and check unstaged and staged diffs."""
+"""Regenerate ledger progress, check diffs and guard the semantic source surface.
+
+The semantic guards are text scans of src/: no layout or address names, no
+bare numbers for a named protocol domain, and no reads of unread_* names."""
 
 from pathlib import Path
 import subprocess
@@ -12,6 +15,9 @@ def main() -> int:
     try:
         for command in (
             [sys.executable, "scripts/progress.py"],
+            [sys.executable, "scripts/report-semantic-debt.py", "--fail", "--top", "0"],
+            [sys.executable, "scripts/semantic/apply_protocols.py", "--check"],
+            [sys.executable, "scripts/semantic/check_unread_names.py"],
             ["git", "diff", "--check"],
             ["git", "diff", "--cached", "--check"],
         ):

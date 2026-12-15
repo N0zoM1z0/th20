@@ -1,3 +1,5 @@
+#include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "Player.hpp"
 #include "Card.hpp"
 #include "EnemyController.hpp"
@@ -24,20 +26,20 @@ void PlayerInf::apply_player_hit() {
         enemy_controller(0)->notify_player_death();
         context->card()->refresh();
     }
-    if (weapon_stone_info(0)->phase_value() == 1) {
+    if (weapon_stone_info(0)->phase_value() == stone_phase::active) {
         auto* stone = weapon_stone_info(0);
-        stone->set_phase(2);
-        process_sound.request_effect(45, 0);
+        stone->set_phase(stone_phase::guard_broken);
+        process_sound.request_effect(sound_effect::stone_guard_break, 0);
         set_invulnerability(4);
     } else {
         if (((entity_flags.bits >> 3) & 1u) == 0) {
-            process_sound.request_effect(2, 0);
+            process_sound.request_effect(sound_effect::player_death, 0);
         }
         context->effect_info()->animation_file(0)->spawn(
             "effect", 22, position_ref(), 0.0f, -1, nullptr);
         context->card()->refresh();
         state_timer = 0;
-        set_state_value(4);
+        set_state_value(player_state::deathbomb_window);
         invulnerability_timer = 6;
         animation_file->bind_animation(&animation, 0, nullptr);
         set_deathbomb_window(8);

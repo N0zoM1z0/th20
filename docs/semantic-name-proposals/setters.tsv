@@ -1,0 +1,74 @@
+# file	call	domain	(calls from another class or object that set a domain value)
+src/TitleReplaySave.cpp	set_mode	title_mode
+src/TitleScoreEntry.cpp	set_mode	title_mode
+src/TitlePlayerData.cpp	set_mode	title_mode
+src/TitleReplayList.cpp	set_mode	title_mode
+src/TitleAchievements.cpp	set_mode	title_mode
+src/ReplayResult.cpp	change_mode	pause_mode
+src/ReplayResult.cpp	change_substate	pause_menu_state
+src/PauseTransitions.cpp	change_mode	pause_mode
+src/PauseTransitions.cpp	change_substate	pause_menu_state
+src/PauseInfMenu.cpp	change_mode	pause_mode
+src/KeyConfigModes.cpp	change_mode	key_config_mode
+src/TitleInf.cpp	session.set_mode	difficulty
+src/GameControllerLoading.cpp	session.set_mode	difficulty
+src/AnimationUpdate.cpp	base.position_interpolation.set_mode	easing_mode
+src/StageResourceScript.cpp	position_interpolation.set_mode	easing_mode
+src/StageResourceScript.cpp	direction_interpolation.set_mode	easing_mode
+src/EnemyStateExecuteOpcode.cpp	curve.set_mode	easing_mode
+# A call ending in " =" is an assignment or comparison target.
+src/PlayerStateFrame.cpp	set_state_value	player_state
+src/PlayerStateAccessors.cpp	set_state_value	player_state
+src/PlayerResetInitial.cpp	set_state_value	player_state
+src/PlayerHit.cpp	set_state_value	player_state
+src/PlayerDeathProtocol.cpp	set_state_value	player_state
+src/PlayerStateFrame.cpp	state =	player_state
+src/PlayerResetInitial.cpp	state =	player_state
+src/PlayerShotControllerUpdate.cpp	state_value() =	player_state
+src/PlayerShotFollowBeam.cpp	state_value() =	player_state
+src/PlayerRotatedCollision.cpp	state_value() =	player_state
+src/PlayerCollisionRectangle.cpp	state_value() =	player_state
+src/PlayerCollisionCircle.cpp	state_value() =	player_state
+src/PlayerDraw.cpp	state_value() =	player_state
+src/ItemInfUpdateMain.cpp	state_value() =	player_state
+src/EnemyDamageFrame.cpp	state_value() =	player_state
+src/ItemInfUpdateMain.cpp	link->node_access()->state =	item_state
+src/ItemDraw.cpp	link->node_access()->state =	item_state
+src/ItemSpawn.cpp	item->state =	item_state
+src/ItemRewardHelpers.cpp	item->state =	item_state
+src/ItemLifecycle.cpp	state =	item_state
+src/Animation.cpp	render_bits.mode =	anm_update_mode
+src/AnimationUpdate.cpp	render_bits.mode =	anm_update_mode
+src/AnimationFileSpawn.cpp	render_bits.mode =	anm_update_mode
+src/AnimationFileSpawnChild.cpp	render_bits.mode =	anm_update_mode
+src/AnimationFileSpawnChildUpdate.cpp	render_bits.mode =	anm_update_mode
+src/AnimationFileScriptLoad.cpp	render_bits.mode =	anm_update_mode
+src/AnimationFilePostload.cpp	render_bits.mode =	anm_update_mode
+src/PlayerOptionRebuild.cpp	option->state =	player_option_state
+src/PlayerOptionFrame.cpp	option->state =	player_option_state
+src/PlayerDeathProtocol.cpp	option->state =	player_option_state
+src/PlayerShotHitCompletion.cpp	state =	player_shot_state
+src/PlayerShotReset.cpp	state =	player_shot_state
+src/PlayerShotExplosionHits.cpp	state =	player_shot_state
+src/PlayerShotFollowBeam.cpp	state =	player_shot_state
+src/PlayerShotInitialize.cpp	state =	player_shot_state
+src/PlayerShotPhaseBeam.cpp	state =	player_shot_state
+src/PlayerShotHoming.cpp	state =	player_shot_state
+src/PlayerShotBasicCallbacks.cpp	state =	player_shot_state
+src/PlayerShotTargetedSweep.cpp	state =	player_shot_state
+src/PlayerShotTargetedSweep.cpp	flags.shot_target_view.mode =	shot_sweep_mode
+src/PlayerShotHorizontalInitialization.cpp	flags.shot_target_view.mode =	shot_sweep_mode
+src/PauseInfMenu.cpp	pause_flags.mode =	pause_replay_view
+src/PauseInfDraw.cpp	pause_flags.mode =	pause_replay_view
+# Fields with one meaning wherever they appear.
+*	.animation_mode =	anm_draw_mode
+*	.color_mode =	anm_color_mode
+*	.modes.blend_mode =	anm_blend_mode
+*	.texture_combine_mode =	anm_texture_combine_mode
+*	.auto_rotate_mode =	anm_auto_rotate
+*	.rotation_order =	anm_rotation_order
+*	.horizontal_anchor =	anm_horizontal_anchor
+*	.vertical_anchor =	anm_vertical_anchor
+*	session.mode() =	difficulty
+src/DamageRegion.cpp	flags.fields.kind =	hit_shape
+src/Interpolation.cpp	mode =	easing_mode

@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "WeaponStoneInfo.hpp"
 #include "PlayerRecord.hpp"
 #include "Session.hpp"
@@ -32,7 +33,7 @@ std::int32_t WeaponStoneInf::reset_for_stage() {
     progress_mesh_timer=0;
     mesh=nullptr;
     bullet_cancel_timer=0;
-    phase=0;
+    phase=stone_phase::charging;
     counter.reset();
     clear_phase_shot_active();
     {

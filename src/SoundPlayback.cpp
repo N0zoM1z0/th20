@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "SoundStream.hpp"
 #include "WindowState.hpp"
 #include "EclDiagnostic.hpp"
@@ -75,7 +76,7 @@ HRESULT CSound::reset_positions() {
 }
 
 void CSound::fade_out(float seconds) {
-    fade_type = 1;
+    fade_type = sound_fade_type::fade_out;
     int frames = static_cast<int>(seconds * 60.0f);
     fade_progress = frames;
     fade_total = frames;
@@ -149,7 +150,7 @@ HRESULT CSound::play(DWORD new_priority, DWORD flags, DWORD offset) {
             return result;
         reset_positions();
     }
-    fade_type = 0;
+    fade_type = sound_fade_type::none;
     fade_progress = 0;
     fade_total = 0;
     set_volume(0);

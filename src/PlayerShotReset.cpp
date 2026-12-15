@@ -1,4 +1,5 @@
 // ShotInf lifetime and PlayerShotController reset.
+#include "GameplayProtocol.hpp"
 #include "PlayerStorage.hpp"
 #include "DamageRegion.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -38,7 +39,7 @@ void PlayerShotController::return_to_free(ShotInf* shot) {
 
 // Retires a shot and conditionally destroys it.
 void ShotInf::retire() {
-    state = 0;
+    state = player_shot_state::inactive;
     { animation.retire(); }
     if (context->hit_controller()) {
         HitInf* region = damage.resolve();

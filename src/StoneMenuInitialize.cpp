@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "ItemResourceOwners.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "DiagnosticLog.hpp"
@@ -118,8 +119,8 @@ void StoneMenuInf::select_context(std::int32_t view) {
 }
 
 std::int32_t StoneMenuInf::page() {
-    return state == 4 && category.selected(1) ? 2 :
-        (state == 3 && category.selected(1) ? 1 : 0);
+    return state == stone_menu_state::choosing_stone && category.selected(1) ? 2 :
+        (state == stone_menu_state::choosing_category && category.selected(1) ? 1 : 0);
 }
 
 std::int32_t StoneMenuInf::initialize(std::int32_t view) {

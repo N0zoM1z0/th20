@@ -1,6 +1,7 @@
 // Spell card clock (0x004872D0): track the real time the spell has taken.
 // Compiled with floating-point exceptions enabled, so float-to-int calls
 // __ftol2_sse_excpt and is followed by FWAIT.
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Card.hpp"
 #include "ReplayRecords.hpp"
@@ -34,7 +35,7 @@ void CardInf::process_clock() {
         this->encode_time(seconds,hundredths);
         this->elapsed=0.0;
         this->spell_flags.bits &=~0x40u;
-        if (current_game_controller->restart()==0) {
+        if (current_game_controller->replay_mode_value()==replay_mode::recording) {
             const std::int32_t encoded=this->encoded_time;
             std::int32_t diff=session.clamped_stage();
             auto* record=reinterpret_cast<std::uint8_t*>(current_replay_record->recorded_stage(diff)->spell_times);

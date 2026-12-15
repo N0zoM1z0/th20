@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "IntrusiveListAnimation.hpp"
 // Renderer file detachment. Iterates both 24-byte SprtInf intrusive lists in
 // the 72-byte Renderer slot at pool+0x6C8 and marks affected SprtInf records
@@ -18,10 +19,10 @@ void SprtCtrlInf::detach_file(SprtGroupInf* file,char flag) {
                     IntrusiveLink<SprtInf>* link=iterator.get();
                     if (link->node_access()->base.script_file_id==file->id &&
                         (static_cast<std::uint8_t>(flag)==0 || link->node_access()->base.flags.lifetime_bits.keep_on_file_detach == 0)) {
-                        link->node_access()->retirement_state=1;
+                        link->node_access()->retirement_state=anm_retirement_state::marked;
                     } else if(link->node_access()->base.sprite_file_id==file->id &&
                         (static_cast<std::uint8_t>(flag)==0 || link->node_access()->base.flags.lifetime_bits.keep_on_file_detach == 0)) {
-                        link->node_access()->retirement_state=1;
+                        link->node_access()->retirement_state=anm_retirement_state::marked;
                     }
                 }
             }
@@ -33,10 +34,10 @@ void SprtCtrlInf::detach_file(SprtGroupInf* file,char flag) {
                     IntrusiveLink<SprtInf>* link=iterator.get();
                     if (link->node_access()->base.script_file_id==file->id &&
                         (static_cast<std::uint8_t>(flag)==0 || link->node_access()->base.flags.lifetime_bits.keep_on_file_detach == 0)) {
-                        link->node_access()->retirement_state=1;
+                        link->node_access()->retirement_state=anm_retirement_state::marked;
                     } else if(link->node_access()->base.sprite_file_id==file->id &&
                         (static_cast<std::uint8_t>(flag)==0 || link->node_access()->base.flags.lifetime_bits.keep_on_file_detach == 0)) {
-                        link->node_access()->retirement_state=1;
+                        link->node_access()->retirement_state=anm_retirement_state::marked;
                     }
                 }
             }

@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "SoundStream.hpp"
 #include "EclDiagnostic.hpp"
 #include <cstring>
@@ -10,7 +11,7 @@ namespace th20 {
 HRESULT CWaveFile::open_file(const char* path, TrackFormat* track, DWORD flags) {
     mode = flags;
     memory_mode = FALSE;
-    if (mode == 1) {
+    if (mode == sound_wave_source::streaming_file) {
         if (!path)
             return E_INVALIDARG;
         ecl_diagnostic_hint("Streaming File Open %s\r\n", path);

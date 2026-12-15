@@ -1,3 +1,6 @@
+#include "AnimationProtocol.hpp"
+#include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Enemy.hpp"
 #include "Animation.hpp"
@@ -99,7 +102,7 @@ int EnemyState::update_damage() {
             damage += pending_damage;
             pending_damage = 0;
         }
-        if (context->player()->state_value() == 2 || context->player()->state_value() == 0) damage /= 5;
+        if (context->player()->state_value() == player_state::dying || context->player()->state_value() == player_state::respawning) damage /= 5;
         if (current_front->has_dialogue()) damage = 0;
         if (damage > 0) {
             if (secondary_damage) {
@@ -113,7 +116,7 @@ int EnemyState::update_damage() {
         }
         if (context->bomb_controller()->active() && bomb_damage_scale < constants::one) {
             if (damage != 0 && bomb_damage_scale <= 0.0f)
-                process_sound.request_effect_at(0x24, combined_motion.position_ref().x);
+                process_sound.request_effect_at(sound_effect::enemy_damage_blocked, combined_motion.position_ref().x);
             damage = static_cast<int>(static_cast<float>(damage) * bomb_damage_scale);
         }
         if (damage != 0) {
@@ -173,23 +176,23 @@ int EnemyState::update_damage() {
             if (flags.state_bits.periodic_flash) {
                 if (phase_timer % 4 == 0) {
                     animation->set_secondary_color(0xffff00ffu);
-                    animation->base.flags.script_bits.color_mode = 1;
+                    animation->base.flags.script_bits.color_mode = anm_color_mode::secondary;
                 } else {
-                    animation->base.flags.script_bits.color_mode = 0;
+                    animation->base.flags.script_bits.color_mode = anm_color_mode::primary;
                 }
             }
             if (((flags.state_word >> 5) & 1u) && !flags.script_bits.no_damage_flash) {
                 animation->set_secondary_color(0xff0000ffu);
-                animation->base.flags.script_bits.color_mode = 1;
+                animation->base.flags.script_bits.color_mode = anm_color_mode::secondary;
                 damage_flash_timer = 4;
                 if (damage_sound < 0) {
                     if ((((flags.state_word >> 14) & 1u) || ((flags.state_word >> 7) & 1u)) &&
                         (!context->card()->active() || !context->card()->bonus_frozen()) &&
                         ((context->card()->active() && entity->health_value()->phase_health_value() < 200) ||
                          (!context->card()->active() && entity->health_value()->phase_health_value() < 900))) {
-                        process_sound.request_effect_at(0x23, position_ref().x);
+                        process_sound.request_effect_at(sound_effect::enemy_damage_low_health, position_ref().x);
                     } else {
-                        process_sound.request_effect_at(0x22, position_ref().x);
+                        process_sound.request_effect_at(sound_effect::enemy_damage, position_ref().x);
                     }
                 } else {
                     process_sound.request_effect_at(damage_sound, position_ref().x);
@@ -201,14 +204,14 @@ int EnemyState::update_damage() {
                         ((context->card()->active() && entity->health_value()->phase_health_value() < 100) ||
                          (!context->card()->active() && entity->health_value()->phase_health_value() < 500))) {
                         animation->set_secondary_color(0xff0000ffu);
-                        animation->base.flags.script_bits.color_mode = 1;
+                        animation->base.flags.script_bits.color_mode = anm_color_mode::secondary;
                     }
                 } else {
-                    animation->base.flags.script_bits.color_mode = 0;
+                    animation->base.flags.script_bits.color_mode = anm_color_mode::primary;
                 }
             }
         } else {
-            animation->base.flags.script_bits.color_mode = 0;
+            animation->base.flags.script_bits.color_mode = anm_color_mode::primary;
             --damage_flash_timer;
         }
     }

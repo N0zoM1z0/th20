@@ -12,13 +12,13 @@ void __cdecl load_game_controller(void*) {
     current_game_controller->load();
 }
 
-GameInf* create_game_controller(std::int32_t restart_mode) {
+GameInf* create_game_controller(std::int32_t replay_mode) {
     auto* controller = process_allocator->allocate_object<GameInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\game.cpp:594 GameInf");
     window_state.present_sleep_profile = 0;
     process_graphics.get_device()->EvictManagedResources();
     current_game_controller = controller;
-    controller->restart_mode = restart_mode;
+    controller->replay_mode = replay_mode;
     controller->game_flags.bits |= 4u;
     TaskInf* weapon = weapon_stone_info(0);
     weapon->disable();

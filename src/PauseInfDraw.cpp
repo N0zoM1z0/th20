@@ -1,3 +1,4 @@
+#include "MenuProtocol.hpp"
 #include "PauseInf.hpp"
 #include "Animation.hpp"
 #include "GameController.hpp"
@@ -31,21 +32,21 @@ std::int32_t PauseInf::draw() {
         }
     }
     switch (mode) {
-    case 1:
-    case 3:
-        if (pause_flags.mode == 1) draw_replay_list();
-        else if (pause_flags.mode == 2) draw_replay_name();
+    case pause_mode::paused:
+    case pause_mode::clear_result:
+        if (pause_flags.mode == pause_replay_view::slot_list) draw_replay_list();
+        else if (pause_flags.mode == pause_replay_view::name_entry) draw_replay_name();
         break;
-    case 2:
-        if (substate == 15) draw_score_ranking();
-        if (pause_flags.mode == 1) draw_replay_list();
-        else if (pause_flags.mode == 2) draw_replay_name();
-        else if (substate != 14 && substate != 16 && !session.is_spell_practice()) {
+    case pause_mode::game_over:
+        if (substate == pause_menu_state::score_name_entry) draw_score_ranking();
+        if (pause_flags.mode == pause_replay_view::slot_list) draw_replay_list();
+        else if (pause_flags.mode == pause_replay_view::name_entry) draw_replay_name();
+        else if (substate != pause_menu_state::manual && substate != pause_menu_state::options && !session.is_spell_practice()) {
             FVector position(184.0f, 448.0f, 0.0f);
             current_ascii->render_format(position, "Credit %d", session.credits_value());
         }
         if (session.clamped_stage() >= 4 && session.clamped_stage() <= 6 &&
-            !session.is_practice() && substate == 6 && !current_game_controller->restart() &&
+            !session.is_practice() && substate == pause_menu_state::selecting && !current_game_controller->replay_mode_value() &&
             progress_save_manager->continue_statistic(player_record(0)->main_stone_value()) < 9) {
             FVector position(64.0f, 400.0f, 0.0f);
             current_ascii->reset_style();

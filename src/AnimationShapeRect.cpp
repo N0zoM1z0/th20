@@ -1,4 +1,5 @@
 // Anchored, rotated, two-color filled rectangle.
+#include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "SpriteVertices.hpp"
 #include "Graphics.hpp"
@@ -28,18 +29,18 @@ std::int32_t SprtCtrlInf::draw_rect(
     float anchors_x[4]{};
     float anchors_y[4]{};
     switch (horizontal_anchor) {
-    case 1:
+    case anm_horizontal_anchor::left:
         anchors_x[2]=0.0f; anchors_x[0]=0.0f;
         anchors_x[3]=width; anchors_x[1]=width;
         break;
-    case 0: {
+    case anm_horizontal_anchor::center: {
         const float left_offset=-width*0.5f;
         anchors_x[2]=left_offset; anchors_x[0]=left_offset;
         const float right_offset=width*0.5f;
         anchors_x[3]=right_offset; anchors_x[1]=right_offset;
         break;
     }
-    case 2: {
+    case anm_horizontal_anchor::right: {
         const float left_offset=-width;
         anchors_x[2]=left_offset; anchors_x[0]=left_offset;
         anchors_x[3]=0.0f; anchors_x[1]=0.0f;
@@ -48,18 +49,18 @@ std::int32_t SprtCtrlInf::draw_rect(
     default:break;
     }
     switch (vertical_anchor) {
-    case 1:
+    case anm_vertical_anchor::top:
         anchors_y[1]=0.0f; anchors_y[0]=0.0f;
         anchors_y[3]=height; anchors_y[2]=height;
         break;
-    case 0: {
+    case anm_vertical_anchor::center: {
         const float top_offset=-height*0.5f;
         anchors_y[1]=top_offset; anchors_y[0]=top_offset;
         const float bottom_offset=height*0.5f;
         anchors_y[3]=bottom_offset; anchors_y[2]=bottom_offset;
         break;
     }
-    case 2: {
+    case anm_vertical_anchor::bottom: {
         const float top_offset=-height;
         anchors_y[1]=top_offset; anchors_y[0]=top_offset;
         anchors_y[3]=0.0f; anchors_y[2]=0.0f;
@@ -94,7 +95,7 @@ std::int32_t SprtCtrlInf::draw_rect(
     vertices[1].color=second_color;
     graphics_disable_depth_writes(&process_graphics);
     this->vertex_stream_cache=1;
-    this->select_render_color_mode(2);
+    this->select_render_color_mode(anm_texture_combine_mode::diffuse_only);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,2,this->colored_current,sizeof(SpriteColoredVertex));
     this->colored_current+=4;

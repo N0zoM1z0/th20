@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserCurveInf.hpp"
 #include "BulletScreenBounds.hpp"
 #include "MotionMath.hpp"
@@ -24,13 +25,13 @@ retry_commands:
             transitions += advance_command2();
         if (((active_command_words.low >> 4) & 1u) != 0) {
             switch (commands.at(3).mode_or_edges) {
-            case 0:
+            case bullet_aim_mode::relative_to_heading:
                 transitions += advance_command3();
                 break;
-            case 4:
+            case bullet_aim_mode::absolute_selected:
                 transitions += advance_command3_fixed_angle();
                 break;
-            case 1:
+            case bullet_aim_mode::relative_to_player:
                 transitions += advance_command3_aimed();
                 break;
             }
@@ -58,7 +59,7 @@ retry_commands:
     }
 
     LaserCurveVtxInf* points = point_data;
-    if (trail_mode == 0) {
+    if (trail_mode == laser_trail_mode::path_samples) {
         if (((flags >> 4) & 1u) == 0) {
             std::int32_t step = 0;
             for (std::int32_t index = 0; index < static_cast<std::int32_t>(parameters.count); ++index) {

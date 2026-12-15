@@ -86,7 +86,7 @@ int YELLOW_FIRST_OWNER::OnStoneAttack() {
 }
 
 int YELLOW_FIRST_OWNER::end_phase() {
-    if (weapon_stone_info(0)->phase_value() == 2) {
+    if (weapon_stone_info(0)->phase_value() == stone_phase::guard_broken) {
         bullet_controller(0)->cancel_near_limited(player(0)->position_ref(),32.0f,0,99999,0);
         laser_controller(0)->cancel_near(player(0)->position_ref(),32.0f,0,1);
         phase_timer -= 200.0f;

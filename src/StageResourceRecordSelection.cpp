@@ -1,3 +1,4 @@
+#include "StageScriptProtocol.hpp"
 #include "StageResource.hpp"
 
 namespace th20 {
@@ -6,7 +7,7 @@ namespace th20 {
 void BackGroundInf::select_record(std::int32_t identifier) {
     const auto* current = instructions;
     while (current->time >= 0) {
-        if (current->opcode == 0x10 &&
+        if (current->opcode == std_opcode::interrupt_label &&
             static_cast<const StageResourceInstruction<1>*>(current)->operands[0].integer == identifier) {
             script_state.instruction_offset = static_cast<std::uint32_t>(
                 reinterpret_cast<std::uintptr_t>(current) -

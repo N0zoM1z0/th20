@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "TextLine.hpp"
 #include "Graphics.hpp"
 #include "SprtCtrlInf.hpp"
@@ -73,9 +74,9 @@ std::int32_t AsciiInf::draw_text_layer(std::int32_t selected_layer) {
 std::int32_t AsciiInf::draw_transition_layer() {
     process_graphics.set_clip(0);
     current_animation_pool->flush_draws();
-    glyph_sprite.base.flags.placement_bits.viewport_placement_mode = 2;
+    glyph_sprite.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::scaled_playfield;
     draw_text_layer(1);
-    glyph_sprite.base.flags.placement_bits.viewport_placement_mode = 0;
+    glyph_sprite.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::window;
     current_animation_pool->flush_draws();
     process_graphics.set_clip(2);
     return 1;

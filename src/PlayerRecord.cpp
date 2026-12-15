@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "PlayerRecord.hpp"
 
 #include <algorithm>
@@ -318,10 +319,10 @@ void PlayerRecord::add_green_stone_charge(std::int32_t amount) {
 }
 void PlayerRecord::add_reward(std::int32_t kind, std::int32_t amount) {
     switch (kind) {
-    case 0: case 1: default: add_red_stone_charge(amount); break;
-    case 2: case 3: add_blue_stone_charge(amount); break;
-    case 4: case 5: add_yellow_stone_charge(amount); break;
-    case 6: case 7: add_green_stone_charge(amount); break;
+    case stone_choice::red: case stone_choice::red_2: default: add_red_stone_charge(amount); break;
+    case stone_choice::blue: case stone_choice::blue_2: add_blue_stone_charge(amount); break;
+    case stone_choice::yellow: case stone_choice::yellow_2: add_yellow_stone_charge(amount); break;
+    case stone_choice::green: case stone_choice::green_2: add_green_stone_charge(amount); break;
     }
 }
 

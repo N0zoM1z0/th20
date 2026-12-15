@@ -1,3 +1,4 @@
+#include "StageScriptProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "StageResourceScriptAdapters.hpp"
@@ -38,7 +39,7 @@ void stage_vm_reset_meshes(StageBackgroundScriptState& state) {
             auto* created = process_allocator->allocate_object<
                 RenderMeshInf, std::int32_t, std::int32_t, std::int32_t, std::int32_t>(
                     "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\effect.cpp:430 SprtID",
-                    17, state.mesh_mode == 1 ? 7 : 17, 0, index);
+                    17, state.mesh_mode == std_distortion_mesh::wave_band ? 7 : 17, 0, index);
             state.scalars.meshes[index] = created;
         }
     }

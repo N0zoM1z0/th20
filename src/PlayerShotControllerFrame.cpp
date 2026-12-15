@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "Player.hpp"
 #include "GameController.hpp"
 #include "WeaponStoneInfo.hpp"
@@ -21,8 +22,8 @@ std::int32_t PlayerShotController::update_frame() {
             secondary_shot_timer = -1;
             unread_shot_state = 0;
             unread_shot_byte = 0;
-            process_sound.cancel_effect(30);
-            process_sound.cancel_effect(55);
+            process_sound.cancel_effect(sound_effect::shot_charge);
+            process_sound.cancel_effect(sound_effect::shot_charge_loop);
         }
         context->weapon_stone_info()->update_shot_activity(main_shot_timer.equals(-1));
     }

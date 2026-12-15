@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserLineInf.hpp"
 #include "LaserRuntimeState.hpp"
 #include "MotionMath.hpp"
@@ -9,7 +10,7 @@ std::int32_t LaserLineInf::build_hit_records(LaserHitDataInf* output) {
     std::int32_t count = 0;
     flags |= 0x40;
     record->flags.word &= ~8u;
-    if ((state == 4 || state == 2) && length > 16.0f && width > 3.0f) {
+    if ((state == laser_state::growing || state == laser_state::active) && length > 16.0f && width > 3.0f) {
         FVector center;
         float half_width = 32.0f > width ? width * 0.5f :
             width - (width + 16.0f) / 2.0f;

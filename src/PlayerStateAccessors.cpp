@@ -1,4 +1,5 @@
 // Accessors used by the Player state frame.
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "GameController.hpp"
@@ -19,7 +20,7 @@ void PlayerInf::set_state_value(std::int32_t value) { state = value; }
 
 void PlayerInf::revive_after_bomb() {
     state_timer = 60;
-    set_state_value(1);
+    set_state_value(player_state::normal);
 }
 
 float PlayerInf::direction_from(const FVector& target) {

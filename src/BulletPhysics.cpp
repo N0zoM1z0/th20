@@ -1,5 +1,6 @@
 // Per-frame bullet physics: time scaling, active commands and the
 // four-state dispatch.
+#include "GameplayProtocol.hpp"
 #include "Bullet.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
@@ -18,7 +19,7 @@ std::int32_t Bullet::update_physics() {
         return -1;
     }
     const float previous_clock = static_cast<float>(default_timer_clock);
-    if (state != 2 && state != 3 && state != 4 && !((flags.bits >> 9) & 1u)) {
+    if (state != bullet_state::spawning && state != bullet_state::hit && state != bullet_state::cancelled && !((flags.bits >> 9) & 1u)) {
         default_timer_clock.set(time_scale.fraction() * secondary_time_scale.fraction());
     }
     if (((command_flags.words.low >> 22) & 1u) != 0) {
@@ -29,21 +30,21 @@ std::int32_t Bullet::update_physics() {
         }
     }
     switch (state) {
-    case 2:
+    case bullet_state::spawning:
         position += velocity / 2.0f;
 reset_command_timers:
         time_scale = 1.0f;
         secondary_time_scale = 1.0f;
         default_timer_clock.set(1.0f);
         if (animation->variables().int_var0 == 0) break;
-        state = 1;
+        state = bullet_state::active;
         [[fallthrough]];
-    case 1: {
+    case bullet_state::active: {
         std::int32_t completed;
 command_loop:
         if (!((command_flags.words.low >> 26) & 1u)) {
             run_extended_commands();
-            if (state == 2) goto reset_command_timers;
+            if (state == bullet_state::spawning) goto reset_command_timers;
         }
         completed=0;
         if (command_flags.words.low & 0x1u) completed += advance_command0();
@@ -81,13 +82,13 @@ command_loop:
         }
         break;
     }
-    case 3:
+    case bullet_state::hit:
         time_scale = 1.0f;
         secondary_time_scale = 1.0f;
         default_timer_clock.set(1.0f);
         position += (velocity * static_cast<float>(default_timer_clock)) / 2.0f;
         break;
-    case 4:
+    case bullet_state::cancelled:
         time_scale = 1.0f;
         secondary_time_scale = 1.0f;
         default_timer_clock.set(1.0f);

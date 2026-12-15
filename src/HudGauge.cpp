@@ -1,3 +1,5 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "HudGauge.hpp"
 #include "EclDiagnostic.hpp"
 #include "DialogueText.hpp"
@@ -20,8 +22,8 @@ FrontFlags::FrontFlags() noexcept {
     fields.stage_finished = 0;
     fields.retired_bits = 0;
     fields.tally_timer_running = 0;
-    fields.timer_digits_state = 0;
-    fields.tally_state = 0;
+    fields.timer_digits_state = hud_timer_digits_state::shown;
+    fields.tally_state = hud_tally_state::idle;
     fields.show_collection_hint = 0;
 }
 
@@ -41,7 +43,7 @@ FrontInf::FrontInf()
 }
 
 void FrontInf::show_stage_title() {
-    if (process_graphics.next_scene_value() != 8 && !session.demo_playing_value()) {
+    if (process_graphics.next_scene_value() != scene::never_requested_scene && !session.demo_playing_value()) {
         message_file->spawn(nullptr, 0, -1, nullptr);
     }
 }

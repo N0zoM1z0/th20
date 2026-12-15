@@ -1,3 +1,5 @@
+#include "EclProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "ProgressSaveManager.hpp"
 #include "PlayerRecord.hpp"
 #include "LockRegistry.hpp"
@@ -19,7 +21,7 @@ void ScoreInf::set_configuration_choice(
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
     if (component < 0 || component >= 4 || player < 0 || player >= 2 || choice < 0 || choice >= 9)
         return;
-    if (session.mode() == 4)
+    if (session.mode() == difficulty::extra)
         metadata().extra_choices[player][component] = choice;
     else
         metadata().choices[player][component] = choice;
@@ -43,11 +45,11 @@ void ProgressMetadata::register_used_stone(std::uint32_t choice) {
 }
 void PlayerRecord::set_starting_configuration(std::int32_t index, std::int32_t value) {
     switch (index) {
-    case 0:
+    case stone_role::main:
     default: set_main_stone(value); break;
-    case 1: set_unfocused_stone(value); break;
-    case 2: set_focused_stone(value); break;
-    case 3: set_passive_stone(value); break;
+    case stone_role::unfocused: set_unfocused_stone(value); break;
+    case stone_role::focused: set_focused_stone(value); break;
+    case stone_role::passive: set_passive_stone(value); break;
     }
 }
 } // namespace th20

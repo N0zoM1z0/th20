@@ -643,3 +643,79 @@ Oracles: all objects rebuilt; all 3,815 units exact; both debt scanners at
 zero in every category; game links with no alias; PI unchanged; the
 Lunatic all-clear replay gives the original's state sequence (153,333 runs;
 8 load-wait runs differ in length).
+
+### Protocol domains and the unread-name check — 2026-12-15
+
+Question: which numeric values do the game's scripts and services
+interpret, and does every `unread_*`/`unused_*` name hold?
+
+Observed: every switch in `src/` with numeric case labels, every literal
+sound-effect and scene id at its call, every opcode or display-mode
+comparison, the state transitions written outside the switches, and the
+fields named `*state`, `*mode`, `*phase`, `*kind` that hold numbers. Nine
+read-only agent reviews named each value from its handler; the tables are
+`docs/semantic-name-proposals/protocol-*.tsv` (one row per value, with the
+handler as evidence).
+
+Names: 1,428 values in 118 domains, among them `ecl_opcode` (300 opcodes;
+the core VM handles 0–97 and passes the rest to `EnemyState::execute_opcode`),
+`ecl_variable` (115), `anm_opcode` (163), `anm_variable` (36),
+`anm_draw_mode` (49), `easing_mode`, `anm_blend_mode`, `std_opcode`,
+`std_camera_motion`, `msg_opcode`, `ending_opcode`, `scene`, `sound_effect`
+(42, mapped to their `.wav` files), `display_mode`, `bullet_command` (shared
+by bullets and the three laser interpreters), `bullet_aim_mode`, item, laser,
+stone and player states, fonts, and the menu states and entries of the title,
+pause, option, key-config, help and notice screens. Later domains cover
+item, shot, option and sweep states, sprite update, scale, filter,
+placement and retirement modes, hit shapes, replay and practice modes,
+stage-number markers (`stage_number::extra`), loading and startup-dialog
+states, and sound fades. Dispatchers name their labels; in the function
+around a switch on a plain variable, the values written to and compared
+with it and its `set_X`/`change_X` calls are named too; `setters*.tsv` lists
+the transitions made from other classes and the value fields named
+everywhere (`.animation_mode`, `.color_mode`, `session.mode()`). Seven
+switches stay numeric because their values are indices or random picks
+(`keep-*.tsv`). The `ascii_font` sheets drawn with point sampling were first
+named `*_filtered`; filter mode 1 is D3DTEXF_POINT, so they are
+`*_point_sampled`. Values no
+code sets are recorded as such (`scene::never_requested_scene`,
+`player_state::clearing_lasers`); ANM 10030–10032 and ECL -9965/-9964 repeat
+other ids and carry an `_alt` name.
+
+The unread-name check (`scripts/semantic/check_unread_names.py`) found four
+names contradicted by a read: the player's `unused_countdown` is decremented
+and tested (`never_started_countdown`: it is zeroed and never set), the
+`unread_handle` and the bomb's `unused_animation` are retired
+(`never_spawned_handle`, `never_spawned_animation`), and the configuration's
+`unused_three_way_option` is validated on load (`reserved_option`). Two
+protocol names were corrected the same way (`ecl_variable::constant_zero`,
+`scene::never_requested_scene`). After the fixes no `unread_*`/`unused_*`
+name is read.
+
+Naming the replay modes showed two accessors named after a guess:
+`GameInf::restart()` returns the replay mode that `create_game_controller`
+stores and `create_replay` receives (`!replay_mode_value()` is a live game),
+so it is `replay_mode_value()` over the member `replay_mode`; and
+`ReplayInf::is_paused()` tests for playback, so it is `is_playing_back()`.
+
+Layout: no change. One header with every domain made the dispatcher
+translation units large enough that MSVC ordered the string literals of
+`StageClear.cpp` differently: the `fronttr.anm` literal gained alignment
+padding the original packs, and `stage_clear_initialize` failed its literal
+check. The domains now live in seven subsystem headers and each source
+includes only the ones it names; the unit is exact again.
+
+Guards: `scripts/final-check.py` now runs the debt report with `--fail`,
+`apply_protocols.py --check` (headers and includes current, no numeric label
+in a planned switch or its state variable, no unclassified numeric switch)
+and the unread-name check.
+
+Oracles: all objects rebuilt; all 3,815 units exact; PI unchanged (the five
+baseline initialized-data differences); game links with no view or alias;
+tracking valid; TH08's scanner and this repository's report are zero; the
+smoke run reaches Player Select. The Lunatic all-clear replay was run on the
+link after the dispatcher batch and again on the final link (SHA-256
+`a9021e39...1331`): both give the original's state sequence (153,333 runs;
+9 load-wait runs differ in length). The later edits changed only names, but
+the relinked executable's bytes differed, so the earlier result was not
+carried over.

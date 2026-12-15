@@ -1,3 +1,5 @@
+#include "AnimationProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "Context.hpp"
 #include "LaserLineInf.hpp"
 #include "AnimationFile.hpp"
@@ -15,8 +17,8 @@ void __fastcall set_animation_blend_additive(SprtInf*);
 
 std::int32_t LaserLineInf::initialize_laser(const void* input) {
     parameters = *static_cast<const LaserType0Parameters*>(input);
-    state = 2;
-    kind = 0;
+    state = laser_state::active;
+    kind = laser_kind::line;
     bullet_type = static_cast<std::int32_t>(parameters.type);
     color_index = parameters.color;
     select_context(parameters.view_index);
@@ -39,17 +41,17 @@ std::int32_t LaserLineInf::initialize_laser(const void* input) {
     animation_0.interrupt(2);
     animation_0.update();
     set_animation_blend_additive(&animation_0);
-    animation_0.base.flags.modes.animation_mode = 1;
-    animation_0.base.flags.horizontal_anchor = 0;
-    animation_0.base.flags.vertical_anchor = 2;
-    animation_0.base.flags.placement_bits.viewport_placement_mode = 1;
+    animation_0.base.flags.modes.animation_mode = anm_draw_mode::quad_rotated;
+    animation_0.base.flags.horizontal_anchor = anm_horizontal_anchor::center;
+    animation_0.base.flags.vertical_anchor = anm_vertical_anchor::bottom;
+    animation_0.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
 
     context->laser_controller()->file->bind_animation(&animation_1, parameters.color + 0x3a);
     animation_1.interrupt(2);
     animation_1.update();
     set_animation_blend_additive(&animation_1);
-    animation_1.base.flags.modes.animation_mode = 1;
-    animation_1.base.flags.placement_bits.viewport_placement_mode = 1;
+    animation_1.base.flags.modes.animation_mode = anm_draw_mode::quad_rotated;
+    animation_1.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
 
     if (bullet_type <= 0x11 || bullet_type == 0x26) {
         context->laser_controller()->file->bind_animation(&animation_2, parameters.color+0x5d);
@@ -57,7 +59,7 @@ std::int32_t LaserLineInf::initialize_laser(const void* input) {
     } else {
         context->laser_controller()->file->bind_animation(&animation_2, parameters.color+0x55);
     }
-    animation_2.base.flags.placement_bits.viewport_placement_mode = 1;
+    animation_2.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
 
     offscreen_grace_timer = 30;
     offscreen_hold_timer = 3;

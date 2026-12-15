@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "PlayerStorage.hpp"
 #include "Animation.hpp"
 namespace th20 {
@@ -6,7 +7,7 @@ std::int32_t ShotInf::finish_hit() {
         auto* animation=this->animation.resolve();
         motion.position_ref().z=0.1f;
         animation->interrupt_mode1();
-        state=2;
+        state=player_shot_state::expiring;
         auto& movement=motion; movement.set_speed(motion.speed()/8.0f);
         animation->entity_position=motion.position_ref();
         damage.retire();

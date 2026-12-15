@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "Item.hpp"
 #include "SprtCtrlInf.hpp"
 #include "GameController.hpp"
@@ -13,7 +14,7 @@ std::int32_t ItemInf::draw(std::int32_t pass) {
         auto& list = active;
         for (auto iterator = list.begin(), *end = list.end(); iterator.differs(end); iterator.advance()) {
             auto* link = iterator.get();
-            if (link->node_access()->state == 0) continue;
+            if (link->node_access()->state == item_state::inactive) continue;
             if (!animation_draw_enabled(&link->node_access()->animation)) continue;
             if (link->node_access()->delay > 0) continue;
             if (!pass) continue;

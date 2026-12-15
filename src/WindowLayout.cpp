@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "WindowState.hpp"
 
 #include "Graphics.hpp"
@@ -57,7 +58,7 @@ void WindowState::add_reset_delay(std::int32_t delta) { reset_delay += delta; }
 // size. The method reads the global scaling fields while it writes the
 // placement through its receiver; the original callers pass window_state.
 void WindowState::compute_layout(std::int32_t choose_scale) {
-    if (window_state.display_mode() == 9 || window_state.display_mode() == 8) {
+    if (window_state.display_mode() == display_mode::desktop_stretched || window_state.display_mode() == display_mode::desktop_snapped) {
         window_state.client_width = window_state.display_width;
         window_state.client_height = window_state.display_height;
         if (choose_scale) {
@@ -80,7 +81,7 @@ void WindowState::compute_layout(std::int32_t choose_scale) {
         }
         window_state.scaled_width = static_cast<std::int32_t>(640.0f * window_state.scale);
         window_state.scaled_height = static_cast<std::int32_t>(480.0f * window_state.scale);
-        if (window_state.display_mode() == 9) {
+        if (window_state.display_mode() == display_mode::desktop_stretched) {
             if (static_cast<float>(window_state.client_width) / static_cast<float>(window_state.client_height) >=
                 static_cast<float>(window_state.scaled_width) / static_cast<float>(window_state.scaled_height)) {
                 float aspect = static_cast<float>(window_state.client_width) / static_cast<float>(window_state.client_height);
@@ -113,19 +114,19 @@ void WindowState::compute_layout(std::int32_t choose_scale) {
                 window_state.viewport_height = static_cast<std::int32_t>(static_cast<float>(window_state.viewport_height) * aspect);
             }
         }
-    } else if (window_state.display_mode() == 7) {
+    } else if (window_state.display_mode() == display_mode::windowed_huge) {
         window_state.scale = 2.0f;
         window_state.client_width = 2560;
         window_state.client_height = 1920;
-    } else if (window_state.display_mode() == 6) {
+    } else if (window_state.display_mode() == display_mode::windowed_extra_large) {
         window_state.scale = 2.0f;
         window_state.client_width = 1920;
         window_state.client_height = 1440;
-    } else if (window_state.display_mode() == 2 || window_state.display_mode() == 5) {
+    } else if (window_state.display_mode() == display_mode::fullscreen_large || window_state.display_mode() == display_mode::windowed_large) {
         window_state.scale = 2.0f;
         window_state.client_width = 1280;
         window_state.client_height = 960;
-    } else if (window_state.display_mode() == 1 || window_state.display_mode() == 4) {
+    } else if (window_state.display_mode() == display_mode::fullscreen_medium || window_state.display_mode() == display_mode::windowed_medium) {
         window_state.scale = 1.5f;
         window_state.client_width = 960;
         window_state.client_height = 720;

@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "Graphics.hpp"
 #include "GraphicsPasses.hpp"
 #include "WindowState.hpp"
@@ -140,7 +141,7 @@ restart:
         reset_device:
                 window_state.set_reset_delay(10);
                 if (window_state.needs_device_reset()) {
-                    if (window_state.display_mode() <= 2) {
+                    if (window_state.display_mode() <= display_mode::fullscreen_large) {
                         GetWindowRect(window_state.window, &process_graphics.window_rectangle);
                         process_graphics.presentation.Windowed = FALSE;
                         if (!process_graphics.configuration.alternate_pixel_format)
@@ -164,7 +165,7 @@ restart:
                 process_graphics.flags.device_recreated = 1;
                 if (window_state.needs_device_reset()) {
                     process_graphics.apply_render_offset();
-                    if (window_state.display_mode() == 8 || window_state.display_mode() == 9) {
+                    if (window_state.display_mode() == display_mode::desktop_snapped || window_state.display_mode() == display_mode::desktop_stretched) {
                         SetWindowLongW(window_state.window, GWL_STYLE, 0);
                         ShowWindow(window_state.window, SW_SHOW);
                         int width = window_state.client_width;
@@ -176,7 +177,7 @@ restart:
                         do {} while (ShowCursor(FALSE) >= 0);
                         SetCursor(nullptr);
                         window_state.cursor_latch = 0;
-                    } else if (window_state.display_mode() == 3) {
+                    } else if (window_state.display_mode() == display_mode::windowed_small) {
                         SetWindowLongW(window_state.window, GWL_STYLE, WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX);
                         int width = GetSystemMetrics(SM_CXFIXEDFRAME) * 2 + window_state.client_width;
                         int height = GetSystemMetrics(SM_CYFIXEDFRAME) * 2 + window_state.client_height + GetSystemMetrics(SM_CYCAPTION);
@@ -204,7 +205,7 @@ restart:
     }
 retire:
     process_graphics.configuration.saved_display_mode = window_state.display_mode();
-    if (process_graphics.configuration.saved_display_mode >= 3) {
+    if (process_graphics.configuration.saved_display_mode >= display_mode::windowed_small) {
         GetWindowRect(window_state.window, &process_graphics.window_rectangle);
         process_graphics.configuration.saved_window_x = process_graphics.window_rectangle.left;
         process_graphics.configuration.saved_window_y = process_graphics.window_rectangle.top;

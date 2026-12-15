@@ -1,6 +1,7 @@
 // Complete original 2,018-byte Bullet collision/graze lifecycle, using
 // true typed Player circle/rectangle collisions, real animation handle
 // hidden results, time-gated graze rewards, player hit effects and fade.
+#include "GameplayProtocol.hpp"
 #include "Bullet.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
@@ -58,7 +59,7 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
     }
     if (result == 1 && collision_cooldown == 0) {
     hit_effect:
-        state = 3;
+        state = bullet_state::hit;
         animation->interrupt(1);
         if (bullet_animation_handle_valid(animation_handle) != 0) {
             animation_handle.interrupt(1);

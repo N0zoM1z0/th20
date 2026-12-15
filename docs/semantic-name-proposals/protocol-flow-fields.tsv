@@ -1,0 +1,32 @@
+domain	value	name	evidence
+replay_mode	0	recording	src/ReplayRecordInitialize.cpp:59 allocates header/summary/stage data and registers replay_record_frame; src/ReplayOverlay.cpp:42 no playback indicator while recording; create_game_controller(0) for normal play (src/GraphicsScenes.cpp)
+replay_mode	1	playback	src/ReplayRecordInitialize.cpp:98 reads the file and registers replay_play_frame; src/ReplayOverlay.cpp:23 fast-forward input; scene::replay and scene::restart_replay call create_game_controller(1), whose replay mode reaches create_replay (src/GameControllerLoading.cpp:192)
+replay_mode	2	summary_only	src/ReplayRecordInitialize.cpp:123 only reads the file; src/ReplayLifetime.cpp:45 load_replay uses it for the replay list
+practice_kind	0	none	src/SessionLoadState.cpp:88 is_practice() is practice_mode != 0; src/TitleInf.cpp game_start/extra_start set 0
+practice_kind	1	stage	src/TitleInf.cpp title_menu_entry::practice_start sets 1
+practice_kind	2	spell	src/Session.cpp:22 is_spell_practice(); src/TitleInf.cpp title_menu_entry::spell_practice sets 2; src/ReplayRecordInitialize.cpp:117 replay with a practice spell
+stage_number	6	last_main	src/GameControllerConclusion.cpp:47 clearing stage 6 finishes the game (ending trophies, clear statistics); src/DialogueExecuteFrame.cpp:381 short music fade on the final stage
+stage_number	7	extra	src/ReplayRecordWrite.cpp:134 prints "Extra Stage"; src/TitleInf.cpp:1795 extra difficulty starts at 7; src/GameControllerLoading.cpp:107 stage 7 forces difficulty::extra
+stage_number	8	all_clear	src/ReplayRecords.cpp:15 summary stage = stage_code + 7; src/ReplayRecordWrite.cpp:130 stage > 7 prints "Stage All Clear"; src/TitleReplaySave.cpp:32 replay save after the ending
+stage_number	9	extra_clear	src/PauseResultPreparation.cpp:38 a cleared extra stage is recorded as 9 for the score table and restored to 7; src/ReplayRecordWrite.cpp:131 "Extra Stage Clear"
+achievement_challenge	-1	none	src/GameDataDefinitions.cpp:155 initial value; normal starts and returns to title reset it (src/TitleInf.cpp, src/PauseInfUpdate.cpp:36, src/GameControllerConclusion.cpp:82)
+achievement_challenge	1	extra_stage	src/TitleAchievements.cpp:174 an achievement entry starts stage 7 with the chosen character and stone; src/GameControllerConclusion.cpp:80 and src/PauseInfUpdate.cpp:34 return straight to the title; exposed as ecl_variable::achievement_mode
+sound_music_mode	0	off	src/SoundLoading.cpp:74 no music loading when music_mode is 0
+sound_music_mode	1	streamed	src/ConfigurationValue.cpp:5 default; src/SoundPoll.cpp:155/167 pause/resume the music stream only in mode 1
+startup_dialog_status	0	accepted	src/StartupDialog.cpp:74/155 confirm button, pad confirm; also the value when the dialog is not shown; src/MainStartup.cpp:70 continues startup only when 0
+startup_dialog_status	1	cancelled	src/StartupDialog.cpp:85 WM_CLOSE while open; src/MainStartup.cpp:70 exits
+startup_dialog_status	2	open	src/StartupDialog.cpp:47 WM_INITDIALOG
+loading_transition	0	idle	src/GraphicsLoadTransitions.cpp:31 finish_load interrupts the transition animations with event 1; src/Graphics.cpp:31 initial value
+loading_transition	1	showing	src/GraphicsLoadTransitions.cpp:11/24 the three transition handles are live and are interrupted only in this state
+loading_transition	2	failed	src/GraphicsLoadTransitions.cpp:18 fail_load interrupts the handles with event 2
+keyboard_sample	0	inactive	src/TitleInf.cpp:2314 title_sample_keyboard returns 0 with a zeroed state when the window is inactive
+keyboard_sample	1	scan_codes	src/TitleInf.cpp:2312 DirectInput GetDeviceState state indexed by DIK scan codes; src/TitleInf.cpp:1568 reads DIK_1..DIK_9
+keyboard_sample	2	virtual_keys	src/TitleAchievements.cpp:102 and src/TitlePlayerData.cpp:140 remap a virtual-key-indexed state ('A'..'Z') to scan codes, then continue as 1; title_sample_keyboard never returns 2
+player_movement_mode	0	normal	src/PlayerMovement.cpp:32 playfield clamping only in mode 0; src/PlayerMainFrame.cpp:58 restored after 16 frames
+player_movement_mode	1	warp_left	src/PlayerMainFrame.cpp:35 sound_effect::warp_left, moves left and wraps by +0xC000 at frame 8
+player_movement_mode	2	warp_right	src/PlayerMainFrame.cpp:44 else branch of the two-bit field: sound_effect::warp_right, moves right and wraps by -0xC000 (setter not yet reconstructed)
+replay_user_block	0	information	src/ReplayRecordWrite.cpp:119 USER block with the replay information text
+replay_user_block	1	comment	src/ReplayRecordWrite.cpp:149 USER block with the comment text
+stone_phase	0	charging	src/WeaponStoneItemDrop.cpp:13 item drops fill the gauge only in phase 0; src/WeaponStoneUpdateMain.cpp:58 attack finished
+stone_phase	1	active	src/WeaponStoneCompleteItemProgress.cpp:19 full gauge starts the stone phase and aura; src/WeaponStoneUpdateMain.cpp:40 OnStoneAttack each frame; phase_one() gates stone effects and damage
+stone_phase	2	guard_broken	src/PlayerHit.cpp:31 a hit during the active phase plays stone_guard_break; src/WeaponStoneUpdateMain.cpp:31 end_phase either ends it or returns to 1 (src/StoneYellowFirstBehavior.inc:89 absorbs the hit)

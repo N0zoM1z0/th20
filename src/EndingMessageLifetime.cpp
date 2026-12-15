@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "EndingMessage.hpp"
 
 #include "AnimationFile.hpp"
@@ -109,7 +110,7 @@ std::int32_t EndingInf::update() {
     if (message->tick() != 0) {
         if (((ending_flags.bits >> 2) & 1u) == 0) {
             ending_flags.bits |= 8u;
-            process_graphics.request_scene(16);
+            process_graphics.request_scene(scene::title_score_entry);
             return 1;
         } else {
             ending_flags.bits |= 8u;

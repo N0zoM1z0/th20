@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "Bullet.hpp"
 #include "SprtCtrlInf.hpp"
 #include <cstring>
@@ -14,7 +15,7 @@ void BulletInf::reset_for_stage() {
     current_animation_pool->retire_file_animations(7, 0);
     std::memset(pool.data(), 0, sizeof(pool));
     next_bullet = pool.data();
-    pool[2000].state = 5;
+    pool[2000].state = bullet_state::pool_end;
     handles.fill(SprtID(0));
     free.reset(nullptr);
     std::int32_t index = 0;

@@ -1,5 +1,6 @@
 // Line strip outline whose vertices alternate between two radii
 // (selected by the signed parity of the vertex index).
+#include "AnimationProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "SpriteVertices.hpp"
@@ -40,7 +41,7 @@ std::int32_t SprtCtrlInf::draw_alternate_line(
         current_angle=add_angles(current_angle,start_angle);
     }
     this->vertex_stream_cache=1;
-    this->select_render_color_mode(2);
+    this->select_render_color_mode(anm_texture_combine_mode::diffuse_only);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_LINESTRIP,segment_count,
         this->colored_current,sizeof(SpriteColoredVertex));

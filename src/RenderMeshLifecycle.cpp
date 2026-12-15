@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "RenderMesh.hpp"
 #include "Animation.hpp"
 #include "Graphics.hpp"
@@ -31,8 +32,8 @@ RenderMeshInf::RenderMeshInf(std::int32_t num_columns,std::int32_t num_rows,
         for (std::int32_t column=0;column<columns-1;++column) {
             SprtInf* animation=(strip_handles[column]=process_graphics.create_grid_strip(num_rows,0)).resolve();
             strips[column]=animation;
-            strips[column]->base.flags.modes.blend_mode=0;
-            strips[column]->base.flags.placement_bits.viewport_placement_mode=0;
+            strips[column]->base.flags.modes.blend_mode=anm_blend_mode::normal;
+            strips[column]->base.flags.placement_bits.viewport_placement_mode=anm_viewport_placement::window;
         }
     } else {
         std::int32_t script=window_state.scaled_width==640?13:
@@ -45,8 +46,8 @@ RenderMeshInf::RenderMeshInf(std::int32_t num_columns,std::int32_t num_rows,
         for (std::int32_t column=0;column<columns-1;++column) {
             SprtInf* animation=(strip_handles[column]=process_graphics.create_surface_strip(num_rows,script)).resolve();
             strips[column]=animation;
-            strips[column]->base.flags.modes.blend_mode=0;
-            strips[column]->base.flags.placement_bits.viewport_placement_mode=0;
+            strips[column]->base.flags.modes.blend_mode=anm_blend_mode::normal;
+            strips[column]->base.flags.placement_bits.viewport_placement_mode=anm_viewport_placement::window;
             SprtInf* strip=strips[column];
             strip->set_layer(27);
         }

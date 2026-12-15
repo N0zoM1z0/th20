@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserInfiniteInf.hpp"
 #include "Angle.hpp"
 #include "ClockScalar.hpp"
@@ -44,31 +45,31 @@ std::int32_t LaserInfiniteInf::advance() {
         position.y += offset.y;
     }
     switch (state) {
-    case 3:
+    case laser_state::warning:
         if (age.at_least(parameters.delay)) {
             age = 0;
-            state = 4;
+            state = laser_state::growing;
         }
         break;
-    case 4:
+    case laser_state::growing:
         if (age.at_least(parameters.grow_time)) {
             age = 0;
-            state = 2;
+            state = laser_state::active;
             width = parameters.width;
             goto sustained;
         }
         width = parameters.width * age.fraction() / static_cast<float>(parameters.grow_time);
         break;
     sustained:
-    case 2:
+    case laser_state::active:
         if (age.at_least(parameters.sustain_time)) {
             age = 0;
-            state = 5;
+            state = laser_state::shrinking;
             goto shrinking;
         }
         break;
     shrinking:
-    case 5:
+    case laser_state::shrinking:
         if (age.at_least(parameters.shrink_time))
             return 1;
         width = parameters.width - parameters.width * age.fraction() / static_cast<float>(parameters.shrink_time);

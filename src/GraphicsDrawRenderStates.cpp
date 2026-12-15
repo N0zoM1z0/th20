@@ -1,5 +1,6 @@
 // Graphics render-state cache transitions used by the SprtInf draw
 // dispatcher. Device vtable +0xE4 is SetRenderState.
+#include "SystemProtocol.hpp"
 #include "Graphics.hpp"
 #include "SprtCtrlInf.hpp"
 
@@ -10,9 +11,9 @@ static_assert(offsetof(Graphics, depth_write_state) == 0xDBC);
 #endif
 
 std::int32_t __fastcall graphics_enable_fog(Graphics* graphics) {
-    if (graphics->fog_enable_state != 1) {
+    if (graphics->fog_enable_state != graphics_state_cache::enabled) {
         current_animation_pool->flush_draws();
-        graphics->fog_enable_state = 1;
+        graphics->fog_enable_state = graphics_state_cache::enabled;
         return graphics->device->SetRenderState(D3DRS_FOGENABLE, 1);
     } else {
         return 0;
@@ -20,9 +21,9 @@ std::int32_t __fastcall graphics_enable_fog(Graphics* graphics) {
 }
 
 std::int32_t __fastcall graphics_disable_fog(Graphics* graphics) {
-    if (graphics->fog_enable_state != 0) {
+    if (graphics->fog_enable_state != graphics_state_cache::disabled) {
         current_animation_pool->flush_draws();
-        graphics->fog_enable_state = 0;
+        graphics->fog_enable_state = graphics_state_cache::disabled;
         return graphics->device->SetRenderState(D3DRS_FOGENABLE, 0);
     } else {
         return 0;
@@ -30,9 +31,9 @@ std::int32_t __fastcall graphics_disable_fog(Graphics* graphics) {
 }
 
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics* graphics) {
-    if (graphics->depth_write_state != 0) {
+    if (graphics->depth_write_state != graphics_state_cache::disabled) {
         current_animation_pool->flush_draws();
-        graphics->depth_write_state = 0;
+        graphics->depth_write_state = graphics_state_cache::disabled;
         return graphics->device->SetRenderState(D3DRS_ZWRITEENABLE, 0);
     } else {
         return 0;

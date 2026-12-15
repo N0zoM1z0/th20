@@ -1,6 +1,7 @@
 // SprtInf draw dispatcher (0x00443880): a 49-mode primary switch with a
 // nested switch for the primitive shape modes. Modes 35/36/45/46 re-read
 // their scalar fields at each use.
+#include "AnimationProtocol.hpp"
 #include "Animation.hpp"
 #include "AnimationCallback.hpp"
 #include "SprtCtrlInf.hpp"
@@ -63,102 +64,102 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
     if ((animation->base.flags.state_flags & 1u) == 0) return -1;
     if (animation->callback) animation->callback->draw();
     if (!animation_draw_enabled(animation)) return -1;
-    if (animation->retirement_state != 0) return -1;
+    if (animation->retirement_state != anm_retirement_state::alive) return -1;
     graphics_disable_depth_writes(&process_graphics);
 
     // Main 49-entry switch (0x0044391F). Cases 24/25 and 47/48 never reach
     // the 31-entry nested switch despite their IDs.
     switch (animation->base.flags.modes.animation_mode) {
-    case 0:
+    case anm_draw_mode::quad:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
         return this->draw_quad_mode0(animation);
-    case 1:
+    case anm_draw_mode::quad_rotated:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
         return this->draw_quad_mode1(animation);
-    case 4:
+    case anm_draw_mode::billboard:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
         return this->draw_quad_mode4(animation);
-    case 5:
+    case anm_draw_mode::rotated_3d_quad:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
         return this->draw_quad_mode5(animation);
-    case 6:
+    case anm_draw_mode::billboard_fog:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
         return this->draw_complex_mode6(animation);
-    case 7:
+    case anm_draw_mode::rotated_3d_quad_fog:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
         return this->draw_simple_mode7(animation);
-    case 8:
+    case anm_draw_mode::world_matrix_quad:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
         return this->draw_simple_mode8(animation);
-    case 15:
+    case anm_draw_mode::world_matrix_quad_fog:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
         graphics_enable_fog(&process_graphics);
         this->draw_simple_mode8(animation);
         graphics_disable_fog(&process_graphics);
         return 0;
-    case 9:
-    case 12:
-    case 13:
-    case 14:
+    case anm_draw_mode::textured_circle:
+    case anm_draw_mode::textured_strip_mesh:
+    case anm_draw_mode::textured_arc_even:
+    case anm_draw_mode::textured_arc:
         return this->draw_strip_mode9(animation, animation->geometry, (animation->base.variables.draw_shape_count * 2));
-    case 11:
+    case anm_draw_mode::textured_fan:
         return this->draw_strip_mode11(animation, animation->geometry, (animation->base.variables.draw_shape_count * 2));
-    case 24:
-    case 25:
+    case anm_draw_mode::textured_cylinder:
+    case anm_draw_mode::textured_ring_3d:
         return this->draw_world_strip(animation, animation->geometry, (animation->base.variables.draw_shape_count * 2));
-    case 47:
+    case anm_draw_mode::textured_ring_mesh:
         return this->draw_world_strip(animation, animation->geometry, (animation->base.variables.draw_shape_count * 2));
-    case 48:
+    case anm_draw_mode::textured_triangle_3d_fog:
         graphics_enable_fog(&process_graphics);
         this->draw_world_strip(animation, animation->geometry, 3);
         graphics_disable_fog(&process_graphics);
         return 0;
-    case 2:
+    case anm_draw_mode::quad_unsnapped:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
         return this->draw_quad_mode2(animation);
-    case 3:
+    case anm_draw_mode::quad_rotated_alt:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
         return this->draw_quad_mode1(animation);
     // Only the 28 cases listed below enter the 31-entry nested switch;
     // 24/25 and 47/48 are separate mesh routes.
-    case 16:
-    case 17:
-    case 18:
-    case 19:
-    case 20:
-    case 21:
-    case 22:
-    case 26:
-    case 27:
-    case 28:
-    case 29:
-    case 30:
-    case 31:
-    case 32:
-    case 33:
-    case 34:
-    case 35:
-    case 36:
-    case 37:
-    case 38:
-    case 39:
-    case 40:
-    case 41:
-    case 42:
-    case 43:
-    case 44:
-    case 45:
-    case 46: {
+    case anm_draw_mode::rect:
+    case anm_draw_mode::polygon:
+    case anm_draw_mode::polygon_outline:
+    case anm_draw_mode::ring:
+    case anm_draw_mode::rect_gradient:
+    case anm_draw_mode::rect_outline:
+    case anm_draw_mode::rect_outline_gradient:
+    case anm_draw_mode::line:
+    case anm_draw_mode::rect_closed_strip:
+    case anm_draw_mode::triangle:
+    case anm_draw_mode::ring_outer:
+    case anm_draw_mode::ring_inner:
+    case anm_draw_mode::ellipse_fan:
+    case anm_draw_mode::point:
+    case anm_draw_mode::ellipse_outline:
+    case anm_draw_mode::rotated_ring:
+    case anm_draw_mode::rotated_ring_outer:
+    case anm_draw_mode::rotated_ring_inner:
+    case anm_draw_mode::rounded_fan:
+    case anm_draw_mode::rounded_outline:
+    case anm_draw_mode::rounded_ring:
+    case anm_draw_mode::rounded_ring_outer:
+    case anm_draw_mode::rounded_ring_inner:
+    case anm_draw_mode::alternating_fan:
+    case anm_draw_mode::alternating_outline:
+    case anm_draw_mode::alternating_strip:
+    case anm_draw_mode::alternating_strip_outer:
+    case anm_draw_mode::alternating_strip_inner: {
     // The nested switch handles modes 16..22 and 26..46; its jump table is
     // indexed by mode - 16. It stays inside this case block because moving
     // it out adds extra return branches.
@@ -172,10 +173,10 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
         angle += animation->parent->rotation_z_value();
     }
     this->bind_native_texture_state(animation);
-    if (animation->base.flags.scale_mode == 1 || animation->base.flags.scale_mode == 5) {
+    if (animation->base.flags.scale_mode == anm_scale_mode::window || animation->base.flags.scale_mode == anm_scale_mode::size_window) {
         width *= window_state.scale;
         height *= window_state.scale;
-    } else if (animation->base.flags.scale_mode == 2 || animation->base.flags.scale_mode == 6) {
+    } else if (animation->base.flags.scale_mode == anm_scale_mode::half_window || animation->base.flags.scale_mode == anm_scale_mode::size_half_window) {
         width *= window_state.scale * 0.5f;
         height *= window_state.scale * 0.5f;
     }
@@ -183,65 +184,65 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
 
     switch (animation->base.flags.modes.animation_mode) {
     float first_inherited_scale;
-    case 26: {
+    case anm_draw_mode::line: {
         this->draw_two_point_line((position.x),(position.y),width,angle,animation_draw_color(animation),(animation->base.flags.script_bits.color_mode ? animation_draw_secondary_color(animation) : animation_draw_color(animation)),(animation->base.flags.horizontal_anchor),(animation->base.flags.vertical_anchor));
         break;
     }
-    case 16:
+    case anm_draw_mode::rect:
         this->draw_rect((position.x),(position.y),width,height,angle,animation_draw_color(animation),animation_draw_color(animation),(animation->base.flags.horizontal_anchor),(animation->base.flags.vertical_anchor));
         break;
-    case 27: {
+    case anm_draw_mode::rect_closed_strip: {
         this->draw_closed_line_strip((position.x),(position.y),width,height,angle,animation_draw_color(animation),(animation->base.flags.script_bits.color_mode ? animation_draw_secondary_color(animation) : animation_draw_color(animation)),(animation->base.flags.horizontal_anchor),(animation->base.flags.vertical_anchor));
         break;
     }
-    case 20:
+    case anm_draw_mode::rect_gradient:
         this->draw_rect((position.x),(position.y),width,height,angle,animation_draw_color(animation),animation_draw_secondary_color(animation),(animation->base.flags.horizontal_anchor),(animation->base.flags.vertical_anchor));
         break;
-    case 21:
+    case anm_draw_mode::rect_outline:
         this->draw_outlined_rect((position.x),(position.y),width,height,angle,animation_draw_color(animation),animation_draw_color(animation),(animation->base.flags.horizontal_anchor),(animation->base.flags.vertical_anchor));
         break;
-    case 22:
+    case anm_draw_mode::rect_outline_gradient:
         this->draw_outlined_rect((position.x),(position.y),width,height,angle,animation_draw_color(animation),animation_draw_secondary_color(animation),(animation->base.flags.horizontal_anchor),(animation->base.flags.vertical_anchor));
         break;
-    case 37:
+    case anm_draw_mode::rounded_fan:
         this->draw_rounded_fan((position.x),(position.y),width,height,(animation->base.variables.rounded_shape_radius),angle,(animation->base.variables.draw_shape_count),animation_draw_color(animation),animation_draw_secondary_color(animation));
         break;
-    case 38:
+    case anm_draw_mode::rounded_outline:
         this->draw_rounded_line((position.x),(position.y),width,height,(animation->base.variables.rounded_shape_radius),angle,(animation->base.variables.draw_shape_count),animation_draw_color(animation));
         break;
-    case 39:
+    case anm_draw_mode::rounded_ring:
         this->draw_ring((position.x),(position.y),width-(animation->base.variables.ring_center_radius)*2.0f,height-(animation->base.variables.ring_center_radius)*2.0f,
                                      (animation->base.variables.ring_center_radius),(animation->base.variables.ring_thickness),angle,(animation->base.variables.draw_shape_count),animation_draw_color(animation),animation_draw_secondary_color(animation));
         break;
-    case 40:
+    case anm_draw_mode::rounded_ring_outer:
         this->draw_ring((position.x),(position.y),width-(animation->base.variables.ring_center_radius)*2.0f,height-(animation->base.variables.ring_center_radius)*2.0f,
                                      (animation->base.variables.ring_center_radius) + (animation->base.variables.ring_thickness) / 2.0f,(animation->base.variables.ring_thickness),angle,(animation->base.variables.draw_shape_count),animation_draw_color(animation),animation_draw_secondary_color(animation));
         break;
-    case 41:
+    case anm_draw_mode::rounded_ring_inner:
         this->draw_ring((position.x),(position.y),width-(animation->base.variables.ring_center_radius)*2.0f,height-(animation->base.variables.ring_center_radius)*2.0f,
                                      (animation->base.variables.ring_center_radius) - (animation->base.variables.ring_thickness) / 2.0f,(animation->base.variables.ring_thickness),angle,(animation->base.variables.draw_shape_count),animation_draw_color(animation),animation_draw_secondary_color(animation));
         break;
-    case 28:
+    case anm_draw_mode::triangle:
         // horizontal_anchor/vertical_anchor are the 0..2 anchor indices,
         // passed as the last two cdecl arguments (vertical +0x4AC is pushed
         // before horizontal +0x4A8).
         this->draw_triangle((position.x),(position.y),width,height,angle,animation_draw_color(animation),animation_draw_secondary_color(animation),(animation->base.flags.horizontal_anchor),(animation->base.flags.vertical_anchor));
         break;
-    case 17:
+    case anm_draw_mode::polygon:
         this->draw_simple_fan((position.x),(position.y),width,angle,(animation->base.variables.draw_shape_count),animation_draw_color(animation),animation_draw_secondary_color(animation));
         break;
-    case 31:
+    case anm_draw_mode::ellipse_fan:
         this->draw_elliptic_fan((position.x),(position.y),animation_inherited_aux_scale_x(animation),width,angle,(animation->base.variables.draw_shape_count),animation_draw_color(animation),animation_draw_secondary_color(animation));
         break;
-    case 33:
+    case anm_draw_mode::ellipse_outline:
         // Both packed colors are passed; the secondary color is the eighth
         // argument.
         this->draw_elliptic_line((position.x),(position.y),animation_inherited_aux_scale_x(animation),width,angle,(animation->base.variables.draw_shape_count),animation_draw_color(animation),animation_draw_secondary_color(animation));
         break;
-    case 34:
+    case anm_draw_mode::rotated_ring:
         this->draw_rotated_ring((position.x),(position.y),animation_inherited_aux_scale_x(animation),width,height,angle,(animation->base.variables.draw_shape_count),animation_draw_color(animation),animation_draw_secondary_color(animation));
         break;
-    case 35: {
+    case anm_draw_mode::rotated_ring_outer: {
         first_inherited_scale=animation_inherited_aux_scale_x(animation);
         const auto second_color=animation_draw_secondary_color(animation);
         const auto first_color=animation_draw_color(animation);
@@ -252,7 +253,7 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
             width,height,angle,quad_count,first_color,second_color);
         break;
     }
-    case 36: {
+    case anm_draw_mode::rotated_ring_inner: {
         first_inherited_scale=animation_inherited_aux_scale_x(animation);
         const auto second_color=animation_draw_secondary_color(animation);
         const auto first_color=animation_draw_color(animation);
@@ -263,13 +264,13 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
             width,height,angle,quad_count,first_color,second_color);
         break;
     }
-    case 18:
+    case anm_draw_mode::polygon_outline:
         this->draw_simple_line((position.x),(position.y),width,angle,(animation->base.variables.draw_shape_count),animation_draw_color(animation));
         break;
-    case 19:
+    case anm_draw_mode::ring:
         this->draw_polar_strip((position.x),(position.y),width,height,angle,(animation->base.variables.draw_shape_count),animation_draw_color(animation),animation_draw_secondary_color(animation));
         break;
-    case 29: {
+    case anm_draw_mode::ring_outer: {
         // The color and count getters run before the size expression.
         const auto second_color=animation_draw_secondary_color(animation);
         const auto first_color=animation_draw_color(animation);
@@ -279,7 +280,7 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
             quad_count,first_color,second_color);
         break;
     }
-    case 30: {
+    case anm_draw_mode::ring_inner: {
         const auto second_color=animation_draw_secondary_color(animation);
         const auto first_color=animation_draw_color(animation);
         const auto quad_count=animation->base.variables.draw_shape_count;
@@ -288,19 +289,19 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
             quad_count,first_color,second_color);
         break;
     }
-    case 32:
+    case anm_draw_mode::point:
         this->draw_point((position.x),(position.y),animation_draw_color(animation));
         break;
-    case 42:
+    case anm_draw_mode::alternating_fan:
         this->draw_alternate_fan((position.x),(position.y),width,animation_inherited_aux_scale_x(animation),angle,(animation->base.variables.draw_shape_count),animation_draw_color(animation),animation_draw_secondary_color(animation));
         break;
-    case 43:
+    case anm_draw_mode::alternating_outline:
         this->draw_alternate_line((position.x),(position.y),width,animation_inherited_aux_scale_x(animation),angle,(animation->base.variables.draw_shape_count),animation_draw_color(animation));
         break;
-    case 44:
+    case anm_draw_mode::alternating_strip:
         this->draw_alternate_strip((position.x),(position.y),width,animation_inherited_aux_scale_x(animation),height,angle,(animation->base.variables.draw_shape_count),animation_draw_color(animation),animation_draw_secondary_color(animation));
         break;
-    case 45: {
+    case anm_draw_mode::alternating_strip_outer: {
         const auto secondary_color=animation_draw_secondary_color(animation);
         const auto primary_color=animation_draw_color(animation);
         const auto quad_count=animation->base.variables.draw_shape_count;
@@ -310,7 +311,7 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
             width,height,angle,quad_count,primary_color,secondary_color);
         break;
     }
-    case 46: {
+    case anm_draw_mode::alternating_strip_inner: {
         const auto secondary_color=animation_draw_secondary_color(animation);
         const auto primary_color=animation_draw_color(animation);
         const auto quad_count=animation->base.variables.draw_shape_count;
@@ -326,8 +327,8 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
     }
     // Nested primitives share the outer switch's zero-result path.
     [[fallthrough]];
-    case 10:
-    case 23:
+    case anm_draw_mode::no_draw:
+    case anm_draw_mode::no_draw_alt:
     default:
         return 0;
     }

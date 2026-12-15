@@ -1,4 +1,5 @@
 // SprtInf strip renderer for mode 9.
+#include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
@@ -45,9 +46,9 @@ std::int32_t SprtCtrlInf::draw_strip_mode9(SprtInf* animation,
     // The texture-state call runs before the 2-bit mode field at +0x4A0 is
     // read; the comma expression keeps that order in a single statement.
     if ((this->prepare_texture_states(animation), animation->base.flags.render_bits.texture_combine_mode) !=3)
-        render_mode=0;
+        render_mode=anm_texture_combine_mode::modulate;
     else
-        render_mode=3;
+        render_mode=anm_texture_combine_mode::modulate_color_diffuse_alpha;
     this->select_render_color_mode(render_mode);
     process_graphics.get_device()->DrawPrimitiveUP(
         D3DPT_TRIANGLESTRIP,vertex_count-2,stream,sizeof(sprtVERTEXC));

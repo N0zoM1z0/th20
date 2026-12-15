@@ -1,0 +1,3 @@
+# file	switch expr	reason
+src/ScreenEnvelopeUpdate.cpp	progress_random.bounded(3)	uniform random draw consumed in place (two switches, x then y); each case body states its offset (0, +progress, -progress) and no other code produces or stores the value
+src/ScreenShakeUpdate.cpp	progress_random.bounded(3)	uniform random draw consumed in place (two switches, x then y); each case body states its offset (0, +amplitude, -amplitude) and no other code produces or stores the value

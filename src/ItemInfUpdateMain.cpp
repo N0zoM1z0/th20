@@ -1,3 +1,5 @@
+#include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Item.hpp"
@@ -27,16 +29,16 @@ std::int32_t ItemInf::update_main() {
         auto* end = list.end();
         for (; iterator.differs(end); iterator.advance()) {
             auto* link = iterator.get();
-            if (link->node_access()->state == 0) {
+            if (link->node_access()->state == item_state::inactive) {
                 continue;
             }
-            if (link->node_access()->state == 5) {
+            if (link->node_access()->state == item_state::delayed) {
                 --link->node_access()->delay;
                 if (link->node_access()->delay < 0) {
                     link->node_access()->activate();
                 }
                 continue;
-            } else if (link->node_access()->state == 1) {
+            } else if (link->node_access()->state == item_state::falling) {
                 if (link->node_access()->delay > 0) {
                     --link->node_access()->delay;
                     if (link->node_access()->delay <= 0) {
@@ -44,11 +46,11 @@ std::int32_t ItemInf::update_main() {
                     }
                     continue;
                 }
-                if ((context->player()->state_value() != 2 && context->player()->state_value() != 4 &&
+                if ((context->player()->state_value() != player_state::dying && context->player()->state_value() != player_state::deathbomb_window &&
                      context->player()->position_ref().y < context->player()->collection_line_y_value()) ||
                     context->bomb_controller()->active_for(60) || current_front->has_dialogue()) {
                     link->node_access()->attraction_speed = context->player()->item_attract_speed_value();
-                    link->node_access()->state = 3;
+                    link->node_access()->state = item_state::collecting;
                     goto chase_player;
                 } else {
                     {
@@ -72,11 +74,11 @@ std::int32_t ItemInf::update_main() {
                         continue;
                     }
                 }
-            } else if (link->node_access()->state == 2) {
+            } else if (link->node_access()->state == item_state::launched) {
                 { link->node_access()->position += link->node_access()->velocity * static_cast<float>(default_timer_clock); }
                 link->node_access()->velocity.y += static_cast<float>(default_timer_clock) * 0.03f;
                 if (link->node_access()->velocity.y >= constants::zero) {
-                    link->node_access()->state = 1;
+                    link->node_access()->state = item_state::falling;
                 }
                 if (link->node_access()->position.y > 16.0f + constants::four_hundred_forty_eight + constants::eight ||
                     scalar_math::absolute(link->node_access()->position.x) >=
@@ -84,7 +86,7 @@ std::int32_t ItemInf::update_main() {
                     link->node_access()->retire();
                     continue;
                 }
-            } else if (link->node_access()->state == 3) {
+            } else if (link->node_access()->state == item_state::collecting) {
 chase_player:
                 const float chase_heading = context->player()->direction_to(link->node_access()->position);
                 polar(link->node_access()->velocity, chase_heading, link->node_access()->attraction_speed);
@@ -92,17 +94,17 @@ chase_player:
                 if (12.0f > link->node_access()->attraction_speed) {
                     link->node_access()->attraction_speed += 0.2f;
                 }
-                if (context->player()->state_value() == 4) {
-                    link->node_access()->state = 1;
+                if (context->player()->state_value() == player_state::deathbomb_window) {
+                    link->node_access()->state = item_state::falling;
                     link->node_access()->velocity.x = 0.0f;
                     link->node_access()->velocity.y = 0.0f;
                 }
-            } else if (link->node_access()->state == 4) {
-                if ((context->player()->state_value() != 2 && context->player()->state_value() != 4 &&
+            } else if (link->node_access()->state == item_state::attracted) {
+                if ((context->player()->state_value() != player_state::dying && context->player()->state_value() != player_state::deathbomb_window &&
                      context->player()->position_ref().y < context->player()->collection_line_y_value()) ||
                     context->bomb_controller()->active_for(60) || current_front->has_dialogue()) {
                     link->node_access()->attraction_speed = context->player()->item_attract_speed_value();
-                    link->node_access()->state = 3;
+                    link->node_access()->state = item_state::collecting;
                     goto chase_player;
                 }
                 const float attraction_heading = context->player()->direction_to(link->node_access()->position);
@@ -111,14 +113,14 @@ chase_player:
                 if (12.0f > link->node_access()->attraction_speed) {
                     link->node_access()->attraction_speed += 0.2f;
                 }
-                if (context->player()->state_value() == 4) {
-                    link->node_access()->state = 1;
+                if (context->player()->state_value() == player_state::deathbomb_window) {
+                    link->node_access()->state = item_state::falling;
                     link->node_access()->velocity.x = 0.0f;
                     link->node_access()->velocity.y = 0.0f;
                 }
             }
 
-            if (context->player()->state_value() != 2) {
+            if (context->player()->state_value() != player_state::dying) {
                 // The game builds a zero-size rectangle before the distance tests.
                 FVector collision_minimum, collision_maximum;
                 collision_minimum.x = link->node_access()->position.x - 0.0f / constants::two;
@@ -130,33 +132,33 @@ chase_player:
                     (attract != 0 && 256.0f >
                         geometry::squared_distance_xy(attraction_center, link->node_access()->position))) {
                     switch (link->node_access()->type) {
-                    case 2:
-                    case 15:
+                    case item_type::point:
+                    case item_type::point_fragment:
                         { item_award_reward_type_1(link->node_access()); }
                         break;
-                    case 8:
+                    case item_type::full_power:
                         { item_award_life_reward(link->node_access()); }
                         break;
-                    case 1:
+                    case item_type::power:
                         { item_award_reward_type_0(link->node_access()); }
                         break;
-                    case 3:
+                    case item_type::big_power:
                         { item_award_reward_type_2(link->node_access()); }
                         break;
-                    case 6:
+                    case item_type::bomb_piece:
                         { player_record(0)->add_bomb_pieces(1); }
                         break;
-                    case 7:
+                    case item_type::bomb:
                         { player_record(0)->add_bombs(1); }
                         break;
-                    case 4:
+                    case item_type::life_piece:
                         { player_record(0)->add_life_pieces(1); }
                         break;
-                    case 5:
+                    case item_type::extend:
                         { player_record(0)->award_extend(); }
                         break;
-                    case 9:
-                    case 13:
+                    case item_type::red_stone:
+                    case item_type::random_stone:
                         {
                             weapon_stone_info(0)->process_item_drop(1);
                             player_record(0)->add_point_value_bonus(1);
@@ -166,7 +168,7 @@ chase_player:
                             player_record(0)->add_red_stone_charge(10);
                         }
                         break;
-                    case 10:
+                    case item_type::blue_stone:
                         {
                             weapon_stone_info(0)->process_item_drop(1);
                             player_record(0)->add_point_value_bonus(1);
@@ -176,7 +178,7 @@ chase_player:
                             player_record(0)->add_blue_stone_charge(10);
                         }
                         break;
-                    case 11:
+                    case item_type::yellow_stone:
                         {
                             weapon_stone_info(0)->process_item_drop(1);
                             player_record(0)->add_point_value_bonus(1);
@@ -186,7 +188,7 @@ chase_player:
                             player_record(0)->add_yellow_stone_charge(10);
                         }
                         break;
-                    case 12:
+                    case item_type::green_stone:
                         {
                             weapon_stone_info(0)->process_item_drop(1);
                             player_record(0)->add_point_value_bonus(1);
@@ -198,15 +200,15 @@ chase_player:
                         break;
                     }
                     {
-                        process_sound.request_effect_at(0x25, link->node_access()->position.x);
+                        process_sound.request_effect_at(sound_effect::item_collect, link->node_access()->position.x);
                         link->node_access()->retire();
                     }
                     continue;
-                } else if (link->node_access()->state != 4 && link->node_access()->state != 3 && link->node_access()->state != 2 &&
+                } else if (link->node_access()->state != item_state::attracted && link->node_access()->state != item_state::collecting && link->node_access()->state != item_state::launched &&
                            geometry::squared_distance_xy(context->player()->position_ref(), link->node_access()->position) <
                                context->player()->item_attract_radius_value() * context->player()->item_attract_radius_value()) {
                     link->node_access()->attraction_speed = context->player()->item_attract_speed_value() / constants::three;
-                    link->node_access()->state = 4;
+                    link->node_access()->state = item_state::attracted;
                 }
             }
             if (animation_draw_enabled(&link->node_access()->animation)) {

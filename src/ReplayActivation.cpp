@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "ReplayRecords.hpp"
 #include "Player.hpp"
 #include "InputState.hpp"
@@ -45,7 +46,7 @@ void ReplayInf::enable() {
     if (extra_node) extra_node->enable();
     if (draw_node) draw_node->enable();
     process_button_states[0].reset_replay();
-    if (replay_mode == 0) {
+    if (replay_mode == replay_mode::recording) {
         auto* stage = recorded_states[session.clamped_stage()];
         release_stage_chunks(session.clamped_stage());
         active_input = append_chunk(session.clamped_stage());
@@ -53,7 +54,7 @@ void ReplayInf::enable() {
         stage->position = player(0)->fixed_position_ref();
         stage->focus_mode = player(0)->focused_mode();
         frame_count = 0;
-    } else if (replay_mode == 1) {
+    } else if (replay_mode == replay_mode::playback) {
         auto* stage = stages[session.clamped_stage()].state;
         recording_index = session.clamped_stage();
         player_table() = stage->table;

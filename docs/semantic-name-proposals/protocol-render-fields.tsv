@@ -1,0 +1,52 @@
+domain	value	name	evidence
+anm_scale_mode	0	unscaled	src/AsciiGlyphRender.cpp:21 glyph text draws at its own size; no branch of src/AnimationGeometry.cpp:17 or src/AnimationDraw.cpp:176 scales it
+anm_scale_mode	1	window	src/AnimationGeometry.cpp:17 position and src/AnimationDraw.cpp:176 size both multiplied by window_state.scale; default for layers 20..36 and 45..53 (src/AnimationParameters.cpp:91)
+anm_scale_mode	2	half_window	src/AnimationGeometry.cpp:18 position and src/AnimationDraw.cpp:179 size both multiplied by window_state.scale * 0.5; set by src/EffectMenuWindow.cpp:65
+anm_scale_mode	3	position_window	src/AnimationGeometry.cpp:17 only the position is multiplied by window_state.scale; size branches test 1/5 only
+anm_scale_mode	4	position_half_window	src/AnimationGeometry.cpp:18 only the position is multiplied by window_state.scale * 0.5
+anm_scale_mode	5	size_window	src/AnimationDraw.cpp:176 and src/AnimationCornerProjection.cpp:25 only width/height are multiplied by window_state.scale
+anm_scale_mode	6	size_half_window	src/AnimationDraw.cpp:179 only width/height are multiplied by window_state.scale * 0.5; glyph jobs in src/TextJobDraw.cpp:33
+anm_viewport_placement	0	window	src/AnimationGeometry.cpp:29 no playfield origin is added; src/AnimationDrawMesh.cpp:60 adds the window offset instead; layers outside 3..23 (src/AnimationParameters.cpp:88)
+anm_viewport_placement	1	centered_playfield	src/AnimationGeometry.cpp:30 adds window_state.centered_playfield_origin; layers 3..19 (src/AnimationParameters.cpp:86)
+anm_viewport_placement	2	scaled_playfield	src/AnimationGeometry.cpp:33 adds window_state.scaled_playfield_origin; layers 20..23 (src/AnimationParameters.cpp:87)
+anm_filter_mode	0	linear	src/AnimationQuadTextureStates.cpp:87 zero sets sampler MAGFILTER/MINFILTER to 2 (D3DTEXF_LINEAR)
+anm_filter_mode	1	point	src/AnimationQuadTextureStates.cpp:90 nonzero sets sampler MAGFILTER/MINFILTER to 1 (D3DTEXF_POINT)
+anm_retirement_state	0	alive	src/AnimationRendererListUpdate.cpp:24 only state 0 runs update(); src/AnimationDraw.cpp:67 only state 0 draws; cleared by src/Animation.cpp:74
+anm_retirement_state	1	marked	src/AnimationHandleRetire.cpp:11 and src/AnimationRendererFileDetach.cpp:21 mark a tree; src/AnimationRendererListUpdate.cpp:21 queues it on the next list update
+anm_retirement_state	2	queued	src/AnimationQueueRetirement.cpp:23 appended once to the pending retirement list (the != 2 test at line 19 prevents a second append)
+graphics_state_cache	0	disabled	src/GraphicsDrawRenderStates.cpp:25 cached after SetRenderState(D3DRS_FOGENABLE or D3DRS_ZWRITEENABLE, 0)
+graphics_state_cache	1	enabled	src/GraphicsDrawRenderStates.cpp:15 and src/GraphicsEnableDepthWrites.cpp:13 cached after SetRenderState(..., 1)
+graphics_state_cache	0xff	unknown	src/WindowFrameController.cpp:34 each drawn frame stores 0xFF so the next enable or disable call sets the device state again
+back_buffer_format	0	a8r8g8b8	src/GraphicsDeviceStartup.cpp:174 zero selects a D3DFMT_A8R8G8B8 fullscreen back buffer
+back_buffer_format	1	r5g6b5	src/GraphicsDeviceStartup.cpp:176 nonzero selects D3DFMT_R5G6B5; forced by the 16-bit texture mode at line 167
+back_buffer_format	0xff	unset	src/GraphicsDeviceStartup.cpp:168 first launch: selects A8R8G8B8, stores 0 and logs that the screen was initialized at 32 bits
+frame_pacing	1	sleep_timer	src/WindowPacedPresent.cpp:15 sleeps until 1/60 s has passed since the previous draw before presenting
+frame_pacing	2	vertical_sync	src/WindowCreation.cpp:38 with frame_skip 0 sets flags.unlimited, the per-vblank runner; default in src/ConfigurationValue.cpp:7
+frame_pacing	3	immediate	src/GraphicsDeviceStartup.cpp:79 PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE and clears flags.unlimited
+std_distortion_mesh	0	still	src/StageResourceScript.cpp:176 builds 17x17 grids that src/StageResourceMeshUpdate.cpp never displaces
+std_distortion_mesh	1	wave_band	src/StageResourceScript.cpp:171 17x7 grids; src/StageResourceMeshUpdate.cpp:20 sine waves over a 384x128 band
+std_distortion_mesh	2	wave_playfield	src/StageResourceMeshUpdate.cpp:47 sine waves over the full 384x448 playfield on the 17x17 grids
+laser_trail_mode	0	path_samples	src/LaserCurveRebuildSamples.cpp:62 points are re-evaluated from the curve path each frame; src/LaserCurveSegmentCancellation.cpp:52 a cancelled gap splits off a new laser
+laser_trail_mode	1	recorded_points	src/LaserCurveRunCommands.cpp:223 set by bullet_command::home_velocity; src/LaserCurveSegmentCancellation.cpp:23 the stored points shift with the segment mask
+sound_fade_type	0	none	src/SoundFades.cpp:9 every fade returns here when fade_progress reaches 0; cleared by src/SoundPlayback.cpp:152
+sound_fade_type	1	fade_out	src/SoundFades.cpp:45 volume falls to -5000 and the buffer stops; set by CSound::fade_out (src/SoundPlayback.cpp:78)
+sound_fade_type	2	fade_in	src/SoundFades.cpp:19 volume rises from -5000 to 0
+sound_fade_type	3	duck_in	src/SoundFades.cpp:6 volume rises from -1000 to 0 (update_duck_in)
+sound_fade_type	4	duck_out	src/SoundFades.cpp:32 volume falls from 0 to -1000 (update_duck_out)
+sound_wave_source	0	memory	src/SoundStreamFactories.cpp:26 open_memory(..., 0) reads a wave already in memory
+sound_wave_source	1	streaming_file	src/SoundStreamIO.cpp:13 open_file(..., 1) opens the file for streaming; src/SoundStreamLifetime.cpp:32 closes its handle
+loading_asset_stage	0	pending	src/LoadingInf.hpp:21 the loading thread has not loaded the asset yet
+loading_asset_stage	1	loaded	src/LoadingInfRuntime.cpp:75 and 85 the loading thread loaded sig.anm or the ASCII text; src/LoadingInfRuntime.cpp:36 draw() spawns it once
+loading_asset_stage	2	spawned	src/LoadingInfRuntime.cpp:38 and 42 draw() advances past 1 after spawning the signal or the transition text
+hud_tally_state	0	idle	src/FrontFrame.cpp:50 cleared once tally_duration has elapsed; src/HudGauge.cpp:25
+hud_tally_state	1	counting	src/FrontFrameSupport.cpp:14 reset_transition starts it; src/FrontFrame.cpp:35 after 90 frames counts tally_countdown down with tick sounds
+hud_tally_state	2	finished	src/FrontFrame.cpp:45 the count reached its end values and the finish sound played; holds until tally_duration
+hud_timer_digits_state	0	shown	src/FrontFrame.cpp:61 digits in place; fade out when the player moves within 128 px of their edge
+hud_timer_digits_state	1	near_player	src/FrontFrame.cpp:66 interrupt 5 sent to both digits; src/FrontFrame.cpp:70 interrupt 4 restores them once the player is 160 px away
+hud_timer_digits_state	2	hidden	src/FrontFrame.cpp:113 digits disabled with no boss timer; src/FrontFrame.cpp:87 restarts their animation when shown again
+effect_screen_switch_mode	0	clear_screen_alpha	src/EffectScreenSwitch.cpp:77 clears the whole back-buffer alpha before the panels and draws the cover (A8R8G8B8 only); set by event ui_layer_alpha_cleared
+effect_screen_switch_mode	1	keep_alpha_playfield	src/EffectScreenSwitch.cpp:187 set by event playfield_layer at layer 23; draw() clears nothing
+effect_screen_switch_mode	2	clear_playfield_alpha	src/EffectScreenSwitch.cpp:39 clears the alpha of the 384x448 playfield rectangle (128,16)-(512,464) and draws the cover
+effect_screen_switch_mode	3	keep_alpha_ui	src/EffectScreenSwitch.cpp:203 set by event ui_layer_plain at layer 35; draw() clears nothing
+glyph_format	0x17	r5g6b5	src/GlyphCanvasEnsure.cpp:11 D3DFMT_R5G6B5 canvas falls back to x8r8g8b8 (0x16)
+glyph_format	-1	none	src/GlyphCanvasConstruct.cpp:8 and src/GlyphCanvasRelease.cpp:13 no canvas; src/GlyphCanvasFormatLookup.cpp:13 also ends the descriptor table

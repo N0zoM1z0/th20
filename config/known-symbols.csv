@@ -593,7 +593,7 @@ address,name,module,confidence,evidence
 0x004B9DF0,th20::GameInf::GameController,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
 0x00424030,th20::GameInf::update_suppressed,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
 0x00424060,th20::GameInf::animation_frozen,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
-0x00488830,th20::GameInf::restart,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
+0x00488830,th20::GameInf::replay_mode_value,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
 0x004BD920,th20::GameInf::clear_stage_clearing,GameController,high,EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md
 0x0047BE00,th20::Bullet::Bullet,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md
 0x0047C470,th20::Bullet::~Bullet,Bullet,high,EXACT-078; docs/EXACT_BULLET_STORAGE_RECONSTRUCTION.md

@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "LoadingInf.hpp"
 #include "SprtCtrlInf.hpp"
 #include "FPSInf.hpp"
@@ -25,18 +26,18 @@ std::int32_t LoadingInf::update() {
         window_state.present_sleep_profile = 1;
         current_ascii->enable();
         process_graphics.flags.redirect_scene_requests = 0;
-        process_graphics.set_next_scene(4);
+        process_graphics.set_next_scene(scene::title);
         flags &= ~2u;
     }
     return 1;
 }
 
 std::int32_t LoadingInf::draw() {
-    if (signal_stage == 1) {
+    if (signal_stage == loading_asset_stage::loaded) {
         signal = signal_file->spawn("sig", 0, -1, nullptr);
         ++signal_stage;
     }
-    if (text_stage == 1) {
+    if (text_stage == loading_asset_stage::loaded) {
         current_ascii->create_transition_animation(480.0f, 392.0f);
         ++text_stage;
     }
@@ -71,7 +72,7 @@ std::int32_t loading_thread(LoadingInf* loading) {
     if (!(loading->signal_file = current_animation_pool->find_or_load_file(1, "sig.anm")))
         goto failed;
     loading->draw_node->enable();
-    loading->signal_stage = 1;
+    loading->signal_stage = loading_asset_stage::loaded;
     ecl_diagnostic_hint("LoadThread 2\n");
     process_graphics.text_anm = current_animation_pool->find_or_load_file(0, "text.anm");
     if (!process_graphics.text_anm)
@@ -81,7 +82,7 @@ std::int32_t loading_thread(LoadingInf* loading) {
         report_log_message(&diagnostic_log, "error : \x95""\xb6""\x8e""\x9a""\x82""\xcc""\x8f""\x89""\x8a""\xfa""\x89""\xbb""\x82""\xc9""\x8e""\xb8""\x94""s\x82""\xb5""\x82""\xdc""\x82""\xb5""\x82""\xbd""\r\n");
         goto failed;
     }
-    loading->text_stage = 1;
+    loading->text_stage = loading_asset_stage::loaded;
     ecl_diagnostic_hint("LoadThread 3\n");
     if (process_sound.load_track_formats("../../bgm/thbgm.fmt") != 0)
         report_log_message(&diagnostic_log, "error : BGM \x82""\xcc""\x8f""\x89""\x8a""\xfa""\x89""\xbb""\x82""\xc9""\x8e""\xb8""\x94""s\x82""\xb5""\x82""\xdc""\x82""\xb5""\x82""\xbd""\r\n");
@@ -105,7 +106,7 @@ std::int32_t loading_thread(LoadingInf* loading) {
     current_fps->sample_time_slot(0);
     return 0;
 failed:
-    process_graphics.set_next_scene(3);
+    process_graphics.set_next_scene(scene::quit);
     loading->update_node->enable();
     return 0;
 }

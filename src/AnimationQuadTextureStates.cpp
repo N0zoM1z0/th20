@@ -1,4 +1,5 @@
 // Renderer texture-state update (0x00445BC0).
+#include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "Graphics.hpp"
@@ -23,56 +24,56 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
         D3D_SET_RENDER(0xD0, 1);
         D3D_SET_RENDER(0xD1, 1);
         switch (blend_mode_cache) {
-        case 0:
+        case anm_blend_mode::normal:
         default:
             D3D_SET_RENDER(0x13, 5);
             D3D_SET_RENDER(0x14, 6);
             D3D_SET_RENDER(0xAB, 1);
             break;
-        case 1:
+        case anm_blend_mode::additive:
             D3D_SET_RENDER(0x13, 5);
             D3D_SET_RENDER(0x14, 2);
             D3D_SET_RENDER(0xAB, 1);
             break;
-        case 2:
+        case anm_blend_mode::subtractive:
             D3D_SET_RENDER(0x13, 5);
             D3D_SET_RENDER(0x14, 2);
             D3D_SET_RENDER(0xAB, 3);
             break;
-        case 3:
+        case anm_blend_mode::replace:
             D3D_SET_RENDER(0xF, 0);
             D3D_SET_RENDER(0x13, 2);
             D3D_SET_RENDER(0x14, 1);
             D3D_SET_RENDER(0xAB, 1);
             break;
-        case 4:
+        case anm_blend_mode::screen:
             D3D_SET_RENDER(0x13, 10);
             D3D_SET_RENDER(0x14, 4);
             D3D_SET_RENDER(0xAB, 1);
             break;
         // Case 6 comes before case 5 to keep the original code order of the
         // case bodies.
-        case 6:
+        case anm_blend_mode::inverse_source:
             D3D_SET_RENDER(0x13, 4);
             D3D_SET_RENDER(0x14, 6);
             D3D_SET_RENDER(0xAB, 1);
             break;
-        case 5:
+        case anm_blend_mode::multiply:
             D3D_SET_RENDER(0x13, 9);
             D3D_SET_RENDER(0x14, 1);
             D3D_SET_RENDER(0xAB, 1);
             break;
-        case 7:
+        case anm_blend_mode::destination_alpha:
             D3D_SET_RENDER(0x13, 7);
             D3D_SET_RENDER(0x14, 8);
             D3D_SET_RENDER(0xAB, 1);
             break;
-        case 8:
+        case anm_blend_mode::darken_min:
             D3D_SET_RENDER(0x13, 5);
             D3D_SET_RENDER(0x14, 2);
             D3D_SET_RENDER(0xAB, 4);
             break;
-        case 9:
+        case anm_blend_mode::lighten_max:
             D3D_SET_RENDER(0x13, 5);
             D3D_SET_RENDER(0x14, 2);
             D3D_SET_RENDER(0xAB, 5);
@@ -96,13 +97,13 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
         flush_draws();
         address_u_cache = animation->base.flags.orientation_bits.address_mode_u;
         switch (address_u_cache) {
-        case 0:
+        case anm_texture_address_mode::wrap:
             D3D_SET_SAMPLER(1, 1);
             break;
-        case 1:
+        case anm_texture_address_mode::clamp:
             D3D_SET_SAMPLER(1, 3);
             break;
-        case 2:
+        case anm_texture_address_mode::mirror:
             D3D_SET_SAMPLER(1, 2);
             break;
         default: break;
@@ -113,13 +114,13 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
         flush_draws();
         address_v_cache = animation->base.flags.script_bits.address_mode_v;
         switch (address_v_cache) {
-        case 0:
+        case anm_texture_address_mode::wrap:
             D3D_SET_SAMPLER(2, 1);
             break;
-        case 1:
+        case anm_texture_address_mode::clamp:
             D3D_SET_SAMPLER(2, 3);
             break;
-        case 2:
+        case anm_texture_address_mode::mirror:
             D3D_SET_SAMPLER(2, 2);
             break;
         default: break;

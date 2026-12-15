@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "FunctionChainController.hpp"
 
 namespace th20 {
@@ -115,15 +116,15 @@ enabled:
                     action=link->node_access()->callback(link->node_access()->userdata);
                     process_locks.enter_tracked(0);
                     switch (action) {
-                    case 0:remove_unlocked(link->node_access());goto counted;
-                    case 1:break;
-                    case 2:goto enabled;
-                    case 4:count=0;goto finish;
-                    case 8:count=0;goto finish;
-                    case 3:count=1;goto finish;
-                    case 5:count=-1;goto finish;
-                    case 6:goto restart;
-                    case 7:
+                    case chain_action::remove:remove_unlocked(link->node_access());goto counted;
+                    case chain_action::continue_chain:break;
+                    case chain_action::execute_again:goto enabled;
+                    case chain_action::exit_game:count=0;goto finish;
+                    case chain_action::exit_game_alternate:count=0;goto finish;
+                    case chain_action::break_chain:count=1;goto finish;
+                    case chain_action::exit_with_error:count=-1;goto finish;
+                    case chain_action::restart_chain:goto restart;
+                    case chain_action::shutdown:
 shutdown:
                         if (link->node_access()->shutdown_callback_value()) {
                             auto callback=link->node_access()->shutdown_callback_value();
@@ -158,12 +159,12 @@ enabled:
                     const auto action=link->node_access()->callback(link->node_access()->userdata_value());
                     process_locks.enter_tracked(0);
                     switch (action) {
-                    case 0:remove_unlocked(link->node_access());break;
-                    case 1:break;
-                    case 2:goto enabled;
-                    case 4:count=0;goto clear_observers;
-                    case 3:count=1;goto clear_observers;
-                    case 5:count=-1;goto clear_observers;
+                    case chain_action::remove:remove_unlocked(link->node_access());break;
+                    case chain_action::continue_chain:break;
+                    case chain_action::execute_again:goto enabled;
+                    case chain_action::exit_game:count=0;goto clear_observers;
+                    case chain_action::break_chain:count=1;goto clear_observers;
+                    case chain_action::exit_with_error:count=-1;goto clear_observers;
                     }
                 }
                 ++count;

@@ -1,6 +1,7 @@
 // Player rotated rectangle/circle hit-and-graze test, using the player
 // collision radius, focused-mode margins and the dialogue, invulnerability
 // and hit handling.
+#include "GameplayProtocol.hpp"
 #include "Player.hpp"
 #include "HudGauge.hpp"
 #include "CollisionGeometry.hpp"
@@ -33,9 +34,9 @@ std::int32_t PlayerInf::collision_rectangle_circle(const FVector& source,
                                     position_ref().x,position_ref().y,radius)) return 2;
     if (current_front && current_front->has_dialogue()) return 0;
     if (mode != 0) return 2;
-    if (state_value()==2) return 0;
-    if (state_value()==4) return 0;
-    if (state_value()==3) return 0;
+    if (state_value()==player_state::dying) return 0;
+    if (state_value()==player_state::deathbomb_window) return 0;
+    if (state_value()==player_state::clearing_lasers) return 0;
     if (invulnerability_timer.greater_than(0)) return 0;
     apply_player_hit();
     return 1;

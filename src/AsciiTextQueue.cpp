@@ -1,3 +1,4 @@
+#include "TextProtocol.hpp"
 #include "TextLine.hpp"
 #include "WindowState.hpp"
 #include <cstring>
@@ -7,10 +8,10 @@ namespace th20 {
 void AsciiInf::enqueue_text(const FVector& position) {
     if (line_count >= 320) return;
     switch (font) {
-    case 10: enqueue_shadow(position, 11); break;
-    case 6: enqueue_shadow(position, 8); break;
-    case 7: enqueue_shadow(position, 9); break;
-    case 12: enqueue_shadow(position, 13); break;
+    case ascii_font::hud_digits: enqueue_shadow(position, 11); break;
+    case ascii_font::proportional_medium: enqueue_shadow(position, 8); break;
+    case ascii_font::heading: enqueue_shadow(position, 9); break;
+    case ascii_font::announcement: enqueue_shadow(position, 13); break;
     }
     TextLine& line = lines[line_count];
     ++line_count;

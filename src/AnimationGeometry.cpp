@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "Animation.hpp"
 #include "SpriteVertices.hpp"
 #include "WindowState.hpp"
@@ -13,8 +14,8 @@ FVector& SprtInf::position(FVector& output) {
     return output;
 }
 FVector& SprtInf::transform_position(FVector& value) {
-    if (base.flags.scale_mode == 1 || base.flags.scale_mode == 3) value *= window_state.scale_value();
-    else if (base.flags.scale_mode == 2 || base.flags.scale_mode == 4) value *= window_state.scale_value() * 0.5f;
+    if (base.flags.scale_mode == anm_scale_mode::window || base.flags.scale_mode == anm_scale_mode::position_window) value *= window_state.scale_value();
+    else if (base.flags.scale_mode == anm_scale_mode::half_window || base.flags.scale_mode == anm_scale_mode::position_half_window) value *= window_state.scale_value() * 0.5f;
     if (root && !((base.flags.state_flags >> 12) & 1u)) {
         if ((base.flags.state_flags >> 5) & 1u) rotate_xy(value, value, root->rotation_z_value());
         if ((base.flags.state_flags >> 22) & 1u) {
@@ -26,7 +27,7 @@ FVector& SprtInf::transform_position(FVector& value) {
         value += parent_position;
     } else {
         if (base.flags.placement_bits.viewport_placement_mode) {
-            if (base.flags.placement_bits.viewport_placement_mode == 1) {
+            if (base.flags.placement_bits.viewport_placement_mode == anm_viewport_placement::centered_playfield) {
                 value.x += float(window_state.centered_playfield_origin_x_value());
                 value.y += float(window_state.centered_playfield_origin_y_value());
             } else {
@@ -40,7 +41,7 @@ FVector& SprtInf::transform_position(FVector& value) {
 void SprtInf::update_geometry() {
     switch (base.flags.modes.animation_mode) {
     default: return;
-    case 9: {
+    case anm_draw_mode::textured_circle: {
         std::int32_t count = base.variables.geometry_vertex_count;
         float angle = base.rotation.z;
         float step = (pi * 2.0f) / float(count - 1);
@@ -48,7 +49,7 @@ void SprtInf::update_geometry() {
         float uv = 0.0f;
         float uv_step = float(base.variables.geometry_uv_v_span) / float(count - 1);
         FVector center;
-        if (base.flags.modes.animation_mode == 9) position(center);
+        if (base.flags.modes.animation_mode == anm_draw_mode::textured_circle) position(center);
         else center = {0,0,0};
         base.flags.state_flags &= ~0x200000u;
         std::uint32_t first_color = base.color;
@@ -59,8 +60,8 @@ void SprtInf::update_geometry() {
             first_radius = parent->scale_x_value() * first_radius;
             second_radius = parent->scale_y_value() * second_radius;
         }
-        if (base.flags.scale_mode == 1) { first_radius *= window_state.scale; second_radius *= window_state.scale; }
-        else if (base.flags.scale_mode == 2) { first_radius = (window_state.scale * 0.5f) * first_radius; second_radius = (window_state.scale * 0.5f) * second_radius; }
+        if (base.flags.scale_mode == anm_scale_mode::window) { first_radius *= window_state.scale; second_radius *= window_state.scale; }
+        else if (base.flags.scale_mode == anm_scale_mode::half_window) { first_radius = (window_state.scale * 0.5f) * first_radius; second_radius = (window_state.scale * 0.5f) * second_radius; }
         for (std::int32_t i=0;i<count-1;++i) {
             vertex->reciprocal_w=1.0f;vertex->color=first_color;
             vertex->u=base.uv_corners[0].x+base.texture_offset_u;vertex->v=uv+base.texture_offset_v;
@@ -74,7 +75,7 @@ void SprtInf::update_geometry() {
         vertex[1]=static_cast<sprtVERTEXC*>(geometry)[1];vertex[1].v=uv+base.texture_offset_v;
         break;
     }
-    case 47: {
+    case anm_draw_mode::textured_ring_mesh: {
         std::int32_t count=base.variables.geometry_vertex_count;
         float angle=base.rotation.z;
         float step=(pi*2.0f)/float(count-1);
@@ -92,8 +93,8 @@ void SprtInf::update_geometry() {
             first_radius=parent->scale_x_value()*first_radius;
             second_radius=parent->scale_y_value()*second_radius;
         }
-        if(base.flags.scale_mode==1) {first_radius*=window_state.scale;second_radius*=window_state.scale;}
-        else if(base.flags.scale_mode==2) {first_radius=(window_state.scale*0.5f)*first_radius;second_radius=(window_state.scale*0.5f)*second_radius;}
+        if(base.flags.scale_mode==anm_scale_mode::window) {first_radius*=window_state.scale;second_radius*=window_state.scale;}
+        else if(base.flags.scale_mode==anm_scale_mode::half_window) {first_radius=(window_state.scale*0.5f)*first_radius;second_radius=(window_state.scale*0.5f)*second_radius;}
         for(std::int32_t i=0;i<count-1;++i) {
             vertex->color=first_color;vertex->u=base.uv_corners[0].x+base.texture_offset_u;vertex->v=uv+base.texture_offset_v;
             polar(vertex->position,angle,first_radius);vertex->position.z=0;vertex->position+=center;++vertex;
@@ -105,15 +106,15 @@ void SprtInf::update_geometry() {
         vertex[1]=static_cast<SpriteWorldTexturedVertex*>(geometry)[1];vertex[1].v=uv+base.texture_offset_v;
         break;
     }
-    case 48: {
+    case anm_draw_mode::textured_triangle_3d_fog: {
         auto* vertices=static_cast<SpriteWorldTexturedVertex*>(geometry);
         base.flags.state_flags&=~0x200000u;
         std::uint32_t first_color=base.color;
         std::uint32_t second_color=base.flags.script_bits.color_mode?base.secondary_color:base.color;
         float radius=base.variables.mode48_triangle_radius;
         if(parent && !((base.flags.state_flags>>12)&1u)) radius=parent->scale_x_value()*radius;
-        if(base.flags.scale_mode==1)radius*=window_state.scale;
-        else if(base.flags.scale_mode==2)radius=(window_state.scale*0.5f)*radius;
+        if(base.flags.scale_mode==anm_scale_mode::window)radius*=window_state.scale;
+        else if(base.flags.scale_mode==anm_scale_mode::half_window)radius=(window_state.scale*0.5f)*radius;
         vertices[0].color=first_color;vertices[1].color=second_color;vertices[2].color=second_color;
         vertices[0].u=(base.uv_corners[1].x-base.uv_corners[0].x)/2.0f+base.uv_corners[0].x+base.texture_offset_u;
         vertices[0].v=base.uv_corners[0].y+base.texture_offset_v;
@@ -127,8 +128,8 @@ void SprtInf::update_geometry() {
         vertices[0].position=FVector(0,0,0);
         break;
     }
-    case 13:
-    case 14: {
+    case anm_draw_mode::textured_arc_even:
+    case anm_draw_mode::textured_arc: {
         std::int32_t count=base.variables.geometry_vertex_count;
         float angle=normalize_angle(base.rotation.z-base.rotation.x/2.0f);
         float step=base.rotation.x/float(count-1);
@@ -138,7 +139,7 @@ void SprtInf::update_geometry() {
         FVector center;
         position(center);
         base.flags.state_flags&=~0x200000u;
-        if(base.flags.modes.animation_mode==14)angle=normalize_angle(base.rotation.z);
+        if(base.flags.modes.animation_mode==anm_draw_mode::textured_arc)angle=normalize_angle(base.rotation.z);
         std::uint32_t color=base.flags.script_bits.color_mode?base.secondary_color:base.color;
         float first_radius=base.scale.x*0.5f+base.scale.y;
         float second_radius=base.scale.y-base.scale.x*0.5f;
@@ -146,8 +147,8 @@ void SprtInf::update_geometry() {
             first_radius=parent->scale_x_value()*first_radius;
             second_radius=parent->scale_y_value()*second_radius;
         }
-        if(base.flags.scale_mode==1) {first_radius*=window_state.scale;second_radius*=window_state.scale;}
-        else if(base.flags.scale_mode==2) {first_radius=(window_state.scale*0.5f)*first_radius;second_radius=(window_state.scale*0.5f)*second_radius;}
+        if(base.flags.scale_mode==anm_scale_mode::window) {first_radius*=window_state.scale;second_radius*=window_state.scale;}
+        else if(base.flags.scale_mode==anm_scale_mode::half_window) {first_radius=(window_state.scale*0.5f)*first_radius;second_radius=(window_state.scale*0.5f)*second_radius;}
         for(std::int32_t i=0;i<count;++i) {
             vertex->reciprocal_w=1.0f;vertex->color=color;
             vertex->u=base.uv_corners[0].x+base.texture_offset_u;vertex->v=uv+base.texture_offset_v;
@@ -159,8 +160,8 @@ void SprtInf::update_geometry() {
         }
         break;
     }
-    case 24:
-    case 25: {
+    case anm_draw_mode::textured_cylinder:
+    case anm_draw_mode::textured_ring_3d: {
         std::int32_t count=base.variables.geometry_vertex_count;
         float angle=normalize_angle(base.variables.mode24_25_center_angle-base.variables.mode24_25_angular_span/2.0f);
         float step=base.variables.mode24_25_angular_span/float(count-1);
@@ -173,7 +174,7 @@ void SprtInf::update_geometry() {
         float half_height=base.variables.mode24_25_half_height/2.0f;
         float first_radius=base.variables.mode24_25_base_radius;
         float second_radius=base.variables.mode24_25_base_radius;
-        if(base.flags.modes.animation_mode==25) {
+        if(base.flags.modes.animation_mode==anm_draw_mode::textured_ring_3d) {
             half_height=0;first_radius-=base.variables.mode24_25_half_height/2.0f;second_radius+=base.variables.mode24_25_half_height/2.0f;
         }
         for(std::int32_t i=0;i<count;++i) {

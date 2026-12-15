@@ -1,4 +1,5 @@
 // SprtInf mesh renderer for draw modes 24 and 25.
+#include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
@@ -91,7 +92,7 @@ std::int32_t SprtCtrlInf::draw_world_strip(
         process_graphics.get_device()->SetTransform(D3DTS_TEXTURE0,
             reinterpret_cast<const D3DMATRIX*>(&texture));
     }
-    this->select_render_color_mode(1);
+    this->select_render_color_mode(anm_texture_combine_mode::modulate_texture_factor);
 
     if (this->vertex_stream_cache!=5) {
         process_graphics.get_device()->SetFVF(0x142);

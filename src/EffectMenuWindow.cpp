@@ -1,5 +1,6 @@
 // EffectMenuWindowInf construction, frame update, drawing, close event and
 // effect-table factory (original effmenuwindow.cpp).
+#include "AnimationProtocol.hpp"
 #include "EffectMenuWindow.hpp"
 #include "Animation.hpp"
 #include "SprtCtrlInf.hpp"
@@ -43,7 +44,7 @@ std::int32_t EffectMenuWindowInf::draw() {
 
 std::int32_t EffectMenuWindowInf::interrupt(std::int32_t event) {
     switch (event) {
-    case 1: {
+    case menu_window_event::close: {
         // Shrink to nothing and slide back to the stored position over 20 frames.
         animation->interpolate_scale_range(
             20, 4, {animation->scale_x_value(), animation->scale_y_value()}, {0.0f, 0.0f});
@@ -61,7 +62,7 @@ std::int32_t EffectMenuWindowInf::configure(const EffectParameters& parameters, 
     color = parameters.color;
     frame_timer = 0;
     animation->set_layer(0x23);
-    animation->set_scale_mode(2);
+    animation->set_scale_mode(anm_scale_mode::half_window);
     return 0;
 }
 

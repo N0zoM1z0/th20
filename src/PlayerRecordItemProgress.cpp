@@ -1,3 +1,5 @@
+#include "EclProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "PlayerRecord.hpp"
 #include "HudGauge.hpp"
 #include "CardFinish.hpp"
@@ -15,7 +17,7 @@ void PlayerRecord::add_bombs(std::int32_t amount) {
     if (bombs>clamped_max_bombs())
         bombs=clamped_max_bombs();
     else
-        process_sound.request_effect(0x2e,0);
+        process_sound.request_effect(sound_effect::card_get,0);
     if (current_front!=nullptr)
         current_front->update_bomb_icons(
             clamped_bombs(),clamped_bomb_pieces(),clamped_max_bombs());
@@ -57,7 +59,7 @@ void PlayerRecord::add_life_pieces(std::int32_t amount) {
     }
     life_pieces+=amount;
     std::int32_t threshold;
-    if (session.mode()==4)
+    if (session.mode()==difficulty::extra)
         threshold=extra_life_piece_thresholds[extend_count];
     else
         threshold=life_piece_thresholds[extend_count];
@@ -77,7 +79,7 @@ void PlayerRecord::add_life_pieces(std::int32_t amount) {
 
 void PlayerRecord::award_extend() {
     if (add_lives(1)!=0) {
-        process_sound.request_effect(0x11,0);
+        process_sound.request_effect(sound_effect::extend,0);
         if (current_front!=nullptr)
             current_front->report_spell_result(4,0);
     }

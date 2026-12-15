@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "EffectStoneGaugeLine.hpp"
 #include "Animation.hpp"
 #include "SprtCtrlInf.hpp"
@@ -96,7 +97,7 @@ std::int32_t EffectStoneGaugeLineInf::configure(const EffectParameters& paramete
     animation->set_layer(5);
     animation->fade_alpha(30,0,255,0);
     animation->set_layer(34);
-    animation->set_scale_mode(2);
+    animation->set_scale_mode(anm_scale_mode::half_window);
     animation->set_blend_mode(1);
     amplitude = progress_random.unit() * 16.0f + 8.0f;
     angle = progress_random.radians();

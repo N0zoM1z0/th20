@@ -1,5 +1,6 @@
 // Anchored, rotated triangle (D3DPT_TRIANGLESTRIP). The anchor cases
 // place the vertices using 3.0f/2.0f height ratios.
+#include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "SpriteVertices.hpp"
 #include "Graphics.hpp"
@@ -28,17 +29,17 @@ std::int32_t SprtCtrlInf::draw_triangle(
     float anchors_x[3]{};
     float anchors_y[3]{};
     switch (horizontal_anchor) {
-    case 1:
+    case anm_horizontal_anchor::left:
         anchors_x[2]=0.0f; anchors_x[0]=0.0f;
         anchors_x[1]=width;
         break;
-    case 0: {
+    case anm_horizontal_anchor::center: {
         const float left_offset=-width/3.0f;
         anchors_x[2]=left_offset; anchors_x[0]=left_offset;
         anchors_x[1]=(width*2.0f)/3.0f;
         break;
     }
-    case 2: {
+    case anm_horizontal_anchor::right: {
         const float left_offset=-width;
         anchors_x[2]=left_offset; anchors_x[0]=left_offset;
         anchors_x[1]=0.0f;
@@ -47,17 +48,17 @@ std::int32_t SprtCtrlInf::draw_triangle(
     default:break;
     }
     switch (vertical_anchor) {
-    case 1:
+    case anm_vertical_anchor::top:
         anchors_y[0]=0.0f;
         anchors_y[1]=height/2.0f;
         anchors_y[2]=height;
         break;
-    case 0:
+    case anm_vertical_anchor::center:
         anchors_y[0]=-height*0.5f;
         anchors_y[1]=0.0f;
         anchors_y[2]=height*0.5f;
         break;
-    case 2:
+    case anm_vertical_anchor::bottom:
         anchors_y[0]=-height;
         anchors_y[1]=-height/2.0f;
         anchors_y[2]=0.0f;
@@ -84,7 +85,7 @@ std::int32_t SprtCtrlInf::draw_triangle(
     vertices[1].color=second_color;
     graphics_disable_depth_writes(&process_graphics);
     this->vertex_stream_cache=1;
-    this->select_render_color_mode(2);
+    this->select_render_color_mode(anm_texture_combine_mode::diffuse_only);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,1,
         this->colored_current,sizeof(SpriteColoredVertex));

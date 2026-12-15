@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "Graphics.hpp"
 #include "WindowState.hpp"
 #include "DiagnosticLog.hpp"
@@ -75,7 +76,7 @@ std::int32_t display_resolutions[16][2] = {
 std::int32_t configure_graphics_device(std::int32_t reset) {
     std::int32_t retried = 0;
     D3DPRESENT_PARAMETERS presentation = process_graphics.presentation;
-    if (process_graphics.configuration.presentation_mode == 3) {
+    if (process_graphics.configuration.presentation_mode == frame_pacing::immediate) {
         window_state.flags.bits.unlimited = 0;
         presentation.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
     } else {
@@ -84,7 +85,7 @@ std::int32_t configure_graphics_device(std::int32_t reset) {
 retry_resolutions:
     std::uint32_t index;
     for (index = 0; index < 16; ++index) {
-        if (index == 0 && (window_state.display_mode() == 8 || window_state.display_mode() == 9)) {
+        if (index == 0 && (window_state.display_mode() == display_mode::desktop_snapped || window_state.display_mode() == display_mode::desktop_stretched)) {
             presentation.BackBufferWidth = window_state.viewport_width;
             presentation.BackBufferHeight = window_state.viewport_height;
             goto attempt_resolution;
@@ -163,10 +164,10 @@ std::int32_t WindowState::initialize_graphics_device() {
     if (!process_graphics.windowed()) {
         if (process_graphics.texture_format_mode() == 1) {
             presentation.BackBufferFormat = D3DFMT_R5G6B5;
-            process_graphics.configuration.alternate_pixel_format = 1;
-        } else if (process_graphics.configuration.alternate_pixel_format == 0xff) {
+            process_graphics.configuration.alternate_pixel_format = back_buffer_format::r5g6b5;
+        } else if (process_graphics.configuration.alternate_pixel_format == back_buffer_format::unset) {
             presentation.BackBufferFormat = D3DFMT_A8R8G8B8;
-            process_graphics.configuration.alternate_pixel_format = 0;
+            process_graphics.configuration.alternate_pixel_format = back_buffer_format::a8r8g8b8;
             report_log_message(&diagnostic_log, "\x8f\x89\x89\xf1\x8bN\x93\xae\x81\x41\x89\xe6\x96\xca\x82\xf0 32Bits \x82\xc5\x8f\x89\x8a\xfa\x89\xbb\x82\xb5\x82\xdc\x82\xb5\x82\xbd\x0d\x0a");
         } else {
             if (!process_graphics.configuration.alternate_pixel_format)
@@ -177,7 +178,7 @@ std::int32_t WindowState::initialize_graphics_device() {
         if (!process_graphics.disable_vsync) {
             if (window_state.flags.bits.unlimited)
                 presentation.PresentationInterval = D3DPRESENT_INTERVAL_ONE;
-            else if (process_graphics.configuration.presentation_mode == 3)
+            else if (process_graphics.configuration.presentation_mode == frame_pacing::immediate)
                 presentation.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
             else
                 presentation.PresentationInterval = D3DPRESENT_INTERVAL_ONE;
@@ -192,7 +193,7 @@ std::int32_t WindowState::initialize_graphics_device() {
         if (mode.Format == D3DFMT_X8R8G8B8)
             presentation.BackBufferFormat = D3DFMT_A8R8G8B8;
         presentation.SwapEffect = D3DSWAPEFFECT_DISCARD;
-        if (process_graphics.configuration.presentation_mode == 3 || mode.RefreshRate != 60) {
+        if (process_graphics.configuration.presentation_mode == frame_pacing::immediate || mode.RefreshRate != 60) {
             presentation.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
             window_state.flags.bits.unlimited = 0;
         } else if (window_state.flags.bits.unlimited) {

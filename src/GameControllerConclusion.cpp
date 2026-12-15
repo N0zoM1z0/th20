@@ -1,3 +1,5 @@
+#include "EclProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "TrophyInf.hpp"
 #include "GameController.hpp"
 #include "HudGauge.hpp"
@@ -23,39 +25,39 @@ void ProgressSpell::record_practice_score(std::uint64_t tens) {
 }
 
 std::int32_t GameInf::conclude_dialogue() {
-    if (current_game_controller->restart() &&
-        (session.clamped_stage() == 7 || !current_replay_record->stage(session.clamped_stage() + 1))) {
+    if (current_game_controller->replay_mode_value() &&
+        (session.clamped_stage() == stage_number::extra || !current_replay_record->stage(session.clamped_stage() + 1))) {
         current_pause->open_replay_result();
         return 0;
     }
     { player(0)->suspend_option_animations(); }
     if (session.is_practice()) {
-        if (current_game_controller->restart()) {
+        if (current_game_controller->replay_mode_value()) {
             current_pause->open_replay_result();
         } else {
             if (session.is_spell_practice()) {
                 progress_save_manager->primary_profile()->spells[session.clamped_practice_spell()]
                     .record_practice_score(session.current_score() / 10);
             }
-            if (!current_game_controller->restart() && !session.is_spell_practice()) {
+            if (!current_game_controller->replay_mode_value() && !session.is_spell_practice()) {
                 progress_save_manager->primary_profile()->practice[session.mode()][session.clamped_stage() - 1].cleared = 1;
             }
             current_pause->open_practice_result();
         }
-    } else if (session.clamped_stage() == 6) {
+    } else if (session.clamped_stage() == stage_number::last_main) {
         request_stage_finish();
         current_front->mark_stage_finished();
         session.commit_elapsed_play_time();
         if (!session.clamped_continue_count()) show_ending_trophy(session.mode() + 0x22);
         if (!player_table().clamped_miss_count()) {
             show_ending_trophy(0x26);
-            if (session.mode() == 3) show_ending_trophy(0x27);
+            if (session.mode() == difficulty::lunatic) show_ending_trophy(0x27);
         }
         if (progress_save_manager->continue_statistic(player_record(0)->main_stone_value()) < 9) {
             progress_save_manager->mark_continue_flag(player_record(0)->main_stone_value() + 1);
             progress_save_manager->increment_continue_statistic(player_record(0)->main_stone_value());
         }
-        if (!current_game_controller->restart()) {
+        if (!current_game_controller->replay_mode_value()) {
             if (progress_save_manager->primary_profile()->statistics.first[session.mode()] < 99999) {
                 ++progress_save_manager->primary_profile()->statistics.first[session.mode()];
             }
@@ -73,11 +75,11 @@ std::int32_t GameInf::conclude_dialogue() {
                 }
             }
         }
-    } else if (session.clamped_stage() == 7) {
+    } else if (session.clamped_stage() == stage_number::extra) {
         current_front->mark_stage_finished();
         if (achievement_stage_mode >= 0) {
-            process_graphics.request_scene(4);
-            achievement_stage_mode = -1;
+            process_graphics.request_scene(scene::title);
+            achievement_stage_mode = achievement_challenge::none;
             return 0;
         }
         {
@@ -87,7 +89,7 @@ std::int32_t GameInf::conclude_dialogue() {
                 progress_save_manager->increment_continue_statistic(player_record(0)->main_stone_value());
             }
             // Clamp the miss count even for a replay, before deciding whether to record the clear.
-            if (player_table().clamped_miss_count(), !current_game_controller->restart()) {
+            if (player_table().clamped_miss_count(), !current_game_controller->replay_mode_value()) {
                 if (progress_save_manager->primary_profile()->statistics.first[session.mode()] < 99999) {
                     ++progress_save_manager->primary_profile()->statistics.first[session.mode()];
                 }
@@ -102,10 +104,10 @@ std::int32_t GameInf::conclude_dialogue() {
             request_stage_finish();
         }
     } else {
-        if (!current_game_controller->restart() && !current_game_controller->restart()) {
+        if (!current_game_controller->replay_mode_value() && !current_game_controller->replay_mode_value()) {
             progress_save_manager->primary_profile()->practice[session.mode()][session.clamped_stage() - 1].cleared = 1;
         }
-        process_graphics.set_next_scene(12);
+        process_graphics.set_next_scene(scene::next_stage);
         player_table().advance_stage();
         session.set_advancing_stage(1);
     }

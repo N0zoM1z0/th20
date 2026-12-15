@@ -1,3 +1,5 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "KeyConfigTaskInf.hpp"
 #include "InputInf.hpp"
 #include "Graphics.hpp"
@@ -26,60 +28,60 @@ std::uint8_t keyconfig_virtual_keys[72] = {
 
 std::int32_t KeyConfigTaskInf::update_devices() {
     switch (substate) {
-    case 0:
+    case key_config_device_state::opening:
         cursor.set_count(3);
         cursor = selected_view;
         routing[0] = process_input_inf->routing_for_view(0);
         routing[1] = process_input_inf->routing_for_view(1);
         transition_timer = 0;
-        change_substate(1);
+        change_substate(key_config_device_state::fading_in);
         [[fallthrough]];
-    case 1:
+    case key_config_device_state::fading_in:
         if (timer.greater_than(6)) {
-            change_substate(2);
+            change_substate(key_config_device_state::selecting);
             if (refresh_devices) {
                 process_input_inf->initialize_devices();
                 refresh_devices = 0;
             }
         }
         break;
-    case 2:
+    case key_config_device_state::selecting:
         cursor.snapshot();
         if (KEYCONFIG_FIXED_REPEAT(2,0x10))
             cursor.prev(0);
         if (KEYCONFIG_FIXED_REPEAT(2,0x20))
             cursor.next(0);
         if (cursor.changed()) {
-            process_sound.request_effect(10,0);
+            process_sound.request_effect(sound_effect::menu_cursor_move,0);
             shake_timer = 8;
         }
         switch (cursor.current_value()) {
-        case 0:
+        case key_config_device_entry::controller:
             if (KEYCONFIG_FIXED_PRESS(2,0x40)) {
                 --routing[cursor.current_value()];
                 if (routing[cursor.current_value()] < 0)
                     routing[cursor.current_value()] = process_input_inf->device_count() - 1;
-                process_sound.request_effect(10,0);
+                process_sound.request_effect(sound_effect::menu_cursor_move,0);
                 shake_timer = 8;
             }
             if (KEYCONFIG_FIXED_PRESS(2,0x80)) {
                 ++routing[cursor.current_value()];
                 if (routing[cursor.current_value()] >= process_input_inf->device_count())
                     routing[cursor.current_value()] = 0;
-                process_sound.request_effect(10,0);
+                process_sound.request_effect(sound_effect::menu_cursor_move,0);
                 shake_timer = 8;
             }
             process_input_inf->set_routing(0,routing[0]);
             if (KEYCONFIG_FIXED_PRESS(2,0x8010f)) {
-                change_substate(3);
+                change_substate(key_config_device_state::entering_bindings);
                 transition_timer = 0;
-                process_sound.request_effect(7,0);
+                process_sound.request_effect(sound_effect::menu_confirm,0);
                 goto enter_bindings;
             }
             break;
-        case 1:
+        case key_config_device_entry::reset_all:
             if (KEYCONFIG_FIXED_PRESS(2,0x8010f)) {
-                process_sound.request_effect(7,0);
+                process_sound.request_effect(sound_effect::menu_confirm,0);
                 process_input_inf->reset_bindings(0);
                 process_input_inf->reset_bindings(1);
                 process_graphics.configuration.bindings[0] = default_input_bindings;
@@ -87,29 +89,29 @@ std::int32_t KeyConfigTaskInf::update_devices() {
                 process_input_inf->initialize_devices();
             }
             break;
-        case 2:
+        case key_config_device_entry::quit:
             if (KEYCONFIG_FIXED_PRESS(2,0x8010f)) {
-                change_substate(4);
-                process_sound.request_effect(7,0);
+                change_substate(key_config_device_state::leaving);
+                process_sound.request_effect(sound_effect::menu_confirm,0);
                 goto finish;
             }
             break;
         }
         break;
-    case 3:
+    case key_config_device_state::entering_bindings:
     enter_bindings:
         transition_timer++;
         if (timer.at_least(10)) {
             selected_view = cursor.current_value();
             cursor.save();
-            change_mode(2);
+            change_mode(key_config_mode::bindings);
         }
         break;
-    case 4:
+    case key_config_device_state::leaving:
     finish:
         process_graphics.configuration.saved_view_devices.values[0] = process_input_inf->routing_for_view(0);
         process_graphics.configuration.saved_view_devices.values[1] = process_input_inf->routing_for_view(1);
-        change_mode(3);
+        change_mode(key_config_mode::closing);
         break;
     }
     return 1;
@@ -133,24 +135,24 @@ std::int32_t KeyConfigTaskInf::update_bindings() {
         defaults = &default_input_bindings.keyboard;
     }
     switch (substate) {
-    case 0:
+    case key_config_binding_state::opening:
         if (process_input_inf->selected_device(selected_view)->is_keyboard())
             cursor.set_count(9);
         else
             cursor.set_count(6);
         cursor = 0;
         transition_timer = 0;
-        change_substate(1);
+        change_substate(key_config_binding_state::fading_in);
         copy_binding_to_edit(pad,&process_input_inf->bindings_for_view(selected_view)->pad);
         copy_binding_to_edit(alternate_pad,&process_input_inf->bindings_for_view(selected_view)->alternate_pad);
         copy_binding_to_edit(keyboard,&process_input_inf->bindings_for_view(selected_view)->keyboard);
-        change_substate(1);
+        change_substate(key_config_binding_state::fading_in);
         [[fallthrough]];
-    case 1:
+    case key_config_binding_state::fading_in:
         if (timer.greater_than(6))
-            change_substate(2);
+            change_substate(key_config_binding_state::binding);
         break;
-    case 2: {
+    case key_config_binding_state::binding: {
         cursor.snapshot();
         std::uint8_t* raw = process_input_inf->selected_device(selected_view)->raw_buttons();
         int pressed = 0;
@@ -160,7 +162,7 @@ std::int32_t KeyConfigTaskInf::update_bindings() {
             if (KEYCONFIG_FIXED_REPEAT(3,0x20))
                 cursor.next(0);
             if (cursor.changed()) {
-                process_sound.request_effect(10,0);
+                process_sound.request_effect(sound_effect::menu_cursor_move,0);
                 shake_timer = 8;
             }
             for (int i = 0; i < 72; ++i) {
@@ -168,7 +170,7 @@ std::int32_t KeyConfigTaskInf::update_bindings() {
                     pressed = 1;
             }
             switch (cursor.current_value()) {
-            case 8:
+            case keyboard_binding_entry::quit:
                 if (KEYCONFIG_FIXED_REPEAT(3,0x80001))
                     pressed = 1;
                 if (timer.at_least(15)) {
@@ -182,7 +184,7 @@ std::int32_t KeyConfigTaskInf::update_bindings() {
                             assign_binding(cursor.current_value(),keyconfig_virtual_keys[i]);
                             timer = 0;
                             cursor.next(0);
-                            process_sound.request_effect(7,0);
+                            process_sound.request_effect(sound_effect::menu_confirm,0);
                             shake_timer = 8;
                             break;
                         }
@@ -196,7 +198,7 @@ std::int32_t KeyConfigTaskInf::update_bindings() {
             if (KEYCONFIG_SELECTED_REPEAT(0x20))
                 cursor.next(0);
             if (cursor.changed()) {
-                process_sound.request_effect(10,0);
+                process_sound.request_effect(sound_effect::menu_cursor_move,0);
                 shake_timer = 8;
             }
             for (int i = 0; i < 31; ++i) {
@@ -212,38 +214,38 @@ std::int32_t KeyConfigTaskInf::update_bindings() {
                     }
                 }
                 break;
-            case 4:
+            case pad_binding_entry::restore_defaults:
                 if (pressed && timer.at_least(20)) {
                     copy_binding_to_edit(edited,defaults);
-                    process_sound.request_effect(7,0);
+                    process_sound.request_effect(sound_effect::menu_confirm,0);
                     timer = 0;
                 }
                 break;
-            case 5:
+            case pad_binding_entry::quit:
             commit_bindings:
                 if (pressed) {
                     copy_edit_to_binding(edited,stored);
                     process_graphics.configuration.bindings[selected_view].pad = process_input_inf->bindings_for_view(selected_view)->pad;
                     process_graphics.configuration.bindings[selected_view].alternate_pad = process_input_inf->bindings_for_view(selected_view)->alternate_pad;
                     process_graphics.configuration.bindings[selected_view].keyboard = process_input_inf->bindings_for_view(selected_view)->keyboard;
-                    process_sound.request_effect(9,0);
-                    change_substate(3);
+                    process_sound.request_effect(sound_effect::menu_cancel,0);
+                    change_substate(key_config_binding_state::returning);
                 }
                 break;
             }
         }
         break;
     }
-    case 3:
+    case key_config_binding_state::returning:
         transition_timer++;
         if (timer.at_least(10)) {
             cursor.restore();
-            change_mode(1);
+            change_mode(key_config_mode::device_select);
         }
         break;
-    case 4:
+    case key_config_binding_state::returning_immediately:
         cursor.restore();
-        change_mode(1);
+        change_mode(key_config_mode::device_select);
         break;
     }
     return 1;

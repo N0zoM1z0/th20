@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "FPSInf.hpp"
 #include "ReplayRecords.hpp"
 // Scene transitions of the Graphics owner (mother.cpp).
@@ -73,140 +74,140 @@ std::int32_t Graphics::update_scene() {
         ecl_diagnostic_hint("scene %d -> %d\r\n", current_scene, next_scene);
         clear_color = 0xFF000000;
         switch (next_scene) {
-        case 0: {
-            next_scene = 1;
+        case scene::boot: {
+            next_scene = scene::loading;
             TaskInf* scene = create_title_scene();
             startup_scene = scene;
             if (scene == nullptr) {
-                next_scene = 3;
+                next_scene = scene::quit;
                 goto release_and_quit;
             }
             break;
         }
-        case 4:
+        case scene::title:
             switch (current_scene) {
-            case 1:
-            case 2:
+            case scene::loading:
+            case scene::redirected_request:
                 create_title();
                 break;
-            case 7:
+            case scene::game:
                 destroy_game_controller(current_game_controller);
                 create_title();
                 break;
-            case 15:
+            case scene::ending:
                 release_scene_task(current_ending);
                 create_title();
                 break;
             }
             break;
-        case 16:
+        case scene::title_score_entry:
             switch (current_scene) {
-            case 7:
+            case scene::game:
                 destroy_game_controller(current_game_controller);
-                next_scene = 4;
+                next_scene = scene::title;
                 title_return_menu = 3;
                 create_title();
                 break;
-            case 15:
+            case scene::ending:
                 release_scene_task(current_ending);
-            case 2:
-                next_scene = 4;
+            case scene::redirected_request:
+                next_scene = scene::title;
                 title_return_menu = 3;
                 create_title();
                 break;
             }
             break;
-        case 7:
+        case scene::game:
             switch (current_scene) {
-            case 4:
+            case scene::title:
                 release_scene_task(current_title);
             }
             new_game = 1;
-            create_game_controller(0);
+            create_game_controller(replay_mode::recording);
             break;
-        case 13:
+        case scene::replay:
             switch (current_scene) {
-            case 4:
+            case scene::title:
                 release_scene_task(current_title);
             }
-            next_scene = 7;
+            next_scene = scene::game;
             new_game = 1;
-            create_game_controller(1);
+            create_game_controller(replay_mode::playback);
             break;
-        case 12: {
-            std::int32_t restart_mode = current_game_controller->restart();
+        case scene::next_stage: {
+            std::int32_t replay_mode = current_game_controller->replay_mode_value();
             new_game = 0;
             switch (current_scene) {
-            case 7:
+            case scene::game:
                 destroy_game_controller(current_game_controller);
             }
-            next_scene = 7;
-            create_game_controller(restart_mode);
+            next_scene = scene::game;
+            create_game_controller(replay_mode);
             break;
         }
-        case 10:
+        case scene::retry_stage:
             destroy_game_controller(current_game_controller);
-            next_scene = 7;
+            next_scene = scene::game;
             new_game = 1;
             unread_new_game_mode = 0;
             player_table().restore_stage();
-            create_game_controller(0);
+            create_game_controller(replay_mode::recording);
             break;
-        case 24:
+        case scene::retry_from_start:
             if (player_table().clamped_stage() !=
                 player_table().clamped_start_stage()) {
-                next_scene = 7;
+                next_scene = scene::game;
             }
             destroy_game_controller(current_game_controller);
             if (player_table().clamped_stage() ==
                 player_table().clamped_start_stage()) {
-                next_scene = 7;
+                next_scene = scene::game;
             }
             new_game = 1;
             unread_new_game_mode = 0;
             player_table().restore_stage();
-            create_game_controller(0);
+            create_game_controller(replay_mode::recording);
             break;
-        case 22:
+        case scene::reload_stage:
             destroy_game_controller(current_game_controller);
-            next_scene = 7;
+            next_scene = scene::game;
             player_table().restore_stage();
-            create_game_controller(0);
+            create_game_controller(replay_mode::recording);
             break;
-        case 11:
+        case scene::restart_replay:
             destroy_game_controller(current_game_controller);
             new_game = 1;
             unread_new_game_mode = 0;
-            next_scene = 7;
+            next_scene = scene::game;
             player_table().restore_stage();
-            create_game_controller(1);
+            create_game_controller(replay_mode::playback);
             break;
-        case 19:
+        case scene::retry_stage_alternate:
             destroy_game_controller(current_game_controller);
             new_game = 1;
             unread_new_game_mode = 1;
-            next_scene = 7;
+            next_scene = scene::game;
             player_table().restore_stage();
-            create_game_controller(0);
+            create_game_controller(replay_mode::recording);
             break;
-        case 14:
+        case scene::continue_game:
             destroy_game_controller(current_game_controller);
             new_game = 1;
-            next_scene = 7;
-            create_game_controller(0);
+            next_scene = scene::game;
+            create_game_controller(replay_mode::recording);
             break;
-        case 15:
+        case scene::ending:
             switch (current_scene) {
-            case 7:
+            case scene::game:
                 destroy_game_controller(current_game_controller);
             }
             create_ending();
             break;
-        case 3:
+        case scene::quit:
         release_and_quit:
             release_scenes();
             return 4;
-        case 17:
+        case scene::restart_application:
             release_scenes();
             return 5;
         }
@@ -225,7 +226,7 @@ bool Worker::joinable() const {
 std::int32_t __cdecl graphics_update(void* graphics) {
     if (static_cast<Graphics*>(graphics)->flags.shutdown_request == 1 &&
         !static_cast<Graphics*>(graphics)->worker_0.joinable()) {
-        process_graphics.set_next_scene(3);
+        process_graphics.set_next_scene(scene::quit);
     }
     process_sound.poll();
     process_sound.update_streams();

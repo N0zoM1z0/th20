@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "Graphics.hpp"
 #include "WindowState.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -35,9 +36,9 @@ std::int32_t Graphics::load_configuration(const char* filename) {
         if (process_graphics.configuration.alternate_pixel_format >= 2 ||
             process_graphics.configuration.music_mode >= 3 ||
             process_graphics.configuration.sound_effects_enabled >= 2 ||
-            process_graphics.configuration.saved_display_mode >= 10 ||
+            process_graphics.configuration.saved_display_mode >= display_mode::count ||
             process_graphics.configuration.frame_skip >= 3 ||
-            process_graphics.configuration.unused_three_way_option >= 3 ||
+            process_graphics.configuration.reserved_option >= 3 ||
             process_graphics.configuration.version != 0x200002 ||
             file_size != sizeof(Configuration))
             goto defaults;

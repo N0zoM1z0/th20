@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
 #include "GameRandom.hpp"
@@ -9,13 +10,13 @@ std::int32_t* SprtInf::integer_argument(std::int32_t* value, std::uint16_t mask,
     if (!(mask & (1u << index))) return value;
     switch(value[0]) {
     default: break;
-    case 10000:return &base.variables.int_var0;
-    case 10001:return &base.variables.int_var1;
-    case 10002:return &base.variables.int_var2;
-    case 10003:return &base.variables.int_var3;
-    case 10008:return &base.variables.int_var4;
-    case 10009:return &base.variables.int_var5;
-    case 10029:return &base.variables.random_int_bound;
+    case anm_variable::int_var0:return &base.variables.int_var0;
+    case anm_variable::int_var1:return &base.variables.int_var1;
+    case anm_variable::int_var2:return &base.variables.int_var2;
+    case anm_variable::int_var3:return &base.variables.int_var3;
+    case anm_variable::int_var4:return &base.variables.int_var4;
+    case anm_variable::int_var5:return &base.variables.int_var5;
+    case anm_variable::random_int_bound:return &base.variables.random_int_bound;
     }
     return value;
 }
@@ -23,86 +24,86 @@ float* SprtInf::float_argument(float* value, std::uint16_t mask, std::int32_t in
     if (!(mask & (1u << index))) return value;
     switch(static_cast<std::int32_t>(value[0])) {
     default:break;
-    case 10004:return &base.variables.float_var0;
-    case 10005:return &base.variables.float_var1;
-    case 10006:return &base.variables.float_var2;
-    case 10007:return &base.variables.float_var3;
-    case 10013:return &base.position.x;
-    case 10014:return &base.position.y;
-    case 10015:return &base.position.z;
-    case 10023:return &base.rotation.x;
-    case 10024:return &base.rotation.y;
-    case 10025:return &base.rotation.z;
-    case 10033:return &base.variables.float_var4;
-    case 10034:return &base.variables.float_var5;
-    case 10035:return &base.variables.float_var6;
-    case 10027:return &base.variables.random_float_scale;
-    case 10028:return &base.variables.random_angle_scale;
+    case anm_variable::float_var0:return &base.variables.float_var0;
+    case anm_variable::float_var1:return &base.variables.float_var1;
+    case anm_variable::float_var2:return &base.variables.float_var2;
+    case anm_variable::float_var3:return &base.variables.float_var3;
+    case anm_variable::position_x:return &base.position.x;
+    case anm_variable::position_y:return &base.position.y;
+    case anm_variable::position_z:return &base.position.z;
+    case anm_variable::rotation_x:return &base.rotation.x;
+    case anm_variable::rotation_y:return &base.rotation.y;
+    case anm_variable::rotation_z:return &base.rotation.z;
+    case anm_variable::float_var4:return &base.variables.float_var4;
+    case anm_variable::float_var5:return &base.variables.float_var5;
+    case anm_variable::float_var6:return &base.variables.float_var6;
+    case anm_variable::random_float_scale:return &base.variables.random_float_scale;
+    case anm_variable::random_angle_scale:return &base.variables.random_angle_scale;
     }
     return value;
 }
 std::int32_t SprtInf::integer_value(std::int32_t value) {
     switch(value) {
     default:break;
-    case 10000:return base.variables.int_var0;
-    case 10001:return base.variables.int_var1;
-    case 10002:return base.variables.int_var2;
-    case 10003:return base.variables.int_var3;
-    case 10004:return static_cast<std::int32_t>(base.variables.float_var0);
-    case 10005:return static_cast<std::int32_t>(base.variables.float_var1);
-    case 10006:return static_cast<std::int32_t>(base.variables.float_var2);
-    case 10007:return static_cast<std::int32_t>(base.variables.float_var3);
-    case 10033:return static_cast<std::int32_t>(base.variables.float_var4);
-    case 10034:return static_cast<std::int32_t>(base.variables.float_var5);
-    case 10035:return static_cast<std::int32_t>(base.variables.float_var6);
-    case 10008:return base.variables.int_var4;
-    case 10009:return base.variables.int_var5;
-    case 10027:return static_cast<std::int32_t>(base.variables.random_float_scale);
-    case 10028:return static_cast<std::int32_t>(base.variables.random_angle_scale);
-    case 10029:return base.variables.random_int_bound;
-    case 10022:return progress_random.bounded(base.variables.random_int_bound);
+    case anm_variable::int_var0:return base.variables.int_var0;
+    case anm_variable::int_var1:return base.variables.int_var1;
+    case anm_variable::int_var2:return base.variables.int_var2;
+    case anm_variable::int_var3:return base.variables.int_var3;
+    case anm_variable::float_var0:return static_cast<std::int32_t>(base.variables.float_var0);
+    case anm_variable::float_var1:return static_cast<std::int32_t>(base.variables.float_var1);
+    case anm_variable::float_var2:return static_cast<std::int32_t>(base.variables.float_var2);
+    case anm_variable::float_var3:return static_cast<std::int32_t>(base.variables.float_var3);
+    case anm_variable::float_var4:return static_cast<std::int32_t>(base.variables.float_var4);
+    case anm_variable::float_var5:return static_cast<std::int32_t>(base.variables.float_var5);
+    case anm_variable::float_var6:return static_cast<std::int32_t>(base.variables.float_var6);
+    case anm_variable::int_var4:return base.variables.int_var4;
+    case anm_variable::int_var5:return base.variables.int_var5;
+    case anm_variable::random_float_scale:return static_cast<std::int32_t>(base.variables.random_float_scale);
+    case anm_variable::random_angle_scale:return static_cast<std::int32_t>(base.variables.random_angle_scale);
+    case anm_variable::random_int_bound:return base.variables.random_int_bound;
+    case anm_variable::random_int:return progress_random.bounded(base.variables.random_int_bound);
     }
     return value;
 }
 float SprtInf::float_value(float value) {
     switch(static_cast<std::int32_t>(value)) {
     default:break;
-    case 10000:return static_cast<float>(base.variables.int_var0);
-    case 10001:return static_cast<float>(base.variables.int_var1);
-    case 10002:return static_cast<float>(base.variables.int_var2);
-    case 10003:return static_cast<float>(base.variables.int_var3);
-    case 10004:return base.variables.float_var0;
-    case 10005:return base.variables.float_var1;
-    case 10006:return base.variables.float_var2;
-    case 10007:return base.variables.float_var3;
-    case 10033:return base.variables.float_var4;
-    case 10034:return base.variables.float_var5;
-    case 10035:return base.variables.float_var6;
-    case 10008:return static_cast<float>(base.variables.int_var4);
-    case 10009:return static_cast<float>(base.variables.int_var5);
-    case 10011:return progress_random.range(base.variables.random_float_scale);
-    case 10012:return progress_random.signed_range(base.variables.random_float_scale);
-    case 10010:return progress_random.signed_range(base.variables.random_angle_scale);
-    case 10013:return base.position.x;
-    case 10014:return base.position.y;
-    case 10015:return base.position.z;
-    case 10023:return base.rotation.x;
-    case 10024:return base.rotation.y;
-    case 10025:return base.rotation.z;
-    case 10026:return rotation_sum().z;
-    case 10016:return process_graphics.viewports[3].position.x+process_graphics.viewports[3].position_offset.x;
-    case 10017:return process_graphics.viewports[3].position.y+process_graphics.viewports[3].position_offset.y;
-    case 10018:return process_graphics.viewports[3].position.z+process_graphics.viewports[3].position_offset.z;
-    case 10019:return process_graphics.viewports[3].view_direction.x;
-    case 10020:return process_graphics.viewports[3].view_direction.y;
-    case 10021:return process_graphics.viewports[3].view_direction.z;
-    case 10027:return base.variables.random_float_scale;
-    case 10028:return base.variables.random_angle_scale;
-    case 10029:return static_cast<float>(base.variables.random_int_bound);
-    case 10022:return static_cast<float>(progress_random.next());
-    case 10031:return progress_random.range(base.variables.random_float_scale);
-    case 10032:return progress_random.signed_range(base.variables.random_float_scale);
-    case 10030:return progress_random.signed_range(base.variables.random_angle_scale);
+    case anm_variable::int_var0:return static_cast<float>(base.variables.int_var0);
+    case anm_variable::int_var1:return static_cast<float>(base.variables.int_var1);
+    case anm_variable::int_var2:return static_cast<float>(base.variables.int_var2);
+    case anm_variable::int_var3:return static_cast<float>(base.variables.int_var3);
+    case anm_variable::float_var0:return base.variables.float_var0;
+    case anm_variable::float_var1:return base.variables.float_var1;
+    case anm_variable::float_var2:return base.variables.float_var2;
+    case anm_variable::float_var3:return base.variables.float_var3;
+    case anm_variable::float_var4:return base.variables.float_var4;
+    case anm_variable::float_var5:return base.variables.float_var5;
+    case anm_variable::float_var6:return base.variables.float_var6;
+    case anm_variable::int_var4:return static_cast<float>(base.variables.int_var4);
+    case anm_variable::int_var5:return static_cast<float>(base.variables.int_var5);
+    case anm_variable::random_float:return progress_random.range(base.variables.random_float_scale);
+    case anm_variable::random_float_signed:return progress_random.signed_range(base.variables.random_float_scale);
+    case anm_variable::random_angle:return progress_random.signed_range(base.variables.random_angle_scale);
+    case anm_variable::position_x:return base.position.x;
+    case anm_variable::position_y:return base.position.y;
+    case anm_variable::position_z:return base.position.z;
+    case anm_variable::rotation_x:return base.rotation.x;
+    case anm_variable::rotation_y:return base.rotation.y;
+    case anm_variable::rotation_z:return base.rotation.z;
+    case anm_variable::total_rotation_z:return rotation_sum().z;
+    case anm_variable::camera_x:return process_graphics.viewports[3].position.x+process_graphics.viewports[3].position_offset.x;
+    case anm_variable::camera_y:return process_graphics.viewports[3].position.y+process_graphics.viewports[3].position_offset.y;
+    case anm_variable::camera_z:return process_graphics.viewports[3].position.z+process_graphics.viewports[3].position_offset.z;
+    case anm_variable::camera_direction_x:return process_graphics.viewports[3].view_direction.x;
+    case anm_variable::camera_direction_y:return process_graphics.viewports[3].view_direction.y;
+    case anm_variable::camera_direction_z:return process_graphics.viewports[3].view_direction.z;
+    case anm_variable::random_float_scale:return base.variables.random_float_scale;
+    case anm_variable::random_angle_scale:return base.variables.random_angle_scale;
+    case anm_variable::random_int_bound:return static_cast<float>(base.variables.random_int_bound);
+    case anm_variable::random_int:return static_cast<float>(progress_random.next());
+    case anm_variable::random_float_alt:return progress_random.range(base.variables.random_float_scale);
+    case anm_variable::random_float_signed_alt:return progress_random.signed_range(base.variables.random_float_scale);
+    case anm_variable::random_angle_alt:return progress_random.signed_range(base.variables.random_angle_scale);
     }
     return value;
 }

@@ -1,4 +1,5 @@
 // Player state reset.
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "ShotData.hpp"
@@ -11,15 +12,15 @@ T* PlayerValues<T,Count>::begin() {return values;}
 using namespace th20;
 
 void PlayerInf::reset_initial_state() {
-    state = 1;
+    state = player_state::normal;
     state_timer = 0;
     age = 0;
     entity_flags.bits &= ~1u;
     entity_flags.bits &= ~8u;
     focus_effect.retire();
     focus_effect = 0u;
-    unread_handle.retire();
-    unread_handle = 0u;
+    never_spawned_handle.retire();
+    never_spawned_handle = 0u;
     shots.reset_all();
     clear_option_animations();
     rebuild_option_animations(-1);
@@ -70,7 +71,7 @@ void PlayerInf::reset_initial_state() {
 
 void PlayerInf::enter_special_state() {
     animation.disable_drawing_recursively();
-    set_state_value(6);
+    set_state_value(player_state::absent);
     suspend_option_animations();
 }
 

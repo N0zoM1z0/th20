@@ -1,3 +1,5 @@
+#include "AnimationProtocol.hpp"
+#include "TextProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "TextLine.hpp"
 #include "WindowState.hpp"
@@ -16,77 +18,77 @@ void AsciiInf::draw_text_line(TextLine* line) {
     float width, height;
     const unsigned char* ch;
     glyph_sprite.base.flags.visibility_bits.visible = 1;
-    glyph_sprite.base.flags.scale_mode = 0;
-    glyph_sprite.base.flags.horizontal_anchor = 1;
-    glyph_sprite.base.flags.vertical_anchor = 1;
+    glyph_sprite.base.flags.scale_mode = anm_scale_mode::unscaled;
+    glyph_sprite.base.flags.horizontal_anchor = anm_horizontal_anchor::left;
+    glyph_sprite.base.flags.vertical_anchor = anm_vertical_anchor::top;
     glyph_sprite.set_base_position(line->position);
     glyph_sprite.set_blend_mode(line->blend);
     glyph_sprite.set_scale(line->scale_x, line->scale_y);
     switch (line->font) {
     default:
-    case 0:
+    case ascii_font::ascii_regular:
         if (line->scale_x != constants::one)
-            glyph_sprite.base.flags.render_bits.filter_mode = 1;
+            glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::point;
         else
-            glyph_sprite.base.flags.render_bits.filter_mode = 0;
+            glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::linear;
         width = static_cast<float>(font_width) * line->scale_x;
         height = constants::fourteen * line->scale_y;
         break;
-    case 1:
-        glyph_sprite.base.flags.render_bits.filter_mode = 0;
+    case ascii_font::ascii_small:
+        glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::linear;
         width = constants::six * line->scale_x;
         height = constants::nine * line->scale_y;
         break;
-    case 6: case 8:
+    case ascii_font::proportional_medium: case ascii_font::proportional_medium_shadow:
         if (line->scale_x != constants::one)
-            glyph_sprite.base.flags.render_bits.filter_mode = 1;
+            glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::point;
         else
-            glyph_sprite.base.flags.render_bits.filter_mode = 0;
+            glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::linear;
         width = constants::twenty_four / constants::two * line->scale_x;
         height = constants::thirty_two / constants::two * line->scale_y;
         break;
-    case 7: case 9:
+    case ascii_font::heading: case ascii_font::heading_shadow:
         if (line->scale_x != constants::one)
-            glyph_sprite.base.flags.render_bits.filter_mode = 1;
+            glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::point;
         else
-            glyph_sprite.base.flags.render_bits.filter_mode = 0;
+            glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::linear;
         width = constants::thirty_five / constants::two * line->scale_x;
         height = constants::forty_seven / constants::two * line->scale_y;
         break;
-    case 2:
-        glyph_sprite.base.flags.render_bits.filter_mode = 0;
+    case ascii_font::letters_small:
+        glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::linear;
         width = constants::seven * line->scale_x;
         height = constants::ten * line->scale_y;
         break;
-    case 3:
-        glyph_sprite.base.flags.render_bits.filter_mode = 1;
+    case ascii_font::letters_small_point_sampled:
+        glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::point;
         width = constants::seven * line->scale_x;
         height = constants::ten * line->scale_y;
         break;
-    case 4: case 10: case 11:
-        glyph_sprite.base.flags.render_bits.filter_mode = 0;
+    case ascii_font::digits: case ascii_font::hud_digits: case ascii_font::hud_digits_shadow:
+        glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::linear;
         width = constants::twelve * line->scale_x;
         height = constants::sixteen * line->scale_y;
         break;
-    case 5:
-        glyph_sprite.base.flags.render_bits.filter_mode = 1;
+    case ascii_font::digits_point_sampled:
+        glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::point;
         width = constants::twelve * line->scale_x;
         height = constants::sixteen * line->scale_y;
         break;
-    case 12: case 13:
+    case ascii_font::announcement: case ascii_font::announcement_shadow:
         if (line->scale_x != constants::one)
-            glyph_sprite.base.flags.render_bits.filter_mode = 1;
+            glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::point;
         else
-            glyph_sprite.base.flags.render_bits.filter_mode = 0;
+            glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::linear;
         width = constants::fourteen / constants::two * line->scale_x;
         height = constants::twenty_three / constants::two * line->scale_y;
         break;
     }
     switch (line->align_x) {
-    case 0:
+    case text_align_x::center:
         switch (line->font) {
-        case 6: case 7: case 8: case 9: {
-            int base = line->font == 6 || line->font == 8 ? 0x140 : 0x204;
+        case ascii_font::proportional_medium: case ascii_font::heading: case ascii_font::proportional_medium_shadow: case ascii_font::heading_shadow: {
+            int base = line->font == ascii_font::proportional_medium || line->font == ascii_font::proportional_medium_shadow ? 0x140 : 0x204;
             float sum = 0.0f;
             ch = reinterpret_cast<unsigned char*>(line->text);
             while (*ch) {
@@ -97,7 +99,7 @@ void AsciiInf::draw_text_line(TextLine* line) {
             offset.x = -sum * line->scale_x / constants::two;
             break;
         }
-        case 12: case 13: {
+        case ascii_font::announcement: case ascii_font::announcement_shadow: {
             // The family base is stored though the lookups below use
             // direct sprite indices.
             [[maybe_unused]] int sprite_start = 0x2c8;
@@ -114,7 +116,7 @@ void AsciiInf::draw_text_line(TextLine* line) {
             offset.x = -sum * line->scale_x / constants::two;
             break;
         }
-        case 2: case 3: {
+        case ascii_font::letters_small: case ascii_font::letters_small_point_sampled: {
             float sum = 0.0f;
             ch = reinterpret_cast<unsigned char*>(line->text);
             while (*ch) {
@@ -127,7 +129,7 @@ void AsciiInf::draw_text_line(TextLine* line) {
             offset.x = sum;
             break;
         }
-        case 4: case 5: case 10: case 11: {
+        case ascii_font::digits: case ascii_font::digits_point_sampled: case ascii_font::hud_digits: case ascii_font::hud_digits_shadow: {
             float sum = 0.0f;
             ch = reinterpret_cast<unsigned char*>(line->text);
             while (*ch) {
@@ -145,10 +147,10 @@ void AsciiInf::draw_text_line(TextLine* line) {
             break;
         }
         break;
-    case 2:
+    case text_align_x::right:
         switch (line->font) {
-        case 6: case 7: case 8: case 9: {
-            int base = line->font == 6 || line->font == 8 ? 0x140 : 0x204;
+        case ascii_font::proportional_medium: case ascii_font::heading: case ascii_font::proportional_medium_shadow: case ascii_font::heading_shadow: {
+            int base = line->font == ascii_font::proportional_medium || line->font == ascii_font::proportional_medium_shadow ? 0x140 : 0x204;
             float sum = 0.0f;
             ch = reinterpret_cast<unsigned char*>(line->text);
             while (*ch) {
@@ -159,7 +161,7 @@ void AsciiInf::draw_text_line(TextLine* line) {
             offset.x = -sum * line->scale_x;
             break;
         }
-        case 12: case 13: {
+        case ascii_font::announcement: case ascii_font::announcement_shadow: {
             // The family base is stored though the lookups below use
             // direct sprite indices.
             [[maybe_unused]] int sprite_start = 0x2c8;
@@ -176,7 +178,7 @@ void AsciiInf::draw_text_line(TextLine* line) {
             offset.x = -sum * line->scale_x;
             break;
         }
-        case 2: case 3: {
+        case ascii_font::letters_small: case ascii_font::letters_small_point_sampled: {
             float sum = 0.0f;
             ch = reinterpret_cast<unsigned char*>(line->text);
             while (*ch) {
@@ -189,7 +191,7 @@ void AsciiInf::draw_text_line(TextLine* line) {
             offset.x = sum;
             break;
         }
-        case 4: case 5: case 10: case 11: {
+        case ascii_font::digits: case ascii_font::digits_point_sampled: case ascii_font::hud_digits: case ascii_font::hud_digits_shadow: {
             float sum = 0.0f;
             ch = reinterpret_cast<unsigned char*>(line->text);
             while (*ch) {
@@ -209,8 +211,8 @@ void AsciiInf::draw_text_line(TextLine* line) {
         break;
     }
     switch (line->align_y) {
-    case 0: offset.y = -height / constants::two * window_state.scale; break;
-    case 2: offset.y = -height * window_state.scale; break;
+    case text_align_y::middle: offset.y = -height / constants::two * window_state.scale; break;
+    case text_align_y::bottom: offset.y = -height * window_state.scale; break;
     }
 
     FVector start, draw_position, glyph_offset;
@@ -223,31 +225,31 @@ void AsciiInf::draw_text_line(TextLine* line) {
             offset.x = start.x;
             offset.y += height * line->scale_y * window_state.scale;
         } else if (*ch == ' ') {
-            if (line->font == 6 || line->font == 7 || line->font == 8 || line->font == 9)
+            if (line->font == ascii_font::proportional_medium || line->font == ascii_font::heading || line->font == ascii_font::proportional_medium_shadow || line->font == ascii_font::heading_shadow)
                 goto draw_glyph;
             offset.x += width * window_state.scale;
         } else {
         draw_glyph:
             switch (line->font) {
-            case 0: glyph_sprite.select_sprite(*ch - 0x20); break;
-            case 1: glyph_sprite.select_sprite(*ch + 0x42); break;
-            case 6: glyph_sprite.select_sprite(*ch + 0x120); break;
-            case 7: glyph_sprite.select_sprite(*ch + 0x1e4); break;
-            case 8: glyph_sprite.select_sprite(*ch + 0x182); break;
-            case 9: glyph_sprite.select_sprite(*ch + 0x246); break;
-            case 12:
+            case ascii_font::ascii_regular: glyph_sprite.select_sprite(*ch - 0x20); break;
+            case ascii_font::ascii_small: glyph_sprite.select_sprite(*ch + 0x42); break;
+            case ascii_font::proportional_medium: glyph_sprite.select_sprite(*ch + 0x120); break;
+            case ascii_font::heading: glyph_sprite.select_sprite(*ch + 0x1e4); break;
+            case ascii_font::proportional_medium_shadow: glyph_sprite.select_sprite(*ch + 0x182); break;
+            case ascii_font::heading_shadow: glyph_sprite.select_sprite(*ch + 0x246); break;
+            case ascii_font::announcement:
                 if (*ch >= 0x20)
                     glyph_sprite.select_sprite(*ch + 0x2a8);
                 else
                     glyph_sprite.select_sprite(0x20 - *ch + 0x329);
                 break;
-            case 13:
+            case ascii_font::announcement_shadow:
                 if (*ch >= 0x20)
                     glyph_sprite.select_sprite(*ch + 0x30c);
                 else
                     glyph_sprite.select_sprite(0x20 - *ch + 0x38d);
                 break;
-            case 2: case 3:
+            case ascii_font::letters_small: case ascii_font::letters_small_point_sampled:
                 width = constants::seven * line->scale_x;
                 if (*ch >= 'a' && *ch <= 'z')
                     glyph_sprite.select_sprite(*ch + 0x74);
@@ -273,8 +275,8 @@ void AsciiInf::draw_text_line(TextLine* line) {
                 else
                     glyph_sprite.select_sprite(*ch + 0x94);
                 break;
-            case 4: case 5: case 10: case 11: {
-                int base = line->font == 10 ? 0x10d : line->font == 11 ? 0xfe : 0xef;
+            case ascii_font::digits: case ascii_font::digits_point_sampled: case ascii_font::hud_digits: case ascii_font::hud_digits_shadow: {
+                int base = line->font == ascii_font::hud_digits ? 0x10d : line->font == ascii_font::hud_digits_shadow ? 0xfe : 0xef;
                 width = constants::twelve * line->scale_x;
                 if (*ch == '/')
                     glyph_sprite.select_sprite(base + 10);
@@ -293,8 +295,8 @@ void AsciiInf::draw_text_line(TextLine* line) {
                 break;
             }
             }
-            if (line->font == 6 || line->font == 7 || line->font == 8 ||
-                line->font == 9 || line->font == 12 || line->font == 13) {
+            if (line->font == ascii_font::proportional_medium || line->font == ascii_font::heading || line->font == ascii_font::proportional_medium_shadow ||
+                line->font == ascii_font::heading_shadow || line->font == ascii_font::announcement || line->font == ascii_font::announcement_shadow) {
                 width = glyph_sprite.sprite_data()->width / (constants::three - window_state.scale) /
                         window_state.scale * line->scale_x;
                 glyph_sprite.set_sprite_size(glyph_sprite.sprite_data()->width / constants::two * window_state.scale,
@@ -312,9 +314,9 @@ void AsciiInf::draw_text_line(TextLine* line) {
                 glyph_sprite.set_base_position_x(constants::two * window_state.scale + draw_position.x);
                 glyph_sprite.set_base_position_y(constants::two * window_state.scale + draw_position.y);
                 if (glyph_sprite.scale_x_value() == constants::one)
-                    glyph_sprite.base.flags.render_bits.filter_mode = 1;
+                    glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::point;
                 else
-                    glyph_sprite.base.flags.render_bits.filter_mode = 0;
+                    glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::linear;
                 if (line->rotation == 0.0f)
                     current_animation_pool->draw_quad_mode0(&glyph_sprite);
                 else

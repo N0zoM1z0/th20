@@ -1,3 +1,5 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "TitleInf.hpp"
 
 #include "Graphics.hpp"
@@ -23,11 +25,11 @@ using namespace th20;
 
 std::int32_t TitleInf::update_replay_save() {
     switch (substate) {
-    case 0:
+    case replay_save_state::opening:
         menu_cursor.set_count(25);
         menu_cursor.set_wrapping(1);
         menu_cursor = 0;
-        session.set_stage(8);
+        session.set_stage(stage_number::all_clear);
         for (int slot = 1; slot <= 25; ++slot) {
             char filename[64];
             sprintf_s(filename, sizeof(filename), "th20_%.2d.rpy", slot);
@@ -38,21 +40,21 @@ std::int32_t TitleInf::update_replay_save() {
             send_event_3(0);
         }
         spawn_handle(42);
-        set_substate(1);
+        set_substate(replay_save_state::fading_in);
         [[fallthrough]];
-    case 1:
+    case replay_save_state::fading_in:
         if (mode_timer.greater_than(6)) {
-            set_substate(2);
+            set_substate(replay_save_state::selecting_slot);
         }
         break;
-    case 2:
+    case replay_save_state::selecting_slot:
         menu_cursor.snapshot();
         if (TITLE_REPLAY_INPUT(repeated_or_pressed, 0x10)) menu_cursor.prev();
         if (TITLE_REPLAY_INPUT(repeated_or_pressed, 0x20)) menu_cursor.next();
-        if (menu_cursor.changed()) process_sound.request_effect(10, 0);
+        if (menu_cursor.changed()) process_sound.request_effect(sound_effect::menu_cursor_move, 0);
         if (TITLE_REPLAY_INPUT(pressed_bits, 0x106)) {
-            set_substate(4);
-            process_sound.request_effect(9, 0);
+            set_substate(replay_save_state::leaving);
+            process_sound.request_effect(sound_effect::menu_cancel, 0);
             break;
         }
         if (TITLE_REPLAY_INPUT(pressed_bits, 0x80001)) {
@@ -71,11 +73,11 @@ std::int32_t TitleInf::update_replay_save() {
                 if (replay_name[length - 1] != ' ') break;
             }
             replay_name_length = length;
-            process_sound.request_effect(7, 0);
-            set_substate(3);
+            process_sound.request_effect(sound_effect::menu_confirm, 0);
+            set_substate(replay_save_state::name_entry);
         }
         break;
-    case 3:
+    case replay_save_state::name_entry:
         name_cursor.snapshot();
         if (TITLE_REPLAY_INPUT(repeated_or_pressed, 0x10)) name_cursor -= 13;
         if (TITLE_REPLAY_INPUT(repeated_or_pressed, 0x20)) name_cursor += 13;
@@ -93,7 +95,7 @@ std::int32_t TitleInf::update_replay_save() {
                 name_cursor -= 12;
             }
         }
-        if (name_cursor.changed()) process_sound.request_effect(10, 0);
+        if (name_cursor.changed()) process_sound.request_effect(sound_effect::menu_cursor_move, 0);
         if (TITLE_REPLAY_INPUT(pressed_bits, 0x80001)) {
             const auto alphabet_length = std::strlen(name_entry_characters);
             if (name_cursor.less_than(alphabet_length - 3)) {
@@ -119,33 +121,33 @@ std::int32_t TitleInf::update_replay_save() {
                 --replay_name_length;
                 replay_name[replay_name_length] = ' ';
             } else if (name_cursor.selected(alphabet_length - 1)) {
-                process_sound.request_effect(17, 0);
+                process_sound.request_effect(sound_effect::extend, 0);
                 char filename[64];
                 sprintf_s(filename, sizeof(filename), "th20_%.2d.rpy", menu_cursor.current_value() + 1);
                 release_scene_task(replay_records[menu_cursor.current_value()]);
                 current_replay_record->save(filename, replay_name, 1, 0);
                 replay_records[menu_cursor.current_value()] = load_replay(filename);
                 strcpy_s(progress_save_manager->metadata().name, sizeof(replay_name), replay_name);
-                set_substate(2);
+                set_substate(replay_save_state::selecting_slot);
             }
-            process_sound.request_effect(7, 0);
+            process_sound.request_effect(sound_effect::menu_confirm, 0);
         }
         if (TITLE_REPLAY_INPUT(pressed_bits, 0x106)) {
             if (replay_name_length != 0) {
-                process_sound.request_effect(9, 0);
+                process_sound.request_effect(sound_effect::menu_cancel, 0);
                 --replay_name_length;
                 replay_name[replay_name_length] = ' ';
             } else {
-                set_substate(2);
+                set_substate(replay_save_state::selecting_slot);
             }
         }
         break;
-    case 4:
+    case replay_save_state::leaving:
         if (mode_timer.at_least(6)) {
             interrupt_and_clear_handle(42);
             cancel_animation_handle(submenu_animation);
             submenu_animation = 0;
-            set_mode(1);
+            set_mode(title_mode::main_menu);
             menu_cursor.restore();
             release_scene_task(current_replay_record);
             process_graphics.preload_stage_music(0, "th20_01");

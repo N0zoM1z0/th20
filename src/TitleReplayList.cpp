@@ -1,3 +1,5 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "TitleInf.hpp"
 #include "Graphics.hpp"
 #include "InputState.hpp"
@@ -76,7 +78,7 @@ using namespace th20;
 
 std::int32_t TitleInf::update_replay_list() {
     switch (substate) {
-    case 0: {
+    case replay_list_state::opening: {
         menu_cursor.set_count(25);
         menu_cursor = title_saved_replay_slot % 25;
         page_cursor.set_count(3);
@@ -87,7 +89,7 @@ std::int32_t TitleInf::update_replay_list() {
             submenu_animation = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
         }
         spawn_handle(38);
-        set_substate(1);
+        set_substate(replay_list_state::fading_in);
         replay_records.fill(nullptr);
         unread_replay_list_word = 0;
         title_flags.replay_read_finished = 0;
@@ -99,30 +101,30 @@ std::int32_t TitleInf::update_replay_list() {
         }
         [[fallthrough]];
     }
-    case 1:
-        if (mode_timer.greater_than(6)) set_substate(2);
+    case replay_list_state::fading_in:
+        if (mode_timer.greater_than(6)) set_substate(replay_list_state::selecting_replay);
         break;
-    case 2:
+    case replay_list_state::selecting_replay:
         menu_cursor.snapshot();
         page_cursor.snapshot();
         if (REPLAY_INPUT(repeated_or_pressed, 0x10)) menu_cursor.prev();
         if (REPLAY_INPUT(repeated_or_pressed, 0x20)) menu_cursor.next();
         if (REPLAY_INPUT(repeated_or_pressed, 0x40)) page_cursor.prev();
         if (REPLAY_INPUT(repeated_or_pressed, 0x80)) page_cursor.next();
-        if (page_cursor.changed()) process_sound.request_effect(10, 0);
-        if (menu_cursor.changed()) process_sound.request_effect(10, 0);
+        if (page_cursor.changed()) process_sound.request_effect(sound_effect::menu_cursor_move, 0);
+        if (menu_cursor.changed()) process_sound.request_effect(sound_effect::menu_cursor_move, 0);
         if (REPLAY_INPUT(pressed_bits, 0x106)) {
-            set_substate(5);
-            process_sound.request_effect(9, 0);
+            set_substate(replay_list_state::leaving);
+            process_sound.request_effect(sound_effect::menu_cancel, 0);
             title_flags.replay_read_cancelled = 1;
             break;
         }
         if (REPLAY_INPUT(pressed_bits, 0x80001)) {
             if (replay_records[menu_cursor.current_value() + page_cursor.current_value() * 25]) {
-                set_substate(4);
+                set_substate(replay_list_state::selecting_stage);
                 replay_slot = menu_cursor.current_value() + page_cursor.current_value() * 25;
                 menu_cursor.save();
-                process_sound.request_effect(7, 0);
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
                 menu_cursor.set_count(7);
                 menu_cursor = 0;
                 for (int i = 0; i < 7; ++i) {
@@ -140,30 +142,30 @@ std::int32_t TitleInf::update_replay_list() {
             break;
         }
         break;
-    case 4:
+    case replay_list_state::selecting_stage:
         if (mode_timer.less_than(15)) break;
         menu_cursor.snapshot();
         if (REPLAY_INPUT(repeated_or_pressed, 0x10)) menu_cursor.prev();
         if (REPLAY_INPUT(repeated_or_pressed, 0x20)) menu_cursor.next();
-        if (menu_cursor.changed()) process_sound.request_effect(10, 0);
+        if (menu_cursor.changed()) process_sound.request_effect(sound_effect::menu_cursor_move, 0);
         if (REPLAY_INPUT(pressed_bits, 0x106)) {
             menu_cursor.restore();
             menu_cursor.set_count(25);
             menu_cursor.clear_exclusions();
-            set_substate(2);
-            process_sound.request_effect(9, 0);
+            set_substate(replay_list_state::selecting_replay);
+            process_sound.request_effect(sound_effect::menu_cancel, 0);
             break;
         }
         if (REPLAY_INPUT(pressed_bits, 0x80001)) {
         confirm_stage:
             replay_start_stage = menu_cursor.current_value();
-            set_substate(3);
+            set_substate(replay_list_state::starting_replay);
             title_flags.replay_read_cancelled = 1;
-            process_sound.request_effect(50, 0);
+            process_sound.request_effect(sound_effect::game_start, 0);
             process_graphics.fade_music(0.05f);
         }
         break;
-    case 3:
+    case replay_list_state::starting_replay:
         if (!particle_effect_info_for_session(0)->ready_value()) {
             mode_timer--;
             return 1;
@@ -175,9 +177,9 @@ std::int32_t TitleInf::update_replay_list() {
                 current_ascii->create_transition_animation(480.0f, 392.0f);
             }
             if (mode_timer.at_least(32) && title_flags.replay_read_finished) {
-                set_mode(2);
+                set_mode(title_mode::leaving_title);
                 session.set_stage(replay_start_stage + 1);
-                process_graphics.set_next_scene(13);
+                process_graphics.set_next_scene(scene::replay);
                 strcpy_s(selected_replay_path, 256, replay_records[replay_slot]->source_path());
                 ReplayInfo* info = replay_records[replay_slot]->info();
                 session.set_primary_character(info->character);
@@ -187,10 +189,10 @@ std::int32_t TitleInf::update_replay_list() {
                 player_record(0)->set_passive_stone(info->shot[3]);
                 session.set_mode(info->difficulty);
                 if (info->flags.spell_practice == 1) {
-                    session.set_practice_mode(2);
+                    session.set_practice_mode(practice_kind::spell);
                     session.set_practice_spell(info->spell);
                 } else {
-                    session.set_practice_mode(0);
+                    session.set_practice_mode(practice_kind::none);
                     session.set_practice_spell(-1);
                 }
                 title_return_menu = 2;
@@ -198,14 +200,14 @@ std::int32_t TitleInf::update_replay_list() {
             }
         }
         break;
-    case 5:
+    case replay_list_state::leaving:
         if (mode_timer.at_least(6) && title_flags.replay_read_finished) {
             for (int i = 0; i < 100; ++i) release_scene_task(replay_records[i]);
             replay_records.fill(nullptr);
             interrupt_and_clear_handle(38);
             cancel_animation_handle(submenu_animation);
             submenu_animation = 0;
-            set_mode(1);
+            set_mode(title_mode::main_menu);
             menu_cursor.restore();
         }
     }

@@ -30,7 +30,7 @@ public:
     std::uint32_t unread_word_after_animation_file;
     th20::SprtGroupInf* shot_animation_file_value;
     th20::SprtInf animation;
-    th20::SprtID focus_effect, unread_handle;
+    th20::SprtID focus_effect, never_spawned_handle;
     th20::FVector position;
     th20::IntPoint fixed_position, unused_fixed_point, focus_toggle_position;
     th20::FVector death_position;
@@ -39,7 +39,7 @@ public:
     th20::PlayerValues<th20::PlayerOption,10> options;
     th20::PlayerValues<th20::PlayerOption,12> secondary_options;
     std::uint8_t focused;
-    th20::Timer invulnerability_timer, unused_countdown, movement_mode_timer;
+    th20::Timer invulnerability_timer, never_started_countdown, movement_mode_timer;
     th20::PlayerMotionParameters motion_parameters;
     th20::PlayerCollisionBounds collision_bounds;
     std::int32_t normal_speed, focused_speed, normal_diagonal_speed, focused_diagonal_speed;

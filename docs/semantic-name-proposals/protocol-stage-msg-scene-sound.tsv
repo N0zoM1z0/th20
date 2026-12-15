@@ -1,0 +1,159 @@
+domain	value	name	evidence
+std_opcode	0	stop	src/StageResourceScript.cpp:24 jumps to sample_camera without advancing timer or instruction_offset, so the script halts on this record
+std_opcode	1	jump	src/StageResourceScript.cpp:26 loads instruction_offset from operand 0 and timer from operand 1, then continues
+std_opcode	2	set_camera_position	src/StageResourceScript.cpp:31 stores three floats in camera.position and the delta in camera.final_vector
+std_opcode	3	interpolate_camera_position	src/StageResourceScript.cpp:38 position_interpolation duration/mode/start=camera.position/end from operands 2-4
+std_opcode	4	set_camera_facing	src/StageResourceScript.cpp:46 stores three floats in camera.facing
+std_opcode	5	interpolate_camera_facing	src/StageResourceScript.cpp:51 direction_interpolation from camera.facing to operands 2-4
+std_opcode	6	set_camera_up	src/StageResourceScript.cpp:59 stores three floats in camera.up
+std_opcode	7	set_field_of_view	src/StageResourceScript.cpp:73 camera.field_of_view = operand 0
+std_opcode	8	set_fog	src/StageResourceScript.cpp:83 packed fog color plus near/far distances
+std_opcode	9	interpolate_fog	src/StageResourceScript.cpp:92 builds a FogValue target and calls set_fog(duration, mode, target)
+std_opcode	10	camera_position_bezier	src/StageResourceScript.cpp:101 position_interpolation mode 8 with start/end tangents
+std_opcode	11	camera_facing_bezier	src/StageResourceScript.cpp:113 direction_interpolation mode 8 with start/end tangents
+std_opcode	12	set_camera_motion	src/StageResourceScript.cpp:126 stores camera_motion (std_camera_motion) and resets the motion timers
+std_opcode	13	set_clear_color	src/StageResourceScript.cpp:140 process_graphics.clear_color = operand 0
+std_opcode	14	set_animation_slot	src/StageResourceScript.cpp:143 binds script >= 0 to animations[slot], -2 hides, -1 stops; stores the slot layer
+std_opcode	15	no_operation	src/StageResourceScript.cpp:22 empty case; no other reader found
+std_opcode	16	interrupt_label	src/StageResourceScript.cpp:23 empty at run time; src/StageResourceRecordSelection.cpp:9 select_record searches opcode 0x10 with a matching operand and jumps there
+std_opcode	17	set_distortion_mesh	src/StageResourceScript.cpp:155 stores mesh_mode and recreates the two RenderMeshInf grids (17x7 for mode 1, 17x17 otherwise)
+std_opcode	18	interpolate_camera_up	src/StageResourceScript.cpp:64 up_interpolation from camera.up to operands 2-4
+std_opcode	19	interrupt_animations	src/StageResourceScript.cpp:185 owner->interrupt_animations(operand + 7); src/StageResourceInterruptAnimations.cpp:5
+std_opcode	20	set_draw_distance	src/StageResourceScript.cpp:182 scalars.cull_distance_squared = operand squared
+std_opcode	21	interpolate_field_of_view	src/StageResourceScript.cpp:76 fov_interpolation from camera.field_of_view to operand 2
+std_opcode	22	set_primary_rotation	src/StageResourceScript.cpp:188 set_primary_rotation_flag; read at src/StageResourceObjectUpdate.cpp:32
+std_camera_motion	0	none	src/StageResourceScript.cpp:130 opcode 12 with 0 clears camera.position_offset; sampling skips the motion switch when zero
+std_camera_motion	1	figure_eight_sway	src/StageResourceScript.cpp:211 x and doubled-angle z offsets of -10 with roll, amplitude ramped over 512 frames, 1024-frame period
+std_camera_motion	2	spin_up_vector	src/StageResourceScript.cpp:227 up.x=-sin, up.z=+cos over 3072 frames; opcode 12 starts it at timer 512
+std_camera_motion	3	lateral_sway_ramp_in	src/StageResourceScript.cpp:237 x offset sine ramped to amplitude 80 over 1024 frames
+std_camera_motion	4	spin_up_vector_inverted	src/StageResourceScript.cpp:279 like 2 but up.z=-cos
+std_camera_motion	5	depth_bob	src/StageResourceScript.cpp:251 z offset sine of amplitude -50 ramped over 512 frames
+std_camera_motion	6	lateral_sway_ramp_out	src/StageResourceScript.cpp:263 x sway decays from 80 to 0 over 512 frames of secondary_motion_timer; opcode 12 resets only the secondary timer so motion 3 phase continues
+std_camera_motion	7	wide_orbit	src/StageResourceScript.cpp:321 position offset on a 1200-radius circle over 4800 frames with facing offset
+std_camera_motion	8	diagonal_sway	src/StageResourceScript.cpp:336 x/y/z offsets -30/-15/-20 with roll over 800 frames
+std_camera_motion	9	rolling_sway	src/StageResourceScript.cpp:349 small x/y sway with a full up-vector rotation over 2000 frames
+std_camera_motion	11	wide_figure_eight	src/StageResourceScript.cpp:289 x amplitude 70 and doubled-angle z amplitude 200 over 2048 frames
+std_camera_motion	12	lateral_roll_sway	src/StageResourceScript.cpp:301 x amplitude -50 with 0.1 roll over 1024 frames
+std_camera_motion	13	small_lateral_roll_sway	src/StageResourceScript.cpp:311 x amplitude -15 with 0.01 roll over 512 frames
+msg_opcode	0	end_script	src/DialogueExecuteFrame.cpp:80 returns -1
+msg_opcode	1	show_player_portrait	src/DialogueExecuteFrame.cpp:186 spawns portraits[index]; index 0 uses the player animation and stone-based face, others the stage dialogue_portrait group
+msg_opcode	2	show_enemy_portrait	src/DialogueExecuteFrame.cpp:197 spawns portrait_overlays[index] from the stage dialogue_portrait group
+msg_opcode	4	hide_player_portrait	src/DialogueExecuteFrame.cpp:223 cancels and clears portraits[index]
+msg_opcode	5	hide_enemy_portrait	src/DialogueExecuteFrame.cpp:227 cancels portrait_overlays[index] and the boss name animation
+msg_opcode	6	close_textbox	src/DialogueExecuteFrame.cpp:232 clears all four text lines, cancels their animations and retires the box
+msg_opcode	7	focus_player	src/DialogueExecuteFrame.cpp:259 highlights portraits[arg], dims the rest, speaker = 0, resets line state
+msg_opcode	8	focus_enemy	src/DialogueExecuteFrame.cpp:278 highlights portrait_overlays[arg], speaker = 1
+msg_opcode	9	focus_narrator	src/DialogueExecuteFrame.cpp:308 dims every portrait, speaker = 2
+msg_opcode	10	set_skippable	src/DialogueExecuteFrame.cpp:323 flags.skip_allowed = byte argument
+msg_opcode	11	wait_input	src/DialogueExecuteFrame.cpp:337 waits for the timeout or a confirm press, then plays sound effect 0 and resets the line state
+msg_opcode	12	signal_enemy_ready	src/DialogueExecuteFrame.cpp:360 ready_state = 1; src/EnemyStateExecuteOpcode.cpp:1637 enemy script waits on FrontInf::dialogue_ready
+msg_opcode	13	set_player_expression	src/DialogueExecuteFrame.cpp:326 portraits[arg1].interrupt_offset_7(arg0 + 10 + stone face offset)
+msg_opcode	14	set_enemy_expression	src/DialogueExecuteFrame.cpp:332 portrait_overlays[arg1].interrupt_offset_7(arg0 + 10)
+msg_opcode	15	write_first_line	src/DialogueExecuteFrame.cpp:85 queues WriteLiveText for first_line without rebuilding the box
+msg_opcode	16	write_second_line	src/DialogueExecuteFrame.cpp:90 queues WriteLiveText for second_line
+msg_opcode	17	text_line	src/DialogueExecuteFrame.cpp:99 decodes text, sizes the speech box and writes the next line; a leading '|' writes ruby text
+msg_opcode	18	clear_text	src/DialogueExecuteFrame.cpp:170 retires the box and blanks the four text lines in the speaker color
+msg_opcode	19	play_boss_music	src/DialogueExecuteFrame.cpp:363 play_front_dialogue_voice(1, voice_ids[1]) queues BGM slot 1 and marks it heard; spawns the music title
+msg_opcode	20	show_boss_name	src/DialogueExecuteFrame.cpp:368 spawns boss_name_animation from the stage group and the boss profile marker
+msg_opcode	21	stage_clear	src/DialogueExecuteFrame.cpp:375 create_stage_clear(0)
+msg_opcode	22	fade_music	src/DialogueExecuteFrame.cpp:378 fade_music(2.0) on stage 6, else 8.0
+msg_opcode	23	interrupt_player_portraits	src/DialogueExecuteFrame.cpp:215 portraits[0..1].interrupt(7)
+msg_opcode	24	interrupt_enemy_portraits	src/DialogueExecuteFrame.cpp:219 portrait_overlays[0..1].interrupt(7)
+msg_opcode	25	set_text_offset_y	src/DialogueExecuteFrame.cpp:209 sets the y offset of all four text lines
+msg_opcode	26	use_alternate_font	src/DialogueExecuteFrame.cpp:82 flags.alternate_font = 1 (font 13 in src/DialogueFrameTasks.hpp:58)
+msg_opcode	27	fade_music_timed	src/DialogueExecuteFrame.cpp:385 fade_music(float argument)
+msg_opcode	28	set_text_position	src/DialogueExecuteFrame.cpp:95 text_position = arguments * 2
+msg_opcode	29	set_box_style	src/DialogueExecuteFrame.cpp:390 flags.box_style = argument
+msg_opcode	31	show_enemy_portrait_1	src/DialogueExecuteFrame.cpp:204 opcode 2 hard-wired to slot 1
+msg_opcode	32	set_speaker	src/DialogueExecuteFrame.cpp:297 speaker = argument without changing portrait focus
+msg_opcode	33	dim_portrait	src/DialogueExecuteFrame.cpp:245 pause_menu_event3 on a player (arg0 0) or enemy portrait
+msg_opcode	34	highlight_portrait	src/DialogueExecuteFrame.cpp:252 play_text_ready_event (descendant event 2) on a player or enemy portrait
+msg_opcode	35	show_dialogue_marker	src/DialogueExecuteFrame.cpp:393 FrontInf::spawn_dialogue_marker (front script 48)
+msg_opcode	36	finish_dialogue	src/DialogueExecuteFrame.cpp:396 GameInf::mark_dialogue_complete sets game flag 0x20000 and yields after this record
+msg_speaker	0	player	src/DialogueExecuteFrame.cpp:125,156 set by opcode 7; :419 positions text left of the box (-36)
+msg_speaker	1	enemy	src/DialogueExecuteFrame.cpp:128,159 set by opcode 8; :412 positions text by the box scale
+msg_speaker	2	narrator	src/DialogueExecuteFrame.cpp:129,160 set by opcode 9 with every portrait dimmed; :420
+ending_opcode	0	end_script	src/EndingMessage.cpp:82 shares the default/0/1/2 path that returns -1
+ending_opcode	1	end_script_1	src/EndingMessage.cpp:83 same return -1 path as 0
+ending_opcode	2	end_script_2	src/EndingMessage.cpp:84 same return -1 path as 0
+ending_opcode	3	text_line	src/EndingMessage.cpp:86 writes decoded text to lines[line_index] (5 lines, wraps); '|' writes ruby
+ending_opcode	4	clear_text	src/EndingMessage.cpp:112 cancels all five lines and ruby lines
+ending_opcode	5	wait	src/EndingMessage.cpp:118 timed wait (negative = 999) ended by confirm, plays sound effect 0
+ending_opcode	6	wait_new_page	src/EndingMessage.cpp:134 like 5 but resets line_index and screen_effect_cancel_frames
+ending_opcode	7	load_animation_file	src/EndingMessage.cpp:153 releases file slot arg+15 and loads the named file on the worker, yielding
+ending_opcode	8	spawn_animation	src/EndingMessage.cpp:164 spawned[slot] = files[file]->spawn(script)
+ending_opcode	9	set_text_color	src/EndingMessage.cpp:190 text_style and text_color
+ending_opcode	10	play_music	src/EndingMessage.cpp:194 preload_stage_music(name) and marks BGM 15/16/17 heard
+ending_opcode	11	fade_music	src/EndingMessage.cpp:204 fade_music(3.0) and clears command flag bit 0
+ending_opcode	12	start_staff_roll	src/EndingMessage.cpp:208 shows the ending trophy and loads staff1-5.msg by ending/difficulty
+ending_opcode	13	fade_in	src/EndingMessage.cpp:252 screen effect mode 0 (alpha 255 to 0 over a solid, src/ScreenInitialize.cpp:29)
+ending_opcode	14	fade_out	src/EndingMessage.cpp:255 screen effect mode 5 (alpha 0 to 255 over a solid, src/ScreenInitialize.cpp:45)
+ending_opcode	15	spawn_animation_normal	src/EndingMessage.cpp:169 opcode 8 only when session.mode() == 1
+ending_opcode	16	spawn_animation_hard	src/EndingMessage.cpp:176 opcode 8 only when session.mode() == 2
+ending_opcode	17	spawn_animation_lunatic	src/EndingMessage.cpp:183 opcode 8 only when session.mode() == 3
+difficulty	0	easy	src/EndingMessage.cpp:223 staff1.msg; session.mode() is PlayerTable difficulty (names-text.tsv field_1e0)
+difficulty	1	normal	src/EndingMessage.cpp:227 staff2.msg; ending opcode 15
+difficulty	2	hard	src/EndingMessage.cpp:231 staff3.msg; ending opcode 16
+difficulty	3	lunatic	src/EndingMessage.cpp:235 staff4.msg; ending opcode 17
+difficulty	4	extra	src/GameControllerFrame.cpp:31 mode 4 skips the ending for scene 16; src/PauseInfMenu.cpp:606
+scene	-1	none	src/ProgressStageResult.cpp:10 treated as no pending scene
+scene	0	boot	src/GraphicsScenes.cpp:76 creates the LoadingInf startup task (create_title_scene) and moves to 1; src/GraphicsViewports.cpp:9 initial next_scene
+scene	1	loading	src/GraphicsScenes.cpp:88 left for title (case 4); src/LoadingInfRuntime.cpp:28 requests 4 when loading ends
+scene	2	redirected_request	src/GameControllerFrame.cpp:113 request_scene stores 2 while flags.redirect_scene_requests is set; src/LoadingInfRuntime.cpp:27 clears it; GraphicsScenes.cpp:89,112 leave 2 for title
+scene	3	quit	src/GraphicsScenes.cpp:205 release_scenes and return 4; src/TitleLifetime.cpp:77, src/TitleInf.cpp:2192, src/LoadingInfRuntime.cpp:108
+scene	4	title	src/GraphicsScenes.cpp:86 create_title from loading, game or ending; src/PauseInfMenu.cpp:583, src/GameControllerLifetime.cpp:42 "Goto Title"
+scene	7	game	src/GraphicsScenes.cpp:119 create_game_controller(0) with new_game; src/TitleInf.cpp:1595,1674,1793, src/TitleAchievements.cpp:176
+scene	8	never_requested_scene	src/FrontEnable.cpp:62, src/HudGauge.cpp:44 skip the stage-title message when next scene is 8; never requested in src
+scene	10	retry_stage	src/GraphicsScenes.cpp:147 destroy, restore_stage, create_game_controller(0); src/PauseInfMenu.cpp:542,605,607 practice/Extra/cleared retry
+scene	11	restart_replay	src/GraphicsScenes.cpp:176 restore_stage then create_game_controller(1); src/PauseInfMenu.cpp:603 when replay_mode_value() is playback
+scene	12	next_stage	src/GraphicsScenes.cpp:136 recreates the controller with its own replay mode; src/GameControllerConclusion.cpp:108 after advance_stage
+scene	13	replay	src/GraphicsScenes.cpp:127 create_game_controller(1); src/TitleReplayList.cpp:180, src/TitleInf.cpp:2066
+scene	14	continue_game	src/GraphicsScenes.cpp:192; src/PauseInfMenu.cpp:544; src/GameControllerLifetime.cpp:48 " Continue"
+scene	15	ending	src/GraphicsScenes.cpp:198 create_ending; src/GameControllerFrame.cpp:31
+scene	16	title_score_entry	src/GraphicsScenes.cpp:102 title with title_return_menu = 3, which opens score entry (src/TitleInf.cpp:2110); src/GameControllerFrame.cpp:32, src/EndingMessageLifetime.cpp:112
+scene	17	restart_application	src/GraphicsScenes.cpp:209 returns 5; chain result -1 makes src/WindowFramePaced.cpp:22 return 2, the restart path at src/MainStartup.cpp:239
+scene	19	retry_stage_alternate	src/GraphicsScenes.cpp:184 like 10 with unread_new_game_mode = 1; never requested in src
+scene	22	reload_stage	src/GraphicsScenes.cpp:170 restore_stage without new_game; src/GameControllerLifetime.cpp:40 only checked; never requested
+scene	24	retry_from_start	src/GraphicsScenes.cpp:155 normal-game pause retry (src/PauseInfMenu.cpp:609), compares stage with start stage
+sound_effect	0	player_shot	se_plst00.wav; src/DialogueExecuteFrame.cpp:346 and src/EndingMessage.cpp:123,138 on text advance
+sound_effect	2	player_death	se_pldead00.wav; src/PlayerHit.cpp:34
+sound_effect	7	menu_confirm	se_ok00.wav; menu confirmations, e.g. src/TitleInf.cpp:417, src/PauseInfMenu.cpp:149, src/KeyConfigModes.cpp:76
+sound_effect	9	menu_cancel	se_cancel00.wav; menu back, e.g. src/TitleInf.cpp:406, src/PauseInfMenu.cpp:281
+sound_effect	10	menu_cursor_move	se_select00.wav; cursor changes, e.g. src/TitleReplayList.cpp:112, src/TitleScoreEntry.cpp:105
+sound_effect	0xb	timer_countdown	se_timeout.wav; src/FrontFrame.cpp:98 spell timer under 5 seconds
+sound_effect	0xc	timer_countdown_final	se_timeout2.wav; src/FrontFrame.cpp:94 spell timer under 2 seconds
+sound_effect	13	power_level_up	se_powerup.wav; src/ItemRewardHelpers.cpp:21,67,80,88 when add_power_and_check_level crosses a level
+sound_effect	14	pause	se_pause.wav; src/PauseTransitions.cpp:68,102
+sound_effect	16	menu_invalid	se_invalid.wav; src/TitleInf.cpp:940,1543, src/StoneMenuUpdate.cpp:181
+sound_effect	17	extend	se_extend.wav; also written 0x11 at src/PlayerRecordItemProgress.cpp:80 award_extend; replay saved (src/TitleReplaySave.cpp:122, src/PauseInfMenu.cpp:402) and unlock code (src/TitleAchievements.cpp:137)
+sound_effect	0x12	laser_fire	se_lazer00.wav; stored, not passed: src/BulletRunExtendedCommands.cpp:631 infinite laser sound, played at src/LaserInfiniteInitialize.cpp:54
+sound_effect	20	player_beam_loop	se_lazer02.wav (looping row); src/PlayerShotSpreadInitialization.cpp:14, panned at src/PlayerShotPhaseBeam.cpp:31, cancelled at :65 and src/PlayerShotFollowBeam.cpp:77
+sound_effect	21	bullet_fire	se_tan00.wav; stored, not passed: src/ShotMetadata.cpp:6 default ShotMetadata::sound, played at src/BulletFire.cpp:20
+sound_effect	27	shot_burst	se_tan00.wav; also written 0x1b at src/ReimuBombOrbLifecycle.cpp:30 and src/ReimuBombUpdate.cpp:73; src/PlayerShotCancellationStrip.cpp:15
+sound_effect	0x1c	stone_gauge_complete	se_power0.wav; src/WeaponStoneCompleteItemProgress.cpp:12
+sound_effect	30	shot_charge	se_ch00.wav; cancelled when firing stops at src/PlayerShotControllerFrame.cpp:24
+sound_effect	0x21	spell_card_declare	se_cat00.wav; src/CardStartSpell.cpp:89
+sound_effect	0x22	enemy_damage	se_damage00.wav; src/EnemyDamageFrame.cpp:192
+sound_effect	0x23	enemy_damage_low_health	se_damage01.wav; src/EnemyDamageFrame.cpp:190 when phase health is under 200/900
+sound_effect	0x24	enemy_damage_blocked	se_nodamage.wav; src/EnemyDamageFrame.cpp:116 bomb damage scaled to zero
+sound_effect	0x25	item_collect	se_item00.wav; src/ItemInfUpdateMain.cpp:201
+sound_effect	38	bullet_transform	se_kira00.wav; stored, not passed: src/ShotMetadata.cpp:6 default alternate_sound, copied to Bullet::sound_effect_index at src/BulletEmitter.cpp:239 and played by bullet commands
+sound_effect	0x27	bonus_tally_tick	se_kira01.wav; src/FrontFrame.cpp:36 every 4 tally frames
+sound_effect	40	player_shot_hit	se_kira02.wav; src/PlayerShotBasicHits.cpp:9 ShotInf::hit_sound
+sound_effect	42	graze	se_graze.wav; src/PlayerGrazeFeedback.cpp:42
+sound_effect	0x2c	bomb_slash	se_slash.wav; src/ReimuBombUpdate.cpp:53 at bomb age 40
+sound_effect	45	stone_guard_break	se_slash.wav; src/PlayerHit.cpp:30 when the weapon stone absorbs a hit (phase 1 to 2)
+sound_effect	0x2E	card_get	se_cardget.wav; src/CardFinishSpell.cpp:48 spell capture; also written 0x2e at src/PlayerRecordItemProgress.cpp:18 add_bombs
+sound_effect	0x2f	bonus_tally_finish	se_bonus.wav; src/FrontFrame.cpp:40
+sound_effect	48	bomb_item_appear	se_bonus2.wav; src/ItemLifecycle.cpp:24 bomb/bomb-piece item types 6, 7, 14
+sound_effect	0x31	bomb_start	se_nep00.wav; src/BombPulseStart.cpp:20, src/ReimuBombStart.cpp:14
+sound_effect	50	game_start	se_boon00.wav; src/TitleInf.cpp:1548,1653, src/TitleReplayList.cpp:162
+sound_effect	55	shot_charge_loop	se_ch03.wav (looping row); cancelled with 30 at src/PlayerShotControllerFrame.cpp:25
+sound_effect	65	missile_explosion	se_msl2.wav; src/PlayerShotExplosionHits.cpp:26,45
+sound_effect	0x45	spell_fault	se_fault.wav; src/CardFinishSpell.cpp:53 when spell flag bit 7 (requires_extra_sound) is set
+sound_effect	0x47	bullet_cancel	se_etbreak.wav; src/BulletCancel.cpp:41
+sound_effect	74	life_item_appear	se_bonus4.wav; src/ItemLifecycle.cpp:23 life-piece (4) and extend (5) items
+sound_effect	79	trophy_unlock	se_trophy.wav; src/TrophyTask.cpp:117
+sound_effect	0x50	warp_right	se_warpr.wav; src/PlayerMainFrame.cpp:44 movement mode other than 1
+sound_effect	0x51	warp_left	se_warpl.wav; src/PlayerMainFrame.cpp:35 movement mode 1 (dx negative)
+sound_effect	83	notice_popup	se_notice.wav; src/NoticeInfUpdate.cpp:36

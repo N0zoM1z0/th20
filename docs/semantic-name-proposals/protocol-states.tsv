@@ -1,0 +1,26 @@
+domain	value	name	evidence
+item_state	0	inactive	src/ItemLifecycle.cpp:13 retire clears it; src/ItemInfUpdateMain.cpp:32 and src/ItemDraw.cpp:16 skip the item
+item_state	1	falling	src/ItemSpawn.cpp:66 spawned items fall under gravity; src/ItemInfUpdateMain.cpp:41 checks the collection line and the screen edge
+item_state	2	launched	src/ItemLifecycle.cpp:37 activate; src/ItemInfUpdateMain.cpp:77 rises until the vertical velocity turns downward, then falls (1)
+item_state	3	collecting	src/ItemInfUpdateMain.cpp:53 above the collection line, during a bomb or dialogue: chases the player at growing speed
+item_state	4	attracted	src/ItemInfUpdateMain.cpp:211 inside the player's attraction radius: drifts toward the player at a third of the speed
+item_state	5	delayed	src/ItemSpawn.cpp:47 delayed spawn; src/ItemInfUpdateMain.cpp:35 counts the delay down, then activates
+anm_update_mode	0	ignores_game_freeze	src/AnimationFileSpawnChild.cpp:26 sprites spawned into a renderer group keep updating; src/AnimationUpdate.cpp:78 only mode 1 stops
+anm_update_mode	1	freezes_with_game	src/Animation.cpp:41 default; src/AnimationUpdate.cpp:78 returns without running the script while the game controller freezes animation
+anm_update_mode	2	first_update	src/AnimationFileScriptLoad.cpp:22 set before the first script step at load; :33 becomes 1 afterwards
+player_option_state	0	inactive	src/PlayerOptionFrame.cpp:22 skipped; src/PlayerOptionRebuild.cpp:95 options past the count; src/PlayerDeathProtocol.cpp:105
+player_option_state	2	active	src/PlayerOptionRebuild.cpp:88 set when the option sprite is spawned
+player_shot_state	0	inactive	src/PlayerShotReset.cpp:41
+player_shot_state	1	active	src/PlayerShotInitialize.cpp:28; src/PlayerShotBasicCallbacks.cpp:8 accelerates only while active
+player_shot_state	2	expiring	src/PlayerShotHitCompletion.cpp:9 after a hit, src/PlayerShotFollowBeam.cpp:75 beam retired; update callbacks return early (src/PlayerShotHoming.cpp:9)
+shot_sweep_mode	0	seeking	src/PlayerShotTargetedSweep.cpp:7 looks for an enemy level with the shot; src/PlayerShotHorizontalInitialization.cpp:39
+shot_sweep_mode	1	aligning	src/PlayerShotTargetedSweep.cpp:23 stops for four frames once a target is found
+shot_sweep_mode	2	sweeping	src/PlayerShotTargetedSweep.cpp:44 flies horizontally toward the target at speed 14
+pause_replay_view	0	none	src/PauseInfMenu.cpp:478 replay saving finished
+pause_replay_view	1	slot_list	src/PauseInfMenu.cpp:326 replay slots loaded; src/PauseInfDraw.cpp:37 draws the slot list
+pause_replay_view	2	name_entry	src/PauseInfMenu.cpp:452; src/PauseInfDraw.cpp:38 draws the name entry
+hit_shape	0	rectangle	src/DamageRegion.cpp:12 HitInf::intersects tests rectangle_rectangle/rectangle_circle; configure_rectangle sets it
+hit_shape	1	circle	src/DamageRegion.cpp:20 rectangle_circle or a radius sum; configure_circle sets it
+hit_shape	2	ellipse	src/DamageRegion.cpp:27 rectangle_ellipse/circle_ellipse
+hit_shape	3	regular_polygon	src/DamageRegion.cpp:35 rectangle_regular_polygon/circle_regular_polygon with `sides`
+hit_shape	4	star	src/DamageRegion.cpp:43 rectangle_star/circle_star with two radii

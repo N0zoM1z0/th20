@@ -17,34 +17,55 @@ acceptance.
   ([POSITION_INDEPENDENCE.md](POSITION_INDEPENDENCE.md)), and a full Lunatic
   all-clear replay matches the original frame by frame
   ([REPLAY_TESTING.md](REPLAY_TESTING.md)).
-- **Semantic phase.** The policy is in
-  [SEMANTIC_RECONSTRUCTION.md](SEMANTIC_RECONSTRUCTION.md), the subsystem
-  navigation in [SEMANTIC_INDEX.md](SEMANTIC_INDEX.md) and every accepted
-  batch in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md). Both debt scanners
-  report zero: this repository's
-  (`scripts/repo-python scripts/report-semantic-debt.py`: offset-named
-  members, offset or size suffixes, address names, view overlays,
-  `Native*` names, raw offsets, absolute addresses and link-time aliases) and
-  TH08's own `report-semantic-debt.py` run over `src/` (raw member access,
-  absolute addresses, anonymous identifiers, opaque storage). The game link
-  binds no name by address: every declared name has a definition.
+- **Semantic phase.** Complete against TH08's six closures
+  (TH08 `SEMANTIC_PLAYBOOK.md`, "Define completion as several closures").
+  The policy is in [SEMANTIC_RECONSTRUCTION.md](SEMANTIC_RECONSTRUCTION.md),
+  navigation and the protocol domains in [SEMANTIC_INDEX.md](SEMANTIC_INDEX.md),
+  and every accepted batch in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md).
 
 All 3,815 units compare exact; the game links, is position independent and
 replays the Lunatic all-clear with the original's state sequence.
 
+## Semantic closures
+
+- **Representation.** No overlay view, raw offset, absolute address,
+  offset-named member or address-named identifier is left: both this
+  repository's `report-semantic-debt.py` and TH08's scanner run over `src/`
+  report zero. Four places keep the original's representation and say why
+  ([index](SEMANTIC_INDEX.md#representation-that-stays-as-it-is)).
+- **Consumer.** Names come from cited producers and consumers
+  ([proposals](semantic-name-proposals/)). Every `unread_*`/`unused_*` name
+  is checked against the sources by `scripts/semantic/check_unread_names.py`;
+  four contradicted names were renamed. Values no code sets say so in their
+  evidence. A few names rest on a single consumer (stone menu handles, the
+  front tally group, the `ExtendedCommand` operand roles); their rows record
+  it.
+- **Protocol.** 1,428 values in 118 domains (script opcodes and
+  variables, render modes, scene, sound, display and input ids, game flow,
+  menu, sprite and object states) are enums in seven `*Protocol.hpp`
+  headers. Every dispatcher, the state transitions around and between them,
+  and the value fields with one meaning use them. Seven index or
+  random-pick switches and a few boolean, index or unsettled fields stay
+  numeric with a recorded reason ([index](SEMANTIC_INDEX.md#protocol-domains)).
+- **Ownership.** Each function has one source owner in
+  `config/match-units.toml`; the whole-game link binds every declared name
+  to a definition (no member view, no alias) and stays position independent.
+- **Oracle.** All units exact after a full rebuild; PI unchanged (five
+  baseline initialized-data differences); Lunatic replay equal (see
+  [REPLAY_TESTING.md](REPLAY_TESTING.md)); a headless smoke run reaches the
+  title and player select.
+- **Memory.** This page, the index, the history and the proposal tables
+  record the result. `scripts/final-check.py` guards it: the debt report
+  fails on any finding, `apply_protocols.py --check` fails on a numeric
+  protocol value or an unclassified numeric switch, and the unread-name
+  check fails on a read.
+
 ## Next work
 
-None is required for the semantic phase. Notes on evidence strength, for
-anyone revisiting names:
-
-- `unread_*`/`unused_*` names mean nothing in the reconstructed game reads
-  the field; each proposal row says how that was checked (source uses, and
-  for many fields a scan of the executable's instructions).
-- A few protocol names rest on a single consumer (stone menu handles, the
-  front tally group, the `ExtendedCommand` operand roles); their proposal
-  rows record that.
-- Two places keep the original's representation on purpose and say why in
-  [SEMANTIC_INDEX.md](SEMANTIC_INDEX.md#representation-that-stays-as-it-is).
+None is required for the semantic phase. Open questions that new evidence
+could settle: the meaning of `BulletDrops` modes 2 and 3 and of the laser
+`state = 3` written by `cancel_self`, and whether `player_state::clearing_lasers`
+is reachable.
 
 ## How to verify a semantic batch
 

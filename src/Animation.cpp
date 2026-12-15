@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "IntrusiveListAnimation.hpp"
 #include "Animation.hpp"
 #include "AnimationCallback.hpp"
@@ -38,7 +39,7 @@ void SprtInf::reset() {
     base.flags = {};
     base.flags.visibility_bits.visible = 1;
     base.flags.state_flags |= 1u;
-    base.flags.render_bits.mode = 1;
+    base.flags.render_bits.mode = anm_update_mode::freezes_with_game;
     script_time.reset();
     age.reset();
     base.variables.random_float_scale = 1.0f;
@@ -70,7 +71,7 @@ void SprtInf::reset() {
     base.secondary_alpha_interpolation.stop();
     base.u_scroll_speed_interpolation.stop();
     base.v_scroll_speed_interpolation.stop();
-    retirement_state = 0;
+    retirement_state = anm_retirement_state::alive;
 }
 FVector& SprtInf::position_ref() { return base.position; }
 float SprtInf::inherited_scale_y() {

@@ -1,3 +1,5 @@
+#include "AnimationProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "PlayerShotRecord.hpp"
@@ -19,7 +21,7 @@ std::int32_t ShotInf::update() {
         retire();
         return -1;
     }
-    if (state!=2) {
+    if (state!=player_shot_state::expiring) {
         motion.advance_angle(record->angular_velocity);
         motion.accelerate(record->acceleration);
     }
@@ -48,10 +50,10 @@ std::int32_t ShotInf::update() {
     }
     animation->entity_position=motion.position_ref();
     switch (animation->base.flags.orientation_bits.auto_rotate_mode) {
-    case 1:
+    case anm_auto_rotate::face_heading:
         animation->set_rotation(static_cast<float>(motion.angle_ref()));
         break;
-    case 2: {
+    case anm_auto_rotate::face_heading_upright: {
         Angle angle=motion.angle_ref();
         if (static_cast<float>(angle)>=constants::negative_pi/2.0f &&
             static_cast<float>(angle)<=constants::pi/2.0f) {
@@ -63,17 +65,17 @@ std::int32_t ShotInf::update() {
         }
         break;
     }
-    case 3: {
+    case anm_auto_rotate::face_away: {
         auto& direction=motion.angle_ref();
         animation->set_rotation(normalize_angle(static_cast<float>(direction+constants::pi)));
         break;
     }
-    case 4: {
+    case anm_auto_rotate::heading_plus_quarter_turn: {
         auto& direction=motion.angle_ref();
         animation->set_rotation(normalize_angle(static_cast<float>(direction+constants::pi/2.0f)));
         break;
     }
-    case 5: {
+    case anm_auto_rotate::heading_minus_quarter_turn: {
         auto& direction=motion.angle_ref();
         animation->set_rotation(normalize_angle(static_cast<float>(direction-constants::pi/2.0f)));
         break;

@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "ReimuBomb.hpp"
 #include "BombPulse.hpp"
@@ -50,7 +51,7 @@ std::int32_t BombReimuAInf::update() {
             } else if (age.equals(40)) {
                 Angle angle(0.0f);
                 orb = &group->entries[8];
-                process_sound.request_effect_at(0x2c,player(0)->position_ref().x);
+                process_sound.request_effect_at(sound_effect::bomb_slash,player(0)->position_ref().x);
                 for (std::int32_t index = 0; index < 8; ++index, ++orb) {
                     orb->initialize(index,player(0)->position_ref(),7);
                     orb->motion.select_orbit();
@@ -70,7 +71,7 @@ std::int32_t BombReimuAInf::update() {
             if (orb->damage.resolve()) {
                 if (orb->damage.resolve()->accumulated_damage_value() >= 300) {
                     orb->retire();
-                    process_sound.request_effect_at(0x1b,orb->motion.position_ref().x);
+                    process_sound.request_effect_at(sound_effect::shot_burst,orb->motion.position_ref().x);
                     screen_effect_default(1,4,6,6,0);
                     continue;
                 }

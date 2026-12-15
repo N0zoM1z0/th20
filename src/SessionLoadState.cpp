@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "Session.hpp"
 
 #include <algorithm>
@@ -85,7 +86,7 @@ void PlayerTable::set_scaled_bounded_value(float value) {
         bounded_value = bounded_minimum;
 }
 
-bool Session::is_practice() { return practice_mode != 0; }
+bool Session::is_practice() { return practice_mode != practice_kind::none; }
 void Session::clear_high_score_beaten() { flags.bits &= ~8u; }
 void Session::set_advancing_stage(std::uint32_t value) { flags.fields.advancing_stage = value; }
 void Session::set_high_score(std::uint64_t value) { high_score = value; }

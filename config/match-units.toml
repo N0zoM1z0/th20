@@ -11086,8 +11086,8 @@ relocations = [
 source = "src/GameController.cpp"
 object = "build/gpt61-player-state-canonical/GameController.obj"
 profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::GameInf::restart"]
-symbol = "?restart@GameInf@th20@@QBEHXZ"
+functions = ["th20::GameInf::replay_mode_value"]
+symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ"
 target_address = 0x00488830
 size = 20
 relocations = [
@@ -28372,8 +28372,8 @@ relocations = []
 source = "src/CardFinishStatusHelpers.cpp"
 object = "build/core1000-canonical/CardFinishStatusHelpers.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::ReplayInf::is_paused"]
-symbol = "?is_paused@ReplayInf@@QBEHXZ"
+functions = ["th20::ReplayInf::is_playing_back"]
+symbol = "?is_playing_back@ReplayInf@@QBEHXZ"
 target_address = 0x00488800
 size = 41
 relocations = []
@@ -28456,7 +28456,7 @@ relocations = [
   { offset = 0xCC, type = "DIR32", symbol = "?current_front@th20@@3PAVFrontInf@1@A", target = 0x005C06A4 },
   { offset = 0xD1, type = "REL32", symbol = "?report_spell_result@FrontInf@th20@@QAEXHH@Z", target = 0x004B90E0 },
   { offset = 0xD8, type = "DIR32", symbol = "?current_replay_record@th20@@3PAVReplayInf@@A", target = 0x005C60FC },
-  { offset = 0xDD, type = "REL32", symbol = "?is_paused@ReplayInf@@QBEHXZ", target = 0x00488800 },
+  { offset = 0xDD, type = "REL32", symbol = "?is_playing_back@ReplayInf@@QBEHXZ", target = 0x00488800 },
   { offset = 0xEA, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0xEF, type = "REL32", symbol = "?is_spell_practice@Session@th20@@QAE_NXZ", target = 0x00488850 },
   { offset = 0x112, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
@@ -31193,7 +31193,7 @@ relocations = [
   { offset = 0x17D, type = "DIR32", symbol = "?one_hundred_double@constants@th20@@3NB", target = 0x0056FE70 },
   { offset = 0x194, type = "REL32", symbol = "?encode_time@CardInf@th20@@QAEXHH@Z", target = 0x00488990 },
   { offset = 0x1B7, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x1BC, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x1BC, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x1D1, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x1D6, type = "REL32", symbol = "?clamped_stage@Session@th20@@QAEHXZ", target = 0x00474D60 },
   { offset = 0x1E3, type = "DIR32", symbol = "?current_replay_record@th20@@3PAVReplayInf@@A", target = 0x005C60FC },
@@ -35247,7 +35247,7 @@ relocations = [
   { offset = 0x53, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
   { offset = 0xAC, type = "REL32", symbol = "?clear_capture_effect_flag@CardInf@th20@@QAEXXZ", target = 0x004888C0 },
   { offset = 0xB3, type = "DIR32", symbol = "?current_replay_record@th20@@3PAVReplayInf@@A", target = 0x005C60FC },
-  { offset = 0xB8, type = "REL32", symbol = "?is_paused@ReplayInf@@QBEHXZ", target = 0x00488800 },
+  { offset = 0xB8, type = "REL32", symbol = "?is_playing_back@ReplayInf@@QBEHXZ", target = 0x00488800 },
   { offset = 0xC5, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0xCA, type = "REL32", symbol = "?is_spell_practice@Session@th20@@QAE_NXZ", target = 0x00488850 },
   { offset = 0xED, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
@@ -38277,7 +38277,7 @@ relocations = [
   { offset = 0x242, type = "REL32", symbol = "?release_scene_task@th20@@YAXPAX@Z", target = 0x004217C0 },
   { offset = 0x266, type = "REL32", symbol = "?create_game_controller@th20@@YAPAVGameInf@1@H@Z", target = 0x004BEC70 },
   { offset = 0x274, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x279, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x279, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x2A3, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
   { offset = 0x2A9, type = "REL32", symbol = "?destroy_game_controller@th20@@YAXPAVGameInf@1@@Z", target = 0x004BD3D0 },
   { offset = 0x2C2, type = "REL32", symbol = "?create_game_controller@th20@@YAPAVGameInf@1@H@Z", target = 0x004BEC70 },
@@ -43620,7 +43620,7 @@ relocations = [
   { offset = 0xA6E, type = "REL32", symbol = "?set_power@PlayerRecord@th20@@QAEXH@Z", target = 0x004BE0A0 },
   { offset = 0xA74, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0xA79, type = "REL32", symbol = "?clear_high_score_beaten@Session@th20@@QAEXXZ", target = 0x004BD940 },
-  { offset = 0xA82, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0xA82, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0xA8C, type = "DIR32", symbol = "?achievement_stage_mode@th20@@3HA", target = 0x005AFCFC },
   { offset = 0xA95, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
   { offset = 0xA9A, type = "REL32", symbol = "?primary_profile@ScoreInf@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
@@ -43726,7 +43726,7 @@ relocations = [
   { offset = 0xF2F, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0xF34, type = "REL32", symbol = "?interrupt_animation_mode2@th20@@YIXPAVSprtInf@1@@Z", target = 0x00486330 },
   { offset = 0xF3B, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0xF40, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0xF40, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0xF49, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0xF4E, type = "REL32", symbol = "?is_practice@Session@th20@@QAE_NXZ", target = 0x004BD820 },
   { offset = 0xF5B, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
@@ -43898,12 +43898,12 @@ relocations = [
   { offset = 0x26, type = "REL32", symbol = "?add_music_frames@PlayerTable@th20@@QAEXH@Z", target = 0x004BCD50 },
   { offset = 0x2C, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x43, type = "REL32", symbol = "?stage_finish_requested@GameInf@th20@@QBEEXZ", target = 0x004AB270 },
-  { offset = 0x86, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x86, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x9C, type = "DIR32", symbol = "?current_pause@th20@@3PAVPauseInf@@A", target = 0x005C60BC },
   { offset = 0xA1, type = "REL32", symbol = "?open_replay_result@PauseInf@@QAEXXZ", target = 0x004E5F30 },
-  { offset = 0xAA, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0xAA, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0xCE, type = "REL32", symbol = "?screen_effect_priority@th20@@YAPAVScreenInf@@HIIIIH@Z", target = 0x004250C0 },
-  { offset = 0xD9, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0xD9, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0xF1, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0xF6, type = "REL32", symbol = "?mode@Session@th20@@QAEHXZ", target = 0x004640A0 },
   { offset = 0x102, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
@@ -45506,7 +45506,7 @@ relocations = [
   { offset = 0x417, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x41C, type = "REL32", symbol = "?clamped_stage@Session@th20@@QAEHXZ", target = 0x00474D60 },
   { offset = 0x427, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x42C, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x42C, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x435, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x43A, type = "REL32", symbol = "?clamped_continue_count@Session@th20@@QAEHXZ", target = 0x004B7FA0 },
   { offset = 0x46D, type = "DIR32", symbol = "$SG189800", target = 0x00570638 },
@@ -46872,7 +46872,7 @@ relocations = [
   { offset = 0x28, type = "REL32", symbol = "?character_value@PlayerRecord@th20@@QAEHXZ", target = 0x00412730 },
   { offset = 0x31, type = "REL32", symbol = "?configure_from_record@WeaponStoneInf@th20@@QAEXH@Z", target = 0x00534080 },
   { offset = 0x38, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x3D, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x3D, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x61, type = "REL32", symbol = "?begin@th20@@YA?AUIntegerIterator@1@W4ProgressComponents@1@@Z", target = 0x00461510 },
   { offset = 0x73, type = "REL32", symbol = "?end@th20@@YA?AUIntegerIterator@1@W4ProgressComponents@1@@Z", target = 0x004615D0 },
   { offset = 0x80, type = "REL32", symbol = "??EIntegerIterator@th20@@QAEAAU01@XZ", target = 0x00461860 },
@@ -57846,7 +57846,7 @@ relocations = [
   { offset = 0x93A, type = "REL32", symbol = "?clamped_lives@PlayerRecord@th20@@QAEHXZ", target = 0x004B80B0 },
   { offset = 0x959, type = "REL32", symbol = "?equals@Timer@th20@@QBE_NH@Z", target = 0x004785E0 },
   { offset = 0x966, type = "DIR32", symbol = "?current_replay_record@th20@@3PAVReplayInf@@A", target = 0x005C60FC },
-  { offset = 0x96B, type = "REL32", symbol = "?is_paused@ReplayInf@@QBEHXZ", target = 0x00488800 },
+  { offset = 0x96B, type = "REL32", symbol = "?is_playing_back@ReplayInf@@QBEHXZ", target = 0x00488800 },
   { offset = 0x975, type = "DIR32", symbol = "?current_pause@th20@@3PAVPauseInf@@A", target = 0x005C60BC },
   { offset = 0x97A, type = "REL32", symbol = "?open_stage_result@PauseInf@@QAEXXZ", target = 0x004E5BD0 },
   { offset = 0x997, type = "REL32", symbol = "??ETimer@th20@@QAEXH@Z", target = 0x00423540 },
@@ -58240,7 +58240,7 @@ target_address = 0x004BD6E0
 size = 45
 relocations = [
   { offset = 0x9, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0xE, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0xE, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x17, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
   { offset = 0x1C, type = "REL32", symbol = "?current_seconds@WindowState@th20@@QAENXZ", target = 0x0041CB10 },
 ]
@@ -66271,7 +66271,7 @@ relocations = [
   { offset = 0x0075, type = "REL32", symbol = "?change_substate@PauseInf@@QAEXH@Z", target = 0x004E69A0 },
   { offset = 0x0091, type = "REL32", symbol = "?set_count@Cursor@th20@@QAEXH@Z", target = 0x0049C4E0 },
   { offset = 0x0098, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x009D, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x009D, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x00BD, type = "REL32", symbol = "?exclude@Cursor@th20@@QAEXI@Z", target = 0x004E1AB0 },
   { offset = 0x00D9, type = "REL32", symbol = "?exclude@Cursor@th20@@QAEXI@Z", target = 0x004E1AB0 },
   { offset = 0x00DF, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
@@ -66369,7 +66369,7 @@ relocations = [
   { offset = 0x0956, type = "REL32", symbol = "?resolve_child_handle@SprtID@th20@@QAE?AU12@HH@Z", target = 0x0044C7B0 },
   { offset = 0x095D, type = "REL32", symbol = "?pause_child_event6@th20@@YIX$$QAUSprtID@1@@Z", target = 0x004644F0 },
   { offset = 0x0964, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x0969, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x0969, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x0989, type = "REL32", symbol = "?change_substate@PauseInf@@QAEXH@Z", target = 0x004E69A0 },
   { offset = 0x0999, type = "REL32", symbol = "?change_substate@PauseInf@@QAEXH@Z", target = 0x004E69A0 },
   { offset = 0x09C6, type = "REL32", symbol = "?resolve_child_handle@SprtID@th20@@QAE?AU12@HH@Z", target = 0x0044C7B0 },
@@ -66401,7 +66401,7 @@ relocations = [
   { offset = 0x0C32, type = "REL32", symbol = "?pause_child_event6@th20@@YIX$$QAUSprtID@1@@Z", target = 0x004644F0 },
   { offset = 0x0C43, type = "REL32", symbol = "??4Cursor@th20@@QAEHH@Z", target = 0x004BED50 },
   { offset = 0x0C4A, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x0C4F, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x0C4F, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x0C6F, type = "REL32", symbol = "?change_substate@PauseInf@@QAEXH@Z", target = 0x004E69A0 },
   { offset = 0x0C83, type = "REL32", symbol = "?retire@SprtID@th20@@QAEXXZ", target = 0x0044FCD0 },
   { offset = 0x0C90, type = "REL32", symbol = "?change_substate@PauseInf@@QAEXH@Z", target = 0x004E69A0 },
@@ -66749,7 +66749,7 @@ relocations = [
   { offset = 0x2903, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x2908, type = "REL32", symbol = "?is_practice@Session@th20@@QAE_NXZ", target = 0x004BD820 },
   { offset = 0x2919, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x291E, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x291E, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x292D, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x2937, type = "REL32", symbol = "?main_stone_value@PlayerRecord@th20@@QAEHXZ", target = 0x0041CAB0 },
   { offset = 0x294A, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
@@ -66769,7 +66769,7 @@ relocations = [
   { offset = 0x29EE, type = "REL32", symbol = "?retire@SprtID@th20@@QAEXXZ", target = 0x0044FCD0 },
   { offset = 0x29FF, type = "REL32", symbol = "?retire@SprtID@th20@@QAEXXZ", target = 0x0044FCD0 },
   { offset = 0x2A06, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x2A0B, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x2A0B, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x2A16, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x2A1B, type = "REL32", symbol = "?set_next_scene@Graphics@th20@@QAEXH@Z", target = 0x004BE250 },
   { offset = 0x2A23, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
@@ -68448,7 +68448,7 @@ relocations = [
   { offset = 0xEE1, type = "REL32", symbol = "?player_record@Context@th20@@QAEPAUPlayerRecord@2@XZ", target = 0x0041CAF0 },
   { offset = 0xEE8, type = "REL32", symbol = "?clamped_option_units@PlayerRecord@th20@@QAEHXZ", target = 0x004993B0 },
   { offset = 0xF0B, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0xF10, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0xF10, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0xF30, type = "DIR32", symbol = "__real@00000000", target = 0x0056E0E8 },
   { offset = 0xF3B, type = "REL32", symbol = "?starting_new_game@th20@@YAHXZ", target = 0x0049C000 },
   { offset = 0xF71, type = "REL32", symbol = "?get@EnemyID@@QBEIXZ", target = 0x0040C300 },
@@ -73507,7 +73507,7 @@ target_address = 0x004BC570
 size = 1836
 relocations = [
   { offset = 0xF, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x14, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x14, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x1D, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x22, type = "REL32", symbol = "?clamped_stage@Session@th20@@QAEHXZ", target = 0x00474D60 },
   { offset = 0x2C, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
@@ -73521,7 +73521,7 @@ relocations = [
   { offset = 0x73, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x78, type = "REL32", symbol = "?is_practice@Session@th20@@QAE_NXZ", target = 0x004BD820 },
   { offset = 0x89, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x8E, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x8E, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x98, type = "DIR32", symbol = "?current_pause@th20@@3PAVPauseInf@@A", target = 0x005C60BC },
   { offset = 0x9D, type = "REL32", symbol = "?open_replay_result@PauseInf@@QAEXXZ", target = 0x004E5F30 },
   { offset = 0xA8, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
@@ -73536,7 +73536,7 @@ relocations = [
   { offset = 0xF8, type = "REL32", symbol = "__aulldiv", target = 0x00543200 },
   { offset = 0x11A, type = "REL32", symbol = "?record_practice_score@ProgressSpell@th20@@QAEX_K@Z", target = 0x004BE2D0 },
   { offset = 0x121, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x126, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x126, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x12F, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x134, type = "REL32", symbol = "?is_spell_practice@Session@th20@@QAE_NXZ", target = 0x00488850 },
   { offset = 0x141, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
@@ -73578,7 +73578,7 @@ relocations = [
   { offset = 0x28C, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
   { offset = 0x291, type = "REL32", symbol = "?increment_continue_statistic@ScoreInf@th20@@QAEXH@Z", target = 0x004BCF60 },
   { offset = 0x298, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x29D, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x29D, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x2AB, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
   { offset = 0x2B0, type = "REL32", symbol = "?primary_profile@ScoreInf@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
   { offset = 0x2BD, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
@@ -73645,7 +73645,7 @@ relocations = [
   { offset = 0x523, type = "REL32", symbol = "?player_table@th20@@YAAAUPlayerTable@1@XZ", target = 0x00498F40 },
   { offset = 0x52A, type = "REL32", symbol = "?clamped_miss_count@PlayerTable@th20@@QAEHXZ", target = 0x00499580 },
   { offset = 0x530, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x535, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x535, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x543, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
   { offset = 0x548, type = "REL32", symbol = "?primary_profile@ScoreInf@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
   { offset = 0x555, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
@@ -73674,9 +73674,9 @@ relocations = [
   { offset = 0x66C, type = "REL32", symbol = "?commit_elapsed_play_time@Session@th20@@QAEXXZ", target = 0x004BCE10 },
   { offset = 0x674, type = "REL32", symbol = "?request_stage_finish@GameInf@th20@@QAEXXZ", target = 0x004BD980 },
   { offset = 0x680, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x685, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x685, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x68F, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x694, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x694, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x69E, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
   { offset = 0x6A3, type = "REL32", symbol = "?primary_profile@ScoreInf@th20@@QAEPAUProgressProfile@2@XZ", target = 0x0050FC50 },
   { offset = 0x6B3, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
@@ -73736,7 +73736,7 @@ target_address = 0x004BCE10
 size = 223
 relocations = [
   { offset = 0xB, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x10, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x10, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x1D, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
   { offset = 0x22, type = "REL32", symbol = "?next_scene_value@Graphics@th20@@QBEHXZ", target = 0x004AC0C0 },
   { offset = 0x30, type = "DIR32", symbol = "?process_graphics@th20@@3UGraphics@1@A", target = 0x005C4D40 },
@@ -75607,7 +75607,7 @@ relocations = [
   { offset = 0x1CB, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x1D0, type = "REL32", symbol = "?is_practice@Session@th20@@QAE_NXZ", target = 0x004BD820 },
   { offset = 0x1F1, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x1F6, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x1F6, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x205, type = "REL32", symbol = "?player_record@th20@@YAPAUPlayerRecord@1@H@Z", target = 0x00464080 },
   { offset = 0x20F, type = "REL32", symbol = "?main_stone_value@PlayerRecord@th20@@QAEHXZ", target = 0x0041CAB0 },
   { offset = 0x21C, type = "DIR32", symbol = "?progress_save_manager@th20@@3PAVScoreInf@1@A", target = 0x005C6108 },
@@ -76060,7 +76060,7 @@ relocations = [
   { offset = 0x3E, type = "REL32", symbol = "?front_animation_file@FrontInf@th20@@QAEPAVSprtGroupInf@2@XZ", target = 0x004B8250 },
   { offset = 0x55, type = "REL32", symbol = "?retire@SprtID@th20@@QAEXXZ", target = 0x0044FCD0 },
   { offset = 0x5C, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x61, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x61, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x7D, type = "DIR32", symbol = "$SG192600", target = 0x00570638 },
   { offset = 0x89, type = "REL32", symbol = "?spawn_secondary@SprtGroupInf@th20@@QAE?AUSprtID@2@PBDHPAPAVSprtInf@2@@Z", target = 0x0049E080 },
   { offset = 0xAE, type = "DIR32", symbol = "$SG192601", target = 0x00570638 },
@@ -82410,7 +82410,7 @@ relocations = [
   { offset = 0x82a, type = "REL32", symbol = "?player_record@Context@th20@@QAEPAUPlayerRecord@2@XZ", target = 0x41caf0 },
   { offset = 0x831, type = "REL32", symbol = "?clamped_option_units@PlayerRecord@th20@@QAEHXZ", target = 0x4993b0 },
   { offset = 0x83c, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x5ba828 },
-  { offset = 0x841, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x488830 },
+  { offset = 0x841, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x488830 },
   { offset = 0x84a, type = "REL32", symbol = "?starting_new_game@th20@@YAHXZ", target = 0x49c000 },
   { offset = 0x874, type = "REL32", symbol = "?enemy_controller@Context@th20@@QAEPAVEnemyCtrlInf@@XZ", target = 0x412730 },
   { offset = 0x887, type = "REL32", symbol = "?selected@EnemyCtrlInf@@QAEPAVEnemyInf@@I@Z", target = 0x485660 },
@@ -84692,7 +84692,7 @@ relocations = [
   { offset = 0x55, type = "DIR32", symbol = "?session@th20@@3USession@1@A", target = 0x005BA568 },
   { offset = 0x5A, type = "REL32", symbol = "?is_spell_practice@Session@th20@@QAE_NXZ", target = 0x00488850 },
   { offset = 0x6B, type = "DIR32", symbol = "?current_game_controller@th20@@3PAVGameInf@1@A", target = 0x005BA828 },
-  { offset = 0x70, type = "REL32", symbol = "?restart@GameInf@th20@@QBEHXZ", target = 0x00488830 },
+  { offset = 0x70, type = "REL32", symbol = "?replay_mode_value@GameInf@th20@@QBEHXZ", target = 0x00488830 },
   { offset = 0x83, type = "DIR32", symbol = "?current_stage_definition@th20@@3PAUStageDefinition@1@A", target = 0x005C6110 },
   { offset = 0x99, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
   { offset = 0xA8, type = "REL32", symbol = "_strlen", target = 0x0054FE20 },

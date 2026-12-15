@@ -577,7 +577,7 @@ th20::PlayerShotController::PlayerShotController,0x004F4B80,function
 th20::GameInf::GameController,0x004B9DF0,function
 th20::GameInf::update_suppressed,0x00424030,function
 th20::GameInf::animation_frozen,0x00424060,function
-th20::GameInf::restart,0x00488830,function
+th20::GameInf::replay_mode_value,0x00488830,function
 th20::GameInf::clear_stage_clearing,0x004BD920,function
 th20::Bullet::Bullet,0x0047BE00,function
 th20::Bullet::~Bullet,0x0047C470,function
@@ -1455,7 +1455,7 @@ th20::ProgressSpell::increment_capture,0x00488510,function
 th20::ScoreInf::fallback_profile,0x00488700,function
 "std::array<ProgressSpell,123>::operator[]",0x00486E10,function
 th20::CardInf::finish_spell,0x004878B0,function
-th20::ReplayInf::is_paused,0x00488800,function
+th20::ReplayInf::is_playing_back,0x00488800,function
 th20::CardInf::requires_extra_sound,0x00488880,function
 th20::SprtInf::activate_display,0x00477450,function
 th20::SprtInf::finish_stage,0x00488900,function

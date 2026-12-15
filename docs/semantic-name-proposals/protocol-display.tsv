@@ -1,0 +1,12 @@
+domain	value	name	evidence
+display_mode	0	fullscreen_small	src/WindowCreation.cpp:35 modes below 3 are fullscreen; src/WindowLayout.cpp default branch 640x480
+display_mode	1	fullscreen_medium	src/WindowLayout.cpp:128 960x720 at scale 1.5
+display_mode	2	fullscreen_large	src/WindowLayout.cpp:124 1280x960 at scale 2
+display_mode	3	windowed_small	src/WindowLayout.cpp default branch 640x480; src/MainStartup.cpp:179
+display_mode	4	windowed_medium	src/WindowLayout.cpp:128 960x720
+display_mode	5	windowed_large	src/WindowLayout.cpp:124 1280x960
+display_mode	6	windowed_extra_large	src/WindowLayout.cpp:120 1920x1440
+display_mode	7	windowed_huge	src/WindowLayout.cpp:116 2560x1920
+display_mode	8	desktop_snapped	src/WindowLayout.cpp:60 desktop size, viewport grows in half-frame steps; default in src/ConfigurationValue.cpp:6
+display_mode	9	desktop_stretched	src/WindowLayout.cpp:83 desktop size, viewport stretched to the desktop aspect
+display_mode	10	count	src/GraphicsConfigurationFile.cpp:38 a saved mode at or above the count resets the configuration

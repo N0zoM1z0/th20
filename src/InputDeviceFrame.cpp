@@ -1,5 +1,6 @@
 // InputDevice frame poll (0x00421B00): keyboard, DirectInput and XInput
 // reads and the shared input-history update.
+#include "SystemProtocol.hpp"
 #include "WindowState.hpp"
 #include "InputState.hpp"
 #include "InputInf.hpp"
@@ -26,13 +27,13 @@ std::uint32_t InputDevice::poll() {
     const InputBindings& bindings = *process_input_inf->bindings_for_view(secondary_view);
 
     switch (kind) {
-    case 0: {
+    case input_device_kind::keyboard: {
         if (window_state.active != 0) {
             GetKeyboardState(raw);
             if (initial_flags != flags)
                 process_input_inf->set_last_input_kind(kind);
             switch (kind) {
-            case 0: {
+            case input_device_kind::keyboard: {
                 flags |= (raw[bindings.keyboard.slot4] & 0x80) ? 0x10u : 0;
                 flags |= (raw[bindings.keyboard.slot5] & 0x80) ? 0x20u : 0;
                 flags |= (raw[bindings.keyboard.slot6] & 0x80) ? 0x40u : 0;
@@ -58,7 +59,7 @@ std::uint32_t InputDevice::poll() {
             }
         }
     } break;
-    case 2: {
+    case input_device_kind::xinput: {
         XINPUT_STATE state;
         std::memset(&state, 0, sizeof(state));
         const DWORD xinput_status = XInputGetState(xinput_index, &state);
@@ -96,7 +97,7 @@ std::uint32_t InputDevice::poll() {
                 process_input_inf->set_last_input_kind(kind);
         }
     } break;
-    case 1: {
+    case input_device_kind::direct_input: {
         // A Poll or GetDeviceState failure exits without committing a new
         // button history.
         initial_flags = flags;

@@ -1,3 +1,5 @@
+#include "StageScriptProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "DialogueText.hpp"
 #include "WindowState.hpp"
@@ -77,26 +79,26 @@ std::int32_t MsgInf::execute_frame() {
     }
     while (static_cast<int>(script_time) >= *reinterpret_cast<const std::uint16_t*>(script)) {
         switch (reinterpret_cast<const DialogueCommand*>(script)->opcode) {
-        case 0:
+        case msg_opcode::end_script:
             return -1;
-        case 26:
+        case msg_opcode::use_alternate_font:
             flags.alternate_font = 1;
             break;
-        case 15:
+        case msg_opcode::write_first_line:
             {
                 DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(WriteLiveText<&MsgInf::first_line>(this, first_line.resolve())));
             }
             break;
-        case 16:
+        case msg_opcode::write_second_line:
             {
                 DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(WriteLiveText<&MsgInf::second_line>(this, second_line.resolve())));
             }
             break;
-        case 28:
+        case msg_opcode::set_text_position:
             text_position.x = DIALOGUE_ARGUMENT(float, 0) * constants::two;
             text_position.y = DIALOGUE_ARGUMENT(float, 1) * constants::two;
             break;
-        case 17:
+        case msg_opcode::text_line:
             if (line_index == 0) {
                 if (continue_box == 0) {
                     text_width = 0.0f;
@@ -122,11 +124,11 @@ std::int32_t MsgInf::execute_frame() {
                     DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(
                         WriteTextCopy<&MsgInf::first_line, false>(this, line, first_line.resolve())));
                     switch (speaker) {
-                    case 0:
+                    case msg_speaker::player:
                         first_line.set_position(text_position);
                         break;
-                    case 1:
-                    case 2:
+                    case msg_speaker::enemy:
+                    case msg_speaker::narrator:
                         first_line.set_position(text_position);
                         first_ruby.set_position(text_position);
                         second_line.set_position(text_position);
@@ -153,11 +155,11 @@ std::int32_t MsgInf::execute_frame() {
                     DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(
                         WriteTextCopy<&MsgInf::second_line, true>(this, line, second_line.resolve())));
                     switch (speaker) {
-                    case 0:
+                    case msg_speaker::player:
                         first_line.set_position(text_position);
                         break;
-                    case 1:
-                    case 2:
+                    case msg_speaker::enemy:
+                    case msg_speaker::narrator:
                         first_line.set_position(text_position);
                         first_ruby.set_position(text_position);
                         second_line.set_position(text_position);
@@ -167,7 +169,7 @@ std::int32_t MsgInf::execute_frame() {
                 }
             }
             break;
-        case 18: {
+        case msg_opcode::clear_text: {
             retire_box();
             { DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(ClearText<&MsgInf::first_line, 11, true>(this, first_line.resolve()))); }
             { DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(ClearText<&MsgInf::second_line, 11, true>(this, second_line.resolve()))); }
@@ -183,7 +185,7 @@ std::int32_t MsgInf::execute_frame() {
         }
         // The original case also retains the enclosing switch terminator.
         break;
-        case 1: {
+        case msg_opcode::show_player_portrait: {
             const int index = DIALOGUE_ARGUMENT(std::int32_t, 0);
             if (index == 0) {
                 portraits[index] = player(0)->animation_file_ref()->spawn(nullptr, player_dialogue_scripts[session.primary_profile_kind()], -1, nullptr);
@@ -194,42 +196,42 @@ std::int32_t MsgInf::execute_frame() {
             }
             break;
         }
-        case 2: {
+        case msg_opcode::show_enemy_portrait: {
             const int index = DIALOGUE_ARGUMENT(std::int32_t, 0);
             portrait_overlays[index] = enemy_controller(0)->animation_file(current_stage_definition->animation_groups[index].scripts.dialogue_portrait.words[StageAnimationReference::File])->spawn(
                 nullptr, current_stage_definition->animation_groups[index].scripts.dialogue_portrait.words[StageAnimationReference::Script], -1, nullptr);
             unread_overlay_flag = 0;
             break;
         }
-        case 31:
+        case msg_opcode::show_enemy_portrait_1:
             portrait_overlays[1] = enemy_controller(0)->animation_file(current_stage_definition->animation_groups[1].scripts.dialogue_portrait.words[StageAnimationReference::File])->spawn(
                 nullptr, current_stage_definition->animation_groups[1].scripts.dialogue_portrait.words[StageAnimationReference::Script], -1, nullptr);
             unread_overlay_flag = 0;
             break;
-        case 25:
+        case msg_opcode::set_text_offset_y:
             first_line.resolve()->position_offset_ref().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
             second_line.resolve()->position_offset_ref().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
             first_ruby.resolve()->position_offset_ref().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
             second_ruby.resolve()->position_offset_ref().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
             break;
-        case 23:
+        case msg_opcode::interrupt_player_portraits:
             portraits[0].interrupt(7);
             portraits[1].interrupt(7);
             break;
-        case 24:
+        case msg_opcode::interrupt_enemy_portraits:
             portrait_overlays[0].interrupt(7);
             portrait_overlays[1].interrupt(7);
             break;
-        case 4:
+        case msg_opcode::hide_player_portrait:
             cancel_animation_handle(portraits[DIALOGUE_ARGUMENT(std::int32_t, 0)]);
             portraits[DIALOGUE_ARGUMENT(std::int32_t, 0)] = 0;
             break;
-        case 5:
+        case msg_opcode::hide_enemy_portrait:
             cancel_animation_handle(portrait_overlays[DIALOGUE_ARGUMENT(std::int32_t, 0)]);
             portrait_overlays[DIALOGUE_ARGUMENT(std::int32_t, 0)] = 0;
             cancel_animation_handle(boss_name_animation);
             break;
-        case 6:
+        case msg_opcode::close_textbox:
             { DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(ClearText<&MsgInf::first_line, 11, false>(this, first_line.resolve()))); }
             { DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(ClearText<&MsgInf::second_line, 11, false>(this, second_line.resolve()))); }
             { DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(ClearText<&MsgInf::first_ruby, 18, false>(this, first_ruby.resolve()))); }
@@ -242,21 +244,21 @@ std::int32_t MsgInf::execute_frame() {
                 retire_box();
             }
             break;
-        case 33:
+        case msg_opcode::dim_portrait:
             if (DIALOGUE_ARGUMENT(std::int32_t, 0) == 0) {
                 pause_menu_event3(portraits[DIALOGUE_ARGUMENT(std::int32_t, 1)]);
             } else {
                 pause_menu_event3(portrait_overlays[DIALOGUE_ARGUMENT(std::int32_t, 1)]);
             }
             break;
-        case 34:
+        case msg_opcode::highlight_portrait:
             if (DIALOGUE_ARGUMENT(std::int32_t, 0) == 0) {
                 play_text_ready_event(portraits[DIALOGUE_ARGUMENT(std::int32_t, 1)]);
             } else {
                 play_text_ready_event(portrait_overlays[DIALOGUE_ARGUMENT(std::int32_t, 1)]);
             }
             break;
-        case 7:
+        case msg_opcode::focus_player:
             for (int i = 0; i < 4; ++i) {
                 pause_menu_event3(portrait_overlays[i]);
                 if (i == DIALOGUE_ARGUMENT(std::int32_t, 0)) {
@@ -266,7 +268,7 @@ std::int32_t MsgInf::execute_frame() {
                 }
             }
             cancel_animation_handle_mode2(unspawned_speaker_handle);
-            speaker = 0;
+            speaker = msg_speaker::player;
             first_line.resolve()->position_offset_ref().y = 0.0f;
             second_line.resolve()->position_offset_ref().y = 0.0f;
             first_ruby.resolve()->position_offset_ref().y = 0.0f;
@@ -275,7 +277,7 @@ std::int32_t MsgInf::execute_frame() {
             continue_box = 0;
             flags.alternate_font = 0;
             break;
-        case 8:
+        case msg_opcode::focus_enemy:
             for (int i = 0; i < 4; ++i) {
                 pause_menu_event3(portraits[i]);
                 if (i == DIALOGUE_ARGUMENT(std::int32_t, 0)) {
@@ -285,7 +287,7 @@ std::int32_t MsgInf::execute_frame() {
                 }
             }
             cancel_animation_handle_mode3(unspawned_speaker_handle);
-            speaker = 1;
+            speaker = msg_speaker::enemy;
             first_line.resolve()->position_offset_ref().y = 0.0f;
             second_line.resolve()->position_offset_ref().y = 0.0f;
             first_ruby.resolve()->position_offset_ref().y = 0.0f;
@@ -294,7 +296,7 @@ std::int32_t MsgInf::execute_frame() {
             continue_box = 0;
             flags.alternate_font = 0;
             break;
-        case 32:
+        case msg_opcode::set_speaker:
             cancel_animation_handle_mode3(unspawned_speaker_handle);
             speaker = DIALOGUE_ARGUMENT(std::int32_t, 0);
             first_line.resolve()->position_offset_ref().y = 0.0f;
@@ -305,13 +307,13 @@ std::int32_t MsgInf::execute_frame() {
             continue_box = 0;
             flags.alternate_font = 0;
             break;
-        case 9:
+        case msg_opcode::focus_narrator:
             for (int i = 0; i < 4; ++i) {
                 pause_menu_event3(portraits[i]);
                 pause_menu_event3(portrait_overlays[i]);
             }
             cancel_animation_handle_mode3(unspawned_speaker_handle);
-            speaker = 2;
+            speaker = msg_speaker::narrator;
             first_line.resolve()->position_offset_ref().y = 0.0f;
             second_line.resolve()->position_offset_ref().y = 0.0f;
             first_ruby.resolve()->position_offset_ref().y = 0.0f;
@@ -320,21 +322,21 @@ std::int32_t MsgInf::execute_frame() {
             continue_box = 0;
             flags.alternate_font = 0;
             break;
-        case 10:
+        case msg_opcode::set_skippable:
             flags.skip_allowed = DIALOGUE_ARGUMENT(std::int8_t, 0);
             break;
-        case 13:
+        case msg_opcode::set_player_expression:
             {
                 portraits[DIALOGUE_ARGUMENT(std::int32_t, 1)].interrupt_offset_7(
                     DIALOGUE_ARGUMENT(std::int32_t, 0) + 10 + (player_record(0)->main_stone_value() / 2) * 10);
             }
             break;
-        case 14:
+        case msg_opcode::set_enemy_expression:
             {
                 portrait_overlays[DIALOGUE_ARGUMENT(std::int32_t, 1)].interrupt_offset_7(DIALOGUE_ARGUMENT(std::int32_t, 0) + 10);
             }
             break;
-        case 11:
+        case msg_opcode::wait_input:
             if (static_cast<int>(wait) <= 0) {
                 wait = DIALOGUE_ARGUMENT(std::int32_t, 0);
             }
@@ -343,7 +345,7 @@ std::int32_t MsgInf::execute_frame() {
                 if (static_cast<int>(wait) <= 0) {
                     skip_cooldown = 40;
                 }
-                process_sound.request_effect(0, 0);
+                process_sound.request_effect(sound_effect::player_shot, 0);
                 wait = 0;
                 line_index = 0;
                 continue_box = 0;
@@ -357,43 +359,43 @@ std::int32_t MsgInf::execute_frame() {
                 break;
             }
             goto update_text_position;
-        case 12:
+        case msg_opcode::signal_enemy_ready:
             ready_state = 1;
             break;
-        case 19:
+        case msg_opcode::play_boss_music:
             process_graphics.play_front_dialogue_voice(1, current_stage_definition->voice_ids[1]);
             current_front->message_animation_file()->spawn(nullptr, 2, -1, nullptr);
             player_table().set_music_frames(0);
             break;
-        case 20: {
+        case msg_opcode::show_boss_name: {
             const int index = DIALOGUE_ARGUMENT(std::int32_t, 0);
             boss_name_animation = enemy_controller(0)->animation_file(current_stage_definition->animation_groups[index].scripts.boss_name.words[StageAnimationReference::File])->spawn(
                 nullptr, current_stage_definition->animation_groups[index].scripts.boss_name.words[StageAnimationReference::Script], -1, nullptr);
             current_front->ensure_boss_profile_marker();
             break;
         }
-        case 21:
+        case msg_opcode::stage_clear:
             create_stage_clear(0);
             break;
-        case 22:
-            if (session.clamped_stage() == 6) {
+        case msg_opcode::fade_music:
+            if (session.clamped_stage() == stage_number::last_main) {
                 process_graphics.fade_music(2.0f);
             } else {
                 process_graphics.fade_music(8.0f);
             }
             break;
-        case 27:
+        case msg_opcode::fade_music_timed:
             {
                 process_graphics.fade_music(DIALOGUE_ARGUMENT(float, 0));
             }
             break;
-        case 29:
+        case msg_opcode::set_box_style:
             flags.box_style = DIALOGUE_ARGUMENT(std::int32_t, 0);
             break;
-        case 35:
+        case msg_opcode::show_dialogue_marker:
             current_front->spawn_dialogue_marker();
             break;
-        case 36:
+        case msg_opcode::finish_dialogue:
             current_game_controller->mark_dialogue_complete();
             script = reinterpret_cast<std::uint8_t*>(&reinterpret_cast<DialogueCommand*>(script)->first_argument[0]) +
                 reinterpret_cast<const DialogueCommand*>(script)->argument_bytes;
@@ -409,15 +411,15 @@ update_text_position:
         child->position(position);
         position.x = constants::two / window_state.scale * position.x;
         position.y = constants::two / window_state.scale * position.y;
-        if (speaker == 1) {
+        if (speaker == msg_speaker::enemy) {
             if (child->scale_x_value() < constants::one) {
                 position.x += (child->scale_x_value() + 0.125f) * 32.0f - constants::six;
             } else {
                 position.x += constants::one * 32.0f - constants::six;
             }
-        } else if (speaker == 0) {
+        } else if (speaker == msg_speaker::player) {
             position.x -= 36.0f;
-        } else if (speaker == 2) {
+        } else if (speaker == msg_speaker::narrator) {
             position.x += (child->scale_x_value() + 0.125f) * 16.0f - constants::six;
         }
         first_line.set_position(position);

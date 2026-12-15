@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "SoundStream.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
@@ -14,7 +15,7 @@ CWaveFile::CWaveFile() noexcept {
     std::memset(&riff_chunk, 0, sizeof(riff_chunk));
     // The original clears only the first 20 bytes of MMIOINFO.
     std::memset(&mmio_info, 0, sizeof(MMCKINFO));
-    mode = 0;
+    mode = sound_wave_source::memory;
     data = nullptr;
     current = nullptr;
     data_size = 0;
@@ -29,7 +30,7 @@ CWaveFile::~CWaveFile() {
 }
 
 HRESULT CWaveFile::close_file() {
-    if (mode == 1) {
+    if (mode == sound_wave_source::streaming_file) {
         ecl_diagnostic_hint("Streaming File Close \r\n");
         CloseHandle(file);
         file = INVALID_HANDLE_VALUE;
@@ -93,7 +94,7 @@ HRESULT CSound::stop(std::int32_t close) {
         result |= buffers[index]->Stop();
         result |= buffers[index]->SetCurrentPosition(0);
     }
-    fade_type = 0;
+    fade_type = sound_fade_type::none;
     if (close)
         wave->close_file();
     return result;

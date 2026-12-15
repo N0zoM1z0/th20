@@ -1,4 +1,5 @@
 // Per-frame update of one Player option (0x004FA860).
+#include "GameplayProtocol.hpp"
 #include "Player.hpp"
 #include "AnimationFile.hpp"
 #include "PlayerRecord.hpp"
@@ -19,7 +20,7 @@ using namespace th20;
 
 std::int32_t PlayerInf::update_option_frame(PlayerOption* option) {
     FVector presentation_position;
-    if (option->state == 0) return 0;
+    if (option->state == player_option_state::inactive) return 0;
 
     if (option->focus_state.focused != player(0)->focused_mode()) {
         // The unfocused alternate option script only starts once the
@@ -65,7 +66,7 @@ std::int32_t PlayerInf::update_option_frame(PlayerOption* option) {
     } else {
         option->fixed_position = fixed_position_ref();
         if (static_cast<std::int32_t>(option_suspend_frames) >= 30) {
-            option->state = 0;
+            option->state = player_option_state::inactive;
             cancel_animation_handle(option->body_animation);
             cancel_animation_handle(option->full_power_animation);
             return 0;

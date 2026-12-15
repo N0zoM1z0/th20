@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "Bullet.hpp"
 #include "Session.hpp"
 #include "SprtCtrlInf.hpp"
@@ -12,10 +13,10 @@ void Bullet::select_context(std::int32_t index) {
 IntrusiveList<Bullet>& BulletInf::free_list() { return free; }
 
 void Bullet::deactivate() {
-    if (state == 0) return;
+    if (state == bullet_state::inactive) return;
     link.detach();
     context->bullet_controller()->free_list().prepend(&link);
-    state = 0;
+    state = bullet_state::inactive;
     state_timer = 0;
     lifetime_timer = 0;
     graze_timer = 0;

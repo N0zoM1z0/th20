@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserLineInf.hpp"
 #include "BulletScreenBounds.hpp"
 #include "ClockScalar.hpp"
@@ -26,13 +27,13 @@ retry_commands:
             transitions += advance_command2();
         if (((active_command_words.low >> 4) & 1u) != 0) {
             switch (commands.at(3).mode_or_edges) {
-            case 0:
+            case bullet_aim_mode::relative_to_heading:
                 transitions += advance_command3();
                 break;
-            case 4:
+            case bullet_aim_mode::absolute_selected:
                 transitions += advance_command3_fixed_angle();
                 break;
-            case 1:
+            case bullet_aim_mode::relative_to_player:
                 transitions += advance_command3_aimed();
                 break;
             }

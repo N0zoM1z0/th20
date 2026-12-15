@@ -1,3 +1,5 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "NoticeInf.hpp"
 #include "AnimationFile.hpp"
 #include "SprtCtrlInf.hpp"
@@ -22,20 +24,20 @@ std::int32_t NoticeInf::Calc() {
     // observed in the surviving state machine.
     FVector image_position(image_x, 0.0f, 0.0f);
     switch (state) {
-    case 0:
-        state = 1;
+    case popup_state::starting:
+        state = popup_state::running;
         break;
-    case 1:
+    case popup_state::running:
         switch (phase) {
-        case 0:
+        case notice_phase::opening:
             cursor.set_count(99);
             cursor = event;
             cursor.set_wrapping(1);
             clear_texture_surface(&notice_file->texture_record(1)->texture);
-            phase = 1;
-            process_sound.request_effect(83, 0);
+            phase = notice_phase::opened;
+            process_sound.request_effect(sound_effect::notice_popup, 0);
         show_notice:
-            phase = 4;
+            phase = notice_phase::showing;
             spawn_notice(0);
             spawn_notice(4);
             spawn_notice(5);
@@ -64,7 +66,7 @@ std::int32_t NoticeInf::Calc() {
             format_notice_image(image_name, "notice_%.2d.png", cursor.current_value());
             goto phase_done;
             break;
-        case 3: {
+        case notice_phase::image_loaded: {
             { current_animation_pool->refresh_texture(
                 notice_file->texture_record(1), image_bytes, image_size, 1, 0, 0); }
             if (image_bytes) {
@@ -77,43 +79,43 @@ std::int32_t NoticeInf::Calc() {
             texture->PreLoad();
             spawn_notice(0);
             spawn_notice(4);
-            phase = 4;
+            phase = notice_phase::showing;
             timer = 0;
             [[fallthrough]];
         }
-        case 4:
+        case notice_phase::showing:
             if (timer.less_than(20))
                 break;
             if (!(((2 & 1) == 1) || !process_input_views[2]) ? process_input_views[2]->pressed_bits(0x80001) : 0) {
-                state = 2;
-                phase = 0;
+                state = popup_state::closing;
+                phase = notice_phase::opening;
                 timer = 0;
-                process_sound.request_effect(7, 0);
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
                 cursor.next(0);
                 interrupt_notice(4);
                 interrupt_notice(0);
             }
             break;
-        case 5:
+        case notice_phase::turning:
             if (timer.at_least(20))
                 goto show_notice;
             break;
-        case 6: {
+        case notice_phase::image_opening: {
             auto* file = image_file;
             image_animation = file->spawn(nullptr, 1, -1, nullptr);
-            phase = 7;
+            phase = notice_phase::image_showing;
             timer = 0;
             [[fallthrough]];
         }
-        case 7:
+        case notice_phase::image_showing:
             if (timer.less_than(240))
                 break;
             if ((!(((2 & 1) == 1) || !process_input_views[2]) ? process_input_views[2]->pressed_bits(0x80001) : 0) &&
                 cursor.current_value() > 0) {
-                state = 3;
-                phase = 0;
+                state = popup_state::closing_image;
+                phase = notice_phase::opening;
                 timer = 0;
-                process_sound.request_effect(7, 0);
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
                 cursor.next(0);
                 cancel_animation_handle(image_animation);
             }
@@ -121,11 +123,11 @@ std::int32_t NoticeInf::Calc() {
         }
     phase_done:
         break;
-    case 2:
+    case popup_state::closing:
         if (timer.at_least(30))
             finished_flag = 1;
         break;
-    case 3:
+    case popup_state::closing_image:
         if (timer.at_least(240))
             finished_flag = 1;
         break;

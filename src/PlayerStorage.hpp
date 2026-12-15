@@ -72,7 +72,7 @@ struct PlayerOption {
 #endif
 };
 struct PlayerFeedback : Timer {
-    Timer combo_display_timer,unused_countdown;
+    Timer combo_display_timer,never_started_countdown;
     std::uint32_t latest_combo,displayed_combo,combo_count,max_combo;
     FVector unused_vector;
     SprtID combo_gauge;

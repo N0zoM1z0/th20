@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "IntrusiveListAnimation.hpp"
 // Renderer classification and queueing for the primary and secondary lists.
 // The nested staging_link.initialize(node_access()) call keeps the receiver
@@ -16,7 +17,7 @@ int RendererGroup::classify_primary(int identifier) {
         IntrusiveIterator<SprtInf>* end=active->end();
         for(;iterator.differs(end);iterator.advance()) {
             IntrusiveLink<SprtInf>* link=iterator.get();
-            if(link->node_access()->retirement_state==0) {
+            if(link->node_access()->retirement_state==anm_retirement_state::alive) {
                 int index=link->node_access()->base.layer;
                 if(index>=46 && index<=53) index -= 17;
                 else if(index==45) index=26;
@@ -39,7 +40,7 @@ int RendererGroup::classify_secondary(int identifier) {
         IntrusiveIterator<SprtInf>* end=active->end();
         for(;iterator.differs(end);iterator.advance()) {
             IntrusiveLink<SprtInf>* link=iterator.get();
-            if(link->node_access()->retirement_state==0) {
+            if(link->node_access()->retirement_state==anm_retirement_state::alive) {
                 int index=link->node_access()->base.layer;
                 if(index>=29 && index<=36) index += 17;
                 else if(index==26) index=45;

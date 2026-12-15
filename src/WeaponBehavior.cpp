@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "Weapon.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
@@ -57,9 +58,9 @@ int StoneBaseInf::cancel_phase() { return 0; }
 const FVector* StoneBaseInf::phase_position() { return nullptr; }
 int StoneBaseInf::shot_script_index() {
     switch (role) {
-    case 0: return stone_id * 20 + player_record(0)->available_option_count();
-    case 1: return stone_id * 20 + player_record(0)->available_option_count() + 5;
-    case 2: return stone_id * 20 + player_record(0)->available_option_count() + 10;
+    case stone_role::main: return stone_id * 20 + player_record(0)->available_option_count();
+    case stone_role::unfocused: return stone_id * 20 + player_record(0)->available_option_count() + 5;
+    case stone_role::focused: return stone_id * 20 + player_record(0)->available_option_count() + 10;
     default: return 0;
     }
 }

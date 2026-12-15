@@ -1,3 +1,5 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "PauseInf.hpp"
 #include "WindowState.hpp"
 #include "Animation.hpp"
@@ -58,14 +60,14 @@ using namespace th20;
 
 void PauseInf::open_stage_result() {
     session.commit_elapsed_play_time();
-    if (current_game_controller->restart_mode == 1) {
-        process_graphics.request_scene(4);
+    if (current_game_controller->replay_mode == replay_mode::playback) {
+        process_graphics.request_scene(scene::title);
     } else {
-        change_mode(2);
-        change_substate(2);
+        change_mode(pause_mode::game_over);
+        change_substate(pause_menu_state::game_over_opening);
         current_game_controller->game_flags.bits |= 0x10u;
         process_sound.clear_effect_requests();
-        process_sound.request_effect(14, 0);
+        process_sound.request_effect(sound_effect::pause, 0);
         if (!session.is_spell_practice()) process_sound.queue_pause_music();
         while (process_sound.poll()) {}
         build_replay_result_panel();
@@ -88,18 +90,18 @@ void PauseInf::open_stage_result() {
 
 void PauseInf::open_pause_menu() {
     session.commit_elapsed_play_time();
-    change_mode(1);
+    change_mode(pause_mode::paused);
     current_game_controller->game_flags.bits |= 0x10u;
     front_file = current_front->front_animation_file();
     { menu_animation.retire(); }
-    if (current_game_controller->restart()) {
+    if (current_game_controller->replay_mode_value()) {
         menu_animation = front_file->spawn_secondary("front", 145, nullptr);
     } else {
         menu_animation = front_file->spawn_secondary("front", 144, nullptr);
     }
     cancel_animation_handle_mode3(menu_animation);
     process_sound.clear_effect_requests();
-    process_sound.request_effect(14, 0);
+    process_sound.request_effect(sound_effect::pause, 0);
     if (!session.is_spell_practice()) process_sound.queue_pause_music();
     while (process_sound.poll()) {}
     build_replay_result_panel();
@@ -115,13 +117,13 @@ void PauseInf::open_pause_menu() {
 
 void PauseInf::open_practice_result() {
     session.commit_elapsed_play_time();
-    if (current_game_controller->restart_mode == 1) {
-        process_graphics.request_scene(4);
+    if (current_game_controller->replay_mode == replay_mode::playback) {
+        process_graphics.request_scene(scene::title);
     } else {
         current_game_controller->game_flags.bits |= 0x10u;
-        change_mode(3);
-        change_substate(3);
-        if (session.is_spell_practice()) change_substate(5);
+        change_mode(pause_mode::clear_result);
+        change_substate(pause_menu_state::clear_result_opening);
+        if (session.is_spell_practice()) change_substate(pause_menu_state::spell_practice_result_opening);
         if (!session.is_practice() && !session.is_spell_practice()) {
             secondary_animation = current_ascii->text_animation_file()->spawn_secondary("text", 87, nullptr);
             current_animation_pool->queue_sprite_capture(

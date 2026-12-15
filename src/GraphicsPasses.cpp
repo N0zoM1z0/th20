@@ -1,3 +1,5 @@
+#include "AnimationProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "FPSInf.hpp"
 #include "GraphicsPasses.hpp"
 
@@ -262,7 +264,7 @@ std::int32_t __cdecl graphics_draw_frame(void*) {
     if (process_graphics.scene_target != nullptr) {
         current_animation_pool->select_draw_layer(0x1F, 0);
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
-        if (process_graphics.next_scene_value() == 7 || process_graphics.next_scene_value() == 12) {
+        if (process_graphics.next_scene_value() == scene::game || process_graphics.next_scene_value() == scene::next_stage) {
             process_graphics.surface_sprite_3->submit_draw();
             process_graphics.surface_sprite_3->set_packed_color(0xFFFFFFFF);
         } else {
@@ -386,7 +388,7 @@ void Graphics::create_surface_targets() {
             }
         }
         if (window_state.scale == 1.5f) {
-            surface_sprite_2->set_filter_mode(0);
+            surface_sprite_2->set_filter_mode(anm_filter_mode::linear);
         }
     } else {
         viewports[3] = viewports[0];

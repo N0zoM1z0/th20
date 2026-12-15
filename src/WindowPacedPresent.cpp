@@ -1,5 +1,6 @@
 // Paced Present (0x00419A50): sleeps out the rest of the 1/60 s frame,
 // prepares the snapshot, then presents and resets the device if it was lost.
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "WindowState.hpp"
@@ -12,7 +13,7 @@ void __cdecl window_frame_initialize();
 void __cdecl window_frame_clock_dispatch();
 void WindowState::present_paced() {
     current_time=current_seconds();
-    if (process_graphics.configuration.presentation_mode==1
+    if (process_graphics.configuration.presentation_mode==frame_pacing::sleep_timer
         && current_time-previous_draw_time <
             constants::one_double/constants::sixty_double
         && current_time-previous_draw_time > constants::zero_double) {

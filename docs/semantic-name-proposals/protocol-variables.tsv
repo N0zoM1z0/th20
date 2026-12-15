@@ -1,0 +1,152 @@
+domain	value	name	evidence
+ecl_variable	-10000	random_int	script_random.next() & 0x7fffffff (float: same value converted); src/EnemyReadInteger.cpp:48, src/EnemyReadFloat.cpp:66
+ecl_variable	-9999	random_float	script_random.unit(), a [0,1] float; integer reader truncates it; src/EnemyReadInteger.cpp:49, src/EnemyReadFloat.cpp:67
+ecl_variable	-9998	random_angle	script_random.signed_unit() * pi; float reader only; src/EnemyReadFloat.cpp:70
+ecl_variable	-9997	enemy_x	EnemyInf::position_ref().x, the combined position; src/EnemyReadInteger.cpp:52, src/EnemyReadFloat.cpp:71
+ecl_variable	-9996	enemy_y	EnemyInf::position_ref().y, the combined position; src/EnemyReadInteger.cpp:53, src/EnemyReadFloat.cpp:72
+ecl_variable	-9995	absolute_x	state.movements[0].motion position x; movement 0 is the base slot that follow_parent overwrites with the parent position (EnemyMovementUpdate.cpp:9); also a float destination; src/EnemyReadInteger.cpp:54, src/EnemyReadFloat.cpp:73, src/EnemyVariables.cpp:52
+ecl_variable	-9994	absolute_y	state.movements[0].motion position y; also a float destination; src/EnemyReadInteger.cpp:55, src/EnemyReadFloat.cpp:74, src/EnemyVariables.cpp:53
+ecl_variable	-9993	relative_x	state.movements[1].motion position x, added onto movement 0 by combine_movements; also a float destination; src/EnemyReadInteger.cpp:56, src/EnemyReadFloat.cpp:75, src/EnemyVariables.cpp:54
+ecl_variable	-9992	relative_y	state.movements[1].motion position y; also a float destination; src/EnemyReadInteger.cpp:57, src/EnemyReadFloat.cpp:76, src/EnemyVariables.cpp:55
+ecl_variable	-9991	player_x	context->player()->position_ref().x; src/EnemyReadInteger.cpp:58, src/EnemyReadFloat.cpp:77
+ecl_variable	-9990	player_y	context->player()->position_ref().y; src/EnemyReadInteger.cpp:59, src/EnemyReadFloat.cpp:78
+ecl_variable	-9989	angle_to_player	player()->direction_to(enemy position) = atan2(player - enemy) (PlayerDirection.cpp:12); float reader only; src/EnemyReadFloat.cpp:79
+ecl_variable	-9988	phase_time	state.phase_timer (int frames; float reader uses Timer::fraction()); reset on every phase change (EnemyPhaseTransitions.cpp:25); src/EnemyReadInteger.cpp:60, src/EnemyReadFloat.cpp:80
+ecl_variable	-9987	random_float_signed	script_random.signed_unit(), a [-1,1] float; src/EnemyReadInteger.cpp:50, src/EnemyReadFloat.cpp:68
+ecl_variable	-9986	phase_timed_out	state_word bit 8, set when a timed phase expires and cleared on a life-threshold phase (EnemyPhaseTransitions.cpp:26,32,65); src/EnemyReadInteger.cpp:61, src/EnemyReadFloat.cpp:81
+ecl_variable	-9985	int_var0	state.counters.script_integer_0; also an integer destination; src/EnemyReadInteger.cpp:123, src/EnemyReadFloat.cpp:82, src/EnemyVariables.cpp:7
+ecl_variable	-9984	int_var1	state.counters.script_integer_1; also an integer destination; src/EnemyReadInteger.cpp:124, src/EnemyReadFloat.cpp:83, src/EnemyVariables.cpp:8
+ecl_variable	-9983	int_var2	state.counters.script_integer_2; also an integer destination; src/EnemyReadInteger.cpp:125, src/EnemyReadFloat.cpp:84, src/EnemyVariables.cpp:9
+ecl_variable	-9982	int_var3	state.counters.script_integer_3; also an integer destination; src/EnemyReadInteger.cpp:126, src/EnemyReadFloat.cpp:85, src/EnemyVariables.cpp:10
+ecl_variable	-9981	float_var0	state.counters.script_float_0; also a float destination; src/EnemyReadInteger.cpp:127, src/EnemyReadFloat.cpp:86, src/EnemyVariables.cpp:32
+ecl_variable	-9980	float_var1	state.counters.script_float_1; also a float destination; src/EnemyReadInteger.cpp:128, src/EnemyReadFloat.cpp:87, src/EnemyVariables.cpp:33
+ecl_variable	-9979	float_var2	state.counters.script_float_2; also a float destination; src/EnemyReadInteger.cpp:129, src/EnemyReadFloat.cpp:88, src/EnemyVariables.cpp:34
+ecl_variable	-9978	float_var3	state.counters.script_float_3; also a float destination; src/EnemyReadInteger.cpp:130, src/EnemyReadFloat.cpp:89, src/EnemyVariables.cpp:35
+ecl_variable	-9977	frame_delta_x	combined_motion.x - previous_motion.x; previous_motion is snapshotted before each movement update (EnemyMovementUpdate.cpp:8); src/EnemyReadInteger.cpp:62, src/EnemyReadFloat.cpp:118
+ecl_variable	-9976	frame_delta_y	combined_motion.y - previous_motion.y; src/EnemyReadInteger.cpp:63, src/EnemyReadFloat.cpp:119
+ecl_variable	-9975	absolute_velocity_x	movements[0].motion.mode_vector.x, the per-frame step written by Motion::update_velocity; src/EnemyReadInteger.cpp:64, src/EnemyReadFloat.cpp:120
+ecl_variable	-9974	absolute_velocity_y	movements[0].motion.mode_vector.y; src/EnemyReadInteger.cpp:65, src/EnemyReadFloat.cpp:121
+ecl_variable	-9973	relative_velocity_x	movements[1].motion.mode_vector.x; src/EnemyReadInteger.cpp:66, src/EnemyReadFloat.cpp:122
+ecl_variable	-9972	relative_velocity_y	movements[1].motion.mode_vector.y; src/EnemyReadInteger.cpp:67, src/EnemyReadFloat.cpp:123
+ecl_variable	-9971	absolute_angle	movements[0].motion.angle; src/EnemyReadInteger.cpp:68, src/EnemyReadFloat.cpp:124
+ecl_variable	-9970	relative_angle	movements[1].motion.angle; src/EnemyReadInteger.cpp:69, src/EnemyReadFloat.cpp:125
+ecl_variable	-9969	absolute_speed	movements[0].motion.move_speed; src/EnemyReadInteger.cpp:71, src/EnemyReadFloat.cpp:127
+ecl_variable	-9968	relative_speed	movements[1].motion.move_speed; src/EnemyReadInteger.cpp:72, src/EnemyReadFloat.cpp:128
+ecl_variable	-9967	absolute_radius	movements[0].motion.radius (orbit radius); src/EnemyReadInteger.cpp:73, src/EnemyReadFloat.cpp:129
+ecl_variable	-9966	relative_radius	movements[1].motion.radius (orbit radius); src/EnemyReadInteger.cpp:74, src/EnemyReadFloat.cpp:130
+ecl_variable	-9965	player_x_alt	context->player()->position_ref().x; same expression as -9991 in both readers; src/EnemyReadInteger.cpp:75, src/EnemyReadFloat.cpp:131
+ecl_variable	-9964	player_y_alt	context->player()->position_ref().y; same expression as -9990 in both readers; src/EnemyReadInteger.cpp:76, src/EnemyReadFloat.cpp:132
+ecl_variable	-9963	boss0_x	enemy_controller()->selected(0) position x; selected slots are boss slots stored by opcode 512; float reader returns 0 when empty, integer reader does not null-check; src/EnemyReadInteger.cpp:77, src/EnemyReadFloat.cpp:133
+ecl_variable	-9962	boss0_y	selected(0) position y; float reader returns 128.0 when empty, integer reader does not null-check; src/EnemyReadInteger.cpp:78, src/EnemyReadFloat.cpp:135
+ecl_variable	-9961	main_animation_script_id	state.animations[0] resolved SprtInf script_id (sign-extended int16); integer reader only; src/EnemyReadInteger.cpp:79
+ecl_variable	-9959	difficulty	state.difficulty, copied from session.mode() at spawn (EnemySpawnApplication.cpp:31); src/EnemyReadInteger.cpp:81, src/EnemyReadFloat.cpp:137
+ecl_variable	-9958	velocity_angle	vector_direction(combined_motion.mode_vector), heading of the combined per-frame step; src/EnemyReadInteger.cpp:70, src/EnemyReadFloat.cpp:126
+ecl_variable	-9957	constant_one	returns 1 (float 1.0f); src/EnemyReadInteger.cpp:149, src/EnemyReadFloat.cpp:139
+ecl_variable	-9956	absolute_angle_to_player	player()->direction_to(movements[0] position); float reader only; src/EnemyReadFloat.cpp:140
+ecl_variable	-9955	relative_angle_to_player	player()->direction_to(movements[1] position); float reader only; src/EnemyReadFloat.cpp:141
+ecl_variable	-9954	enemy_health	state.health.get_health(); src/EnemyReadInteger.cpp:83, src/EnemyReadFloat.cpp:142
+ecl_variable	-9953	is_easy	session.mode() == 0; session.mode() is PlayerTable::difficulty (Session.cpp:20); src/EnemyReadInteger.cpp:84, src/EnemyReadFloat.cpp:143
+ecl_variable	-9952	is_normal	session.mode() == 1; src/EnemyReadInteger.cpp:85, src/EnemyReadFloat.cpp:144
+ecl_variable	-9951	is_hard	session.mode() == 2; src/EnemyReadInteger.cpp:86, src/EnemyReadFloat.cpp:145
+ecl_variable	-9950	is_lunatic	session.mode() == 3; src/EnemyReadInteger.cpp:87, src/EnemyReadFloat.cpp:146
+ecl_variable	-9949	miss_count	EnemyData::miss_count, incremented on player death (PlayerDeathProtocol.cpp:121); also an integer destination; src/EnemyReadInteger.cpp:88, src/EnemyReadFloat.cpp:147, src/EnemyVariables.cpp:11
+ecl_variable	-9948	bomb_count	EnemyData::bomb_count, incremented on bomb start; also an integer destination; src/EnemyReadInteger.cpp:89, src/EnemyReadFloat.cpp:148, src/EnemyVariables.cpp:12
+ecl_variable	-9947	capture_eligible	EnemyData::capture_eligible, cleared on death or spell timeout (EnemyPhaseTransitions.cpp:30); also an integer destination; src/EnemyReadInteger.cpp:90, src/EnemyReadFloat.cpp:149, src/EnemyVariables.cpp:13
+ecl_variable	-9946	enemy_count	enemy_controller()->count(), the live enemy count; src/EnemyReadInteger.cpp:91, src/EnemyReadFloat.cpp:150
+ecl_variable	-9945	player_character	player_record()->profile_kind(), which returns character_value() (FrontEnable.cpp:22); src/EnemyReadInteger.cpp:94, src/EnemyReadFloat.cpp:152
+ecl_variable	-9944	player_distance	geometry::distance_xy(enemy position, player position); src/EnemyReadInteger.cpp:95, src/EnemyReadFloat.cpp:153
+ecl_variable	-9943	boss0_int_var0	selected(0)->state.counters.script_integer_0, else 0; integer destination falls back to self; src/EnemyReadInteger.cpp:102, src/EnemyReadFloat.cpp:94, src/EnemyVariables.cpp:14
+ecl_variable	-9942	boss0_int_var1	selected(0) script_integer_1, else 0; src/EnemyReadInteger.cpp:104, src/EnemyReadFloat.cpp:97, src/EnemyVariables.cpp:15
+ecl_variable	-9941	boss0_int_var2	selected(0) script_integer_2, else 0; src/EnemyReadInteger.cpp:106, src/EnemyReadFloat.cpp:100, src/EnemyVariables.cpp:16
+ecl_variable	-9940	boss0_int_var3	selected(0) script_integer_3, else 0; src/EnemyReadInteger.cpp:108, src/EnemyReadFloat.cpp:103, src/EnemyVariables.cpp:17
+ecl_variable	-9939	boss0_float_var0	selected(0) script_float_0, else 0; float destination falls back to self; src/EnemyReadInteger.cpp:110, src/EnemyReadFloat.cpp:106, src/EnemyVariables.cpp:40
+ecl_variable	-9938	boss0_float_var1	selected(0) script_float_1, else 0; src/EnemyReadInteger.cpp:112, src/EnemyReadFloat.cpp:108, src/EnemyVariables.cpp:41
+ecl_variable	-9937	boss0_float_var2	selected(0) script_float_2, else 0; src/EnemyReadInteger.cpp:114, src/EnemyReadFloat.cpp:110, src/EnemyVariables.cpp:42
+ecl_variable	-9936	boss0_float_var3	selected(0) script_float_3, else 0; src/EnemyReadInteger.cpp:116, src/EnemyReadFloat.cpp:112, src/EnemyVariables.cpp:43
+ecl_variable	-9935	float_var4	state.counters.script_float_4; also a float destination; src/EnemyReadInteger.cpp:131, src/EnemyReadFloat.cpp:90, src/EnemyVariables.cpp:36
+ecl_variable	-9934	float_var5	state.counters.script_float_5; also a float destination; src/EnemyReadInteger.cpp:132, src/EnemyReadFloat.cpp:91, src/EnemyVariables.cpp:37
+ecl_variable	-9933	float_var6	state.counters.script_float_6; also a float destination; src/EnemyReadInteger.cpp:133, src/EnemyReadFloat.cpp:92, src/EnemyVariables.cpp:38
+ecl_variable	-9932	float_var7	state.counters.script_float_7; also a float destination; src/EnemyReadInteger.cpp:134, src/EnemyReadFloat.cpp:93, src/EnemyVariables.cpp:39
+ecl_variable	-9931	previous_enemy_generation	EnemyCtrlInf::previous_generation(), the generation saved by advance_generation (EnemyInitialization.cpp:62); src/EnemyReadInteger.cpp:99, src/EnemyReadFloat.cpp:157
+ecl_variable	-9930	player_power	player_record()->clamped_option_units(), PlayerRecord::power clamped to 0..400 (PlayerRecordOptionCounts.cpp:6); src/EnemyReadInteger.cpp:100, src/EnemyReadFloat.cpp:158
+ecl_variable	-9927	new_game_start	current_game_controller->replay_mode_value() == 0 && Graphics::new_game; src/EnemyReadInteger.cpp:101, src/EnemyReadFloat.cpp:159
+ecl_variable	-9926	shared_int_var0	enemy_controller()->data.counters.script_integer_0, shared by the side's enemies; also an integer destination; src/EnemyReadInteger.cpp:135, src/EnemyReadFloat.cpp:162, src/EnemyVariables.cpp:18
+ecl_variable	-9925	shared_int_var1	controller data script_integer_1; also an integer destination; src/EnemyReadInteger.cpp:136, src/EnemyReadFloat.cpp:163, src/EnemyVariables.cpp:19
+ecl_variable	-9924	shared_int_var2	controller data script_integer_2; also an integer destination; src/EnemyReadInteger.cpp:137, src/EnemyReadFloat.cpp:164, src/EnemyVariables.cpp:20
+ecl_variable	-9923	shared_int_var3	controller data script_integer_3; also an integer destination; src/EnemyReadInteger.cpp:138, src/EnemyReadFloat.cpp:165, src/EnemyVariables.cpp:21
+ecl_variable	-9922	shared_float_var0	controller data script_float_0; also a float destination; src/EnemyReadInteger.cpp:139, src/EnemyReadFloat.cpp:166, src/EnemyVariables.cpp:44
+ecl_variable	-9921	shared_float_var1	controller data script_float_1; also a float destination; src/EnemyReadInteger.cpp:140, src/EnemyReadFloat.cpp:167, src/EnemyVariables.cpp:45
+ecl_variable	-9920	shared_float_var2	controller data script_float_2; also a float destination; src/EnemyReadInteger.cpp:141, src/EnemyReadFloat.cpp:168, src/EnemyVariables.cpp:46
+ecl_variable	-9919	shared_float_var3	controller data script_float_3; also a float destination; src/EnemyReadInteger.cpp:142, src/EnemyReadFloat.cpp:169, src/EnemyVariables.cpp:47
+ecl_variable	-9918	shared_float_var4	controller data script_float_4; also a float destination; src/EnemyReadInteger.cpp:143, src/EnemyReadFloat.cpp:170, src/EnemyVariables.cpp:48
+ecl_variable	-9917	shared_float_var5	controller data script_float_5; also a float destination; src/EnemyReadInteger.cpp:144, src/EnemyReadFloat.cpp:171, src/EnemyVariables.cpp:49
+ecl_variable	-9916	shared_float_var6	controller data script_float_6; also a float destination; src/EnemyReadInteger.cpp:145, src/EnemyReadFloat.cpp:172, src/EnemyVariables.cpp:50
+ecl_variable	-9915	shared_float_var7	controller data script_float_7; also a float destination; src/EnemyReadInteger.cpp:146, src/EnemyReadFloat.cpp:173, src/EnemyVariables.cpp:51
+ecl_variable	-9914	enemy_id	state.identifier; src/EnemyReadInteger.cpp:147, src/EnemyReadFloat.cpp:174
+ecl_variable	-9911	boss0_velocity_angle	selected(0) combined_motion heading, else 0; src/EnemyReadInteger.cpp:118, src/EnemyReadFloat.cpp:114
+ecl_variable	-9910	boss0_absolute_speed	selected(0) movements[0].motion.move_speed, else 0; src/EnemyReadInteger.cpp:120, src/EnemyReadFloat.cpp:116
+ecl_variable	-9909	parent_enemy_id	state.parent_identifier, the spawner's identifier (EnemyStateSpawnOpcode.cpp:42); src/EnemyReadInteger.cpp:122, src/EnemyReadFloat.cpp:161
+ecl_variable	-9908	damageable_enemy_count	enemies for which hud_hidden() is false: not hurtbox-disabled, invincible or intangible and no invulnerable timer (FrontFrameSupport.cpp:31); src/EnemyReadInteger.cpp:92, src/EnemyReadFloat.cpp:151
+ecl_variable	-9907	practice_spell	session.clamped_practice_spell(), -1..9999; src/EnemyReadInteger.cpp:148, src/EnemyReadFloat.cpp:175
+ecl_variable	-9906	spawn_mirrored	state_word bit 3 (state_bits.spawn_mirrored); src/EnemyReadInteger.cpp:150, src/EnemyReadFloat.cpp:176
+ecl_variable	-9905	chapter	session.clamped_chapter(), 0..999; src/EnemyReadInteger.cpp:151, src/EnemyReadFloat.cpp:177
+ecl_variable	-9904	total_miss_count	player_table().clamped_miss_count(), PlayerTable miss_count clamped 0..99999; integer reader only; src/EnemyReadInteger.cpp:152
+ecl_variable	-9899	achievement_mode	global achievement_stage_mode, -1 by default and 1 when a stage starts from the achievement menu (TitleAchievements.cpp:172); src/EnemyReadInteger.cpp:153, src/EnemyReadFloat.cpp:178
+ecl_variable	-9898	bullet_count	context->bullet_controller()->count(); src/EnemyReadInteger.cpp:154, src/EnemyReadFloat.cpp:179
+ecl_variable	-9897	constant_zero	returns 0; integer reader only; src/EnemyReadInteger.cpp:155
+ecl_variable	-9896	shared_script_word	enemy_controller()->script_shared_word, written by ECL opcode 1002 (EnemyStateExecuteOpcode.cpp:2156); integer reader only; src/EnemyReadInteger.cpp:156
+ecl_variable	-9895	global_int_var0	process-wide enemy_script_globals[0]; integer reader and destination only; src/EnemyReadInteger.cpp:157, src/EnemyVariables.cpp:22
+ecl_variable	-9894	global_int_var1	enemy_script_globals[1]; src/EnemyReadInteger.cpp:158, src/EnemyVariables.cpp:23
+ecl_variable	-9893	global_int_var2	enemy_script_globals[2]; src/EnemyReadInteger.cpp:159, src/EnemyVariables.cpp:24
+ecl_variable	-9892	global_int_var3	enemy_script_globals[3]; src/EnemyReadInteger.cpp:160, src/EnemyVariables.cpp:25
+ecl_variable	-9889	marked_enemy_count	enemies with state_word bit 28; no writer of that bit is in src yet; integer reader only; src/EnemyReadInteger.cpp:93
+ecl_variable	-9887	unwritten_value_a	EnemyData::unwritten_script_value_a, only ever zeroed (EnemyControllerTransition.cpp:27); src/EnemyReadInteger.cpp:165, src/EnemyReadFloat.cpp:180
+ecl_variable	-9886	unwritten_value_b	EnemyData::unwritten_script_value_b, only ever zeroed (EnemyControllerTransition.cpp:26); src/EnemyReadInteger.cpp:166, src/EnemyReadFloat.cpp:181
+ecl_variable	-9885	game_difficulty	session.mode() directly, versus the per-enemy copy in -9959; src/EnemyReadInteger.cpp:82, src/EnemyReadFloat.cpp:138
+ecl_variable	-9884	opponent_player_x	player(1 - player_index) position x, the other side's player; src/EnemyReadInteger.cpp:167, src/EnemyReadFloat.cpp:182
+ecl_variable	-9883	opponent_player_y	player(1 - player_index) position y; src/EnemyReadInteger.cpp:168, src/EnemyReadFloat.cpp:183
+ecl_variable	-9882	player_side	EnemyInf::player_index; src/EnemyReadInteger.cpp:169, src/EnemyReadFloat.cpp:184
+ecl_variable	-9881	stone_gauge	player_record(0)->clamped_stone_gauge(), 0..10000; src/EnemyReadInteger.cpp:170, src/EnemyReadFloat.cpp:185
+ecl_variable	-9880	main_stone_color	player_record(0)->main_stone / 2; stones 0..7 pair by color, as the stage-4 background switch shows (GameControllerLoading.cpp:178); src/EnemyReadInteger.cpp:171, src/EnemyReadFloat.cpp:186
+ecl_variable	-9879	on_screen	extra_state_word bit 6, set when the enemy is inside the 384x448 field (EnemyMovementUpdate.cpp:64-72); src/EnemyReadInteger.cpp:172, src/EnemyReadFloat.cpp:187
+ecl_variable	-9878	random_sign	script_random.next() % 2 ? -1 : 1; src/EnemyReadInteger.cpp:51, src/EnemyReadFloat.cpp:69
+ecl_variable	-9877	side0_bullet_count	bullet_controller(0)->count(), side 0 regardless of the enemy's context; src/EnemyReadInteger.cpp:173, src/EnemyReadFloat.cpp:188
+ecl_variable	-9876	side0_card_active	card(0)->active(); src/EnemyReadInteger.cpp:174, src/EnemyReadFloat.cpp:189
+ecl_variable	-9875	side0_boss_present	enemy_controller(0)->graze_reward_active(), true when any boss slot handle is nonzero (EnemyGrazeReward.cpp:7); src/EnemyReadInteger.cpp:175, src/EnemyReadFloat.cpp:190
+ecl_variable	-9874	side0_boss_distance	distance from this enemy to enemy_controller(0)->first_reward_target(), the first occupied boss slot; -1 when none; src/EnemyReadInteger.cpp:96, src/EnemyReadFloat.cpp:154
+anm_variable	10000	int_var0	base.variables.int_var0; integer destination and value; src/AnimationOperands.cpp:12, src/AnimationOperands.cpp:47, src/AnimationOperands.cpp:70
+anm_variable	10001	int_var1	base.variables.int_var1; src/AnimationOperands.cpp:13, src/AnimationOperands.cpp:48, src/AnimationOperands.cpp:71
+anm_variable	10002	int_var2	base.variables.int_var2; src/AnimationOperands.cpp:14, src/AnimationOperands.cpp:49, src/AnimationOperands.cpp:72
+anm_variable	10003	int_var3	base.variables.int_var3; src/AnimationOperands.cpp:15, src/AnimationOperands.cpp:50, src/AnimationOperands.cpp:73
+anm_variable	10004	float_var0	base.variables.float_var0; float destination and value; src/AnimationOperands.cpp:26, src/AnimationOperands.cpp:51, src/AnimationOperands.cpp:74
+anm_variable	10005	float_var1	base.variables.float_var1; src/AnimationOperands.cpp:27, src/AnimationOperands.cpp:52, src/AnimationOperands.cpp:75
+anm_variable	10006	float_var2	base.variables.float_var2; src/AnimationOperands.cpp:28, src/AnimationOperands.cpp:53, src/AnimationOperands.cpp:76
+anm_variable	10007	float_var3	base.variables.float_var3; src/AnimationOperands.cpp:29, src/AnimationOperands.cpp:54, src/AnimationOperands.cpp:77
+anm_variable	10008	int_var4	base.variables.int_var4; src/AnimationOperands.cpp:16, src/AnimationOperands.cpp:58, src/AnimationOperands.cpp:81
+anm_variable	10009	int_var5	base.variables.int_var5; src/AnimationOperands.cpp:17, src/AnimationOperands.cpp:59, src/AnimationOperands.cpp:82
+anm_variable	10010	random_angle	progress_random.signed_range(random_angle_scale); float value only; src/AnimationOperands.cpp:85
+anm_variable	10011	random_float	progress_random.range(random_float_scale), a [0,scale] float; float value only; src/AnimationOperands.cpp:83
+anm_variable	10012	random_float_signed	progress_random.signed_range(random_float_scale); float value only; src/AnimationOperands.cpp:84
+anm_variable	10013	position_x	base.position.x; float destination and value; src/AnimationOperands.cpp:30, src/AnimationOperands.cpp:86
+anm_variable	10014	position_y	base.position.y; src/AnimationOperands.cpp:31, src/AnimationOperands.cpp:87
+anm_variable	10015	position_z	base.position.z; src/AnimationOperands.cpp:32, src/AnimationOperands.cpp:88
+anm_variable	10016	camera_x	process_graphics.viewports[3].position.x + position_offset.x; float value only; src/AnimationOperands.cpp:93
+anm_variable	10017	camera_y	viewports[3].position.y + position_offset.y; src/AnimationOperands.cpp:94
+anm_variable	10018	camera_z	viewports[3].position.z + position_offset.z; src/AnimationOperands.cpp:95
+anm_variable	10019	camera_direction_x	viewports[3].view_direction.x; src/AnimationOperands.cpp:96
+anm_variable	10020	camera_direction_y	viewports[3].view_direction.y; src/AnimationOperands.cpp:97
+anm_variable	10021	camera_direction_z	viewports[3].view_direction.z; src/AnimationOperands.cpp:98
+anm_variable	10022	random_int	integer value: progress_random.bounded(random_int_bound); float value: unbounded progress_random.next() converted; same RNG draw, different range; src/AnimationOperands.cpp:63, src/AnimationOperands.cpp:102
+anm_variable	10023	rotation_x	base.rotation.x; float destination and value; src/AnimationOperands.cpp:33, src/AnimationOperands.cpp:89
+anm_variable	10024	rotation_y	base.rotation.y; src/AnimationOperands.cpp:34, src/AnimationOperands.cpp:90
+anm_variable	10025	rotation_z	base.rotation.z; src/AnimationOperands.cpp:35, src/AnimationOperands.cpp:91
+anm_variable	10026	total_rotation_z	rotation_sum().z, own rotation plus ancestors' unless state_flags bit 12; float value only; src/AnimationOperands.cpp:92
+anm_variable	10027	random_float_scale	base.variables.random_float_scale, the scale used by 10011/10012/10031/10032; src/AnimationOperands.cpp:39, src/AnimationOperands.cpp:60, src/AnimationOperands.cpp:99
+anm_variable	10028	random_angle_scale	base.variables.random_angle_scale, the scale used by 10010/10030; src/AnimationOperands.cpp:40, src/AnimationOperands.cpp:61, src/AnimationOperands.cpp:100
+anm_variable	10029	random_int_bound	base.variables.random_int_bound, the bound used by integer 10022; integer destination; src/AnimationOperands.cpp:18, src/AnimationOperands.cpp:62, src/AnimationOperands.cpp:101
+anm_variable	10030	random_angle_alt	progress_random.signed_range(random_angle_scale), identical to 10010 in this build; src/AnimationOperands.cpp:105
+anm_variable	10031	random_float_alt	progress_random.range(random_float_scale), identical to 10011 in this build; src/AnimationOperands.cpp:103
+anm_variable	10032	random_float_signed_alt	progress_random.signed_range(random_float_scale), identical to 10012 in this build; src/AnimationOperands.cpp:104
+anm_variable	10033	float_var4	base.variables.float_var4; float destination and value; src/AnimationOperands.cpp:36, src/AnimationOperands.cpp:55, src/AnimationOperands.cpp:78
+anm_variable	10034	float_var5	base.variables.float_var5; src/AnimationOperands.cpp:37, src/AnimationOperands.cpp:56, src/AnimationOperands.cpp:79
+anm_variable	10035	float_var6	base.variables.float_var6; src/AnimationOperands.cpp:38, src/AnimationOperands.cpp:57, src/AnimationOperands.cpp:80

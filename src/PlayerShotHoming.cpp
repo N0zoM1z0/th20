@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "EnemyController.hpp"
@@ -6,7 +7,7 @@
 #include "ScalarMath.hpp"
 namespace th20 {
 std::int32_t ShotInf::update_homing() {
-    if (state==2) return 0;
+    if (state==player_shot_state::expiring) return 0;
     if (!context->enemy_controller()) {
         target=0;
         goto accelerate_without_target;

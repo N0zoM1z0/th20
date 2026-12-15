@@ -1,3 +1,5 @@
+#include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "ItemRewardHelpers.hpp"
 #include "ItemRewardPopupQueue.hpp"
 #include "Player.hpp"
@@ -18,7 +20,7 @@ void __fastcall item_award_life_reward(Item* item) {
     if (threshold_crossed!=0) {
         player(0)->rebuild_option_animations(-1);
         item_reward_popup_queue(0)->enqueue(&item->position,-1,0xffffff40u);
-        process_sound.request_effect_at(13,item->position.x);
+        process_sound.request_effect_at(sound_effect::power_level_up,item->position.x);
     }
 }
 void __fastcall item_award_reward_type_1(Item* item) {
@@ -27,7 +29,7 @@ void __fastcall item_award_reward_type_1(Item* item) {
         (player_record(0)->clamped_point_value_bonus()*player_record(0)->clamped_point_item_value())/
             player_record(0)->clamped_point_value_bonus_scale();
     const float item_y=item->position.y;
-    if (player(0)->collection_line_y_value()>=item_y || item->state==3) {
+    if (player(0)->collection_line_y_value()>=item_y || item->state==item_state::collecting) {
         popup_amount=base_amount;
         popup_amount-=popup_amount%10;
         if (popup_amount<=0) popup_amount=10;
@@ -46,7 +48,7 @@ void __fastcall item_award_reward_type_0(Item* item) {
     const float player_y=player(0)->position_ref().y;
     std::int32_t amount;
     if (player_record(0)->clamped_option_units()>=player_record(0)->clamped_option_cap()) {
-        if (player_y<=player(0)->collection_line_y_value() || item->state==3) {
+        if (player_y<=player(0)->collection_line_y_value() || item->state==item_state::collecting) {
             amount=player_record(0)->clamped_point_item_value();
             amount-=amount%10;
             if (amount<=0) amount=10;
@@ -64,7 +66,7 @@ void __fastcall item_award_reward_type_0(Item* item) {
         if (threshold_crossed != 0) {
             player(0)->rebuild_option_animations(-1);
             item_reward_popup_queue(0)->enqueue(&item->position,-1,0xffffff40u);
-            process_sound.request_effect_at(13,item->position.x);
+            process_sound.request_effect_at(sound_effect::power_level_up,item->position.x);
         }
     }
     { session.add_score(static_cast<std::uint32_t>(amount)); }
@@ -77,7 +79,7 @@ void __fastcall item_award_reward_type_2(Item* item) {
         auto* queue=reinterpret_cast<SmallScoreInf*>(
             reinterpret_cast<Player*>(item->context)->animation_file_ref());
         queue->enqueue(&item->position,amount,0xff808080u);
-        process_sound.request_effect_at(13,item->position.x);
+        process_sound.request_effect_at(sound_effect::power_level_up,item->position.x);
     } else {
         amount=100;
         auto* record=item->context->player_record();
@@ -85,7 +87,7 @@ void __fastcall item_award_reward_type_2(Item* item) {
         const std::int32_t threshold_crossed=record->add_power_and_check_level(starting);
         if (threshold_crossed!=0) {
             item->context->player()->rebuild_option_animations(-1);
-            process_sound.request_effect_at(13,item->position.x);
+            process_sound.request_effect_at(sound_effect::power_level_up,item->position.x);
             auto* queue=reinterpret_cast<SmallScoreInf*>(
                 reinterpret_cast<Player*>(item->context)->animation_file_ref());
             queue->enqueue(&item->position,-1,0xffffff40u);

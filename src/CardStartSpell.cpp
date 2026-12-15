@@ -1,4 +1,5 @@
 // Spell card start (0x00487C30).
+#include "SystemProtocol.hpp"
 #include "Card.hpp"
 #include "ReplayRecords.hpp"
 #include "HudGauge.hpp"
@@ -50,7 +51,7 @@ void CardInf::Start(std::int32_t index, const char* spell_name,
     spell_flags.bits |= 0x200u;
     this->clear_capture_effect_flag();
 
-    if (!current_replay_record->is_paused()) {
+    if (!current_replay_record->is_playing_back()) {
         const std::int32_t attempt_kind = session.is_spell_practice() ? 1 : 0;
         strcpy_s(progress_save_manager->primary_profile()->spells[index].name,
                  0xC0,spell_name);
@@ -86,7 +87,7 @@ void CardInf::Start(std::int32_t index, const char* spell_name,
     current_ascii->
         enqueue_task(std::function<void()>(CardTextTask(
             this,display_name,info_handles[1].resolve())));
-    process_sound.request_effect(0x21,0);
+    process_sound.request_effect(sound_effect::spell_card_declare,0);
 
     // The effect is placed on the selected enemy, or at the origin.
     effect_handle=context->effect_info()->animation_file(0)->spawn("effect",6,-1,nullptr);

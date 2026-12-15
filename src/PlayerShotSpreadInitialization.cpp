@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "EnemyController.hpp"
@@ -11,7 +12,7 @@ extern SoundInf process_sound;
 extern GameRandom script_random;
 std::int32_t ShotInf::initialize_zero_length_mode1(std::int32_t) {
     extent.x = 0.0f;
-    process_sound.request_effect_at(20, context->player()->position_ref().x);
+    process_sound.request_effect_at(sound_effect::player_beam_loop, context->player()->position_ref().x);
     auto* region = damage.resolve();
     if (region) {
         region->set_hit_interval(1);
@@ -22,7 +23,7 @@ std::int32_t ShotInf::initialize_zero_length_mode1(std::int32_t) {
 }
 std::int32_t ShotInf::initialize_zero_length_mode4(std::int32_t) {
     extent.x = 0.0f;
-    process_sound.request_effect_at(20, context->player()->position_ref().x);
+    process_sound.request_effect_at(sound_effect::player_beam_loop, context->player()->position_ref().x);
     auto* region = damage.resolve();
     if (region) {
         region->set_hit_interval(4);

@@ -1,5 +1,6 @@
 // End the active spell: award the bonus, record the capture and count
 // completed records. Each record access performs its own lookup.
+#include "SystemProtocol.hpp"
 #include "TrophyInf.hpp"
 #include "StageResource.hpp"
 #include "ReplayRecords.hpp"
@@ -26,7 +27,7 @@ void CardInf::finish_spell() {
     if (((spell_flags.bits>>1)&1u)!=0) {
         session.add_score(static_cast<std::uint32_t>(bonus));
         current_front->report_spell_result(0,bonus);
-        if (!current_replay_record->is_paused()) {
+        if (!current_replay_record->is_playing_back()) {
             // The capture kind local is reused below to count completed
             // records (113 entries).
             std::int32_t capture_progress = session.is_spell_practice()?1:0;
@@ -45,12 +46,12 @@ void CardInf::finish_spell() {
             }
             if (capture_progress>=113) show_ending_trophy(0x28);
         }
-        process_sound.request_effect(0x2E,0);
+        process_sound.request_effect(sound_effect::card_get,0);
     } else {
         current_front->report_spell_result(1,0);
     }
     if (this->requires_extra_sound()) {
-        process_sound.request_effect(0x45,0);
+        process_sound.request_effect(sound_effect::spell_fault,0);
     }
 }
 }

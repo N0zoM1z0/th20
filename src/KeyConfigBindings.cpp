@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "KeyConfigTaskInf.hpp"
 #include "InputInf.hpp"
 #include "SoundInf.hpp"
@@ -28,13 +29,13 @@ std::uint8_t* InputDevice::raw_buttons() {
 }
 
 std::int32_t InputDevice::is_keyboard() {
-    return kind == 0 ? 1 : 0;
+    return kind == input_device_kind::keyboard ? 1 : 0;
 }
 std::int32_t InputDevice::is_directinput() {
-    return kind == 1 ? 1 : 0;
+    return kind == input_device_kind::direct_input ? 1 : 0;
 }
 std::int32_t InputDevice::is_xinput() {
-    return kind == 2 ? 1 : 0;
+    return kind == input_device_kind::xinput ? 1 : 0;
 }
 
 void copy_binding_to_edit(std::int16_t* destination, const InputBindingSlots* source) {
@@ -74,7 +75,7 @@ void KeyConfigTaskInf::assign_binding(std::int32_t slot, std::int32_t value) {
             bindings[i] = bindings[slot];
     }
     bindings[slot] = static_cast<std::int16_t>(value);
-    process_sound.request_effect(7, 0);
+    process_sound.request_effect(sound_effect::menu_confirm, 0);
     shake_timer = 8;
 }
 }

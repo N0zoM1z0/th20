@@ -1,5 +1,6 @@
 // Draw a triangle fan from per-vertex colors and points offset by an
 // origin (needs at least 3 points).
+#include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "SpriteVertices.hpp"
 #include "Graphics.hpp"
@@ -30,7 +31,7 @@ std::int32_t SprtCtrlInf::draw_vertex_fan(
         ++current;
     }
     this->vertex_stream_cache=1;
-    this->select_render_color_mode(2);
+    this->select_render_color_mode(anm_texture_combine_mode::diffuse_only);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLEFAN,count-2,
         this->colored_current,sizeof(SpriteColoredVertex));

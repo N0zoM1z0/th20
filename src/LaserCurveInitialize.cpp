@@ -1,3 +1,5 @@
+#include "AnimationProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "LaserCurveInf.hpp"
 #include "AnimationFile.hpp"
 #include "BulletStyle.hpp"
@@ -17,8 +19,8 @@ void __fastcall set_animation_blend_additive(SprtInf* animation);
 std::int32_t LaserCurveInf::initialize_laser(const void* input) {
     parameters = *static_cast<const LaserType2Parameters*>(input);
     unread_split_marker = parameters.split_marker;
-    state = 2;
-    kind = 2;
+    state = laser_state::active;
+    kind = laser_kind::curve;
     bullet_type = parameters.type;
     color_index = parameters.color;
     select_context(parameters.view_index);
@@ -52,17 +54,17 @@ std::int32_t LaserCurveInf::initialize_laser(const void* input) {
     animation_0.interrupt(2);
     animation_0.update();
     set_animation_blend_additive(&animation_0);
-    animation_0.base.flags.modes.animation_mode = 1;
-    animation_0.base.flags.horizontal_anchor = 0;
-    animation_0.base.flags.vertical_anchor = 2;
-    animation_0.base.flags.placement_bits.viewport_placement_mode = 1;
+    animation_0.base.flags.modes.animation_mode = anm_draw_mode::quad_rotated;
+    animation_0.base.flags.horizontal_anchor = anm_horizontal_anchor::center;
+    animation_0.base.flags.vertical_anchor = anm_vertical_anchor::bottom;
+    animation_0.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
     trail_mode = parameters.trail_mode;
     context->laser_controller()->file->bind_animation(&animation_1, parameters.color + 0x3a);
     animation_1.interrupt(2);
     animation_1.update();
     set_animation_blend_additive(&animation_1);
-    animation_1.base.flags.modes.animation_mode = 1;
-    animation_1.base.flags.placement_bits.viewport_placement_mode = 1;
+    animation_1.base.flags.modes.animation_mode = anm_draw_mode::quad_rotated;
+    animation_1.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
     vertices = static_cast<sprtVERTEXC*>(process_allocator->allocate_bytes(
         parameters.count * sizeof(sprtVERTEXC) * 2,
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:2597 sprtVERTEXC"));

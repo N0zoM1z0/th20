@@ -1,3 +1,4 @@
+#include "StageScriptProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "StageResource.hpp"
 #include "Angle.hpp"
@@ -17,7 +18,7 @@ void __fastcall StageBackgroundFogOwner::update_meshes() {
             Angle phase_y = mesh_phase_y[mesh_index];
             sprtVERTEXC* vertex;
 
-            if (mesh_mode == 1) {
+            if (mesh_mode == std_distortion_mesh::wave_band) {
                 scalars.meshes[mesh_index]->initialize(constants::negative_half_playfield_width, 0.0f,
                                  constants::three_hundred_eighty_four,
                                  constants::one_hundred_twenty_eight);
@@ -44,7 +45,7 @@ void __fastcall StageBackgroundFogOwner::update_meshes() {
                 }
                 mesh_phase_x[mesh_index] += constants::pi / constants::sixty_four;
                 mesh_phase_y[mesh_index] += constants::pi / constants::eighty;
-            } else if (mesh_mode == 2) {
+            } else if (mesh_mode == std_distortion_mesh::wave_playfield) {
                 scalars.meshes[mesh_index]->initialize(constants::negative_half_playfield_width, 0.0f,
                                  constants::three_hundred_eighty_four,
                                  constants::four_hundred_forty_eight);

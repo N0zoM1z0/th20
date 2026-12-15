@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "ItemResourceOwners.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
@@ -10,7 +11,7 @@ using namespace th20;
 StoneMenuInf::StoneMenuInf() : file(nullptr), visible(0), saved_selection(0) {
     std::memset(names, 0, sizeof(names));
     std::memset(descriptions, 0, sizeof(descriptions));
-    state = 0;
+    state = stone_menu_state::closed;
     gauge_faded = 0;
     view_index = 0;
     context = nullptr;

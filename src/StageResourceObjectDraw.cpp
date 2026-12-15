@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "StageResource.hpp"
 #include "StageResourceCursor.hpp"
 
@@ -110,8 +111,8 @@ std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
                         }
                     }
 
-                    if (animation->base.flags.modes.animation_mode == 8 ||
-                        animation->base.flags.modes.animation_mode == 24) {
+                    if (animation->base.flags.modes.animation_mode == anm_draw_mode::world_matrix_quad ||
+                        animation->base.flags.modes.animation_mode == anm_draw_mode::textured_cylinder) {
                         graphics_enable_fog(&process_graphics);
                     } else {
                         graphics_disable_fog(&process_graphics);

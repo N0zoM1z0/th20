@@ -1,4 +1,5 @@
 // Player movement and playfield clamp (0x004FFA10).
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "ClockScalar.hpp"
@@ -29,7 +30,7 @@ void PlayerInf::apply_move_delta(std::int32_t x, std::int32_t y) {
         const std::int32_t before = current;
         current = static_cast<std::int32_t>(static_cast<std::uint32_t>(before) + static_cast<std::uint32_t>(delta));
     }
-    if (movement_mode() == 0) {
+    if (movement_mode() == player_movement_mode::normal) {
         if (fixed_position_ref().x < -0x5C00)
             fixed_position_ref().x = -0x5C00;
         else if (fixed_position_ref().x > 0x5C00)

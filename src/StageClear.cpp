@@ -1,3 +1,4 @@
+#include "MenuProtocol.hpp"
 #include "AnimationHandle.hpp"
 #include "AnimationHandleEnableDrawing.hpp"
 #include "SprtCtrlInf.hpp"
@@ -94,7 +95,7 @@ std::int32_t StageClearInf::initialize(std::int32_t selected_kind) {
     }
     update_node = register_update(45, stage_clear_update_callback, this);
     draw_node = register_draw(86, stage_clear_draw_callback, this);
-    state = 1;
+    state = stage_clear_state::starting;
     age = 0;
     kind = selected_kind;
     return 0;
@@ -152,7 +153,7 @@ constexpr char clear_bonus[] = "\x83\x4e\x83\x8a\x83\x41\x83\x7b\x81\x5b\x83\x69
 
 std::int32_t StageClearInf::update() {
     switch (state) {
-    case 1:
+    case stage_clear_state::starting:
         current_game_controller->begin_stage_clear();
         panel_handle = file->spawn("front", 111, -1, nullptr);
         bonus = session.clamped_stage() * 100000;
@@ -163,26 +164,26 @@ std::int32_t StageClearInf::update() {
                   player_record(0)->stone_level_green() + player_record(0)->stone_level_yellow()) * 100000;
         bonus -= bonus % 10;
         session.add_score(bonus);
-        state = 2;
+        state = stage_clear_state::bonus_awarded;
         unread_state_word = 0;
         screen_effect_cancel_frames = 0;
         [[fallthrough]];
-    case 2:
-        state = 4;
+    case stage_clear_state::bonus_awarded:
+        state = stage_clear_state::showing;
         [[fallthrough]];
-    case 4:
+    case stage_clear_state::showing:
         if (age.at_least(120) && (STAGE_CLEAR_INPUT(0, 0x80001) || age.at_least(300))) {
             if (current_game_controller) {
                 current_game_controller->game_flags.bits &= ~(1u << 26);
             }
             { panel_handle.retire(); }
-            state = 6;
+            state = stage_clear_state::closing;
             { age = 0; }
             process_graphics.fade_music(2.0f);
             break;
         }
         break;
-    case 6:
+    case stage_clear_state::closing:
         if (age.equals(10)) {
             if (current_game_controller) {
                 current_game_controller->conclude_dialogue();
@@ -227,7 +228,7 @@ std::int32_t StageClearInf::draw() {
     if (!current_game_controller) {
         return 1;
     }
-    if (current_game_controller->hide_clear_status() || state != 4) {
+    if (current_game_controller->hide_clear_status() || state != stage_clear_state::showing) {
         panel_handle.disable_drawing_recursively();
         return 1;
     } else {

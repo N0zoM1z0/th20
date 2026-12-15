@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserCurveInf.hpp"
 #include "AnimationFile.hpp"
 #include "Bullet.hpp"
@@ -23,7 +24,7 @@ std::int32_t LaserCurveInf::erase(std::int32_t, std::int32_t argument) {
         }
         ++point;
     }
-    state=1;
+    state=laser_state::erasing;
     return 0;
 }
 

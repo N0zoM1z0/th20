@@ -1,3 +1,5 @@
+#include "EclProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "WindowState.hpp"
 #include "GameController.hpp"
 #include "Session.hpp"
@@ -23,13 +25,13 @@ std::int32_t GameInf::update() {
     if (stage_finish_requested()) {
         if (game_flags.bits >> 4 & 1u) return 3;
         ++finish_frames;
-        if (restart() != 0 && finish_frames == 120)
+        if (replay_mode_value() != replay_mode::recording && finish_frames == 120)
             current_pause->open_replay_result();
-        if (restart() == 0 && finish_frames == 180)
+        if (replay_mode_value() == replay_mode::recording && finish_frames == 180)
             screen_effect_priority(5,60,0,0,0,0x67);
-        if (restart() == 0 && static_cast<std::int32_t>(finish_frames) >= 240) {
-            if (session.mode() != 4) process_graphics.request_scene(15);
-            else process_graphics.request_scene(16);
+        if (replay_mode_value() == replay_mode::recording && static_cast<std::int32_t>(finish_frames) >= 240) {
+            if (session.mode() != difficulty::extra) process_graphics.request_scene(scene::ending);
+            else process_graphics.request_scene(scene::title_score_entry);
         }
     }
     if (frame_timer.equals(0)) {
@@ -52,11 +54,11 @@ std::int32_t GameInf::update() {
         else input = 0;
         if (input || (game_flags.bits >> 4 & 1u) ||
             (game_flags.bits >> 5 & 1u) || (game_flags.bits >> 6 & 1u))
-            process_graphics.request_scene(4);
+            process_graphics.request_scene(scene::title);
         if (frame_timer.equals(3540))
             screen_effect_priority(5,60,0,0,0,0x6d);
         else if (frame_timer.equals(3600))
-            process_graphics.request_scene(4);
+            process_graphics.request_scene(scene::title);
     }
     current_front->advance_frame();
     if (game_flags.bits >> 4 & 1u) return 3;

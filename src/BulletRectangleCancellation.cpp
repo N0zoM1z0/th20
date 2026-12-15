@@ -1,5 +1,6 @@
 // Cancel bullets inside a (possibly rotated) rectangle, setting each one's
 // cancellation effect mode.
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Bullet.hpp"
 #include "CollisionGeometry.hpp"
@@ -19,7 +20,7 @@ std::int32_t BulletInf::cancel_in_rectangle(const FVector& center,
         for (;it.differs(last);it.advance()) {
             auto* entry=it.get();
             auto* bullet=entry->node_value();
-            if (bullet->state!=2 && bullet->state!=1) continue;
+            if (bullet->state!=bullet_state::spawning && bullet->state!=bullet_state::active) continue;
             if (bullet->collision_cooldown!=0) continue;
             if (!(geometry::rectangle_circle(center.x, center.y, dimensions.x,
                                                dimensions.y, direction,

@@ -1,6 +1,7 @@
 // Polygon outline drawn as a TRIANGLESTRIP; the Vector2 helpers return by
 // value. It reserves count+1 vertices and publishes count of them, even
 // though it generates two vertices per input point.
+#include "AnimationProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "SpriteVertices.hpp"
@@ -65,7 +66,7 @@ std::int32_t SprtCtrlInf::draw_polygon_outline(
         ++colors;
     }
     this->vertex_stream_cache=1;
-    this->select_render_color_mode(2);
+    this->select_render_color_mode(anm_texture_combine_mode::diffuse_only);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,count*2-2,
         this->colored_current,sizeof(SpriteColoredVertex));

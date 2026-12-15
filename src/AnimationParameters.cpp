@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "Animation.hpp"
 namespace th20 {
 void SprtInf::set_rotation(float angle) { set_rotation_z(angle); }
@@ -70,7 +71,7 @@ void SprtInf::interpolate_secondary_alpha_to(std::int32_t duration, std::int32_t
     const std::int32_t to = alpha;
     auto& interpolation = base.secondary_alpha_interpolation;
     interpolation.begin(duration, mode, from, to);
-    if (!base.flags.script_bits.color_mode) base.flags.script_bits.color_mode = 1;
+    if (!base.flags.script_bits.color_mode) base.flags.script_bits.color_mode = anm_color_mode::secondary;
 }
 void SprtInf::set_blend_mode(std::uint32_t value) {
     base.flags.modes.blend_mode = value;
@@ -82,12 +83,12 @@ void SprtInf::set_scale_mode(std::uint8_t mode) { base.flags.scale_mode = mode; 
 void SprtInf::set_layer(std::int32_t layer) {
     base.layer = layer;
     update_layer();
-    if (base.layer >= 3 && base.layer <= 19) base.flags.placement_bits.viewport_placement_mode = 1;
-    else if (base.layer >= 20 && base.layer <= 23) base.flags.placement_bits.viewport_placement_mode = 2;
-    else base.flags.placement_bits.viewport_placement_mode = 0;
+    if (base.layer >= 3 && base.layer <= 19) base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
+    else if (base.layer >= 20 && base.layer <= 23) base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::scaled_playfield;
+    else base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::window;
     if (((base.layer >= 20 && base.layer <= 36) ||
          (base.layer >= 45 && base.layer <= 53)) &&
-        !((base.flags.state_flags >> 23) & 1u)) base.flags.scale_mode = 1;
+        !((base.flags.state_flags >> 23) & 1u)) base.flags.scale_mode = anm_scale_mode::window;
 }
 }
 

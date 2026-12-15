@@ -1,3 +1,5 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "TitleInf.hpp"
 #include "EffectParameters.hpp"
 #include "EndingMessage.hpp"
@@ -34,11 +36,11 @@ using namespace th20;
 
 std::int32_t TitleInf::update_achievements() {
     switch (substate) {
-    case 0:
+    case achievements_state::opening:
         if (submenu_animation == 0) {
             submenu_animation = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
         }
-        set_substate(1);
+        set_substate(achievements_state::selecting);
         menu_cursor.set_count(41);
         menu_cursor.set_wrapping(1);
         menu_cursor = achievement_last_selection;
@@ -48,7 +50,7 @@ std::int32_t TitleInf::update_achievements() {
             selected_trophy = menu_cursor.current_value();
         }
         break;
-    case 1:
+    case achievements_state::selecting:
         menu_cursor.snapshot();
         if (ACHIEVEMENT_INPUT(repeated_or_pressed, 0x10)) menu_cursor -= 10;
         if (ACHIEVEMENT_INPUT(repeated_or_pressed, 0x20)) menu_cursor += 10;
@@ -61,7 +63,7 @@ std::int32_t TitleInf::update_achievements() {
             else menu_cursor.next();
         }
         if (menu_cursor.changed()) {
-            process_sound.request_effect(10, 0);
+            process_sound.request_effect(sound_effect::menu_cursor_move, 0);
             if (trophy_text::title(menu_cursor.current_value())) {
                 trophy_display_frames = 0;
                 selected_trophy = menu_cursor.current_value();
@@ -71,23 +73,23 @@ std::int32_t TitleInf::update_achievements() {
             if (menu_cursor.at_most(17)) {
                 if (progress_save_manager->trophy_unlocked(menu_cursor.current_value())) {
                     ending_override_index = menu_cursor.current_value();
-                    process_sound.request_effect(7, 0);
+                    process_sound.request_effect(sound_effect::menu_confirm, 0);
                     process_graphics.fade_music(0.5f);
                     create_ending();
                     return 1;
                 }
             } else if (menu_cursor.at_most(33)) {
                 if (progress_save_manager->trophy_unlocked(menu_cursor.current_value())) {
-                    process_sound.request_effect(7, 0);
+                    process_sound.request_effect(sound_effect::menu_confirm, 0);
                     process_graphics.fade_music(0.5f);
-                    set_substate(2);
+                    set_substate(achievements_state::starting_challenge);
                     break;
                 }
             }
         }
         if (ACHIEVEMENT_INPUT(pressed_bits, 0x106)) {
-            set_substate(3);
-            process_sound.request_effect(9, 0);
+            set_substate(achievements_state::leaving);
+            process_sound.request_effect(sound_effect::menu_cancel, 0);
             interrupt_and_clear_handle(0x2f);
         }
         if (menu_cursor.current_value() == 13) {
@@ -97,7 +99,7 @@ std::int32_t TitleInf::update_achievements() {
             }
             std::memcpy(achievement_previous_keys, achievement_current_keys, sizeof(achievement_current_keys));
             auto keyboard_kind = title_sample_keyboard(achievement_current_keys);
-            if (keyboard_kind == 2) {
+            if (keyboard_kind == keyboard_sample::virtual_keys) {
                 std::memset(achievement_pressed_keys, 0, sizeof(achievement_pressed_keys));
                 achievement_pressed_keys[0x1e] = achievement_current_keys['A'];
                 achievement_pressed_keys[0x30] = achievement_current_keys['B'];
@@ -126,15 +128,15 @@ std::int32_t TitleInf::update_achievements() {
                 achievement_pressed_keys[0x15] = achievement_current_keys['Y'];
                 achievement_pressed_keys[0x2c] = achievement_current_keys['Z'];
                 std::memcpy(achievement_current_keys, achievement_pressed_keys, sizeof(achievement_current_keys));
-                keyboard_kind = 1;
+                keyboard_kind = keyboard_sample::scan_codes;
             }
-            if (keyboard_kind == 1) {
+            if (keyboard_kind == keyboard_sample::scan_codes) {
                 for (std::int32_t i = 0; i < 256; ++i) {
                     achievement_pressed_keys[i] = (achievement_current_keys[i] ^ achievement_previous_keys[i]) & achievement_current_keys[i];
                 }
                 if (achievement_key_progress >= 8u) {
                     progress_save_manager->unlock_all();
-                    process_sound.request_effect(17, 0);
+                    process_sound.request_effect(sound_effect::extend, 0);
                     achievement_key_progress = 0;
                 } else if (achievement_pressed_keys[achievement_unlock_keys[achievement_key_progress]] & 0x80) {
                     ++achievement_key_progress;
@@ -151,7 +153,7 @@ std::int32_t TitleInf::update_achievements() {
             }
         }
         break;
-    case 2:
+    case achievements_state::starting_challenge:
         if (!particle_effect_info_for_session(0)->ready_value()) {
             mode_timer--;
             return 1;
@@ -169,17 +171,17 @@ std::int32_t TitleInf::update_achievements() {
             session.set_primary_main_stone(menu_cursor.minus(18) % 8);
             progress_save_manager->set_configuration_choice(0, player_record(0)->character_value(), session.primary_character_index());
             session.set_practice_spell(-1);
-            achievement_stage_mode = 1;
-            session.set_stage(7);
-            set_mode(2);
+            achievement_stage_mode = achievement_challenge::extra_stage;
+            session.set_stage(stage_number::extra);
+            set_mode(title_mode::leaving_title);
             achievement_last_selection = menu_cursor.current_value();
-            process_graphics.set_next_scene(7);
+            process_graphics.set_next_scene(scene::game);
         }
         break;
-    case 3:
+    case achievements_state::leaving:
         if (mode_timer.at_least(20)) {
             achievement_last_selection = menu_cursor.current_value();
-            set_mode(10);
+            set_mode(title_mode::records_menu);
             menu_cursor.restore();
         }
     }

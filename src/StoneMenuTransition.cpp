@@ -1,3 +1,5 @@
+#include "EclProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "ItemResourceOwners.hpp"
 #include "ProgressSaveManager.hpp"
 #include "ProgressRanges.hpp"
@@ -25,7 +27,7 @@ void StoneMenuInf::close() {
     stone_gauge.retire();
     character_preview.retire();
     visible = 0;
-    state = 0;
+    state = stone_menu_state::closed;
 }
 namespace th20 {
 extern const std::uint32_t stone_configuration_colors[9] = {
@@ -37,9 +39,9 @@ extern const std::uint32_t stone_configuration_colors[9] = {
 
 void StoneMenuInf::transition(std::int32_t mode) {
     switch (mode) {
-    case 0: {
+    case stone_menu_transition::open_loadout: {
         visible = 1;
-        if (session.mode() == 4) {
+        if (session.mode() == difficulty::extra) {
             while (!progress_save_manager->configuration_available(
                     player_record(0)->character_value(),
                     progress_save_manager->configuration_choice(0, player_record(0)->character_value()))) {
@@ -78,16 +80,16 @@ void StoneMenuInf::transition(std::int32_t mode) {
             animation_draw_color(category_highlight.resolve()),
             stone_configuration_colors[player_record(0)->starting_configuration(0)]);
         category_selector = file->spawn("stone", 27, -1, nullptr);
-        state = 1;
+        state = stone_menu_state::entering_categories;
         break;
     }
-    case 1:
+    case stone_menu_transition::show_gauge:
         age = 0;
-        state = 6;
+        state = stone_menu_state::opening_gauge;
         break;
-    case 2:
+    case stone_menu_transition::show_character_preview:
         age = 0;
-        state = 8;
+        state = stone_menu_state::character_preview;
         character_preview = animation_file()->spawn_secondary("stone", 1,
             FVector(1e+03f, 8e+02f, 0), nullptr);
         character_preview.update_descendants_event4();

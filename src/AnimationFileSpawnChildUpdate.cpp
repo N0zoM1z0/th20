@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "AnimationFile.hpp"
 #include "Animation.hpp"
 #include "SprtCtrlInf.hpp"
@@ -30,10 +31,10 @@ SprtID SprtGroupInf::spawn_child_and_update(
     if(renderer_value!=0) {
         if((flags&4u)!=0 && (flags&2u)!=0) {
             result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_secondary_front(animation);
-            animation->base.flags.render_bits.mode=0;
+            animation->base.flags.render_bits.mode=anm_update_mode::ignores_game_freeze;
         } else if((flags&4u)!=0) {
             result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_secondary_back(animation);
-            animation->base.flags.render_bits.mode=0;
+            animation->base.flags.render_bits.mode=anm_update_mode::ignores_game_freeze;
         } else if((flags&2u)!=0) {
             result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_main_front(animation);
         } else {

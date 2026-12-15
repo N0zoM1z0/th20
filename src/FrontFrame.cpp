@@ -1,3 +1,5 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "HudGauge.hpp"
 #include "Animation.hpp"
@@ -31,22 +33,22 @@ std::int32_t FrontInf::update() {
     if (front_flags.fields.tally_timer_running) tally_timer++;
     if (front_flags.fields.tally_state) {
         tally_timer++;
-        if (front_flags.fields.tally_state==1 && tally_timer.at_least(90)) {
+        if (front_flags.fields.tally_state==hud_tally_state::counting && tally_timer.at_least(90)) {
             if (tally_countdown>constants::zero) {
-                if (tally_timer%4==0) process_sound.request_effect(0x27,0);
+                if (tally_timer%4==0) process_sound.request_effect(sound_effect::bonus_tally_tick,0);
                 tally_countdown-=constants::one;
                 tally_total+=tally_step;
             } else {
-                if (tally_timer!=90) process_sound.request_effect(0x2f,0);
+                if (tally_timer!=90) process_sound.request_effect(sound_effect::bonus_tally_finish,0);
                 tally_countdown=tally_countdown_end;
                 tally_step=0;
                 tally_total=tally_total_end;
-                front_flags.fields.tally_state=2;
+                front_flags.fields.tally_state=hud_tally_state::finished;
             }
         }
         if (tally_timer.at_least(tally_duration)) {
             reset_transition();
-            front_flags.fields.tally_state=0;
+            front_flags.fields.tally_state=hud_tally_state::idle;
         }
     }
     if (spell_time_visible!=0 && !spell_time_handle.is_valid()) spell_time_visible=0;
@@ -57,23 +59,23 @@ std::int32_t FrontInf::update() {
         current_game_controller->pause_blocked()==0) {
         (timer_digits[0])->enable_drawing_recursively();
         (timer_digits[1])->enable_drawing_recursively();
-        if (front_flags.fields.timer_digits_state==0) {
+        if (front_flags.fields.timer_digits_state==hud_timer_digits_state::shown) {
             if ((card(0)->info_at_bottom()==0 &&
                  player(0)->position_ref().y<constants::one_hundred_twenty_eight) ||
                 (card(0)->info_at_bottom()!=0 &&
                  player(0)->position_ref().y>constants::four_hundred_forty_eight-constants::one_hundred_twenty_eight)) {
-                front_flags.fields.timer_digits_state=1;
+                front_flags.fields.timer_digits_state=hud_timer_digits_state::near_player;
                 interrupt_animation_mode5(timer_digits[0]);
                 interrupt_animation_mode5(timer_digits[1]);
             }
-        } else if (front_flags.fields.timer_digits_state==1) {
+        } else if (front_flags.fields.timer_digits_state==hud_timer_digits_state::near_player) {
             if ((card(0)->info_at_bottom()==0 &&
                  player(0)->position_ref().y<constants::one_hundred_sixty) ||
                 (card(0)->info_at_bottom()!=0 &&
                  player(0)->position_ref().y>constants::four_hundred_forty_eight-constants::one_hundred_sixty)) {
                 interrupt_animation_mode4(timer_digits[0]);
                 interrupt_animation_mode4(timer_digits[1]);
-                front_flags.fields.timer_digits_state=0;
+                front_flags.fields.timer_digits_state=hud_timer_digits_state::shown;
             }
         } else {
             if (card(0)->active()) {
@@ -85,17 +87,17 @@ std::int32_t FrontInf::update() {
             }
             restart_hud_animation(timer_digits[0]);
             restart_hud_animation(timer_digits[1]);
-            front_flags.fields.timer_digits_state=0;
+            front_flags.fields.timer_digits_state=hud_timer_digits_state::shown;
         }
         if (timer_seconds<shown_timer_seconds) {
             if (timer_seconds<2) {
                 (timer_digits[0])->interrupt(9);
                 (timer_digits[1])->interrupt(9);
-                process_sound.request_effect(0xc,0);
+                process_sound.request_effect(sound_effect::timer_countdown_final,0);
             } else if (timer_seconds<5) {
                 (timer_digits[0])->interrupt(8);
                 (timer_digits[1])->interrupt(8);
-                process_sound.request_effect(0xb,0);
+                process_sound.request_effect(sound_effect::timer_countdown,0);
             }
         } else if (timer_seconds>shown_timer_seconds) {
             (timer_digits[0])->interrupt(7);
@@ -109,7 +111,7 @@ std::int32_t FrontInf::update() {
     } else {
         (timer_digits[0])->disable_drawing_recursively();
         (timer_digits[1])->disable_drawing_recursively();
-        front_flags.fields.timer_digits_state=2;
+        front_flags.fields.timer_digits_state=hud_timer_digits_state::hidden;
     }
 
     if (enemy_controller(0)!=nullptr && enemy_controller(0)->hud_disabled()==0) {

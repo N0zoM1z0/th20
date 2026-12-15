@@ -1,6 +1,7 @@
 // Creates the GDI DIB section and DC behind a glyph canvas, then fills the
 // pixels with the format's initial alpha value. Each fill arm takes the pixel
 // pointer before building its 32-bit or 16-bit fill value.
+#include "TextProtocol.hpp"
 #include "AflDIB.hpp"
 #include "GlyphPixelFormat.hpp"
 #include <windows.h>
@@ -25,7 +26,7 @@ bool AflDIB::create_gdi_surface(
  info.bV4Planes=1;
  info.bV4BitCount=static_cast<WORD>(descriptor->bits_per_pixel);
  info.bV4SizeImage=height*stride;
- if (format!=0x18 && format!=0x16) {
+ if (format!=glyph_format::x1r5g5b5 && format!=glyph_format::x8r8g8b8) {
   info.bV4V4Compression=BI_BITFIELDS;
   info.bV4RedMask=descriptor->red_mask;
   info.bV4GreenMask=descriptor->green_mask;
@@ -47,7 +48,7 @@ bool AflDIB::create_gdi_surface(
  this->format=format;
  this->stride=stride;
  switch(this->format) {
- case 0x15: {
+ case glyph_format::a8r8g8b8: {
   auto* writer=static_cast<std::uint32_t*>(pixels);
   std::uint32_t opaque_pixel=0xff000000u;
   for (std::int32_t offset=0;offset<byte_count;offset+=4,++writer) {
@@ -55,7 +56,7 @@ bool AflDIB::create_gdi_surface(
   }
   break;
  }
- case 0x1A: {
+ case glyph_format::a4r4g4b4: {
   auto* writer=static_cast<std::uint16_t*>(pixels);
   std::uint16_t translucent_pixel=0xf000;
   for (std::int32_t offset=0;offset<byte_count;offset+=2,++writer) {

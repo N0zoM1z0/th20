@@ -1,58 +1,59 @@
+#include "EclProtocol.hpp"
 #include "EnemyController.hpp"
 #include "Context.hpp"
 using namespace th20;
 
 std::int32_t* EnemyInf::integer_destination(std::int32_t index) {
     switch (index) {
-    case -9985: return reinterpret_cast<std::int32_t*>(&state.counters.script_integer_0);
-    case -9984: return reinterpret_cast<std::int32_t*>(&state.counters.script_integer_1);
-    case -9983: return reinterpret_cast<std::int32_t*>(&state.counters.script_integer_2);
-    case -9982: return reinterpret_cast<std::int32_t*>(&state.counters.script_integer_3);
-    case -9949: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.miss_count);
-    case -9948: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.bomb_count);
-    case -9947: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.capture_eligible);
-    case -9943: return context->enemy_controller()->selected(0) ? reinterpret_cast<std::int32_t*>(&context->enemy_controller()->selected(0)->state.counters.script_integer_0) : reinterpret_cast<std::int32_t*>(&state.counters.script_integer_0);
-    case -9942: return context->enemy_controller()->selected(0) ? reinterpret_cast<std::int32_t*>(&context->enemy_controller()->selected(0)->state.counters.script_integer_1) : reinterpret_cast<std::int32_t*>(&state.counters.script_integer_1);
-    case -9941: return context->enemy_controller()->selected(0) ? reinterpret_cast<std::int32_t*>(&context->enemy_controller()->selected(0)->state.counters.script_integer_2) : reinterpret_cast<std::int32_t*>(&state.counters.script_integer_2);
-    case -9940: return context->enemy_controller()->selected(0) ? reinterpret_cast<std::int32_t*>(&context->enemy_controller()->selected(0)->state.counters.script_integer_3) : reinterpret_cast<std::int32_t*>(&state.counters.script_integer_3);
-    case -9926: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.counters.script_integer_0);
-    case -9925: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.counters.script_integer_1);
-    case -9924: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.counters.script_integer_2);
-    case -9923: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.counters.script_integer_3);
-    case -9895: return &enemy_script_globals[0];
-    case -9894: return &enemy_script_globals[1];
-    case -9893: return &enemy_script_globals[2];
-    case -9892: return &enemy_script_globals[3];
+    case ecl_variable::int_var0: return reinterpret_cast<std::int32_t*>(&state.counters.script_integer_0);
+    case ecl_variable::int_var1: return reinterpret_cast<std::int32_t*>(&state.counters.script_integer_1);
+    case ecl_variable::int_var2: return reinterpret_cast<std::int32_t*>(&state.counters.script_integer_2);
+    case ecl_variable::int_var3: return reinterpret_cast<std::int32_t*>(&state.counters.script_integer_3);
+    case ecl_variable::miss_count: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.miss_count);
+    case ecl_variable::bomb_count: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.bomb_count);
+    case ecl_variable::capture_eligible: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.capture_eligible);
+    case ecl_variable::boss0_int_var0: return context->enemy_controller()->selected(0) ? reinterpret_cast<std::int32_t*>(&context->enemy_controller()->selected(0)->state.counters.script_integer_0) : reinterpret_cast<std::int32_t*>(&state.counters.script_integer_0);
+    case ecl_variable::boss0_int_var1: return context->enemy_controller()->selected(0) ? reinterpret_cast<std::int32_t*>(&context->enemy_controller()->selected(0)->state.counters.script_integer_1) : reinterpret_cast<std::int32_t*>(&state.counters.script_integer_1);
+    case ecl_variable::boss0_int_var2: return context->enemy_controller()->selected(0) ? reinterpret_cast<std::int32_t*>(&context->enemy_controller()->selected(0)->state.counters.script_integer_2) : reinterpret_cast<std::int32_t*>(&state.counters.script_integer_2);
+    case ecl_variable::boss0_int_var3: return context->enemy_controller()->selected(0) ? reinterpret_cast<std::int32_t*>(&context->enemy_controller()->selected(0)->state.counters.script_integer_3) : reinterpret_cast<std::int32_t*>(&state.counters.script_integer_3);
+    case ecl_variable::shared_int_var0: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.counters.script_integer_0);
+    case ecl_variable::shared_int_var1: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.counters.script_integer_1);
+    case ecl_variable::shared_int_var2: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.counters.script_integer_2);
+    case ecl_variable::shared_int_var3: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.counters.script_integer_3);
+    case ecl_variable::global_int_var0: return &enemy_script_globals[0];
+    case ecl_variable::global_int_var1: return &enemy_script_globals[1];
+    case ecl_variable::global_int_var2: return &enemy_script_globals[2];
+    case ecl_variable::global_int_var3: return &enemy_script_globals[3];
     default: return nullptr;
     }
 }
 
 float* EnemyInf::float_destination(std::int32_t index) {
     switch (index) {
-    case -9981: return &state.counters.script_float_0;
-    case -9980: return &state.counters.script_float_1;
-    case -9979: return &state.counters.script_float_2;
-    case -9978: return &state.counters.script_float_3;
-    case -9935: return &state.counters.script_float_4;
-    case -9934: return &state.counters.script_float_5;
-    case -9933: return &state.counters.script_float_6;
-    case -9932: return &state.counters.script_float_7;
-    case -9939: return context->enemy_controller()->selected(0) ? &context->enemy_controller()->selected(0)->state.counters.script_float_0 : &state.counters.script_float_0;
-    case -9938: return context->enemy_controller()->selected(0) ? &context->enemy_controller()->selected(0)->state.counters.script_float_1 : &state.counters.script_float_1;
-    case -9937: return context->enemy_controller()->selected(0) ? &context->enemy_controller()->selected(0)->state.counters.script_float_2 : &state.counters.script_float_2;
-    case -9936: return context->enemy_controller()->selected(0) ? &context->enemy_controller()->selected(0)->state.counters.script_float_3 : &state.counters.script_float_3;
-    case -9922: return &context->enemy_controller()->data.counters.script_float_0;
-    case -9921: return &context->enemy_controller()->data.counters.script_float_1;
-    case -9920: return &context->enemy_controller()->data.counters.script_float_2;
-    case -9919: return &context->enemy_controller()->data.counters.script_float_3;
-    case -9918: return &context->enemy_controller()->data.counters.script_float_4;
-    case -9917: return &context->enemy_controller()->data.counters.script_float_5;
-    case -9916: return &context->enemy_controller()->data.counters.script_float_6;
-    case -9915: return &context->enemy_controller()->data.counters.script_float_7;
-    case -9995: return &state.movements[0].motion.position_ref().x;
-    case -9994: return &state.movements[0].motion.position_ref().y;
-    case -9993: return &state.movements[1].motion.position_ref().x;
-    case -9992: return &state.movements[1].motion.position_ref().y;
+    case ecl_variable::float_var0: return &state.counters.script_float_0;
+    case ecl_variable::float_var1: return &state.counters.script_float_1;
+    case ecl_variable::float_var2: return &state.counters.script_float_2;
+    case ecl_variable::float_var3: return &state.counters.script_float_3;
+    case ecl_variable::float_var4: return &state.counters.script_float_4;
+    case ecl_variable::float_var5: return &state.counters.script_float_5;
+    case ecl_variable::float_var6: return &state.counters.script_float_6;
+    case ecl_variable::float_var7: return &state.counters.script_float_7;
+    case ecl_variable::boss0_float_var0: return context->enemy_controller()->selected(0) ? &context->enemy_controller()->selected(0)->state.counters.script_float_0 : &state.counters.script_float_0;
+    case ecl_variable::boss0_float_var1: return context->enemy_controller()->selected(0) ? &context->enemy_controller()->selected(0)->state.counters.script_float_1 : &state.counters.script_float_1;
+    case ecl_variable::boss0_float_var2: return context->enemy_controller()->selected(0) ? &context->enemy_controller()->selected(0)->state.counters.script_float_2 : &state.counters.script_float_2;
+    case ecl_variable::boss0_float_var3: return context->enemy_controller()->selected(0) ? &context->enemy_controller()->selected(0)->state.counters.script_float_3 : &state.counters.script_float_3;
+    case ecl_variable::shared_float_var0: return &context->enemy_controller()->data.counters.script_float_0;
+    case ecl_variable::shared_float_var1: return &context->enemy_controller()->data.counters.script_float_1;
+    case ecl_variable::shared_float_var2: return &context->enemy_controller()->data.counters.script_float_2;
+    case ecl_variable::shared_float_var3: return &context->enemy_controller()->data.counters.script_float_3;
+    case ecl_variable::shared_float_var4: return &context->enemy_controller()->data.counters.script_float_4;
+    case ecl_variable::shared_float_var5: return &context->enemy_controller()->data.counters.script_float_5;
+    case ecl_variable::shared_float_var6: return &context->enemy_controller()->data.counters.script_float_6;
+    case ecl_variable::shared_float_var7: return &context->enemy_controller()->data.counters.script_float_7;
+    case ecl_variable::absolute_x: return &state.movements[0].motion.position_ref().x;
+    case ecl_variable::absolute_y: return &state.movements[0].motion.position_ref().y;
+    case ecl_variable::relative_x: return &state.movements[1].motion.position_ref().x;
+    case ecl_variable::relative_y: return &state.movements[1].motion.position_ref().y;
     default: return nullptr;
     }
 }

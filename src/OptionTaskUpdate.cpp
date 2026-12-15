@@ -1,3 +1,5 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "OptionTaskInf.hpp"
 #include "KeyConfigTaskInf.hpp"
 #include "Graphics.hpp"
@@ -17,63 +19,63 @@ std::int32_t OptionTaskInf::update() {
     if (current_keyconfig)
         return 1;
     switch (state) {
-    case 0:
+    case option_state::opening:
         cursor.set_count(6);
         cursor = 0;
-        change_state(1);
+        change_state(option_state::fading_in);
         [[fallthrough]];
-    case 1:
+    case option_state::fading_in:
         if (timer.greater_than(6))
-            change_state(2);
+            change_state(option_state::selecting);
         break;
-    case 2:
+    case option_state::selecting:
         cursor.snapshot();
         if (OPTION_REPEAT(0x10))
             cursor.prev(0);
         if (OPTION_REPEAT(0x20))
             cursor.next(0);
         if (cursor.changed()) {
-            process_sound.request_effect(10, 0);
+            process_sound.request_effect(sound_effect::menu_cursor_move, 0);
             shake_timer = 8;
         }
         if (cursor.selected(2) && timer.every(60))
-            process_sound.request_effect(2, 0);
+            process_sound.request_effect(sound_effect::player_death, 0);
         if (OPTION_REPEAT(0x40)) {
             switch (cursor.current_value()) {
-            case 1:
+            case option_entry::music_volume:
                 if (static_cast<std::int8_t>(process_graphics.configuration.music_volume) < 5)
                     process_graphics.configuration.music_volume = 0;
                 else
                     process_graphics.configuration.music_volume = static_cast<std::int8_t>(process_graphics.configuration.music_volume) - 5;
                 apply_volume();
                 break;
-            case 2:
+            case option_entry::effect_volume:
                 if (static_cast<std::int8_t>(process_graphics.configuration.effect_volume) < 5)
                     process_graphics.configuration.effect_volume = 0;
                 else
                     process_graphics.configuration.effect_volume = static_cast<std::int8_t>(process_graphics.configuration.effect_volume) - 5;
                 apply_volume();
                 break;
-            case 0:
+            case option_entry::display_mode:
                 screen_effect_default(9, 10, 0, 0, 0);
-                state = 4;
+                state = option_state::resetting_device;
                 timer = 0;
                 switch (window_state.display_mode()) {
-                case 3: window_state.set_display_mode(0); break;
-                case 4: window_state.set_display_mode(1); break;
-                case 5: window_state.set_display_mode(2); break;
-                case 6: window_state.set_display_mode(2); break;
-                case 7: window_state.set_display_mode(2); break;
-                case 0: case 1: case 2: window_state.set_display_mode(9); break;
-                case 9: window_state.set_display_mode(8); break;
-                case 8:
+                case display_mode::windowed_small: window_state.set_display_mode(0); break;
+                case display_mode::windowed_medium: window_state.set_display_mode(1); break;
+                case display_mode::windowed_large: window_state.set_display_mode(2); break;
+                case display_mode::windowed_extra_large: window_state.set_display_mode(2); break;
+                case display_mode::windowed_huge: window_state.set_display_mode(2); break;
+                case display_mode::fullscreen_small: case display_mode::fullscreen_medium: case display_mode::fullscreen_large: window_state.set_display_mode(9); break;
+                case display_mode::desktop_stretched: window_state.set_display_mode(8); break;
+                case display_mode::desktop_snapped:
                     switch (process_graphics.configuration.scale_choice) {
-                    case 0: window_state.set_display_mode(3); break;
-                    case 1: window_state.set_display_mode(4); break;
-                    case 2: window_state.set_display_mode(5); break;
-                    case 3: window_state.set_display_mode(6); break;
-                    case 4: window_state.set_display_mode(7); break;
-                    case 5: window_state.set_display_mode(5); break;
+                    case scale_choice::standard: window_state.set_display_mode(3); break;
+                    case scale_choice::medium: window_state.set_display_mode(4); break;
+                    case scale_choice::large: window_state.set_display_mode(5); break;
+                    case scale_choice::extra_large: window_state.set_display_mode(6); break;
+                    case scale_choice::huge: window_state.set_display_mode(7); break;
+                    case scale_choice::desktop: window_state.set_display_mode(5); break;
                     }
                     break;
                 }
@@ -82,43 +84,43 @@ std::int32_t OptionTaskInf::update() {
         }
         if (OPTION_REPEAT(0x80)) {
             switch (cursor.current_value()) {
-            case 1:
+            case option_entry::music_volume:
                 process_graphics.configuration.music_volume = static_cast<std::int8_t>(process_graphics.configuration.music_volume) + 5;
                 if (static_cast<std::int8_t>(process_graphics.configuration.music_volume) > 100)
                     process_graphics.configuration.music_volume = 100;
                 apply_volume();
                 break;
-            case 2:
+            case option_entry::effect_volume:
                 process_graphics.configuration.effect_volume = static_cast<std::int8_t>(process_graphics.configuration.effect_volume) + 5;
                 if (static_cast<std::int8_t>(process_graphics.configuration.effect_volume) > 100)
                     process_graphics.configuration.effect_volume = 100;
                 apply_volume();
                 break;
-            case 0:
+            case option_entry::display_mode:
                 screen_effect_default(9, 10, 0, 0, 0);
-                state = 4;
+                state = option_state::resetting_device;
                 timer = 0;
                 switch (window_state.display_mode()) {
-                case 3: case 4: case 5: case 6: case 7:
+                case display_mode::windowed_small: case display_mode::windowed_medium: case display_mode::windowed_large: case display_mode::windowed_extra_large: case display_mode::windowed_huge:
                     window_state.set_display_mode(8); break;
-                case 8: window_state.set_display_mode(9); break;
-                case 9:
+                case display_mode::desktop_snapped: window_state.set_display_mode(9); break;
+                case display_mode::desktop_stretched:
                     switch (process_graphics.configuration.scale_choice) {
-                    case 0: window_state.set_display_mode(0); break;
-                    case 1: window_state.set_display_mode(1); break;
-                    case 2: case 3: case 4: case 5: window_state.set_display_mode(2); break;
+                    case scale_choice::standard: window_state.set_display_mode(0); break;
+                    case scale_choice::medium: window_state.set_display_mode(1); break;
+                    case scale_choice::large: case scale_choice::extra_large: case scale_choice::huge: case scale_choice::desktop: window_state.set_display_mode(2); break;
                     }
                     break;
-                case 0: window_state.set_display_mode(3); break;
-                case 1: window_state.set_display_mode(4); break;
-                case 2:
+                case display_mode::fullscreen_small: window_state.set_display_mode(3); break;
+                case display_mode::fullscreen_medium: window_state.set_display_mode(4); break;
+                case display_mode::fullscreen_large:
                     switch (process_graphics.configuration.scale_choice) {
-                    case 0: window_state.set_display_mode(3); break;
-                    case 1: window_state.set_display_mode(4); break;
-                    case 2: window_state.set_display_mode(5); break;
-                    case 3: window_state.set_display_mode(6); break;
-                    case 4: window_state.set_display_mode(7); break;
-                    case 5: window_state.set_display_mode(5); break;
+                    case scale_choice::standard: window_state.set_display_mode(3); break;
+                    case scale_choice::medium: window_state.set_display_mode(4); break;
+                    case scale_choice::large: window_state.set_display_mode(5); break;
+                    case scale_choice::extra_large: window_state.set_display_mode(6); break;
+                    case scale_choice::huge: window_state.set_display_mode(7); break;
+                    case scale_choice::desktop: window_state.set_display_mode(5); break;
                     }
                     break;
                 }
@@ -136,43 +138,43 @@ std::int32_t OptionTaskInf::update() {
             goto finish;
         if (OPTION_PRESS(0x80001)) {
             switch (cursor.current_value()) {
-            case 4:
+            case option_entry::restore_defaults:
                 process_graphics.configuration.music_volume = 100;
                 process_graphics.configuration.effect_volume = 80;
-                process_sound.request_effect(7, 0);
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
                 break;
-            case 5:
+            case option_entry::back:
             finish:
-                process_sound.request_effect(9, 0);
-                change_state(5);
+                process_sound.request_effect(sound_effect::menu_cancel, 0);
+                change_state(option_state::closing);
                 break;
-            case 3:
+            case option_entry::key_config:
                 timer = 0;
-                state = 3;
+                state = option_state::opening_key_config;
                 flash_timer = 30;
-                process_sound.request_effect(7, 0);
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
                 break;
             }
         }
         break;
-    case 4:
+    case option_state::resetting_device:
         if (timer.greater_than(3)) {
             window_state.set_device_reset(1);
-            state = 2;
+            state = option_state::selecting;
             timer = 0;
         }
         break;
-    case 3:
+    case option_state::opening_key_config:
         if (timer.greater_than(30)) {
             switch (cursor.current_value()) {
-            case 3:
+            case option_entry::key_config:
                 create_keyconfig_task(&position);
-                state = 0;
+                state = option_state::opening;
                 break;
             }
         }
         break;
-    case 5:
+    case option_state::closing:
         if (timer.at_least(10)) {
             process_graphics.configuration.save();
             release_scene_task(this);

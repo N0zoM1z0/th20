@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "AnmGroupHeader.hpp"
 #include <cstdint>
@@ -179,7 +180,7 @@ std::int32_t SprtGroupInf::prepare_template(SprtInf* animation, std::int32_t scr
     animation->base.script_file_id = id;
     animation->base.sprite_file_id = id;
     animation->base.flags.render_bits.flip_bits = false;
-    animation->base.flags.render_bits.mode = 2;
+    animation->base.flags.render_bits.mode = anm_update_mode::first_update;
     animation->base.script_index = script_index;
     animation->base.instruction_offset = 0;
     animation->age = 0;

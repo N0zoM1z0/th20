@@ -1,6 +1,8 @@
 // Original complete 662-byte game-owned Bullet cancellation path. Genuine
 // SprtID return objects, distinct handle-mode forwarders, actual
 // context effects, positional sound, item drops and float Timer assignments.
+#include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "Bullet.hpp"
 #include "Animation.hpp"
 #include "ItemResourceOwners.hpp"
@@ -38,11 +40,11 @@ std::int32_t Bullet::cancel(std::int32_t mode) {
                 context->effect_info()->spawn_effect(4,parameters,0);
             }
         }
-        process_sound.request_effect_at(0x47,position.x);
+        process_sound.request_effect_at(sound_effect::bullet_cancel,position.x);
         cancel_drops(position,mode);
     }
     position += (velocity * static_cast<float>(default_timer_clock)) / 2.0f;
-    state=4;
+    state=bullet_state::cancelled;
     time_scale = 1.0f;
     secondary_time_scale = 1.0f;
     state_timer=0;

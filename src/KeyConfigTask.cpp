@@ -1,3 +1,4 @@
+#include "MenuProtocol.hpp"
 #include "KeyConfigTaskInf.hpp"
 #include "FunctionChainController.hpp"
 #include "TextLine.hpp"
@@ -19,7 +20,7 @@ std::int32_t KeyConfigTaskInf::initialize(const FVector* origin) {
     position = *origin;
     refresh_devices = 1;
     selected_view = 0;
-    change_mode(0);
+    change_mode(key_config_mode::starting);
     return 0;
 }
 void KeyConfigTaskInf::change_substate(std::int32_t value) {
@@ -33,10 +34,10 @@ void KeyConfigTaskInf::change_mode(std::int32_t value) {
 }
 std::int32_t KeyConfigTaskInf::update() {
     switch (mode) {
-    case 0: change_mode(1); break;
-    case 1: update_devices(); break;
-    case 2: update_bindings(); break;
-    case 3:
+    case key_config_mode::starting: change_mode(key_config_mode::device_select); break;
+    case key_config_mode::device_select: update_devices(); break;
+    case key_config_mode::bindings: update_bindings(); break;
+    case key_config_mode::closing:
         if (timer.at_least(10)) {
             release_scene_task(this);
             return 1;
@@ -51,8 +52,8 @@ std::int32_t KeyConfigTaskInf::update() {
 std::int32_t KeyConfigTaskInf::draw() {
     switch(mode) {
     default: goto done;
-    case 1: draw_devices(); break;
-    case 2: draw_bindings(); break;
+    case key_config_mode::device_select: draw_devices(); break;
+    case key_config_mode::bindings: draw_bindings(); break;
     }
 done:
     current_ascii->set_font(0);

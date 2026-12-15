@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "ReplayRecords.hpp"
 #include "ArchiveCrypt.hpp"
 #include "ArchiveLzss.hpp"
@@ -116,7 +117,7 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     std::memset(user_bytes, 0, 0xffff);
     auto* user = reinterpret_cast<ReplayUserBlock*>(user_bytes);
     user->initialize();
-    user->kind = 0;
+    user->kind = replay_user_block::information;
     char* out = reinterpret_cast<char*>(&user[1]);
     out += sprintf_s(out, 60000, "%s リプレイファイル情報\r\n", "東方錦上京");
     out += sprintf_s(out, 60000, "Version %s\r\n", "1.00c");
@@ -128,10 +129,10 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     out += sprintf_s(out, 60000, "Chara %s\r\n", player_names[summary->character * 9 + summary->shot[0]]);
     out += sprintf_s(out, 60000, "Rank %s\r\n", difficulty_names[summary->difficulty]);
     if (summary->stage > 7) {
-        if (first_stage == 7) out += sprintf_s(out, 60000, "Extra Stage Clear\r\n");
+        if (first_stage == stage_number::extra) out += sprintf_s(out, 60000, "Extra Stage Clear\r\n");
         else out += sprintf_s(out, 60000, "Stage All Clear\r\n");
     } else if (first_stage == last_stage) {
-        if (first_stage == 7) out += sprintf_s(out, 60000, "Extra Stage\r\n");
+        if (first_stage == stage_number::extra) out += sprintf_s(out, 60000, "Extra Stage\r\n");
         else out += sprintf_s(out, 60000, "Stage %d\r\n", first_stage);
     } else {
         out += sprintf_s(out, 60000, "Stage %d ～ %d\r\n", first_stage, last_stage);
@@ -146,7 +147,7 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     std::memset(user_bytes, 0, 0xffff);
     user = reinterpret_cast<ReplayUserBlock*>(user_bytes);
     user->initialize();
-    user->kind = 1;
+    user->kind = replay_user_block::comment;
     out = reinterpret_cast<char*>(&user[1]);
     out += sprintf_s(out, 60000, "コメントを書けます");
     ++out;

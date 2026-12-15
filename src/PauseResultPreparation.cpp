@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "PauseInf.hpp"
 #include "ProgressSaveManager.hpp"
 #include "Session.hpp"
@@ -34,11 +35,11 @@ void PauseInf::prepare_name_entry() {
         skip_name_entry = 1;
         return;
     }
-    if (session.clamped_stage() == 7 && stage_cleared != 0)
-        session.set_stage_unclamped(9);
+    if (session.clamped_stage() == stage_number::extra && stage_cleared != 0)
+        session.set_stage_unclamped(stage_number::extra_clear);
     const std::int32_t rank = progress_save_manager->primary_profile()->insert_current_score();
-    if (session.clamped_stage() == 9 && stage_cleared != 0)
-        session.set_stage_unclamped(7);
+    if (session.clamped_stage() == stage_number::extra_clear && stage_cleared != 0)
+        session.set_stage_unclamped(stage_number::extra);
     if (rank >= 0) {
         menu_cursor.set_count(25);
         menu_cursor.set_wrapping(1);

@@ -1,3 +1,5 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "TitleInf.hpp"
 #include "ItemResourceOwners.hpp"
 #include "ProgressSaveManager.hpp"
@@ -44,7 +46,7 @@ using namespace th20;
 
 std::int32_t TitleInf::update_score_entry() {
     switch (substate) {
-    case 0: {
+    case title_screen_state::opening: {
         menu_cursor.set_count(30);
         process_graphics.preload_stage_music(0, "th128_08");
         process_graphics.play_front_dialogue_voice(0, 17);
@@ -52,7 +54,7 @@ std::int32_t TitleInf::update_score_entry() {
             submenu_animation = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
         }
         spawn_handle(0x29);
-        set_substate(1);
+        set_substate(title_screen_state::fading_in);
         stone_menu_info()->transition(2);
         stone_menu_info()->set_preview_character(player_record(0)->main_stone_value());
         spawn_handle(0x48);
@@ -86,10 +88,10 @@ std::int32_t TitleInf::update_score_entry() {
         }
         [[fallthrough]];
     }
-    case 1:
-        if (mode_timer.greater_than(6)) set_substate(2);
+    case title_screen_state::fading_in:
+        if (mode_timer.greater_than(6)) set_substate(title_screen_state::active);
         break;
-    case 2:
+    case title_screen_state::active:
         if (!name_entered) {
             name_cursor.snapshot();
             if (SCORE_INPUT(repeated_or_pressed, 0x10)) name_cursor -= 13;
@@ -102,7 +104,7 @@ std::int32_t TitleInf::update_score_entry() {
                 if (name_cursor.current_value() % 13 != 12) name_cursor.next();
                 else name_cursor -= 12;
             }
-            if (name_cursor.changed()) process_sound.request_effect(10, 0);
+            if (name_cursor.changed()) process_sound.request_effect(sound_effect::menu_cursor_move, 0);
         }
         if (SCORE_INPUT(pressed_bits, 0x80001)) {
             if (!name_entered) {
@@ -133,28 +135,28 @@ std::int32_t TitleInf::update_score_entry() {
                     strcpy_s(progress_save_manager->primary_profile()->scores[session.mode()][menu_cursor.current_value()].name,
                         sizeof(replay_name), replay_name);
                     strcpy_s(progress_save_manager->metadata().name, sizeof(replay_name), replay_name);
-                    set_substate(3);
+                    set_substate(title_screen_state::leaving);
                 }
-                process_sound.request_effect(7, 0);
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
             } else {
-                set_substate(3);
-                process_sound.request_effect(7, 0);
+                set_substate(title_screen_state::leaving);
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
             }
         }
         if (SCORE_INPUT(pressed_bits, 0x106)) {
             if (!name_entered) {
                 if (replay_name_length != 0) {
-                    process_sound.request_effect(9, 0);
+                    process_sound.request_effect(sound_effect::menu_cancel, 0);
                     --replay_name_length;
                     replay_name[replay_name_length] = ' ';
                 }
             } else {
-                set_substate(3);
-                process_sound.request_effect(7, 0);
+                set_substate(title_screen_state::leaving);
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
             }
         }
         break;
-    case 3:
+    case title_screen_state::leaving:
         if (mode_timer.at_least(6)) {
             stone_menu_info()->close();
             interrupt_and_clear_handle(0x29);
@@ -162,13 +164,13 @@ std::int32_t TitleInf::update_score_entry() {
             interrupt_and_clear_handle(session.mode() + 0x40);
             interrupt_and_clear_handle(0x48);
             if (session.clamped_continue_count() == 0) {
-                set_mode(16);
+                set_mode(title_mode::replay_save);
             } else {
                 release_scene_task(current_replay_record);
                 cancel_animation_handle(submenu_animation);
                 submenu_animation = 0;
                 menu_cursor.restore();
-                set_mode(1);
+                set_mode(title_mode::main_menu);
                 process_graphics.preload_stage_music(0, "th20_01");
                 process_graphics.play_front_dialogue_voice(0, 0);
             }

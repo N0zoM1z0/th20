@@ -1,3 +1,5 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "TrophyInf.hpp"
 #include "TrophyText.hpp"
 #include "DiagnosticObjectFactories.hpp"
@@ -96,16 +98,16 @@ std::int32_t TrophyInf::initialize(std::int32_t id) {
     update_node = register_update(17, trophy_update_callback, this);
     draw_node = register_draw(93, trophy_draw_callback, this);
     queue.enqueue(id);
-    set_mode(0);
+    set_mode(trophy_mode::dequeue);
     return 0;
 }
 
 std::int32_t TrophyInf::Calc() {
     switch (mode) {
-    case 0:
+    case trophy_mode::dequeue:
         if (queue.count_forward()) {
             const auto id = queue.take(0);
-            set_mode(1);
+            set_mode(trophy_mode::showing);
             panel = file->spawn_secondary("trophy", 0, nullptr);
             title = file->spawn_secondary("trophy", 7, nullptr);
             caption = file->spawn_secondary("trophy", 8, nullptr);
@@ -114,16 +116,16 @@ std::int32_t TrophyInf::Calc() {
                 trophy_text::decode(trophy_text::messages[id].title));
             current_animation_pool->draw_centered_text(
                 caption.resolve(), 0x80c0c0, 0, 2, 0, 0, [] {}, trophy_unlocked_caption);
-            process_sound.request_effect(79, 0);
+            process_sound.request_effect(sound_effect::trophy_unlock, 0);
         }
         [[fallthrough]];
-    case 1:
+    case trophy_mode::showing:
         if (timer.at_least(240)) {
-            if (queue.count_forward()) set_mode(0);
-            else set_mode(2);
+            if (queue.count_forward()) set_mode(trophy_mode::dequeue);
+            else set_mode(trophy_mode::finished);
         }
         break;
-    case 2:
+    case trophy_mode::finished:
         panel.retire();
         title.retire();
         caption.retire();

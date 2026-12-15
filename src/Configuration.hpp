@@ -57,7 +57,7 @@ struct Configuration {
     std::uint16_t pad_axis_threshold_x, pad_axis_threshold_y;
     std::uint8_t alternate_pixel_format, music_mode, sound_effects_enabled;
     std::int32_t saved_display_mode;
-    std::uint8_t frame_skip, unused_three_way_option, music_volume, effect_volume;
+    std::uint8_t frame_skip, reserved_option, music_volume, effect_volume;
     std::uint8_t unread_option_after_volumes, presentation_mode, scale_choice;
     ConfigurationByteFlag unread_option_flag;
     ConfigurationFlags flags;

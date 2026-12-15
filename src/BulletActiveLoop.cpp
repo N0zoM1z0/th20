@@ -1,5 +1,6 @@
 // Per-frame pass over active bullets: update each one and rebuild the six
 // draw-group lists.
+#include "GameplayProtocol.hpp"
 #include "Bullet.hpp"
 #include "SprtCtrlInf.hpp"
 #include "GameController.hpp"
@@ -22,8 +23,8 @@ std::int32_t BulletInf::rebuild_active_bullets() {
         if (current_game_controller && ((current_game_controller->game_flags.bits >> 11) & 1u))
             goto publish_draw;
             if (((link->node_access()->flags.bits >> 8) & 1u) &&
-                 ((link->node_access()->state == 2 && link->node_access()->state_timer.at_least(8)) ||
-                   link->node_access()->state == 1)) {
+                 ((link->node_access()->state == bullet_state::spawning && link->node_access()->state_timer.at_least(8)) ||
+                   link->node_access()->state == bullet_state::active)) {
                 link->node_access()->process_collision(1);
             } else if (link->node_access()->step_update() != 0) {
                 continue;

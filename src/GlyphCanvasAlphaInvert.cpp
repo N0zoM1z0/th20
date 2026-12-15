@@ -1,6 +1,7 @@
 // Glyph canvas alpha inversion for the BGRA32, RGB555A1 and RGBA4444 pixel
 // formats. Pixels whose new alpha is zero lose their color. The fourth
 // argument is unused; its meaning is unknown.
+#include "TextProtocol.hpp"
 #include "AflDIB.hpp"
 #include <cstdint>
 namespace th20 {
@@ -18,7 +19,7 @@ bool AflDIB::invert_alpha(
     const std::int32_t count=pixel_stride()*rows;
     auto* pixels=bitmap_pixels();
     switch(format) {
-      case 0x15: {
+      case glyph_format::a8r8g8b8: {
         for (std::int32_t y=0;y<rows;++y) {
             auto* row=reinterpret_cast<std::uint32_t*>(pixels) + canvas_width()*y;
             row += start;
@@ -28,7 +29,7 @@ bool AflDIB::invert_alpha(
         }
         break;
       }
-      case 0x19: {
+      case glyph_format::a1r5g5b5: {
         auto* words=reinterpret_cast<std::uint16_t*>(pixels);
         for (std::int32_t i=0;i<count;i+=2,++words) {
             reinterpret_cast<GlyphPixel1555*>(words)->alpha ^= 1;
@@ -43,7 +44,7 @@ bool AflDIB::invert_alpha(
         }
         break;
       }
-      case 0x1a: {
+      case glyph_format::a4r4g4b4: {
         auto* row=reinterpret_cast<std::uint16_t*>(pixels);
         for (std::int32_t y=0;y<rows;++y) {
             row=reinterpret_cast<std::uint16_t*>(pixels)+canvas_width()*y;

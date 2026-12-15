@@ -1,3 +1,5 @@
+#include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "ReplayRecords.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
@@ -24,10 +26,10 @@ template<> void IntrusiveLink<ReplayRecDataInf>::reset_links() {
 void PlayerRecord::set_component_weapon_choice(std::int32_t component, std::int32_t choice) {
     switch (component) {
     default:
-    case 0: set_main_stone_choice(choice); break;
-    case 1: set_unfocused_stone_choice(choice); break;
-    case 2: set_focused_stone_choice(choice); break;
-    case 3: set_passive_stone_choice(choice); break;
+    case stone_role::main: set_main_stone_choice(choice); break;
+    case stone_role::unfocused: set_unfocused_stone_choice(choice); break;
+    case stone_role::focused: set_focused_stone_choice(choice); break;
+    case stone_role::passive: set_passive_stone_choice(choice); break;
     }
 }
 
@@ -55,7 +57,7 @@ using namespace th20;
 
 std::int32_t ReplayInf::initialize(std::int32_t mode, const char* filename) {
     replay_mode = mode;
-    if (replay_mode == 0) {
+    if (replay_mode == replay_mode::recording) {
         input_heads[session.clamped_stage()].reset_links();
         header = process_allocator->allocate_object<ReplayFileHeaderInf>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.cpp:48 ReplayFileHeaderInf");
@@ -94,7 +96,7 @@ std::int32_t ReplayInf::initialize(std::int32_t mode, const char* filename) {
         draw_node = register_draw_disabled(91, replay_draw_overlay, this);
         recording_index = session.clamped_stage();
         frame_count = -1;
-    } else if (replay_mode == 1) {
+    } else if (replay_mode == replay_mode::playback) {
         if (read_file(filename) != 0) return -1;
         current_game_controller->configuration = summary->configuration;
         auto& playback = stages[session.clamped_stage()];
@@ -113,13 +115,13 @@ std::int32_t ReplayInf::initialize(std::int32_t mode, const char* filename) {
         ecl_diagnostic_hint("RandomSeed %d\n", stage->random_seed);
         { script_random.clear_unread_counter(); }
         player_table() = stage->table;
-        if (session.clamped_practice_spell() >= 0) session.set_practice_mode(2);
-        else session.set_practice_mode(0);
+        if (session.clamped_practice_spell() >= 0) session.set_practice_mode(practice_kind::spell);
+        else session.set_practice_mode(practice_kind::none);
         update_node = register_update_disabled(21, replay_play_frame, this);
         extra_node = register_update_disabled(46, replay_update_overlay, this);
         draw_node = register_draw_disabled(91, replay_draw_overlay, this);
         recording_index = -1;
-    } else if (replay_mode == 2 && read_file(filename) != 0) {
+    } else if (replay_mode == replay_mode::summary_only && read_file(filename) != 0) {
         return -1;
     }
     return 0;

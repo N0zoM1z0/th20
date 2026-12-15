@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "IntrusiveListAnimation.hpp"
 // SprtID retirement and recursive marking of the pool-owned subtree.
 #include "AnimationHandle.hpp"
@@ -8,7 +9,7 @@ namespace th20 {
 
 void SprtCtrlInf::mark_animation_tree_for_retirement(SprtInf* animation) {
     if (!animation) return;
-    animation->retirement_state = 1;
+    animation->retirement_state = anm_retirement_state::marked;
     if (animation->child_links[1].next_value()) {
         IntrusiveLink<SprtInf>* children = animation->child_links[1].next_value();
         IntrusiveIterator<SprtInf> iterator = children->begin();

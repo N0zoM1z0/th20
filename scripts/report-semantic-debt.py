@@ -11,10 +11,17 @@ Categories:
   view-overlay       Native*View overlay types that reinterpret another object
   raw-offset         byte-pointer arithmetic with a constant offset
   absolute-address   casts of a numeric address to a pointer
+  protocol-literal   bare numbers for a named protocol domain (src/*Protocol.hpp):
+                     sound-effect and scene ids, opcode and display-mode tests
   link-binding       names the game link still binds by address (bindings.json)
 
+Numeric case labels of the protocol dispatchers are checked separately by
+scripts/semantic/apply_protocols.py --check.
+
 usage: scripts/repo-python scripts/report-semantic-debt.py [--category C] [--path P]
-       [--top N] [--details] [--json]
+       [--top N] [--details] [--json] [--fail]
+
+--fail exits with status 1 when any selected category has a finding.
 """
 from __future__ import annotations
 
@@ -27,7 +34,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATEGORIES = ("anonymous-member", "offset-suffix", "address-name", "view-overlay", "native-name",
-              "raw-offset", "absolute-address", "link-binding")
+              "raw-offset", "absolute-address", "protocol-literal", "link-binding")
 WORDS = ("field|unk|unknown|value|object|point|vector|timer|word|byte|dword|flag|flags|pointer|local|"
          "scalar|handle|resource|counter|bits|state|data|float|int|matrix|callback|node|list|array")
 PATTERNS = {
@@ -42,11 +49,15 @@ PATTERNS = {
     "raw-offset": re.compile(r"reinterpret_cast\s*<\s*(?:const\s+)?(?:(?:std::)?u?int8_t|unsigned\s+char|char|std::byte|BYTE)"
                              r"\s*\*\s*>[^;]*?\+\s*0x[0-9a-f]+",
                              re.IGNORECASE),
+    "protocol-literal": re.compile(r"\b(?:request_effect|request_effect_at|cancel_effect|set_effect_pan_at|request_scene)"
+                                   r"\(\s*-?(?:0x[0-9a-f]+|\d+)\b"
+                                   r"|\b(?:opcode|next_scene_value\(\)|display_mode\(\)|saved_display_mode|next_scene|current_scene)"
+                                   r"\s*(?:==|!=|<=|>=)\s*-?(?:0x[0-9a-f]+|\d+)\b", re.IGNORECASE),
     "absolute-address": re.compile(r"reinterpret_cast\s*<[^>\n]+\*>\s*\(\s*0x[0-9a-f]+", re.IGNORECASE),
 }
 # Decimal indices of a recorded protocol (renderer group 10, draw mode 9)
 # are names, not offsets.
-PROTOCOL_INDEX = re.compile(r"_(?:group|mode|layer|stage|opcode|command)_?\d+$")
+PROTOCOL_INDEX = re.compile(r"_(?:group|mode|layer|stage|opcode|command)_?\d+$|_[23]d$")
 COMMENT = re.compile(r"//.*?$|/\*.*?\*/|\"(?:\\.|[^\"\\\n])*\"", re.DOTALL | re.MULTILINE)
 
 
@@ -62,6 +73,7 @@ def main() -> int:
     parser.add_argument("--top", type=int, default=15)
     parser.add_argument("--details", action="store_true")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--fail", action="store_true")
     args = parser.parse_args()
     selected = args.category or list(CATEGORIES)
     base = (ROOT / args.path).resolve()
@@ -103,7 +115,7 @@ def main() -> int:
     if args.details:
         for f in findings:
             print(f"{f['category']}\t{f['path']}:{f['line']}\t{f['match']}")
-    return 0
+    return 1 if args.fail and findings else 0
 
 
 if __name__ == "__main__":

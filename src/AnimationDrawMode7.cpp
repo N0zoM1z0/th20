@@ -1,5 +1,6 @@
 // SprtInf draw mode 7 (0x00441C00): D3DX transform, vector depth, per-lane
 // fog color interpolation and quad submission.
+#include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "AnimationDepthMath.hpp"
 #include "Animation.hpp"
@@ -42,7 +43,7 @@ std::int32_t SprtCtrlInf::draw_simple_mode7(SprtInf* animation) {
     const float fog_range = process_graphics.current_viewport->fog.near_distance -
                             process_graphics.current_viewport->fog.far_distance;
     Mode7PackedColor selected;
-    selected.word = animation->base.flags.script_bits.color_mode != 0 ?
+    selected.word = animation->base.flags.script_bits.color_mode != anm_color_mode::primary ?
         animation->base.secondary_color : animation->base.color;
 
     for (std::int32_t i=0; i<4; ++i) {

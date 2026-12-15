@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "EnemyController.hpp"
 #include "Animation.hpp"
 #include "Graphics.hpp"
@@ -38,9 +39,9 @@ int EnemyState::update_movements() {
         if (horizontal_direction != direction) {
             int transition = 0;
             switch (horizontal_direction) {
-            case -1: transition = direction == 0 ? 3 : 2; break;
-            case 0: transition = direction == -1 ? 1 : 2; break;
-            case 1: transition = direction == 0 ? 4 : 1; break;
+            case enemy_horizontal_motion::moving_left: transition = direction == 0 ? 3 : 2; break;
+            case enemy_horizontal_motion::stationary: transition = direction == -1 ? 1 : 2; break;
+            case enemy_horizontal_motion::moving_right: transition = direction == 0 ? 4 : 1; break;
             }
             SprtInf* previous = animations[0].handle.resolve();
             FVector position(0.0f, 0.0f, 0.0f);

@@ -5,7 +5,7 @@
 namespace th20 {
 BombBaseInf::BombBaseInf():unread_word_after_vtable(0),unread_word_after_animations(0),unread_word_before_interpolation(0),view_index(0),context(nullptr) {}
 BombBaseInf::~BombBaseInf() {
-    unused_animation.retire();bomb_animation.retire();
+    never_spawned_animation.retire();bomb_animation.retire();
     bomb_controller(0)->active_bomb=nullptr;
     bomb_controller(0)->active_state=0;
 }

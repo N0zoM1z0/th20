@@ -1,12 +1,13 @@
+#include "SystemProtocol.hpp"
 #include "SoundStream.hpp"
 
 namespace th20 {
 
 std::int32_t CSound::update_duck_in() {
-    if (fade_type == 3) {
+    if (fade_type == sound_fade_type::duck_in) {
         --fade_progress;
         if (fade_progress <= 0) {
-            fade_type = 0;
+            fade_type = sound_fade_type::none;
             return 1;
         }
         int volume = 0 - fade_progress * 1000 / fade_total;
@@ -16,10 +17,10 @@ std::int32_t CSound::update_duck_in() {
 }
 
 std::int32_t CSound::update_fade_in() {
-    if (fade_type == 2) {
+    if (fade_type == sound_fade_type::fade_in) {
         --fade_progress;
         if (fade_progress <= 0) {
-            fade_type = 0;
+            fade_type = sound_fade_type::none;
             return 1;
         }
         int volume = 0 - fade_progress * 5000 / fade_total;
@@ -29,10 +30,10 @@ std::int32_t CSound::update_fade_in() {
 }
 
 std::int32_t CSound::update_duck_out() {
-    if (fade_type == 4) {
+    if (fade_type == sound_fade_type::duck_out) {
         --fade_progress;
         if (fade_progress <= 0) {
-            fade_type = 0;
+            fade_type = sound_fade_type::none;
             return 1;
         }
         int volume = fade_progress * 1000 / fade_total - 1000;
@@ -42,10 +43,10 @@ std::int32_t CSound::update_duck_out() {
 }
 
 std::int32_t CSound::update_fade_out() {
-    if (fade_type == 1) {
+    if (fade_type == sound_fade_type::fade_out) {
         --fade_progress;
         if (fade_progress <= 0) {
-            fade_type = 0;
+            fade_type = sound_fade_type::none;
             buffers[0]->Stop();
             return 1;
         }

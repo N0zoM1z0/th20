@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "StoneEnemyRecord.hpp"
 #include "EnemyController.hpp"
 #include "Session.hpp"
@@ -60,9 +61,9 @@ void StoneEnemyInf::Start(EnemyID origin, std::int32_t color) {
     level = levels[color];
     enemy = enemy_controller(0)->create(attack_scripts[color][level], spawn, enemy);
     switch (player_record(0)->stone_attack_variant() % 3) {
-    case 0: enemy->stone_pattern().set_base_kind(6); break;
-    case 1: enemy->stone_pattern().set_base_kind(6); break;
-    case 2: enemy->stone_pattern().set_base_kind(4); break;
+    case 0: enemy->stone_pattern().set_base_kind(item_type::bomb_piece); break;
+    case 1: enemy->stone_pattern().set_base_kind(item_type::bomb_piece); break;
+    case 2: enemy->stone_pattern().set_base_kind(item_type::life_piece); break;
     }
 
     switch (level) {
@@ -94,20 +95,20 @@ void StoneEnemyInf::Start(EnemyID origin, std::int32_t color) {
         break;
     }
     switch (color) {
-    case 0: player_record(0)->add_stone_red(1); break;
-    case 1: player_record(0)->add_stone_blue(1); break;
-    case 2: player_record(0)->add_stone_yellow(1); break;
-    case 3: player_record(0)->add_stone_green(1);
+    case stone_color::red: player_record(0)->add_stone_red(1); break;
+    case stone_color::blue: player_record(0)->add_stone_blue(1); break;
+    case stone_color::yellow: player_record(0)->add_stone_yellow(1); break;
+    case stone_color::green: player_record(0)->add_stone_green(1);
     }
     player_record(0)->add_stone_total(1);
     enemy->set_defeat_callback([this](EnemyInf* defeated) {
         bullet_controller(0)->cancel_near_limited(defeated->position_ref(), 320.0f, 0, 99999, 0);
         laser_controller(0)->cancel_near(defeated->position_ref(), 320.0f, 0, 1);
         switch (stone_class) {
-        case 0: player_record(0)->add_red_stone_level(1); break;
-        case 1: player_record(0)->add_blue_stone_level(1); break;
-        case 2: player_record(0)->add_yellow_stone_level(1); break;
-        case 3: player_record(0)->add_green_stone_level(1);
+        case stone_color::red: player_record(0)->add_red_stone_level(1); break;
+        case stone_color::blue: player_record(0)->add_blue_stone_level(1); break;
+        case stone_color::yellow: player_record(0)->add_yellow_stone_level(1); break;
+        case stone_color::green: player_record(0)->add_green_stone_level(1);
         }
         if (player_record(0)->clamped_stone_gauge() >= player_record(0)->clamped_stone_gauge_threshold() / 2) {
             player_record(0)->set_stone_gauge(player_record(0)->clamped_stone_gauge_threshold() / 2);

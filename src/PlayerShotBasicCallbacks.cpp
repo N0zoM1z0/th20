@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "PlayerStorage.hpp"
 namespace th20 {
 std::int32_t ShotInf::initialize_no_target(std::int32_t) {
@@ -5,11 +6,11 @@ std::int32_t ShotInf::initialize_no_target(std::int32_t) {
     return 0;
 }
 std::int32_t ShotInf::update_acceleration_step() {
-    if (state == 1) motion.accelerate(0.3f);
+    if (state == player_shot_state::active) motion.accelerate(0.3f);
     return 0;
 }
 std::int32_t ShotInf::update_inactive_gate() {
-    if (state == 2) return 0;
+    if (state == player_shot_state::expiring) return 0;
     return 0;
 }
 } // namespace th20

@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "PauseInf.hpp"
 #include "ReplayRecords.hpp"
 #include "GameController.hpp"
@@ -35,17 +36,17 @@ GameInf::~GameInf() {
     default_timer_clock.set(1.0f);
     graphics_scene_draw_hook = nullptr;
     graphics_overlay_draw_hook = nullptr;
-    if (process_graphics.next_scene_value() == 10 || process_graphics.next_scene_value() == 11) {
+    if (process_graphics.next_scene_value() == scene::retry_stage || process_graphics.next_scene_value() == scene::restart_replay) {
         current_ascii->create_transition_animation(480.0f, 392.0f);
-        if (process_graphics.next_scene_value() == 22) session.set_unused_restart_flag(1);
+        if (process_graphics.next_scene_value() == scene::reload_stage) session.set_unused_restart_flag(1);
         session.set_stage_restart(1);
-    } else if (process_graphics.next_scene_value() == 4) {
+    } else if (process_graphics.next_scene_value() == scene::title) {
         current_ascii->create_transition_animation(480.0f, 392.0f);
         ecl_diagnostic_hint(" Goto Title\n");
-    } else if (process_graphics.next_scene_value() == 16) {
+    } else if (process_graphics.next_scene_value() == scene::title_score_entry) {
         current_ascii->create_transition_animation(480.0f, 392.0f);
         ecl_diagnostic_hint(" Goto Title\n");
-    } else if (process_graphics.next_scene_value() == 14) {
+    } else if (process_graphics.next_scene_value() == scene::continue_game) {
         current_ascii->create_transition_animation(480.0f, 392.0f);
         ecl_diagnostic_hint(" Continue\n");
         if (player_table().clamped_start_stage() != player_table().clamped_stage()) {
@@ -57,7 +58,7 @@ GameInf::~GameInf() {
         // A pending scene takes no action here.
     }
     if (!session.advancing_stage_value()) {
-        if (process_graphics.next_scene_value() != 15 && process_graphics.next_scene_value() != 16)
+        if (process_graphics.next_scene_value() != scene::ending && process_graphics.next_scene_value() != scene::title_score_entry)
             release_scene_task(current_replay_record);
         release_scene_task(process_stage_resource);
         release_scene_task(secondary_stage_background);

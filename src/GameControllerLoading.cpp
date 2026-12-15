@@ -1,3 +1,6 @@
+#include "EclProtocol.hpp"
+#include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "ReplayRecords.hpp"
 #include "PauseInf.hpp"
 #include "GameController.hpp"
@@ -102,8 +105,8 @@ std::int32_t GameInf::load() {
         session.credits = starting_credits[session.mode()];
         session.set_start_stage(current_stage_definition->stage);
         player_table().reset_for_load();
-        if (session.clamped_stage() == 7 && session.mode() < 4)
-            session.set_mode(4);
+        if (session.clamped_stage() == stage_number::extra && session.mode() < 4)
+            session.set_mode(difficulty::extra);
         if (session.is_spell_practice()) {
             session.set_high_score(progress_save_manager->profile(session.primary_profile_kind(),
                 progress_save_manager->configuration_choice(0, session.primary_profile_kind()))
@@ -156,12 +159,12 @@ std::int32_t GameInf::load() {
             player_record(0)->set_power(player_record(0)->starting_power() * 4);
         else if (session.clamped_stage() <= 1)
             player_record(0)->set_power(player_record(0)->starting_power());
-        else if (session.clamped_stage() == 7)
+        else if (session.clamped_stage() == stage_number::extra)
             player_record(0)->set_power(player_record(0)->starting_power());
         else
             player_record(0)->set_power(player_record(0)->starting_power() * 4);
         session.clear_high_score_beaten();
-        if (!restart() && achievement_stage_mode < 0 &&
+        if (!replay_mode_value() && achievement_stage_mode < 0 &&
             static_cast<std::int32_t>(progress_save_manager->primary_profile()->play_count) < 9999999)
             ++progress_save_manager->primary_profile()->play_count;
     } else {
@@ -176,18 +179,18 @@ std::int32_t GameInf::load() {
     background_filename = current_stage_definition->background_file;
     if (current_stage_definition->stage == 4) {
         switch (player_record(0)->main_stone_value()) {
-        case 0:
-        case 1: background_filename = "st04b.std"; break;
-        case 2:
-        case 3: background_filename = "st04d.std"; break;
-        case 4:
-        case 5: background_filename = "st04c.std"; break;
-        case 6:
-        case 7: background_filename = "st04a.std"; break;
+        case stone_choice::red:
+        case stone_choice::red_2: background_filename = "st04b.std"; break;
+        case stone_choice::blue:
+        case stone_choice::blue_2: background_filename = "st04d.std"; break;
+        case stone_choice::yellow:
+        case stone_choice::yellow_2: background_filename = "st04c.std"; break;
+        case stone_choice::green:
+        case stone_choice::green_2: background_filename = "st04a.std"; break;
         }
     }
     if (!session.advancing_stage_value()) {
-        if (!create_replay(restart_mode, selected_replay_path)) goto failed;
+        if (!create_replay(replay_mode, selected_replay_path)) goto failed;
         if (!create_stage_resource(background_filename, 0)) goto failed;
         if (!create_front_controller()) goto failed;
         if (!create_bullet_controller(0)) goto failed;
@@ -235,7 +238,7 @@ std::int32_t GameInf::load() {
     interrupt_animation_mode2(process_graphics.surface_sprite_1);
     interrupt_animation_mode2(process_graphics.surface_sprite_2);
     interrupt_animation_mode2(process_graphics.surface_sprite_3);
-    if (!current_game_controller->restart() && !session.is_practice())
+    if (!current_game_controller->replay_mode_value() && !session.is_practice())
         progress_save_manager->primary_profile()
             ->practice[session.mode()][session.clamped_stage() - 1].reached = 1;
     session.capture_load_time();

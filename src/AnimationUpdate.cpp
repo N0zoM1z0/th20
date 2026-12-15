@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Animation.hpp"
 #include "ParticleEffectInfoLookup.hpp"
@@ -74,7 +75,7 @@ std::int32_t SprtInf::update() {
           reinterpret_cast<std::uintptr_t>(interrupt_file->script(interrupt_script_index)) + base.instruction_offset);
       goto run_interrupt;
     }
-    if (base.flags.render_bits.mode == 1 && current_game_controller != nullptr &&
+    if (base.flags.render_bits.mode == anm_update_mode::freezes_with_game && current_game_controller != nullptr &&
         current_game_controller->animation_frozen() != 0) goto return_alive;
     {
       SprtGroupInf* fetch_file;
@@ -87,17 +88,17 @@ fetch_instruction:
       if (instruction->frame <= static_cast<std::int32_t>(script_time)) {
       switch (instruction->opcode) {
       default: break;
-      case -1:
-      case 0x1: {
+      case anm_opcode::end_of_script:
+      case anm_opcode::delete_vm: {
         base.flags.visibility_bits.visible = 0;
         base.instruction_offset = 0xffffffff;
         goto return_finished;
       }
-      case 0x2: {
+      case anm_opcode::halt: {
         base.instruction_offset = 0xffffffff;
         goto return_alive;
       }
-      case 0x1b0: {
+      case anm_opcode::set_ignore_game_speed: {
         std::uint32_t ignore_game_speed_value;
         if ((instruction->operand_flags & 1U) != 0) {
           ignore_game_speed_value = this->integer_value((&instruction->first_operand)[0]);
@@ -108,7 +109,7 @@ fetch_instruction:
         base.flags.state_bits.ignore_game_speed = static_cast<std::uint8_t>(ignore_game_speed_value);
         break;
       }
-      case 0x1f4: {
+      case anm_opcode::spawn_child: {
         SprtGroupInf* child_file;
         SprtInf* child_parent;
         std::uint32_t child_script;
@@ -123,7 +124,7 @@ fetch_instruction:
         child_file->spawn_child(child_script,child_parent,0);
         break;
       }
-      case 0x1f9: {
+      case anm_opcode::spawn_child_at: {
         SprtID local_handle =
             this->previous_file()->spawn_child(
                 (instruction->operand_flags & 1U) != 0
@@ -139,7 +140,7 @@ fetch_instruction:
             : reinterpret_cast<float*>(&instruction->first_operand)[2];
         break;
       }
-      case 0x1fe: {
+      case anm_opcode::spawn_child_front_at: {
         SprtID local_handle =
             this->previous_file()->spawn_child(
                 (instruction->operand_flags & 1U) != 0
@@ -155,7 +156,7 @@ fetch_instruction:
             : (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         break;
       }
-      case 0x1f6: {
+      case anm_opcode::spawn_child_front: {
         SprtGroupInf* front_child_file;
         SprtInf* front_child_parent;
         std::uint32_t front_child_script;
@@ -170,7 +171,7 @@ fetch_instruction:
         front_child_file->spawn_child(front_child_script,front_child_parent,2);
         break;
       }
-      case 0x1f5: {
+      case anm_opcode::spawn_child_secondary: {
         SprtGroupInf* secondary_child_file;
         SprtInf* secondary_child_parent;
         std::uint32_t secondary_child_script;
@@ -185,7 +186,7 @@ fetch_instruction:
         secondary_child_file->spawn_child(secondary_child_script,secondary_child_parent,4);
         break;
       }
-      case 0x1f7: {
+      case anm_opcode::spawn_child_secondary_front: {
         SprtGroupInf* secondary_front_child_file;
         SprtInf* secondary_front_child_parent;
         std::uint32_t secondary_front_child_script;
@@ -200,7 +201,7 @@ fetch_instruction:
         secondary_front_child_file->spawn_child(secondary_front_child_script,secondary_front_child_parent,6);
         break;
       }
-      case 0x1fd: {
+      case anm_opcode::copy_parent_variables: {
         std::uint32_t *puVar5;
         std::uint32_t *puVar10;
         if (parent != nullptr) {
@@ -208,7 +209,7 @@ fetch_instruction:
         }
         break;
       }
-      case 0x1fa: {
+      case anm_opcode::spawn_child_and_update_at: {
         SprtID local_handle = this->previous_file()->spawn_child_and_update(
             (instruction->operand_flags & 1U) != 0
                 ? this->integer_value((&instruction->first_operand)[0])
@@ -223,7 +224,7 @@ fetch_instruction:
         updated_positioned_child->base.position_offset.y = transformed_child_offset.y;
         break;
       }
-      case 0x1f8: {
+      case anm_opcode::spawn_child_and_update: {
         SprtGroupInf* updated_child_file;
         SprtInf* updated_child_parent;
         std::uint32_t updated_child_script;
@@ -238,7 +239,7 @@ fetch_instruction:
         updated_child_file->spawn_child_and_update(updated_child_script,updated_child_parent,0);
         break;
       }
-      case 0x1fc: {
+      case anm_opcode::spawn_effect: {
         std::uint32_t effect_index;
         EffectInf* const effect_info=particle_effect_info_for_session(0);
         SprtInf* const effect_parameter_owner = this;
@@ -254,7 +255,7 @@ fetch_instruction:
             effect_index,*reinterpret_cast<const EffectParameters*>(effect_parameter_owner),this);
         break;
       }
-      case 0x13f: {
+      case anm_opcode::set_sprite_by_direction: {
         SprtGroupInf* directional_sprite_file;
         float up_range_angle_low;
         float up_range_angle_high;
@@ -321,7 +322,7 @@ fetch_instruction:
         base.sprite_change_time = static_cast<std::int32_t>(script_time);
         break;
       }
-      case 0x12c: {
+      case anm_opcode::set_sprite: {
         int sprite_index;
         base.flags.visibility_bits.visible = 1;
         if (sprite_remap_callback != nullptr) {
@@ -345,7 +346,7 @@ fetch_instruction:
         base.sprite_change_time = static_cast<std::int32_t>(script_time);
         break;
       }
-      case 0x12d: {
+      case anm_opcode::set_sprite_random: {
         int sprite_index;
         base.flags.visibility_bits.visible = 1;
         if (sprite_remap_callback != nullptr) {
@@ -375,7 +376,7 @@ fetch_instruction:
         base.sprite_change_time = static_cast<std::int32_t>(script_time);
         break;
       }
-      case 0x192: {
+      case anm_opcode::set_scale: {
         float new_scale_y;
         float new_scale_x;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -395,7 +396,7 @@ fetch_instruction:
         base.flags.state_flags = base.flags.state_flags | 4;
         break;
       }
-      case 0x1b2: {
+      case anm_opcode::set_secondary_scale: {
         float new_secondary_scale_y;
         float new_secondary_scale_x;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -415,7 +416,7 @@ fetch_instruction:
         base.flags.state_flags = base.flags.state_flags | 4;
         break;
       }
-      case 0x1ad: {
+      case anm_opcode::set_uv_scale: {
         float new_uv_scale_y;
         float new_uv_scale_x;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -435,7 +436,7 @@ fetch_instruction:
         base.flags.state_flags = base.flags.state_flags | 8;
         break;
       }
-      case 0x193: {
+      case anm_opcode::set_alpha: {
         std::uint32_t new_alpha;
         if ((instruction->operand_flags & 1U) != 0) {
           new_alpha = this->integer_value((&instruction->first_operand)[0]);
@@ -446,7 +447,7 @@ fetch_instruction:
         base.color_channels.alpha = (std::uint8_t)new_alpha;
         break;
       }
-      case 0x194: {
+      case anm_opcode::set_color: {
         std::uint32_t new_blue;
         std::uint32_t new_green;
         std::uint32_t new_red;
@@ -473,7 +474,7 @@ fetch_instruction:
         base.color_channels.blue = (std::uint8_t)new_blue;
         break;
       }
-      case 0x195: {
+      case anm_opcode::set_secondary_alpha: {
         std::uint32_t new_secondary_alpha;
         if ((instruction->operand_flags & 1U) != 0) {
           new_secondary_alpha = this->integer_value((&instruction->first_operand)[0]);
@@ -484,7 +485,7 @@ fetch_instruction:
         base.secondary_color_channels.alpha = (std::uint8_t)new_secondary_alpha;
         break;
       }
-      case 0x196: {
+      case anm_opcode::set_secondary_color: {
         std::uint32_t new_secondary_blue;
         std::uint32_t new_secondary_green;
         std::uint32_t new_secondary_red;
@@ -511,12 +512,12 @@ fetch_instruction:
         base.secondary_color_channels.blue = (std::uint8_t)new_secondary_blue;
         break;
       }
-      case 0xc8: {
+      case anm_opcode::jump: {
         (script_time=static_cast<std::int32_t>((reinterpret_cast<std::int32_t*>(&instruction->first_operand)[1])));
         base.instruction_offset = (&instruction->first_operand)[0];
         goto fetch_instruction;
       }
-      case 0xc9: {
+      case anm_opcode::decrement_jump: {
         int *loop_counter_slot;
         std::uint32_t remaining_loop_count;
         loop_counter_slot = this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
@@ -534,19 +535,19 @@ fetch_instruction:
         }
         break;
       }
-      case 0x134: {
+      case anm_opcode::flip_x: {
         base.flags.render_bits.flip_bits ^= 1;
         base.scale.x = base.scale.x * constants::negative_one;
         base.flags.state_flags = base.flags.state_flags | 4;
         break;
       }
-      case 0x135: {
+      case anm_opcode::flip_y: {
         base.flags.render_bits.flip_bits ^= 2;
         base.scale.y = base.scale.y * constants::negative_one;
         base.flags.state_flags = base.flags.state_flags | 4;
         break;
       }
-      case 0x1b8: {
+      case anm_opcode::reset_flip: {
         if ((base.flags.render_bits.flip_bits & 1) != 0) {
           base.scale.x = base.scale.x * constants::negative_one;
         }
@@ -557,25 +558,25 @@ fetch_instruction:
         base.flags.state_flags = base.flags.state_flags | 4;
         break;
       }
-      case 0x13b: {
+      case anm_opcode::set_inherit_parent_color: {
         base.flags.state_bits.inherit_parent_color = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
-      case 0x13c: {
+      case anm_opcode::enable: {
         base.flags.state_flags = base.flags.state_flags | 1;
         break;
       }
-      case 0x13d: {
+      case anm_opcode::disable: {
         base.flags.state_flags = base.flags.state_flags & 0xfffffffe;
         break;
       }
-      case 0x1b7: {
+      case anm_opcode::set_camera_fade: {
         base.flags.state_bits.camera_fade_enabled = static_cast<std::uint8_t>((&instruction->first_operand)[0]);
         base.camera_fade_start = (reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         base.camera_fade_end = (reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         break;
       }
-      case 0x191: {
+      case anm_opcode::set_rotation: {
         float new_rotation_z;
         float new_rotation_y;
         float new_rotation_x;
@@ -603,7 +604,7 @@ fetch_instruction:
         base.flags.state_flags = base.flags.state_flags | 2;
         break;
       }
-      case 0x19f: {
+      case anm_opcode::set_rotation_speed: {
         float rotation_speed_x;
         float rotation_speed_y;
         float rotation_speed_z;
@@ -628,7 +629,7 @@ fetch_instruction:
         this->set_rotation_speed(rotation_speed_x, rotation_speed_y, rotation_speed_z);
         break;
       }
-      case 0x1a0: {
+      case anm_opcode::set_scale_speed: {
         float scale_speed_x;
         float scale_speed_y;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -646,7 +647,7 @@ fetch_instruction:
         this->set_scale_speed(scale_speed_x, scale_speed_y);
         break;
       }
-      case 0x1a1: {
+      case anm_opcode::interpolate_alpha_linear: {
         std::uint32_t linear_fade_duration;
         std::uint8_t linear_fade_start_alpha;
         std::uint8_t linear_fade_target_alpha;
@@ -661,11 +662,11 @@ fetch_instruction:
         this->fade_alpha(linear_fade_duration, 0, linear_fade_start_alpha, linear_fade_target_alpha);
         break;
       }
-      case 0x12f: {
+      case anm_opcode::set_blend_mode: {
         base.flags.modes.blend_mode = static_cast<std::uint8_t>((&instruction->first_operand)[0]);
         break;
       }
-      case 0x190: {
+      case anm_opcode::set_position: {
         if ((base.flags.state_flags >> 6 & 1) == 0) {
           base.position = FVector(
               (instruction->operand_flags & 1U) != 0
@@ -692,7 +693,7 @@ fetch_instruction:
         }
         break;
       }
-      case 0x1b9: {
+      case anm_opcode::set_position_offset: {
         float new_offset_x;
         float new_offset_y;
         float new_offset_z;
@@ -717,7 +718,7 @@ fetch_instruction:
         base.position_offset = FVector(new_offset_x,new_offset_y,new_offset_z);
         break;
       }
-      case 0x1b4: {
+      case anm_opcode::set_anchor_offset: {
         float new_anchor_offset_y;
         float new_anchor_offset_x;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -736,7 +737,7 @@ fetch_instruction:
         base.anchor_offset.y = new_anchor_offset_y;
         break;
       }
-      case 0x1b5: {
+      case anm_opcode::set_rotation_order: {
         std::uint32_t new_rotation_order;
         if ((instruction->operand_flags & 1U) != 0) {
           new_rotation_order = this->integer_value((&instruction->first_operand)[0]);
@@ -747,7 +748,7 @@ fetch_instruction:
         base.flags.orientation_bits.rotation_order = static_cast<std::uint8_t>(new_rotation_order);
         break;
       }
-      case 0x6: {
+      case anm_opcode::wait: {
         Timer& target_timer = script_time;
         std::uint32_t wait_frames;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -759,10 +760,10 @@ fetch_instruction:
         target_timer.add_unscaled(static_cast<float>(-static_cast<std::int32_t>(wait_frames)));
         break;
       }
-      case 0x4:
+      case anm_opcode::stop_hidden:
         base.flags.visibility_bits.visible = 0;
         [[fallthrough]];
-      case 0x3: {
+      case anm_opcode::stop: {
         AnmInstruction *fallback_interrupt_label;
         AnmInstruction *scan_instruction;
         SprtGroupInf* interrupt_scan_file;
@@ -782,9 +783,9 @@ run_interrupt:
           interrupt_scan_file = this->previous_file();
           interrupt_scan_script_index = base.script_index;
           scan_instruction = interrupt_scan_file->script(interrupt_scan_script_index);
-          while ((scan_instruction->opcode != 5 || (base.pending_interrupt != scan_instruction->first_operand)) &&
-                 (scan_instruction->opcode != -1)) {
-            if ((scan_instruction->opcode == 5) && scan_instruction->first_operand == 0xffffffffU) {
+          while ((scan_instruction->opcode != anm_opcode::interrupt_label || (base.pending_interrupt != scan_instruction->first_operand)) &&
+                 (scan_instruction->opcode != anm_opcode::end_of_script)) {
+            if ((scan_instruction->opcode == anm_opcode::interrupt_label) && scan_instruction->first_operand == 0xffffffffU) {
               fallback_interrupt_label = scan_instruction;
               fallback_interrupt_offset = interrupt_scan_offset;
             }
@@ -794,9 +795,9 @@ run_interrupt:
           }
           base.pending_interrupt = 0;
           base.flags.script_bits.waiting_for_interrupt = 0;
-          if (scan_instruction->opcode != 5) {
+          if (scan_instruction->opcode != anm_opcode::interrupt_label) {
             if (fallback_interrupt_label == nullptr) {
-              if (instruction->opcode == 3) {
+              if (instruction->opcode == anm_opcode::stop) {
                 script_time--;
                 goto finish_script_step;
               }
@@ -819,24 +820,24 @@ enter_interrupt_label:
           goto fetch_instruction;
         }
       }
-      case 0x7: {
+      case anm_opcode::interrupt_return: {
         script_time = base.timer;
         base.instruction_offset = base.interrupt_return_offset;
         goto fetch_instruction;
       }
-      case 0x136: {
+      case anm_opcode::set_visible: {
         base.flags.visibility_bits.visible =
             static_cast<bool>(*reinterpret_cast<const std::uint8_t*>(&instruction->first_operand));
         break;
       }
-      case 0x1a5: {
+      case anm_opcode::set_anchor: {
         // The two packed 16-bit operands update the horizontal/vertical
         // corner-anchor indices used when drawing.
         base.flags.horizontal_anchor = (std::uint32_t)(std::uint16_t)reinterpret_cast<std::uint16_t*>(&instruction->first_operand)[0];
         base.flags.vertical_anchor = (std::uint32_t)(std::uint16_t)reinterpret_cast<std::uint16_t*>(&instruction->first_operand)[1];
         break;
       }
-      case 0x1a9: {
+      case anm_opcode::set_u_scroll_speed: {
         float new_u_scroll_speed;
         if ((instruction->operand_flags & 1U) != 0) {
           new_u_scroll_speed = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
@@ -848,7 +849,7 @@ enter_interrupt_label:
         base.flags.state_flags = base.flags.state_flags | 0x80000;
         break;
       }
-      case 0x1aa: {
+      case anm_opcode::set_v_scroll_speed: {
         float new_v_scroll_speed;
         if ((instruction->operand_flags & 1U) != 0) {
           new_v_scroll_speed = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
@@ -860,22 +861,22 @@ enter_interrupt_label:
         base.flags.state_flags = base.flags.state_flags | 0x80000;
         break;
       }
-      case 0x131: {
+      case anm_opcode::set_depth_write_disabled: {
         base.flags.state_bits.depth_write_disabled =
             *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand);
         break;
       }
-      case 0x132: {
+      case anm_opcode::set_follow_stage_camera: {
         base.flags.script_bits.follow_stage_camera =
             *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand);
         break;
       }
-      case 0x137: {
+      case anm_opcode::set_filter_mode: {
         base.flags.render_bits.filter_mode =
             *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand);
         break;
       }
-      case 0x197: {
+      case anm_opcode::interpolate_position: {
         // The end position is constructed as a temporary for the setter.
 
         std::uint32_t move_duration;
@@ -923,7 +924,7 @@ enter_interrupt_label:
         base.position_interpolation.reset_timer();
         break;
       }
-      case 0x1b1: {
+      case anm_opcode::interpolate_position_polar: {
 
         std::uint32_t polar_move_duration;
         auto* local_duration_owner = &base.position_interpolation;
@@ -967,7 +968,7 @@ enter_interrupt_label:
         base.position_interpolation.reset_timer();
         break;
       }
-      case 0x1a4: {
+      case anm_opcode::interpolate_position_hermite: {
         float bezier_end_tangent_z;
         FVector bezier_start_tangent;
         FVector bezier_end_tangent;
@@ -1024,7 +1025,7 @@ enter_interrupt_label:
 
         base.position_interpolation.set_tangent_end(*reinterpret_cast<const FVector*>(&bezier_end_tangent));
 
-        base.position_interpolation.set_mode(8);
+        base.position_interpolation.set_mode(easing_mode::hermite);
         if ((base.flags.state_flags >> 6 & 1) == 0) {
 
           reinterpret_cast<Motion*>(&base.position_interpolation.start)->set_position(base.position);
@@ -1049,7 +1050,7 @@ enter_interrupt_label:
         base.position_interpolation.reset_timer();
         break;
       }
-      case 0x198: {
+      case anm_opcode::interpolate_color: {
         std::uint32_t rgb_fade_mode;
         std::uint32_t rgb_fade_duration;
         Color3 current_color(base.color_channels.red,base.color_channels.green,base.color_channels.blue);
@@ -1074,7 +1075,7 @@ enter_interrupt_label:
             rgb_fade_duration,rgb_fade_mode,current_color,target_color);
         break;
       }
-      case 0x199: {
+      case anm_opcode::interpolate_alpha: {
         std::uint32_t alpha_fade_mode;
         std::uint32_t alpha_fade_duration;
         std::uint32_t alpha_fade_target;
@@ -1096,7 +1097,7 @@ enter_interrupt_label:
         this->fade_alpha(alpha_fade_duration, alpha_fade_mode, alpha_fade_start, (std::uint8_t)alpha_fade_target);
         break;
       }
-      case 0x19d: {
+      case anm_opcode::interpolate_secondary_color: {
         std::uint32_t secondary_rgb_fade_mode;
         std::uint32_t secondary_rgb_fade_duration;
         Color3 current_color(base.secondary_color_channels.red,base.secondary_color_channels.green,base.secondary_color_channels.blue);
@@ -1121,7 +1122,7 @@ enter_interrupt_label:
             secondary_rgb_fade_duration,secondary_rgb_fade_mode,current_color,target_color);
         break;
       }
-      case 0x19e: {
+      case anm_opcode::interpolate_secondary_alpha: {
         std::uint32_t secondary_alpha_fade_mode;
         std::uint32_t secondary_alpha_fade_duration;
         std::uint32_t secondary_alpha_fade_target;
@@ -1143,7 +1144,7 @@ enter_interrupt_label:
         this->interpolate_secondary_alpha(secondary_alpha_fade_duration, secondary_alpha_fade_mode, secondary_alpha_fade_start, (std::uint8_t)secondary_alpha_fade_target);
         break;
       }
-      case 0x19a: {
+      case anm_opcode::interpolate_rotation: {
 
         {
           base.rotation_interpolation.set_duration(
@@ -1178,7 +1179,7 @@ enter_interrupt_label:
         base.flags.state_flags = base.flags.state_flags | 2;
         break;
       }
-      case 0x19b: {
+      case anm_opcode::interpolate_rotation_z: {
 
         auto* local_duration_owner = &base.rotation_z_interpolation;
 
@@ -1202,7 +1203,7 @@ enter_interrupt_label:
         base.flags.state_flags = base.flags.state_flags | 2;
         break;
       }
-      case 0x19c: {
+      case anm_opcode::interpolate_scale: {
         // The target scale is a temporary bound to the final reference argument.
 
         float target_scale_x;
@@ -1231,7 +1232,7 @@ enter_interrupt_label:
         base.flags.state_flags = base.flags.state_flags | 4;
         break;
       }
-      case 0x1b3: {
+      case anm_opcode::interpolate_secondary_scale: {
 
         float target_secondary_scale_x;
         float target_secondary_scale_y;
@@ -1259,7 +1260,7 @@ enter_interrupt_label:
         base.flags.state_flags = base.flags.state_flags | 4;
         break;
       }
-      case 0x1ae: {
+      case anm_opcode::interpolate_uv_scale: {
 
         float target_uv_scale_x;
         float target_uv_scale_y;
@@ -1287,7 +1288,7 @@ enter_interrupt_label:
         base.flags.state_flags = base.flags.state_flags | 8;
         break;
       }
-      case 0x1ab: {
+      case anm_opcode::interpolate_u_scroll_speed: {
 
         std::uint32_t u_scroll_fade_duration;
 
@@ -1321,7 +1322,7 @@ enter_interrupt_label:
         base.u_scroll_speed_interpolation.reset_timer();
         break;
       }
-      case 0x1ac: {
+      case anm_opcode::interpolate_v_scroll_speed: {
 
         auto* v_scroll_interpolation = &base.v_scroll_speed_interpolation;
         std::uint32_t v_scroll_fade_duration;
@@ -1354,21 +1355,21 @@ enter_interrupt_label:
         base.v_scroll_speed_interpolation.reset_timer();
         break;
       }
-      case 0x12e: {
+      case anm_opcode::set_draw_mode: {
         base.flags.modes.animation_mode = static_cast<std::uint8_t>((&instruction->first_operand)[0]);
-        base.flags.render_bits.texture_combine_mode = 0;
+        base.flags.render_bits.texture_combine_mode = anm_texture_combine_mode::modulate;
         break;
       }
-      case 0x1a6: {
+      case anm_opcode::adopt_entity_position: {
         base.position = entity_position;
         entity_position.x = 0.0f;
         entity_position.y = 0.0f;
         entity_position.z = 0.0f;
         break;
       }
-      case 0x258: {
+      case anm_opcode::set_textured_circle: {
         std::uint32_t texture_circle_segment_count;
-        base.flags.modes.animation_mode = 9;
+        base.flags.modes.animation_mode = anm_draw_mode::textured_circle;
         if ((instruction->operand_flags & 1U) != 0) {
           texture_circle_segment_count = this->integer_value((&instruction->first_operand)[0]);
         }
@@ -1378,9 +1379,9 @@ enter_interrupt_label:
         this->allocate_geometry(texture_circle_segment_count * sizeof(sprtVERTEXC) * 2);
         break;
       }
-      case 0x279: {
+      case anm_opcode::set_textured_ring_mesh: {
         std::uint32_t textured_mesh_segment_count;
-        base.flags.modes.animation_mode = 0x2f;
+        base.flags.modes.animation_mode = anm_draw_mode::textured_ring_mesh;
         if ((instruction->operand_flags & 1U) != 0) {
           textured_mesh_segment_count = this->integer_value((&instruction->first_operand)[0]);
         }
@@ -1393,17 +1394,17 @@ enter_interrupt_label:
             : (&instruction->first_operand)[0];
         break;
       }
-      case 0x27a: {
-        base.flags.modes.animation_mode = 0x30;
+      case anm_opcode::set_textured_triangle_3d: {
+        base.flags.modes.animation_mode = anm_draw_mode::textured_triangle_3d_fog;
         this->allocate_geometry(0x54);
         base.variables.float_var0 = (instruction->operand_flags & 1U) != 0
             ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0])
             : (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         break;
       }
-      case 0x259: {
+      case anm_opcode::set_textured_arc_even: {
         std::uint32_t texture_arc_even_segment_count;
-        base.flags.modes.animation_mode = 0xd;
+        base.flags.modes.animation_mode = anm_draw_mode::textured_arc_even;
         if ((instruction->operand_flags & 1U) != 0) {
           texture_arc_even_segment_count = this->integer_value((&instruction->first_operand)[0]);
         }
@@ -1413,9 +1414,9 @@ enter_interrupt_label:
         this->allocate_geometry(texture_arc_even_segment_count * sizeof(sprtVERTEXC) * 2);
         break;
       }
-      case 0x25a: {
+      case anm_opcode::set_textured_arc: {
         std::uint32_t texture_arc_segment_count;
-        base.flags.modes.animation_mode = 0xe;
+        base.flags.modes.animation_mode = anm_draw_mode::textured_arc;
         if ((instruction->operand_flags & 1U) != 0) {
           texture_arc_segment_count = this->integer_value((&instruction->first_operand)[0]);
         }
@@ -1425,9 +1426,9 @@ enter_interrupt_label:
         this->allocate_geometry(texture_arc_segment_count * sizeof(sprtVERTEXC) * 2);
         break;
       }
-      case 0x261: {
+      case anm_opcode::set_textured_cylinder: {
         std::uint32_t texture_cylinder_segment_count;
-        base.flags.modes.animation_mode = 0x18;
+        base.flags.modes.animation_mode = anm_draw_mode::textured_cylinder;
         if ((instruction->operand_flags & 1U) != 0) {
           texture_cylinder_segment_count = this->integer_value((&instruction->first_operand)[0]);
         }
@@ -1437,9 +1438,9 @@ enter_interrupt_label:
         this->allocate_geometry(texture_cylinder_segment_count * sizeof(SpriteWorldTexturedVertex) * 2);
         break;
       }
-      case 0x262: {
+      case anm_opcode::set_textured_ring_3d: {
         std::uint32_t texture_ring_segment_count;
-        base.flags.modes.animation_mode = 0x19;
+        base.flags.modes.animation_mode = anm_draw_mode::textured_ring_3d;
         if ((instruction->operand_flags & 1U) != 0) {
           texture_ring_segment_count = this->integer_value((&instruction->first_operand)[0]);
         }
@@ -1449,7 +1450,7 @@ enter_interrupt_label:
         this->allocate_geometry(texture_ring_segment_count * sizeof(SpriteWorldTexturedVertex) * 2);
         break;
       }
-      case 0x1a2: {
+      case anm_opcode::capture_screen_uv: {
         FVector corners[4];
         this->project_corners(corners);
         normalize_coordinates(&base.uv_corners[0],&corners[0]);
@@ -1460,7 +1461,7 @@ enter_interrupt_label:
         base.uv_size.y=base.uv_corners[2].y-base.uv_corners[0].y;
         break;
       }
-      case 0x1a3: {
+      case anm_opcode::set_continuous_screen_uv: {
         std::uint32_t continuous_screen_uv_value;
         if ((instruction->operand_flags & 1U) != 0) {
           continuous_screen_uv_value = this->integer_value((&instruction->first_operand)[0]);
@@ -1471,10 +1472,10 @@ enter_interrupt_label:
         base.flags.state_bits.continuous_screen_uv = static_cast<std::uint8_t>(continuous_screen_uv_value);
         break;
       }
-      case 0x25b: {
+      case anm_opcode::set_shape_rect: {
         float rect_height;
         float rect_width;
-        base.flags.modes.animation_mode = 0x10;
+        base.flags.modes.animation_mode = anm_draw_mode::rect;
         if ((instruction->operand_flags & 1U) != 0) {
           rect_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1491,10 +1492,10 @@ enter_interrupt_label:
         base.sprite_size.y = rect_height;
         break;
       }
-      case 0x25e: {
+      case anm_opcode::set_shape_rect_gradient: {
         float gradient_rect_height;
         float gradient_rect_width;
-        base.flags.modes.animation_mode = 0x14;
+        base.flags.modes.animation_mode = anm_draw_mode::rect_gradient;
         if ((instruction->operand_flags & 1U) != 0) {
           gradient_rect_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1511,10 +1512,10 @@ enter_interrupt_label:
         base.sprite_size.y = gradient_rect_height;
         break;
       }
-      case 0x25f: {
+      case anm_opcode::set_shape_rect_outline: {
         float outlined_rect_height;
         float outlined_rect_width;
-        base.flags.modes.animation_mode = 0x15;
+        base.flags.modes.animation_mode = anm_draw_mode::rect_outline;
         if ((instruction->operand_flags & 1U) != 0) {
           outlined_rect_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1531,10 +1532,10 @@ enter_interrupt_label:
         base.sprite_size.y = outlined_rect_height;
         break;
       }
-      case 0x260: {
+      case anm_opcode::set_shape_rect_outline_gradient: {
         float gradient_outlined_rect_height;
         float gradient_outlined_rect_width;
-        base.flags.modes.animation_mode = 0x16;
+        base.flags.modes.animation_mode = anm_draw_mode::rect_outline_gradient;
         if ((instruction->operand_flags & 1U) != 0) {
           gradient_outlined_rect_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1551,10 +1552,10 @@ enter_interrupt_label:
         base.sprite_size.y = gradient_outlined_rect_height;
         break;
       }
-      case 0x265: {
+      case anm_opcode::set_shape_line: {
         float line_height;
         float line_length;
-        base.flags.modes.animation_mode = 0x1a;
+        base.flags.modes.animation_mode = anm_draw_mode::line;
         if ((instruction->operand_flags & 1U) != 0) {
           line_length = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1571,10 +1572,10 @@ enter_interrupt_label:
         base.sprite_size.y = line_height;
         break;
       }
-      case 0x264: {
+      case anm_opcode::set_shape_rect_closed_strip: {
         float closed_strip_rect_height;
         float closed_strip_rect_width;
-        base.flags.modes.animation_mode = 0x1b;
+        base.flags.modes.animation_mode = anm_draw_mode::rect_closed_strip;
         if ((instruction->operand_flags & 1U) != 0) {
           closed_strip_rect_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1591,10 +1592,10 @@ enter_interrupt_label:
         base.sprite_size.y = closed_strip_rect_height;
         break;
       }
-      case 0x25c: {
+      case anm_opcode::set_shape_polygon: {
         std::uint32_t polygon_segment_count;
         float polygon_radius;
-        base.flags.modes.animation_mode = 0x11;
+        base.flags.modes.animation_mode = anm_draw_mode::polygon;
         if ((instruction->operand_flags & 1U) != 0) {
           polygon_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1611,12 +1612,12 @@ enter_interrupt_label:
         base.variables.int_var0 = polygon_segment_count;
         break;
       }
-      case 0x26f: {
+      case anm_opcode::set_shape_rounded_fan: {
         std::uint32_t rounded_fan_segment_count;
         float rounded_fan_corner_radius;
         float rounded_fan_height;
         float rounded_fan_width;
-        base.flags.modes.animation_mode = 0x25;
+        base.flags.modes.animation_mode = anm_draw_mode::rounded_fan;
         if ((instruction->operand_flags & 1U) != 0) {
           rounded_fan_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1647,12 +1648,12 @@ enter_interrupt_label:
         base.variables.int_var0 = rounded_fan_segment_count;
         break;
       }
-      case 0x270: {
+      case anm_opcode::set_shape_rounded_outline: {
         std::uint32_t rounded_line_segment_count;
         float rounded_line_corner_radius;
         float rounded_line_height;
         float rounded_line_width;
-        base.flags.modes.animation_mode = 0x26;
+        base.flags.modes.animation_mode = anm_draw_mode::rounded_outline;
         if ((instruction->operand_flags & 1U) != 0) {
           rounded_line_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1683,13 +1684,13 @@ enter_interrupt_label:
         base.variables.int_var0 = rounded_line_segment_count;
         break;
       }
-      case 0x271: {
+      case anm_opcode::set_shape_rounded_ring: {
         std::uint32_t rounded_ring_segment_count;
         float rounded_ring_band_width;
         float rounded_ring_corner_radius;
         float rounded_ring_height;
         float rounded_ring_width;
-        base.flags.modes.animation_mode = 0x27;
+        base.flags.modes.animation_mode = anm_draw_mode::rounded_ring;
         if ((instruction->operand_flags & 1U) != 0) {
           rounded_ring_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1727,13 +1728,13 @@ enter_interrupt_label:
         base.variables.int_var0 = rounded_ring_segment_count;
         break;
       }
-      case 0x272: {
+      case anm_opcode::set_shape_rounded_ring_outer: {
         std::uint32_t outer_rounded_ring_segment_count;
         float outer_rounded_ring_band_width;
         float outer_rounded_ring_corner_radius;
         float outer_rounded_ring_height;
         float outer_rounded_ring_width;
-        base.flags.modes.animation_mode = 0x28;
+        base.flags.modes.animation_mode = anm_draw_mode::rounded_ring_outer;
         if ((instruction->operand_flags & 1U) != 0) {
           outer_rounded_ring_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1771,13 +1772,13 @@ enter_interrupt_label:
         base.variables.int_var0 = outer_rounded_ring_segment_count;
         break;
       }
-      case 0x273: {
+      case anm_opcode::set_shape_rounded_ring_inner: {
         std::uint32_t inner_rounded_ring_segment_count;
         float inner_rounded_ring_band_width;
         float inner_rounded_ring_corner_radius;
         float inner_rounded_ring_height;
         float inner_rounded_ring_width;
-        base.flags.modes.animation_mode = 0x29;
+        base.flags.modes.animation_mode = anm_draw_mode::rounded_ring_inner;
         if ((instruction->operand_flags & 1U) != 0) {
           inner_rounded_ring_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1815,10 +1816,10 @@ enter_interrupt_label:
         base.variables.int_var0 = inner_rounded_ring_segment_count;
         break;
       }
-      case 0x25d: {
+      case anm_opcode::set_shape_polygon_outline: {
         std::uint32_t polygon_outline_segment_count;
         float polygon_outline_radius;
-        base.flags.modes.animation_mode = 0x12;
+        base.flags.modes.animation_mode = anm_draw_mode::polygon_outline;
         if ((instruction->operand_flags & 1U) != 0) {
           polygon_outline_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1835,11 +1836,11 @@ enter_interrupt_label:
         base.variables.int_var0 = polygon_outline_segment_count;
         break;
       }
-      case 0x263: {
+      case anm_opcode::set_shape_ring: {
         std::uint32_t ring_segment_count;
         float ring_band_width;
         float ring_radius;
-        base.flags.modes.animation_mode = 0x13;
+        base.flags.modes.animation_mode = anm_draw_mode::ring;
         if ((instruction->operand_flags & 1U) != 0) {
           ring_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1863,11 +1864,11 @@ enter_interrupt_label:
         base.variables.int_var0 = ring_segment_count;
         break;
       }
-      case 0x267: {
+      case anm_opcode::set_shape_ring_outer: {
         std::uint32_t outer_ring_segment_count;
         float outer_ring_band_width;
         float outer_ring_radius;
-        base.flags.modes.animation_mode = 0x1d;
+        base.flags.modes.animation_mode = anm_draw_mode::ring_outer;
         if ((instruction->operand_flags & 1U) != 0) {
           outer_ring_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1891,11 +1892,11 @@ enter_interrupt_label:
         base.variables.int_var0 = outer_ring_segment_count;
         break;
       }
-      case 0x268: {
+      case anm_opcode::set_shape_ring_inner: {
         std::uint32_t inner_ring_segment_count;
         float inner_ring_band_width;
         float inner_ring_radius;
-        base.flags.modes.animation_mode = 0x1e;
+        base.flags.modes.animation_mode = anm_draw_mode::ring_inner;
         if ((instruction->operand_flags & 1U) != 0) {
           inner_ring_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1919,10 +1920,10 @@ enter_interrupt_label:
         base.variables.int_var0 = inner_ring_segment_count;
         break;
       }
-      case 0x269: {
+      case anm_opcode::set_shape_ellipse_fan: {
         std::uint32_t elliptic_fan_segment_count;
         float elliptic_fan_radius;
-        base.flags.modes.animation_mode = 0x1f;
+        base.flags.modes.animation_mode = anm_draw_mode::ellipse_fan;
         if ((instruction->operand_flags & 1U) != 0) {
           elliptic_fan_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1939,10 +1940,10 @@ enter_interrupt_label:
         base.variables.int_var0 = elliptic_fan_segment_count;
         break;
       }
-      case 0x26b: {
+      case anm_opcode::set_shape_ellipse_outline: {
         std::uint32_t elliptic_line_segment_count;
         float elliptic_line_radius;
-        base.flags.modes.animation_mode = 0x21;
+        base.flags.modes.animation_mode = anm_draw_mode::ellipse_outline;
         if ((instruction->operand_flags & 1U) != 0) {
           elliptic_line_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1959,11 +1960,11 @@ enter_interrupt_label:
         base.variables.int_var0 = elliptic_line_segment_count;
         break;
       }
-      case 0x26c: {
+      case anm_opcode::set_shape_rotated_ring: {
         std::uint32_t rotated_ring_segment_count;
         float rotated_ring_band_width;
         float rotated_ring_radius;
-        base.flags.modes.animation_mode = 0x22;
+        base.flags.modes.animation_mode = anm_draw_mode::rotated_ring;
         if ((instruction->operand_flags & 1U) != 0) {
           rotated_ring_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -1987,11 +1988,11 @@ enter_interrupt_label:
         base.variables.int_var0 = rotated_ring_segment_count;
         break;
       }
-      case 0x26d: {
+      case anm_opcode::set_shape_rotated_ring_outer: {
         std::uint32_t outer_rotated_ring_segment_count;
         float outer_rotated_ring_band_width;
         float outer_rotated_ring_radius;
-        base.flags.modes.animation_mode = 0x23;
+        base.flags.modes.animation_mode = anm_draw_mode::rotated_ring_outer;
         if ((instruction->operand_flags & 1U) != 0) {
           outer_rotated_ring_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -2015,11 +2016,11 @@ enter_interrupt_label:
         base.variables.int_var0 = outer_rotated_ring_segment_count;
         break;
       }
-      case 0x26e: {
+      case anm_opcode::set_shape_rotated_ring_inner: {
         std::uint32_t inner_rotated_ring_segment_count;
         float inner_rotated_ring_band_width;
         float inner_rotated_ring_radius;
-        base.flags.modes.animation_mode = 0x24;
+        base.flags.modes.animation_mode = anm_draw_mode::rotated_ring_inner;
         if ((instruction->operand_flags & 1U) != 0) {
           inner_rotated_ring_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -2043,10 +2044,10 @@ enter_interrupt_label:
         base.variables.int_var0 = inner_rotated_ring_segment_count;
         break;
       }
-      case 0x274: {
+      case anm_opcode::set_shape_alternating_fan: {
         std::uint32_t alternating_fan_point_count;
         float alternating_fan_radius;
-        base.flags.modes.animation_mode = 0x2a;
+        base.flags.modes.animation_mode = anm_draw_mode::alternating_fan;
         if ((instruction->operand_flags & 1U) != 0) {
           alternating_fan_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -2063,10 +2064,10 @@ enter_interrupt_label:
         base.variables.int_var0 = alternating_fan_point_count << 1;
         break;
       }
-      case 0x275: {
+      case anm_opcode::set_shape_alternating_outline: {
         std::uint32_t alternating_line_point_count;
         float alternating_line_radius;
-        base.flags.modes.animation_mode = 0x2b;
+        base.flags.modes.animation_mode = anm_draw_mode::alternating_outline;
         if ((instruction->operand_flags & 1U) != 0) {
           alternating_line_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -2083,11 +2084,11 @@ enter_interrupt_label:
         base.variables.int_var0 = alternating_line_point_count << 1;
         break;
       }
-      case 0x276: {
+      case anm_opcode::set_shape_alternating_strip: {
         std::uint32_t alternating_strip_point_count;
         float alternating_strip_band_width;
         float alternating_strip_radius;
-        base.flags.modes.animation_mode = 0x2c;
+        base.flags.modes.animation_mode = anm_draw_mode::alternating_strip;
         if ((instruction->operand_flags & 1U) != 0) {
           alternating_strip_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -2111,11 +2112,11 @@ enter_interrupt_label:
         base.variables.int_var0 = alternating_strip_point_count << 1;
         break;
       }
-      case 0x277: {
+      case anm_opcode::set_shape_alternating_strip_outer: {
         std::uint32_t outer_alternating_strip_point_count;
         float outer_alternating_strip_band_width;
         float outer_alternating_strip_radius;
-        base.flags.modes.animation_mode = 0x2d;
+        base.flags.modes.animation_mode = anm_draw_mode::alternating_strip_outer;
         if ((instruction->operand_flags & 1U) != 0) {
           outer_alternating_strip_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -2139,11 +2140,11 @@ enter_interrupt_label:
         base.variables.int_var0 = outer_alternating_strip_point_count << 1;
         break;
       }
-      case 0x278: {
+      case anm_opcode::set_shape_alternating_strip_inner: {
         std::uint32_t inner_alternating_strip_point_count;
         float inner_alternating_strip_band_width;
         float inner_alternating_strip_radius;
-        base.flags.modes.animation_mode = 0x2e;
+        base.flags.modes.animation_mode = anm_draw_mode::alternating_strip_inner;
         if ((instruction->operand_flags & 1U) != 0) {
           inner_alternating_strip_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -2167,10 +2168,10 @@ enter_interrupt_label:
         base.variables.int_var0 = inner_alternating_strip_point_count << 1;
         break;
       }
-      case 0x266: {
+      case anm_opcode::set_shape_triangle: {
         float triangle_height;
         float triangle_width;
-        base.flags.modes.animation_mode = 0x1c;
+        base.flags.modes.animation_mode = anm_draw_mode::triangle;
         if ((instruction->operand_flags & 1U) != 0) {
           triangle_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
@@ -2187,11 +2188,11 @@ enter_interrupt_label:
         base.sprite_size.y = triangle_height;
         break;
       }
-      case 0x26a: {
-        base.flags.modes.animation_mode = 0x20;
+      case anm_opcode::set_shape_point: {
+        base.flags.modes.animation_mode = anm_draw_mode::point;
         break;
       }
-      case 0x1fb: {
+      case anm_opcode::set_detached_from_root: {
         std::uint32_t detached_from_root_value;
         if ((instruction->operand_flags & 1U) != 0) {
           detached_from_root_value = this->integer_value((&instruction->first_operand)[0]);
@@ -2202,7 +2203,7 @@ enter_interrupt_label:
         base.flags.state_bits.detached_from_root = static_cast<std::uint8_t>(detached_from_root_value);
         break;
       }
-      case 0x138: {
+      case anm_opcode::set_texture_address_modes: {
         std::uint32_t address_mode_v_value;
         std::uint32_t address_mode_u_value;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2221,7 +2222,7 @@ enter_interrupt_label:
         base.flags.script_bits.address_mode_v = static_cast<std::uint8_t>(address_mode_v_value);
         break;
       }
-      case 0x139: {
+      case anm_opcode::set_scale_mode: {
         std::uint32_t new_scale_mode;
         if ((instruction->operand_flags & 1U) != 0) {
           new_scale_mode = this->integer_value((&instruction->first_operand)[0]);
@@ -2233,7 +2234,7 @@ enter_interrupt_label:
         base.flags.state_flags = base.flags.state_flags | 0x800000;
         break;
       }
-      case 0x13a: {
+      case anm_opcode::set_inherit_root_rotation: {
         std::uint32_t inherit_root_rotation_value;
         if ((instruction->operand_flags & 1U) != 0) {
           inherit_root_rotation_value = this->integer_value((&instruction->first_operand)[0]);
@@ -2244,7 +2245,7 @@ enter_interrupt_label:
         base.flags.state_bits.inherit_root_rotation = static_cast<std::uint8_t>(inherit_root_rotation_value);
         break;
       }
-      case 0x13e: {
+      case anm_opcode::set_inherit_root_scale: {
         std::uint32_t inherit_root_scale_value;
         if ((instruction->operand_flags & 1U) != 0) {
           inherit_root_scale_value = this->integer_value((&instruction->first_operand)[0]);
@@ -2255,7 +2256,7 @@ enter_interrupt_label:
         base.flags.state_bits.inherit_root_scale = static_cast<std::uint8_t>(inherit_root_scale_value);
         break;
       }
-      case 0x64: {
+      case anm_opcode::set_int: {
         std::uint32_t int_set_value;
         if ((instruction->operand_flags & 2U) != 0) {
           int_set_value = this->integer_value((&instruction->first_operand)[1]);
@@ -2266,7 +2267,7 @@ enter_interrupt_label:
         *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = int_set_value;
         break;
       }
-      case 0x65: {
+      case anm_opcode::set_float: {
         float float_set_value;
         if ((instruction->operand_flags & 2U) != 0) {
           float_set_value = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
@@ -2277,7 +2278,7 @@ enter_interrupt_label:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = float_set_value;
         break;
       }
-      case 0x70: {
+      case anm_opcode::set_int_sum: {
         std::uint32_t int_sum_rhs;
         std::uint32_t int_sum_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2295,7 +2296,7 @@ enter_interrupt_label:
         *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = int_sum_lhs + int_sum_rhs;
         break;
       }
-      case 0x71: {
+      case anm_opcode::set_float_sum: {
         float float_sum_rhs;
         float float_sum_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2313,7 +2314,7 @@ enter_interrupt_label:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = float_sum_lhs + float_sum_rhs;
         break;
       }
-      case 0x72: {
+      case anm_opcode::set_int_difference: {
         std::uint32_t int_difference_rhs;
         std::uint32_t int_difference_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2331,7 +2332,7 @@ enter_interrupt_label:
         *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = int_difference_lhs - int_difference_rhs;
         break;
       }
-      case 0x73: {
+      case anm_opcode::set_float_difference: {
         float float_difference_rhs;
         float float_difference_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2349,7 +2350,7 @@ enter_interrupt_label:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = float_difference_lhs - float_difference_rhs;
         break;
       }
-      case 0x74: {
+      case anm_opcode::set_int_product: {
         std::uint32_t int_product_rhs;
         std::uint32_t int_product_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2367,7 +2368,7 @@ enter_interrupt_label:
         *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = int_product_lhs * int_product_rhs;
         break;
       }
-      case 0x75: {
+      case anm_opcode::set_float_product: {
         float float_product_rhs;
         float float_product_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2385,7 +2386,7 @@ enter_interrupt_label:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = float_product_lhs * float_product_rhs;
         break;
       }
-      case 0x76: {
+      case anm_opcode::set_int_quotient: {
         std::uint32_t int_quotient_rhs;
         std::uint32_t int_quotient_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2403,7 +2404,7 @@ enter_interrupt_label:
         *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = (int)int_quotient_lhs / (int)int_quotient_rhs;
         break;
       }
-      case 0x77: {
+      case anm_opcode::set_float_quotient: {
         float float_quotient_rhs;
         float float_quotient_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2421,7 +2422,7 @@ enter_interrupt_label:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = float_quotient_lhs / float_quotient_rhs;
         break;
       }
-      case 0x78: {
+      case anm_opcode::set_int_remainder: {
         std::uint32_t int_remainder_rhs;
         std::uint32_t int_remainder_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2439,7 +2440,7 @@ enter_interrupt_label:
         *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = (int)int_remainder_lhs % (int)int_remainder_rhs;
         break;
       }
-      case 0x79: {
+      case anm_opcode::set_float_remainder: {
         float float_remainder_result;
         float float_remainder_lhs;
         float float_remainder_rhs;
@@ -2459,7 +2460,7 @@ enter_interrupt_label:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = float_remainder_result;
         break;
       }
-      case 0x66: {
+      case anm_opcode::add_int: {
         int *int_add_target;
         std::uint32_t int_add_operand;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2472,7 +2473,7 @@ enter_interrupt_label:
         *int_add_target = *int_add_target + int_add_operand;
         break;
       }
-      case 0x67: {
+      case anm_opcode::add_float: {
         float *float_add_target;
         float float_add_operand;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2485,7 +2486,7 @@ enter_interrupt_label:
         *float_add_target = *float_add_target + float_add_operand;
         break;
       }
-      case 0x68: {
+      case anm_opcode::subtract_int: {
         int *int_subtract_target;
         std::uint32_t int_subtract_operand;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2498,7 +2499,7 @@ enter_interrupt_label:
         *int_subtract_target = *int_subtract_target - int_subtract_operand;
         break;
       }
-      case 0x69: {
+      case anm_opcode::subtract_float: {
         float *float_subtract_target;
         float float_subtract_operand;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2511,7 +2512,7 @@ enter_interrupt_label:
         *float_subtract_target = *float_subtract_target - float_subtract_operand;
         break;
       }
-      case 0x6a: {
+      case anm_opcode::multiply_int: {
         int *int_multiply_target;
         std::uint32_t int_multiply_operand;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2524,7 +2525,7 @@ enter_interrupt_label:
         *int_multiply_target = *int_multiply_target * int_multiply_operand;
         break;
       }
-      case 0x6b: {
+      case anm_opcode::multiply_float: {
         float *float_multiply_target;
         float float_multiply_operand;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2537,7 +2538,7 @@ enter_interrupt_label:
         *float_multiply_target = *float_multiply_target * float_multiply_operand;
         break;
       }
-      case 0x6c: {
+      case anm_opcode::divide_int: {
         int *int_divide_target;
         std::uint32_t int_divide_operand;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2550,7 +2551,7 @@ enter_interrupt_label:
         *int_divide_target = *int_divide_target / (int)int_divide_operand;
         break;
       }
-      case 0x6d: {
+      case anm_opcode::divide_float: {
         float *float_divide_target;
         float float_divide_operand;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2563,7 +2564,7 @@ enter_interrupt_label:
         *float_divide_target = *float_divide_target / float_divide_operand;
         break;
       }
-      case 0x6e: {
+      case anm_opcode::modulo_int: {
         int *int_modulo_target;
         std::uint32_t int_modulo_operand;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2576,7 +2577,7 @@ enter_interrupt_label:
         *int_modulo_target = *int_modulo_target % (int)int_modulo_operand;
         break;
       }
-      case 0x6f: {
+      case anm_opcode::modulo_float: {
         float float_modulo_result;
         float float_modulo_current;
         float float_modulo_operand;
@@ -2596,7 +2597,7 @@ enter_interrupt_label:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = float_modulo_result;
         break;
       }
-      case 0x7a: {
+      case anm_opcode::set_int_random: {
         std::uint32_t random_int_result;
         std::uint32_t random_int_limit;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2609,7 +2610,7 @@ enter_interrupt_label:
         *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = random_int_result;
         break;
       }
-      case 0x7b: {
+      case anm_opcode::set_float_random: {
         float random_float_result;
         float random_float_range;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2622,7 +2623,7 @@ enter_interrupt_label:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = random_float_result;
         break;
       }
-      case 0x7c: {
+      case anm_opcode::set_sine: {
         float sine_result;
         float sine_input;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2635,7 +2636,7 @@ enter_interrupt_label:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = sine_result;
         break;
       }
-      case 0x7d: {
+      case anm_opcode::set_cosine: {
         float cosine_result;
         float cosine_input;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2648,7 +2649,7 @@ enter_interrupt_label:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = cosine_result;
         break;
       }
-      case 0x7e: {
+      case anm_opcode::set_tangent: {
         float tangent_result;
         float tangent_input;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2661,7 +2662,7 @@ enter_interrupt_label:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = tangent_result;
         break;
       }
-      case 0x7f: {
+      case anm_opcode::set_arccosine: {
         float arccosine_result;
         float arccosine_input;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2674,7 +2675,7 @@ enter_interrupt_label:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = arccosine_result;
         break;
       }
-      case 0x80: {
+      case anm_opcode::set_arctangent: {
         float arctangent_result;
         float arctangent_input;
         if ((instruction->operand_flags & 2U) != 0) {
@@ -2687,7 +2688,7 @@ enter_interrupt_label:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = arctangent_result;
         break;
       }
-      case 0x81: {
+      case anm_opcode::normalize_angle: {
         float normalized_angle;
         float angle_to_normalize;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2700,7 +2701,7 @@ enter_interrupt_label:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = normalized_angle;
         break;
       }
-      case 0x82: {
+      case anm_opcode::set_polar_components: {
         float *polar_x_target;
         float *polar_y_target;
         float polar_angle;
@@ -2726,7 +2727,7 @@ enter_interrupt_label:
         polar_components(polar_x_target,polar_y_target,polar_angle,polar_radius);
         break;
       }
-      case 0x83: {
+      case anm_opcode::set_random_circle_point: {
         float random_angle;
         float random_radius;
         float random_inner_radius;
@@ -2744,33 +2745,33 @@ enter_interrupt_label:
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1],static_cast<std::uint16_t>(instruction->operand_flags),1) = random_circle_point.y;
         break;
       }
-      case 0x1b6: {
+      case anm_opcode::set_viewport_placement: {
         base.flags.placement_bits.viewport_placement_mode =
             reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
-      case 0x1af: {
+      case anm_opcode::set_unread_script_toggle: {
         base.flags.state_bits.unread_script_toggle = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
-      case 0x130: {
+      case anm_opcode::set_layer: {
         this->set_layer((std::uint32_t)(reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]));
         break;
       }
-      case 0x1a7: {
+      case anm_opcode::set_color_mode: {
         base.flags.script_bits.color_mode =
             reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
-      case 0x1a8: {
+      case anm_opcode::set_auto_rotate_mode: {
         base.flags.orientation_bits.auto_rotate_mode = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
-      case 0x133: {
+      case anm_opcode::set_random_mode: {
         base.flags.state_bits.random_mode = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
-      case 0xca: {
+      case anm_opcode::jump_if_int_equal: {
         std::uint32_t int_equal_rhs;
         std::uint32_t int_equal_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2788,7 +2789,7 @@ enter_interrupt_label:
         if (int_equal_lhs == int_equal_rhs) goto take_conditional_jump;
         break;
       }
-      case 0xcb: {
+      case anm_opcode::jump_if_float_equal: {
         float float_equal_rhs;
         float float_equal_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2806,7 +2807,7 @@ enter_interrupt_label:
         if (float_equal_lhs == float_equal_rhs) goto take_conditional_jump;
         break;
       }
-      case 0xcc: {
+      case anm_opcode::jump_if_int_not_equal: {
         std::uint32_t int_not_equal_rhs;
         std::uint32_t int_not_equal_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2824,7 +2825,7 @@ enter_interrupt_label:
         if (int_not_equal_lhs != int_not_equal_rhs) goto take_conditional_jump;
         break;
       }
-      case 0xcd: {
+      case anm_opcode::jump_if_float_not_equal: {
         float float_not_equal_rhs;
         float float_not_equal_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2842,7 +2843,7 @@ enter_interrupt_label:
         if (float_not_equal_lhs != float_not_equal_rhs) goto take_conditional_jump;
         break;
       }
-      case 0xce: {
+      case anm_opcode::jump_if_int_less: {
         std::uint32_t int_less_rhs;
         std::uint32_t int_less_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2860,7 +2861,7 @@ enter_interrupt_label:
         if ((int)int_less_lhs < (int)int_less_rhs) goto take_conditional_jump;
         break;
       }
-      case 0xcf: {
+      case anm_opcode::jump_if_float_less: {
         float float_less_lhs;
         float float_less_rhs;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2878,7 +2879,7 @@ enter_interrupt_label:
         if (float_less_lhs < float_less_rhs) goto take_conditional_jump;
         break;
       }
-      case 0xd0: {
+      case anm_opcode::jump_if_int_less_equal: {
         std::uint32_t int_less_equal_rhs;
         std::uint32_t int_less_equal_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2896,7 +2897,7 @@ enter_interrupt_label:
         if ((int)int_less_equal_lhs <= (int)int_less_equal_rhs) goto take_conditional_jump;
         break;
       }
-      case 0xd1: {
+      case anm_opcode::jump_if_float_less_equal: {
         float float_less_equal_lhs;
         float float_less_equal_rhs;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2914,7 +2915,7 @@ enter_interrupt_label:
         if (float_less_equal_lhs <= float_less_equal_rhs) goto take_conditional_jump;
         break;
       }
-      case 0xd2: {
+      case anm_opcode::jump_if_int_greater: {
         std::uint32_t int_greater_rhs;
         std::uint32_t int_greater_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2932,7 +2933,7 @@ enter_interrupt_label:
         if ((int)int_greater_lhs > (int)int_greater_rhs) goto take_conditional_jump;
         break;
       }
-      case 0xd3: {
+      case anm_opcode::jump_if_float_greater: {
         float float_greater_rhs;
         float float_greater_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2950,7 +2951,7 @@ enter_interrupt_label:
         if (float_greater_rhs < float_greater_lhs) goto take_conditional_jump;
         break;
       }
-      case 0xd4: {
+      case anm_opcode::jump_if_int_greater_equal: {
         std::uint32_t int_greater_equal_rhs;
         std::uint32_t int_greater_equal_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
@@ -2968,7 +2969,7 @@ enter_interrupt_label:
         if ((int)int_greater_equal_lhs >= (int)int_greater_equal_rhs) goto take_conditional_jump;
         break;
       }
-      case 0xd5: {
+      case anm_opcode::jump_if_float_greater_equal: {
         float float_greater_equal_rhs;
         float float_greater_equal_lhs;
         if ((instruction->operand_flags & 1U) != 0) {

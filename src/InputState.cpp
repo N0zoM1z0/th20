@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "InputState.hpp"
 #include <cstring>
 
@@ -34,17 +35,17 @@ std::uint32_t InputButtonState::held_frame_count(std::uint32_t index) const {
 }
 
 void InputDevice::reset_header() {
-    kind = 0;
+    kind = input_device_kind::keyboard;
     logical_index = 0;
     direct_input = nullptr;
     xinput_index = 0;
 }
 void InputDevice::initialize_keyboard(std::int32_t index) {
-    kind = 0;
+    kind = input_device_kind::keyboard;
     logical_index = index;
 }
 void InputDevice::initialize_xinput(std::int32_t physical, std::int32_t logical) {
-    kind = 2;
+    kind = input_device_kind::xinput;
     xinput_index = physical;
     logical_index = logical;
 }

@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "Graphics.hpp"
 
 namespace th20 {
@@ -14,7 +15,7 @@ std::uint32_t Graphics::reference_rasterizer_enabled() const {
 
 // Display modes 8 and 9 follow the desktop resolution.
 std::int32_t Graphics::uses_desktop_display_mode() const {
-    return configuration.saved_display_mode == 8 || configuration.saved_display_mode == 9;
+    return configuration.saved_display_mode == display_mode::desktop_snapped || configuration.saved_display_mode == display_mode::desktop_stretched;
 }
 
 std::uint32_t Graphics::fog_disabled() const {

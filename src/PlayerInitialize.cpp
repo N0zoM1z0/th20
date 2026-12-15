@@ -41,7 +41,7 @@ void PlayerFeedback::initialize(std::int32_t view) {
     Timer::operator=(0);
     combo_count = 0;
     latest_combo = 0;
-    unused_countdown = 0;
+    never_started_countdown = 0;
     combo_display_timer = 0;
     select_context(view);
     combo_gauge = stone_menu_info()->animation_file()->spawn("stone", 14, -1, nullptr);
@@ -95,7 +95,7 @@ std::int32_t PlayerInf::initialize(std::int32_t view) {
     context->player_record()->set_power_per_level(shot_data->power_per_level);
     state_timer = 0;
     invulnerability_timer = 0;
-    unused_countdown = 0;
+    never_started_countdown = 0;
     option_follow_percent = 30;
     option_count = 0;
     movement_scale = 1.0f;

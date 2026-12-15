@@ -178,7 +178,7 @@ public:
     std::int32_t draw_overlay();
     std::int32_t capture_session(std::int32_t stage_code);
     std::int32_t save(const char* path, const char* name, std::int32_t slot, std::int32_t overwrite);
-    std::int32_t is_paused() const;
+    std::int32_t is_playing_back() const;
     // Stage state being recorded in this run, or nullptr.
     th20::ReplayStageDataHeaderInf* recorded_stage(std::int32_t index);
 };

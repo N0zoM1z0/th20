@@ -1,4 +1,5 @@
 // SprtInf mode 8 renderer.
+#include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "Graphics.hpp"
@@ -41,41 +42,41 @@ std::int32_t SprtCtrlInf::draw_simple_mode8(SprtInf* animation) {
         animation->transform_matrix.elements[0][0]*=animation->base.scale.x*animation->base.secondary_scale.x;
         animation->transform_matrix.elements[1][1]*=animation->base.scale.y*animation->base.secondary_scale.y;
         animation->base.flags.state_flags &= ~4u;
-        if (animation->base.flags.scale_mode==1 || animation->base.flags.scale_mode==5) {
+        if (animation->base.flags.scale_mode==anm_scale_mode::window || animation->base.flags.scale_mode==anm_scale_mode::size_window) {
             animation->transform_matrix.elements[0][0]*=window_state.scale;
             animation->transform_matrix.elements[1][1]*=window_state.scale;
-        } else if (animation->base.flags.scale_mode==2 || animation->base.flags.scale_mode==6) {
+        } else if (animation->base.flags.scale_mode==anm_scale_mode::half_window || animation->base.flags.scale_mode==anm_scale_mode::size_half_window) {
             animation->transform_matrix.elements[0][0]*=window_state.scale*0.5f;
             animation->transform_matrix.elements[1][1]*=window_state.scale*0.5f;
         }
         FVector angles=animation->rotation_sum();
         switch (animation->base.flags.orientation_bits.rotation_order) {
-        case 0:
+        case anm_rotation_order::xyz:
             MODE8_ROTATE(X,angles.x);
             MODE8_ROTATE(Y,angles.y);
             MODE8_ROTATE(Z,angles.z);
             break;
-        case 1:
+        case anm_rotation_order::xzy:
             MODE8_ROTATE(X,angles.x);
             MODE8_ROTATE(Z,angles.z);
             MODE8_ROTATE(Y,angles.y);
             break;
-        case 2:
+        case anm_rotation_order::yxz:
             MODE8_ROTATE(Y,angles.y);
             MODE8_ROTATE(X,angles.x);
             MODE8_ROTATE(Z,angles.z);
             break;
-        case 3:
+        case anm_rotation_order::yzx:
             MODE8_ROTATE(Y,angles.y);
             MODE8_ROTATE(Z,angles.z);
             MODE8_ROTATE(X,angles.x);
             break;
-        case 4:
+        case anm_rotation_order::zxy:
             MODE8_ROTATE(Z,angles.z);
             MODE8_ROTATE(X,angles.x);
             MODE8_ROTATE(Y,angles.y);
             break;
-        case 5:
+        case anm_rotation_order::zyx:
             MODE8_ROTATE(Z,angles.z);
             MODE8_ROTATE(Y,angles.y);
             MODE8_ROTATE(X,angles.x);
@@ -95,7 +96,7 @@ std::int32_t SprtCtrlInf::draw_simple_mode8(SprtInf* animation) {
     animation->transform_position(*reinterpret_cast<FVector*>(world.elements[3]));
     this->bind_native_texture_state(animation);
     Mode8PackedColor color;
-    color.word=animation->base.flags.script_bits.color_mode != 0 ? animation->base.secondary_color:animation->base.color;
+    color.word=animation->base.flags.script_bits.color_mode != anm_color_mode::primary ? animation->base.secondary_color:animation->base.color;
     if (this->color_override) {
         color.lanes.red=multiply_color_128_saturating(color.lanes.red,this->draw_color.channels.red);
         color.lanes.green=multiply_color_128_saturating(color.lanes.green,this->draw_color.channels.green);
@@ -137,7 +138,7 @@ std::int32_t SprtCtrlInf::draw_simple_mode8(SprtInf* animation) {
         process_graphics.get_device()->SetFVF(0x102);
         (this->vertex_stream_cache)=2;
     }
-    this->select_render_color_mode(1);
+    this->select_render_color_mode(anm_texture_combine_mode::modulate_texture_factor);
     const std::int32_t corner_index=animation->base.flags.vertical_anchor*3+animation->base.flags.horizontal_anchor;
     process_graphics.get_device()->DrawPrimitive(D3DPT_TRIANGLESTRIP,
         corner_index*4,2);

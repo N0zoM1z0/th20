@@ -1,3 +1,4 @@
+#include "EclProtocol.hpp"
 #include "EnemyController.hpp"
 #include "Context.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -22,13 +23,13 @@ int EnemyState::spawn_from_opcode() {
     EnemySpawn parameters;
     parameters.position.x = float_argument_value(1, SPAWN_FLOAT(instruction, words));
     parameters.position.y = float_argument_value(2, SPAWN_FLOAT(instruction, words + 1));
-    if (instruction->opcode == 300 || instruction->opcode == 309 ||
-        instruction->opcode == 321 || instruction->opcode == 311 || instruction->opcode == 304) {
+    if (instruction->opcode == ecl_opcode::spawn_enemy_relative || instruction->opcode == ecl_opcode::spawn_enemy_relative_unless_boss ||
+        instruction->opcode == ecl_opcode::spawn_enemy_relative_alias || instruction->opcode == ecl_opcode::spawn_enemy_relative_mirrored_unless_boss || instruction->opcode == ecl_opcode::spawn_enemy_relative_mirrored) {
         parameters.position.x = combined_motion.position_x() + parameters.position.x;
         parameters.position.y = combined_motion.position_y() + parameters.position.y;
     }
-    if (instruction->opcode == 311 || instruction->opcode == 304 ||
-        instruction->opcode == 312 || instruction->opcode == 305)
+    if (instruction->opcode == ecl_opcode::spawn_enemy_relative_mirrored_unless_boss || instruction->opcode == ecl_opcode::spawn_enemy_relative_mirrored ||
+        instruction->opcode == ecl_opcode::spawn_enemy_absolute_mirrored_unless_boss || instruction->opcode == ecl_opcode::spawn_enemy_absolute_mirrored)
         parameters.mirrored = 1;
     if ((flags.state_word >> 3) & 1) {
         parameters.position.x *= -1.0f;

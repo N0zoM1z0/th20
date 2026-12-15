@@ -1,4 +1,5 @@
 // ScreenInf initializer (0x00423BF0): sets up one of ten effect modes.
+#include "AnimationProtocol.hpp"
 #include "ScreenInf.hpp"
 #include "FunctionChainController.hpp"
 #include "FunctionChain.hpp"
@@ -26,42 +27,42 @@ void ScreenInf::initialize(
     switch (mode) {
     default:
         break;
-    case 0:
+    case screen_effect::fade_out_clipped:
         update_node=register_update(24,screen_update_fade_out,this);
         draw_node=register_draw(draw_priority,screen_draw_solid,this);
         break;
-    case 1:
+    case screen_effect::shake:
         update_node=register_update(24,screen_update_shake,this);
         break;
-    case 2:
+    case screen_effect::fade_in:
         update_node=register_update(24,screen_update_fade_in,this);
         draw_node=register_draw(draw_priority,screen_draw_fade,this);
         break;
-    case 3:
+    case screen_effect::fade_out:
         alpha=255;
         update_node=register_update(24,screen_update_fade_out,this);
         draw_node=register_draw(draw_priority,screen_draw_fade,this);
         break;
-    case 5:
+    case screen_effect::fade_in_clipped:
         update_node=register_update(24,screen_update_fade_in,this);
         draw_node=register_draw(draw_priority,screen_draw_solid,this);
         break;
-    case 4:
+    case screen_effect::flash:
         update_node=register_update(24,screen_update_flash,this);
         draw_node=register_draw(draw_priority,screen_draw_flash,this);
         break;
-    case 6:
+    case screen_effect::dim_screen:
         update_node=register_update(24,screen_update_hold,this);
         draw_node=register_draw(draw_priority,screen_draw_fade,this);
         break;
-    case 7:
+    case screen_effect::dim_playfield:
         update_node=register_update(24,screen_update_hold,this);
         draw_node=register_draw(draw_priority,screen_draw_hold,this);
         break;
-    case 8:
+    case screen_effect::envelope:
         update_node=register_update(24,screen_update_envelope,this);
         break;
-    case 9:
+    case screen_effect::blackout:
         update_node=register_update(24,screen_update_solid,this);
         draw_node=register_draw(draw_priority,screen_draw_fade,this);
         break;

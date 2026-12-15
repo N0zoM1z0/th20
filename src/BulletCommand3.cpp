@@ -1,5 +1,6 @@
 // Bullet command 3: decelerate over the duration, then change angle (by
 // mode) and speed, repeating up to the configured count.
+#include "GameplayProtocol.hpp"
 #include "Bullet.hpp"
 #include "Player.hpp"
 #include "SoundInf.hpp"
@@ -11,21 +12,21 @@ std::int32_t Bullet::advance_command3() {
         if (sound_effect_index >= 0) process_sound.request_effect(sound_effect_index, 0);
         ++commands.at(3).counter_or_edges;
         switch (commands.at(3).mode_or_edges) {
-            case 0:
-            case 5:
+            case bullet_aim_mode::relative_to_heading:
+            case bullet_aim_mode::random_relative_to_heading:
                 angle += commands.at(3).angle;
                 break;
-            case 1:
-            case 6:
+            case bullet_aim_mode::relative_to_player:
+            case bullet_aim_mode::random_relative_to_player:
                 angle = context->player()->direction_to(position) + commands.at(3).angle;
                 break;
-            case 2:
+            case bullet_aim_mode::absolute_from_saved_position:
                 angle = commands.at(3).angle;
                 break;
-            case 3:
+            case bullet_aim_mode::absolute_from_saved_heading:
                 angle = commands.at(3).angle;
                 break;
-            case 4:
+            case bullet_aim_mode::absolute_selected:
                 angle = commands.at(3).angle;
                 break;
         }

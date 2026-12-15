@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "EffectPyramid.hpp"
 
@@ -70,19 +71,19 @@ std::int32_t EffectPyramidInf::initialize(const EffectParameters& parameters, st
 std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
     driver.interrupt(event);
     switch (event) {
-    case 27:
+    case effect_pyramid_event::confirm_center:
         pause_child_event6(static_cast<SprtID&&>(center_marker));
         break;
-    case 1:
+    case effect_pyramid_event::close:
         animation->interpolate_alpha(20, 0, 0);
         fade_timer = 20;
         for (auto& marker : markers) marker.interrupt(event);
         center_marker.interrupt(event);
         break;
-    case 6:
+    case effect_pyramid_event::confirm:
         for (auto& marker : markers) marker.interrupt(event);
         break;
-    case 2:
+    case effect_pyramid_event::restore:
         for (int component : ProgressComponents::all) {
             markers[component].update_descendants_event(
                 progress_save_manager->configuration_choice(component, player_record(0)->character_value()) + 7);
@@ -90,17 +91,17 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         animation->interpolate_alpha(20, 0, 255);
         for (auto& marker : markers) marker.interrupt(event);
         break;
-    case 7:
-    case 12:
+    case effect_pyramid_event::cursor_center:
+    case effect_pyramid_event::commit_center:
         for (auto& marker : markers) marker.interrupt(3);
         center_marker.interrupt(2);
         highlighted = 0;
         break;
-    case 13:
+    case effect_pyramid_event::commit_main_stone:
         markers[0].update_descendants_event(
             progress_save_manager->configuration_choice(0, player_record(0)->character_value()) + 7);
         [[fallthrough]];
-    case 8:
+    case effect_pyramid_event::cursor_main_stone:
         markers[0].interrupt(2);
         markers[1].interrupt(3);
         markers[2].interrupt(3);
@@ -108,11 +109,11 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         center_marker.interrupt(3);
         highlighted = 1;
         break;
-    case 14:
+    case effect_pyramid_event::commit_unfocused_stone:
         markers[1].update_descendants_event(
             progress_save_manager->configuration_choice(1, player_record(0)->character_value()) + 7);
         [[fallthrough]];
-    case 9:
+    case effect_pyramid_event::cursor_unfocused_stone:
         markers[0].interrupt(3);
         markers[1].interrupt(2);
         markers[2].interrupt(3);
@@ -120,11 +121,11 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         center_marker.interrupt(3);
         highlighted = 2;
         break;
-    case 15:
+    case effect_pyramid_event::commit_focused_stone:
         markers[2].update_descendants_event(
             progress_save_manager->configuration_choice(2, player_record(0)->character_value()) + 7);
         [[fallthrough]];
-    case 10:
+    case effect_pyramid_event::cursor_focused_stone:
         markers[0].interrupt(3);
         markers[1].interrupt(3);
         markers[2].interrupt(2);
@@ -132,11 +133,11 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         center_marker.interrupt(3);
         highlighted = 3;
         break;
-    case 16:
+    case effect_pyramid_event::commit_passive_stone:
         markers[3].update_descendants_event(
             progress_save_manager->configuration_choice(3, player_record(0)->character_value()) + 7);
         [[fallthrough]];
-    case 11:
+    case effect_pyramid_event::cursor_passive_stone:
         markers[0].interrupt(3);
         markers[1].interrupt(3);
         markers[2].interrupt(3);
@@ -144,11 +145,11 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         center_marker.interrupt(3);
         highlighted = 4;
         break;
-    case 3:
+    case effect_pyramid_event::dim:
         animation->interpolate_alpha(20, 0, 96);
         for (auto& marker : markers) marker.interrupt(event);
         break;
-    case 17:
+    case effect_pyramid_event::show_overview:
         draw_center = 1;
         center_marker.retire();
         driver.retire();

@@ -1,5 +1,6 @@
 // Sprite corner projection using two 3x4 anchor-offset tables, indexed by
 // the horizontal and vertical anchor modes. The receiver is unused.
+#include "AnimationProtocol.hpp"
 #include "AnimationCornerProjectionOwner.hpp"
 #include "SprtCtrlInf.hpp"
 #include "AnimationFile.hpp"
@@ -22,10 +23,10 @@ void SprtCtrlInf::project_axis_aligned_corners(
         scale_x=animation->parent->base.scale.x*animation->parent->base.secondary_scale.x*scale_x;
         scale_y=animation->parent->base.scale.y*animation->parent->base.secondary_scale.y*scale_y;
     }
-    if (animation->base.flags.scale_mode==1 || animation->base.flags.scale_mode==5) {
+    if (animation->base.flags.scale_mode==anm_scale_mode::window || animation->base.flags.scale_mode==anm_scale_mode::size_window) {
         scale_x=scale_x*window_state.scale;
         scale_y=scale_y*window_state.scale;
-    } else if (animation->base.flags.scale_mode==2 || animation->base.flags.scale_mode==6) {
+    } else if (animation->base.flags.scale_mode==anm_scale_mode::half_window || animation->base.flags.scale_mode==anm_scale_mode::size_half_window) {
         scale_x=window_state.scale*0.5f*scale_x;
         scale_y=window_state.scale*0.5f*scale_y;
     }

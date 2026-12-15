@@ -1,5 +1,6 @@
 // Cancel active bullets within a radius that also pass a predicate. The
 // std::function predicate (40 bytes) is passed by value.
+#include "GameplayProtocol.hpp"
 #include "Bullet.hpp"
 #include "BulletDistance.hpp"
 #include <functional>
@@ -14,7 +15,7 @@ std::int32_t BulletInf::cancel_near_if(const FVector& center,float radius,
         for (;it.differs(last);it.advance()) {
             auto* entry=it.get();
             auto* bullet=entry->node_value();
-            if (bullet->state!=2 && bullet->state!=1) continue;
+            if (bullet->state!=bullet_state::spawning && bullet->state!=bullet_state::active) continue;
             if (bullet->collision_cooldown!=0) continue;
             if (bullet_distance_within(bullet->position,center,bullet->size.x/2.0f+radius) &&
                 predicate(bullet->position)) {

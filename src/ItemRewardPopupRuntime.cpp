@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "ItemRewardPopupQueue.hpp"
 #include "SprtCtrlInf.hpp"
@@ -132,8 +133,8 @@ std::int32_t SmallScoreInf::initialize(std::int32_t index) {
     update_node = register_update_disabled(25, update_item_reward_popup_queue, this);
     draw_node = register_draw_disabled(51, draw_item_reward_popup_queue, this);
     animation_file->initialize_sprite(&digit_animation, 289);
-    digit_animation.base.flags.placement_bits.viewport_placement_mode = 2;
-    digit_animation.base.flags.scale_mode = 3;
+    digit_animation.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::scaled_playfield;
+    digit_animation.base.flags.scale_mode = anm_scale_mode::position_window;
     select_context(index);
     session.context(index).set_item_reward_popup_queue(this);
     return 0;

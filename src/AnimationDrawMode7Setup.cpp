@@ -1,6 +1,7 @@
 // SprtInf mode 7 transform and quad-corner setup: D3DX XYZ rotations and
 // multiply, rotation sum, parent/window position accumulation, four corner
 // vectors and the renderer matrix write. Always returns 0.
+#include "AnimationProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
@@ -57,30 +58,30 @@ std::int32_t SprtCtrlInf::prepare_simple_mode7(SprtInf* animation) {
     FVector corners[4];
     switch (animation->base.flags.horizontal_anchor) {
     default:
-    case 1:
+    case anm_horizontal_anchor::left:
         corners[2].x=0.0f; corners[0].x=0.0f;
         corners[3].x=256.0f; corners[1].x=256.0f;
         break;
-    case 0:
+    case anm_horizontal_anchor::center:
         corners[2].x=(-128.0f); corners[0].x=(-128.0f);
         corners[3].x=128.0f; corners[1].x=128.0f;
         break;
-    case 2:
+    case anm_horizontal_anchor::right:
         corners[2].x=(-256.0f); corners[0].x=(-256.0f);
         corners[3].x=0.0f; corners[1].x=0.0f;
         break;
     }
     switch (animation->base.flags.vertical_anchor) {
     default:
-    case 1:
+    case anm_vertical_anchor::top:
         corners[1].y=0.0f; corners[0].y=0.0f;
         corners[3].y=256.0f; corners[2].y=256.0f;
         break;
-    case 0:
+    case anm_vertical_anchor::center:
         corners[1].y=(-128.0f); corners[0].y=(-128.0f);
         corners[3].y=128.0f; corners[2].y=128.0f;
         break;
-    case 2:
+    case anm_vertical_anchor::bottom:
         corners[1].y=(-256.0f); corners[0].y=(-256.0f);
         corners[3].y=0.0f; corners[2].y=0.0f;
         break;

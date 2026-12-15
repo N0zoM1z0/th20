@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "WeaponStoneInfo.hpp"
 #include "PlayerRecord.hpp"
 #include "Session.hpp"
@@ -19,10 +20,10 @@ std::int32_t PlayerRecord::passive_stone_choice_value() { return passive_stone_c
 std::int32_t PlayerRecord::component_weapon_choice(std::int32_t component) {
     switch (component) {
     default:
-    case 0: return main_stone_choice_value();
-    case 1: return unfocused_stone_choice_value();
-    case 2: return focused_stone_choice_value();
-    case 3: return passive_stone_choice_value();
+    case stone_role::main: return main_stone_choice_value();
+    case stone_role::unfocused: return unfocused_stone_choice_value();
+    case stone_role::focused: return focused_stone_choice_value();
+    case stone_role::passive: return passive_stone_choice_value();
     }
 }
 

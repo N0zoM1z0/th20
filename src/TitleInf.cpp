@@ -1,4 +1,8 @@
 // TitleInf mode, handle-slot and callback members (original game/title.cpp).
+#include "EclProtocol.hpp"
+#include "GameplayProtocol.hpp"
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "WindowState.hpp"
 #include "TitleInf.hpp"
 #include "EndingMessage.hpp"
@@ -164,18 +168,18 @@ std::int32_t TitleInf::spell_group_attempted(std::int32_t group, std::int32_t ro
 
 std::int32_t TitleInf::draw_practice_select() {
     switch (substate) {
-    case 2:
-    case 3: {
+    case title_menu_state::selecting:
+    case title_menu_state::confirmed: {
         FVector position(80.0f, 80.0f, 0.0f);
         current_ascii->set_font(7);
-        if (mode_timer.at_least(10) || substate == 3) {
+        if (mode_timer.at_least(10) || substate == title_menu_state::confirmed) {
             position.x = 330.0f;
             position.y = 170.0f;
             for (std::int32_t stage = 1; stage < 7; stage++) {
                 if (menu_cursor.selected(stage - 1)) {
                     if (progress_save_manager->primary_profile()
                             ->practice[session.mode()][stage - 1].available()) {
-                        if (substate != 3 || mode_timer % 4 < 2)
+                        if (substate != title_menu_state::confirmed || mode_timer % 4 < 2)
                             current_ascii->set_color(0xFFFFFF00);
                         else
                             current_ascii->set_color(0xFF000000);
@@ -213,17 +217,17 @@ std::int32_t TitleInf::draw_practice_select() {
 
 std::int32_t TitleInf::draw_spell_practice() {
     switch (substate) {
-    case 3:
-        if (mode == 20) break;
-    case 1:
-    case 2: {
+    case title_menu_state::confirmed:
+        if (mode == title_mode::spell_variant_select) break;
+    case title_menu_state::fading_in:
+    case title_menu_state::selecting: {
         FVector position(330.0f, 191.0f, 0.0f);
         current_ascii->set_font(2);
         current_ascii->set_shadow(1);
         for (std::int32_t entry = 0; entry < 5; entry++) {
             const std::int32_t spell = entry_spells[entry];
             if (spell > -1) {
-                if (mode == 20 && entry == menu_cursor.current_value()) {
+                if (mode == title_mode::spell_variant_select && entry == menu_cursor.current_value()) {
                     if (progress_save_manager->profile(
                             session.primary_profile_kind(), session.primary_character_index())
                             ->spells[spell].captures[1] != 0)
@@ -286,7 +290,7 @@ std::int32_t TitleInf::draw_spell_practice() {
 
 std::int32_t TitleInf::draw_replay_save() {
     switch (substate) {
-    case 2: {
+    case replay_save_state::selecting_slot: {
         FVector position(58.0f, 80.0f, 0.0f);
         current_ascii->set_shadow(1);
         for (std::int32_t slot = 0; slot < 25; slot++) {
@@ -315,7 +319,7 @@ std::int32_t TitleInf::draw_replay_save() {
         current_ascii->set_shadow(0);
         break;
     }
-    case 3: {
+    case replay_save_state::name_entry: {
         const std::int32_t slot = replay_slot;
         FVector position(58.0f, 240.0f, 0.0f);
         if (mode_timer.less_than(10)) {
@@ -376,7 +380,7 @@ std::int32_t TitleInf::draw_replay_save() {
 std::int32_t TitleInf::update_three_option_menu() {
     std::int32_t slot = 78;
     switch (substate) {
-    case 0:
+    case title_menu_state::opening:
         if (submenu_animation == 0)
             submenu_animation = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
         menu_cursor.set_count(3);
@@ -386,24 +390,24 @@ std::int32_t TitleInf::update_three_option_menu() {
         send_event_3(slot);
         interrupt_handle(slot, static_cast<std::int16_t>(menu_cursor + 7));
         spawn_handle(46);
-        set_substate(1);
-    case 1:
-        if (mode_timer.greater_than(6)) set_substate(2);
+        set_substate(title_menu_state::fading_in);
+    case title_menu_state::fading_in:
+        if (mode_timer.greater_than(6)) set_substate(title_menu_state::selecting);
         break;
-    case 2:
+    case title_menu_state::selecting:
         menu_cursor.snapshot();
         if (TITLE_INPUT(repeated_or_pressed, 0x10) || TITLE_INPUT(repeated_or_pressed, 0x40))
             menu_cursor.prev();
         if (TITLE_INPUT(repeated_or_pressed, 0x20) || TITLE_INPUT(repeated_or_pressed, 0x80))
             menu_cursor.next();
         if (menu_cursor.changed()) {
-            process_sound.request_effect(10, 0);
+            process_sound.request_effect(sound_effect::menu_cursor_move, 0);
             send_event_3(slot);
             interrupt_handle(slot, static_cast<std::int16_t>(menu_cursor + 7));
         }
         if (TITLE_INPUT(pressed_bits, 0x106)) {
-            set_substate(4);
-            process_sound.request_effect(9, 0);
+            set_substate(title_menu_state::leaving);
+            process_sound.request_effect(sound_effect::menu_cancel, 0);
             interrupt_and_clear_handle(slot);
             break;
         }
@@ -413,32 +417,32 @@ std::int32_t TitleInf::update_three_option_menu() {
                 find_child(slot, menu_cursor.current_value() + 0x30).interrupt(2);
             else
                 find_child(slot, 0x34).interrupt(2);
-            set_substate(3);
-            process_sound.request_effect(7, 0);
+            set_substate(title_menu_state::confirmed);
+            process_sound.request_effect(sound_effect::menu_confirm, 0);
             break;
         }
         break;
-    case 3:
+    case title_menu_state::confirmed:
         if (mode_timer.at_least(14)) {
             interrupt_and_clear_handle(46);
             switch (menu_cursor.current_value()) {
-            case 2:
-                set_mode(0x17);
+            case records_menu_entry::achievements:
+                set_mode(title_mode::achievements);
                 break;
             default:
-                set_mode(0xB);
+                set_mode(title_mode::player_data);
                 break;
             }
             menu_cursor.save();
         }
         break;
-    case 4:
+    case title_menu_state::leaving:
         if (mode_timer.at_least(6)) {
             interrupt_and_clear_handle(46);
-            set_mode(1);
+            set_mode(title_mode::main_menu);
             cancel_animation_handle(submenu_animation);
             submenu_animation = 0;
-            set_mode(1);
+            set_mode(title_mode::main_menu);
             menu_cursor.restore();
         }
     }
@@ -447,14 +451,14 @@ std::int32_t TitleInf::update_three_option_menu() {
 
 std::int32_t TitleInf::update_resume_menu() {
     switch (substate) {
-    case 0:
+    case title_menu_state::opening:
         if (submenu_animation == 0)
             submenu_animation = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
         menu_cursor.set_count(7);
         menu_cursor.clear_exclusions();
         send_event(12, 47);
         if (!handle_alive(85)) spawn_handle(85);
-        set_substate(1);
+        set_substate(title_menu_state::fading_in);
         if (title_return_menu == 5) {
             menu_cursor = title_resume_selection;
             title_resume_selection = -1;
@@ -465,53 +469,53 @@ std::int32_t TitleInf::update_resume_menu() {
             goto finish;
         }
         spawn_handle(44);
-    case 1:
+    case title_menu_state::fading_in:
         if (mode_timer.greater_than(10)) {
-            set_substate(2);
+            set_substate(title_menu_state::selecting);
             send_event_3(85);
             interrupt_handle(85, static_cast<std::int16_t>(menu_cursor + 7));
             send_event_3(0x88);
         }
         break;
-    case 2:
+    case title_menu_state::selecting:
         menu_cursor.snapshot();
         if (TITLE_INPUT(repeated_or_pressed, 0x10)) menu_cursor.prev();
         if (TITLE_INPUT(repeated_or_pressed, 0x20)) menu_cursor.next();
         if (menu_cursor.changed()) {
-            process_sound.request_effect(10, 0);
+            process_sound.request_effect(sound_effect::menu_cursor_move, 0);
             send_event_3(85);
             interrupt_handle(85, static_cast<std::int16_t>(menu_cursor + 7));
         }
         if (TITLE_INPUT(pressed_bits, 0x106)) {
-            set_substate(4);
-            process_sound.request_effect(9, 0);
+            set_substate(title_menu_state::leaving);
+            process_sound.request_effect(sound_effect::menu_cancel, 0);
             title_last_selection = menu_cursor.current_value();
             break;
         }
         if (TITLE_INPUT(pressed_bits, 0x80001)) {
             interrupt_handle(85, 6);
-            set_substate(3);
-            process_sound.request_effect(7, 0);
+            set_substate(title_menu_state::confirmed);
+            process_sound.request_effect(sound_effect::menu_confirm, 0);
             title_last_selection = menu_cursor.current_value();
             break;
         }
         break;
-    case 3:
+    case title_menu_state::confirmed:
         if (mode_timer.at_least(20)) {
         finish:
             interrupt_and_clear_handle(44);
-            set_mode(19);
+            set_mode(title_mode::spell_select);
             confirmed_selection = menu_cursor.current_value();
             menu_cursor.save();
             menu_cursor = 0;
         }
         break;
-    case 4:
+    case title_menu_state::leaving:
         if (mode_timer.at_least(6)) {
             interrupt_and_clear_handle(44);
             interrupt_and_clear_handle(85);
             send_event(12, 48);
-            set_mode(7);
+            set_mode(title_mode::stone_select);
             menu_cursor.restore();
         }
     }
@@ -521,7 +525,7 @@ std::int32_t TitleInf::update_resume_menu() {
 std::int32_t TitleInf::update_difficulty_menu() {
     std::int32_t slot = session.mode() < 4 ? 0x3A : 0x3B;
     switch (substate) {
-    case 0:
+    case title_menu_state::opening:
         if (submenu_animation == 0)
             submenu_animation = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
         menu_cursor.set_count(session.mode() < 4 ? 4 : 1);
@@ -539,7 +543,7 @@ std::int32_t TitleInf::update_difficulty_menu() {
             goto finish;
         }
         spawn_handle(0x22);
-        set_substate(1);
+        set_substate(title_menu_state::fading_in);
         if (session.mode() < 4) {
             if (!progress_save_manager->statistic_complete(0))
                 find_child(slot, 0x11).disable_drawing_recursively();
@@ -553,10 +557,10 @@ std::int32_t TitleInf::update_difficulty_menu() {
             if (!progress_save_manager->statistic_complete(4))
                 find_child(slot, 0x15).disable_drawing_recursively();
         }
-    case 1:
-        if (mode_timer.greater_than(6)) set_substate(2);
+    case title_menu_state::fading_in:
+        if (mode_timer.greater_than(6)) set_substate(title_menu_state::selecting);
         break;
-    case 2:
+    case title_menu_state::selecting:
         if (session.mode() < 4) {
             menu_cursor.snapshot();
             if (TITLE_INPUT(repeated_or_pressed, 0x10) || TITLE_INPUT(repeated_or_pressed, 0x40))
@@ -564,14 +568,14 @@ std::int32_t TitleInf::update_difficulty_menu() {
             if (TITLE_INPUT(repeated_or_pressed, 0x20) || TITLE_INPUT(repeated_or_pressed, 0x80))
                 menu_cursor.next();
             if (menu_cursor.changed()) {
-                process_sound.request_effect(10, 0);
+                process_sound.request_effect(sound_effect::menu_cursor_move, 0);
                 send_event_3(slot);
                 interrupt_handle(slot, static_cast<std::int16_t>(menu_cursor + 7));
             }
         }
         if (TITLE_INPUT(pressed_bits, 0x106)) {
-            set_substate(4);
-            process_sound.request_effect(9, 0);
+            set_substate(title_menu_state::leaving);
+            process_sound.request_effect(sound_effect::menu_cancel, 0);
             interrupt_and_clear_handle(slot);
             break;
         }
@@ -581,16 +585,16 @@ std::int32_t TitleInf::update_difficulty_menu() {
                 find_child(slot, menu_cursor.current_value() + 0x30).interrupt(2);
             else
                 find_child(slot, 0x34).interrupt(2);
-            set_substate(3);
-            process_sound.request_effect(7, 0);
+            set_substate(title_menu_state::confirmed);
+            process_sound.request_effect(sound_effect::menu_confirm, 0);
             break;
         }
         break;
-    case 3:
+    case title_menu_state::confirmed:
         if (mode_timer.at_least(14)) {
             interrupt_and_clear_handle(0x22);
         finish:
-            set_mode(6);
+            set_mode(title_mode::character_select);
             if (session.mode() < 4) {
                 session.set_mode(menu_cursor.current_value());
                 title_saved_difficulty = session.mode();
@@ -602,26 +606,26 @@ std::int32_t TitleInf::update_difficulty_menu() {
             session.set_primary_character(title_next_selection);
         }
         break;
-    case 4:
+    case title_menu_state::leaving:
         if (mode_timer.at_least(6)) {
             interrupt_and_clear_handle(0x22);
             if (session.is_practice()) {
                 title_saved_difficulty = menu_cursor.current_value();
                 session.set_mode(title_saved_difficulty);
-                set_mode(1);
+                set_mode(title_mode::main_menu);
                 cancel_animation_handle(submenu_animation);
                 submenu_animation = 0;
-                set_mode(1);
+                set_mode(title_mode::main_menu);
             } else if (session.mode() < 4) {
-                set_mode(1);
+                set_mode(title_mode::main_menu);
                 session.set_mode(menu_cursor.current_value());
                 title_saved_difficulty = menu_cursor.current_value();
             } else {
                 session.set_mode(title_saved_difficulty);
-                set_mode(1);
+                set_mode(title_mode::main_menu);
                 cancel_animation_handle(submenu_animation);
                 submenu_animation = 0;
-                set_mode(1);
+                set_mode(title_mode::main_menu);
             }
             menu_cursor.restore();
         }
@@ -630,11 +634,11 @@ std::int32_t TitleInf::update_difficulty_menu() {
 }
 
 std::int32_t TitleInf::update_character_menu() {
-    std::int32_t slot = session.mode() == 4 ? 0xE : 0xC;
+    std::int32_t slot = session.mode() == difficulty::extra ? 0xE : 0xC;
     switch (substate) {
-    case 0:
+    case title_menu_state::opening:
         menu_cursor.set_count(2);
-        if (session.mode() == 4) {
+        if (session.mode() == difficulty::extra) {
             if (!progress_save_manager->any_configuration_available(menu_cursor.current_value())) {
                 for (auto character : ProgressCharacters::all) {
                     if (progress_save_manager->any_configuration_available(character)) {
@@ -659,7 +663,7 @@ std::int32_t TitleInf::update_character_menu() {
             send_event_3(slot);
             interrupt_handle(slot, static_cast<std::int16_t>(menu_cursor.current_value() + 7));
         }
-        set_substate(1);
+        set_substate(title_menu_state::fading_in);
         if (!progress_save_manager->statistic_in_all_profiles(session.mode(), 0))
             find_child(slot, 0xF).disable_drawing_recursively();
         else
@@ -677,23 +681,23 @@ std::int32_t TitleInf::update_character_menu() {
             find_child(slot, 5).interrupt(6);
             goto finish;
         }
-    case 1:
+    case title_menu_state::fading_in:
         if (mode_timer.greater_than(6)) {
-            set_substate(2);
+            set_substate(title_menu_state::selecting);
             find_child(slot, 6).interrupt_offset_7(progress_save_manager->configuration_choice(0, 0) / 2 + 30);
             find_child(slot, 7).interrupt_offset_7(progress_save_manager->configuration_choice(0, 1) / 2 + 30);
         }
         break;
-    case 2:
+    case title_menu_state::selecting:
         menu_cursor.snapshot();
         if (TITLE_INPUT(repeated_or_pressed, 0x40)) {
-            process_sound.request_effect(10, 0);
+            process_sound.request_effect(sound_effect::menu_cursor_move, 0);
             send_event(slot, static_cast<std::int16_t>(menu_cursor.current_value() + 0x19));
             menu_cursor.prev();
             interrupt_handle(slot, static_cast<std::int16_t>(menu_cursor.current_value() + 0xD));
         }
         if (TITLE_INPUT(repeated_or_pressed, 0x80)) {
-            process_sound.request_effect(10, 0);
+            process_sound.request_effect(sound_effect::menu_cursor_move, 0);
             send_event(slot, static_cast<std::int16_t>(menu_cursor.current_value() + 0x13));
             menu_cursor.next();
             interrupt_handle(slot, static_cast<std::int16_t>(menu_cursor.current_value() + 7));
@@ -703,21 +707,21 @@ std::int32_t TitleInf::update_character_menu() {
             find_child(slot, menu_cursor.current_value() + 8).interrupt(6);
             find_child(slot, 4).interrupt(6);
             find_child(slot, 5).interrupt(6);
-            process_sound.request_effect(7, 0);
-            set_substate(3);
+            process_sound.request_effect(sound_effect::menu_confirm, 0);
+            set_substate(title_menu_state::confirmed);
             break;
         }
         if (TITLE_INPUT(pressed_bits, 0x106)) {
-            set_substate(4);
-            process_sound.request_effect(9, 0);
+            set_substate(title_menu_state::leaving);
+            process_sound.request_effect(sound_effect::menu_cancel, 0);
             break;
         }
         break;
-    case 3:
+    case title_menu_state::confirmed:
         if (mode_timer.at_least(14)) {
         finish:
             progress_save_manager->commit();
-            set_mode(7);
+            set_mode(title_mode::stone_select);
             session.set_primary_character(menu_cursor.current_value());
             title_next_selection = session.primary_profile_kind();
             menu_cursor.save();
@@ -738,20 +742,20 @@ std::int32_t TitleInf::update_character_menu() {
             interrupt_and_clear_handle(0x23);
         }
         break;
-    case 4:
+    case title_menu_state::leaving:
         if (mode_timer.at_least(6)) {
             progress_save_manager->commit();
             if (!session.is_spell_practice()) {
                 interrupt_and_clear_handle(slot);
                 interrupt_and_clear_handle(0x23);
-                set_mode(5);
+                set_mode(title_mode::difficulty_select);
                 session.set_primary_character(menu_cursor.current_value());
                 menu_cursor.restore();
                 title_next_selection = session.primary_profile_kind();
             } else {
                 interrupt_and_clear_handle(slot);
                 interrupt_and_clear_handle(0x23);
-                set_mode(1);
+                set_mode(title_mode::main_menu);
                 session.set_primary_character(menu_cursor.current_value());
                 menu_cursor.restore();
                 title_next_selection = session.primary_profile_kind();
@@ -896,12 +900,12 @@ std::int32_t TitleInf::draw_spell_list(std::int32_t group, std::int32_t row,
 std::int32_t TitleInf::update_spell_select() {
     std::int32_t row_counts[7] = {3, 3, 4, 4, 4, 7, 13};
     switch (substate) {
-    case 0:
+    case title_menu_state::opening:
         menu_cursor.set_count(row_counts[confirmed_selection]);
         menu_cursor.clear_exclusions();
         if (!handle_alive(0x25)) spawn_handle(0x25);
         if (!handle_alive(0x56)) spawn_handle(0x56);
-        set_substate(1);
+        set_substate(title_menu_state::fading_in);
         for (std::int32_t row = 0; row < 13 - row_counts[confirmed_selection]; row++)
             send_event(0x56, static_cast<std::int16_t>(32 - row + 7));
         if (title_return_menu == 5) {
@@ -912,51 +916,51 @@ std::int32_t TitleInf::update_spell_select() {
             send_event(0x56, 6);
             goto finish;
         }
-    case 1:
+    case title_menu_state::fading_in:
         if (mode_timer.greater_than(10)) {
-            set_substate(2);
+            set_substate(title_menu_state::selecting);
             send_event_3(0x56);
             interrupt_handle(0x56, static_cast<std::int16_t>(menu_cursor + 7));
         }
         break;
-    case 2:
+    case title_menu_state::selecting:
         menu_cursor.snapshot();
         if (TITLE_INPUT(repeated_or_pressed, 0x10))
             menu_cursor.prev();
         if (TITLE_INPUT(repeated_or_pressed, 0x20))
             menu_cursor.next();
         if (menu_cursor.changed()) {
-            process_sound.request_effect(10, 0);
+            process_sound.request_effect(sound_effect::menu_cursor_move, 0);
             send_event_3(0x56);
             interrupt_handle(0x56, static_cast<std::int16_t>(menu_cursor + 7));
         }
         if (TITLE_INPUT(pressed_bits, 0x106)) {
-            set_substate(4);
-            process_sound.request_effect(9, 0);
+            set_substate(title_menu_state::leaving);
+            process_sound.request_effect(sound_effect::menu_cancel, 0);
             break;
         }
         if (TITLE_INPUT(pressed_bits, 0x80001)) {
             if (!spell_group_attempted(confirmed_selection, menu_cursor.current_value())) {
-                process_sound.request_effect(16, 0);
+                process_sound.request_effect(sound_effect::menu_invalid, 0);
                 break;
             }
             interrupt_handle(0x56, 6);
-            set_substate(3);
-            process_sound.request_effect(7, 0);
+            set_substate(title_menu_state::confirmed);
+            process_sound.request_effect(sound_effect::menu_confirm, 0);
             break;
         }
         break;
-    case 3:
+    case title_menu_state::confirmed:
         if (mode_timer.at_least(14)) {
         finish:
-            set_mode(20);
+            set_mode(title_mode::spell_variant_select);
             selected_row = menu_cursor.current_value();
             menu_cursor.save();
             interrupt_and_clear_handle(0x25);
             menu_cursor = 0;
         }
         break;
-    case 4:
+    case title_menu_state::leaving:
         if (mode_timer.at_least(6)) {
             for (std::int32_t entry = 0; entry < 5; entry++)
                 cancel_animation_handle(entry_handles[entry]);
@@ -965,7 +969,7 @@ std::int32_t TitleInf::update_spell_select() {
             interrupt_and_clear_handle(0x25);
             interrupt_and_clear_handle(0x56);
             interrupt_and_clear_handle(0x55);
-            set_mode(18);
+            set_mode(title_mode::spell_stage_select);
             menu_cursor.restore();
             return 1;
         }
@@ -976,8 +980,8 @@ std::int32_t TitleInf::update_spell_select() {
 
 std::int32_t TitleInf::draw_music_room() {
     switch (substate) {
-    case 1:
-    case 2: {
+    case music_room_state::loading:
+    case music_room_state::selecting: {
         FVector position(64.0f, 96.0f, 0.0f);
         current_ascii->set_text_color(0xFFFFFFFF);
         current_ascii->set_shadow_color(0xFF000000);
@@ -1023,7 +1027,7 @@ std::int32_t TitleInf::draw_music_room() {
 
 std::int32_t TitleInf::draw_score_entry() {
     switch (substate) {
-    case 2: {
+    case title_screen_state::active: {
         current_ascii->set_text_color(0xFFFFFFFF);
         current_ascii->set_shadow_color(0xFF000000);
         current_ascii->set_japanese_font(4);
@@ -1109,7 +1113,7 @@ std::int32_t TitleInf::draw_score_entry() {
 
 std::int32_t TitleInf::draw_player_data() {
     switch (substate) {
-    case 2: {
+    case title_screen_state::active: {
         current_ascii->set_text_color(0xFFFFFFFF);
         current_ascii->set_shadow_color(0xFF000000);
         current_ascii->set_japanese_font(4);
@@ -1228,9 +1232,9 @@ std::int32_t TitleInf::draw_player_data() {
 
 std::int32_t TitleInf::draw_main_menu() {
     switch (substate) {
-    case 2:
-    case 3:
-    case 4: {
+    case title_menu_state::selecting:
+    case title_menu_state::confirmed:
+    case title_menu_state::leaving: {
         FVector position(186.0f, 230.0f, 0.0f);
         FVector saved;
         current_ascii->set_font(7);
@@ -1255,7 +1259,7 @@ std::int32_t TitleInf::draw_main_menu() {
 
 std::int32_t TitleInf::draw_achievements() {
     switch (substate) {
-    case 1: {
+    case achievements_state::selecting: {
         FVector position(130.0f, 120.0f, 0.0f);
         FVector row_start;
         current_ascii->set_font(4);
@@ -1308,7 +1312,7 @@ std::int32_t TitleInf::draw_achievements() {
 
 std::int32_t TitleInf::draw_replay_list() {
     switch (substate) {
-    case 2: {
+    case replay_list_state::selecting_replay: {
         FVector position(32.0f, 80.0f, 0.0f);
         current_ascii->set_shadow(1);
         for (std::int32_t slot = page_cursor.current_value() * 25;
@@ -1354,7 +1358,7 @@ std::int32_t TitleInf::draw_replay_list() {
         current_ascii->set_shadow(0);
         break;
     }
-    case 4: {
+    case replay_list_state::selecting_stage: {
         FVector position(32.0f, 80.0f, 0.0f);
         ReplayInfo* const info = replay_records[replay_slot]->info();
         if (mode_timer.less_than(10)) {
@@ -1420,7 +1424,7 @@ std::int32_t TitleInf::draw_replay_list() {
 
 std::int32_t TitleInf::update_music_room() {
     switch (substate) {
-    case 0:
+    case music_room_state::opening:
         if (submenu_animation == 0)
             submenu_animation = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
         spawn_handle(0x28);
@@ -1432,15 +1436,15 @@ std::int32_t TitleInf::update_music_room() {
         comment_line_count = 0;
         selected_track = 0;
         spoiler_warning = 0;
-        set_substate(1);
-    case 1:
+        set_substate(music_room_state::loading);
+    case music_room_state::loading:
         mode_timer = -1;
         if (music_loaded)
-            substate = 2;
+            substate = music_room_state::selecting;
         else
             return 1;
         break;
-    case 2:
+    case music_room_state::selecting:
         menu_cursor.snapshot();
         if (spoiler_warning == 0) {
             if (TITLE_INPUT(repeated_or_pressed, 0x10))
@@ -1449,7 +1453,7 @@ std::int32_t TitleInf::update_music_room() {
                 menu_cursor.next();
             if (menu_cursor.changed()) {
                 std::int32_t scrolled = 0;
-                process_sound.request_effect(10, 0);
+                process_sound.request_effect(sound_effect::menu_cursor_move, 0);
                 if (menu_cursor.current_value() < scroll_offset) {
                     scroll_offset = menu_cursor.current_value();
                     scrolled = 1;
@@ -1491,17 +1495,17 @@ std::int32_t TitleInf::update_music_room() {
                 cancel_animation_handle(track_handles[track]);
             for (std::int32_t line = 0; line < 8; line++)
                 cancel_animation_handle(comment_handles[line]);
-            process_sound.request_effect(9, 0);
-            set_substate(3);
+            process_sound.request_effect(sound_effect::menu_cancel, 0);
+            set_substate(music_room_state::leaving);
             break;
         }
         break;
-    case 3:
+    case music_room_state::leaving:
         if (mode_timer.at_least(10)) {
             interrupt_and_clear_handle(0x28);
             cancel_animation_handle(submenu_animation);
             submenu_animation = 0;
-            set_mode(1);
+            set_mode(title_mode::main_menu);
             process_graphics.preload_stage_music(0, "th20_01");
             process_graphics.play_front_dialogue_voice(0, 0);
             menu_cursor.restore();
@@ -1512,45 +1516,45 @@ std::int32_t TitleInf::update_music_room() {
 
 std::int32_t TitleInf::update_practice_select() {
     switch (substate) {
-    case 0:
+    case title_menu_state::opening:
         menu_cursor.set_count(6);
         menu_cursor = title_last_selection;
         spawn_handle(0x2B);
-        set_substate(1);
+        set_substate(title_menu_state::fading_in);
         if (title_return_menu == 4)
             title_return_menu = 1;
-    case 1:
+    case title_menu_state::fading_in:
         if (mode_timer.greater_than(10))
-            set_substate(2);
+            set_substate(title_menu_state::selecting);
         break;
-    case 2:
+    case title_menu_state::selecting:
         menu_cursor.snapshot();
         if (TITLE_INPUT(repeated_or_pressed, 0x10))
             menu_cursor.prev();
         if (TITLE_INPUT(repeated_or_pressed, 0x20))
             menu_cursor.next();
         if (menu_cursor.changed())
-            process_sound.request_effect(10, 0);
+            process_sound.request_effect(sound_effect::menu_cursor_move, 0);
         if (TITLE_INPUT(pressed_bits, 0x106)) {
-            set_substate(4);
-            process_sound.request_effect(9, 0);
+            set_substate(title_menu_state::leaving);
+            process_sound.request_effect(sound_effect::menu_cancel, 0);
             title_last_selection = menu_cursor.current_value();
             break;
         }
         if (TITLE_INPUT(pressed_bits, 0x80001)) {
             if (!progress_save_manager->primary_profile()
                      ->practice[session.mode()][menu_cursor.current_value()].available()) {
-                process_sound.request_effect(16, 0);
+                process_sound.request_effect(sound_effect::menu_invalid, 0);
                 break;
             } else {
-                set_substate(3);
-                process_sound.request_effect(7, 0);
-                process_sound.request_effect(50, 0);
+                set_substate(title_menu_state::confirmed);
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
+                process_sound.request_effect(sound_effect::game_start, 0);
             }
             title_last_selection = menu_cursor.current_value();
             std::int32_t stage = 0;
             session.set_practice_lives(0);
-            if (title_sample_keyboard(title_keyboard_keys) == 0) {
+            if (title_sample_keyboard(title_keyboard_keys) == keyboard_sample::inactive) {
                 if (title_keyboard_keys[0x31] & 0x80) stage = 1;
                 else if (title_keyboard_keys[0x32] & 0x80) stage = 2;
                 else if (title_keyboard_keys[0x33] & 0x80) stage = 3;
@@ -1576,7 +1580,7 @@ std::int32_t TitleInf::update_practice_select() {
             break;
         }
         break;
-    case 3:
+    case title_menu_state::confirmed:
         if (!particle_effect_info_for_session(0)->ready_value()) {
             mode_timer--;
             return 1;
@@ -1589,18 +1593,18 @@ std::int32_t TitleInf::update_practice_select() {
         }
         if (mode_timer.at_least(40)) {
             menu_cursor.save();
-            set_mode(2);
+            set_mode(title_mode::leaving_title);
             session.set_stage(menu_cursor.current_value() + 1);
-            achievement_stage_mode = -1;
-            process_graphics.set_next_scene(7);
+            achievement_stage_mode = achievement_challenge::none;
+            process_graphics.set_next_scene(scene::game);
             title_return_menu = 4;
             title_last_selection = menu_cursor.current_value();
         }
         break;
-    case 4:
+    case title_menu_state::leaving:
         if (mode_timer.at_least(6)) {
             interrupt_and_clear_handle(0x2B);
-            set_mode(7);
+            set_mode(title_mode::stone_select);
             menu_cursor.restore();
         }
     }
@@ -1609,7 +1613,7 @@ std::int32_t TitleInf::update_practice_select() {
 
 std::int32_t TitleInf::update_spell_practice() {
     switch (substate) {
-    case 0:
+    case title_menu_state::opening:
         menu_cursor.set_count(5);
         menu_cursor = 0;
         if (title_spell_selection >= 0) {
@@ -1618,24 +1622,24 @@ std::int32_t TitleInf::update_spell_practice() {
         }
         title_return_menu = 1;
         select_entry(menu_cursor.current_value());
-        set_substate(1);
-    case 1:
+        set_substate(title_menu_state::fading_in);
+    case title_menu_state::fading_in:
         if (mode_timer.greater_than(10))
-            set_substate(2);
+            set_substate(title_menu_state::selecting);
         break;
-    case 2:
+    case title_menu_state::selecting:
         menu_cursor.snapshot();
         if (TITLE_INPUT(repeated_or_pressed, 0x10))
             menu_cursor.prev();
         if (TITLE_INPUT(repeated_or_pressed, 0x20))
             menu_cursor.next();
         if (menu_cursor.changed()) {
-            process_sound.request_effect(10, 0);
+            process_sound.request_effect(sound_effect::menu_cursor_move, 0);
             select_entry(menu_cursor.current_value());
         }
         if (TITLE_INPUT(pressed_bits, 0x106)) {
-            set_substate(4);
-            process_sound.request_effect(9, 0);
+            set_substate(title_menu_state::leaving);
+            process_sound.request_effect(sound_effect::menu_cancel, 0);
             break;
         }
         if (TITLE_INPUT(pressed_bits, 0x80001)) {
@@ -1643,18 +1647,18 @@ std::int32_t TitleInf::update_spell_practice() {
                         ->spells[entry_spells[menu_cursor.current_value()]].attempts[0] == 0 &&
                 progress_save_manager->primary_profile()
                         ->spells[entry_spells[menu_cursor.current_value()]].attempts[1] == 0) {
-                process_sound.request_effect(16, 0);
+                process_sound.request_effect(sound_effect::menu_invalid, 0);
                 break;
             }
             entry_handles[menu_cursor.current_value()].interrupt(6);
-            set_substate(3);
-            process_sound.request_effect(7, 0);
+            set_substate(title_menu_state::confirmed);
+            process_sound.request_effect(sound_effect::menu_confirm, 0);
             process_graphics.fade_music(0.05f);
-            process_sound.request_effect(50, 0);
+            process_sound.request_effect(sound_effect::game_start, 0);
             break;
         }
         break;
-    case 3:
+    case title_menu_state::confirmed:
         if (!particle_effect_info_for_session(0)->ready_value()) {
             mode_timer--;
             return 1;
@@ -1667,21 +1671,21 @@ std::int32_t TitleInf::update_spell_practice() {
         }
         if (mode_timer.at_least(40)) {
             menu_cursor.save();
-            set_mode(2);
+            set_mode(title_mode::leaving_title);
             session.set_stage(confirmed_selection + 1);
             session.set_practice_spell(entry_spells[menu_cursor.current_value()]);
             session.set_mode(progress_spell_defaults[entry_spells[menu_cursor.current_value()]]);
-            process_graphics.set_next_scene(7);
+            process_graphics.set_next_scene(scene::game);
             title_return_menu = 5;
             title_resume_selection = confirmed_selection;
             title_spell_row = selected_row;
             title_spell_selection = menu_cursor.current_value();
         }
         break;
-    case 4:
+    case title_menu_state::leaving:
         if (mode_timer.at_least(6)) {
             interrupt_and_clear_handle(0x56);
-            set_mode(19);
+            set_mode(title_mode::spell_select);
             menu_cursor.clear_exclusions();
             menu_cursor.restore();
             return 1;
@@ -1696,10 +1700,10 @@ std::int32_t TitleInf::update_spell_practice() {
 }
 
 std::int32_t TitleInf::update_stone_select() {
-    std::int32_t slot = session.mode() == 4 ? 0xE : 0xC;
+    std::int32_t slot = session.mode() == difficulty::extra ? 0xE : 0xC;
     std::int32_t stone_slot = 13;
     switch (substate) {
-    case 0:
+    case title_menu_state::opening:
         menu_cursor.set_count(3);
         spawn_handle(stone_slot);
         for (auto stone : ProgressProfiles::all) {
@@ -1713,24 +1717,24 @@ std::int32_t TitleInf::update_stone_select() {
             goto confirm;
         }
         stone_menu_info()->transition(0);
-        substate = 1;
-    case 1:
+        substate = title_menu_state::fading_in;
+    case title_menu_state::fading_in:
         if (mode_timer.greater_than(30)) {
             spawn_handle(0x24);
-            set_substate(2);
+            set_substate(title_menu_state::selecting);
         }
         break;
-    case 2:
+    case title_menu_state::selecting:
         if (stone_menu_info()->page() != last_stone_page) {
             last_stone_page = stone_menu_info()->page();
             switch (stone_menu_info()->page()) {
-            case 2:
+            case stone_menu_page::main_stone_choice:
                 send_event(stone_slot, static_cast<std::int16_t>(last_stone + 0x25));
                 break;
-            case 1:
+            case stone_menu_page::main_stone_category:
                 send_event(stone_slot, static_cast<std::int16_t>(last_stone + 7));
                 break;
-            case 0:
+            case stone_menu_page::other_category:
                 send_event_3(stone_slot);
             }
         }
@@ -1740,22 +1744,22 @@ std::int32_t TitleInf::update_stone_select() {
                 send_event(stone_slot, static_cast<std::int16_t>(last_stone + 0x11));
             last_stone = player_record(0)->main_stone_value();
             switch (stone_menu_info()->page()) {
-            case 2:
+            case stone_menu_page::main_stone_choice:
                 send_event(stone_slot, static_cast<std::int16_t>(last_stone + 0x25));
                 break;
-            case 1:
+            case stone_menu_page::main_stone_category:
                 send_event(stone_slot, static_cast<std::int16_t>(last_stone + 7));
             }
             find_child(slot, player_record(0)->character_value() + 6).interrupt_plus_7(last_stone / 2 + 30);
         }
         if (stone_menu_info()->visible_is_3()) {
-            set_substate(3);
+            set_substate(title_menu_state::confirmed);
             break;
         }
         if (!stone_menu_info()->visible_nonzero())
-            set_substate(4);
+            set_substate(title_menu_state::leaving);
         break;
-    case 3:
+    case title_menu_state::confirmed:
         if (!particle_effect_info_for_session(0)->ready_value()) {
             mode_timer--;
             return 1;
@@ -1774,9 +1778,9 @@ std::int32_t TitleInf::update_stone_select() {
                 menu_cursor.save();
                 interrupt_and_clear_handle(0x24);
                 if (!session.is_spell_practice())
-                    set_mode(8);
+                    set_mode(title_mode::practice_stage_select);
                 else
-                    set_mode(18);
+                    set_mode(title_mode::spell_stage_select);
             }
         }
         if (mode_timer.at_least(40)) {
@@ -1784,16 +1788,16 @@ std::int32_t TitleInf::update_stone_select() {
             title_profile_selection = session.primary_character_index();
             menu_cursor.save();
             session.set_practice_spell(-1);
-            set_mode(2);
+            set_mode(title_mode::leaving_title);
             if (session.mode() < 4)
                 session.set_stage(1);
             else
-                session.set_stage(7);
-            achievement_stage_mode = -1;
-            process_graphics.set_next_scene(7);
+                session.set_stage(stage_number::extra);
+            achievement_stage_mode = achievement_challenge::none;
+            process_graphics.set_next_scene(scene::game);
         }
         break;
-    case 4:
+    case title_menu_state::leaving:
         if (mode_timer.at_least(6)) {
             for (auto stone : ProgressProfiles::all)
                 find_child(stone_slot, stone + 0x16).disable_drawing_recursively();
@@ -1802,7 +1806,7 @@ std::int32_t TitleInf::update_stone_select() {
             find_child(slot, player_record(0)->character_value() + 6)
                 .interrupt_plus_7(session.primary_character_index() / 2 + 30);
             interrupt_and_clear_handle(0x24);
-            set_mode(6);
+            set_mode(title_mode::character_select);
             menu_cursor.restore();
             progress_save_manager->commit();
         }
@@ -1813,14 +1817,14 @@ std::int32_t TitleInf::update_stone_select() {
 std::int32_t TitleInf::update_options() {
     FVector position(140.0f, 80.0f, 0.0f);
     switch (substate) {
-    case 0:
+    case title_task_state::opening:
         create_option_task(&position);
-        substate = 1;
+        substate = title_task_state::running;
         mode_timer = 0;
         break;
-    case 1:
+    case title_task_state::running:
         if (current_option == nullptr) {
-            set_mode(1);
+            set_mode(title_mode::main_menu);
             send_event_2(0);
         }
     }
@@ -1829,21 +1833,21 @@ std::int32_t TitleInf::update_options() {
 
 std::int32_t TitleInf::update_help() {
     switch (substate) {
-    case 0:
+    case title_task_state::opening:
         if (submenu_animation == 0)
             submenu_animation = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
         spawn_handle(0x2D);
         create_help_task();
-        substate = 1;
+        substate = title_task_state::running;
         mode_timer = 0;
         current_help->set_image_x(192.0f);
         break;
-    case 1:
+    case title_task_state::running:
         if (current_help->finished()) {
             cancel_animation_handle(submenu_animation);
             submenu_animation = 0;
             interrupt_and_clear_handle(0x2D);
-            set_mode(1);
+            set_mode(title_mode::main_menu);
             release_scene_task(current_help);
         }
     }
@@ -1852,7 +1856,7 @@ std::int32_t TitleInf::update_help() {
 
 std::int32_t TitleInf::update_main_menu() {
     switch (substate) {
-    case 0:
+    case title_menu_state::opening:
         cancel_animation_handle(submenu_animation);
         submenu_animation = 0;
         menu_cursor.set_count(10);
@@ -1861,12 +1865,12 @@ std::int32_t TitleInf::update_main_menu() {
             menu_cursor.exclude(1u);
         if (session.is_spell_practice()) {
             menu_cursor = 3;
-            session.set_practice_mode(0);
+            session.set_practice_mode(practice_kind::none);
         } else if (session.is_practice()) {
             menu_cursor = 2;
-            session.set_practice_mode(0);
+            session.set_practice_mode(practice_kind::none);
         }
-        set_substate(1);
+        set_substate(title_menu_state::fading_in);
         if (title_flags.initial_menu) {
             spawn_handle(0);
             spawn_handle(0x1F);
@@ -1884,13 +1888,13 @@ std::int32_t TitleInf::update_main_menu() {
                 send_event_2(0);
             mode_timer = 120;
         }
-    case 1:
+    case title_menu_state::fading_in:
         if (mode_timer.equals(120) && !demo_animation.is_valid())
             demo_animation = animation_file_v->spawn(nullptr, 0, -1, nullptr);
         if (mode_timer.greater_than(130))
-            set_substate(2);
+            set_substate(title_menu_state::selecting);
         break;
-    case 2:
+    case title_menu_state::selecting:
         if (current_notice == nullptr) {
             if (progress_save_manager->has_saved_metadata()) {
                 const std::uint32_t event = progress_save_manager->pop_metadata();
@@ -1909,130 +1913,130 @@ std::int32_t TitleInf::update_main_menu() {
         if (TITLE_INPUT(repeated_or_pressed, 0x20))
             menu_cursor.next();
         if (menu_cursor.changed()) {
-            process_sound.request_effect(10, 0);
+            process_sound.request_effect(sound_effect::menu_cursor_move, 0);
             shake_timer = 8;
         }
         if (TITLE_INPUT(pressed_bits, 0x106)) {
             if (menu_cursor.current_value() == 9) {
                 goto quit;
             } else {
-                process_sound.request_effect(9, 0);
+                process_sound.request_effect(sound_effect::menu_cancel, 0);
                 menu_cursor = 9;
             }
         }
         if (TITLE_INPUT(pressed_bits, 0x80001)) {
             flash_timer = 30;
             switch (menu_cursor.current_value()) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-                process_sound.request_effect(7, 0);
+            case title_menu_entry::game_start:
+            case title_menu_entry::extra_start:
+            case title_menu_entry::practice_start:
+            case title_menu_entry::spell_practice:
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
                 interrupt_and_clear_handle(0x1F);
                 cancel_animation_handle(demo_animation);
-                set_substate(4);
+                set_substate(title_menu_state::leaving);
                 break;
-            case 4:
-                process_sound.request_effect(7, 0);
+            case title_menu_entry::replay:
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
                 interrupt_and_clear_handle(0x1F);
                 cancel_animation_handle(demo_animation);
-                set_substate(4);
+                set_substate(title_menu_state::leaving);
                 break;
-            case 5:
-                process_sound.request_effect(7, 0);
+            case title_menu_entry::player_records:
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
                 interrupt_and_clear_handle(0x1F);
                 cancel_animation_handle(demo_animation);
-                set_substate(4);
+                set_substate(title_menu_state::leaving);
                 break;
-            case 6:
-                process_sound.request_effect(7, 0);
+            case title_menu_entry::music_room:
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
                 interrupt_and_clear_handle(0x1F);
                 cancel_animation_handle(demo_animation);
-                set_substate(4);
+                set_substate(title_menu_state::leaving);
                 break;
-            case 8:
-                process_sound.request_effect(7, 0);
+            case title_menu_entry::manual:
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
                 interrupt_and_clear_handle(0x1F);
                 cancel_animation_handle(demo_animation);
-                set_substate(4);
+                set_substate(title_menu_state::leaving);
                 break;
-            case 7:
-                process_sound.request_effect(7, 0);
+            case title_menu_entry::options:
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
                 interrupt_and_clear_handle(0x1F);
                 cancel_animation_handle(demo_animation);
-                set_substate(4);
+                set_substate(title_menu_state::leaving);
                 break;
-            case 9:
+            case title_menu_entry::quit:
             quit:
-                process_sound.request_effect(9, 0);
-                set_substate(4);
+                process_sound.request_effect(sound_effect::menu_cancel, 0);
+                set_substate(title_menu_state::leaving);
                 break;
             }
         }
         break;
-    case 4:
+    case title_menu_state::leaving:
         if (mode_timer.at_least(20)) {
             switch (menu_cursor.current_value()) {
-            case 0:
-                session.set_practice_mode(0);
+            case title_menu_entry::game_start:
+                session.set_practice_mode(practice_kind::none);
                 send_event_3(0);
-                set_mode(5);
+                set_mode(title_mode::difficulty_select);
                 menu_cursor.save();
                 menu_cursor = title_saved_difficulty;
                 session.set_mode(title_saved_difficulty);
                 break;
-            case 1:
-                session.set_practice_mode(0);
+            case title_menu_entry::extra_start:
+                session.set_practice_mode(practice_kind::none);
                 send_event_3(0);
-                set_mode(5);
+                set_mode(title_mode::difficulty_select);
                 menu_cursor.save();
-                session.set_mode(4);
+                session.set_mode(difficulty::extra);
                 menu_cursor = 0;
                 break;
-            case 2:
-                session.set_practice_mode(1);
+            case title_menu_entry::practice_start:
+                session.set_practice_mode(practice_kind::stage);
                 send_event_3(0);
                 menu_cursor.save();
                 menu_cursor = title_saved_difficulty;
                 session.set_mode(title_saved_difficulty);
-                set_mode(5);
+                set_mode(title_mode::difficulty_select);
                 break;
-            case 3:
-                session.set_practice_mode(2);
+            case title_menu_entry::spell_practice:
+                session.set_practice_mode(practice_kind::spell);
                 send_event_3(0);
-                set_mode(6);
+                set_mode(title_mode::character_select);
                 menu_cursor.save();
                 menu_cursor = title_next_selection;
                 session.set_primary_character(title_next_selection);
                 break;
-            case 4:
+            case title_menu_entry::replay:
                 send_event_3(0);
-                set_mode(12);
+                set_mode(title_mode::replay_list);
                 menu_cursor.save();
                 break;
-            case 5:
+            case title_menu_entry::player_records:
                 send_event_3(0);
-                set_mode(10);
+                set_mode(title_mode::records_menu);
                 menu_cursor.save();
                 menu_cursor = 0;
                 break;
-            case 6:
+            case title_menu_entry::music_room:
                 send_event_3(0);
-                set_mode(14);
+                set_mode(title_mode::music_room);
                 menu_cursor.save();
                 break;
-            case 7:
+            case title_menu_entry::options:
                 send_event_3(0);
-                set_mode(3);
+                set_mode(title_mode::options);
                 menu_cursor.save();
                 break;
-            case 8:
+            case title_menu_entry::manual:
                 send_event_3(0);
-                set_mode(17);
+                set_mode(title_mode::manual);
                 menu_cursor.save();
                 break;
-            case 9:
-                set_mode(2);
+            case title_menu_entry::quit:
+                set_mode(title_mode::leaving_title);
             }
         }
     }
@@ -2048,7 +2052,7 @@ std::int32_t TitleInf::update_frame() {
         }
         return 1;
     }
-    if (mode == 1) {
+    if (mode == title_mode::main_menu) {
         session.increment_title_idle_frames();
         if (TITLE_INPUT(current_bits, 0xFFFF))
             session.set_title_idle_frames(0);
@@ -2063,7 +2067,7 @@ std::int32_t TitleInf::update_frame() {
                 if (demo->stage(stage) != nullptr) break;
             }
             session.set_stage(stage);
-            process_graphics.set_next_scene(13);
+            process_graphics.set_next_scene(scene::replay);
             ReplayInfo* const info = demo->info();
             session.set_primary_character(info->character);
             player_record(0)->set_main_stone(info->shot[0]);
@@ -2090,9 +2094,9 @@ std::int32_t TitleInf::update_frame() {
         }
     }
     switch (mode) {
-    case 0: {
+    case title_mode::initializing: {
         screen_effect_cancel_frames = 0;
-        achievement_stage_mode = -1;
+        achievement_stage_mode = achievement_challenge::none;
         {
             std::random_device device;
             script_random.seed(device());
@@ -2111,7 +2115,7 @@ std::int32_t TitleInf::update_frame() {
             menu_cursor.set_count(10);
             menu_cursor = 0;
             menu_cursor.save();
-            set_mode(15);
+            set_mode(title_mode::score_entry);
             title_return_menu = 1;
             draw_node->enable();
             goto score_entry;
@@ -2129,24 +2133,24 @@ std::int32_t TitleInf::update_frame() {
         else
             title_flags.initial_menu = 0;
         if (title_return_menu == 0) {
-            set_mode(1);
+            set_mode(title_mode::main_menu);
             title_return_menu = 1;
         } else if (title_return_menu == 1) {
-            if (session.mode() == 4)
+            if (session.mode() == difficulty::extra)
                 menu_cursor = 1;
-            set_mode(1);
+            set_mode(title_mode::main_menu);
             goto main_menu;
         } else if (title_return_menu == 2) {
-            session.set_practice_mode(0);
+            session.set_practice_mode(practice_kind::none);
             menu_cursor.set_count(10);
             menu_cursor = 4;
             menu_cursor.save();
-            set_mode(12);
+            set_mode(title_mode::replay_list);
             title_return_menu = 1;
             draw_node->enable();
             goto replay_list;
         } else if (title_return_menu == 6) {
-            session.set_practice_mode(0);
+            session.set_practice_mode(practice_kind::none);
             menu_cursor.set_count(10);
             menu_cursor = 5;
             menu_cursor.save();
@@ -2160,7 +2164,7 @@ std::int32_t TitleInf::update_frame() {
             screen_effect_default(9, 30, 0, 0, 0);
             spawn_handle(0);
             send_event_3(0);
-            set_mode(23);
+            set_mode(title_mode::achievements);
             title_return_menu = 1;
             draw_node->enable();
             goto achievements;
@@ -2168,87 +2172,87 @@ std::int32_t TitleInf::update_frame() {
             screen_effect_default(9, 30, 0, 0, 0);
             spawn_handle(0);
             send_event_3(0);
-            set_mode(6);
+            set_mode(title_mode::character_select);
             draw_node->enable();
             goto character_menu;
         } else if (title_return_menu == 4) {
             screen_effect_default(9, 30, 0, 0, 0);
             spawn_handle(0);
             send_event_3(0);
-            set_mode(5);
+            set_mode(title_mode::difficulty_select);
             draw_node->enable();
             goto difficulty_menu;
         }
     }
-    case 1:
+    case title_mode::main_menu:
     main_menu:
         draw_node->enable();
         update_main_menu();
         break;
-    case 3:
+    case title_mode::options:
         update_options();
         break;
-    case 2:
-        process_graphics.request_scene(3);
+    case title_mode::leaving_title:
+        process_graphics.request_scene(scene::quit);
         process_graphics.stop_background_music();
         break;
-    case 9:
+    case title_mode::stop_music:
         process_graphics.stop_background_music();
         break;
-    case 5:
+    case title_mode::difficulty_select:
     difficulty_menu:
         update_difficulty_menu();
         break;
-    case 6:
+    case title_mode::character_select:
     character_menu:
         update_character_menu();
         break;
-    case 7:
+    case title_mode::stone_select:
         update_stone_select();
         break;
-    case 8:
+    case title_mode::practice_stage_select:
         update_practice_select();
         break;
-    case 14:
+    case title_mode::music_room:
         update_music_room();
         break;
-    case 18:
+    case title_mode::spell_stage_select:
         update_resume_menu();
         break;
-    case 19:
+    case title_mode::spell_select:
         update_spell_select();
         break;
-    case 20:
+    case title_mode::spell_variant_select:
         update_spell_practice();
         break;
-    case 12:
+    case title_mode::replay_list:
     replay_list:
         update_replay_list();
         break;
-    case 13:
+    case title_mode::stop_music_alternate:
         process_graphics.stop_background_music();
         break;
-    case 10:
+    case title_mode::records_menu:
         update_three_option_menu();
         break;
-    case 11:
+    case title_mode::player_data:
         update_player_data();
         break;
-    case 17:
+    case title_mode::manual:
         update_help();
         break;
-    case 15:
+    case title_mode::score_entry:
     score_entry:
         update_score_entry();
         break;
-    case 16:
+    case title_mode::replay_save:
         update_replay_save();
         break;
-    case 23:
+    case title_mode::achievements:
     achievements:
         update_achievements();
         break;
-    case 24:
+    case title_mode::placeholder:
         update_unused();
     }
     mode_timer++;
@@ -2262,32 +2266,32 @@ std::int32_t TitleInf::update_frame() {
 std::int32_t TitleInf::draw_frame() {
     if (current_ending != nullptr) return 1;
     switch (mode) {
-    case 1:
+    case title_mode::main_menu:
         draw_main_menu();
         break;
-    case 12:
+    case title_mode::replay_list:
         draw_replay_list();
         break;
-    case 11:
+    case title_mode::player_data:
         draw_player_data();
         break;
-    case 15:
+    case title_mode::score_entry:
         draw_score_entry();
         break;
-    case 16:
+    case title_mode::replay_save:
         draw_replay_save();
         break;
-    case 8:
+    case title_mode::practice_stage_select:
         draw_practice_select();
         break;
-    case 14:
+    case title_mode::music_room:
         draw_music_room();
         break;
-    case 19:
-    case 20:
+    case title_mode::spell_select:
+    case title_mode::spell_variant_select:
         draw_spell_practice();
         break;
-    case 23:
+    case title_mode::achievements:
         draw_achievements();
         break;
     }

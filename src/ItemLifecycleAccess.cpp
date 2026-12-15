@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "ItemResourceOwners.hpp"
 #include "Context.hpp"
 #include "PlayerRecord.hpp"
@@ -45,11 +46,11 @@ std::uint32_t EffectInf::publish_handle(std::uint32_t handle) {
 namespace th20 {
 std::int32_t PlayerRecord::starting_configuration(std::int32_t index) {
     switch(index) {
-    case 0:
+    case stone_role::main:
     default:return main_stone_value();
-    case 1:return unfocused_stone_value();
-    case 2:return focused_stone_value();
-    case 3:return passive_stone_value();
+    case stone_role::unfocused:return unfocused_stone_value();
+    case stone_role::focused:return focused_stone_value();
+    case stone_role::passive:return passive_stone_value();
     }
 }
 std::int32_t PlayerRecord::main_stone_value() {return main_stone;}

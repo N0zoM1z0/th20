@@ -134,10 +134,39 @@ the acceptance evidence; a name is supported by its evidence record.
 - `rename_files.py` renames sources and their references;
   `sync_anon_hashes.py` updates anonymous-namespace hashes in the ledgers.
 - `check_comment_only.py [REV]` confirms an edit changed only comments.
+- `apply_protocols.py` writes the protocol headers (`src/*Protocol.hpp`)
+  from the domain tables (`docs/semantic-name-proposals/protocol-*.tsv`),
+  rewrites the numeric case labels of the switches in `dispatchers*.tsv` and
+  the values written to or compared with a switched variable in the same
+  function, and gives each source the headers of the domains it names.
+  `--check` fails when a header or include is stale, a planned switch or its
+  variable still uses a number, or another switch with numeric labels is
+  neither planned nor listed in `keep-*.tsv`.
+- `check_unread_names.py` fails when an `unread_*`/`unused_*` name is read.
 - `member_offsets.py HEADER CLASS` prints compiler member offsets;
   `include_closure.py` and `replay_sources.py` replay a header's closure.
 
 `scripts/rename-symbols.py` renames or moves single symbols in the ledgers.
+`scripts/final-check.py` runs the debt report with `--fail`, the protocol
+check and the unread-name check, so a regression stops a checkpoint.
+
+## Protocol domains
+
+A numeric value that a script, file or service interprets is a protocol
+domain: ECL, ANM, STD and MSG opcodes and variables, draw, blend and easing
+modes, scene, sound-effect and display-mode ids, and the selectors and states
+that drive menus, items, lasers and stones. Each domain is a table row set
+(`domain  value  name  evidence`) named from the handler, and an unscoped
+enum in its own namespace in the subsystem's protocol header
+(`EclProtocol.hpp`, `AnimationProtocol.hpp`, `MenuProtocol.hpp`, ...).
+Dispatchers switch on the raw value with named labels
+(`case ecl_opcode::wait_frames:`); a label converts to the switch
+condition's type, so the generated code is the same. Keep the headers per
+subsystem: one header holding every domain made the dispatcher translation
+units large enough that MSVC ordered the string literals of
+`StageClear.cpp` differently, which moved a literal the original packs.
+A switch whose values are plain indices or a random pick stays numeric and
+is listed in a `keep-*.tsv` file with the reason.
 
 ## Batch record
 

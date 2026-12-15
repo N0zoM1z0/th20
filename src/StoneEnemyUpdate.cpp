@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "WeaponStoneInfo.hpp"
 #include "StoneEnemyRecord.hpp"
 #include "Session.hpp"
@@ -51,21 +52,21 @@ void StoneEnemyCtrlInf::update() {
         if (player_record(0)->clamped_stone_gauge() >= player_record(0)->clamped_stone_gauge_threshold() &&
             current_front->has_dialogue() == 0 && !current_stage_clear) {
             EnemySpawn spawn;
-            std::int32_t color = 0, charge = -1, level = 0;
+            std::int32_t color = stone_color::red, charge = -1, level = 0;
             if (player_record(0)->forced_stone_class() >= 0) {
                 color = player_record(0)->forced_stone_class();
                 switch (color) {
-                case 0:
+                case stone_color::red:
                 default:
                     level = player_record(0)->stone_level_red();
                     break;
-                case 1:
+                case stone_color::blue:
                     level = player_record(0)->stone_level_blue();
                     break;
-                case 2:
+                case stone_color::yellow:
                     level = player_record(0)->stone_level_yellow();
                     break;
-                case 3:
+                case stone_color::green:
                     level = player_record(0)->stone_level_green();
                 }
                 player_record(0)->set_forced_stone_class(-1);
@@ -73,22 +74,22 @@ void StoneEnemyCtrlInf::update() {
                 if (player_record(0)->clamped_red_stone_charge() > charge) {
                     charge = player_record(0)->clamped_red_stone_charge();
                     level = player_record(0)->stone_level_red();
-                    color = 0;
+                    color = stone_color::red;
                 }
                 if (player_record(0)->clamped_blue_stone_charge() > charge) {
                     charge = player_record(0)->clamped_blue_stone_charge();
                     level = player_record(0)->stone_level_blue();
-                    color = 1;
+                    color = stone_color::blue;
                 }
                 if (player_record(0)->clamped_yellow_stone_charge() > charge) {
                     charge = player_record(0)->clamped_yellow_stone_charge();
                     level = player_record(0)->stone_level_yellow();
-                    color = 2;
+                    color = stone_color::yellow;
                 }
                 if (player_record(0)->clamped_green_stone_charge() > charge) {
                     charge = player_record(0)->clamped_green_stone_charge();
                     level = player_record(0)->stone_level_green();
-                    color = 3;
+                    color = stone_color::green;
                 }
             }
             spawn.position = FVector{script_random.signed_unit() * 144.0f, 120.0f, 0.0f};
@@ -96,10 +97,10 @@ void StoneEnemyCtrlInf::update() {
             stone_active = 1;
             enemy_controller(0)->create(stone_script[color], spawn, nullptr);
             switch (color) {
-            case 0: player_record(0)->set_red_stone_charge(0); break;
-            case 1: player_record(0)->set_blue_stone_charge(0); break;
-            case 2: player_record(0)->set_yellow_stone_charge(0); break;
-            case 3: player_record(0)->set_green_stone_charge(0);
+            case stone_color::red: player_record(0)->set_red_stone_charge(0); break;
+            case stone_color::blue: player_record(0)->set_blue_stone_charge(0); break;
+            case stone_color::yellow: player_record(0)->set_yellow_stone_charge(0); break;
+            case stone_color::green: player_record(0)->set_green_stone_charge(0);
             }
             player_record(0)->spend_stone_charge(player_record(0)->clamped_stone_gauge_threshold() / 3);
             appearance_timer = 0;

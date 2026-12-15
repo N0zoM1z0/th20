@@ -1,3 +1,5 @@
+#include "AnimationProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "HudGauge.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
@@ -50,7 +52,7 @@ void FrontInf::enable() {
                 nullptr, i + 2, -1, &timer_digits[i]);
             (timer_digits[i])->disable_drawing_recursively();
             AnimationFlagByte0B& placement = (timer_digits[i])->base.flags.placement_bits;
-            placement.viewport_placement_mode = 0;
+            placement.viewport_placement_mode = anm_viewport_placement::window;
         }
     }
     update_life_icons(player_record(0)->clamped_lives(),
@@ -59,14 +61,14 @@ void FrontInf::enable() {
     update_bomb_icons(player_record(0)->clamped_bombs(),
                                player_record(0)->clamped_bomb_pieces(),
                                player_record(0)->clamped_max_bombs());
-    if (process_graphics.next_scene_value() != 8 && session.demo_playing_value() == 0 &&
+    if (process_graphics.next_scene_value() != scene::never_requested_scene && session.demo_playing_value() == 0 &&
         !session.is_spell_practice())
         message_file->spawn(nullptr, 1, -1, nullptr);
     if (session.demo_playing_value() != 0)
         front_file->spawn("front", 110, -1, nullptr);
     if (enemy_marker_handle == 0)
         enemy_marker_handle = front_file->spawn("front", 100, -1, nullptr);
-    if ((session.clamped_stage() == 1 && current_game_controller->restart() == 0 &&
+    if ((session.clamped_stage() == 1 && current_game_controller->replay_mode_value() == replay_mode::recording &&
          session.clamped_continue_count() == 0) || ((front_flags.bits >> 13) & 1) != 0) {
         SprtID marker = front_file->spawn("front", 57, -1, nullptr);
         FVector position;

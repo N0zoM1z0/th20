@@ -576,7 +576,7 @@ th20::PlayerShotController::PlayerShotController
 th20::GameInf::GameController
 th20::GameInf::update_suppressed
 th20::GameInf::animation_frozen
-th20::GameInf::restart
+th20::GameInf::replay_mode_value
 th20::GameInf::clear_stage_clearing
 th20::Bullet::Bullet
 th20::Bullet::~Bullet
@@ -1449,7 +1449,7 @@ th20::BackGroundInf::activate
 th20::ProgressSpell::increment_capture
 th20::ScoreInf::fallback_profile
 "std::array<ProgressSpell,123>::operator[]"
-th20::ReplayInf::is_paused
+th20::ReplayInf::is_playing_back
 th20::CardInf::requires_extra_sound
 th20::SprtInf::activate_display
 th20::SprtInf::finish_stage

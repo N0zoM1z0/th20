@@ -1,5 +1,6 @@
 // Scheduled frame runner (0x00419C20): frame interval, function-chain
 // update/draw and the D3D9 scene.
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "WindowState.hpp"
 #include "Graphics.hpp"
@@ -31,7 +32,7 @@ std::int32_t WindowState::run_frame_scheduled() {
     if (static_cast<int>(process_graphics.configuration.frame_skip)+1 <= draw_counter) {
         process_graphics.get_device()->BeginScene();
         current_animation_pool->reset_staging_buffers();
-        process_graphics.fog_enable_state=0xff;
+        process_graphics.fog_enable_state=graphics_state_cache::unknown;
         graphics_disable_fog(&process_graphics);
         process_chain->draw();
         current_animation_pool->flush_draws();

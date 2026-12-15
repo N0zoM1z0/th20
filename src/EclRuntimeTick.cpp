@@ -1,3 +1,4 @@
+#include "EclProtocol.hpp"
 #include "EclRuntime.hpp"
 #include "MotionMath.hpp"
 #include "ScalarMath.hpp"
@@ -38,9 +39,9 @@ check_time:
         if(!(ins->rank & rank)) goto advance;
         {
             switch(ins->opcode) {
-            case 0: break;
-            case 1: goto ended;
-            case 10: {
+            case ecl_opcode::no_op: break;
+            case ecl_opcode::end_script: goto ended;
+            case ecl_opcode::return_from_subroutine: {
                 stack.leave_frame();
                 if(!stack.pointer_value()) goto ended;
                 {
@@ -57,116 +58,116 @@ check_time:
                 if(position.offset<0) goto ended;
                 break;
             }
-            case 15: manager->spawn(-1,0); goto advance;
-            case 21: manager->invalidate_async(); goto advance;
-            case 16:
+            case ecl_opcode::call_async: manager->spawn(-1,0); goto advance;
+            case ecl_opcode::kill_all_async: manager->invalidate_async(); goto advance;
+            case ecl_opcode::call_async_with_id:
                 manager->spawn(consuming_integer_value(1,ECL_INTEGER_ARGUMENT(ins,(ECL_INTEGER_ARGUMENT(ins,0)+4u)/4)),1);
                 goto advance;
-            case 17: {
+            case ecl_opcode::kill_async: {
                 auto* link=manager->find_runtime(integer_argument(0));
                 if(link) link->node_value()->position.offset=-1;
                 break;
             }
-            case 18: {
+            case ecl_opcode::pause_async: {
                 auto* link=manager->find_runtime(integer_argument(0));
                 if(link) link->node_value()->flags.bits |= 1;
                 break;
             }
-            case 19: {
+            case ecl_opcode::resume_async: {
                 auto* link=manager->find_runtime(integer_argument(0));
                 if(link) link->node_value()->flags.bits &= ~1u;
                 break;
             }
-            case 20: {
+            case ecl_opcode::set_async_signal: {
                 auto* link=manager->find_runtime(integer_argument(0));
                 if(link) link->node_value()->signal=integer_argument(1);
                 break;
             }
-            case 11:
+            case ecl_opcode::call_subroutine:
                 ins->stack_drop=0;
                 if(call_into(this,0,0)) goto ended;
                 ins=current();
                 goto check_time;
-            case 22: break;
-            case 14: {
+            case ecl_opcode::debug_no_op: break;
+            case ecl_opcode::jump_if_nonzero: {
                 std::int32_t value;
                 stack.pop(4,&value,'i');
                 if(value) goto jump;
                 break;
             }
-            case 13: {
+            case ecl_opcode::jump_if_zero: {
                 std::int32_t value;
                 stack.pop(4,&value,'i');
                 if(value) break;
             }
                 [[fallthrough]];
-            case 12:
+            case ecl_opcode::jump:
             jump:
                 time=static_cast<float>(ECL_INTEGER_ARGUMENT(ins,1));
                 position.offset+=ECL_INTEGER_ARGUMENT(ins,0);
                 ins=reinterpret_cast<EclInstruction*>(reinterpret_cast<std::uint8_t*>(ins)+ECL_INTEGER_ARGUMENT(ins,0));
                 goto check_time;
-            case 23: time-=integer_argument(0); break;
-            case 24: time-=float_argument(0); break;
-            case 40: stack.enter_frame(integer_argument(0)); break;
-            case 41: stack.leave_frame(); break;
-            case 42: {std::int32_t value=consuming_integer(0);stack.push(4,&value,'i');goto advance;}
-            case 44: {float value=consuming_float(0);stack.push(4,&value,'f');goto advance;}
-            case 43: stack.pop(4,integer_destination(0),'i');goto advance;
-            case 45: stack.pop(4,float_destination(0),'f');goto advance;
-            case 50:ECL_ARITHMETIC(std::int32_t,'i',+=);break;
-            case 52:ECL_ARITHMETIC(std::int32_t,'i',-=);break;
-            case 54:ECL_ARITHMETIC(std::int32_t,'i',*=);break;
-            case 56:ECL_ARITHMETIC(std::int32_t,'i',/=);break;
-            case 58:ECL_ARITHMETIC(std::int32_t,'i',%=);break;
-            case 51:ECL_ARITHMETIC(float,'f',+=);break;
-            case 53:ECL_ARITHMETIC(float,'f',-=);break;
-            case 55:ECL_ARITHMETIC(float,'f',*=);break;
-            case 57:ECL_ARITHMETIC(float,'f',/=);break;
-            case 59:ECL_COMPARISON(std::int32_t,'i',==);break;
-            case 61:ECL_COMPARISON(std::int32_t,'i',!=);break;
-            case 63:ECL_COMPARISON(std::int32_t,'i',<);break;
-            case 65:ECL_COMPARISON(std::int32_t,'i',<=);break;
-            case 67:ECL_COMPARISON(std::int32_t,'i',>);break;
-            case 69:ECL_COMPARISON(std::int32_t,'i',>=);break;
-            case 71:ECL_LOGICAL_NOT(std::int32_t,'i');break;
-            case 60:ECL_COMPARISON(float,'f',==);break;
-            case 62:ECL_COMPARISON(float,'f',!=);break;
-            case 64:ECL_COMPARISON(float,'f',<);break;
-            case 66:ECL_COMPARISON(float,'f',<=);break;
-            case 68:ECL_COMPARISON(float,'f',>);break;
-            case 70:ECL_COMPARISON(float,'f',>=);break;
-            case 72:ECL_LOGICAL_NOT(float,'f');break;
-            case 73:ECL_LOGICAL(||);break;
-            case 74:ECL_LOGICAL(&&);break;
-            case 75:ECL_LOGICAL(^);break;
-            case 76:ECL_LOGICAL(|);break;
-            case 77:ECL_LOGICAL(&);break;
-            case 83:ECL_UNARY(std::int32_t,'i',-);break;
-            case 84:ECL_UNARY(float,'f',-);break;
-            case 78:ECL_POST_DECREMENT();break;
-            case 79: {float value;stack.pop(4,&value,'f');float result=scalar_math::sine(value);stack.push(4,&result,'f');goto advance;}
-            case 88: {float value;stack.pop(4,&value,'f');float result=scalar_math::square_root(value);stack.push(4,&result,'f');goto advance;}
-            case 80: {float value;stack.pop(4,&value,'f');float result=scalar_math::cosine(value);stack.push(4,&result,'f');goto advance;}
-            case 81: {FVector result;const float direction=normalize_angle(float_argument(2));const float length=float_argument(3);polar(result,direction,length);*float_destination(0)=result.x;*float_destination(1)=result.y;break;}
-            case 85: {float x=float_argument(1),y=float_argument(2);*float_destination(0)=x*x+y*y;break;}
-            case 86: {float x=float_argument(1),y=float_argument(2);*float_destination(0)=scalar_math::square_root(x*x+y*y);break;}
-            case 82: *float_destination(0)=normalize_angle(float_argument(0));break;
-            case 87: {
+            case ecl_opcode::wait_frames: time-=integer_argument(0); break;
+            case ecl_opcode::wait_frames_float: time-=float_argument(0); break;
+            case ecl_opcode::enter_stack_frame: stack.enter_frame(integer_argument(0)); break;
+            case ecl_opcode::leave_stack_frame: stack.leave_frame(); break;
+            case ecl_opcode::push_int: {std::int32_t value=consuming_integer(0);stack.push(4,&value,'i');goto advance;}
+            case ecl_opcode::push_float: {float value=consuming_float(0);stack.push(4,&value,'f');goto advance;}
+            case ecl_opcode::pop_int_to_variable: stack.pop(4,integer_destination(0),'i');goto advance;
+            case ecl_opcode::pop_float_to_variable: stack.pop(4,float_destination(0),'f');goto advance;
+            case ecl_opcode::add_int:ECL_ARITHMETIC(std::int32_t,'i',+=);break;
+            case ecl_opcode::subtract_int:ECL_ARITHMETIC(std::int32_t,'i',-=);break;
+            case ecl_opcode::multiply_int:ECL_ARITHMETIC(std::int32_t,'i',*=);break;
+            case ecl_opcode::divide_int:ECL_ARITHMETIC(std::int32_t,'i',/=);break;
+            case ecl_opcode::modulo_int:ECL_ARITHMETIC(std::int32_t,'i',%=);break;
+            case ecl_opcode::add_float:ECL_ARITHMETIC(float,'f',+=);break;
+            case ecl_opcode::subtract_float:ECL_ARITHMETIC(float,'f',-=);break;
+            case ecl_opcode::multiply_float:ECL_ARITHMETIC(float,'f',*=);break;
+            case ecl_opcode::divide_float:ECL_ARITHMETIC(float,'f',/=);break;
+            case ecl_opcode::equal_int:ECL_COMPARISON(std::int32_t,'i',==);break;
+            case ecl_opcode::not_equal_int:ECL_COMPARISON(std::int32_t,'i',!=);break;
+            case ecl_opcode::less_int:ECL_COMPARISON(std::int32_t,'i',<);break;
+            case ecl_opcode::less_equal_int:ECL_COMPARISON(std::int32_t,'i',<=);break;
+            case ecl_opcode::greater_int:ECL_COMPARISON(std::int32_t,'i',>);break;
+            case ecl_opcode::greater_equal_int:ECL_COMPARISON(std::int32_t,'i',>=);break;
+            case ecl_opcode::logical_not_int:ECL_LOGICAL_NOT(std::int32_t,'i');break;
+            case ecl_opcode::equal_float:ECL_COMPARISON(float,'f',==);break;
+            case ecl_opcode::not_equal_float:ECL_COMPARISON(float,'f',!=);break;
+            case ecl_opcode::less_float:ECL_COMPARISON(float,'f',<);break;
+            case ecl_opcode::less_equal_float:ECL_COMPARISON(float,'f',<=);break;
+            case ecl_opcode::greater_float:ECL_COMPARISON(float,'f',>);break;
+            case ecl_opcode::greater_equal_float:ECL_COMPARISON(float,'f',>=);break;
+            case ecl_opcode::logical_not_float:ECL_LOGICAL_NOT(float,'f');break;
+            case ecl_opcode::logical_or:ECL_LOGICAL(||);break;
+            case ecl_opcode::logical_and:ECL_LOGICAL(&&);break;
+            case ecl_opcode::bitwise_xor:ECL_LOGICAL(^);break;
+            case ecl_opcode::bitwise_or:ECL_LOGICAL(|);break;
+            case ecl_opcode::bitwise_and:ECL_LOGICAL(&);break;
+            case ecl_opcode::negate_int:ECL_UNARY(std::int32_t,'i',-);break;
+            case ecl_opcode::negate_float:ECL_UNARY(float,'f',-);break;
+            case ecl_opcode::post_decrement_int:ECL_POST_DECREMENT();break;
+            case ecl_opcode::sine_of_stack: {float value;stack.pop(4,&value,'f');float result=scalar_math::sine(value);stack.push(4,&result,'f');goto advance;}
+            case ecl_opcode::square_root_of_stack: {float value;stack.pop(4,&value,'f');float result=scalar_math::square_root(value);stack.push(4,&result,'f');goto advance;}
+            case ecl_opcode::cosine_of_stack: {float value;stack.pop(4,&value,'f');float result=scalar_math::cosine(value);stack.push(4,&result,'f');goto advance;}
+            case ecl_opcode::polar_to_cartesian: {FVector result;const float direction=normalize_angle(float_argument(2));const float length=float_argument(3);polar(result,direction,length);*float_destination(0)=result.x;*float_destination(1)=result.y;break;}
+            case ecl_opcode::squared_length: {float x=float_argument(1),y=float_argument(2);*float_destination(0)=x*x+y*y;break;}
+            case ecl_opcode::vector_length: {float x=float_argument(1),y=float_argument(2);*float_destination(0)=scalar_math::square_root(x*x+y*y);break;}
+            case ecl_opcode::normalize_angle_variable: *float_destination(0)=normalize_angle(float_argument(0));break;
+            case ecl_opcode::angle_between_points: {
                 float x0=float_argument(1),y0=float_argument(2),x1=float_argument(3),y1=float_argument(4);
                 *float_destination(0)=scalar_math::arctangent(y1-y0,x1-x0);break;
             }
-            case 89: {
+            case ecl_opcode::angle_difference_between: {
                 float first=float_argument(1),second=float_argument(2);
                 *float_destination(0)=angle_difference(second,first);break;
             }
-            case 90: {
+            case ecl_opcode::rotate_vector: {
                 FVector input,result;input.x=float_argument(2);input.y=float_argument(3);
                 float rotation=float_argument(4);
                 rotate_xy(result,input,normalize_angle(rotation));
                 *float_destination(0)=result.x;*float_destination(1)=result.y;break;
             }
-            case 91: {
+            case ecl_opcode::interpolate_float: {
                 std::int32_t index=integer_argument(0);
                 if(interpolators.size()<index+1) interpolators.resize(index+1);
                 if(integer_argument(2)<=0) {
@@ -187,7 +188,7 @@ check_time:
                 }
                 break;
             }
-            case 92: {
+            case ecl_opcode::interpolate_float_with_tangents: {
                 std::int32_t index=integer_argument(0);
                 if(interpolators.size()<index+1) interpolators.resize(index+1);
                 interpolators[index].position=position;
@@ -202,13 +203,13 @@ check_time:
                 interpolators[index].reset_timer();
                 interpolators[index].frame_base=stack.frame_value();break;
             }
-            case 93: {
+            case ecl_opcode::random_polar_vector: {
                 FVector result;
                 float low=float_argument(2);
                 polar(result,script_random.radians(),(float_argument(3)-low)*script_random.signed_unit()+low);
                 *float_destination(0)=result.x;*float_destination(1)=result.y;break;
             }
-            case 94: {
+            case ecl_opcode::point_on_ellipse: {
                 FVector input,result;
                 float direction=float_argument(2),rotation=float_argument(4),length=float_argument(3);
                 float direction_relative=normalize_angle(direction-rotation);
@@ -216,16 +217,16 @@ check_time:
                 input.x=float_argument(5)*input.x;rotate_xy(result,input,rotation);result.z=0;
                 *float_destination(0)=result.x;*float_destination(1)=result.y;break;
             }
-            case 95: {Angle a(float_argument(1)),b(float_argument(2));*float_destination(0)=static_cast<float>(b)*2.0f-static_cast<float>(a);break;}
-            case 96: {Angle value(float_argument(1));*float_destination(0)=static_cast<float>(value)>-3.1415927410125732421875f/2.0f && static_cast<float>(value)>3.1415927410125732421875f/2.0f?1.0f:-1.0f;break;}
-            case 97: {Angle value(float_argument(1));*float_destination(0)=static_cast<float>(value)<0?-1.0f:1.0f;break;}
-            case 46: *integer_destination(0)=integer_argument(2+integer_argument(1)*2);break;
-            case 47: *float_destination(0)=float_argument(2+integer_argument(1)*2);break;
-            case 30:break;
-            case 31:break;
+            case ecl_opcode::reflect_angle: {Angle a(float_argument(1)),b(float_argument(2));*float_destination(0)=static_cast<float>(b)*2.0f-static_cast<float>(a);break;}
+            case ecl_opcode::angle_above_half_pi_sign: {Angle value(float_argument(1));*float_destination(0)=static_cast<float>(value)>-3.1415927410125732421875f/2.0f && static_cast<float>(value)>3.1415927410125732421875f/2.0f?1.0f:-1.0f;break;}
+            case ecl_opcode::angle_sign: {Angle value(float_argument(1));*float_destination(0)=static_cast<float>(value)<0?-1.0f:1.0f;break;}
+            case ecl_opcode::select_int_by_index: *integer_destination(0)=integer_argument(2+integer_argument(1)*2);break;
+            case ecl_opcode::select_float_by_index: *float_destination(0)=float_argument(2+integer_argument(1)*2);break;
+            case ecl_opcode::debug_no_op_second:break;
+            case ecl_opcode::debug_no_op_third:break;
             default: {
                 switch(manager->execute_opcode()) {
-                case 0:goto drop;case -1:goto interpolate;case 1:goto check_time;
+                case ecl_step_result::continue_script:goto drop;case ecl_step_result::yield_frame:goto interpolate;case ecl_step_result::redispatch:goto check_time;
                 }
                 break;
             }

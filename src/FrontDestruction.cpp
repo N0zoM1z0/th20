@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "HudGauge.hpp"
 #include "ItemResourceOwners.hpp"
 #include "FunctionChainController.hpp"
@@ -15,7 +16,7 @@ void StoneMenuInf::retire_immediately() {
     stone_gauge.retire();
     character_preview.retire();
     visible = 0;
-    state = 0;
+    state = stone_menu_state::closed;
 }
 
 namespace th20 {

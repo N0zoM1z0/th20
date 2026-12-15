@@ -1,3 +1,6 @@
+#include "EclProtocol.hpp"
+#include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "ItemResourceOwners.hpp"
 
 #include "Animation.hpp"
@@ -41,12 +44,12 @@ std::int32_t StoneMenuInf::update() {
     { age++; }
     // The category initializer and its age gate share the state-3 input path.
     switch (state) {
-    case 2:
+    case stone_menu_state::returning_to_categories:
         if (age.less_than(20)) {
             return 1;
         }
         {
-            state = 3;
+            state = stone_menu_state::choosing_category;
             age = 0;
             category_highlight.interrupt(category.current_value() + 7);
             cancel_animation_handle(category_banner);
@@ -57,16 +60,16 @@ std::int32_t StoneMenuInf::update() {
             description_anchor = file->spawn("stone", category.current_value() + 19, -1, nullptr);
         }
         goto category_input;
-    case 1:
+    case stone_menu_state::entering_categories:
         if (age.less_than(20)) {
             return 1;
         }
         {
-            state = 3;
+            state = stone_menu_state::choosing_category;
             age = 0;
         }
         [[fallthrough]];
-    case 3:
+    case stone_menu_state::choosing_category:
     category_input:
         { category.snapshot(); }
         if (STONE_INPUT_BITS(pressed_bits, 0, 0x10)) {
@@ -90,7 +93,7 @@ std::int32_t StoneMenuInf::update() {
             }
         }
         if (category.changed()) {
-            process_sound.request_effect(10, 0);
+            process_sound.request_effect(sound_effect::menu_cursor_move, 0);
             category_highlight.interrupt(category.current_value() + 7);
             cancel_animation_handle(category_banner);
             cancel_animation_handle(description_anchor);
@@ -104,12 +107,12 @@ std::int32_t StoneMenuInf::update() {
         }
         if (STONE_INPUT_BITS(pressed_bits, 0, 0x80001)) {
             if (category.current_value() == 0) {
-                process_sound.request_effect(7, 0);
-                state = 5;
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
+                state = stone_menu_state::confirmed;
                 age = 0;
                 category_highlight.interrupt(27);
             } else {
-                process_sound.request_effect(7, 0);
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
                 EffectParameters parameters;
                 category_selector.update_descendants_event(category.current_value() + 6);
                 selection_position = category_selector.render_position();
@@ -141,13 +144,13 @@ std::int32_t StoneMenuInf::update() {
                     category.minus(1), player_record(0)->character_value());
                 selection = saved_selection;
                 selection_cursor.interrupt(selection.current_value() + 7);
-                state = 4;
+                state = stone_menu_state::choosing_stone;
                 age = 0;
                 cancel_animation_handle(description_panel);
             }
         }
         break;
-    case 4:
+    case stone_menu_state::choosing_stone:
         selection.snapshot();
         if (STONE_INPUT_BITS(repeated_or_pressed, 0, 0x10)) {
             selection.prev();
@@ -156,9 +159,9 @@ std::int32_t StoneMenuInf::update() {
             selection.next();
         }
         if (selection.changed()) {
-            process_sound.request_effect(10, 0);
+            process_sound.request_effect(sound_effect::menu_cursor_move, 0);
             selection_cursor.interrupt(selection.current_value() + 7);
-            if (session.mode() == 4 && category.selected(1) &&
+            if (session.mode() == difficulty::extra && category.selected(1) &&
                 !progress_save_manager->configuration_available(
                     player_record(0)->character_value(), selection.current_value())) {
                 // Leave the preview unchanged for a locked choice.
@@ -175,20 +178,20 @@ std::int32_t StoneMenuInf::update() {
         if (STONE_INPUT_BITS(pressed_bits, 0, 0x80001)) {
             int available = progress_save_manager->continue_statistic(selection.current_value()) -
                             progress_save_manager->used_stone_count(selection.current_value());
-            if (session.mode() == 4 && category.selected(1) &&
+            if (session.mode() == difficulty::extra && category.selected(1) &&
                 !progress_save_manager->configuration_available(
                     player_record(0)->character_value(), selection.current_value())) {
-                process_sound.request_effect(16, 0);
+                process_sound.request_effect(sound_effect::menu_invalid, 0);
             } else if (available > 0 || category.current_value() == 1) {
-                process_sound.request_effect(7, 0);
+                process_sound.request_effect(sound_effect::menu_confirm, 0);
                 goto finish_selection;
             } else {
-                process_sound.request_effect(16, 0);
+                process_sound.request_effect(sound_effect::menu_invalid, 0);
             }
         }
         if (STONE_INPUT_BITS(pressed_bits, 0, 0x106)) {
             {
-                process_sound.request_effect(9, 0);
+                process_sound.request_effect(sound_effect::menu_cancel, 0);
                 selection = saved_selection;
                 progress_save_manager->set_configuration_choice(category.current_value() - 1,
                     player_record(0)->character_value(), saved_selection);
@@ -208,7 +211,7 @@ std::int32_t StoneMenuInf::update() {
             progress_save_manager->register_used_stone(progress_save_manager->configuration_choice(2, player_record(0)->character_value()));
             progress_save_manager->register_used_stone(progress_save_manager->configuration_choice(3, player_record(0)->character_value()));
             cancel_animation_handle(selection_backdrop);
-            state = 1;
+            state = stone_menu_state::entering_categories;
             age = 0;
             cancel_animation_handle(selection_cursor);
             category_highlight.interrupt(category.current_value() + 7);
@@ -217,7 +220,7 @@ std::int32_t StoneMenuInf::update() {
             }
         }
         break;
-    case 5:
+    case stone_menu_state::confirmed:
         if (age.at_least(8)) {
             visible = 3;
         }
@@ -225,7 +228,7 @@ std::int32_t StoneMenuInf::update() {
             close();
         }
         break;
-    case 6: {
+    case stone_menu_state::opening_gauge: {
         if (age.less_than(20)) {
             return 1;
         }
@@ -264,11 +267,11 @@ std::int32_t StoneMenuInf::update() {
             filled = stone_gauge.find_child(32, 0);
             filled->set_packed_color(gauge_colors[player_record(0)->main_stone_value()]);
         }
-        state = 7;
+        state = stone_menu_state::showing_gauge;
         age = 0;
         [[fallthrough]];
     }
-    case 7: {
+    case stone_menu_state::showing_gauge: {
         const std::uint32_t spark_colors[4] = {0xf0ff1010, 0xf04040ff, 0xf0d0d000, 0xf020ff20};
         SprtInf* gauge = stone_gauge.find_child(33, 0);
         float fraction = static_cast<float>(player_record(0)->clamped_weapon_gauge()) / player_record(0)->clamped_weapon_gauge_max();

@@ -1,3 +1,5 @@
+#include "EclProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "ItemResourceOwners.hpp"
 
@@ -33,7 +35,7 @@ using namespace th20;
 
 std::int32_t StoneMenuInf::draw() {
     switch (state) {
-    case 3:
+    case stone_menu_state::choosing_category:
         if (category.current_value() == 0) {
             current_ascii->set_alignment(2, 1);
             current_ascii->set_japanese_font(12);
@@ -56,7 +58,7 @@ std::int32_t StoneMenuInf::draw() {
             current_ascii->set_alignment(0, 1);
             int row = (player_record(0)->character_value() * 9 * 4 + category.current_value())
                 + progress_save_manager->configuration_choice_forward(category.current_value() - 1, player_record(0)->character_value()) * 4 - 1;
-            if (session.mode() == 4 && category.current_value() == 1) {
+            if (session.mode() == difficulty::extra && category.current_value() == 1) {
                 row = player_record(0)->character_value() * 8
                     + progress_save_manager->configuration_choice_forward(category.current_value() - 1, player_record(0)->character_value()) + 72;
             }
@@ -138,7 +140,7 @@ std::int32_t StoneMenuInf::draw() {
             }
         }
         break;
-    case 4:
+    case stone_menu_state::choosing_stone:
         if (age.greater_than(20) && category.current_value() != 0) {
             FVector position = selection_position;
             if (category != 1) {
@@ -176,7 +178,7 @@ std::int32_t StoneMenuInf::draw() {
                 } else {
                     current_ascii->set_color(0xff606060u);
                 }
-                if (session.mode() == 4 && category.selected(1) &&
+                if (session.mode() == difficulty::extra && category.selected(1) &&
                     !progress_save_manager->configuration_available(player_record(0)->character_value(), choice)) {
                     current_ascii->set_color(0xff606060u);
                 }

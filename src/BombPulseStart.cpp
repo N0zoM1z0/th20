@@ -1,4 +1,5 @@
 // Bomb start: second slot of the BombBaseInf vtable at 0x0056FB0C.
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Bomb.hpp"
 #include "Player.hpp"
@@ -17,7 +18,7 @@ std::int32_t BombMarisaAInf::start(std::int32_t) {
     FVector current_position;
     spawn_position=player(0)->position_ref();
     spawn_heading=constants::negative_pi/constants::two;
-    process_sound.request_effect(0x31,0);
+    process_sound.request_effect(sound_effect::bomb_start,0);
 
     {
         SprtGroupInf* first_file=player(0)->animation_file_ref();

@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "WeaponStoneInfo.hpp"
 #include "PlayerRecord.hpp"
 #include "Session.hpp"
@@ -10,7 +11,7 @@ namespace th20 {
 void WeaponStoneInf::process_item_drop(std::int32_t amount) {
     if (current_front->has_dialogue()!=0)
         return;
-    if (phase!=0)
+    if (phase!=stone_phase::charging)
         return;
 
     const std::int32_t interval=player_record(0)->passive_uses_main_stone_value()!=0 ? 15 : 10;
@@ -21,7 +22,7 @@ void WeaponStoneInf::process_item_drop(std::int32_t amount) {
     }
 
     if (player_record(0)->clamped_weapon_gauge()>=player_record(0)->clamped_weapon_gauge_max()) {
-        if (phase==0) {
+        if (phase==stone_phase::charging) {
             player_record(0)->set_weapon_gauge(player_record(0)->clamped_weapon_gauge_max());
             complete_item_progress();
         }

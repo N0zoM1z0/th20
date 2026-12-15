@@ -1,5 +1,6 @@
 // GDI text renderer (0x00415830): draws text into a glyph canvas and queues
 // the upload to a D3D texture.
+#include "TextProtocol.hpp"
 #include "GlyphRenderJob.hpp"
 #include "GlyphTextCore.hpp"
 #include "GlyphFontResources.hpp"
@@ -42,39 +43,39 @@ TextExtent __cdecl render_gdi_text(
     // Outline radius and baseline per font 0..21. Cases 1/2/3, 4/5, 14/15,
     // 16/17 and 20/21 stay separate even where their values coincide.
     switch (font) {
-      case 0: case 7: case 11: default:
+      case glyph_font::gothic_24px: case glyph_font::gothic_66px: case glyph_font::gothic_bold_48px: default:
         outline_radius=2.0f; baseline=3; break;
-      case 1:
+      case glyph_font::gothic_30px:
         outline_radius=2.0f; baseline=3; break;
-      case 2:
+      case glyph_font::gothic_36px:
         outline_radius=2.0f; baseline=3; break;
-      case 3:
+      case glyph_font::gothic_42px:
         outline_radius=2.0f; baseline=3; break;
-      case 4:
+      case glyph_font::gothic_48px:
         outline_radius=2.5f; baseline=3; break;
-      case 5:
+      case glyph_font::gothic_54px:
         outline_radius=2.5f; baseline=3; break;
-      case 6: case 8:
+      case glyph_font::gothic_60px: case glyph_font::gothic_72px:
         outline_radius=3.0f; baseline=3; break;
-      case 9:
+      case glyph_font::gothic_90px:
         outline_radius=3.5f; baseline=3; break;
-      case 10:
+      case glyph_font::gothic_96px:
         outline_radius=4.0f; baseline=4; break;
-      case 12: case 13:
+      case glyph_font::system_default: case glyph_font::mincho_bold_32px:
         outline_radius=2.0f; baseline=6; break;
-      case 14:
+      case glyph_font::mincho_bold_40px:
         outline_radius=3.0f; baseline=6; break;
-      case 15:
+      case glyph_font::mincho_bold_48px:
         outline_radius=3.0f; baseline=6; break;
-      case 16:
+      case glyph_font::mincho_bold_60px:
         outline_radius=4.0f; baseline=6; break;
-      case 17:
+      case glyph_font::mincho_bold_64px:
         outline_radius=4.0f; baseline=6; break;
-      case 18: case 19:
+      case glyph_font::gothic_15px: case glyph_font::gothic_15_alternate:
         outline_radius=2.0f; baseline=2; break;
-      case 20:
+      case glyph_font::mincho_bold_15px:
         outline_radius=3.0f; baseline=7; break;
-      case 21:
+      case glyph_font::mincho_bold_15_alternate:
         outline_radius=3.0f; baseline=7; break;
     }
     outline_radius*=next_glyph_outline_scale;
@@ -143,7 +144,7 @@ TextExtent __cdecl render_gdi_text(
             0,0,source_rectangle.right-source_rectangle.left,
             source_rectangle.bottom-source_rectangle.top};
         if(pixel_rectangle.right>0x400)pixel_rectangle.right=0x400;
-        if(meiryo_available && font!=0x13 && font!=0x12) {
+        if(meiryo_available && font!=glyph_font::gothic_15_alternate && font!=glyph_font::gothic_15px) {
             // Shift the existing rectangle down by six.
             pixel_rectangle.top+=6;
             pixel_rectangle.bottom+=6;

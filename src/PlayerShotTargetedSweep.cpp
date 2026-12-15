@@ -1,10 +1,11 @@
+#include "GameplayProtocol.hpp"
 #include "PlayerStorage.hpp"
 #include "EnemyController.hpp"
 namespace th20 {
 void __fastcall cancel_animation_handle_mode2(const SprtID&);
 std::int32_t ShotInf::update_targeted_sweep() {
-    if (state==2) return 0;
-    if (flags.shot_target_view.mode==0) {
+    if (state==player_shot_state::expiring) return 0;
+    if (flags.shot_target_view.mode==shot_sweep_mode::seeking) {
         if (!context->enemy_controller()) {
             target=0;
         } else {
@@ -20,7 +21,7 @@ std::int32_t ShotInf::update_targeted_sweep() {
                             position.y<=entry->node_access()->position_ref().y+16.0f) {
                             if (position.x<=entry->node_access()->position_ref().x-16.0f ||
                                 entry->node_access()->position_ref().x+16.0f<=position.x) {
-                                flags.shot_target_view.mode=1;
+                                flags.shot_target_view.mode=shot_sweep_mode::aligning;
                                 cancel_animation_handle_mode2(animation_handle());
                                 set_secondary_timer(0), motion.set_speed(0.0f),
                                     sweep_target_position=entry->node_access()->position_ref();
@@ -32,7 +33,7 @@ std::int32_t ShotInf::update_targeted_sweep() {
             }
         }
     }
-    if (flags.shot_target_view.mode==1) {
+    if (flags.shot_target_view.mode==shot_sweep_mode::aligning) {
         auto& clock=secondary_timer_ref();
         if (clock.equals(4)) {
             if (motion.position_x()>sweep_target_position.x) {
@@ -41,7 +42,7 @@ std::int32_t ShotInf::update_targeted_sweep() {
                 auto& movement=motion; movement.set_angle(0.0f);
             }
             { auto& movement=motion;
-              movement.set_speed(14.0f), flags.shot_target_view.mode=2; }
+              movement.set_speed(14.0f), flags.shot_target_view.mode=shot_sweep_mode::sweeping; }
         }
         advance_secondary_timer(1);
     }

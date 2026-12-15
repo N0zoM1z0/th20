@@ -1,5 +1,6 @@
 // Anchored, rotated two-point line. The function writes the W component of
 // five vertices even though only two are submitted.
+#include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "SpriteVertices.hpp"
 #include "Graphics.hpp"
@@ -26,15 +27,15 @@ std::int32_t SprtCtrlInf::draw_two_point_line(
     float anchors_x[2]{};
     float anchors_y[2]{};
     switch(horizontal_anchor) {
-    case 1:
+    case anm_horizontal_anchor::left:
         anchors_x[0]=0.0f;
         anchors_x[1]=width;
         break;
-    case 0:
+    case anm_horizontal_anchor::center:
         anchors_x[0]=-width*0.5f;
         anchors_x[1]=width*0.5f;
         break;
-    case 2:
+    case anm_horizontal_anchor::right:
         anchors_x[0]=-width;
         anchors_x[1]=0.0f;
         break;
@@ -61,7 +62,7 @@ std::int32_t SprtCtrlInf::draw_two_point_line(
     vertices[1].color=color_second;
     graphics_disable_depth_writes(&process_graphics);
     this->vertex_stream_cache=1;
-    this->select_render_color_mode(2);
+    this->select_render_color_mode(anm_texture_combine_mode::diffuse_only);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_LINESTRIP,1,
            this->colored_current,sizeof(SpriteColoredVertex));

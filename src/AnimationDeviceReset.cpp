@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "AnmGroupHeader.hpp"
 #include <cstdint>
@@ -27,13 +28,13 @@ void SprtCtrlInf::frame_restored() {
         if (file != nullptr) {
             for (std::int32_t index = 0; index < file->texture_count; ++index) {
                 switch (file->textures[index].flags.bits & 3u) {
-                case 1:
+                case anm_texture_kind::render_target:
                     this->create_render_target(
                         &file->textures[index],
                         reinterpret_cast<const AnmGroupHeader*>(file->textures[index].header)->texture_width,
                         reinterpret_cast<const AnmGroupHeader*>(file->textures[index].header)->texture_height);
                     break;
-                case 2:
+                case anm_texture_kind::dynamic_texture:
                     this->create_dynamic_texture(
                         &file->textures[index],
                         reinterpret_cast<const AnmGroupHeader*>(file->textures[index].header)->texture_width,

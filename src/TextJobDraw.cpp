@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "TextJob.hpp"
 #include "WindowState.hpp"
 #include "TextLine.hpp"
@@ -30,7 +31,7 @@ void AsciiInf::prepare_text_job(const FVector& position, JapaneseStrInf* job) {
     job->shadow = shadow;
     job->requested_frames = frames;
     job->spacing = spacing;
-    glyph_sprite.base.flags.scale_mode = 6;
+    glyph_sprite.base.flags.scale_mode = anm_scale_mode::size_half_window;
     auto& link = job->link;
     link.initialize(job);
     auto& list = jobs;

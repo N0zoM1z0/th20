@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "DamageRegion.hpp"
 #include "CollisionGeometry.hpp"
 
@@ -9,7 +10,7 @@ HitInf::HitInf() noexcept : link(this), flags{},radius_a(0),radius_b(0),radius_g
 
 bool HitInf::intersects(const FVector* center,const Vector2* size,float direction,float radius) {
     using namespace geometry;
-    if (flags.fields.kind==0) {
+    if (flags.fields.kind==hit_shape::rectangle) {
         if (size) {
             if (rectangle_rectangle(motion.position_ref().x,motion.position_ref().y,dimensions.x,dimensions.y,
                                     angle,center->x,center->y,size->x,size->y,direction)) return true;
@@ -17,14 +18,14 @@ bool HitInf::intersects(const FVector* center,const Vector2* size,float directio
             if (rectangle_circle(motion.position_ref().x,motion.position_ref().y,dimensions.x,dimensions.y,
                                  angle,center->x,center->y,radius)) return true;
         }
-    } else if (flags.fields.kind==1) {
+    } else if (flags.fields.kind==hit_shape::circle) {
         if (size) {
             if (rectangle_circle(center->x,center->y,size->x,size->y,direction,
                                  motion.position_ref().x,motion.position_ref().y,radius_a)) return true;
         } else {
             if ((radius_a+radius)*(radius_a+radius)>=squared_distance_xy(motion.position_ref(),*center)) return true;
         }
-    } else if (flags.fields.kind==2) {
+    } else if (flags.fields.kind==hit_shape::ellipse) {
         if (size) {
             if (rectangle_ellipse(center->x,center->y,size->x,size->y,direction,
                                   motion.position_ref().x,motion.position_ref().y,dimensions.x,dimensions.y,angle)) return true;
@@ -32,7 +33,7 @@ bool HitInf::intersects(const FVector* center,const Vector2* size,float directio
             if (circle_ellipse(center->x,center->y,radius,motion.position_ref().x,motion.position_ref().y,
                                dimensions.x,dimensions.y,angle)) return true;
         }
-    } else if (flags.fields.kind==3) {
+    } else if (flags.fields.kind==hit_shape::regular_polygon) {
         if (size) {
             if (rectangle_regular_polygon(center->x,center->y,size->x,size->y,direction,
                  motion.position_ref().x,motion.position_ref().y,radius_a,angle,sides)) return true;
@@ -40,7 +41,7 @@ bool HitInf::intersects(const FVector* center,const Vector2* size,float directio
             if (circle_regular_polygon(center->x,center->y,radius,motion.position_ref().x,motion.position_ref().y,
                                        radius_a,angle,sides)) return true;
         }
-    } else if (flags.fields.kind==4) {
+    } else if (flags.fields.kind==hit_shape::star) {
         if (size) {
             if (rectangle_star(center->x,center->y,size->x,size->y,direction,
                  motion.position_ref().x,motion.position_ref().y,radius_a,radius_b,angle,sides)) return true;
@@ -61,7 +62,7 @@ void HitInf::set_position(const FVector& input) {
 std::uint32_t HitInf::configure_rectangle(const FVector& center,float width,float height,float direction,
                                                std::int32_t duration,std::int32_t input_damage) {
     flags.fields.active=1;
-    flags.fields.kind=0;
+    flags.fields.kind=hit_shape::rectangle;
     flags.fields.bomb_damage=0;
     flags.fields.marks_enemy=0;
     motion.clear();
@@ -84,7 +85,7 @@ std::uint32_t HitInf::configure_rectangle(const FVector& center,float width,floa
 std::uint32_t HitInf::configure_circle(const FVector& center,float radius,float value,
                                             std::int32_t duration,std::int32_t input_damage) {
     flags.fields.active=1;
-    flags.fields.kind=1;
+    flags.fields.kind=hit_shape::circle;
     flags.fields.bomb_damage=0;
     flags.fields.marks_enemy=0;
     motion.clear();

@@ -1,3 +1,5 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "PauseInf.hpp"
 
 #include "ClockScalar.hpp"
@@ -22,7 +24,7 @@ using namespace th20;
 
 std::int32_t PauseInf::update() {
     switch (mode) {
-    case 0:
+    case pause_mode::inactive:
         if (!session.demo_playing_value() && !(current_game_controller->game_flags.bits >> 16 & 1u) &&
             achievement_stage_mode < 0 &&
             (PAUSE_PRESSED(0x100) || process_graphics.flags.device_recreated) &&
@@ -30,14 +32,14 @@ std::int32_t PauseInf::update() {
             open_pause_menu();
         }
         if (achievement_stage_mode >= 0 && PAUSE_PRESSED(0x100)) {
-            process_graphics.request_scene(4);
-            achievement_stage_mode = -1;
+            process_graphics.request_scene(scene::title);
+            achievement_stage_mode = achievement_challenge::none;
             return 1;
         }
         break;
-    case 1:
-    case 2:
-    case 3:
+    case pause_mode::paused:
+    case pause_mode::game_over:
+    case pause_mode::clear_result:
         update_menu();
         break;
     }

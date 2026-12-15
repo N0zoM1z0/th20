@@ -1,4 +1,5 @@
 // Glyph outline compositor (0x00416420).
+#include "TextProtocol.hpp"
 #include "AflDIB.hpp"
 #include "GlyphMaskOffsets.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -205,7 +206,7 @@ bool AflDIB::composite_glyph_mask(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\grpfont.cpp:615 u_char",length);
     std::memcpy(original,pixels,length);
     switch (format) {
-    case 0x15: {
+    case glyph_format::a8r8g8b8: {
         const float radius_squared=radius*radius;
         GlyphMaskOffsets offsets;
         for (std::int32_t delta_x=0;delta_x<static_cast<std::int32_t>(radius_squared);++delta_x) {
@@ -262,7 +263,7 @@ bool AflDIB::composite_glyph_mask(
             }
         }
     } break;
-    case 0x1a: {
+    case glyph_format::a4r4g4b4: {
         const float radius_squared=radius*radius;
         GlyphMaskOffsets offsets;
         for (std::int32_t delta_x=0;delta_x<static_cast<std::int32_t>(radius_squared);++delta_x) {

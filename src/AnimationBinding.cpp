@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "IntrusiveListAnimation.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
@@ -36,7 +37,7 @@ namespace th20 {
 void SprtInf::copy_base(const SprtInf* source) {
     std::memcpy(&base, &source->base, sizeof(base));
 }
-void SprtInf::clear_retirement_state() { retirement_state = 0; }
+void SprtInf::clear_retirement_state() { retirement_state = anm_retirement_state::alive; }
 void SprtInf::set_update_callback(AnimationEntryCallback value) { update_callback = value; }
 void SprtInf::set_sprite_remap_callback(AnimationScriptCallback value) { sprite_remap_callback = value; }
 void SprtInf::clear_pending_fields() {

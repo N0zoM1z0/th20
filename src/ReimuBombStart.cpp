@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "ReimuBomb.hpp"
 #include "BombPulse.hpp"
 #include "Player.hpp"
@@ -11,7 +12,7 @@ namespace th20 {
 std::int32_t BombReimuAInf::start(std::int32_t) {
     {
         motion = player(0)->position_ref();
-        process_sound.request_effect(0x31,0);
+        process_sound.request_effect(sound_effect::bomb_start,0);
         card(0)->refresh();
         enemy_controller(0)->add_bomb_count(1);
     }

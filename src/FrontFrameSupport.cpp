@@ -1,3 +1,4 @@
+#include "MenuProtocol.hpp"
 #include "HudGauge.hpp"
 #include "Animation.hpp"
 #include "CardFinish.hpp"
@@ -11,7 +12,7 @@ namespace th20 {
 
 void FrontInf::reset_transition() {
     cancel_animation_handle(tally_animation);
-    front_flags.fields.tally_state=1;
+    front_flags.fields.tally_state=hud_tally_state::counting;
     tally_timer=0;
 }
 SprtGroupInf* FrontInf::front_animation_file() { return front_file; }

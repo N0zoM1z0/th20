@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "FPSInf.hpp"
 #include "Session.hpp"
 #include "TextLine.hpp"
@@ -65,7 +66,7 @@ std::int32_t FPSInf::initialize() {
 }
 
 std::int32_t FPSInf::draw() {
-    if ((process_graphics.next_scene_value() != 15 && process_graphics.next_scene_value() != 4) ||
+    if ((process_graphics.next_scene_value() != scene::ending && process_graphics.next_scene_value() != scene::title) ||
         player_table().display_fps()) {
         const float fps = estimated_fps_value;
         if (current_ascii) {

@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "SoundEffects.hpp"
 #include "SoundInf.hpp"
 #include <cstring>
@@ -100,7 +101,7 @@ SoundEffectDefinition sound_effect_definitions[90] = {
 };
 
 SoundCommand::SoundCommand() noexcept {
-    type = 0;
+    type = sound_command::none;
     argument = 0;
     stage = 0;
     std::memset(name, 0, sizeof name);

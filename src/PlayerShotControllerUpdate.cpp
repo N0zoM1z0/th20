@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
 #include "WeaponStoneInfo.hpp"
@@ -12,7 +13,7 @@ std::int32_t PlayerShotController::update() {
     if (((input_view<0 || process_input_views[input_view]==nullptr) ?
         0 : process_input_views[input_view]->replay_current_bits(1))!=0)
         shot_flags.bits|=2;
-    if (context->player()->state_value()==1) {
+    if (context->player()->state_value()==player_state::normal) {
         if (shot_frame()<0) {
             if (((input_view<0 || process_input_views[input_view]==nullptr) ?
                 0 : process_input_views[input_view]->replay_current_bits(1))!=0 &&

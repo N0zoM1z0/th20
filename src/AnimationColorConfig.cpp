@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "Animation.hpp"
 #include "Color3.hpp"
 #include "IntegerTriple.hpp"
@@ -10,7 +11,7 @@ void SprtInf::interpolate_secondary_alpha(
         &this->base.secondary_alpha_interpolation;
     interpolation->begin(frames,curve,from,to);
     if (!this->base.flags.script_bits.color_mode)
-        this->base.flags.script_bits.color_mode=1;
+        this->base.flags.script_bits.color_mode=anm_color_mode::secondary;
 }
 void SprtInf::interpolate_rgb(
         std::int32_t frames,std::int32_t curve,const Color3& start,const Color3& end) {
@@ -20,6 +21,6 @@ void SprtInf::interpolate_rgb(
         &this->base.secondary_color_interpolation;
     interpolation->begin(frames,curve,from,to);
     if (!this->base.flags.script_bits.color_mode)
-        this->base.flags.script_bits.color_mode=1;
+        this->base.flags.script_bits.color_mode=anm_color_mode::secondary;
 }
 }

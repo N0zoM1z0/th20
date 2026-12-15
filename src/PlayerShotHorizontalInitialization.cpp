@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "PlayerStorage.hpp"
 #include "EnemyController.hpp"
 #include "CollisionGeometry.hpp"
@@ -36,7 +37,7 @@ std::int32_t ShotInf::initialize_horizontal_target(std::int32_t) {
 }
 std::int32_t ShotInf::initialize_targeted_sweep(std::int32_t) {
     target = 0;
-    flags.shot_target_view.mode = 0;
+    flags.shot_target_view.mode = shot_sweep_mode::seeking;
     return 0;
 }
 } // namespace th20

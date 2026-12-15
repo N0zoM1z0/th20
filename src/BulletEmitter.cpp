@@ -2,6 +2,8 @@
 // The game used an older MSVC STL whose std::move (0x0040B280) and
 // shared_ptr move assignment (0x0047C530) are out-of-line calls; they are
 // defined in ShotSharedPtrMoveLegacy.cpp and declared here.
+#include "AnimationProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "ShotMetadata.hpp"
 #include <memory>
@@ -64,7 +66,7 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
     bullet->initial_speed = speed;
     // Spread pattern.
     switch (static_cast<std::uint16_t>(metadata_source->spread_pattern)) {
-      case 0: case 1: {
+      case bullet_spread_pattern::fan_aimed: case bullet_spread_pattern::fan: {
         float angular;
         // Odd counts center a bullet on the aim; even counts straddle it.
         // The odd branch comes first, as in the original.
@@ -79,28 +81,28 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
         heading+=shot.angle;
         break;
       }
-      case 2: heading+=player_direction; [[fallthrough]];
-      case 3:
+      case bullet_spread_pattern::ring_aimed: heading+=player_direction; [[fallthrough]];
+      case bullet_spread_pattern::ring:
         // Ring: add the column fraction first, then the row and shot angle.
         heading += (static_cast<float>(column)*(constants::pi*constants::two))/static_cast<float>(shot.count);
         heading = static_cast<float>(row)*shot.angle_step+shot.angle+heading;
         break;
-      case 4: heading+=player_direction; [[fallthrough]];
-      case 5:
+      case bullet_spread_pattern::offset_ring_aimed: heading+=player_direction; [[fallthrough]];
+      case bullet_spread_pattern::offset_ring:
         // Offset ring: half a step, the column fraction, then the row and
         // shot angle, in this floating-point order.
         heading += constants::pi/static_cast<float>(shot.count);
         heading += (static_cast<float>(column)*(constants::pi*constants::two))/static_cast<float>(shot.count);
         heading = static_cast<float>(row)*shot.angle_step+shot.angle+heading;
         break;
-      case 6: {
+      case bullet_spread_pattern::random_angle: {
         // The random sample is stored before shot.angle is added.
         float sample_angle6;
         sample_angle6 = script_random.signed_range(shot.angle_step);
         heading = sample_angle6 + shot.angle;
         break;
       }
-      case 7: {
+      case bullet_spread_pattern::ring_random_speed: {
         // The random sample is stored before shot.speed is added.
         float sample_speed7;
         sample_speed7 = script_random.range(shot.speed_step);
@@ -110,7 +112,7 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
         heading = static_cast<float>(row)*shot.angle_step+shot.angle+heading;
         break;
       }
-      case 8: {
+      case bullet_spread_pattern::random_angle_and_speed: {
         // Each random sample is stored before its shot field is added.
         float sample_angle8;
         sample_angle8 = script_random.signed_range(shot.angle_step);
@@ -120,7 +122,7 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
         speed = sample_speed8 + shot.speed;
         break;
       }
-      case 9: case 10:
+      case bullet_spread_pattern::fan_ring_aimed: case bullet_spread_pattern::fan_ring:
         heading = (static_cast<float>(column)*(constants::pi*constants::two))/static_cast<float>(shot.count);
         // Odd row counts first, as in cases 0/1. The row mask is 0xfffe,
         // not ~1: it also clears the upper 16 bits.
@@ -140,7 +142,7 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
         if (static_cast<std::uint16_t>(metadata_source->spread_pattern)==9)heading+=player_direction;
         heading+=shot.angle;
         break;
-      case 11: {
+      case bullet_spread_pattern::ellipse: {
         float circle_angle = (static_cast<float>(column)*(constants::pi*constants::two))/static_cast<float>(shot.count);
         heading=circle_angle;
         // Both trig calls take the stored heading, not circle_angle.
@@ -155,7 +157,7 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
         heading=scalar_math::arctangent(b,a)+shot.angle;
         break;
       }
-      case 12: {
+      case bullet_spread_pattern::pinched_offset_ring: {
         float circle_angle=(static_cast<float>(column)*(constants::pi*constants::two))/static_cast<float>(shot.count)+constants::pi/static_cast<float>(shot.count);
         // Adds to the previous heading rather than overwriting it.
         heading+=circle_angle+shot.angle;
@@ -174,7 +176,7 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
         bullet->position.y += delta.y;
     }
     bullet->position.z=constants::one_tenth;
-    bullet->state=1;
+    bullet->state=bullet_state::active;
     bullet->flags.bits|=1u;
     bullet->state_timer=0;
     bullet->lifetime_timer=0;
@@ -203,7 +205,7 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
     // resolved through type_to_script (0x004856C0).
     file->load_script(bullet->animation,type_to_script(shot.type));
     bullet->flags.bits|=0x10u;
-    bullet->animation->base.flags.placement_bits.viewport_placement_mode=1;
+    bullet->animation->base.flags.placement_bits.viewport_placement_mode=anm_viewport_placement::centered_playfield;
 
     // The style entry (0x158 bytes) is indexed afresh at each use.
     if (bullet_styles[shot.type].child_script!=0) {
@@ -250,13 +252,13 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
     // An out-of-range index and a first command other than opcode 1 share
     // one interrupt(2) call.
     if (bullet->extended_command_index<metadata_source->commands.size() &&
-        metadata_source->commands[bullet->extended_command_index].opcode==1) {
+        metadata_source->commands[bullet->extended_command_index].opcode==bullet_command::enter_spawn_animation) {
             // The command is indexed again for each use. The opcode-1
             // operand (+0x10) is a signed 16-bit ECL event id.
             if (static_cast<std::int16_t>(metadata_source->commands[bullet->extended_command_index].int_a)!=1)
                 bullet->animation->interrupt(
                     static_cast<std::int16_t>(metadata_source->commands[bullet->extended_command_index].int_a)+7);
-            bullet->state=2;
+            bullet->state=bullet_state::spawning;
             // Step the spawn position back by four frames of velocity
             // (4.0f is the constant at 0x0056C8E0).
             bullet->position-=bullet->velocity*4.0f;

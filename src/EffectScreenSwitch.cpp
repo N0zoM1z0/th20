@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "Animation.hpp"
 #include "WindowState.hpp"
 #include "AnimationCallback.hpp"
@@ -35,7 +36,7 @@ static_assert(offsetof(EffectScreenSwitchInf, mode) == 0x1d7c);
 #endif
 
 std::int32_t EffectScreenSwitchInf::draw() {
-    if (mode == 2) {
+    if (mode == effect_screen_switch_mode::clear_playfield_alpha) {
         current_animation_pool->flush_draws();
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
         process_graphics.get_device()->SetRenderState(D3DRS_SEPARATEALPHABLENDENABLE, TRUE);
@@ -73,7 +74,7 @@ std::int32_t EffectScreenSwitchInf::draw() {
         process_graphics.get_device()->SetRenderState(D3DRS_SRCBLENDALPHA, D3DBLEND_SRCALPHA);
         process_graphics.get_device()->SetRenderState(D3DRS_DESTBLENDALPHA, D3DBLEND_ONE);
         process_graphics.get_device()->SetRenderState(D3DRS_BLENDOPALPHA, D3DBLENDOP_ADD);
-    } else if (mode == 0 && process_graphics.presentation.BackBufferFormat == D3DFMT_A8R8G8B8) {
+    } else if (mode == effect_screen_switch_mode::clear_screen_alpha && process_graphics.presentation.BackBufferFormat == D3DFMT_A8R8G8B8) {
         current_animation_pool->flush_draws();
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
         process_graphics.get_device()->SetRenderState(D3DRS_SEPARATEALPHABLENDENABLE, TRUE);
@@ -119,7 +120,7 @@ std::int32_t EffectScreenSwitchInf::draw() {
     for (int i = 0; i < 4; ++i) {
         panels[i].submit_draw();
     }
-    if (mode == 2 || (mode == 0 && process_graphics.presentation.BackBufferFormat == D3DFMT_A8R8G8B8)) {
+    if (mode == effect_screen_switch_mode::clear_playfield_alpha || (mode == effect_screen_switch_mode::clear_screen_alpha && process_graphics.presentation.BackBufferFormat == D3DFMT_A8R8G8B8)) {
         process_graphics.get_device()->SetRenderState(D3DRS_SEPARATEALPHABLENDENABLE, TRUE);
         cover.submit_draw();
         current_animation_pool->flush_draws();
@@ -153,7 +154,7 @@ std::int32_t EffectScreenSwitchInf::initialize(const EffectParameters&, std::int
             panels[i].set_position(origin);
         }
     }
-    mode = 0;
+    mode = effect_screen_switch_mode::clear_screen_alpha;
     panels->set_layer(52);
     {
         FVector position(320.0f, 240.0f, 0.0f);
@@ -167,39 +168,39 @@ std::int32_t EffectScreenSwitchInf::initialize(const EffectParameters&, std::int
 
 std::int32_t EffectScreenSwitchInf::interrupt(std::int32_t event) {
     switch (event) {
-    case 1:
+    case effect_screen_switch_event::close:
         for (int i = 0; i < 4; ++i) {
             particle_effect_info_for_session(0)->animation_file(2)->bind_animation(&panels[i], i + 7, nullptr);
         }
         finishing = 1;
         elapsed = 0;
         break;
-    case 7:
-        mode = 0;
+    case effect_screen_switch_event::ui_layer_alpha_cleared:
+        mode = effect_screen_switch_mode::clear_screen_alpha;
         panels->set_layer(35);
         {
             FVector position(320.0f, 240.0f, 0.0f);
             for (int i = 0; i < 4; ++i) panels[i].set_position(position);
         }
         break;
-    case 8:
-        mode = 1;
+    case effect_screen_switch_event::playfield_layer:
+        mode = effect_screen_switch_mode::keep_alpha_playfield;
         panels->set_layer(23);
         {
             FVector position(320.0f, 240.0f, 0.0f);
             for (int i = 0; i < 4; ++i) panels[i].set_position(position);
         }
         break;
-    case 9:
-        mode = 0;
+    case effect_screen_switch_event::top_layer_alpha_cleared:
+        mode = effect_screen_switch_mode::clear_screen_alpha;
         panels->set_layer(45);
         {
             FVector position(320.0f, 240.0f, 0.0f);
             for (int i = 0; i < 4; ++i) panels[i].set_position(position);
         }
         break;
-    case 10:
-        mode = 3;
+    case effect_screen_switch_event::ui_layer_plain:
+        mode = effect_screen_switch_mode::keep_alpha_ui;
         panels->set_layer(35);
         {
             FVector position(320.0f, 240.0f, 0.0f);

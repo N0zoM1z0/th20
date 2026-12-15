@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "WindowState.hpp"
 #include "Graphics.hpp"
 #include "InputState.hpp"
@@ -43,7 +44,7 @@ INT_PTR CALLBACK startup_dialog_procedure(HWND window, UINT message, WPARAM wpar
             SendMessageW(GetDlgItem(window,202), BM_SETCHECK, BST_CHECKED, 0);
         SendMessageW(GetDlgItem(window,display_mode_buttons[process_graphics.configuration.saved_display_mode]),
                      BM_SETCHECK, BST_CHECKED, 0);
-        window_state.flags.bits.startup_dialog_state = 2;
+        window_state.flags.bits.startup_dialog_state = startup_dialog_status::open;
         register_dialog_raw_input(window);
         return FALSE;
     case WM_INPUT: {
@@ -67,10 +68,10 @@ INT_PTR CALLBACK startup_dialog_procedure(HWND window, UINT message, WPARAM wpar
     }
     case WM_COMMAND:
         switch (LOWORD(wparam)) {
-        case 206:
+        case startup_dialog_control::confirm_button:
         confirm:
             read_startup_dialog_choices();
-            window_state.flags.bits.startup_dialog_state = 0;
+            window_state.flags.bits.startup_dialog_state = startup_dialog_status::accepted;
             if (IsWindow(window_state.dialog_handle()))
                 DestroyWindow(window_state.dialog_handle());
             window_state.set_dialog_handle(nullptr);
@@ -80,8 +81,8 @@ INT_PTR CALLBACK startup_dialog_procedure(HWND window, UINT message, WPARAM wpar
             return FALSE;
         }
     case WM_CLOSE:
-        if (window_state.flags.bits.startup_dialog_state == 2)
-            window_state.flags.bits.startup_dialog_state = 1;
+        if (window_state.flags.bits.startup_dialog_state == startup_dialog_status::open)
+            window_state.flags.bits.startup_dialog_state = startup_dialog_status::cancelled;
         DestroyWindow(window_state.dialog_handle());
         window_state.set_dialog_handle(nullptr);
         break;
@@ -151,7 +152,7 @@ void show_startup_dialog(HINSTANCE) {
             if (!(((2 & 1) == 1) || !process_input_views[2]) ?
                 process_input_views[2]->pressed_bits(0x80001) : 0) {
                 read_startup_dialog_choices();
-                window_state.flags.bits.startup_dialog_state = 0;
+                window_state.flags.bits.startup_dialog_state = startup_dialog_status::accepted;
                 DestroyWindow(window_state.dialog_handle());
                 window_state.set_dialog_handle(nullptr);
                 return;

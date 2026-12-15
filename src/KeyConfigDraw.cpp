@@ -1,3 +1,4 @@
+#include "MenuProtocol.hpp"
 #include "KeyConfigTaskInf.hpp"
 #include "TextLine.hpp"
 #include "InputInf.hpp"
@@ -121,13 +122,13 @@ std::int32_t KeyConfigTaskInf::draw_devices() {
     current_ascii->set_shadow_color(0xff000000);
     current_ascii->set_alignment(0,0);
     switch (cursor.current_value()) {
-    case 0:
+    case key_config_device_entry::controller:
         current_ascii->JPrintf(FVector(position.x+168.0f,position.y+320.0f,0.0f),"\x8d""\xb6""\x89""E\x82""\xc5""\x90""\xdd""\x92""\xe8""\x82""\xb7""\x82""\xe9""\x93""\xfc""\x97""\xcd""\x8b""@\x8a""\xed""\x82""\xf0""\x91""I\x91""\xf0""");
         break;
-    case 1:
+    case key_config_device_entry::reset_all:
         current_ascii->JPrintf(FVector(position.x+168.0f,position.y+300.0f,0.0f),"\x83""{\x83""^\x83""\x93""\x90""\xdd""\x92""\xe8""\x82""\xf0""\x8f""\x89""\x8a""\xfa""\x90""\xdd""\x92""\xe8""\x82""\xc9""\x96""\xdf""\x82""\xb5""\x82""\xdc""\x82""\xb7""");
         break;
-    case 2:
+    case key_config_device_entry::quit:
         current_ascii->JPrintf(FVector(position.x+168.0f,position.y+300.0f,0.0f),"\x83""{\x83""^\x83""\x93""\x90""\xdd""\x92""\xe8""\x82""\xa9""\x82""\xe7""\x96""\xdf""\x82""\xe8""\x82""\xdc""\x82""\xb7""");
         break;
     }

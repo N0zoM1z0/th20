@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserParameters.hpp"
 #include "SprtCtrlInf.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -26,7 +27,7 @@ std::int32_t LaserInf::update() {
                     continue;
                 }
             }
-            if (link->node_access()->state == 1) {
+            if (link->node_access()->state == laser_state::erasing) {
                 link->node_access()->release_resources();
                 unlink_laser(link->node_access());
                 process_allocator->release_referenced_object(link->node_access());
@@ -59,7 +60,7 @@ std::int32_t LaserInf::draw() {
         auto* last = list.end();
         for (; it.differs(last); it.advance()) {
             auto* link = it.get();
-            if (link->node_access()->state != 1)
+            if (link->node_access()->state != laser_state::erasing)
                 link->node_access()->draw();
         }
     }

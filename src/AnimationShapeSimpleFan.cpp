@@ -1,5 +1,6 @@
 // Filled circle drawn as a triangle fan (D3DPT_TRIANGLEFAN). The start
 // angle parameter is reused as the running angle.
+#include "AnimationProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "SpriteVertices.hpp"
@@ -48,7 +49,7 @@ std::int32_t SprtCtrlInf::draw_simple_fan(
     graphics_disable_depth_writes(&process_graphics);
     process_graphics.set_render_state(0x17,8);
     this->vertex_stream_cache=1;
-    this->select_render_color_mode(2);
+    this->select_render_color_mode(anm_texture_combine_mode::diffuse_only);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLEFAN,segment_count,
         this->colored_current,sizeof(SpriteColoredVertex));

@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "LaserInfiniteInf.hpp"
 #include "AnimationFile.hpp"
@@ -44,7 +45,7 @@ std::int32_t LaserInfiniteInf::erase(std::int32_t, std::int32_t argument) {
         distance+=constants::sixteen;
     }
 
-    state=1;
+    state=laser_state::erasing;
     return count;
 }
 

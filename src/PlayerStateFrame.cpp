@@ -1,4 +1,6 @@
 // Player state frame and its seven-state switch (0x004F7430).
+#include "AnimationProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "ReplayRecords.hpp"
@@ -28,12 +30,12 @@ std::int32_t PlayerInf::update_state_frame() {
     current_animation_pool->select_view(view_index);
     const std::int32_t input_view = process_input_inf->for_view(view_index);
     switch (state_value()) {
-    case 6:
+    case player_state::absent:
         state_timer = 0;
         position = {0.0f, constants::four_hundred_eighty, 0.0f};
         fixed_position = {0, 480};
         break;
-    case 0: {
+    case player_state::respawning: {
         if (state_timer.at_most(1))
             animation_file->bind_animation(&animation, animation_scripts[0]);
         const std::int32_t fixed_y =
@@ -64,13 +66,13 @@ std::int32_t PlayerInf::update_state_frame() {
         }
         if (state_timer.at_least(60)) {
             clear_option_animations();
-            set_state_value(1);
+            set_state_value(player_state::normal);
             state_timer = 0;
             goto active_state;
         }
         break;
     }
-    case 1:
+    case player_state::normal:
 active_state:
         if (state_timer.at_most(1))
             animation_file->bind_animation(&animation, animation_scripts[0]);
@@ -82,7 +84,7 @@ active_state:
         }
         update_main_frame();
         break;
-    case 4:
+    case player_state::deathbomb_window:
         if (state_timer.at_least(static_cast<std::int32_t>(deathbomb_window))) {
             enter_death_state();
             goto death_state;
@@ -98,7 +100,7 @@ active_state:
             }
         }
         break;
-    case 2: {
+    case player_state::dying: {
 death_state:
         if (state_timer.equals(3)) {
             if (player_record(0)->available_option_count() >= 4)
@@ -127,13 +129,13 @@ death_state:
                 context->bullet_controller()->cancel_near(position_ref(), 80.0f, 0);
             if (player_record(0)->clamped_lives() < 0) {
                 if (state_timer.equals(30)) {
-                    if (!current_replay_record->is_paused())
+                    if (!current_replay_record->is_playing_back())
                         current_pause->open_stage_result();
                     state_timer++;
                     break;
                 }
             }
-            set_state_value(0);
+            set_state_value(player_state::respawning);
             default_timer_clock.set(constants::one);
             hit_controller(0)->create_circle(position_ref(), 32.0f,
                                             16.0f, 30, 150);
@@ -150,12 +152,12 @@ death_state:
         }
         break;
     }
-    case 3:
+    case player_state::clearing_lasers:
         if (state_timer.equals(4)) {}
         else if (state_timer.equals(15)) context->laser_controller()->cancel_all(1, 0);
         else if (state_timer.equals(30)) {}
         break;
-    case 5: {
+    case player_state::knockback: {
         FVector movement;
         direction.to_vector(movement, nullptr, constants::one);
         normalize_to_length(movement, movement,
@@ -164,33 +166,33 @@ death_state:
         apply_move_delta(static_cast<std::int32_t>(movement.x * constants::one_hundred_twenty_eight),
                          static_cast<std::int32_t>(movement.y * constants::one_hundred_twenty_eight));
         if (state_timer.at_least(40)) {
-            state = 1;
+            state = player_state::normal;
             state_timer = 0;
         }
         break;
     }
     }
-    if (unused_countdown.greater_than(0)) unused_countdown--;
+    if (never_started_countdown.greater_than(0)) never_started_countdown--;
     if (invulnerability_timer.greater_than(0)) {
         invulnerability_timer--;
         auto& display = animation;
         if (state_timer.every(3) != 0) {
             display.set_secondary_color(0xff0000ffu);
-            display.base.flags.script_bits.color_mode = 1;
-        } else animation.base.flags.script_bits.color_mode = 0;
+            display.base.flags.script_bits.color_mode = anm_color_mode::secondary;
+        } else animation.base.flags.script_bits.color_mode = anm_color_mode::primary;
     } else {
-        animation.base.flags.script_bits.color_mode = 0;
+        animation.base.flags.script_bits.color_mode = anm_color_mode::primary;
         if (clock_accelerated() != 0) {
             auto& display = animation;
             if (state_timer % 8 < 4) {
                 display.set_secondary_color(0xffff0000u);
-                display.base.flags.script_bits.color_mode = 1;
+                display.base.flags.script_bits.color_mode = anm_color_mode::secondary;
             }
         } else if (1.01f < motion_scale_value()) {
             auto& display = animation;
             if (state_timer % 8 < 4) {
                 display.set_secondary_color(0xffffff00u);
-                display.base.flags.script_bits.color_mode = 1;
+                display.base.flags.script_bits.color_mode = anm_color_mode::secondary;
             }
         }
     }

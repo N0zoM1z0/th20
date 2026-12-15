@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "Player.hpp"
 #include "PlayerShotRecord.hpp"
 #include "Bullet.hpp"
@@ -12,7 +13,7 @@ std::int32_t ShotInf::update_cancellation_strip() {
         auto& stopped=motion; stopped.set_speed(0.0f);
         auto& frozen=motion; frozen.set_frozen(1);
         cancel_animation_handle_mode2(animation);
-        process_sound.request_effect_at(27,player_index==0?-100.0f:100.0f);
+        process_sound.request_effect_at(sound_effect::shot_burst,player_index==0?-100.0f:100.0f);
     } else if (auto& clock=age; clock.greater_than(record->cancellation_frame)) {
         if (auto& clock=age; clock.at_most(record->cancellation_frame+10)) {
             FVector displacement;

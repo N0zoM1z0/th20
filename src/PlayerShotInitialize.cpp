@@ -1,3 +1,5 @@
+#include "AnimationProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "PlayerShotRecord.hpp"
@@ -24,7 +26,7 @@ std::int32_t ShotInf::initialize(std::int32_t packed_record, std::int32_t frame,
                                     const FVector& position, PlayerOption* option, std::int32_t index) {
     select_player(index);
     auto* record = context->player()->shot_record(packed_record);
-    state = 1;
+    state = player_shot_state::active;
     record_index = packed_record;
     age = 0;
     damage_amount = record->damage;
@@ -90,10 +92,10 @@ std::int32_t ShotInf::initialize(std::int32_t packed_record, std::int32_t frame,
     animation = animation_file->spawn(nullptr, record->animation_script, -1, nullptr);
     auto* animation = this->animation.resolve();
     switch (animation->base.flags.orientation_bits.auto_rotate_mode) {
-    case 1:
+    case anm_auto_rotate::face_heading:
         animation->set_rotation(record->angle);
         break;
-    case 2: {
+    case anm_auto_rotate::face_heading_upright: {
         Angle angle(record->angle);
         if (static_cast<float>(angle) >= constants::negative_pi / 2.0f &&
             static_cast<float>(angle) <= constants::pi / 2.0f) {
@@ -105,13 +107,13 @@ std::int32_t ShotInf::initialize(std::int32_t packed_record, std::int32_t frame,
         }
         break;
     }
-    case 3:
+    case anm_auto_rotate::face_away:
         animation->set_rotation(normalize_angle(record->angle + constants::pi));
         break;
-    case 4:
+    case anm_auto_rotate::heading_plus_quarter_turn:
         animation->set_rotation(normalize_angle(record->angle + constants::pi / 2.0f));
         break;
-    case 5:
+    case anm_auto_rotate::heading_minus_quarter_turn:
         animation->set_rotation(normalize_angle(record->angle - constants::pi / 2.0f));
         break;
     }

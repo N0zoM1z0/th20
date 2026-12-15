@@ -1,3 +1,4 @@
+#include "EclProtocol.hpp"
 #include "ProgressSaveManager.hpp"
 #include "LockRegistry.hpp"
 #include "Session.hpp"
@@ -28,7 +29,7 @@ std::int32_t ScoreInf::configuration_choice(
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
     verify_metadata();
     std::int32_t value;
-    if (session.mode() == 4)
+    if (session.mode() == difficulty::extra)
         value = metadata().extra_choices[player][component];
     else
         value = metadata().choices[player][component];

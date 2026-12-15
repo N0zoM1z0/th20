@@ -1,5 +1,6 @@
 // Vsync frame runner: function-chain update/draw, the D3D9 scene and a paced
 // Present. The frame gate is a constant-true test.
+#include "SystemProtocol.hpp"
 #include "WindowState.hpp"
 #include "Graphics.hpp"
 #include "FunctionChainController.hpp"
@@ -26,7 +27,7 @@ std::int32_t WindowState::run_frame_vsync() {
         if (static_cast<int>(process_graphics.configuration.frame_skip)+1 <= draw_counter) {
             process_graphics.get_device()->BeginScene();
             current_animation_pool->reset_staging_buffers();
-            process_graphics.fog_enable_state=0xff;
+            process_graphics.fog_enable_state=graphics_state_cache::unknown;
             graphics_disable_fog(&process_graphics);
             process_chain->draw();
             current_animation_pool->flush_draws();

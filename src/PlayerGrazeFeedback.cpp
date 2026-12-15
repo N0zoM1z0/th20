@@ -1,4 +1,5 @@
 // Player bullet-graze feedback state machine.
+#include "SystemProtocol.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
 #include "ItemResourceOwners.hpp"
@@ -39,5 +40,5 @@ void PlayerInf::record_bullet_graze(const FVector& location, std::uint32_t bulle
         const std::int32_t reward_amount = reward;
         player_record(0)->add_point_value_bonus(reward_amount);
     }
-    process_sound.request_effect_at(42,location.x);
+    process_sound.request_effect_at(sound_effect::graze,location.x);
 }

@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "StoneYellowFirst.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"

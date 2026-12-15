@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserCurveInf.hpp"
 #include "AnimationFile.hpp"
 #include "Bullet.hpp"
@@ -20,7 +21,7 @@ std::int32_t LaserCurveInf::cancel_segments(std::uint8_t* segment_mask,
              ++read, ++span_length) {
             segment_mask[span_length] = segment_mask[read];
         }
-        if (trail_mode != 0) {
+        if (trail_mode != laser_trail_mode::path_samples) {
             span_length = 0;
             for (std::int32_t read = cursor; read < static_cast<std::int32_t>(parameters.count);
                  ++read, ++span_length) {
@@ -49,7 +50,7 @@ std::int32_t LaserCurveInf::cancel_segments(std::uint8_t* segment_mask,
             ++cursor;
             ++span_length;
         }
-        if (trail_mode == 0 && span_length >= 4) {
+        if (trail_mode == laser_trail_mode::path_samples && span_length >= 4) {
             LaserType2Parameters split_parameters(parameters);
             split_parameters.path = &path_state;
             split_parameters.count = span_length;

@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "AnimationCornerProjectionOwner.hpp"
 #include "SprtCtrlInf.hpp"
 
@@ -10,7 +11,7 @@ static_assert(sizeof(FVector) == 12);
 
 void SprtInf::project_corners(FVector* corners) {
     switch (base.flags.modes.animation_mode) {
-    case 0:
+    case anm_draw_mode::quad:
         current_animation_pool->project_axis_aligned_corners(
             this,
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[0],
@@ -18,7 +19,7 @@ void SprtInf::project_corners(FVector* corners) {
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[2],
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[3]);
         break;
-    case 1:
+    case anm_draw_mode::quad_rotated:
         current_animation_pool->project_rotated_corners(
             this,
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[0],
@@ -26,8 +27,8 @@ void SprtInf::project_corners(FVector* corners) {
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[2],
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[3]);
         break;
-    case 2:
-    case 3:
+    case anm_draw_mode::quad_unsnapped:
+    case anm_draw_mode::quad_rotated_alt:
         current_animation_pool->project_axis_aligned_corners(
             this,
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[0],

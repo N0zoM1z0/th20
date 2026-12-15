@@ -1,3 +1,4 @@
+#include "EclProtocol.hpp"
 #include "EndingMessage.hpp"
 
 #include "DiagnosticLog.hpp"
@@ -66,11 +67,11 @@ std::int32_t EndingInf::initialize() {
             ending_flags.bits |= 2u;
         }
         progress_save_manager->metadata().ending_seen[ending_index] |= 1;
-        if (session.mode() == 1) {
+        if (session.mode() == difficulty::normal) {
             progress_save_manager->metadata().ending_seen[ending_index] |= 2;
-        } else if (session.mode() == 2) {
+        } else if (session.mode() == difficulty::hard) {
             progress_save_manager->metadata().ending_seen[ending_index] |= 4;
-        } else if (session.mode() == 3) {
+        } else if (session.mode() == difficulty::lunatic) {
             progress_save_manager->metadata().ending_seen[ending_index] |= 8;
         }
         progress_save_manager->metadata().ending_seen[18] = 1;

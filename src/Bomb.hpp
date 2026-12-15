@@ -20,7 +20,7 @@ public:
     std::uint32_t unread_word_after_vtable;
     Timer age,secondary_age;
     Motion motion;
-    SprtID unused_animation,bomb_animation;
+    SprtID never_spawned_animation,bomb_animation;
     std::uint32_t unread_word_after_animations,unread_word_before_interpolation;
     IntegerInterpolation interpolation;
     SprtID unread_ac;

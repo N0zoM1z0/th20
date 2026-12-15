@@ -1,5 +1,7 @@
 // Player main frame update (0x004F9C30): movement input, focus effect,
 // walk animations, position history and option updates.
+#include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "Player.hpp"
 #include "InputInf.hpp"
 #include "EnemyController.hpp"
@@ -27,12 +29,12 @@ std::int32_t PlayerInf::update_main_frame() {
 
     // The special movement mode plays its own timed animation and skips
     // normal direction decoding until the mode timer ends.
-    if (movement_mode() != 0) {
+    if (movement_mode() != player_movement_mode::normal) {
         if (movement_mode_timer.equals(0)) suspend_option_animations();
         // Post-increment form: Timer::operator++(int) at 0x00423540.
         movement_mode_timer++;
-        if (movement_mode() == 1) {
-            if (movement_mode_timer.equals(1)) process_sound.request_effect(0x51, 0);
+        if (movement_mode() == player_movement_mode::warp_left) {
+            if (movement_mode_timer.equals(1)) process_sound.request_effect(sound_effect::warp_left, 0);
             dx = -0x100;
             dy = 0;
             if (movement_mode_timer.equals(8)) {
@@ -41,7 +43,7 @@ std::int32_t PlayerInf::update_main_frame() {
                 set_secondary_option_snap_frames(1);
             }
         } else {
-            if (movement_mode_timer.equals(1)) process_sound.request_effect(0x50, 0);
+            if (movement_mode_timer.equals(1)) process_sound.request_effect(sound_effect::warp_right, 0);
             dx = 0x100;
             dy = 0;
             if (movement_mode_timer.equals(8)) {
@@ -54,7 +56,7 @@ std::int32_t PlayerInf::update_main_frame() {
         if (movement_mode_timer.equals(8)) {}
         if (movement_mode_timer.at_least(16)) {
             clear_option_animations();
-            set_movement_mode(0);
+            set_movement_mode(player_movement_mode::normal);
         } else goto finish_normal_movement;
     }
 

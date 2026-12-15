@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "EnemyMovement.hpp"
 #include "Easing.hpp"
 
@@ -19,22 +20,22 @@ FVector EnemyMotionInterpolation::sample() {
         if (timer.at_least(duration)) {
             timer = duration;
             stop();
-            if (mode != 7 && mode != 17) return end;
+            if (mode != easing_mode::constant_velocity && mode != easing_mode::constant_acceleration) return end;
             else return start;
         }
     } else if (duration == 0) {
-        if (mode != 7 && mode != 17) return end;
+        if (mode != easing_mode::constant_velocity && mode != easing_mode::constant_acceleration) return end;
         else return start;
     }
     if ((flags.bits & 1) == 0) {
-        if (mode == 7) {
+        if (mode == easing_mode::constant_velocity) {
             start = FVector(start) + end;
             current = start;
-        } else if (mode == 17) {
+        } else if (mode == easing_mode::constant_acceleration) {
             start = FVector(start) + tangent_end;
             tangent_end = tangent_end + end;
             current = start;
-        } else if (mode == 8) {
+        } else if (mode == easing_mode::hermite) {
             const float t = timer.fraction() / static_cast<float>(duration);
             const float from_weight = (t-1.0f)*(t-1.0f)*(2.0f*t+1.0f);
             const float to_weight = t*t*(3.0f-2.0f*t);

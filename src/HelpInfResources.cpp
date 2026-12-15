@@ -1,3 +1,4 @@
+#include "MenuProtocol.hpp"
 #include "HelpInf.hpp"
 #include "AnimationFile.hpp"
 #include "SprtCtrlInf.hpp"
@@ -16,7 +17,7 @@ std::int32_t help_draw_callback(void* task) {
 }
 void load_help_image(void*) {
     current_help->image_bytes = read_game_resource(current_help->image_name, &current_help->image_size, 0);
-    current_help->phase = 3;
+    current_help->phase = help_phase::page_loaded;
     process_graphics.worker_0.close_and_detach();
 }
 void load_help_resources(void*) {
@@ -33,7 +34,7 @@ std::int32_t HelpInf::initialize() {
     draw_node = register_draw_disabled(92,help_draw_callback,this);
     process_graphics.start_background_task(load_help_resources,nullptr);
     timer = 0;
-    state = 0;
+    state = popup_state::starting;
     return 0;
 }
 void HelpInf::select_entry(std::int32_t index) {

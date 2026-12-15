@@ -1,3 +1,5 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "OptionTaskInf.hpp"
 #include "KeyConfigTaskInf.hpp"
 #include "TextLine.hpp"
@@ -25,33 +27,33 @@ std::int32_t OptionTaskInf::draw() {
     point.x -= 168.0f;
     point.y += 12.0f;
     current_ascii->set_alignment(1, 1);
-    for (int entry = 0; entry < 6; ++entry) {
+    for (int entry = option_entry::display_mode; entry < 6; ++entry) {
         saved = point;
         style_menu_entry(&point, entry, &cursor, flash_timer, shake_timer);
         current_ascii->render_format(point, option_labels[entry]);
         point.x += 240.0f;
         current_ascii->set_alignment(0, 1);
         switch (entry) {
-        case 0:
+        case option_entry::display_mode:
             switch (window_state.display_mode()) {
-            case 3: case 4: case 5: case 6: case 7:
+            case display_mode::windowed_small: case display_mode::windowed_medium: case display_mode::windowed_large: case display_mode::windowed_extra_large: case display_mode::windowed_huge:
                 current_ascii->render_format(point, "Window");
                 break;
-            case 0: case 1: case 2:
+            case display_mode::fullscreen_small: case display_mode::fullscreen_medium: case display_mode::fullscreen_large:
                 current_ascii->render_format(point, "FullScreen");
                 break;
-            case 8:
+            case display_mode::desktop_snapped:
                 current_ascii->render_format(point, "BorderlessDBD");
                 break;
-            case 9:
+            case display_mode::desktop_stretched:
                 current_ascii->render_format(point, "Borderless");
                 break;
             }
             break;
-        case 1:
+        case option_entry::music_volume:
             current_ascii->render_format(point, "%d%%", static_cast<std::int8_t>(process_graphics.configuration.music_volume));
             break;
-        case 2:
+        case option_entry::effect_volume:
             current_ascii->render_format(point, "%d%%", static_cast<std::int8_t>(process_graphics.configuration.effect_volume));
             break;
         }
@@ -67,23 +69,23 @@ std::int32_t OptionTaskInf::draw() {
     current_ascii->set_shadow_color(0xff000000);
     current_ascii->set_alignment(0, 0);
     switch (cursor.current_value()) {
-    case 0:
+    case option_entry::display_mode:
         current_ascii->JPrintf(FVector(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x89""\xe6""\x96""\xca""\x82""\xcc""\x90""\xdd""\x92""\xe8""\x82""\xf0""\x95""\xcf""\x8d""X\x82""\xb5""\x82""\xdc""\x82""\xb7""");
         current_ascii->JPrintf(FVector(position.x + 168.0f, position.y + 320.0f, 0.0f), option_display_descriptions[window_state.display_mode()]);
         break;
-    case 1:
+    case option_entry::music_volume:
         current_ascii->JPrintf(FVector(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x89""\xb9""\x8a""y\x82""\xcc""\x89""\xb9""\x97""\xca""\x82""\xf0""\x95""\xcf""\x8d""X\x82""\xb5""\x82""\xdc""\x82""\xb7""");
         break;
-    case 2:
+    case option_entry::effect_volume:
         current_ascii->JPrintf(FVector(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x8c""\xf8""\x89""\xca""\x89""\xb9""\x82""\xcc""\x89""\xb9""\x97""\xca""\x82""\xf0""\x95""\xcf""\x8d""X\x82""\xb5""\x82""\xdc""\x82""\xb7""");
         break;
-    case 3:
+    case option_entry::key_config:
         current_ascii->JPrintf(FVector(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x83""R\x83""\x93""\x83""g\x83""\x8d""\x81""[\x83""\x89""\x81""[\x82""\xcc""\x90""\xdd""\x92""\xe8""\x82""\xf0""\x95""\xcf""\x8d""X\x82""\xb5""\x82""\xdc""\x82""\xb7""");
         break;
-    case 4:
+    case option_entry::restore_defaults:
         current_ascii->JPrintf(FVector(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x8f""\x89""\x8a""\xfa""\x90""\xdd""\x92""\xe8""\x82""\xc9""\x96""\xdf""\x82""\xb5""\x82""\xdc""\x82""\xb7""");
         break;
-    case 5:
+    case option_entry::back:
         current_ascii->JPrintf(FVector(position.x + 168.0f, position.y + 300.0f, 0.0f), "\x90""\xdd""\x92""\xe8""\x89""\xe6""\x96""\xca""\x82""\xa9""\x82""\xe7""\x96""\xdf""\x82""\xe8""\x82""\xdc""\x82""\xb7""");
         break;
     }

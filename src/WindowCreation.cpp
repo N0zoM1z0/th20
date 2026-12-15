@@ -1,5 +1,6 @@
 #define UNICODE
 #define _UNICODE
+#include "SystemProtocol.hpp"
 #include <Windows.h>
 #include <cstring>
 
@@ -32,9 +33,9 @@ std::int32_t WindowState::create_window(HINSTANCE__* instance) {
     window_class.lpszClassName = L"BASE";
     RegisterClassW(&window_class);
     set_display_mode(process_graphics.configuration.saved_display_mode);
-    process_graphics.presentation.Windowed = display_mode() >= 3 ? 1 : 0;
+    process_graphics.presentation.Windowed = display_mode() >= display_mode::windowed_small ? 1 : 0;
     if (process_graphics.configuration.frame_skip == 0 &&
-        process_graphics.configuration.presentation_mode == 2) {
+        process_graphics.configuration.presentation_mode == frame_pacing::vertical_sync) {
         flags.bits.unlimited = 1;
     } else {
         flags.bits.unlimited = 0;
@@ -50,7 +51,7 @@ std::int32_t WindowState::create_window(HINSTANCE__* instance) {
         const std::int32_t height = client_height;
         set_window(CreateWindowExW(0, L"BASE", title, WS_POPUP | WS_VISIBLE, 0, 0, width, height,
                                    nullptr, nullptr, instance, nullptr));
-    } else if (window_state.display_mode() != 8 && window_state.display_mode() != 9) {
+    } else if (window_state.display_mode() != display_mode::desktop_snapped && window_state.display_mode() != display_mode::desktop_stretched) {
         RECT rect = {0, 0, client_width, client_height};
         const DWORD style = WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX;
         AdjustWindowRectEx(&rect, style, FALSE, 0);
@@ -130,17 +131,17 @@ LRESULT CALLBACK window_procedure(HWND window, UINT message, WPARAM wparam, LPAR
             case SIZE_MAXIMIZED:
                 window_state.set_device_reset(1);
                 switch (window_state.display_mode()) {
-                case 3:
+                case display_mode::windowed_small:
                     window_state.set_display_mode(0);
                     break;
-                case 4:
+                case display_mode::windowed_medium:
                     window_state.set_display_mode(1);
                     break;
-                case 5:
+                case display_mode::windowed_large:
                 default:
                     window_state.set_display_mode(2);
                     break;
-                case 6:
+                case display_mode::windowed_extra_large:
                     window_state.set_display_mode(2);
                     break;
                 }
@@ -153,55 +154,55 @@ LRESULT CALLBACK window_procedure(HWND window, UINT message, WPARAM wparam, LPAR
         case VK_RETURN:
             window_state.set_device_reset(1);
             switch (window_state.display_mode()) {
-            case 3:
+            case display_mode::windowed_small:
                 window_state.set_display_mode(0);
                 break;
-            case 4:
+            case display_mode::windowed_medium:
                 window_state.set_display_mode(1);
                 break;
-            case 5:
+            case display_mode::windowed_large:
                 window_state.set_display_mode(2);
                 break;
-            case 6:
+            case display_mode::windowed_extra_large:
                 window_state.set_display_mode(2);
                 break;
-            case 7:
+            case display_mode::windowed_huge:
                 window_state.set_display_mode(2);
                 break;
-            case 0:
+            case display_mode::fullscreen_small:
                 window_state.set_display_mode(3);
                 break;
-            case 1:
+            case display_mode::fullscreen_medium:
                 window_state.set_display_mode(4);
                 break;
-            case 2:
-                if (process_graphics.configuration.scale_choice == 4) {
+            case display_mode::fullscreen_large:
+                if (process_graphics.configuration.scale_choice == scale_choice::huge) {
                     window_state.set_display_mode(7);
-                } else if (process_graphics.configuration.scale_choice == 3) {
+                } else if (process_graphics.configuration.scale_choice == scale_choice::extra_large) {
                     window_state.set_display_mode(6);
                 } else {
                     window_state.set_display_mode(5);
                 }
                 break;
-            case 8:
-            case 9:
+            case display_mode::desktop_snapped:
+            case display_mode::desktop_stretched:
                 switch (process_graphics.configuration.scale_choice) {
-                case 0:
+                case scale_choice::standard:
                     window_state.set_display_mode(3);
                     break;
-                case 1:
+                case scale_choice::medium:
                     window_state.set_display_mode(4);
                     break;
-                case 2:
+                case scale_choice::large:
                     window_state.set_display_mode(5);
                     break;
-                case 3:
+                case scale_choice::extra_large:
                     window_state.set_display_mode(6);
                     break;
-                case 4:
+                case scale_choice::huge:
                     window_state.set_display_mode(7);
                     break;
-                case 5:
+                case scale_choice::desktop:
                     window_state.set_display_mode(5);
                     break;
                 }
@@ -211,8 +212,8 @@ LRESULT CALLBACK window_procedure(HWND window, UINT message, WPARAM wparam, LPAR
         }
         break;
     case WM_SETCURSOR:
-        if (process_graphics.windowed() == 0 || window_state.display_mode() == 8 ||
-            window_state.display_mode() == 9) {
+        if (process_graphics.windowed() == 0 || window_state.display_mode() == display_mode::desktop_snapped ||
+            window_state.display_mode() == display_mode::desktop_stretched) {
             if (window_state.cursor_latch) {
                 SetCursor(LoadCursorW(nullptr, IDC_ARROW));
                 do {

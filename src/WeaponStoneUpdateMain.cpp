@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "WeaponStoneInfo.hpp"
 #include "GameController.hpp"
 #include "HudGauge.hpp"
@@ -16,10 +17,10 @@ extern GameInf* current_game_controller;
 
 std::int32_t WeaponStoneInf::update_main() {
     if (current_game_controller!=nullptr &&
-        current_game_controller->stage_clearing()!=0 && phase!=0) {
+        current_game_controller->stage_clearing()!=0 && phase!=stone_phase::charging) {
         aura.interrupt(1);
         aura=0u;
-        phase=0;
+        phase=stone_phase::charging;
         main_stone->end_phase();
     }
 
@@ -28,16 +29,16 @@ std::int32_t WeaponStoneInf::update_main() {
         current_front!=nullptr && current_front->has_dialogue()==0) {
         bool allow_cancellation = (player_record(0)->main_stone_value()==5 ||
             player_record(0)->main_stone_value()==7) ? false : true;
-        if (phase==2) {
+        if (phase==stone_phase::guard_broken) {
             if (main_stone->end_phase()==0) {
                 radius=128.0f;
                 if (allow_cancellation) bullet_cancel_timer=60;
                 goto phase_complete;
             }
-            phase=1;
+            phase=stone_phase::active;
         }
 
-        if (phase==1) {
+        if (phase==stone_phase::active) {
             if (!bullet_animation_handle_valid(aura)) {
                 aura=animation_file->spawn(
                     "aura",0x1d,player(0)->position_ref(),0.0f,-1,nullptr);
@@ -55,7 +56,7 @@ std::int32_t WeaponStoneInf::update_main() {
 
                 aura.interrupt(1);
                 aura=0u;
-                phase=0;
+                phase=stone_phase::charging;
                 initialize_phase_effect();
                 player_record(0)->set_weapon_gauge(0);
             }

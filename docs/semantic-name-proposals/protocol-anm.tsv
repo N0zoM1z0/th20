@@ -1,0 +1,259 @@
+domain	value	name	evidence
+anm_opcode	-1	end_of_script	AnimationUpdate.cpp:90: sentinel opcode; shares case 0x1; also terminates the interrupt-label scan
+anm_opcode	0	nop	AnimationOpcodeDispatchTable.cpp:5: no case label; anm_opcode_case_index maps it to the default (no-op) handler
+anm_opcode	0x1	delete_vm	AnimationUpdate.cpp:91: hides (visible=0), sets instruction_offset=-1, returns finished(1)
+anm_opcode	0x2	halt	AnimationUpdate.cpp:96: instruction_offset=-1, returns alive(0); animation stays without script
+anm_opcode	0x3	stop	AnimationUpdate.cpp:765: waits for pending_interrupt (waiting_for_interrupt=1), else jumps to matching interrupt label
+anm_opcode	0x4	stop_hidden	AnimationUpdate.cpp:762: visible=0 then falls through to opcode 3 stop
+anm_opcode	0x5	interrupt_label	AnimationUpdate.cpp:785: no case label; compared in the interrupt scan (opcode==5 && first_operand==pending_interrupt, -1 = fallback)
+anm_opcode	0x6	wait	AnimationUpdate.cpp:750: subtracts operand frames from script_time
+anm_opcode	0x7	interrupt_return	AnimationUpdate.cpp:822: restores script_time=base.timer and instruction_offset=interrupt_return_offset
+anm_opcode	0x64	set_int	AnimationUpdate.cpp:2258: *integer_argument(0) = operand 1
+anm_opcode	0x65	set_float	AnimationUpdate.cpp:2269: *float_argument(0) = operand 1
+anm_opcode	0x66	add_int	AnimationUpdate.cpp:2462: int target += operand
+anm_opcode	0x67	add_float	AnimationUpdate.cpp:2475: float target += operand
+anm_opcode	0x68	subtract_int	AnimationUpdate.cpp:2488: int target -= operand
+anm_opcode	0x69	subtract_float	AnimationUpdate.cpp:2501: float target -= operand
+anm_opcode	0x6a	multiply_int	AnimationUpdate.cpp:2514: int target *= operand
+anm_opcode	0x6b	multiply_float	AnimationUpdate.cpp:2527: float target *= operand
+anm_opcode	0x6c	divide_int	AnimationUpdate.cpp:2540: int target /= operand
+anm_opcode	0x6d	divide_float	AnimationUpdate.cpp:2553: float target /= operand
+anm_opcode	0x6e	modulo_int	AnimationUpdate.cpp:2566: int target %= operand
+anm_opcode	0x6f	modulo_float	AnimationUpdate.cpp:2579: float target = floating_remainder(target, operand)
+anm_opcode	0x70	set_int_sum	AnimationUpdate.cpp:2280: int target = a + b
+anm_opcode	0x71	set_float_sum	AnimationUpdate.cpp:2298: float target = a + b
+anm_opcode	0x72	set_int_difference	AnimationUpdate.cpp:2316: int target = a - b
+anm_opcode	0x73	set_float_difference	AnimationUpdate.cpp:2334: float target = a - b
+anm_opcode	0x74	set_int_product	AnimationUpdate.cpp:2352: int target = a * b
+anm_opcode	0x75	set_float_product	AnimationUpdate.cpp:2370: float target = a * b
+anm_opcode	0x76	set_int_quotient	AnimationUpdate.cpp:2388: int target = a / b
+anm_opcode	0x77	set_float_quotient	AnimationUpdate.cpp:2406: float target = a / b
+anm_opcode	0x78	set_int_remainder	AnimationUpdate.cpp:2424: int target = a % b
+anm_opcode	0x79	set_float_remainder	AnimationUpdate.cpp:2442: float target = floating_remainder(a, b)
+anm_opcode	0x7a	set_int_random	AnimationUpdate.cpp:2599: int target = progress_random.bounded(limit)
+anm_opcode	0x7b	set_float_random	AnimationUpdate.cpp:2612: float target = progress_random.range(range)
+anm_opcode	0x7c	set_sine	AnimationUpdate.cpp:2625: float target = sine(x)
+anm_opcode	0x7d	set_cosine	AnimationUpdate.cpp:2638: float target = cosine(x)
+anm_opcode	0x7e	set_tangent	AnimationUpdate.cpp:2651: float target = tanf(x)
+anm_opcode	0x7f	set_arccosine	AnimationUpdate.cpp:2664: float target = arccosine(x)
+anm_opcode	0x80	set_arctangent	AnimationUpdate.cpp:2677: float target = arctangent_single(x)
+anm_opcode	0x81	normalize_angle	AnimationUpdate.cpp:2690: float target = add_angles(x, 0) (wrap to [-pi, pi])
+anm_opcode	0x82	set_polar_components	AnimationUpdate.cpp:2703: polar_components(x_target, y_target, angle, radius)
+anm_opcode	0x83	set_random_circle_point	AnimationUpdate.cpp:2729: random radius in [inner, outer] and random angle; writes polar x/y to two float targets
+anm_opcode	0xc8	jump	AnimationUpdate.cpp:514: script_time=operand 1, instruction_offset=operand 0, refetch
+anm_opcode	0xc9	decrement_jump	AnimationUpdate.cpp:519: decrements the counter variable; jumps while it stays > 0
+anm_opcode	0xca	jump_if_int_equal	AnimationUpdate.cpp:2773: int a == b -> take_conditional_jump
+anm_opcode	0xcb	jump_if_float_equal	AnimationUpdate.cpp:2791: float a == b
+anm_opcode	0xcc	jump_if_int_not_equal	AnimationUpdate.cpp:2809: int a != b
+anm_opcode	0xcd	jump_if_float_not_equal	AnimationUpdate.cpp:2827: float a != b
+anm_opcode	0xce	jump_if_int_less	AnimationUpdate.cpp:2845: int a < b
+anm_opcode	0xcf	jump_if_float_less	AnimationUpdate.cpp:2863: float a < b
+anm_opcode	0xd0	jump_if_int_less_equal	AnimationUpdate.cpp:2881: int a <= b
+anm_opcode	0xd1	jump_if_float_less_equal	AnimationUpdate.cpp:2899: float a <= b
+anm_opcode	0xd2	jump_if_int_greater	AnimationUpdate.cpp:2917: int a > b
+anm_opcode	0xd3	jump_if_float_greater	AnimationUpdate.cpp:2935: float a > b
+anm_opcode	0xd4	jump_if_int_greater_equal	AnimationUpdate.cpp:2953: int a >= b
+anm_opcode	0xd5	jump_if_float_greater_equal	AnimationUpdate.cpp:2971: float a >= b
+anm_opcode	0x12c	set_sprite	AnimationUpdate.cpp:324: visible=1; sprite_remap_callback; apply_sprite(index); index<0 uses ascii sprite 0x120
+anm_opcode	0x12d	set_sprite_random	AnimationUpdate.cpp:348: as set_sprite with index = base + progress_random.next() % range
+anm_opcode	0x12e	set_draw_mode	AnimationUpdate.cpp:1357: base.flags.modes.animation_mode = operand; texture_combine_mode = 0
+anm_opcode	0x12f	set_blend_mode	AnimationUpdate.cpp:664: base.flags.modes.blend_mode = operand (anm_blend_mode)
+anm_opcode	0x130	set_layer	AnimationUpdate.cpp:2756: this->set_layer(operand byte)
+anm_opcode	0x131	set_depth_write_disabled	AnimationUpdate.cpp:863: state_bits.depth_write_disabled = operand
+anm_opcode	0x132	set_follow_stage_camera	AnimationUpdate.cpp:868: script_bits.follow_stage_camera = operand (adds viewport 3 final_vector each step)
+anm_opcode	0x133	set_random_mode	AnimationUpdate.cpp:2769: state_bits.random_mode = operand
+anm_opcode	0x134	flip_x	AnimationUpdate.cpp:537: toggles flip_bits bit 0 and negates scale.x
+anm_opcode	0x135	flip_y	AnimationUpdate.cpp:543: toggles flip_bits bit 1 and negates scale.y
+anm_opcode	0x136	set_visible	AnimationUpdate.cpp:827: visibility_bits.visible = operand byte
+anm_opcode	0x137	set_filter_mode	AnimationUpdate.cpp:873: render_bits.filter_mode = operand (sampler MAG/MIN point vs linear)
+anm_opcode	0x138	set_texture_address_modes	AnimationUpdate.cpp:2205: orientation_bits.address_mode_u / script_bits.address_mode_v
+anm_opcode	0x139	set_scale_mode	AnimationUpdate.cpp:2224: flags.scale_mode = operand; sets state bit 0x800000 (scale_mode_explicit)
+anm_opcode	0x13a	set_inherit_root_rotation	AnimationUpdate.cpp:2236: state_bits.inherit_root_rotation = operand
+anm_opcode	0x13b	set_inherit_parent_color	AnimationUpdate.cpp:560: state_bits.inherit_parent_color = operand byte
+anm_opcode	0x13c	enable	AnimationUpdate.cpp:564: state_flags |= 1 (bit 0 gates SprtCtrlInf::draw)
+anm_opcode	0x13d	disable	AnimationUpdate.cpp:568: state_flags &= ~1
+anm_opcode	0x13e	set_inherit_root_scale	AnimationUpdate.cpp:2247: state_bits.inherit_root_scale = operand
+anm_opcode	0x13f	set_sprite_by_direction	AnimationUpdate.cpp:257: picks one of four sprite operands by rotation_z quadrant (right/down/up/left)
+anm_opcode	0x190	set_position	AnimationUpdate.cpp:668: base.position (or position_offset when state bit 6 is set) = (x,y,z)
+anm_opcode	0x191	set_rotation	AnimationUpdate.cpp:578: base.rotation = (x,y,z); rotation dirty bit 2
+anm_opcode	0x192	set_scale	AnimationUpdate.cpp:378: base.scale = (x,y); scale dirty bit 4
+anm_opcode	0x193	set_alpha	AnimationUpdate.cpp:438: color_channels.alpha = operand
+anm_opcode	0x194	set_color	AnimationUpdate.cpp:449: color_channels.red/green/blue = operands
+anm_opcode	0x195	set_secondary_alpha	AnimationUpdate.cpp:476: secondary_color_channels.alpha = operand
+anm_opcode	0x196	set_secondary_color	AnimationUpdate.cpp:487: secondary_color_channels.red/green/blue = operands
+anm_opcode	0x197	interpolate_position	AnimationUpdate.cpp:878: position_interpolation: duration, easing mode, end (x,y,z)
+anm_opcode	0x198	interpolate_color	AnimationUpdate.cpp:1052: interpolate_primary_rgb(duration, mode, current, target)
+anm_opcode	0x199	interpolate_alpha	AnimationUpdate.cpp:1077: fade_alpha(duration, mode, current alpha, target)
+anm_opcode	0x19a	interpolate_rotation	AnimationUpdate.cpp:1146: rotation_interpolation to (x,y,z)
+anm_opcode	0x19b	interpolate_rotation_z	AnimationUpdate.cpp:1181: rotation_z_interpolation (Angle) to target z
+anm_opcode	0x19c	interpolate_scale	AnimationUpdate.cpp:1205: interpolate_scale_range(duration, mode, scale, target)
+anm_opcode	0x19d	interpolate_secondary_color	AnimationUpdate.cpp:1099: interpolate_rgb on secondary_color_channels
+anm_opcode	0x19e	interpolate_secondary_alpha	AnimationUpdate.cpp:1124: interpolate_secondary_alpha(duration, mode, start, target)
+anm_opcode	0x19f	set_rotation_speed	AnimationUpdate.cpp:606: set_rotation_speed(x,y,z)
+anm_opcode	0x1a0	set_scale_speed	AnimationUpdate.cpp:631: set_scale_speed(x,y)
+anm_opcode	0x1a1	interpolate_alpha_linear	AnimationUpdate.cpp:649: fade_alpha(duration, mode 0, current alpha, target)
+anm_opcode	0x1a2	capture_screen_uv	AnimationUpdate.cpp:1452: project_corners then normalize into uv_corners/uv_size
+anm_opcode	0x1a3	set_continuous_screen_uv	AnimationUpdate.cpp:1463: state_bits.continuous_screen_uv = operand (per-step corner projection)
+anm_opcode	0x1a4	interpolate_position_hermite	AnimationUpdate.cpp:970: position_interpolation with explicit start/end tangents, mode 8
+anm_opcode	0x1a5	set_anchor	AnimationUpdate.cpp:832: flags.horizontal_anchor / vertical_anchor from two packed 16-bit operands
+anm_opcode	0x1a6	adopt_entity_position	AnimationUpdate.cpp:1362: base.position = entity_position; entity_position = 0
+anm_opcode	0x1a7	set_color_mode	AnimationUpdate.cpp:2760: script_bits.color_mode = operand (primary/secondary/gradient color selection)
+anm_opcode	0x1a8	set_auto_rotate_mode	AnimationUpdate.cpp:2765: orientation_bits.auto_rotate_mode = operand
+anm_opcode	0x1a9	set_u_scroll_speed	AnimationUpdate.cpp:839: base.u_scroll_speed = operand; motion bit 0x80000
+anm_opcode	0x1aa	set_v_scroll_speed	AnimationUpdate.cpp:851: base.v_scroll_speed = operand; motion bit 0x80000
+anm_opcode	0x1ab	interpolate_u_scroll_speed	AnimationUpdate.cpp:1290: u_scroll_speed_interpolation to target
+anm_opcode	0x1ac	interpolate_v_scroll_speed	AnimationUpdate.cpp:1324: v_scroll_speed_interpolation to target
+anm_opcode	0x1ad	set_uv_scale	AnimationUpdate.cpp:418: base.uv_scale = (x,y); uv dirty bit 8
+anm_opcode	0x1ae	interpolate_uv_scale	AnimationUpdate.cpp:1262: interpolate_uv_scale(duration, mode, uv_scale, target)
+anm_opcode	0x1af	set_unread_script_toggle	AnimationUpdate.cpp:2752: state_bits.unread_script_toggle = operand (field has no known reader)
+anm_opcode	0x1b0	set_ignore_game_speed	AnimationUpdate.cpp:100: state_bits.ignore_game_speed = operand
+anm_opcode	0x1b1	interpolate_position_polar	AnimationUpdate.cpp:926: position_interpolation end = polar(angle, radius)
+anm_opcode	0x1b2	set_secondary_scale	AnimationUpdate.cpp:398: base.secondary_scale = (x,y)
+anm_opcode	0x1b3	interpolate_secondary_scale	AnimationUpdate.cpp:1234: interpolate_secondary_scale(duration, mode, secondary_scale, target)
+anm_opcode	0x1b4	set_anchor_offset	AnimationUpdate.cpp:720: base.anchor_offset = (x,y)
+anm_opcode	0x1b5	set_rotation_order	AnimationUpdate.cpp:739: orientation_bits.rotation_order = operand (XYZ order used by mode 7/8)
+anm_opcode	0x1b6	set_viewport_placement	AnimationUpdate.cpp:2747: placement_bits.viewport_placement_mode = operand byte
+anm_opcode	0x1b7	set_camera_fade	AnimationUpdate.cpp:572: camera_fade_enabled, camera_fade_start, camera_fade_end
+anm_opcode	0x1b8	reset_flip	AnimationUpdate.cpp:549: undoes flip_x/flip_y scale negation and clears flip_bits
+anm_opcode	0x1b9	set_position_offset	AnimationUpdate.cpp:695: base.position_offset = (x,y,z)
+anm_opcode	0x1f4	spawn_child	AnimationUpdate.cpp:111: spawn_child(script, this, 0): normal list
+anm_opcode	0x1f5	spawn_child_secondary	AnimationUpdate.cpp:173: spawn_child(script, this, 4): secondary renderer list
+anm_opcode	0x1f6	spawn_child_front	AnimationUpdate.cpp:158: spawn_child(script, this, 2): main front list
+anm_opcode	0x1f7	spawn_child_secondary_front	AnimationUpdate.cpp:188: spawn_child(script, this, 6): secondary front list
+anm_opcode	0x1f8	spawn_child_and_update	AnimationUpdate.cpp:226: spawn_child_and_update(script, this, 0)
+anm_opcode	0x1f9	spawn_child_at	AnimationUpdate.cpp:126: spawn_child (flag 4 if state bit 18) then child position_offset = (x,y)
+anm_opcode	0x1fa	spawn_child_and_update_at	AnimationUpdate.cpp:211: spawn_child_and_update then child position_offset = transform_direction((x,y))
+anm_opcode	0x1fb	set_detached_from_root	AnimationUpdate.cpp:2194: state_bits.detached_from_root = operand
+anm_opcode	0x1fc	spawn_effect	AnimationUpdate.cpp:241: particle_effect_info_for_session(0)->spawn_effect(index, this, this)
+anm_opcode	0x1fd	copy_parent_variables	AnimationUpdate.cpp:203: base.variables = parent->base.variables
+anm_opcode	0x1fe	spawn_child_front_at	AnimationUpdate.cpp:142: spawn_child flag 2 (6 if state bit 18) then child position_offset = (x,y)
+anm_opcode	0x258	set_textured_circle	AnimationUpdate.cpp:1369: draw mode 9; geometry texture_circle_segment_count*2 sprtVERTEXC
+anm_opcode	0x259	set_textured_arc_even	AnimationUpdate.cpp:1404: draw mode 13; geometry texture_arc_even_segment_count*2
+anm_opcode	0x25a	set_textured_arc	AnimationUpdate.cpp:1416: draw mode 14; geometry texture_arc_segment_count*2
+anm_opcode	0x25b	set_shape_rect	AnimationUpdate.cpp:1474: draw mode 16; sprite_size = (width, height)
+anm_opcode	0x25c	set_shape_polygon	AnimationUpdate.cpp:1594: draw mode 17; radius, segment count
+anm_opcode	0x25d	set_shape_polygon_outline	AnimationUpdate.cpp:1818: draw mode 18; radius, segment count
+anm_opcode	0x25e	set_shape_rect_gradient	AnimationUpdate.cpp:1494: draw mode 20; width, height
+anm_opcode	0x25f	set_shape_rect_outline	AnimationUpdate.cpp:1514: draw mode 21; width, height
+anm_opcode	0x260	set_shape_rect_outline_gradient	AnimationUpdate.cpp:1534: draw mode 22; width, height
+anm_opcode	0x261	set_textured_cylinder	AnimationUpdate.cpp:1428: draw mode 24; world geometry texture_cylinder_segment_count*2
+anm_opcode	0x262	set_textured_ring_3d	AnimationUpdate.cpp:1440: draw mode 25; world geometry texture_ring_segment_count*2
+anm_opcode	0x263	set_shape_ring	AnimationUpdate.cpp:1838: draw mode 19; radius, band width, segment count
+anm_opcode	0x264	set_shape_rect_closed_strip	AnimationUpdate.cpp:1574: draw mode 27; width, height
+anm_opcode	0x265	set_shape_line	AnimationUpdate.cpp:1554: draw mode 26; length, height
+anm_opcode	0x266	set_shape_triangle	AnimationUpdate.cpp:2170: draw mode 28; width, height
+anm_opcode	0x267	set_shape_ring_outer	AnimationUpdate.cpp:1866: draw mode 29; ring grown by half the band width
+anm_opcode	0x268	set_shape_ring_inner	AnimationUpdate.cpp:1894: draw mode 30; ring shrunk by half the band width
+anm_opcode	0x269	set_shape_ellipse_fan	AnimationUpdate.cpp:1922: draw mode 31; radius, segment count
+anm_opcode	0x26a	set_shape_point	AnimationUpdate.cpp:2190: draw mode 32; no operands
+anm_opcode	0x26b	set_shape_ellipse_outline	AnimationUpdate.cpp:1942: draw mode 33; radius, segment count
+anm_opcode	0x26c	set_shape_rotated_ring	AnimationUpdate.cpp:1962: draw mode 34; radius, band width, segment count
+anm_opcode	0x26d	set_shape_rotated_ring_outer	AnimationUpdate.cpp:1990: draw mode 35
+anm_opcode	0x26e	set_shape_rotated_ring_inner	AnimationUpdate.cpp:2018: draw mode 36
+anm_opcode	0x26f	set_shape_rounded_fan	AnimationUpdate.cpp:1614: draw mode 37; width, height, corner radius, segment count
+anm_opcode	0x270	set_shape_rounded_outline	AnimationUpdate.cpp:1650: draw mode 38; width, height, corner radius, segment count
+anm_opcode	0x271	set_shape_rounded_ring	AnimationUpdate.cpp:1686: draw mode 39; plus band width
+anm_opcode	0x272	set_shape_rounded_ring_outer	AnimationUpdate.cpp:1730: draw mode 40
+anm_opcode	0x273	set_shape_rounded_ring_inner	AnimationUpdate.cpp:1774: draw mode 41
+anm_opcode	0x274	set_shape_alternating_fan	AnimationUpdate.cpp:2046: draw mode 42; radius, point_count<<1
+anm_opcode	0x275	set_shape_alternating_outline	AnimationUpdate.cpp:2066: draw mode 43; radius, point_count<<1
+anm_opcode	0x276	set_shape_alternating_strip	AnimationUpdate.cpp:2086: draw mode 44; radius, band width, point_count<<1
+anm_opcode	0x277	set_shape_alternating_strip_outer	AnimationUpdate.cpp:2114: draw mode 45
+anm_opcode	0x278	set_shape_alternating_strip_inner	AnimationUpdate.cpp:2142: draw mode 46
+anm_opcode	0x279	set_textured_ring_mesh	AnimationUpdate.cpp:1381: draw mode 47; world geometry textured_mesh_segment_count*2
+anm_opcode	0x27a	set_textured_triangle_3d	AnimationUpdate.cpp:1396: draw mode 48; allocate_geometry(0x54) = 3 world vertices
+anm_draw_mode	0	quad	AnimationDraw.cpp:72: draw_quad_mode0: axis-aligned corners, render_quad options=1 (pixel-snapped edges)
+anm_draw_mode	1	quad_rotated	AnimationDraw.cpp:76: draw_quad_mode1: project_rotated_corners, render_quad options=0
+anm_draw_mode	2	quad_unsnapped	AnimationDraw.cpp:124: draw_quad_mode2: axis-aligned corners, render_quad options=0
+anm_draw_mode	3	quad_rotated_alt	AnimationDraw.cpp:128: draw_quad_mode1 like mode 1, but project_corners treats it as axis-aligned (AnimationCornerProjectionDispatch.cpp:29)
+anm_draw_mode	4	billboard	AnimationDraw.cpp:80: draw_quad_mode4: prepare_complex_mode6 (D3DXVec3Project of 3D position) + render_quad, no fog
+anm_draw_mode	5	rotated_3d_quad	AnimationDraw.cpp:84: draw_quad_mode5: prepare_simple_mode7 (D3DX XYZ rotation matrix) + render_quad, no fog
+anm_draw_mode	6	billboard_fog	AnimationDraw.cpp:88: draw_complex_mode6: mode 6 projection with per-vertex fog color
+anm_draw_mode	7	rotated_3d_quad_fog	AnimationDraw.cpp:92: draw_simple_mode7: mode 7 transform with per-lane fog color
+anm_draw_mode	8	world_matrix_quad	AnimationDraw.cpp:96: draw_simple_mode8: full world matrix with rotation_order
+anm_draw_mode	9	textured_circle	AnimationDraw.cpp:107: draw_strip_mode9 screen triangle strip; opcode 0x258; geometry built in AnimationGeometry.cpp:43
+anm_draw_mode	10	no_draw	AnimationDraw.cpp:329: shares the zero-result default path; no routine
+anm_draw_mode	11	textured_fan	AnimationDraw.cpp:112: draw_strip_mode11: screen D3DPT_TRIANGLEFAN (FVF 0x144)
+anm_draw_mode	12	textured_strip_mesh	AnimationDraw.cpp:108: draw_strip_mode9; set by Graphics::create_grid_strip/create_surface_strip (GraphicsMesh.cpp:11)
+anm_draw_mode	13	textured_arc_even	AnimationDraw.cpp:109: draw_strip_mode9; opcode 0x259; geometry AnimationGeometry.cpp:130
+anm_draw_mode	14	textured_arc	AnimationDraw.cpp:110: draw_strip_mode9; opcode 0x25a; angle from normalized rotation.z
+anm_draw_mode	15	world_matrix_quad_fog	AnimationDraw.cpp:100: draw_simple_mode8 wrapped in graphics_enable_fog/disable_fog
+anm_draw_mode	16	rect	AnimationDraw.cpp:134,190: draw_rect with primary color twice; opcode 0x25b
+anm_draw_mode	17	polygon	AnimationDraw.cpp:135,230: draw_simple_fan; opcode 0x25c
+anm_draw_mode	18	polygon_outline	AnimationDraw.cpp:136,266: draw_simple_line; opcode 0x25d
+anm_draw_mode	19	ring	AnimationDraw.cpp:137,269: draw_polar_strip(width, height); opcode 0x263
+anm_draw_mode	20	rect_gradient	AnimationDraw.cpp:138,197: draw_rect with primary and secondary color; opcode 0x25e
+anm_draw_mode	21	rect_outline	AnimationDraw.cpp:139,200: draw_outlined_rect, primary color; opcode 0x25f
+anm_draw_mode	22	rect_outline_gradient	AnimationDraw.cpp:140,203: draw_outlined_rect, primary+secondary; opcode 0x260
+anm_draw_mode	23	no_draw_alt	AnimationDraw.cpp:330: shares the zero-result default path; no routine
+anm_draw_mode	24	textured_cylinder	AnimationDraw.cpp:114: draw_world_strip (FVF 0x142); opcode 0x261; geometry AnimationGeometry.cpp:162
+anm_draw_mode	25	textured_ring_3d	AnimationDraw.cpp:115: draw_world_strip; opcode 0x262; mode 25 radial band variant of 24
+anm_draw_mode	26	line	AnimationDraw.cpp:141,186: draw_two_point_line; opcode 0x265
+anm_draw_mode	27	rect_closed_strip	AnimationDraw.cpp:142,193: draw_closed_line_strip; opcode 0x264
+anm_draw_mode	28	triangle	AnimationDraw.cpp:143,224: draw_triangle; opcode 0x266
+anm_draw_mode	29	ring_outer	AnimationDraw.cpp:144,272: draw_polar_strip(width + height/2); opcode 0x267
+anm_draw_mode	30	ring_inner	AnimationDraw.cpp:145,282: draw_polar_strip(width - height/2); opcode 0x268
+anm_draw_mode	31	ellipse_fan	AnimationDraw.cpp:146,233: draw_elliptic_fan; opcode 0x269
+anm_draw_mode	32	point	AnimationDraw.cpp:147,291: draw_point; opcode 0x26a
+anm_draw_mode	33	ellipse_outline	AnimationDraw.cpp:148,236: draw_elliptic_line; opcode 0x26b
+anm_draw_mode	34	rotated_ring	AnimationDraw.cpp:149,241: draw_rotated_ring; opcode 0x26c
+anm_draw_mode	35	rotated_ring_outer	AnimationDraw.cpp:150,244: draw_rotated_ring_with_expanded_width; opcode 0x26d
+anm_draw_mode	36	rotated_ring_inner	AnimationDraw.cpp:151,255: draw_rotated_ring_with_reduced_width; opcode 0x26e
+anm_draw_mode	37	rounded_fan	AnimationDraw.cpp:152,206: draw_rounded_fan; opcode 0x26f
+anm_draw_mode	38	rounded_outline	AnimationDraw.cpp:153,209: draw_rounded_line; opcode 0x270
+anm_draw_mode	39	rounded_ring	AnimationDraw.cpp:154,212: draw_ring(center radius); opcode 0x271
+anm_draw_mode	40	rounded_ring_outer	AnimationDraw.cpp:155,216: draw_ring(center radius + thickness/2); opcode 0x272
+anm_draw_mode	41	rounded_ring_inner	AnimationDraw.cpp:156,220: draw_ring(center radius - thickness/2); opcode 0x273
+anm_draw_mode	42	alternating_fan	AnimationDraw.cpp:157,294: draw_alternate_fan; opcode 0x274
+anm_draw_mode	43	alternating_outline	AnimationDraw.cpp:158,297: draw_alternate_line; opcode 0x275
+anm_draw_mode	44	alternating_strip	AnimationDraw.cpp:159,300: draw_alternate_strip; opcode 0x276
+anm_draw_mode	45	alternating_strip_outer	AnimationDraw.cpp:160,303: draw_alternate_strip_with_expanded_width; opcode 0x277
+anm_draw_mode	46	alternating_strip_inner	AnimationDraw.cpp:161,313: draw_alternate_strip_with_reduced_width; opcode 0x278
+anm_draw_mode	47	textured_ring_mesh	AnimationDraw.cpp:117: draw_world_strip; opcode 0x279; geometry AnimationGeometry.cpp:77
+anm_draw_mode	48	textured_triangle_3d_fog	AnimationDraw.cpp:119: draw_world_strip(3 vertices) inside enable/disable fog; opcode 0x27a
+easing_mode	0	linear	Easing.cpp:68: returns t (default group)
+easing_mode	1	ease_in_quad	Easing.cpp:19: t^2
+easing_mode	2	ease_in_cubic	Easing.cpp:21: t^3
+easing_mode	3	ease_in_quart	Easing.cpp:23: t^4
+easing_mode	4	ease_out_quad	Easing.cpp:20: 1-(1-t)^2
+easing_mode	5	ease_out_cubic	Easing.cpp:22: 1-(1-t)^3
+easing_mode	6	ease_out_quart	Easing.cpp:24: 1-(1-t)^4
+easing_mode	7	constant_velocity	Easing.cpp:69: easing returns t; Interpolation.cpp:70 adds end to start each frame (end is a velocity)
+easing_mode	8	hermite	Easing.cpp:70: easing returns t; Interpolation.cpp:84 cubic Hermite with tangent_start/tangent_end; opcode 0x1a4 sets it
+easing_mode	9	ease_in_out_quad	Easing.cpp:25: 2t<1: (2t)^2/2, else out half
+easing_mode	10	ease_in_out_cubic	Easing.cpp:32: in-out with cubes
+easing_mode	11	ease_in_out_quart	Easing.cpp:39: in-out with 4th powers
+easing_mode	12	ease_out_in_quad	Easing.cpp:28: 2t<1: 0.5-(1-2t)^2/2, else in half
+easing_mode	13	ease_out_in_cubic	Easing.cpp:35: out-in with cubes
+easing_mode	14	ease_out_in_quart	Easing.cpp:42: out-in with 4th powers
+easing_mode	15	hold_start	Easing.cpp:46: returns 0
+easing_mode	16	hold_end	Easing.cpp:47: returns 1
+easing_mode	17	constant_acceleration	Easing.cpp:71: easing returns t; Interpolation.cpp:75 start += tangent_end, tangent_end += end
+easing_mode	18	ease_out_sine	Easing.cpp:48: sin(t*pi/2)
+easing_mode	19	ease_in_sine	Easing.cpp:49: 1-sin(t*pi/2+pi/2) = 1-cos(t*pi/2)
+easing_mode	20	ease_out_in_sine	Easing.cpp:50: first half sin, second half 1-sin
+easing_mode	21	ease_in_out_sine	Easing.cpp:54: first half 1-cos, second half sin
+easing_mode	22	ease_in_back_2_5	Easing.cpp:58: normalized shifted square, a=0.25 (dips below 0 before rising)
+easing_mode	23	ease_in_back_3_0	Easing.cpp:59: normalized shifted square, a=0.30
+easing_mode	24	ease_in_back_3_5	Easing.cpp:60: normalized shifted square, a=0.35
+easing_mode	25	ease_in_back_3_8	Easing.cpp:61: normalized shifted square, a=0.38
+easing_mode	26	ease_in_back_4_0	Easing.cpp:62: normalized shifted square, a=0.40
+easing_mode	27	ease_out_back_2_5	Easing.cpp:63: mirrored 1-f(1-t), a=0.25 (overshoots 1)
+easing_mode	28	ease_out_back_3_0	Easing.cpp:64: mirrored, a=0.30
+easing_mode	29	ease_out_back_3_5	Easing.cpp:65: mirrored, a=0.35
+easing_mode	30	ease_out_back_3_8	Easing.cpp:66: mirrored, a=0.38
+easing_mode	31	ease_out_back_4_0	Easing.cpp:67: mirrored, a=0.40
+anm_blend_mode	0	normal	AnimationQuadTextureStates.cpp:26: SRCBLEND=SRCALPHA, DESTBLEND=INVSRCALPHA, BLENDOP=ADD (also default)
+anm_blend_mode	1	additive	AnimationQuadTextureStates.cpp:32: SRCALPHA / ONE / ADD
+anm_blend_mode	2	subtractive	AnimationQuadTextureStates.cpp:37: SRCALPHA / ONE / REVSUBTRACT (dest - src)
+anm_blend_mode	3	replace	AnimationQuadTextureStates.cpp:42: ALPHABLENDENABLE=0; ONE / ZERO / ADD
+anm_blend_mode	4	screen	AnimationQuadTextureStates.cpp:48: INVDESTCOLOR / INVSRCCOLOR / ADD
+anm_blend_mode	5	multiply	AnimationQuadTextureStates.cpp:60: DESTCOLOR / ZERO / ADD
+anm_blend_mode	6	inverse_source	AnimationQuadTextureStates.cpp:55: INVSRCCOLOR / INVSRCALPHA / ADD
+anm_blend_mode	7	destination_alpha	AnimationQuadTextureStates.cpp:65: DESTALPHA / INVDESTALPHA / ADD
+anm_blend_mode	8	darken_min	AnimationQuadTextureStates.cpp:70: SRCALPHA / ONE / MIN (avoid min, a Windows macro)
+anm_blend_mode	9	lighten_max	AnimationQuadTextureStates.cpp:75: SRCALPHA / ONE / MAX (avoid max, a Windows macro)
+anm_texture_combine_mode	0	modulate	AnimationQuadBlendState.cpp:17: stage 0 COLOR/ALPHA = TEXTURE MODULATE DIFFUSE (also default); select_render_color_mode, value from render_bits.texture_combine_mode
+anm_texture_combine_mode	1	modulate_texture_factor	AnimationQuadBlendState.cpp:26: TEXTURE MODULATE TFACTOR; select_render_color_mode, value from render_bits.texture_combine_mode
+anm_texture_combine_mode	2	diffuse_only	AnimationQuadBlendState.cpp:34: SELECTARG1 DIFFUSE for color and alpha (untextured); select_render_color_mode, value from render_bits.texture_combine_mode
+anm_texture_combine_mode	3	modulate_color_diffuse_alpha	AnimationQuadBlendState.cpp:42: COLOROP MODULATE(TEXTURE, DIFFUSE), ALPHAOP SELECTARG2 (DIFFUSE alpha); select_render_color_mode, value from render_bits.texture_combine_mode

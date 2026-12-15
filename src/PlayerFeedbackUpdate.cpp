@@ -16,9 +16,9 @@ void PlayerFeedback::update() {
     // No later read of either local has been identified.
     FVector unused_vector_1(0.0f, 0.0f, 0.0f);
     FVector unused_vector_2(0.0f, 0.0f, 0.0f);
-    if (unused_countdown.equals(0)) {
+    if (never_started_countdown.equals(0)) {
     } else {
-        unused_countdown--;
+        never_started_countdown--;
     }
 
     // Hysteresis keeps the HUD from flickering as the Player moves around

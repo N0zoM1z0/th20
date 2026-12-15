@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "EnemyState.hpp"
 #include "Animation.hpp"
@@ -25,11 +26,11 @@ int EnemyState::tick() {
                 }
                 animation->set_position(position);
                 switch (animation->base.flags.orientation_bits.auto_rotate_mode) {
-                case 1:
+                case anm_auto_rotate::face_heading:
                     animation->set_rotation(vector_direction(combined_motion.motion_vector()));
                     collision_rotation = animation->rotation_z_value();
                     break;
-                case 2: {
+                case anm_auto_rotate::face_heading_upright: {
                     Angle heading(vector_direction(combined_motion.motion_vector()));
                     if (heading >= constants::negative_pi / constants::two && heading <= constants::pi / constants::two) {
                         animation->set_rotation(heading);
@@ -41,15 +42,15 @@ int EnemyState::tick() {
                     collision_rotation = animation->rotation_z_value();
                     break;
                 }
-                case 3:
+                case anm_auto_rotate::face_away:
                     animation->set_rotation(normalize_angle(vector_direction(combined_motion.motion_vector()) + constants::pi));
                     collision_rotation = animation->rotation_z_value();
                     break;
-                case 4:
+                case anm_auto_rotate::heading_plus_quarter_turn:
                     animation->set_rotation(normalize_angle(vector_direction(combined_motion.motion_vector()) + constants::pi / constants::two));
                     collision_rotation = animation->rotation_z_value();
                     break;
-                case 5:
+                case anm_auto_rotate::heading_minus_quarter_turn:
                     animation->set_rotation(normalize_angle(vector_direction(combined_motion.motion_vector()) - constants::pi / constants::two));
                     collision_rotation = animation->rotation_z_value();
                 }

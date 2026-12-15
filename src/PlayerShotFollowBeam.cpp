@@ -1,3 +1,5 @@
+#include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "Player.hpp"
 #include "PlayerShotBeam.hpp"
 #include "PlayerShotRecord.hpp"
@@ -26,8 +28,8 @@ std::int32_t ShotInf::update_follow_beam() {
     } else {
         auto& movement=motion; movement.set_angle(static_cast<float>(desired));
     }
-    if (state==2) return 0;
-    process_sound.set_effect_pan_at(20,context->player()->position_ref().x);
+    if (state==player_shot_state::expiring) return 0;
+    process_sound.set_effect_pan_at(sound_effect::player_beam_loop,context->player()->position_ref().x);
     if (extent.x<512.0f) {
         extent.x+=18.0f;
         auto* region=damage.resolve();
@@ -47,14 +49,14 @@ std::int32_t ShotInf::update_follow_beam() {
         region->set_damage(record->damage);
         region->set_beam_angle(static_cast<float>(motion.angle_ref()));
     }
-    if (hit_this_frame==0 && state==1 && contact_active==1) {
+    if (hit_this_frame==0 && state==player_shot_state::active && contact_active==1) {
         cancel_animation_handle_mode3(animation_handle());
         contact_active=0;
     }
-    if (state==1) {
+    if (state==player_shot_state::active) {
         if (record->beam_lifetime==0 && owner->shot_frame()<0) goto retire_beam;
-        if (context->player()->state_value()==2) goto retire_beam;
-        if (context->player()->state_value()==4) goto retire_beam;
+        if (context->player()->state_value()==player_state::dying) goto retire_beam;
+        if (context->player()->state_value()==player_state::deathbomb_window) goto retire_beam;
         if (owner->options_rebuilt()) goto retire_beam;
         if (current_front && current_front->has_dialogue()) goto retire_beam;
         if (!context->enemy_controller()) goto retire_beam;
@@ -71,10 +73,10 @@ std::int32_t ShotInf::update_follow_beam() {
 retire_beam:
         auto* region=damage.resolve();
         if (region) region->retire();
-        state=2;
+        state=player_shot_state::expiring;
         cancel_animation_handle(animation_handle());
         auto* controller=owner; controller->set_group_count(record->group,0,0);
-        process_sound.cancel_effect(20);
+        process_sound.cancel_effect(sound_effect::player_beam_loop);
     }
 complete_frame:
     hit_this_frame=0;

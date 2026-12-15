@@ -1,3 +1,6 @@
+#include "EclProtocol.hpp"
+#include "StageScriptProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "TrophyInf.hpp"
 #include "EndingMessage.hpp"
 
@@ -79,11 +82,11 @@ int EndingMsgInf::execute_frame() {
     while (static_cast<int>(script_time) >= cursor->time) {
         switch (cursor->opcode) {
         default:
-        case 0:
-        case 1:
-        case 2:
+        case ending_opcode::end_script:
+        case ending_opcode::end_script_1:
+        case ending_opcode::end_script_2:
             return -1;
-        case 3: {
+        case ending_opcode::text_line: {
             std::pmr::string text(dialogue_text::decode(reinterpret_cast<const char*>(cursor->arguments)));
             if (line_index == 0) {
                 for (int i = 0; i < 5; ++i) {
@@ -109,18 +112,18 @@ int EndingMsgInf::execute_frame() {
             }
         }
             break;
-        case 4:
+        case ending_opcode::clear_text:
             for (int i = 0; i < 5; ++i) {
                 cancel_animation_handle_mode3(lines[i]);
                 cancel_animation_handle_mode3(ruby_lines[i]);
             }
             break;
-        case 5:
+        case ending_opcode::wait:
             if (static_cast<int>(wait) <= 0) wait = ENDING_ARGUMENT(std::int32_t, 0);
             wait--;
             if (ENDING_ARGUMENT(std::int32_t, 0) < 0) wait = 999;
             if (ENDING_INPUT(pressed_bits, 0, 0x80001) || static_cast<int>(wait) <= 0) {
-                process_sound.request_effect(0, 0);
+                process_sound.request_effect(sound_effect::player_shot, 0);
                 wait = 0;
                 break;
             }
@@ -131,11 +134,11 @@ int EndingMsgInf::execute_frame() {
                 break;
             }
             goto next_frame;
-        case 6:
+        case ending_opcode::wait_new_page:
             if (static_cast<int>(wait) <= 0) wait = ENDING_ARGUMENT(std::int32_t, 0);
             wait--;
             if (ENDING_INPUT(pressed_bits, 0, 0x80001) || static_cast<int>(wait) <= 0) {
-                process_sound.request_effect(0, 0);
+                process_sound.request_effect(sound_effect::player_shot, 0);
                 wait = 0;
                 line_index = 0;
                 screen_effect_cancel_frames = 0;
@@ -150,7 +153,7 @@ int EndingMsgInf::execute_frame() {
                 break;
             }
             goto next_frame;
-        case 7:
+        case ending_opcode::load_animation_file:
             current_ascii->create_transition_animation(480.0f, 392.0f);
             current_animation_pool->release_file_slot(
                 ENDING_ARGUMENT(std::int32_t, 0) + 15);
@@ -161,37 +164,37 @@ int EndingMsgInf::execute_frame() {
             cursor = reinterpret_cast<const EndingInstruction*>(
                 reinterpret_cast<const std::uint8_t*>(&cursor->arguments[0]) + cursor->payload_size);
             return 0;
-        case 8:
+        case ending_opcode::spawn_animation:
             spawned[ENDING_ARGUMENT(std::int32_t, 0)].retire();
             spawned[ENDING_ARGUMENT(std::int32_t, 0)] = files[ENDING_ARGUMENT(std::int32_t, 1)]->spawn(
                 nullptr, ENDING_ARGUMENT(std::int32_t, 2), -1, nullptr);
             break;
-        case 15:
-            if (session.mode() == 1) {
+        case ending_opcode::spawn_animation_normal:
+            if (session.mode() == difficulty::normal) {
                 spawned[ENDING_ARGUMENT(std::int32_t, 0)].retire();
                 spawned[ENDING_ARGUMENT(std::int32_t, 0)] = files[ENDING_ARGUMENT(std::int32_t, 1)]->spawn(
                     nullptr, ENDING_ARGUMENT(std::int32_t, 2), -1, nullptr);
             }
             break;
-        case 16:
-            if (session.mode() == 2) {
+        case ending_opcode::spawn_animation_hard:
+            if (session.mode() == difficulty::hard) {
                 spawned[ENDING_ARGUMENT(std::int32_t, 0)].retire();
                 spawned[ENDING_ARGUMENT(std::int32_t, 0)] = files[ENDING_ARGUMENT(std::int32_t, 1)]->spawn(
                     nullptr, ENDING_ARGUMENT(std::int32_t, 2), -1, nullptr);
             }
             break;
-        case 17:
-            if (session.mode() == 3) {
+        case ending_opcode::spawn_animation_lunatic:
+            if (session.mode() == difficulty::lunatic) {
                 spawned[ENDING_ARGUMENT(std::int32_t, 0)].retire();
                 spawned[ENDING_ARGUMENT(std::int32_t, 0)] = files[ENDING_ARGUMENT(std::int32_t, 1)]->spawn(
                     nullptr, ENDING_ARGUMENT(std::int32_t, 2), -1, nullptr);
             }
             break;
-        case 9:
+        case ending_opcode::set_text_color:
             text_style = ENDING_ARGUMENT(std::uint32_t, 0);
             text_color = ENDING_ARGUMENT(std::uint32_t, 1);
             break;
-        case 10:
+        case ending_opcode::play_music:
             process_graphics.preload_stage_music(0, reinterpret_cast<const char*>(cursor->arguments));
             if (std::strcmp(reinterpret_cast<const char*>(cursor->arguments), "bgm/th20_15") == 0) {
                 process_graphics.play_front_dialogue_voice(0, 15);
@@ -201,11 +204,11 @@ int EndingMsgInf::execute_frame() {
                 process_graphics.play_front_dialogue_voice(0, 17);
             }
             break;
-        case 11:
+        case ending_opcode::fade_music:
             process_graphics.fade_music(3.0f);
             command_flags.bits &= ~1u;
             break;
-        case 12: {
+        case ending_opcode::start_staff_roll: {
             if (!ENDING_TASK->loading()) {
                 show_ending_trophy(ending_index);
                 for (int i = 0; i < 5; ++i) {
@@ -220,19 +223,19 @@ int EndingMsgInf::execute_frame() {
                 } else {
                     switch (session.mode()) {
                     default:
-                    case 0:
+                    case difficulty::easy:
                         resource = ENDING_TASK->read_script(ending_message_paths[18]);
                         if (!resource) return -1;
                         break;
-                    case 1:
+                    case difficulty::normal:
                         resource = ENDING_TASK->read_script(ending_message_paths[19]);
                         if (!resource) return -1;
                         break;
-                    case 2:
+                    case difficulty::hard:
                         resource = ENDING_TASK->read_script(ending_message_paths[20]);
                         if (!resource) return -1;
                         break;
-                    case 3:
+                    case difficulty::lunatic:
                         resource = ENDING_TASK->read_script(ending_message_paths[21]);
                         if (!resource) return -1;
                     }
@@ -249,10 +252,10 @@ int EndingMsgInf::execute_frame() {
             }
             continue;
         }
-        case 13:
+        case ending_opcode::fade_in:
             screen_effect_priority(0, ENDING_ARGUMENT(std::uint32_t, 0), 0, 0, 0, 109);
             break;
-        case 14:
+        case ending_opcode::fade_out:
             screen_effect_priority(5, ENDING_ARGUMENT(std::uint32_t, 0), 0, 0, 0, 109);
             break;
         }

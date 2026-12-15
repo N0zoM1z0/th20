@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "PauseInf.hpp"
 #include "ReplayRecords.hpp"
 #include "GameController.hpp"
@@ -33,7 +34,7 @@ std::int32_t GameInf::initialize_first_frame() {
     game_flags.bits |= 0x4000000u;
     if (game_flags.bits >> 3 & 1u) {
         process_graphics.bail_out();
-        process_graphics.request_scene(3);
+        process_graphics.request_scene(scene::quit);
         return 1;
     }
     reinterpret_cast<TaskInf*>(process_stage_resource)->enable();

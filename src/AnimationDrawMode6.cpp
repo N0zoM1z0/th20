@@ -1,5 +1,6 @@
 // SprtInf mode 6 renderer. Uses the mode 6 projection setup, the depth helper
 // and the shared quad submission path.
+#include "AnimationProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
@@ -52,10 +53,10 @@ std::int32_t SprtCtrlInf::draw_complex_mode6(SprtInf* animation) {
 
     switch(animation->base.flags.script_bits.color_mode) {
     default: break;
-    case 0:
-    case 1: {
+    case anm_color_mode::primary:
+    case anm_color_mode::secondary: {
         float fade;
-        main_color.word=(animation->base.flags.script_bits.color_mode==0)?animation->base.color:animation->base.secondary_color;
+        main_color.word=(animation->base.flags.script_bits.color_mode==anm_color_mode::primary)?animation->base.color:animation->base.secondary_color;
         if (this->color_override!=0) { ANM6_TINT(main_color); }
         if (depth > process_graphics.current_viewport->fog.near_distance) {
             fade=(process_graphics.current_viewport->fog.near_distance-depth)/fog_span;
@@ -96,8 +97,8 @@ std::int32_t SprtCtrlInf::draw_complex_mode6(SprtInf* animation) {
         screen_quad_vertices[3].color=screen_quad_vertices[0].color;
         break;
     }
-    case 2:
-    case 3: {
+    case anm_color_mode::horizontal_gradient:
+    case anm_color_mode::vertical_gradient: {
         main_color.word=animation->base.color;
         other_color.word=animation->base.secondary_color;
         if (this->color_override!=0) { ANM6_TINT(main_color); ANM6_TINT(other_color); }
@@ -140,7 +141,7 @@ std::int32_t SprtCtrlInf::draw_complex_mode6(SprtInf* animation) {
             screen_quad_vertices[0].color=main_color.word;
             screen_quad_vertices[3].color=other_color.word;
         }
-        if (animation->base.flags.script_bits.color_mode==2) {
+        if (animation->base.flags.script_bits.color_mode==anm_color_mode::horizontal_gradient) {
             screen_quad_vertices[2].color=screen_quad_vertices[0].color;
             screen_quad_vertices[1].color=screen_quad_vertices[3].color;
         } else {
@@ -149,7 +150,7 @@ std::int32_t SprtCtrlInf::draw_complex_mode6(SprtInf* animation) {
         }
         break;
     }
-    case 4: {
+    case anm_color_mode::modulated: {
         main_color.word=animation->base.color;
         other_color.word=animation->base.secondary_color;
         ANM6_BLEND_COLOR(main_color,other_color);

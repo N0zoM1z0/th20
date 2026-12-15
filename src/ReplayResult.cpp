@@ -1,3 +1,4 @@
+#include "MenuProtocol.hpp"
 #include "PauseInf.hpp"
 #include "WindowState.hpp"
 #include "ReplayRecords.hpp"
@@ -59,8 +60,8 @@ using namespace th20;
 
 void PauseInf::open_replay_result() {
     if (current_replay_record->playback_stopped()) return;
-    change_mode(1);
-    change_substate(1);
+    change_mode(pause_mode::paused);
+    change_substate(pause_menu_state::replay_end_opening);
     current_game_controller->game_flags.bits = current_game_controller->game_flags.bits | 0x10u;
     build_replay_result_panel();
     front_file = current_front->front_animation_file();

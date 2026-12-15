@@ -1,5 +1,6 @@
 // Player option-animation rebuild (0x004FACA0). The shot-data script tables
 // at +0x88/+0xA8 are known; the rest of that file layout is not.
+#include "GameplayProtocol.hpp"
 #include "Player.hpp"
 #include "AnimationFile.hpp"
 #include "PlayerRecord.hpp"
@@ -85,14 +86,14 @@ void PlayerInf::rebuild_option_animations(std::int32_t requested_count) {
             const std::int32_t script = *reinterpret_cast<const std::int32_t*>(reinterpret_cast<const std::uint8_t*>(script_table)+displacement);
             option->body_animation = file->spawn(nullptr,script,14,nullptr);
             option->body_animation.resolve()->entity_position_ref().y = -999.0f;
-            option->state=2;
+            option->state=player_option_state::active;
             option->unread_cleared_on_rebuild=0;
             option->focus_state.flags &= ~2u;
             option->unread_cleared_on_spawn=0;
             weapon_stone_info(0)->initialize_option_pair(option,i);
         }
         for (; i<10; ++i,++option) {
-            option->state=0;
+            option->state=player_option_state::inactive;
             option->unread_cleared_on_rebuild=0;
             cancel_animation_handle(option->body_animation);
         }
@@ -101,7 +102,7 @@ void PlayerInf::rebuild_option_animations(std::int32_t requested_count) {
     }
     option = &secondary_options.at(0);
     for (i=0;i<12;++i,++option) {
-        option->state=0;
+        option->state=player_option_state::inactive;
         option->unread_cleared_on_rebuild=0;
         option->focus_state.flags &= ~2u;
     }

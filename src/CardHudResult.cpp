@@ -1,5 +1,6 @@
 // HUD spell result display: bonus digits and result banners per mode.
 // The score thresholds are >= 1,000,000 and >= 1,000.
+#include "MenuProtocol.hpp"
 #include "CardFinish.hpp"
 #include "HudGauge.hpp"
 #include "AnimationFile.hpp"
@@ -13,7 +14,7 @@ void FrontInf::report_spell_result(std::int32_t mode,
                                                     std::int32_t score) {
     // The handle arrays are indexed afresh at each use.
     switch(mode) {
-    case 0: {
+    case result_banner::spell_bonus: {
         result_banner_handles[0].retire();
         result_banner_handles[0] = front_file->spawn("front",0x31,-1,nullptr);
         std::int32_t remaining=score;
@@ -47,26 +48,26 @@ void FrontInf::report_spell_result(std::int32_t mode,
             front_file->spawn("front",0x54,-1,nullptr);
         break;
     }
-    case 1:
+    case result_banner::spell_bonus_failed:
         result_banner_handles[0].retire();
         result_banner_handles[0]=front_file->spawn("front",0x32,-1,nullptr);
         spell_time_visible=1;
         spell_time_handle=
             front_file->spawn("front",0x54,-1,nullptr);
         break;
-    case 2:
+    case result_banner::full_power:
         result_banner_handles[1].retire();
         result_banner_handles[1]=front_file->spawn("front",0x33,-1,nullptr);
         break;
-    case 3:
+    case result_banner::high_score:
         result_banner_handles[1].retire();
         result_banner_handles[1]=front_file->spawn("front",0x34,-1,nullptr);
         break;
-    case 4:
+    case result_banner::extend:
         result_banner_handles[1].retire();
         result_banner_handles[1]=front_file->spawn("front",0x35,-1,nullptr);
         break;
-    case 6:
+    case result_banner::spell_banner_other:
         result_banner_handles[0].retire();
         result_banner_handles[0]=front_file->spawn("front",0x36,-1,nullptr);
         break;

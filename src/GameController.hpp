@@ -22,7 +22,7 @@ public:
     GameFlagWord game_flags;
     std::uint32_t unread_word,second_unread_word,unread_load_value;
     double unread_double,second_unread_double;
-    std::int32_t restart_mode;
+    std::int32_t replay_mode;
     std::uint32_t finish_frames;
     GameInf() noexcept;
     // Coordinates scene and Session shutdown.
@@ -49,7 +49,7 @@ public:
     std::uint8_t stage_clearing() const;
     std::uint32_t combat_frozen() const;
     std::int32_t primary_enemies_empty();
-    std::int32_t restart() const;
+    std::int32_t replay_mode_value() const;
     void clear_stage_clearing();
     void set_chapter(std::uint32_t value);
 };
@@ -61,6 +61,6 @@ static_assert(offsetof(GameInf,chapter)==0x34);
 static_assert(offsetof(GameInf,configuration)==0x38);
 static_assert(offsetof(GameInf,game_flags)==0xe8);
 static_assert(offsetof(GameInf,unread_double)==0xf8);
-static_assert(offsetof(GameInf,restart_mode)==0x108);
+static_assert(offsetof(GameInf,replay_mode)==0x108);
 #endif
 }

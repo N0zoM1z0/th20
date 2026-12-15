@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "Session.hpp"
 #include <algorithm>
 namespace th20 {
@@ -19,7 +20,7 @@ PlayerRecord* player_record(std::int32_t index) {
 PlayerRecord& PlayerTable::player(std::int32_t index) { return players[index]; }
 std::int32_t PlayerTable::mode() { return difficulty; }
 std::int32_t Session::mode() { return table.mode(); }
-bool Session::is_spell_practice() { return practice_mode == 2; }
+bool Session::is_spell_practice() { return practice_mode == practice_kind::spell; }
 std::int32_t Session::demo_playing_value() const { return (flags.bits >> 5) & 1u; }
 std::int32_t PlayerTable::clamped_stage() {
     stage = std::clamp(stage,0,999); return stage;
@@ -40,7 +41,7 @@ void Session::set_practice_spell(std::int32_t spell) {
     table.set_practice_spell(spell);
 }
 void Session::set_practice_mode(std::int32_t value) {
-    if (practice_mode != 2) set_practice_spell(-1);
+    if (practice_mode != practice_kind::spell) set_practice_spell(-1);
     practice_mode = value;
 }
 std::int32_t PlayerTable::clamped_practice_spell() {
