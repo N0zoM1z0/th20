@@ -5,7 +5,7 @@
 namespace th20 {
 extern GameRandom script_random;
 extern GameRandom progress_random;
-std::int32_t native_new_game_state();
+std::int32_t starting_new_game();
 }
 
 using namespace th20;
@@ -20,7 +20,7 @@ void ReplayInf::begin_stage() {
         progress_random.seed(state->random_seed);
         script_random.clear_field_00();
         state->stage_number = static_cast<std::int16_t>(session.clamped_field_1f4());
-        state->flags.new_game = native_new_game_state();
+        state->flags.new_game = starting_new_game();
     } else if (replay_mode == 1) {
         auto& slot = stages[session.clamped_field_1f4()];
         auto* state = slot.state;

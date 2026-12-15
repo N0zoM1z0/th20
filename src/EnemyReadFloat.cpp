@@ -1,4 +1,5 @@
 #include "EnemyController.hpp"
+#include "Graphics.hpp"
 #include "Bullet.hpp"
 #include "Card.hpp"
 #include "CollisionGeometry.hpp"
@@ -16,9 +17,11 @@ namespace th20 {
 
 extern const float native_pi_56e0f0, native_negative_one, native_one, native_two;
 extern const float native_zero_56e0e8, native_screen_height_128_56cd98;
-extern std::int32_t native_starting_mode_5afcfc, native_game_state_5c5858;
+extern std::int32_t native_starting_mode_5afcfc;
 
-std::int32_t native_new_game_state() { return native_game_state_5c5858; }
+// Whether the game controller being created starts a new game
+// (Graphics::new_game). 0x0049C000.
+std::int32_t starting_new_game() { return process_graphics.new_game; }
 
 float Motion::vector_38_x() const { return vector_38.x; }
 float Motion::vector_38_y() const { return vector_38.y; }
@@ -156,7 +159,7 @@ float EnemyInf::read_float(std::int32_t index) {
     case -9931: return static_cast<float>(context->enemy_controller()->previous_generation());
     case -9930: return static_cast<float>(context->player_record()->clamped_option_units());
     case -9927:
-        return static_cast<float>(static_cast<float>(current_game_controller->restart() == 0) != native_zero_56e0e8 && native_new_game_state());
+        return static_cast<float>(static_cast<float>(current_game_controller->restart() == 0) != native_zero_56e0e8 && starting_new_game());
     case -9909: return static_cast<float>(state.identifier_04.get());
     case -9926: return static_cast<float>(static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_integer_0));
     case -9925: return static_cast<float>(static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_integer_1));

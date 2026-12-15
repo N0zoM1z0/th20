@@ -43,14 +43,14 @@ std::int32_t initialize_direct3d() {
 }
 
 std::int32_t create_graphics_device(D3DPRESENT_PARAMETERS* presentation) {
-    process_graphics.flags.bit0 = 0;
+    process_graphics.flags.hardware_vertex_processing = 0;
     if (process_graphics.reference_rasterizer_enabled())
         goto reference_device;
     {
         if (process_graphics.get_direct3d()->CreateDevice(D3DADAPTER_DEFAULT,D3DDEVTYPE_HAL,
             window_state.window_handle(),D3DCREATE_HARDWARE_VERTEXPROCESSING,
             presentation,process_graphics.device_slot()) == D3D_OK) {
-            process_graphics.flags.bit0 = 1;
+            process_graphics.flags.hardware_vertex_processing = 1;
             return 0;
         }
         if (process_graphics.get_direct3d()->CreateDevice(D3DADAPTER_DEFAULT,D3DDEVTYPE_HAL,
@@ -204,7 +204,7 @@ std::int32_t WindowState::initialize_graphics_device() {
     presentation.EnableAutoDepthStencil = TRUE;
     presentation.AutoDepthStencilFormat = D3DFMT_D16;
     presentation.Flags = D3DPRESENTFLAG_LOCKABLE_BACKBUFFER;
-    process_graphics.flags.bit1 = 1;
+    process_graphics.flags.device_initialized = 1;
     process_graphics.graphics_ready = 1;
     process_graphics.presentation = presentation;
     if (configure_graphics_device(0))
@@ -217,9 +217,9 @@ std::int32_t WindowState::initialize_graphics_device() {
     if (!process_graphics.texture_format_mode()) {
         if (process_graphics.get_direct3d()->CheckDeviceFormat(D3DADAPTER_DEFAULT,D3DDEVTYPE_HAL,
                 presentation.BackBufferFormat,0,D3DRTYPE_TEXTURE,D3DFMT_A8R8G8B8) == D3D_OK)
-            process_graphics.flags.bit2 = 1;
+            process_graphics.flags.argb_textures = 1;
         else {
-            process_graphics.flags.bit2 = 0;
+            process_graphics.flags.argb_textures = 0;
             process_graphics.configuration.flags.bit0 = 1;
             report_log_message(&diagnostic_log, "D3DFMT_A8R8G8B8 \x82\xf0\x83T\x83|\x81[\x83g\x82\xb5\x82\xc4\x82\xa2\x82\xdc\x82\xb9\x82\xf1\x81\x41\x8c\xb8\x90\x46\x83\x82\x81[\x83h\x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x82\xb7\x0d\x0a");
         }

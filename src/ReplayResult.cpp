@@ -110,5 +110,5 @@ void PauseInf::build_replay_result_panel() {
     };
     static_cast<NativeRendererSurfaceBlitView*>(current_animation_pool)->blit_surface_effect_44be40(
         current_ascii->text_animation_file()->file_index(), animation->sprite_texture_index(),
-        static_cast<IDirect3DSurface9*>(process_graphics.resource_1a0), &destination, &source, 1);
+        static_cast<IDirect3DSurface9*>(process_graphics.overlay_target), &destination, &source, 1);
 }

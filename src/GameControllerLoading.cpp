@@ -31,10 +31,9 @@
 
 namespace th20 {
 
-std::int32_t loading_mode();
-std::int32_t native_new_game_state();
+std::int32_t starting_new_game();
 
-std::int32_t delay_before_loading() { return native_new_game_state() == 0 ? 1 : 0; }
+std::int32_t delay_before_loading() { return starting_new_game() == 0 ? 1 : 0; }
 
 void GameController::set_flag_23(std::uint32_t value) {
     game_flags.flag23.bit23 = value;
@@ -50,7 +49,6 @@ std::int32_t __cdecl game_update_callback(void* owner);
 std::int32_t __cdecl game_draw_callback(void* owner);
 void __fastcall interrupt_animation_mode2(Animation* animation);
 
-extern std::uint32_t native_renderer_async_mode_5c5888;
 std::int32_t initial_session_78[6] = {5, 5, 5, 5, 0, 0};
 std::int32_t initial_table_218[6] = {10000, 10000, 10000, 10000, 10000, 100000};
 std::int32_t initial_table_21c[6] = {200000, 500000, 700000, 1000000, 500000, 1000000};
@@ -69,7 +67,7 @@ std::int32_t GameController::load() {
     // Only the observed byte stride and field are modeled here.
     while (*reinterpret_cast<const std::int32_t*>(
         reinterpret_cast<const std::uint8_t(*)[0x28]>(current_animation_pool)[0] + 0x18) >= 0) {
-        if ((native_renderer_async_mode_5c5888 >> 5 & 3u) != 0) goto failed;
+        if (process_graphics.flags.shutdown_request != 0) goto failed;
         Sleep(1);
     }
     if (delay_before_loading()) Sleep(60);
@@ -101,7 +99,7 @@ std::int32_t GameController::load() {
     weapon_stone_info(0)->configure_from_record(player_record(0)->field_08_value());
     session.context(0).set_player_record(&player_table().player(0));
 
-    if (loading_mode()) {
+    if (starting_new_game()) {
         session.field_78 = initial_session_78[session.mode()];
         session.set_field_1f8(current_stage_definition->stage);
         player_table().reset_for_load();

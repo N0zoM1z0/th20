@@ -53,8 +53,8 @@ struct NativeScenePlayerTable : PlayerTable {
 void Graphics::release_scenes_4dd730() {
     session.set_flag0(0);
     session.set_flag1(0);
-    if (process_graphics.flags.bits5_6 == 0) {
-        process_graphics.flags.bits5_6 = 1;
+    if (process_graphics.flags.shutdown_request == 0) {
+        process_graphics.flags.shutdown_request = 1;
     }
     release_scene_task_4217c0(current_keyconfig);
     release_scene_task_4217c0(current_option);
@@ -128,7 +128,7 @@ std::int32_t Graphics::update_scene_4da540() {
             case 4:
                 release_scene_task_4217c0(current_title);
             }
-            field_b18 = 1;
+            new_game = 1;
             create_game_controller(0);
             break;
         case 13:
@@ -137,12 +137,12 @@ std::int32_t Graphics::update_scene_4da540() {
                 release_scene_task_4217c0(current_title);
             }
             field_b0c = 7;
-            field_b18 = 1;
+            new_game = 1;
             create_game_controller(1);
             break;
         case 12: {
             std::int32_t restart_mode = current_game_controller->restart();
-            field_b18 = 0;
+            new_game = 0;
             switch (field_b08) {
             case 7:
                 destroy_game_controller_4bd3d0(current_game_controller);
@@ -154,7 +154,7 @@ std::int32_t Graphics::update_scene_4da540() {
         case 10:
             destroy_game_controller_4bd3d0(current_game_controller);
             field_b0c = 7;
-            field_b18 = 1;
+            new_game = 1;
             field_b1c = 0;
             static_cast<NativeScenePlayerTable&>(player_table()).select_card_table_4dd8d0();
             create_game_controller(0);
@@ -169,7 +169,7 @@ std::int32_t Graphics::update_scene_4da540() {
                 player_table().clamped_field_1f8()) {
                 field_b0c = 7;
             }
-            field_b18 = 1;
+            new_game = 1;
             field_b1c = 0;
             static_cast<NativeScenePlayerTable&>(player_table()).select_card_table_4dd8d0();
             create_game_controller(0);
@@ -182,7 +182,7 @@ std::int32_t Graphics::update_scene_4da540() {
             break;
         case 11:
             destroy_game_controller_4bd3d0(current_game_controller);
-            field_b18 = 1;
+            new_game = 1;
             field_b1c = 0;
             field_b0c = 7;
             static_cast<NativeScenePlayerTable&>(player_table()).select_card_table_4dd8d0();
@@ -190,7 +190,7 @@ std::int32_t Graphics::update_scene_4da540() {
             break;
         case 19:
             destroy_game_controller_4bd3d0(current_game_controller);
-            field_b18 = 1;
+            new_game = 1;
             field_b1c = 1;
             field_b0c = 7;
             static_cast<NativeScenePlayerTable&>(player_table()).select_card_table_4dd8d0();
@@ -198,7 +198,7 @@ std::int32_t Graphics::update_scene_4da540() {
             break;
         case 14:
             destroy_game_controller_4bd3d0(current_game_controller);
-            field_b18 = 1;
+            new_game = 1;
             field_b0c = 7;
             create_game_controller(0);
             break;
@@ -230,7 +230,7 @@ bool Worker::joinable() const {
 // running worker, steps sound and input, and applies scene changes. Returns
 // 4 to stop the frame loop.
 std::int32_t __cdecl graphics_update_4dc510(void* graphics) {
-    if (static_cast<Graphics*>(graphics)->flags.bits5_6 == 1 &&
+    if (static_cast<Graphics*>(graphics)->flags.shutdown_request == 1 &&
         !static_cast<Graphics*>(graphics)->worker_0.joinable()) {
         process_graphics.set_next_scene_4be250(3);
     }

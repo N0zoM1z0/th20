@@ -52,11 +52,10 @@ Identity depends on these build decisions, recorded in
 - Names without a definition that share an original address with a defined
   symbol are bound with `/ALTERNATENAME` (158 names).
 - Member views inside `window_state`, `process_sound` and `process_graphics`
-  are retargeted to the container plus member offset in link copies of the
-  referencing objects (22 views, 137 fields). This also merges six views that
-  sources had defined as separate globals (for example `music_volume` is
-  `process_sound.music_level`, `shared_text_animation_file` is
-  `process_graphics.surface_animation`).
+  were retargeted to the container plus member offset in link copies of the
+  referencing objects (22 views, 137 fields, at the time of this check).
+  The sources now address those members directly, so the link no longer
+  binds any view.
 - `progress_metadata_default_name` was defined with internal linkage in
   `ProgressInitialize.cpp` and duplicated by the data definitions. It now has
   one external definition (2 units replayed exact).

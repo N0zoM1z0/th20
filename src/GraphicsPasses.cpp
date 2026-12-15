@@ -57,11 +57,11 @@ void AnimationRendererStorage::reset_layer_marker_4dd820() {
 // Clears the offscreen target (when present) and the back buffer, then
 // resets the per-frame AnimationPool render state.
 std::int32_t __cdecl graphics_begin_frame_4dc5f0(void* graphics) {
-    if (process_graphics.resource_19c != nullptr) {
+    if (process_graphics.scene_target != nullptr) {
         process_graphics.get_device()->Clear(0, nullptr, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER,
                                              0xFFFFFFFF, 1.0f, 0);
         if (process_graphics.get_device()->SetRenderTarget(
-                0, static_cast<IDirect3DSurface9*>(process_graphics.resource_19c)) != D3D_OK) {
+                0, static_cast<IDirect3DSurface9*>(process_graphics.scene_target)) != D3D_OK) {
             ecl_diagnostic_hint("error SetRenderTarget\n");
         }
         process_graphics.get_device()->Clear(0, nullptr, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER,
@@ -88,10 +88,10 @@ std::int32_t __cdecl graphics_begin_frame_4dc5f0(void* graphics) {
 
 // Clears depth inside the 416x480 frame of viewport 3 on the offscreen target.
 std::int32_t __cdecl graphics_clear_scene_depth_4dd1c0(void*) {
-    if (process_graphics.resource_19c != nullptr) {
+    if (process_graphics.scene_target != nullptr) {
         current_animation_pool->flush_draws();
         process_graphics.get_device()->SetRenderTarget(
-            0, static_cast<IDirect3DSurface9*>(process_graphics.resource_19c));
+            0, static_cast<IDirect3DSurface9*>(process_graphics.scene_target));
         D3DRECT rect;
         rect.x1 = process_graphics.viewports[3].viewport.x;
         rect.y1 = process_graphics.viewports[3].viewport.y;
@@ -105,10 +105,10 @@ std::int32_t __cdecl graphics_clear_scene_depth_4dd1c0(void*) {
 
 // Same as above for the second offscreen target and the playfield viewport.
 std::int32_t __cdecl graphics_clear_overlay_depth_4dd2e0(void*) {
-    if (process_graphics.resource_19c != nullptr) {
+    if (process_graphics.scene_target != nullptr) {
         current_animation_pool->flush_draws();
         process_graphics.get_device()->SetRenderTarget(
-            0, static_cast<IDirect3DSurface9*>(process_graphics.resource_1a0));
+            0, static_cast<IDirect3DSurface9*>(process_graphics.overlay_target));
         D3DRECT rect;
         rect.x1 = process_graphics.viewports[1].viewport.x;
         rect.y1 = process_graphics.viewports[1].viewport.y;
@@ -123,7 +123,7 @@ std::int32_t __cdecl graphics_clear_overlay_depth_4dd2e0(void*) {
 std::int32_t __cdecl graphics_select_backbuffer_4dd400(void*) {
     current_animation_pool->flush_draws();
     process_graphics.get_device()->SetRenderTarget(
-        0, static_cast<IDirect3DSurface9*>(process_graphics.resource_1a4));
+        0, static_cast<IDirect3DSurface9*>(process_graphics.back_buffer));
     process_graphics.get_device()->Clear(0, nullptr, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, 0xFF000000,
                                          1.0f, 0);
     return 1;
@@ -199,7 +199,7 @@ std::int32_t register_graphics_chain() {
     register_draw(110, graphics_clear_view_points_4dc7c0, graphics);
     process_graphics.get_device()->GetBackBuffer(
         0, 0, D3DBACKBUFFER_TYPE_MONO,
-        reinterpret_cast<IDirect3DSurface9**>(&process_graphics.resource_1a4));
+        reinterpret_cast<IDirect3DSurface9**>(&process_graphics.back_buffer));
     return 0;
 }
 
@@ -212,7 +212,7 @@ std::int32_t Animation::submit_draw() {
 // with alpha test off and depth writes disabled; scene and overlay can be
 // replaced by a hook.
 std::int32_t __cdecl graphics_draw_scene_4d9120(void*) {
-    if (process_graphics.resource_19c != nullptr) {
+    if (process_graphics.scene_target != nullptr) {
         if (graphics_scene_draw_hook == nullptr) {
             process_graphics.get_device()->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
             process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
@@ -231,7 +231,7 @@ std::int32_t __cdecl graphics_draw_scene_4d9120(void*) {
 }
 
 std::int32_t __cdecl graphics_draw_overlay_4d8e90(void*) {
-    if (process_graphics.resource_19c != nullptr) {
+    if (process_graphics.scene_target != nullptr) {
         if (graphics_overlay_draw_hook == nullptr) {
             process_graphics.get_device()->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
             process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
@@ -249,7 +249,7 @@ std::int32_t __cdecl graphics_draw_overlay_4d8e90(void*) {
 }
 
 std::int32_t __cdecl graphics_draw_front_4d8f80(void*) {
-    if (process_graphics.resource_19c != nullptr) {
+    if (process_graphics.scene_target != nullptr) {
         process_graphics.get_device()->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
         graphics_disable_depth_writes(&process_graphics);
@@ -263,7 +263,7 @@ std::int32_t __cdecl graphics_draw_front_4d8f80(void*) {
 
 // View modes 7 and 12 draw surface sprite 3; the others draw sprite 4.
 std::int32_t __cdecl graphics_draw_frame_4d9040(void*) {
-    if (process_graphics.resource_19c != nullptr) {
+    if (process_graphics.scene_target != nullptr) {
         current_animation_pool->select_draw_layer(0x1F, 0);
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
         if (process_graphics.field_b0c_value() == 7 || process_graphics.field_b0c_value() == 12) {
@@ -283,7 +283,7 @@ std::int32_t __cdecl graphics_draw_frame_4d9040(void*) {
 // an opaque-black quad drawn with alpha-only blending, then the second
 // offscreen target is bound and cleared for the overlay passes.
 std::int32_t __cdecl graphics_draw_world_4dc8b0(void*) {
-    if (process_graphics.resource_19c != nullptr) {
+    if (process_graphics.scene_target != nullptr) {
         process_graphics.set_render_state_4d9db0(0x17, 8);
         current_animation_pool->flush_draws();
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
@@ -331,7 +331,7 @@ std::int32_t __cdecl graphics_draw_world_4dc8b0(void*) {
         {
             current_animation_pool->flush_draws();
             process_graphics.get_device()->SetRenderTarget(
-                0, static_cast<IDirect3DSurface9*>(process_graphics.resource_1a0));
+                0, static_cast<IDirect3DSurface9*>(process_graphics.overlay_target));
             // The rectangle is filled but the clear covers the whole target.
             D3DRECT rect;
             rect.x1 = process_graphics.viewports[3].viewport.x;
@@ -363,36 +363,36 @@ void NativeSurfaceSprite::set_mode_2_3_4dda30(std::uint8_t value) {
 // surface sprites to the scripts for the current frame width. Once the
 // offscreen targets exist, viewport 3 is reset from viewport 0 instead.
 void Graphics::create_surface_targets() {
-    if (resource_19c == nullptr) {
-        if (resource_1a4 == nullptr) {
+    if (scene_target == nullptr) {
+        if (back_buffer == nullptr) {
             if (get_device()->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO,
-                                            reinterpret_cast<IDirect3DSurface9**>(&resource_1a4)) != D3D_OK) {
+                                            reinterpret_cast<IDirect3DSurface9**>(&back_buffer)) != D3D_OK) {
                 return;
             }
         }
-        static_cast<NativeSurfaceFile*>(surface_animation)->texture_4bfb00(0)->GetSurfaceLevel(
-            0, reinterpret_cast<IDirect3DSurface9**>(&resource_19c));
-        static_cast<NativeSurfaceFile*>(surface_animation)->texture_4bfb00(1)->GetSurfaceLevel(
-            0, reinterpret_cast<IDirect3DSurface9**>(&resource_1a0));
+        static_cast<NativeSurfaceFile*>(text_anm)->texture_4bfb00(0)->GetSurfaceLevel(
+            0, reinterpret_cast<IDirect3DSurface9**>(&scene_target));
+        static_cast<NativeSurfaceFile*>(text_anm)->texture_4bfb00(1)->GetSurfaceLevel(
+            0, reinterpret_cast<IDirect3DSurface9**>(&overlay_target));
         if (!animation_draw_enabled(surface_sprite_0)) {
             if (window_state.scaled_width == 640) {
-                surface_animation->bind_animation(surface_sprite_0, 0, nullptr);
-                surface_animation->bind_animation(surface_sprite_1, 7, nullptr);
-                surface_animation->bind_animation(surface_sprite_2, 4, nullptr);
-                surface_animation->bind_animation(surface_sprite_3, 10, nullptr);
-                surface_animation->bind_animation(surface_sprite_4, 13, nullptr);
+                text_anm->bind_animation(surface_sprite_0, 0, nullptr);
+                text_anm->bind_animation(surface_sprite_1, 7, nullptr);
+                text_anm->bind_animation(surface_sprite_2, 4, nullptr);
+                text_anm->bind_animation(surface_sprite_3, 10, nullptr);
+                text_anm->bind_animation(surface_sprite_4, 13, nullptr);
             } else if (window_state.scaled_width == 960) {
-                surface_animation->bind_animation(surface_sprite_0, 1, nullptr);
-                surface_animation->bind_animation(surface_sprite_1, 8, nullptr);
-                surface_animation->bind_animation(surface_sprite_2, 5, nullptr);
-                surface_animation->bind_animation(surface_sprite_3, 11, nullptr);
-                surface_animation->bind_animation(surface_sprite_4, 14, nullptr);
+                text_anm->bind_animation(surface_sprite_0, 1, nullptr);
+                text_anm->bind_animation(surface_sprite_1, 8, nullptr);
+                text_anm->bind_animation(surface_sprite_2, 5, nullptr);
+                text_anm->bind_animation(surface_sprite_3, 11, nullptr);
+                text_anm->bind_animation(surface_sprite_4, 14, nullptr);
             } else if (window_state.scaled_width == 1280) {
-                surface_animation->bind_animation(surface_sprite_0, 2, nullptr);
-                surface_animation->bind_animation(surface_sprite_1, 9, nullptr);
-                surface_animation->bind_animation(surface_sprite_2, 6, nullptr);
-                surface_animation->bind_animation(surface_sprite_3, 12, nullptr);
-                surface_animation->bind_animation(surface_sprite_4, 15, nullptr);
+                text_anm->bind_animation(surface_sprite_0, 2, nullptr);
+                text_anm->bind_animation(surface_sprite_1, 9, nullptr);
+                text_anm->bind_animation(surface_sprite_2, 6, nullptr);
+                text_anm->bind_animation(surface_sprite_3, 12, nullptr);
+                text_anm->bind_animation(surface_sprite_4, 15, nullptr);
             }
         }
         if (window_state.scale == 1.5f) {

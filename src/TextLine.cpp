@@ -1,4 +1,5 @@
 #include "TextLine.hpp"
+#include "Graphics.hpp"
 #include "EclDiagnostic.hpp"
 
 namespace th20 {
@@ -28,7 +29,7 @@ AsciiInf::AsciiInf() noexcept
 }
 
 AnimationFile* AsciiInf::text_animation_file() {
-    return shared_text_animation_file;
+    return process_graphics.text_anm;
 }
 
 } // namespace th20

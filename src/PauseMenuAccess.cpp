@@ -14,8 +14,8 @@ void Session::set_result_counter(std::int32_t value) {
     field_78 = value;
 }
 
-AnimationFile* Graphics::surface_animation_file() {
-    return surface_animation;
+AnimationFile* Graphics::text_anm_file() {
+    return text_anm;
 }
 
 void FrontInf::snapshot_score() {

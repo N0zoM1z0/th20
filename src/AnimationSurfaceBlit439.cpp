@@ -1,6 +1,7 @@
 // TH20 original 439B Renderer D3D9 sprite-rectangle surface copy Boss.
 // CORE/RECON-1091: WHOLE STRICT EXACT 439/439 native i386 game Boss.
 #include "NativeRendererSurfaceBlitView.hpp"
+#include "Graphics.hpp"
 #include "AnimationFile.hpp"
 #include "AnimationRendererStorage.hpp"
 #include <d3d9.h>
@@ -8,7 +9,6 @@
 #include <array>
 #include <cstdint>
 namespace th20 {
-extern IDirect3DSurface9* source_texture_surface_5c4ee4;
 void NativeRendererSurfaceBlitView::blit_surface_rect_44bb10(const NativeSurfaceBlitCommand* command) {
     auto& files=static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files;
     if (files[command->file_index]->textures[command->texture_index].texture == nullptr)
@@ -29,7 +29,7 @@ void NativeRendererSurfaceBlitView::blit_surface_rect_44bb10(const NativeSurface
         RECT destination{command->dest_left,command->dest_top,
             command->dest_left+command->dest_width,command->dest_top+command->dest_height};
         if (D3DXLoadSurfaceFromSurface(surface,nullptr,&destination,
-                source_texture_surface_5c4ee4,nullptr,&source,D3DX_FILTER_POINT,0)!=D3D_OK) {
+                static_cast<IDirect3DSurface9*>(process_graphics.back_buffer),nullptr,&source,D3DX_FILTER_POINT,0)!=D3D_OK) {
             surface->Release();
             return;
         }

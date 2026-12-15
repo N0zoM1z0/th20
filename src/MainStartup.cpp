@@ -136,7 +136,7 @@ restart:
                     if (status)
                         goto retire;
                 }
-                process_graphics.flags.bit3 = 0;
+                process_graphics.flags.device_recreated = 0;
             } else if (cooperative == D3DERR_DEVICENOTRESET) {
         reset_device:
                 window_state.set_reset_delay(10);
@@ -162,7 +162,7 @@ restart:
                 window_frame_initialize_41a2c0();
                 current_animation_pool->frame_restored_41d9f0();
                 process_graphics.device_reset_status = 3;
-                process_graphics.flags.bit3 = 1;
+                process_graphics.flags.device_recreated = 1;
                 if (window_state.needs_device_reset()) {
                     process_graphics.apply_render_offset();
                     if (window_state.display_mode() == 8 || window_state.display_mode() == 9) {
@@ -217,17 +217,17 @@ cleanup:
     process_sound.shutdown();
     process_allocator->release_object(static_cast<AnimationRendererStorage*>(current_animation_pool));
     current_animation_pool = nullptr;
-    if (process_graphics.resource_19c) {
-        process_graphics.resource_19c->Release();
-        process_graphics.resource_19c = nullptr;
+    if (process_graphics.scene_target) {
+        process_graphics.scene_target->Release();
+        process_graphics.scene_target = nullptr;
     }
-    if (process_graphics.resource_1a0) {
-        process_graphics.resource_1a0->Release();
-        process_graphics.resource_1a0 = nullptr;
+    if (process_graphics.overlay_target) {
+        process_graphics.overlay_target->Release();
+        process_graphics.overlay_target = nullptr;
     }
-    if (process_graphics.resource_1a4) {
-        process_graphics.resource_1a4->Release();
-        process_graphics.resource_1a4 = nullptr;
+    if (process_graphics.back_buffer) {
+        process_graphics.back_buffer->Release();
+        process_graphics.back_buffer = nullptr;
     }
     process_graphics.release_device();
     process_graphics.release_direct3d();
@@ -250,7 +250,7 @@ cleanup:
             }
             ++restart_messages;
         }
-        process_graphics.flags.bits5_6 = 0;
+        process_graphics.flags.shutdown_request = 0;
         goto restart;
     }
     {

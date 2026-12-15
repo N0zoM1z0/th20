@@ -81,7 +81,6 @@ extern std::int32_t title_spell_selection;
 extern std::uint8_t title_keyboard_keys[256];
 std::int32_t __cdecl title_sample_keyboard(std::uint8_t* keys);
 // Effect that fades the title out when a practice stage starts.
-extern AnimationHandle title_practice_effect;
 extern const char* shot_names[];
 extern const char* difficulty_names[];
 extern const char* stage_short_names[];
@@ -1588,9 +1587,9 @@ std::int32_t TitleInf::update_practice_select() {
         }
         if (mode_timer.equals(10)) {
             current_ascii->create_transition_animation(480.0f, 392.0f);
-            title_practice_effect =
+            process_graphics.title_transition_effect =
                 particle_effect_info_for_session_437520(0)->spawn_effect_variant(0, nullptr, nullptr);
-            title_practice_effect.interrupt_plus_7(0);
+            process_graphics.title_transition_effect.interrupt_plus_7(0);
         }
         if (mode_timer.at_least(40)) {
             cursor_24.save();
@@ -1666,9 +1665,9 @@ std::int32_t TitleInf::update_spell_practice() {
         }
         if (mode_timer.equals(10)) {
             current_ascii->create_transition_animation(480.0f, 392.0f);
-            title_practice_effect =
+            process_graphics.title_transition_effect =
                 particle_effect_info_for_session_437520(0)->spawn_effect_variant(0, nullptr, nullptr);
-            title_practice_effect.interrupt_plus_7(0);
+            process_graphics.title_transition_effect.interrupt_plus_7(0);
         }
         if (mode_timer.at_least(40)) {
             cursor_24.save();
@@ -1768,9 +1767,9 @@ std::int32_t TitleInf::update_stone_select() {
         if (mode_timer.equals(10)) {
             if (!session.field_70_nonzero()) {
                 current_ascii->create_transition_animation(480.0f, 392.0f);
-                title_practice_effect =
+                process_graphics.title_transition_effect =
                     particle_effect_info_for_session_437520(0)->spawn_effect_variant(0, nullptr, nullptr);
-                title_practice_effect.interrupt_plus_7(0);
+                process_graphics.title_transition_effect.interrupt_plus_7(0);
                 process_graphics.fade_music(0.05f);
             } else {
             confirm:

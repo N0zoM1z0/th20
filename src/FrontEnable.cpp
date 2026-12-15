@@ -10,7 +10,7 @@
 
 namespace th20 {
 
-std::int32_t loading_mode();
+std::int32_t starting_new_game();
 void __fastcall cancel_animation_handle(const AnimationHandle& handle);
 void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
 
@@ -76,7 +76,7 @@ void FrontInf::enable() {
         marker.set_position(position);
         front_flags.bits &= ~0x2000u;
     }
-    if (loading_mode() != 0) {
+    if (starting_new_game() != 0) {
         handle_f8 = front_file->spawn("front", session.mode() + 69, -1, nullptr);
         cancel_animation_handle_mode3(handle_f8);
         StoneMenuInfo* menu = stone_menu_info();

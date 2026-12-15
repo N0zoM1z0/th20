@@ -5,18 +5,18 @@
 #include "Graphics.hpp"
 namespace th20 {
 void Graphics::release_surface_targets() {
-    if (process_graphics.resource_19c != nullptr) {
-        process_graphics.resource_19c->Release();
-        process_graphics.resource_19c = nullptr;
+    if (process_graphics.scene_target != nullptr) {
+        process_graphics.scene_target->Release();
+        process_graphics.scene_target = nullptr;
     }
-    if (process_graphics.resource_1a0 != nullptr) {
-        process_graphics.resource_1a0->Release();
-        process_graphics.resource_1a0 = nullptr;
+    if (process_graphics.overlay_target != nullptr) {
+        process_graphics.overlay_target->Release();
+        process_graphics.overlay_target = nullptr;
     }
-    if (process_graphics.resource_1a4 != nullptr) {
-        process_graphics.resource_1a4->Release();
-        process_graphics.resource_1a4 = nullptr;
+    if (process_graphics.back_buffer != nullptr) {
+        process_graphics.back_buffer->Release();
+        process_graphics.back_buffer = nullptr;
     }
-    process_graphics.resource_19c = nullptr;
+    process_graphics.scene_target = nullptr;
 }
 }

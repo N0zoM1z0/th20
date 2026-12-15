@@ -80,7 +80,7 @@ std::int32_t GameController::initialize_first_frame() {
         session.set_flag1(0);
         cancel_animation_handle(current_ascii->animation_handle);
         current_ascii->clear_loading_animation();
-        cancel_animation_handle(process_graphics.handle_1c4);
+        cancel_animation_handle(process_graphics.title_transition_effect);
         weapon_stone_info(0)->enable();
         stone_menu_info()->enable();
     }

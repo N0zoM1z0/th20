@@ -4,7 +4,7 @@
 #include "SpriteVertices.hpp"
 namespace th20 {
 AnimationHandle Graphics::create_grid_strip(std::int32_t rows,std::int32_t script) {
-    AnimationHandle handle=process_graphics.surface_animation->spawn(nullptr,script,41,nullptr);
+    AnimationHandle handle=process_graphics.text_anm->spawn(nullptr,script,41,nullptr);
     Animation* animation=handle.resolve();
     animation->allocate_geometry(sizeof(SpriteTexturedVertex)*rows*2);
     if (rows>2) {
@@ -20,7 +20,7 @@ AnimationHandle Graphics::create_grid_strip(std::int32_t rows,std::int32_t scrip
     return handle;
 }
 AnimationHandle Graphics::create_surface_strip(std::int32_t rows,std::int32_t script) {
-    AnimationHandle handle=process_graphics.surface_animation->spawn(nullptr,script,42,nullptr);
+    AnimationHandle handle=process_graphics.text_anm->spawn(nullptr,script,42,nullptr);
     Animation* animation=handle.resolve();
     animation->allocate_geometry(sizeof(SpriteTexturedVertex)*rows*2);
     if (rows>2) {

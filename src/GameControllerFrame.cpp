@@ -12,7 +12,6 @@
 
 namespace th20 {
 
-extern std::uint32_t native_renderer_async_mode_5c5888;
 extern InputButtonState* process_input_views[4];
 extern void* native_scene_task_5c06a0;
 void release_scene_task_4217c0(void* task);
@@ -20,7 +19,7 @@ void release_scene_task_4217c0(void* task);
 std::int32_t GameController::update() {
     ++load_stage;
     player_table().add_field_1f0(1);
-    if ((native_renderer_async_mode_5c5888 >> 5 & 3u) != 0) return 0;
+    if (process_graphics.flags.shutdown_request != 0) return 0;
     if (flag_7_value()) {
         if (game_flags.bits >> 4 & 1u) return 3;
         ++field_10c;
@@ -110,7 +109,7 @@ void PlayerTable::add_field_1f0(std::int32_t value) {
 void PlayerRecord::frame_hook() {}
 
 void Graphics::request_scene(std::int32_t scene) {
-    if (!flags.bit9) field_b0c = scene;
+    if (!flags.redirect_scene_requests) field_b0c = scene;
     else field_b0c = 2;
 }
 

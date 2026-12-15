@@ -2522,7 +2522,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004B5AE0,th20::FrontInf::snapshot_score,119,matching,100.00,pause_front_snapshot_score,"docs/PAUSE_MENU_RECONSTRUCTION.md; Stores the live score and updates the Session high score using the native narrowed comparison."
 0x004B87F0,th20::FrontInf::resume_animation,26,matching,100.00,pause_front_resume_animation,"docs/PAUSE_MENU_RECONSTRUCTION.md; Restores animation flag zero through handle +0x118."
 0x004E66D0,th20::Session::result_counter,17,matching,100.00,pause_result_counter,"docs/PAUSE_MENU_RECONSTRUCTION.md; Reads the signed Session counter at +0x78."
-0x004E66F0,th20::Graphics::surface_animation_file,20,matching,100.00,pause_surface_animation_file,"docs/PAUSE_MENU_RECONSTRUCTION.md; Returns the Graphics animation file at +0xB40."
+0x004E66F0,th20::Graphics::text_anm_file,20,matching,100.00,pause_surface_animation_file,docs/PAUSE_MENU_RECONSTRUCTION.md; Returns the Graphics animation file at +0xB40.
 0x004E6940,th20::Session::set_result_counter,22,matching,100.00,pause_set_result_counter,"docs/PAUSE_MENU_RECONSTRUCTION.md; Writes the Session counter at +0x78."
 0x005167B0,StoneMenuInf::update,8686,matching,100.00,stone_menu_update_8686,"docs/STONE_MENU_UPDATE_FRONTIER.md; Complete 8716-byte contribution, all 435 relocations, and a separate 36-byte gauge palette."
 0x0051B1D0,th20::stone_menu_update_callback,13,matching,100.00,stone_menu_update_callback,docs/STONE_MENU_UPDATE_FRONTIER.md; Registered at 0x00519A17 with the unchanged StoneMenuInfo pointer.
@@ -2577,7 +2577,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00499130,EnemyCtrlInf::visible_enemy_count,219,matching,100.00,enemy_controller_visible_enemy_count,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
 0x004995D0,EnemyInf::read_float,5102,matching,100.00,enemy_read_float_5102,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
 0x0049BE00,th20::Motion::vector_38_x,17,matching,100.00,motion_read_vector_38_x,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
-0x0049C000,th20::native_new_game_state,10,matching,100.00,enemy_read_native_game_state,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
+0x0049C000,th20::starting_new_game,10,matching,100.00,enemy_read_native_game_state,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
 0x0048BE20,EnemyCtrlInf::first_reward_target::{lambda(EnemyHandle)#1}::operator(),47,matching,100.00,enemy_controller_reward_handle_predicate,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
 0x00498950,th20::EnemyAnimationScriptView::script_index,21,matching,100.00,enemy_animation_signed_script_index,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md
 0x00499210,th20::EnemyMarkedCountView::marked_enemy_count,219,matching,100.00,enemy_controller_marked_enemy_count,docs/ENEMY_ECL_VARIABLE_READ_FRONTIER.md

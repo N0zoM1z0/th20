@@ -157,7 +157,6 @@ public:
 
 extern AsciiInf* current_ascii;
 // This is the shared resource slot, separate from AsciiInf::animation_file.
-extern AnimationFile* shared_text_animation_file;
 
 #if defined(_M_IX86)
 static_assert(sizeof(AsciiInf) == 0x1A360);

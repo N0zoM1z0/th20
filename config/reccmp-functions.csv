@@ -3067,7 +3067,7 @@ th20::Cursor::less_than,0x004E1FD0,function
 th20::FrontInf::snapshot_score,0x004B5AE0,function
 th20::FrontInf::resume_animation,0x004B87F0,function
 th20::Session::result_counter,0x004E66D0,function
-th20::Graphics::surface_animation_file,0x004E66F0,function
+th20::Graphics::text_anm_file,0x004E66F0,function
 th20::Session::set_result_counter,0x004E6940,function
 StoneMenuInf::update,0x005167B0,function
 th20::stone_menu_update_callback,0x0051B1D0,function
@@ -3123,7 +3123,7 @@ EnemyCtrlInf::data_field_38_value,0x004990F0,function
 EnemyCtrlInf::visible_enemy_count,0x00499130,function
 EnemyInf::read_float,0x004995D0,function
 th20::Motion::vector_38_x,0x0049BE00,function
-th20::native_new_game_state,0x0049C000,function
+th20::starting_new_game,0x0049C000,function
 EnemyCtrlInf::first_reward_target::{lambda(EnemyHandle)#1}::operator(),0x0048BE20,function
 th20::EnemyAnimationScriptView::script_index,0x00498950,function
 th20::EnemyMarkedCountView::marked_enemy_count,0x00499210,function

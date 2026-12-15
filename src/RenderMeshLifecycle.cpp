@@ -9,7 +9,7 @@ RenderMesh::RenderMesh(std::int32_t num_columns,std::int32_t num_rows,
                        std::int32_t surface,std::int32_t view)
     :columns(0),rows(0),root(),strip_handles(nullptr),strips(nullptr),
      vertices(nullptr),positions(nullptr),view_index(0),context(nullptr) {
-    if (!process_graphics.resource_19c) {
+    if (!process_graphics.scene_target) {
         std::memset(static_cast<void*>(this),0,sizeof(*this));
         return;
     }

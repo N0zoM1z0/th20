@@ -9,7 +9,7 @@
 
 namespace th20 {
 extern GameRandom script_random;
-std::int32_t native_new_game_state();
+std::int32_t starting_new_game();
 
 std::uint32_t GameRandom::last_value() { return last; }
 void GameRandom::clear_field_00() { field_00 = 0; }
@@ -81,8 +81,8 @@ std::int32_t ReplayInf::initialize(std::int32_t mode, const char* filename) {
         stage->random_seed = script_random.last_value();
         ecl_diagnostic_hint("RandomSeed %d\n", stage->random_seed);
         script_random.clear_field_00();
-        stage->flags.new_game = native_new_game_state();
-        if (native_new_game_state()) {
+        stage->flags.new_game = starting_new_game();
+        if (starting_new_game()) {
             stage->position.x = 0;
             stage->position.y = 0;
         }

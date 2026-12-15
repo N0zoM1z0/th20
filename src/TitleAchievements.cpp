@@ -16,7 +16,6 @@ extern InputButtonState* process_input_views[4];
 extern std::int32_t ending_override_index;
 extern std::int32_t native_starting_mode_5afcfc, native_stage_entry_mode_5c6128;
 extern std::int32_t title_saved_character, title_saved_shot;
-extern AnimationHandle title_practice_effect;
 
 std::int32_t achievement_last_selection;
 std::uint8_t achievement_pressed_keys[256];
@@ -159,8 +158,8 @@ std::int32_t TitleInf::update_achievements() {
         }
         if (mode_timer.equals(10)) {
             current_ascii->create_transition_animation(480.0f, 392.0f);
-            title_practice_effect = particle_effect_info_for_session_437520(0)->spawn_effect_variant(0, nullptr, nullptr);
-            title_practice_effect.interrupt_plus_7(0);
+            process_graphics.title_transition_effect = particle_effect_info_for_session_437520(0)->spawn_effect_variant(0, nullptr, nullptr);
+            process_graphics.title_transition_effect.interrupt_plus_7(0);
         }
         if (mode_timer.at_least(40)) {
             native_stage_entry_mode_5c6128 = 6;

@@ -3065,7 +3065,7 @@ th20::Cursor::less_than
 th20::FrontInf::snapshot_score
 th20::FrontInf::resume_animation
 th20::Session::result_counter
-th20::Graphics::surface_animation_file
+th20::Graphics::text_anm_file
 th20::Session::set_result_counter
 StoneMenuInf::update
 th20::stone_menu_update_callback
@@ -3121,7 +3121,7 @@ EnemyCtrlInf::data_field_38_value
 EnemyCtrlInf::visible_enemy_count
 EnemyInf::read_float
 th20::Motion::vector_38_x
-th20::native_new_game_state
+th20::starting_new_game
 EnemyCtrlInf::first_reward_target::{lambda(EnemyHandle)#1}::operator()
 th20::EnemyAnimationScriptView::script_index
 th20::EnemyMarkedCountView::marked_enemy_count

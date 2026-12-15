@@ -156,7 +156,7 @@ AnimationFile* AnimationRendererStorage::postload_file(AnimationFile* file) {
 
 bool AnimationRendererStorage::files_ready() {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(17));
-    if (process_graphics.flags.bits5_6)
+    if (process_graphics.flags.shutdown_request)
         return true;
     for (auto& file : files) {
         if (file) {

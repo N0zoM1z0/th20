@@ -576,7 +576,7 @@ void PauseInf::update_menu() {
                 }
                 break;
             case 1:
-                process_graphics.surface_animation_file()->spawn("text", 3, -1, nullptr);
+                process_graphics.text_anm_file()->spawn("text", 3, -1, nullptr);
                 {
                     secondary_animation.retire();
                     menu_animation.retire();
@@ -594,7 +594,7 @@ void PauseInf::update_menu() {
                 }
                 break;
             case 5:
-                process_graphics.surface_animation_file()->spawn("text", 3, -1, nullptr);
+                process_graphics.text_anm_file()->spawn("text", 3, -1, nullptr);
                 {
                     secondary_animation.retire();
                     menu_animation.retire();

@@ -2,12 +2,12 @@
 // Source-present: genuine game-owned file lookup, 269B preload, and stage
 // atomic operations. This borrowed class has no separate Renderer storage.
 #include "NativeRendererAnmFindOrLoadView.hpp"
+#include "Graphics.hpp"
 #include "EclDiagnostic.hpp"
 #include "Win32FileApi.hpp"
 #include <atomic>
 #include <cstdint>
 namespace th20 {
-extern std::uint32_t native_renderer_async_mode_5c5888;
 AnimationFile* NativeRendererAnmFindOrLoadView::find_or_load_file_44eb30(
         std::int32_t index, const char* filename) {
     if (file_by_index(index) != nullptr) {
@@ -20,7 +20,7 @@ AnimationFile* NativeRendererAnmFindOrLoadView::find_or_load_file_44eb30(
     // The original uses std::atomic<uint32_t>::operator bool for the
     // completion poll. Calling .load() returns a different STL thunk and
     // omits the native boolean conversion/local life-time sequence.
-    while (static_cast<bool>(file->stage) && ((native_renderer_async_mode_5c5888>>5)&3)==0) {
+    while (static_cast<bool>(file->stage) && process_graphics.flags.shutdown_request==0) {
         Sleep(1);
     }
     ecl_diagnostic_hint("::preloadAnimEnd : %s\n",filename);

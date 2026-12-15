@@ -153,3 +153,65 @@ Oracles: closure of `WindowState.hpp`, `PauseInf.hpp` and
 `NativeScreenShakeChannels.hpp` plus the 21 edited sources. That is 105
 objects, 439/439 units exact. Relink: member views 9 to 5. PI result
 unchanged.
+
+### Graphics render targets, flags and remaining views — 2026-12-15
+
+Question: what are the last five `process_graphics` member views, and what
+do the `GraphicsFlags` bits, the three surface resources and +0xB18 hold?
+
+Observed:
+- Views:
+  - `source_texture_surface_5c4ee4` is +0x1A4.
+  - `title_practice_effect` is +0x1C4.
+  - `native_game_state_5c5858` is +0xB18.
+  - `shared_text_animation_file` is +0xB40 (also separately defined in
+    `LoadingInfRuntime.cpp`).
+  - `native_renderer_async_mode_5c5888` is the `GraphicsFlags` word at
+    +0xB48.
+- `create_surface_targets` fills +0x1A4 from `GetBackBuffer`, and
+  +0x19C/+0x1A0 from level 0 of textures 0 and 1 of the +0xB40 file. That
+  file is text.anm, loaded by LoadingInf, which also binds the five surface
+  sprites.
+- The begin-frame, depth-clear and back-buffer passes select these three
+  surfaces as render targets.
+- TitleInf spawns a particle effect into +0x1C4 with the title transition
+  animation; GameController start cancels it.
+- +0xB18 is set to 1 by every scene case that creates a game controller
+  afresh, and to 0 by scene 12, which recreates it with the current restart
+  mode. 0x0049C000 returns it to the replay stage record (`new_game`), ECL
+  variable -9927 and the loading delay. `loading_mode` was the same function
+  under a second name.
+- GraphicsFlags, from all absolute accesses (Ghidra xrefs) and `this`-relative
+  source uses:
+  - bit 0: set after `CreateDevice` with hardware vertex processing;
+  - bit 1: set by `initialize_graphics_device`;
+  - bit 2: A8R8G8B8 texture support;
+  - bit 3: set when WinMain recreates the device and cleared after the next
+    frame; PauseInf opens the pause menu on it;
+  - bits 5-6: 1 on WM_CLOSE or scene release. The loaders stop on a nonzero
+    value, and the graphics node requests scene 3 once worker 0 has
+    finished;
+  - bit 9: makes `request_scene` substitute scene 2. Only LoadingInf
+    clears it; no writer of 1 is known;
+  - bit 12: legacy joystick present.
+  - Bits 4, 7, 8, 10, 11 and 13 have no user beyond the constructor.
+
+Names:
+- Members: `scene_target`, `overlay_target`, `back_buffer`,
+  `title_transition_effect`, `new_game` and `text_anm`, with the
+  `text_anm_file()` getter.
+- Flags: `hardware_vertex_processing`, `device_initialized`,
+  `argb_textures`, `device_recreated`, `shutdown_request`,
+  `redirect_scene_requests` and `legacy_joystick_present`. The other bits
+  keep their numbers.
+- 0x0049C000 becomes `starting_new_game()`.
+
+Layout: assertions for `back_buffer`, `title_transition_effect`, `new_game`,
+`text_anm` and `flags`.
+
+Oracles: closure of `Graphics.hpp` and `TextLine.hpp` plus edited sources:
+177 objects and 658 units, all exact after one missing declaration was
+fixed. The bit-field reads (`flags.shutdown_request != 0`) emit the same
+shifts and masks as the word expressions. Relink: no member views remain
+(22 at the first link), aliases 147. PI result unchanged; a headless run
+reaches gameplay.

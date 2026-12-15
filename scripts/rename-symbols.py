@@ -43,7 +43,7 @@ def main() -> int:
 
     text = MANIFEST.read_text()
     for old, (new, address) in moves.items():
-        pattern = re.compile(r'symbol = "%s", target = 0x[0-9A-Fa-f]+' % re.escape(old))
+        pattern = re.compile(r'symbol = "%s", target = (?:0x[0-9A-Fa-f]+|[0-9]+)' % re.escape(old))
         text, n = pattern.subn(f'symbol = "{new}", target = 0x{address:08X}', text)
         counts[old] += n
     for old, new in renames.items():

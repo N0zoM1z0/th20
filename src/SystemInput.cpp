@@ -90,12 +90,12 @@ std::int32_t initialize_legacy_joysticks() {
     state.dwFlags = JOY_RETURNALL;
     if (joyGetPosEx(JOYSTICKID1, &state) != JOYERR_NOERROR &&
         joyGetPosEx(JOYSTICKID2, &state) != JOYERR_NOERROR) {
-        process_graphics.flags.bit12 = 0;
+        process_graphics.flags.legacy_joystick_present = 0;
         return 1;
     }
     joyGetDevCapsW(JOYSTICKID1, &joystick_caps[0], sizeof(JOYCAPSW));
     joyGetDevCapsW(JOYSTICKID2, &joystick_caps[1], sizeof(JOYCAPSW));
-    process_graphics.flags.bit12 = 1;
+    process_graphics.flags.legacy_joystick_present = 1;
     return 0;
 }
 

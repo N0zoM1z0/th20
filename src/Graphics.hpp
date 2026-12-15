@@ -10,8 +10,27 @@
 namespace th20 {
 class AnimationFile;
 struct GraphicsFlags {
-    std::uint32_t bit0:1, bit1:1, bit2:1, bit3:1, bit4:1, bits5_6:2;
-    std::uint32_t bit7:1, bit8:1, bit9:1, bit10:1, bit11:1, bit12:1, bit13:1, retained:18;
+    // Set when the HAL device was created with hardware vertex processing.
+    std::uint32_t hardware_vertex_processing:1;
+    // Set once WindowState::initialize_graphics_device configured the device.
+    std::uint32_t device_initialized:1;
+    // Set when A8R8G8B8 textures are supported on the back-buffer format.
+    std::uint32_t argb_textures:1;
+    // Set when WinMain recreated the device; cleared after the next frame
+    // runs. PauseInf opens the pause menu while it is set.
+    std::uint32_t device_recreated:1;
+    std::uint32_t bit4:1;
+    // 1 after WM_CLOSE or scene release; loaders stop waiting and the
+    // graphics update node requests scene 3 once worker_0 has finished.
+    std::uint32_t shutdown_request:2;
+    std::uint32_t bit7:1, bit8:1;
+    // While set, request_scene replaces every requested scene with 2.
+    // LoadingInf clears it; no writer of 1 is known.
+    std::uint32_t redirect_scene_requests:1;
+    std::uint32_t bit10:1, bit11:1;
+    // Set when joyGetPosEx answers for either legacy joystick.
+    std::uint32_t legacy_joystick_present:1;
+    std::uint32_t bit13:1, retained:18;
     GraphicsFlags();
 };
 // Complete native owner: two matrices, three presentation records, six
@@ -28,9 +47,11 @@ struct Graphics : NativeGraphicsModeAction {
     NativeViewport viewport;
     graphics_api::Presentation presentation, saved_presentation, alternate_presentation;
     graphics_api::DisplayMode adapter_mode;
-    graphics_api::Resource* resource_19c;
-    graphics_api::Resource* resource_1a0;
-    graphics_api::Resource* resource_1a4;
+    // Render targets: level 0 of text.anm textures 0 and 1, and the device
+    // back buffer. Recreated around a device Reset.
+    graphics_api::Resource* scene_target;
+    graphics_api::Resource* overlay_target;
+    graphics_api::Resource* back_buffer;
     std::uint32_t field_1a8;
     Animation* surface_sprite_0;
     Animation* surface_sprite_1;
@@ -38,18 +59,26 @@ struct Graphics : NativeGraphicsModeAction {
     Animation* surface_sprite_3;
     Animation* surface_sprite_4;
     std::uint32_t field_1c0;
-    AnimationHandle handle_1c4;
+    // Particle effect spawned with the title transition; GameController
+    // start cancels it.
+    AnimationHandle title_transition_effect;
     Configuration configuration;
     ViewportState viewports[6];
     ViewportState* current_viewport;
     std::uint32_t field_b04;
     std::int32_t field_b08, field_b0c, field_b10;
-    std::uint32_t field_b14, field_b18, field_b1c, field_b20, field_b24, field_b28;
+    std::uint32_t field_b14;
+    // 1 when the next game controller starts a new game, 0 when it restarts
+    // the current one (scene 12). Read through starting_new_game().
+    std::uint32_t new_game;
+    std::uint32_t field_b1c, field_b20, field_b24, field_b28;
     // Written 3 when WinMain recreates the device and 2 after a successful
     // Reset in a present; no reader is known.
     std::uint32_t device_reset_status;
     std::uint32_t field_b30, disable_vsync, graphics_ready, render_counter;
-    AnimationFile* surface_animation;
+    // text.anm, loaded by LoadingInf; it also supplies the two offscreen
+    // render-target textures and the surface sprites.
+    AnimationFile* text_anm;
     std::uint32_t field_b44;
     GraphicsFlags flags;
     std::uint32_t startup_seed, field_b50;
@@ -74,7 +103,7 @@ struct Graphics : NativeGraphicsModeAction {
     AnimationHandle create_grid_strip(std::int32_t rows,std::int32_t script);
     AnimationHandle create_surface_strip(std::int32_t rows,std::int32_t script);
     std::int32_t uses_preloaded_music() const;
-    AnimationFile* surface_animation_file();
+    AnimationFile* text_anm_file();
     std::int32_t play_front_dialogue_voice_4d9b50(std::int32_t selector,
                                                    std::int32_t voice_id);
     graphics_api::Device* get_device();
@@ -130,6 +159,11 @@ static_assert(offsetof(Graphics,device_caps)==0xb54);
 static_assert(offsetof(Graphics,worker_0)==0xd90);
 static_assert(offsetof(Graphics,update_duration)==0xdd8);
 static_assert(offsetof(Graphics,presentation)==0xe4);
+static_assert(offsetof(Graphics,back_buffer)==0x1a4);
+static_assert(offsetof(Graphics,title_transition_effect)==0x1c4);
+static_assert(offsetof(Graphics,new_game)==0xb18);
+static_assert(offsetof(Graphics,text_anm)==0xb40);
+static_assert(offsetof(Graphics,flags)==0xb48);
 static_assert(offsetof(Graphics,device_reset_status)==0xb2c);
 static_assert(offsetof(Graphics,fog_enable_state)==0xdb8);
 static_assert(offsetof(Graphics,configuration)+offsetof(Configuration,frame_skip)==0x244);

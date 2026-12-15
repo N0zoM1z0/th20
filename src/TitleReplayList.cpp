@@ -16,7 +16,6 @@ extern InputButtonState* process_input_views[4];
 extern std::int32_t native_stage_entry_mode_5c6128;
 std::int32_t title_saved_replay_slot;
 extern char native_replay_filename_5c4b20[256];
-extern AnimationHandle title_practice_effect;
 
 void release_scene_task_4217c0(void* task);
 void __fastcall cancel_animation_handle(const AnimationHandle& handle);
@@ -171,8 +170,8 @@ std::int32_t TitleInf::update_replay_list() {
         }
         {
             if (mode_timer.equals(2)) {
-                title_practice_effect = particle_effect_info_for_session_437520(0)->spawn_effect_variant(0, nullptr, nullptr);
-                title_practice_effect.interrupt_plus_7(0);
+                process_graphics.title_transition_effect = particle_effect_info_for_session_437520(0)->spawn_effect_variant(0, nullptr, nullptr);
+                process_graphics.title_transition_effect.interrupt_plus_7(0);
                 current_ascii->create_transition_animation(480.0f, 392.0f);
             }
             if (mode_timer.at_least(32) && title_flags.replay_read_finished) {

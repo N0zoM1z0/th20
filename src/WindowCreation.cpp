@@ -228,7 +228,7 @@ LRESULT CALLBACK window_procedure(HWND window, UINT message, WPARAM wparam, LPAR
         }
         return 1;
     case WM_CLOSE:
-        process_graphics.flags.bits5_6 = 1;
+        process_graphics.flags.shutdown_request = 1;
         return 1;
     }
     return DefWindowProcW(window, message, wparam, lparam);

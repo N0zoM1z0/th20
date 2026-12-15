@@ -13,7 +13,7 @@
 namespace th20 {
 
 extern std::int32_t native_starting_mode_5afcfc;
-std::int32_t native_new_game_state();
+std::int32_t starting_new_game();
 
 // Borrow the native receivers for methods used only by this reader.
 struct EnemyMarkedCountView : EnemyController {
@@ -108,7 +108,7 @@ std::int32_t EnemyInf::read_integer(std::int32_t index) {
             static_cast<std::int32_t>(geometry::distance_xy(position_ref(), enemy_controller(0)->first_reward_target()->position_ref()));
     case -9931: return context->enemy_controller()->previous_generation();
     case -9930: return context->player_record()->clamped_option_units();
-    case -9927: return current_game_controller->restart() == 0 && native_new_game_state();
+    case -9927: return current_game_controller->restart() == 0 && starting_new_game();
     case -9943:
         return context->enemy_controller()->selected(0) ? context->enemy_controller()->selected(0)->state.counters.script_integer_0 : 0;
     case -9942:

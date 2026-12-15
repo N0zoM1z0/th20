@@ -14,7 +14,6 @@
 namespace th20 {
 TitleInf* current_title;
 extern InputInf* process_input_inf;
-extern std::uint32_t native_renderer_async_mode_5c5888;
 void release_scene_task_4217c0(void*);
 void __fastcall cancel_animation_handle(const AnimationHandle&);
 }
@@ -67,7 +66,7 @@ std::int32_t __stdcall title_load_thread(TitleInf*) {
     }
     if (current_loading) {
         while (current_loading->elapsed_frames() < 180) {
-            if ((native_renderer_async_mode_5c5888 >> 5) & 3u) break;
+            if (process_graphics.flags.shutdown_request) break;
             Sleep(16);
         }
         current_loading->release_signal_file();

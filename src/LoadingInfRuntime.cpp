@@ -19,14 +19,13 @@ AsciiInf* create_ascii();
 void create_progress_save_manager();
 bool game_file_exists_4107a0(const char* path);
 
-AnimationFile* shared_text_animation_file = nullptr;
 
 std::int32_t LoadingInf::update() {
     if ((flags >> 1) & 1u) {
         process_graphics.create_surface_targets();
         window_state.present_sleep_profile = 1;
         current_ascii->enable();
-        process_graphics.flags.bit9 = 0;
+        process_graphics.flags.redirect_scene_requests = 0;
         process_graphics.set_next_scene_4be250(4);
         flags &= ~2u;
     }
@@ -75,8 +74,8 @@ std::int32_t loading_thread(LoadingInf* loading) {
     loading->draw_node->enable();
     loading->signal_stage = 1;
     ecl_diagnostic_hint("LoadThread 2\n");
-    shared_text_animation_file = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->find_or_load_file_44eb30(0, "text.anm");
-    if (!shared_text_animation_file)
+    process_graphics.text_anm = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->find_or_load_file_44eb30(0, "text.anm");
+    if (!process_graphics.text_anm)
         goto failed;
     ecl_diagnostic_hint("LoadThread 3\n");
     if (!create_ascii()) {
