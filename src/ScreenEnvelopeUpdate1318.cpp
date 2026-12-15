@@ -1,6 +1,7 @@
 // Original 1318B ScreenInf mode-0 envelope callback at 0x004244C0.
 // Screen values are written into the actual Graphics viewport point channels.
 #include "NativeScreenEffect.hpp"
+#include "WindowState.hpp"
 #include "Graphics.hpp"
 #include "GameController.hpp"
 #include "GameRandom.hpp"
@@ -9,7 +10,6 @@ namespace th20 {
 extern std::int32_t native_screen_stopped_5ba518;
 extern GameController* current_game_controller;
 extern GameRandom progress_random;
-extern float native_texture_scale_5b8818;
 extern const float native_camera_min_z_56c8cc;
 
 std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {
@@ -63,7 +63,7 @@ std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {
         break;
     case 1: {
         process_graphics.viewports[3].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=progress;
-        const float scaled=progress*native_texture_scale_5b8818;
+        const float scaled=progress*window_state.scale;
         process_graphics.viewports[1].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=scaled;
         process_graphics.viewports[0].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=scaled;
         process_graphics.viewports[5].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=scaled;
@@ -71,7 +71,7 @@ std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {
     }
     case 2: {
         process_graphics.viewports[3].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=-progress;
-        const float scaled=(-progress)*native_texture_scale_5b8818;
+        const float scaled=(-progress)*window_state.scale;
         process_graphics.viewports[1].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=scaled;
         process_graphics.viewports[0].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=scaled;
         process_graphics.viewports[5].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].x=scaled;
@@ -89,7 +89,7 @@ std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {
         break;
     case 1: {
         process_graphics.viewports[3].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=progress;
-        const float scaled=progress*native_texture_scale_5b8818;
+        const float scaled=progress*window_state.scale;
         process_graphics.viewports[1].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=scaled;
         process_graphics.viewports[0].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=scaled;
         process_graphics.viewports[5].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=scaled;
@@ -97,7 +97,7 @@ std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {
     }
     case 2: {
         process_graphics.viewports[3].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=-progress;
-        const float scaled=(-progress)*native_texture_scale_5b8818;
+        const float scaled=(-progress)*window_state.scale;
         process_graphics.viewports[1].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=scaled;
         process_graphics.viewports[0].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=scaled;
         process_graphics.viewports[5].points[reinterpret_cast<NativeScreenInf*>(task)->view_40].y=scaled;

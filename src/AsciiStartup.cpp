@@ -1,4 +1,5 @@
 #include "TextLine.hpp"
+#include "WindowState.hpp"
 #include "TextJob.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "FunctionChainController.hpp"
@@ -10,7 +11,6 @@
 
 namespace th20 {
 
-extern float native_texture_scale_5b8818;
 
 // These six callback entry points are the native disabled registrations.
 std::int32_t ascii_update_callback(void*);
@@ -58,9 +58,9 @@ void AsciiInf::enable() {
 
 std::int32_t AsciiInf::initialize() {
     const char* filename;
-    if (1.1f >= native_texture_scale_5b8818)
+    if (1.1f >= window_state.scale)
         filename = "ascii.anm";
-    else if (1.6f >= native_texture_scale_5b8818)
+    else if (1.6f >= window_state.scale)
         filename = "ascii_960.anm";
     else
         filename = "ascii1280.anm";

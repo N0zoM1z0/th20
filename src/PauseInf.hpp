@@ -27,7 +27,7 @@ public:
     th20::AnimationHandle menu_animation, secondary_animation;
     std::int32_t mode, previous_mode, substate;
     std::int32_t name_length, field_e0, field_e4, field_e8;
-    std::uint32_t saved_loading_flag;
+    std::uint32_t saved_present_sleep_profile;
     // The constructor initializes 50 pointer slots; menu operations use the first 25.
     std::array<th20::ReplayRecord*, 50> replay_tasks;
     char replay_name[9];

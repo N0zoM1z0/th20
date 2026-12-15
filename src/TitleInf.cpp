@@ -104,8 +104,6 @@ extern std::int32_t title_profile_selection;
 extern std::int32_t title_spell_row;
 // Eight comment lines shown instead of an unheard track's comment.
 extern const char* title_music_spoiler_warning[8];
-extern std::int32_t native_screen_draw_extent_x_5b87f8;
-extern std::int32_t native_screen_draw_extent_y_5b87fc;
 extern GameRandom progress_random;
 namespace scalar_math {
 // Defined with the horizontal player shot (0x004FE850).
@@ -774,11 +772,11 @@ void TitleInf::update_background_wave() {
         SpriteTexturedVertex* vertex = background_mesh->vertices;
         Vector3* position = background_mesh->positions;
         background_mesh->initialize_surface_grid(0.0f, 0.0f,
-            static_cast<float>(native_screen_draw_extent_x_5b87f8),
-            static_cast<float>(native_screen_draw_extent_y_5b87fc));
+            static_cast<float>(window_state.scaled_width),
+            static_cast<float>(window_state.scaled_height));
         Vector3 offset;
-        Vector3 center(process_graphics.viewports[2].offset_x + native_screen_draw_extent_x_5b87f8 / 2.0f,
-                       process_graphics.viewports[2].offset_y + native_screen_draw_extent_y_5b87fc / 2.0f,
+        Vector3 center(process_graphics.viewports[2].offset_x + window_state.scaled_width / 2.0f,
+                       process_graphics.viewports[2].offset_y + window_state.scaled_height / 2.0f,
                        0.0f);
         Angle angle;
         float range = 1000.0f;

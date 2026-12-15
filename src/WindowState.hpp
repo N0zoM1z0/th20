@@ -57,8 +57,11 @@ struct WindowState {
     WindowFlags flags;
     std::uint32_t reset_delay;
     double field_2098;
-    std::int32_t scaled_width, scaled_height, client_width, client_height;
+    // The 640x480 render target multiplied by scale.
+    std::int32_t scaled_width, scaled_height;
+    std::int32_t client_width, client_height;
     std::int32_t display_width, display_height, viewport_width, viewport_height;
+    // Render scale chosen by compute_layout: 1, 1.5 or 2.
     float scale;
     double current_time, previous_time, next_update_time, clock_offset;
     double previous_draw_time, current_draw_time;
@@ -177,6 +180,7 @@ static_assert(sizeof(void*) != 4 || offsetof(WindowState, mesh_offset_x) == 0x38
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, mesh_offset_y) == 0x40);
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, scaled_width) == 0x20a0);
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, scaled_height) == 0x20a4);
+static_assert(sizeof(void*) != 4 || offsetof(WindowState, scale) == 0x20c0);
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, present_sleep_profile) == 0x2100);
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, present_sleep) == 0x2104);
 

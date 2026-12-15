@@ -1,4 +1,5 @@
 #include "PauseInf.hpp"
+#include "WindowState.hpp"
 
 #include "AnimationFile.hpp"
 #include "AnimationHandleSetFlag0Recursive.hpp"
@@ -27,7 +28,6 @@ namespace th20 {
 
 extern InputButtonState* process_input_views[4];
 extern const char* name_entry_characters;
-extern std::uint32_t native_loading_flag_5b8858;
 void release_scene_task_4217c0(void* task);
 TaskInfo* front_task();
 
@@ -571,7 +571,7 @@ void PauseInf::update_menu() {
                             current_front->dialogue_value()->resume_animation();
                         }
                         current_front->resume_animation();
-                        native_loading_flag_5b8858 = saved_loading_flag;
+                        window_state.present_sleep_profile = saved_present_sleep_profile;
                     }
                 }
                 break;

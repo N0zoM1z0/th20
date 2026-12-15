@@ -1,4 +1,5 @@
 #include "TextLine.hpp"
+#include "WindowState.hpp"
 #include "AnimationFile.hpp"
 #include "AnimationDrawModeOwner.hpp"
 #include "AnimationRuntimeOwner.hpp"
@@ -8,7 +9,6 @@
 
 namespace th20 {
 
-extern float native_texture_scale_5b8818;
 
 void AsciiInf::draw_text_line(TextLine* line) {
     int length = static_cast<int>(std::strlen(line->text));
@@ -91,7 +91,7 @@ void AsciiInf::draw_text_line(TextLine* line) {
             ch = reinterpret_cast<unsigned char*>(line->text);
             while (*ch) {
                 animation_10.select_sprite(*ch - 0x20 + base);
-                sum += animation_10.sprite_data()->extent_4c / (native_three - native_texture_scale_5b8818);
+                sum += animation_10.sprite_data()->extent_4c / (native_three - window_state.scale);
                 ++ch;
             }
             offset.x = -sum * line->scale_x / native_two;
@@ -108,7 +108,7 @@ void AsciiInf::draw_text_line(TextLine* line) {
                     animation_10.select_sprite(*ch + 0x2a8);
                 else
                     animation_10.select_sprite(0x20 - *ch + 0x329);
-                sum += animation_10.sprite_data()->extent_4c / (native_three - native_texture_scale_5b8818);
+                sum += animation_10.sprite_data()->extent_4c / (native_three - window_state.scale);
                 ++ch;
             }
             offset.x = -sum * line->scale_x / native_two;
@@ -119,9 +119,9 @@ void AsciiInf::draw_text_line(TextLine* line) {
             ch = reinterpret_cast<unsigned char*>(line->text);
             while (*ch) {
                 if (*ch == '.')
-                    sum += native_ascii_punctuation * line->scale_x / native_two * native_texture_scale_5b8818;
+                    sum += native_ascii_punctuation * line->scale_x / native_two * window_state.scale;
                 else
-                    sum += -width / native_two * native_texture_scale_5b8818;
+                    sum += -width / native_two * window_state.scale;
                 ++ch;
             }
             offset.x = sum;
@@ -132,16 +132,16 @@ void AsciiInf::draw_text_line(TextLine* line) {
             ch = reinterpret_cast<unsigned char*>(line->text);
             while (*ch) {
                 if (*ch == ',')
-                    sum += native_ascii_punctuation * line->scale_x / native_two * native_texture_scale_5b8818;
+                    sum += native_ascii_punctuation * line->scale_x / native_two * window_state.scale;
                 else
-                    sum += -width / native_two * native_texture_scale_5b8818;
+                    sum += -width / native_two * window_state.scale;
                 ++ch;
             }
             offset.x = sum;
             break;
         }
         default:
-            offset.x = -static_cast<float>(length) * width / native_two * native_texture_scale_5b8818;
+            offset.x = -static_cast<float>(length) * width / native_two * window_state.scale;
             break;
         }
         break;
@@ -153,7 +153,7 @@ void AsciiInf::draw_text_line(TextLine* line) {
             ch = reinterpret_cast<unsigned char*>(line->text);
             while (*ch) {
                 animation_10.select_sprite(*ch - 0x20 + base);
-                sum += animation_10.sprite_data()->extent_4c / (native_three - native_texture_scale_5b8818);
+                sum += animation_10.sprite_data()->extent_4c / (native_three - window_state.scale);
                 ++ch;
             }
             offset.x = -sum * line->scale_x;
@@ -170,7 +170,7 @@ void AsciiInf::draw_text_line(TextLine* line) {
                     animation_10.select_sprite(*ch + 0x2a8);
                 else
                     animation_10.select_sprite(0x20 - *ch + 0x329);
-                sum += animation_10.sprite_data()->extent_4c / (native_three - native_texture_scale_5b8818);
+                sum += animation_10.sprite_data()->extent_4c / (native_three - window_state.scale);
                 ++ch;
             }
             offset.x = -sum * line->scale_x;
@@ -181,9 +181,9 @@ void AsciiInf::draw_text_line(TextLine* line) {
             ch = reinterpret_cast<unsigned char*>(line->text);
             while (*ch) {
                 if (*ch == '.')
-                    sum += native_ascii_punctuation * line->scale_x * native_texture_scale_5b8818;
+                    sum += native_ascii_punctuation * line->scale_x * window_state.scale;
                 else
-                    sum += -width * native_texture_scale_5b8818;
+                    sum += -width * window_state.scale;
                 ++ch;
             }
             offset.x = sum;
@@ -194,23 +194,23 @@ void AsciiInf::draw_text_line(TextLine* line) {
             ch = reinterpret_cast<unsigned char*>(line->text);
             while (*ch) {
                 if (*ch == ',')
-                    sum += native_ascii_punctuation * line->scale_x * native_texture_scale_5b8818;
+                    sum += native_ascii_punctuation * line->scale_x * window_state.scale;
                 else
-                    sum += -width * native_texture_scale_5b8818;
+                    sum += -width * window_state.scale;
                 ++ch;
             }
             offset.x = sum;
             break;
         }
         default:
-            offset.x = -static_cast<float>(length) * width * native_texture_scale_5b8818;
+            offset.x = -static_cast<float>(length) * width * window_state.scale;
             break;
         }
         break;
     }
     switch (line->align_y) {
-    case 0: offset.y = -height / native_two * native_texture_scale_5b8818; break;
-    case 2: offset.y = -height * native_texture_scale_5b8818; break;
+    case 0: offset.y = -height / native_two * window_state.scale; break;
+    case 2: offset.y = -height * window_state.scale; break;
     }
 
     Vector3 start, draw_position, glyph_offset;
@@ -221,11 +221,11 @@ void AsciiInf::draw_text_line(TextLine* line) {
         glyph_offset.y = 0.0f;
         if (*ch == '\n') {
             offset.x = start.x;
-            offset.y += height * line->scale_y * native_texture_scale_5b8818;
+            offset.y += height * line->scale_y * window_state.scale;
         } else if (*ch == ' ') {
             if (line->font == 6 || line->font == 7 || line->font == 8 || line->font == 9)
                 goto draw_glyph;
-            offset.x += width * native_texture_scale_5b8818;
+            offset.x += width * window_state.scale;
         } else {
         draw_glyph:
             switch (line->font) {
@@ -287,7 +287,7 @@ void AsciiInf::draw_text_line(TextLine* line) {
                 else if (*ch == ',') {
                     animation_10.select_sprite(base + 14);
                     width = native_four * line->scale_x;
-                    glyph_offset.y = native_three * native_texture_scale_5b8818;
+                    glyph_offset.y = native_three * window_state.scale;
                 } else
                     animation_10.select_sprite(*ch - 0x30 + base);
                 break;
@@ -295,10 +295,10 @@ void AsciiInf::draw_text_line(TextLine* line) {
             }
             if (line->font == 6 || line->font == 7 || line->font == 8 ||
                 line->font == 9 || line->font == 12 || line->font == 13) {
-                width = animation_10.sprite_data()->extent_4c / (native_three - native_texture_scale_5b8818) /
-                        native_texture_scale_5b8818 * line->scale_x;
-                animation_10.set_sprite_size(animation_10.sprite_data()->extent_4c / native_two * native_texture_scale_5b8818,
-                                             animation_10.sprite_data()->extent_48 / native_two * native_texture_scale_5b8818);
+                width = animation_10.sprite_data()->extent_4c / (native_three - window_state.scale) /
+                        window_state.scale * line->scale_x;
+                animation_10.set_sprite_size(animation_10.sprite_data()->extent_4c / native_two * window_state.scale,
+                                             animation_10.sprite_data()->extent_48 / native_two * window_state.scale);
             } else {
                 animation_10.set_sprite_size(animation_10.sprite_data()->extent_4c, animation_10.sprite_data()->extent_48);
             }
@@ -309,8 +309,8 @@ void AsciiInf::draw_text_line(TextLine* line) {
             if (line->shadow) {
                 animation_10.set_packed_color(line->color & 0xff000000u);
                 animation_10.set_alpha(static_cast<std::uint8_t>((line->color >> 24) / 2));
-                animation_10.set_base_position_x(native_two * native_texture_scale_5b8818 + draw_position.x);
-                animation_10.set_base_position_y(native_two * native_texture_scale_5b8818 + draw_position.y);
+                animation_10.set_base_position_x(native_two * window_state.scale + draw_position.x);
+                animation_10.set_base_position_y(native_two * window_state.scale + draw_position.y);
                 if (animation_10.scale_x_value() == native_one)
                     animation_10.base.flags.bits_08.other_2_3 = 1;
                 else
@@ -327,7 +327,7 @@ void AsciiInf::draw_text_line(TextLine* line) {
                 static_cast<AnimationDrawModeOwner*>(current_animation_pool)->draw_quad_mode0(&animation_10);
             else
                 static_cast<AnimationDrawModeOwner*>(current_animation_pool)->draw_quad_mode1(&animation_10);
-            offset.x += width * native_texture_scale_5b8818;
+            offset.x += width * window_state.scale;
         }
         ++ch;
     }

@@ -125,3 +125,31 @@ Oracles: include closure of `WindowState.hpp`, `Graphics.hpp`,
 `NativeWindowFrameScheduleView.hpp`. That is 188 objects, all exact after
 two missing includes were fixed. Relink: member views 18 to 9, aliases 158
 to 148. `verify-game-pi.py` unchanged. A headless run reaches gameplay.
+
+### WindowState render scale and present-sleep profile — 2026-12-15
+
+Question: are `native_loading_flag_5b8858`,
+`native_screen_draw_extent_{x,y}_5b87f{8,c}` and `native_texture_scale_5b8818`
+separate globals?
+
+Observed:
+- They are `window_state` +0x2100, +0x20A0/+0x20A4 and +0x20C0.
+- `native_loading_flag_5b8858` had a definition in `LoadingInfRuntime.cpp`,
+  which the game link overrode by member view.
+- +0x2100 is the `present_sleep_profile` named in the previous batch. The
+  title, loading, pause and replay-result code that "set the loading flag"
+  select profile 1 and restore the saved profile afterward.
+- `compute_layout` writes the render scale (1, 1.5 or 2) and the
+  640x480 target multiplied by it to +0x20C0 and +0x20A0/+0x20A4.
+- Text, ASCII, screen-effect, texture-load and title code read them.
+
+Names: the views become `window_state.present_sleep_profile`,
+`window_state.scaled_width`/`scaled_height` and `window_state.scale`.
+`saved_loading_flag` in PauseInf becomes `saved_present_sleep_profile`.
+
+Layout: `offsetof(WindowState, scale) == 0x20c0` added.
+
+Oracles: closure of `WindowState.hpp`, `PauseInf.hpp` and
+`NativeScreenShakeChannels.hpp` plus the 21 edited sources. That is 105
+objects, 439/439 units exact. Relink: member views 9 to 5. PI result
+unchanged.

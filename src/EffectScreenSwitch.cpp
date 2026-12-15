@@ -1,4 +1,5 @@
 #include "Animation.hpp"
+#include "WindowState.hpp"
 #include "AnimationCallback.hpp"
 #include "AnimationFile.hpp"
 #include "AnimationRendererStorage.hpp"
@@ -10,8 +11,6 @@
 #include <d3d9.h>
 
 namespace th20 {
-extern std::int32_t native_screen_draw_extent_x_5b87f8;
-extern std::int32_t native_screen_draw_extent_y_5b87fc;
 EffectInfo* __cdecl particle_effect_info_for_session_437520(std::int32_t index);
 }
 
@@ -87,12 +86,12 @@ std::int32_t EffectScreenSwitchInf::draw() {
         SpriteColoredVertex quad[4];
         quad[0].position = Vector3(static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
                                   static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d4, 0.0f);
-        quad[1].position = Vector3(native_screen_draw_extent_x_5b87f8 + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
+        quad[1].position = Vector3(window_state.scaled_width + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
                                   static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d4, 0.0f);
         quad[2].position = Vector3(static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
-                                  native_screen_draw_extent_y_5b87fc + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d4, 0.0f);
-        quad[3].position = Vector3(native_screen_draw_extent_x_5b87f8 + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
-                                  native_screen_draw_extent_y_5b87fc + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d4, 0.0f);
+                                  window_state.scaled_height + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d4, 0.0f);
+        quad[3].position = Vector3(window_state.scaled_width + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d0,
+                                  window_state.scaled_height + static_cast<AnimationRendererStorage*>(current_animation_pool)->field_d4, 0.0f);
         quad[3].reciprocal_w = 1.0f;
         quad[2].reciprocal_w = 1.0f;
         quad[1].reciprocal_w = 1.0f;

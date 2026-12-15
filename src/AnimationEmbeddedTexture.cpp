@@ -1,4 +1,5 @@
 #include "NativeRendererTextureMemoryView.hpp"
+#include "WindowState.hpp"
 #include "NativeAnimationFileLoadView.hpp"
 #include "Graphics.hpp"
 #include <d3dx9tex.h>
@@ -14,7 +15,6 @@ struct EmbeddedTextureHeader {
 };
 static_assert(sizeof(EmbeddedTextureHeader) == 16);
 
-extern float native_texture_scale_5b8818;
 extern const float native_texture_nominal_scale_56c8d0;
 extern const float native_texture_scale_factor_56e0ec;
 extern const std::uint32_t texture_byte_sizes[9];
@@ -29,11 +29,11 @@ std::int32_t NativeRendererTextureMemoryView::create_embedded_texture(
     RECT source{0, 0, header->width, header->height};
     RECT destination{0, 0, header->width, header->height};
     if (reinterpret_cast<const NativeAnmGroupHeader*>(record->header)->reserved_22 &&
-        native_texture_nominal_scale_56c8d0 > native_texture_scale_5b8818) {
-        destination.right = static_cast<LONG>(destination.right * native_texture_scale_5b8818 * native_texture_scale_factor_56e0ec);
-        destination.bottom = static_cast<LONG>(destination.bottom * native_texture_scale_5b8818 * native_texture_scale_factor_56e0ec);
-        width = static_cast<int>(width * native_texture_scale_5b8818 * native_texture_scale_factor_56e0ec);
-        height = static_cast<int>(height * native_texture_scale_5b8818 * native_texture_scale_factor_56e0ec);
+        native_texture_nominal_scale_56c8d0 > window_state.scale) {
+        destination.right = static_cast<LONG>(destination.right * window_state.scale * native_texture_scale_factor_56e0ec);
+        destination.bottom = static_cast<LONG>(destination.bottom * window_state.scale * native_texture_scale_factor_56e0ec);
+        width = static_cast<int>(width * window_state.scale * native_texture_scale_factor_56e0ec);
+        height = static_cast<int>(height * window_state.scale * native_texture_scale_factor_56e0ec);
     }
     if (D3DXCreateTexture(process_graphics.get_device(), width, height, 1, 0,
                           texture_api_formats[format], D3DPOOL_MANAGED, &record->texture) != D3D_OK)
@@ -43,7 +43,7 @@ std::int32_t NativeRendererTextureMemoryView::create_embedded_texture(
         D3DXIMAGE_INFO info;
         D3DXLoadSurfaceFromFileInMemory(surface, nullptr, &destination, embedded + 1, header->size,
             nullptr, reinterpret_cast<const NativeAnmGroupHeader*>(record->header)->reserved_22 &&
-            native_texture_nominal_scale_56c8d0 > native_texture_scale_5b8818 ? 0x30004 : D3DX_FILTER_NONE,
+            native_texture_nominal_scale_56c8d0 > window_state.scale ? 0x30004 : D3DX_FILTER_NONE,
             0, &info);
         record->bytes_per_pixel = texture_byte_sizes[format];
         if (surface) {

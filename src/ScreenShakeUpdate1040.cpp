@@ -2,6 +2,7 @@
 // The scalar shake coordinates and camera lanes are real Graphics
 // ViewportState::points fields; the callback uses ScreenInf's Timer.
 #include "NativeScreenEffect.hpp"
+#include "WindowState.hpp"
 #include "NativeScreenShakeChannels.hpp"
 #include "Graphics.hpp"
 #include "GameRandom.hpp"
@@ -31,7 +32,7 @@ std::int32_t __cdecl screen_update_shake_4249f0(void* task) {
         break;
     case 1: {
         process_graphics.viewports[3].points[0].x=amplitude;
-        const float scaled=amplitude*native_texture_scale_5b8818;
+        const float scaled=amplitude*window_state.scale;
         process_graphics.viewports[1].points[static_cast<NativeScreenInf*>(task)->view_40].x=scaled;
         process_graphics.viewports[0].points[static_cast<NativeScreenInf*>(task)->view_40].x=scaled;
         process_graphics.viewports[5].points[static_cast<NativeScreenInf*>(task)->view_40].x=scaled;
@@ -39,7 +40,7 @@ std::int32_t __cdecl screen_update_shake_4249f0(void* task) {
     }
     case 2: {
         process_graphics.viewports[3].points[0].x=-amplitude;
-        const float scaled=(-amplitude)*native_texture_scale_5b8818;
+        const float scaled=(-amplitude)*window_state.scale;
         process_graphics.viewports[1].points[static_cast<NativeScreenInf*>(task)->view_40].x=scaled;
         process_graphics.viewports[0].points[static_cast<NativeScreenInf*>(task)->view_40].x=scaled;
         process_graphics.viewports[5].points[static_cast<NativeScreenInf*>(task)->view_40].x=scaled;
@@ -57,7 +58,7 @@ std::int32_t __cdecl screen_update_shake_4249f0(void* task) {
         break;
     case 1: {
         process_graphics.viewports[3].points[0].y=amplitude;
-        const float scaled=amplitude*native_texture_scale_5b8818;
+        const float scaled=amplitude*window_state.scale;
         process_graphics.viewports[1].points[static_cast<NativeScreenInf*>(task)->view_40].y=scaled;
         process_graphics.viewports[0].points[static_cast<NativeScreenInf*>(task)->view_40].y=scaled;
         process_graphics.viewports[5].points[static_cast<NativeScreenInf*>(task)->view_40].y=scaled;
@@ -65,7 +66,7 @@ std::int32_t __cdecl screen_update_shake_4249f0(void* task) {
     }
     case 2: {
         process_graphics.viewports[3].points[0].y=-amplitude;
-        const float scaled=(-amplitude)*native_texture_scale_5b8818;
+        const float scaled=(-amplitude)*window_state.scale;
         process_graphics.viewports[1].points[static_cast<NativeScreenInf*>(task)->view_40].y=scaled;
         process_graphics.viewports[0].points[static_cast<NativeScreenInf*>(task)->view_40].y=scaled;
         process_graphics.viewports[5].points[static_cast<NativeScreenInf*>(task)->view_40].y=scaled;

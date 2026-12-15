@@ -1,8 +1,8 @@
 #include "TextLine.hpp"
+#include "WindowState.hpp"
 #include <cstring>
 
 namespace th20 {
-extern float native_texture_scale_5b8818;
 
 void AsciiInf::enqueue_text(const Vector3& position) {
     if (line_count >= 320) return;
@@ -15,7 +15,7 @@ void AsciiInf::enqueue_text(const Vector3& position) {
     TextLine& line = lines[line_count];
     ++line_count;
     line.position = position;
-    line.position *= native_texture_scale_5b8818;
+    line.position *= window_state.scale;
     line.layer = layer;
     line.color = color;
     line.scale_x = scale_x;

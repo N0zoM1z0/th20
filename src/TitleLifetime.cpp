@@ -1,4 +1,5 @@
 #include "TitleInf.hpp"
+#include "WindowState.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
 #include "FunctionChainController.hpp"
@@ -13,7 +14,6 @@
 namespace th20 {
 TitleInf* current_title;
 extern InputInf* process_input_inf;
-extern std::uint32_t native_loading_flag_5b8858;
 extern std::uint32_t native_renderer_async_mode_5c5888;
 void release_scene_task_4217c0(void*);
 void __fastcall cancel_animation_handle(const AnimationHandle&);
@@ -73,7 +73,7 @@ std::int32_t __stdcall title_load_thread(TitleInf*) {
         current_loading->release_signal_file();
     }
     current_title->update_node->enable();
-    native_loading_flag_5b8858 = 1;
+    window_state.present_sleep_profile = 1;
     return 0;
 failed:
     process_graphics.request_scene(3);
@@ -83,7 +83,7 @@ failed:
 TitleInf* create_title() {
     auto* title = process_allocator->allocate_object<TitleInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\title.cpp:219 TitleInf");
-    native_loading_flag_5b8858 = 0;
+    window_state.present_sleep_profile = 0;
     title->music_loader.start(title_load_thread, title);
     return title;
 }

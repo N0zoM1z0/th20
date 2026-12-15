@@ -1,4 +1,5 @@
 #include "DialogueText.hpp"
+#include "WindowState.hpp"
 
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
@@ -31,7 +32,6 @@ namespace {
 std::int32_t player_dialogue_scripts[2] = {66, 77};
 }
 extern const float native_one, native_two, native_six_56f00c;
-extern float native_texture_scale_5b8818;
 void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
 StageClearInf* create_stage_clear(std::int32_t index);
 
@@ -408,8 +408,8 @@ update_text_position:
     if (Animation* child = handle_6c.find_child(field_13c + 166, 0)) {
         Vector3 position;
         child->position(position);
-        position.x = native_two / native_texture_scale_5b8818 * position.x;
-        position.y = native_two / native_texture_scale_5b8818 * position.y;
+        position.x = native_two / window_state.scale * position.x;
+        position.y = native_two / window_state.scale * position.y;
         if (field_114 == 1) {
             if (child->scale_x_value() < native_one) {
                 position.x += (child->scale_x_value() + 0.125f) * 32.0f - native_six_56f00c;

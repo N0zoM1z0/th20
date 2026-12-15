@@ -1,4 +1,5 @@
 #include "PauseInf.hpp"
+#include "WindowState.hpp"
 #include "ReplayRecords.hpp"
 #include "HudGauge.hpp"
 #include "DialogueText.hpp"
@@ -12,7 +13,6 @@
 #include "TextLine.hpp"
 
 namespace th20 {
-extern std::uint32_t native_loading_flag_5b8858;
 void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
 
 void SoundInf::queue_pause_music() {
@@ -71,8 +71,8 @@ void PauseInf::open_replay_result() {
     process_sound.queue_pause_music();
     saved_game_speed = default_timer_clock;
     default_timer_clock.set(1.0f);
-    saved_loading_flag = native_loading_flag_5b8858;
-    native_loading_flag_5b8858 = 0;
+    saved_present_sleep_profile = window_state.present_sleep_profile;
+    window_state.present_sleep_profile = 0;
     if (current_front->has_dialogue()) current_front->dialogue_value()->clear_replay_dialogue_handles();
     current_front->clear_replay_front_handle();
     current_front->clear_replay_front_panels();

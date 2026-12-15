@@ -1,4 +1,5 @@
 #include "TextJob.hpp"
+#include "WindowState.hpp"
 #include "TextLine.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "AnimationDrawModeOwner.hpp"
@@ -6,7 +7,6 @@
 
 namespace th20 {
 
-extern float native_texture_scale_5b8818;
 extern const float native_double_56c8d0;
 extern template void DiagnosticAllocator::release_referenced_object<TextJob>(TextJob* const&);
 
@@ -17,8 +17,8 @@ void Animation::set_anchors(std::uint32_t horizontal, std::uint32_t vertical) {
 
 void AsciiInf::prepare_text_job(const Vector3& position, TextJob* job) {
     job->frames = frames == 0 ? 1 : frames;
-    job->position.x = position.x * native_texture_scale_5b8818;
-    job->position.y = position.y * native_texture_scale_5b8818;
+    job->position.x = position.x * window_state.scale;
+    job->position.y = position.y * window_state.scale;
     job->color = color;
     job->field_650 = field_1a1c8;
     job->shadow_color = shadow_color;
@@ -59,16 +59,16 @@ std::int32_t AsciiInf::draw_text_jobs(std::int32_t selected_layer) {
                         (link->node_access()->shared_ready && *link->node_access()->shared_ready)) {
                         {
                             link->node_access()->animation.set_scale(
-                                link->node_access()->scale_x * native_texture_scale_5b8818 / native_double_56c8d0,
-                                link->node_access()->scale_y * native_texture_scale_5b8818 / native_double_56c8d0);
+                                link->node_access()->scale_x * window_state.scale / native_double_56c8d0,
+                                link->node_access()->scale_y * window_state.scale / native_double_56c8d0);
                             link->node_access()->animation.set_anchors(
                                 link->node_access()->align_x, link->node_access()->align_y);
                             link->node_access()->animation.set_rotation(link->node_access()->rotation);
                         }
                         if (link->node_access()->shadow) {
                             Vector3 position = link->node_access()->position;
-                            position.x = native_double_56c8d0 * native_texture_scale_5b8818 + position.x;
-                            position.y = native_double_56c8d0 * native_texture_scale_5b8818 + position.y;
+                            position.x = native_double_56c8d0 * window_state.scale + position.x;
+                            position.y = native_double_56c8d0 * window_state.scale + position.y;
                             {
                                 link->node_access()->animation.set_position(position);
                                 link->node_access()->animation.set_packed_color(0xc0000000u);

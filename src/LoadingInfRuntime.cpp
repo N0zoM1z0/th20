@@ -19,15 +19,12 @@ AsciiInf* create_ascii();
 void create_progress_save_manager();
 bool game_file_exists_4107a0(const char* path);
 
-// Native startup/title flag; its additional scene consumers still need
-// semantic classification.
-std::uint32_t native_loading_flag_5b8858 = 0;
 AnimationFile* shared_text_animation_file = nullptr;
 
 std::int32_t LoadingInf::update() {
     if ((flags >> 1) & 1u) {
         process_graphics.create_surface_targets();
-        native_loading_flag_5b8858 = 1;
+        window_state.present_sleep_profile = 1;
         current_ascii->enable();
         process_graphics.flags.bit9 = 0;
         process_graphics.set_next_scene_4be250(4);

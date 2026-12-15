@@ -1,4 +1,5 @@
 #include "PauseInf.hpp"
+#include "WindowState.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
 #include "ClockScalar.hpp"
@@ -14,8 +15,6 @@
 #include <cstring>
 
 namespace th20 {
-extern std::uint32_t native_loading_flag_5b8858;
-extern float native_texture_scale_5b8818;
 void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
 
 void Dialogue::resume_animation() {
@@ -43,7 +42,7 @@ void PauseInf::finish_pause() {
     default_timer_clock.set(saved_game_speed);
     if (current_front->has_dialogue()) current_front->dialogue_value()->resume_animation();
     current_front->resume_animation();
-    native_loading_flag_5b8858 = saved_loading_flag;
+    window_state.present_sleep_profile = saved_present_sleep_profile;
 }
 
 namespace th20 {
@@ -81,8 +80,8 @@ void PauseInf::open_stage_result() {
         field_e0 = 0;
         saved_game_speed = default_timer_clock;
         default_timer_clock.set(1.0f);
-        saved_loading_flag = native_loading_flag_5b8858;
-        native_loading_flag_5b8858 = 1;
+        saved_present_sleep_profile = window_state.present_sleep_profile;
+        window_state.present_sleep_profile = 1;
         pause_flags.practice = 0;
     }
 }
@@ -106,8 +105,8 @@ void PauseInf::open_pause_menu() {
     build_replay_result_panel();
     saved_game_speed = default_timer_clock;
     default_timer_clock.set(1.0f);
-    saved_loading_flag = native_loading_flag_5b8858;
-    native_loading_flag_5b8858 = 0;
+    saved_present_sleep_profile = window_state.present_sleep_profile;
+    window_state.present_sleep_profile = 0;
     if (current_front->has_dialogue()) current_front->dialogue_value()->clear_replay_dialogue_handles();
     current_front->clear_replay_front_handle();
     current_front->clear_replay_front_panels();
@@ -126,17 +125,17 @@ void PauseInf::open_practice_result() {
         if (!session.field_70_nonzero() && !session.field_70_is_two()) {
             secondary_animation = current_ascii->text_animation_file()->spawn_flag4("text", 87, nullptr);
             reinterpret_cast<NativeWindowCaptureRenderer*>(current_animation_pool)->queue_sprite_capture(
-                secondary_animation, static_cast<std::int32_t>(32.0f * native_texture_scale_5b8818),
-                static_cast<std::int32_t>(16.0f * native_texture_scale_5b8818),
-                static_cast<std::int32_t>(384.0f * native_texture_scale_5b8818),
-                static_cast<std::int32_t>(448.0f * native_texture_scale_5b8818));
+                secondary_animation, static_cast<std::int32_t>(32.0f * window_state.scale),
+                static_cast<std::int32_t>(16.0f * window_state.scale),
+                static_cast<std::int32_t>(384.0f * window_state.scale),
+                static_cast<std::int32_t>(448.0f * window_state.scale));
         }
         front_file = current_front->front_animation_file();
         field_e0 = 1;
         saved_game_speed = default_timer_clock;
         default_timer_clock.set(1.0f);
-        saved_loading_flag = native_loading_flag_5b8858;
-        native_loading_flag_5b8858 = 1;
+        saved_present_sleep_profile = window_state.present_sleep_profile;
+        window_state.present_sleep_profile = 1;
         if (current_front->has_dialogue()) current_front->dialogue_value()->clear_replay_dialogue_handles();
         current_front->clear_replay_front_handle();
         pause_flags.practice = 1;

@@ -1,4 +1,5 @@
 #include "TextJob.hpp"
+#include "WindowState.hpp"
 #include "TextLine.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "AnimationFile.hpp"
@@ -12,7 +13,6 @@
 
 namespace th20 {
 
-extern float native_texture_scale_5b8818;
 extern template TextJob* DiagnosticAllocator::allocate_object<TextJob>(const char*);
 extern template void DiagnosticAllocator::release_object<TextJob>(TextJob*);
 
@@ -65,8 +65,8 @@ void __cdecl AsciiInf::render_japanese_format(const Vector3& position, std::stri
             if (link->node_access()->text == text && link->node_access()->font == field_1a1e4) {
                 cached = link->node_access();
                 if (cached->frames == 0) {
-                    cached->position.x = position.x * native_texture_scale_5b8818;
-                    cached->position.y = position.y * native_texture_scale_5b8818;
+                    cached->position.x = position.x * window_state.scale;
+                    cached->position.y = position.y * window_state.scale;
                     cached->color = color;
                     cached->shadow_color = shadow_color;
                     cached->field_650 = field_1a1c8;
