@@ -52,9 +52,8 @@ address (`build/game/bindings.json`). Decimal protocol indices
 (`draw_renderer_group_10`, `DrawStripMode11`) are names, not offsets.
 Baseline at the start of the phase (2026-12-15): 6,069 offset-named member
 uses, 3,350 address-named uses, 628 overlay uses, 150 constant byte offsets
-and 180 link-time bindings. Since the end of that day every source category
-is zero and 57 link-time aliases remain (see
-[RE_HANDOFF.md](RE_HANDOFF.md)).
+and 180 link-time bindings. Since the end of that day every category, link-time
+aliases included, is zero (see [RE_HANDOFF.md](RE_HANDOFF.md)).
 
 Start each batch from one question about one owner: who owns this storage,
 what state transition a field takes part in, which values form one protocol,
@@ -81,7 +80,7 @@ representation (offset, width, signedness, packing), producers, consumers,
 transitions (initial value, domain, reset, lifetime) and the remaining
 unknowns. Name only to the strongest supported rung: physical fact, lifecycle
 fact, structural role, behavioral role, presentation identity. A neutral name
-such as `unread_value_57d8` is a valid result when that is all the target
+such as `unread_counter` is a valid result when that is all the target
 proves. Adjacent-title names are hypotheses until TH20 dataflow confirms them.
 
 Keep storage, semantic, emission and build ownership separate. Address a field

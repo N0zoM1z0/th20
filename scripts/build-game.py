@@ -69,7 +69,9 @@ def coff_symbols(data: bytes) -> tuple[list[tuple[str, int, int, int]], int, int
 
 def defined_symbols(path: Path) -> set[str]:
     records, _, _ = coff_symbols(path.read_bytes())
-    return {name for name, section, storage, _ in records if section > 0 and storage == 2}
+    # External (2) and translation-unit-local (3) definitions; an alias for a
+    # TU-local name would never bind anything.
+    return {name for name, section, storage, _ in records if section > 0 and storage in (2, 3)}
 
 
 def bind_member_views(source: Path, output: Path, views: dict[str, tuple[str, int]]) -> int:

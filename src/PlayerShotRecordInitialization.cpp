@@ -29,7 +29,7 @@ std::int32_t ShotInf::initialize_vertical_target_spread(std::int32_t) {
     return 0;
 }
 float PlayerShotController::angle_value() const { return static_cast<float>(fire_angle); }
-float PlayerShotController::spread_factor() const { return field_12564; }
+float PlayerShotController::spread_factor() const { return spread; }
 std::int32_t ShotInf::initialize_option_pattern_angle(std::int32_t) {
     auto* record = context->player()->shot_record(record_index);
     FVector position;

@@ -216,20 +216,20 @@ struct PlayerShotPool {
 };
 struct PlayerShotController {
     PlayerShotPool pool;
-    Timer timer_12400,timer_12410,timer_12420;
+    Timer main_shot_timer,secondary_shot_timer,startup_timer;
     IntrusiveList<ShotInf> active,free;
-    std::uint32_t field_12460,field_12464;
+    std::uint32_t last_shot_identifier,active_shot_count;
     // Per-group shot counts, parallel to group_shots.
     std::array<std::uint32_t,30> group_shot_counts;
     std::array<ShotInf*,30> group_shots;
-    PlayerShotData* field_12558;
+    PlayerShotData* shot_data;
     PlayerWordFlags shot_flags;
     Angle fire_angle;
-    float field_12564;
-    Timer timer_12568;
-    std::uint32_t field_12578;
-    std::uint8_t byte_1257c;
-    Timer timer_12580;
+    float spread;
+    Timer unread_timer;
+    std::uint32_t unread_shot_state;
+    std::uint8_t unread_shot_byte;
+    Timer pattern_timer;
     std::int32_t player_index;
     Context* context;
     PlayerShotController();

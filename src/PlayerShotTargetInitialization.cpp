@@ -6,7 +6,7 @@
 #include "MotionMath.hpp"
 #include "ScalarMath.hpp"
 namespace th20 {
-std::int32_t PlayerShotController::pattern_frame() const { return timer_12580; }
+std::int32_t PlayerShotController::pattern_frame() const { return pattern_timer; }
 std::int32_t ShotInf::initialize_nearest_target(std::int32_t) {
     auto* controller = context->enemy_controller();
     auto& position = motion.position_ref();

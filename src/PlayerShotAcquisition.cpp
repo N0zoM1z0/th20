@@ -3,10 +3,10 @@
 namespace th20 {
 extern template ShotInf* DiagnosticAllocator::allocate_object<ShotInf>(const char*);
 void PlayerShotController::advance_identifier() {
-    auto identifier = (field_12460 + 1u) & 0xffffu;
+    auto identifier = (last_shot_identifier + 1u) & 0xffffu;
     identifier &= 0xffffu;
     if (!identifier) identifier = 1;
-    field_12460 = (static_cast<std::uint32_t>(player_index) << 16) | identifier;
+    last_shot_identifier = (static_cast<std::uint32_t>(player_index) << 16) | identifier;
 }
 ShotInf* PlayerShotController::acquire() {
     auto* link = free.front();
@@ -14,7 +14,7 @@ ShotInf* PlayerShotController::acquire() {
         link->detach();
         auto& list = active;
         list.prepend(link);
-        auto identifier = field_12460;
+        auto identifier = last_shot_identifier;
         link->node_value()->identifier = identifier;
         advance_identifier();
         return link->node_value();
@@ -26,7 +26,7 @@ ShotInf* PlayerShotController::acquire() {
         link.initialize(shot);
         auto& list = active;
         list.prepend(&shot->link);
-        shot->identifier = field_12460 | 0x01000000u;
+        shot->identifier = last_shot_identifier | 0x01000000u;
         shot->select_player(0);
         advance_identifier();
         return shot;

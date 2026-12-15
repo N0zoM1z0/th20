@@ -43,8 +43,8 @@ std::int32_t ScoreInf::continue_flag(std::uint32_t flag) {
 
 void ScoreInf::mark_continue_flag(std::int32_t flag) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
-    field_124284.at(field_124280) = flag;
-    ++field_124280;
+    continue_flag_stack.at(continue_flag_count) = flag;
+    ++continue_flag_count;
     metadata().continue_flags.at(flag) = 1;
     update_metadata();
 }

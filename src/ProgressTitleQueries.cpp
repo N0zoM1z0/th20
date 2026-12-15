@@ -18,8 +18,8 @@ bool ScoreInf::any_configuration_available(std::int32_t player) {
 
 std::uint32_t ScoreInf::pop_metadata() {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
-    field_124280--;
-    const std::uint32_t value = field_124284.at(field_124280);
+    continue_flag_count--;
+    const std::uint32_t value = continue_flag_stack.at(continue_flag_count);
     update_metadata();
     return value;
 }

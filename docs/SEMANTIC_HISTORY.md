@@ -611,3 +611,35 @@ in their names were renamed to match.
 
 Oracles: all 3,815 units exact (closure rebuilt); game links and runs; PI
 unchanged.
+
+### Long-offset members and the last link-time aliases — 2026-12-15
+
+TH08's own debt scanner, run over this repository's `src/`, found 45
+`field_`/`timer_` names with five- or six-digit offsets that this
+repository's report missed (its pattern stopped at four hex digits; fixed).
+They are named now ([round5-long-offsets.tsv](semantic-name-proposals/round5-long-offsets.tsv)):
+the shot controller's `main_shot_timer`, `secondary_shot_timer`,
+`startup_timer`, `pattern_timer`, `last_shot_identifier`,
+`active_shot_count`, `shot_data`, `spread`; the score manager's
+`continue_flag_count`/`continue_flag_stack`; the ASCII manager's `spacing`
+and `frame_count`.
+
+Link-time aliases went from 57 to 0:
+- 25 named constants that share an address with a compiler literal in the
+  original are defined in `FloatConstants.cpp`; the six that had role names
+  but several unrelated users (`front_hide_y` is also the green stone
+  scale) are value names (`constants::one_hundred_sixty`). The PI check
+  records them as duplicated read-only constants, as it does for compiler
+  literals.
+- The mode 4/5 quad preparation and the two corner setups were the same
+  functions as the mode 6/7 preparation and the corner projections; the
+  callers use those.
+- `build-game.py` counted only external symbols as defined, so TU-local
+  definitions (anonymous-namespace classes, lambdas, their `std::forward`
+  instantiations) were given aliases that bound nothing; it now counts both.
+- `GlyphTaskListAccess::push_back` calls `std::list::_Emplace` directly.
+
+Oracles: all objects rebuilt; all 3,815 units exact; both debt scanners at
+zero in every category; game links with no alias; PI unchanged; the
+Lunatic all-clear replay gives the original's state sequence (153,333 runs;
+8 load-wait runs differ in length).

@@ -20,9 +20,6 @@
 #include "Angle.hpp"
 
 namespace th20 {
-extern const float popup_half_width;
-extern const float front_hide_y, front_marker_radius;
-extern const float front_alpha_gain;
 void __fastcall interrupt_animation_mode5(SprtInf* animation);
 void __fastcall interrupt_animation_mode4(SprtInf* animation);
 void __fastcall restart_hud_animation(SprtInf* animation);
@@ -71,9 +68,9 @@ std::int32_t FrontInf::update() {
             }
         } else if (front_flags.fields.timer_digits_state==1) {
             if ((card(0)->info_at_bottom()==0 &&
-                 player(0)->position_ref().y<front_hide_y) ||
+                 player(0)->position_ref().y<constants::one_hundred_sixty) ||
                 (card(0)->info_at_bottom()!=0 &&
-                 player(0)->position_ref().y>constants::four_hundred_forty_eight-front_hide_y)) {
+                 player(0)->position_ref().y>constants::four_hundred_forty_eight-constants::one_hundred_sixty)) {
                 interrupt_animation_mode4(timer_digits[0]);
                 interrupt_animation_mode4(timer_digits[1]);
                 front_flags.fields.timer_digits_state=0;
@@ -169,7 +166,7 @@ std::int32_t FrontInf::update() {
             animation=boss_panels[i].handles[2].resolve();
             animation->set_position(center);
             offset.x=0.0f;
-            offset.y=front_marker_radius*constants::two;
+            offset.y=constants::fifty_six*constants::two;
             offset.z=0.0f;
             rotated.z=0.0f;
             for (std::int32_t j=0;j<4;++j) {
@@ -261,12 +258,12 @@ std::int32_t FrontInf::update() {
                     animation->interrupt(10);front_flags.fields.enemy_marker_level=0;
                 }
             }
-            animation->entity_position_ref().x=(enemy->position_ref().x+constants::thirty_two+popup_half_width)*constants::two;
+            animation->entity_position_ref().x=(enemy->position_ref().x+constants::thirty_two+constants::one_hundred_ninety_two)*constants::two;
             animation->entity_position_ref().y=960.0f;
             float distance=scalar_math::absolute(enemy->position_ref().x-player(0)->position_ref().x);
             if (static_cast<double>(distance)>=64.0) animation->set_alpha(255);
-            else animation->set_alpha(static_cast<std::uint8_t>(static_cast<std::int32_t>(front_alpha_gain*distance/constants::sixty_four))+64);
-            if (enemy->position_ref().x<constants::negative_half_playfield_width || enemy->position_ref().x>popup_half_width)
+            else animation->set_alpha(static_cast<std::uint8_t>(static_cast<std::int32_t>(constants::one_hundred_ninety_one*distance/constants::sixty_four))+64);
+            if (enemy->position_ref().x<constants::negative_half_playfield_width || enemy->position_ref().x>constants::one_hundred_ninety_two)
                 animation->set_alpha(0);
         } else {
             enemy_marker_handle.disable_drawing_recursively();

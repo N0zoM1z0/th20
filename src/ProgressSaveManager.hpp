@@ -10,8 +10,8 @@ namespace th20 {
 class ScoreInf {
 public:
     ProgressSnapshot current, backup;
-    std::int32_t field_124280=0;  // signed: the metadata check uses jle
-    std::array<std::uint32_t, 16> field_124284{};
+    std::int32_t continue_flag_count=0;  // signed: the metadata check uses jle
+    std::array<std::uint32_t, 16> continue_flag_stack{};
     Worker worker;
 
     ScoreInf();
@@ -72,8 +72,8 @@ extern template void Worker::start<ScoreInf,
 
 #if defined(_M_IX86)
 static_assert(offsetof(ScoreInf, backup)==0x92140);
-static_assert(offsetof(ScoreInf, field_124280)==0x124280);
-static_assert(offsetof(ScoreInf, field_124284)==0x124284);
+static_assert(offsetof(ScoreInf, continue_flag_count)==0x124280);
+static_assert(offsetof(ScoreInf, continue_flag_stack)==0x124284);
 static_assert(offsetof(ScoreInf, worker)==0x1242c4);
 static_assert(sizeof(ScoreInf)==0x1242d8);
 static_assert(sizeof(void (ScoreInf::*)(void*))==4);

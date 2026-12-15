@@ -73,12 +73,12 @@ public:
     std::uint32_t text_color;
     float scale_x;
     float scale_y;
-    std::uint32_t field_1a1d4;
+    std::uint32_t line_queue_word;
     std::uint32_t unread_style_word;
     std::uint32_t shadow;
     std::int32_t font;
     std::int32_t japanese_font;
-    std::uint32_t field_1a1e8;
+    std::uint32_t spacing;
     std::int32_t layer;
     std::int32_t frames;
     std::uint32_t align_x;
@@ -90,7 +90,7 @@ public:
     Worker worker;
     std::list<std::function<void()>> pending_tasks;
     std::int32_t font_width;
-    std::int32_t field_1a240;
+    std::int32_t frame_count;
     SprtGroupInf* animation_file;
     SprtID animation_handle;
     SprtID loading_handle;

@@ -4,7 +4,7 @@
 #include "DiagnosticAllocator.hpp"
 namespace th20 {
 void PlayerShotController::set_shot_frame(std::int32_t value) {
-    timer_12400 = value;
+    main_shot_timer = value;
 }
 void PlayerShotController::reset_all() {
     // Retire every active shot before the three controller timers reset.
@@ -18,8 +18,8 @@ void PlayerShotController::reset_all() {
         }
     }
     set_shot_frame(-1);
-    timer_12410 = -1;
-    timer_12420 = 0;
+    secondary_shot_timer = -1;
+    startup_timer = 0;
     group_shot_counts.fill(0);
 }
 

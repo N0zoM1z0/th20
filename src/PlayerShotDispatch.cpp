@@ -10,7 +10,7 @@ void WeaponStoneInf::shoot(std::int32_t frame,std::int32_t secondary_frame,std::
         unfocused_stone->shoot_unfocused(frame,secondary_frame,option_count);
     player(0)->shot_controller()->set_reduced_shot_scale(0);
 }
-std::int32_t PlayerShotController::shot_frame() const { return timer_12400; }
+std::int32_t PlayerShotController::shot_frame() const { return main_shot_timer; }
 void PlayerShotController::set_reduced_shot_scale(std::uint32_t value) {
     shot_flags.shot_scale_view.reduced_scale=value;
 }

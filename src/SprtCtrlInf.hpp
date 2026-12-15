@@ -215,8 +215,6 @@ public:
         std::function<void()> callback, const char* format, ...);
 
     // Quads.
-    void setup_quad_a(SprtInf*, sprtVERTEXC*, sprtVERTEXC*, sprtVERTEXC*, sprtVERTEXC*);
-    void setup_quad_b(SprtInf*, sprtVERTEXC*, sprtVERTEXC*, sprtVERTEXC*, sprtVERTEXC*);
     void project_axis_aligned_corners(SprtInf* animation,
                                 FVector* a, FVector* b, FVector* c, FVector* d);
     void project_rotated_corners(SprtInf* animation,
@@ -227,8 +225,6 @@ public:
     std::int32_t draw_quad_mode2(SprtInf* animation);
     std::int32_t draw_quad_mode4(SprtInf* animation);
     std::int32_t draw_quad_mode5(SprtInf* animation);
-    std::int32_t prepare_quad_mode4(SprtInf* animation);
-    void prepare_quad_mode5(SprtInf* animation);
     IDirect3DBaseTexture9* texture_for_sprite(std::uint32_t);
     void prepare_texture_states(SprtInf*);
     void bind_native_texture_state(SprtInf*);

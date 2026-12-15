@@ -13,8 +13,8 @@ PlayerMotionParameters::PlayerMotionParameters() noexcept
     :item_attract_speed(0),item_collect_radius(0),item_attract_radius(0),unread_second_attract_radius(0),collection_line_y(0) {}
 PlayerShotPool::PlayerShotPool() noexcept {}
 PlayerShotController::PlayerShotController()
-    :field_12460(0),field_12464(0),group_shot_counts{},group_shots{},field_12558(0),
-     shot_flags{},field_12564(0),field_12578(0),byte_1257c(0),player_index(0),context(nullptr) {}
+    :last_shot_identifier(0),active_shot_count(0),group_shot_counts{},group_shots{},shot_data(0),
+     shot_flags{},spread(0),unread_shot_state(0),unread_shot_byte(0),player_index(0),context(nullptr) {}
 std::int32_t PlayerFeedback::count_value() { return static_cast<std::int32_t>(combo_count); }
 void PlayerFeedback::operator+=(std::int32_t amount) { Timer::add(amount); }
 void PlayerFeedback::record_hit(std::int32_t amount) {

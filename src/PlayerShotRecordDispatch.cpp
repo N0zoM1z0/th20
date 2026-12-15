@@ -25,7 +25,7 @@ std::int32_t PlayerShotController::emit_record(std::int32_t packed_record, std::
 std::int32_t PlayerShotController::fire(std::int32_t frame, std::int32_t secondary_frame, std::int32_t script) {
     std::int32_t index = 0;
     auto group = script;
-    auto* record = reinterpret_cast<PlayerShotRecord*>(field_12558->entry_offsets[group]);
+    auto* record = reinterpret_cast<PlayerShotRecord*>(shot_data->entry_offsets[group]);
     while (record->interval >= 0) {
         if (record->interval == 0 ||
             (record->secondary_interval == 0
@@ -43,7 +43,7 @@ std::int32_t PlayerShotController::fire_at_position(std::int32_t script, std::in
     std::int32_t secondary_frame, const FVector& position) {
     std::int32_t index = 0;
     auto group = script;
-    auto* record = reinterpret_cast<PlayerShotRecord*>(field_12558->entry_offsets[group]);
+    auto* record = reinterpret_cast<PlayerShotRecord*>(shot_data->entry_offsets[group]);
     while (record->interval >= 0) {
         if (record->interval == 0 ||
             (record->secondary_interval == 0

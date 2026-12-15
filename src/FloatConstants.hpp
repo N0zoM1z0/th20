@@ -3,8 +3,8 @@
 // The compiler folds a literal into the expression (x / 2.0f becomes
 // x * 0.5f), so values the original read from memory stay named loads.
 // Each name states the value; the comment gives the original address.
-// Names without a definition in FloatConstants.cpp share the address of
-// a compiler literal and are bound to it at link time.
+// Some share their address with a compiler literal in the original; the
+// rebuilt game keeps them as separate read-only copies.
 namespace th20 {
 namespace constants {
 extern const double one_double;  // 0x0056C468
@@ -98,5 +98,11 @@ extern const float forty;  // 0x00570560
 extern const float three_quarters;  // 0x00571788
 extern const float four_fifths;  // 0x00573160
 extern const float negative_thirty_two;  // 0x00576360
+extern const float one_hundred_twelve;  // literal 0x42e00000
+extern const float one_hundred_ninety_one;  // literal 0x433f0000
+extern const float one_hundred_sixty;  // literal 0x43200000
+extern const float fifty_six;  // literal 0x42600000
+extern const float one_hundred_ninety_two;  // literal 0x43400000
+extern const float nineteen_twentieths;  // literal 0x3f733333
 } // namespace constants
 } // namespace th20

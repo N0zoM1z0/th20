@@ -31,7 +31,7 @@ CATEGORIES = ("anonymous-member", "offset-suffix", "address-name", "view-overlay
 WORDS = ("field|unk|unknown|value|object|point|vector|timer|word|byte|dword|flag|flags|pointer|local|"
          "scalar|handle|resource|counter|bits|state|data|float|int|matrix|callback|node|list|array")
 PATTERNS = {
-    "anonymous-member": re.compile(rf"\b(?:{WORDS})_[0-9a-f]{{2,4}}\b"),
+    "anonymous-member": re.compile(rf"\b(?:{WORDS})_[0-9a-f]{{2,7}}\b"),
     "address-name": re.compile(r"\b[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)*_(?:00)?[45][0-9a-f]{5}\b"),
     # Any other identifier whose last component is a hex offset or size
     # (`operand_10`, `timer_12400`, `draw_mesh_2425`); the suffix has a digit.

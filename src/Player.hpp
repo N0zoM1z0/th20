@@ -57,8 +57,8 @@ public:
     th20::PlayerFeedback feedback;
     std::uint32_t animation_scripts[5];
     th20::PlayerShotController shots;
-    th20::Angle value_1484c;
-    std::uint32_t field_14850;
+    th20::Angle unread_angle;
+    std::uint32_t unread_word_after_angle;
     std::int32_t view_index;
     th20::Context* context;
     th20::IntPoint& option_previous_fixed(std::int32_t index);
@@ -162,7 +162,7 @@ static_assert(offsetof(Player,shot_data)==0x2208);
 static_assert(offsetof(Player,clock_scale)==0x223c);
 static_assert(offsetof(Player,feedback)==0x2244);
 static_assert(offsetof(Player,shots)==0x22b4);
-static_assert(offsetof(Player,field_14850)==0x14850);
+static_assert(offsetof(Player,unread_word_after_angle)==0x14850);
 static_assert(offsetof(Player,context)==0x14858);
 
 #endif

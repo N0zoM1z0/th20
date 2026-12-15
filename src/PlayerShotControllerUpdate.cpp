@@ -17,43 +17,43 @@ std::int32_t PlayerShotController::update() {
             if (((input_view<0 || process_input_views[input_view]==nullptr) ?
                 0 : process_input_views[input_view]->replay_current_bits(1))!=0 &&
                 ((shot_flags.bits>>2)&1)==0) {
-                if (timer_12410.less_than(0)) timer_12410=0;
+                if (secondary_shot_timer.less_than(0)) secondary_shot_timer=0;
                 set_shot_frame(0);
                 goto advance_primary;
             }
         } else {
             // Activation joins the same primary-Timer stage as an active cycle.
 advance_primary:
-            if (timer_12400.changed())
-                context->weapon_stone_info()->shoot(timer_12400,timer_12410,
+            if (main_shot_timer.changed())
+                context->weapon_stone_info()->shoot(main_shot_timer,secondary_shot_timer,
                     context->player_record()->available_option_count());
-            if (timer_12400.at_least(14)) {
+            if (main_shot_timer.at_least(14)) {
                 if (((input_view<0 || process_input_views[input_view]==nullptr) ?
                     0 : process_input_views[input_view]->replay_current_bits(1))!=0 &&
                     ((shot_flags.bits>>2)&1)==0)
-                    timer_12400-=14;
+                    main_shot_timer-=14;
                 else
-                    timer_12400=-1;
+                    main_shot_timer=-1;
             } else {
-                timer_12400++;
+                main_shot_timer++;
             }
         }
-        if (timer_12410.at_least(0)) {
-            if (timer_12410.at_least(119)) {
+        if (secondary_shot_timer.at_least(0)) {
+            if (secondary_shot_timer.at_least(119)) {
                 if (((input_view<0 || process_input_views[input_view]==nullptr) ?
                     0 : process_input_views[input_view]->replay_current_bits(1))!=0 &&
                     ((shot_flags.bits>>2)&1)==0)
-                    timer_12410-=119;
+                    secondary_shot_timer-=119;
                 else
-                    timer_12410=-1;
+                    secondary_shot_timer=-1;
             } else {
-                timer_12410++;
+                secondary_shot_timer++;
             }
         }
     } else {
-        field_12578=0;
-        byte_1257c=0;
-        timer_12400=-1;
+        unread_shot_state=0;
+        unread_shot_byte=0;
+        main_shot_timer=-1;
     }
     return 0;
 }

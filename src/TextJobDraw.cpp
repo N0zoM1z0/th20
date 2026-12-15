@@ -29,7 +29,7 @@ void AsciiInf::prepare_text_job(const FVector& position, JapaneseStrInf* job) {
     job->rotation = rotation;
     job->shadow = shadow;
     job->requested_frames = frames;
-    job->spacing = field_1a1e8;
+    job->spacing = spacing;
     glyph_sprite.base.flags.scale_mode = 6;
     auto& link = job->link;
     link.initialize(job);

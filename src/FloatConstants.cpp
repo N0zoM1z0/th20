@@ -75,5 +75,31 @@ extern const float ninety_six = 96.0f;
 extern const float forty = 40.0f;
 extern const float three_quarters = 0.75f;
 extern const float negative_thirty_two = -32.0f;
+// Values the original holds only as compiler literals (__real@...).
+extern const float fifty_eight = 58.0f;
+extern const float five = 5.0f;
+extern const float forty_eight = 48.0f;
+extern const float four_fifths = 0.8f;
+extern const float negative_nine_hundred_ninety = -990.0f;
+extern const float negative_nine_hundred_ninety_nine = -999.0f;
+extern const float negative_pi = -3.1415927410125732f;
+extern const float negative_three_hundred_eighty_four = -384.0f;
+extern const double one_double = 1.0;
+extern const float one_fifth = 0.2f;
+extern const double one_hundred_double = 100.0;
+extern const double one_thousand_double = 1000.0;
+extern const float sixty = 60.0f;
+extern const double sixty_double = 60.0;
+extern const float twenty = 20.0f;
+extern const float two_hundred_fifty_five = 255.0f;
+extern const float two_hundred_fifty_six = 256.0f;
+extern const float two_point_two = 2.2f;
+extern const double zero_double = 0.0;
+extern const float one_hundred_twelve = 112.0f;
+extern const float one_hundred_ninety_one = 191.0f;
+extern const float one_hundred_sixty = 160.0f;
+extern const float fifty_six = 56.0f;
+extern const float one_hundred_ninety_two = 192.0f;
+extern const float nineteen_twentieths = 0.95f;
 } // namespace constants
 } // namespace th20

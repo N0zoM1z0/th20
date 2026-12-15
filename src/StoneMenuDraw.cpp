@@ -9,7 +9,6 @@
 
 namespace th20 {
 
-extern const float popup_half_width;
 
 namespace {
 struct StoneDrawStyle {
@@ -135,7 +134,7 @@ std::int32_t StoneMenuInf::draw() {
                 current_ascii->set_alignment(1, 1);
                 current_ascii->set_color(0xffffffffu);
                 current_ascii->set_shadow_color(0xff000000u);
-                description_panel.set_scale(popup_half_width / constants::two, (description_length * 40.0f + 80.0f) / 2.0f);
+                description_panel.set_scale(constants::one_hundred_ninety_two / constants::two, (description_length * 40.0f + 80.0f) / 2.0f);
             }
         }
         break;

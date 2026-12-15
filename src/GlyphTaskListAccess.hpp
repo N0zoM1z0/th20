@@ -14,8 +14,6 @@ struct GlyphTaskListAccess {
     std::pmr::memory_resource* resource;
     void* head;
     std::uint32_t size;
-    // std::list::_Emplace instantiation (0x004131E0), bound by address.
-    void emplace_node(void* where, std::function<void()>&& task);
     void push_back(std::function<void()>&& task);
 };
 #if defined(_M_IX86)

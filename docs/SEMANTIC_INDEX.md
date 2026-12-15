@@ -33,18 +33,14 @@ A few places keep a cast or a byte-offset expression because it is the
 original's representation or the only form this compiler emits identically:
 
 - `GlyphTaskListAccess::push_back` is the original STL's
-  `list::push_back(T&&)`; this compiler's STL inlines `std::move`.
+  `list::push_back(T&&)`; this compiler's STL inlines `std::move`, so the
+  body calls `std::list::_Emplace` itself.
 - `CARD_SCRIPT_ENTRY` in [CardStartSpell.cpp](../src/CardStartSpell.cpp) reads
   the spell background table with byte offsets, as the original does.
 - Integer copies of float members keep their width with
   `reinterpret_cast<std::uint32_t&>` (viewport origin).
 - Serialized formats (ECL, ANM, replay, archive) are read through their
   record structs or byte streams.
-
-Link-time aliases left in `build/game/bindings.json` are the original
-linker's identical-code folding (lambda helpers, `std::forward`, equal
-getters and the folded draw preparation functions) and compiler literals that
-share an address with a named constant.
 
 ## Symbol lookup
 

@@ -4,7 +4,7 @@
 namespace th20 {
 void PlayerShotController::initialize(std::int32_t index) {
     select_context(index);
-    field_12558=context->player()->shot_data_value();
+    shot_data=context->player()->shot_data_value();
     auto& active_list=active; active_list.reset(nullptr);
     auto& free_list=free; free_list.reset(nullptr);
     for (auto& shot:pool) {
@@ -13,12 +13,12 @@ void PlayerShotController::initialize(std::int32_t index) {
         auto& destination=free; destination.append(&shot.link);
     }
     set_shot_frame(-1);
-    timer_12410=-1;
-    timer_12420=0;
+    secondary_shot_timer=-1;
+    startup_timer=0;
     fire_angle=constants::negative_pi/constants::two;
-    field_12564=0.0f;
-    timer_12568=0;
-    field_12460=1;
+    spread=0.0f;
+    unread_timer=0;
+    last_shot_identifier=1;
 }
 void PlayerShotController::select_context(std::int32_t index) {
     player_index=index;

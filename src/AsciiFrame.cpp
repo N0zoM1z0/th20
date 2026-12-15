@@ -51,7 +51,7 @@ std::int32_t AsciiInf::update_text_queue() {
         task();
     }
     glyph_task_pump();
-    ++field_1a240;
+    ++frame_count;
     return 1;
 }
 

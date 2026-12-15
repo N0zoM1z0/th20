@@ -57,6 +57,6 @@ std::int32_t ScoreInf::merge_current() {
 
 std::int32_t ScoreInf::has_saved_metadata() {
     verify_metadata();
-    return field_124280 > 0;
+    return continue_flag_count > 0;
 }
 } // namespace th20

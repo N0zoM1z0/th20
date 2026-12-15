@@ -20,41 +20,31 @@ acceptance.
 - **Semantic phase.** The policy is in
   [SEMANTIC_RECONSTRUCTION.md](SEMANTIC_RECONSTRUCTION.md), the subsystem
   navigation in [SEMANTIC_INDEX.md](SEMANTIC_INDEX.md) and every accepted
-  batch in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md). The debt report is at
-  zero in every source category, as in TH08:
-
-      scripts/repo-python scripts/report-semantic-debt.py
-
-  | Category | Uses |
-  | --- | ---: |
-  | Offset-named members (`field_7c`, `local_d8`, `unread_04`) | 0 |
-  | Other offset or size suffixes (`timer_12400`, `draw_mesh_2425`) | 0 |
-  | Address-suffixed names | 0 |
-  | View overlays and `Native*`/`native_*` names | 0 |
-  | Raw byte offsets | 0 |
-  | Link-time aliases | 57 |
-
-  The remaining aliases are the original linker's identical-code folding
-  (lambda helpers, `std::forward` instantiations that this compiler treats
-  as intrinsics, equal getters, the folded draw preparation pairs) and
-  compiler literals sharing an address with a named constant. Each is
-  listed in `build/game/bindings.json` after a link.
+  batch in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md). Both debt scanners
+  report zero: this repository's
+  (`scripts/repo-python scripts/report-semantic-debt.py`: offset-named
+  members, offset or size suffixes, address names, view overlays,
+  `Native*` names, raw offsets, absolute addresses and link-time aliases) and
+  TH08's own `report-semantic-debt.py` run over `src/` (raw member access,
+  absolute addresses, anonymous identifiers, opaque storage). The game link
+  binds no name by address: every declared name has a definition.
 
 All 3,815 units compare exact; the game links, is position independent and
-replays the Lunatic all-clear identically.
+replays the Lunatic all-clear with the original's state sequence.
 
 ## Next work
 
-The semantic phase meets the TH08 bar. Useful follow-ups, none blocking:
+None is required for the semantic phase. Notes on evidence strength, for
+anyone revisiting names:
 
-1. Names marked `unread_*`/`unused_*` state that nothing in the game reads
-   the field; a runtime watch could still find a writer-only role.
-2. Several protocol names rest on one consumer (the stone menu handles, the
-   front tally group, `ExtendedCommand` operands); their proposal rows say
-   so.
-3. `GlyphTaskListAccess::push_back` and `CARD_SCRIPT_ENTRY` keep the
-   original's representation (see the index); a later compiler/STL match
-   could replace them.
+- `unread_*`/`unused_*` names mean nothing in the reconstructed game reads
+  the field; each proposal row says how that was checked (source uses, and
+  for many fields a scan of the executable's instructions).
+- A few protocol names rest on a single consumer (stone menu handles, the
+  front tally group, the `ExtendedCommand` operand roles); their proposal
+  rows record that.
+- Two places keep the original's representation on purpose and say why in
+  [SEMANTIC_INDEX.md](SEMANTIC_INDEX.md#representation-that-stays-as-it-is).
 
 ## How to verify a semantic batch
 

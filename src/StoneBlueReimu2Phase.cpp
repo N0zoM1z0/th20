@@ -9,7 +9,6 @@
 
 namespace th20 {
 extern const float blue_reimu2_phase_follow_rate;
-extern const float blue_reimu2_phase_center_offset;
 
 } // namespace th20
 
@@ -30,7 +29,7 @@ int StoneBlueReimu2Inf::OnStoneAttack() {
         FVector center(0.0f, phase_y, 0.0f);
         phase_animation.set_position_forward(center);
         FVector dimensions(constants::three_hundred_eighty_four, constants::two_hundred_twenty_four, 0.0f);
-        center.y += blue_reimu2_phase_center_offset;
+        center.y += constants::one_hundred_twelve;
         bullet_controller(0)->cancel_in_rectangle(center, dimensions, 0.0f, 0, 0);
         laser_controller(0)->cancel_in_rectangle(center, dimensions, 0.0f, 0, 0);
     }
@@ -53,7 +52,7 @@ int StoneBlueMarisa2Inf::OnStoneAttack() {
         FVector center(0.0f, phase_y, 0.0f);
         phase_animation.set_position_forward(center);
         FVector dimensions(constants::three_hundred_eighty_four, constants::two_hundred_twenty_four, 0.0f);
-        center.y += blue_reimu2_phase_center_offset;
+        center.y += constants::one_hundred_twelve;
         bullet_controller(0)->cancel_in_rectangle(center, dimensions, 0.0f, 0, 0);
         laser_controller(0)->cancel_in_rectangle(center, dimensions, 0.0f, 0, 0);
     }
