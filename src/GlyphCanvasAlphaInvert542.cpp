@@ -19,8 +19,7 @@ bool AflDIB::invert_alpha(
     std::int32_t span,std::int32_t unknown_flag) {
     const std::int32_t count=pixel_stride()*rows;
     auto* pixels=bitmap_pixels();
-    switch(*reinterpret_cast<const std::int32_t*>(
-        reinterpret_cast<const std::uint8_t*>(this)+0x100)) {
+    switch(format) {
       case 0x15: {
         for (std::int32_t y=0;y<rows;++y) {
             auto* row=reinterpret_cast<std::uint32_t*>(pixels) + canvas_width()*y;

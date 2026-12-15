@@ -32,7 +32,7 @@ void NativeGlyphRenderJob::operator()() const {
     }
     surface->UnlockRect();
     if(surface){surface->Release();surface=nullptr;}
-    canvas->release_surface_416360();
+    canvas->release_gdi_surface();
     // The real allocator template owns the 97B native object-release body.
     process_allocator->release_object(canvas);
     if (completion_flag) *completion_flag=1;

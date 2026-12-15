@@ -2,16 +2,16 @@
 #include "Animation.hpp"
 namespace th20 {
 std::int32_t EffectFanSparkInf::update() {
-    if (timer_3cc.changed()) {
-        auto* const array = &segments_08;
+    if (age.changed()) {
+        auto* const array = &segments;
         auto* current = array->_Unchecked_begin();
         auto* finish = array->_Unchecked_end();
         for (; current != finish; ++current) {
             NativeRibbonSegment* const active = current;
-            active->update_45d780(animation->scale_x_value());
+            active->update_fan(animation->scale_x_value());
         }
     }
-    timer_3cc++;
+    age++;
     return 0;
 }
 }

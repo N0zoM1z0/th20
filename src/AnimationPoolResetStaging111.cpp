@@ -8,13 +8,13 @@ namespace th20 {
 // Borrowed subclass changes no ABI layout and is never instantiated.
 
 void SprtCtrlInf::reset_staging_buffers() {
- *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000e70)=0;
- void* first=reinterpret_cast<std::uint8_t*>(this)+0x6000e74;
- *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(this)+0x7c00e74)=first;
- *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(this)+0x7c00e78)=first;
- *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x7c00e7c)=0;
- void* second=reinterpret_cast<std::uint8_t*>(this)+0x7c00e80;
- *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(this)+0x7d40e80)=second;
- *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(this)+0x7d40e84)=second;
+ quad_count=0;
+ sprtVERTEXC* first=textured_vertices;
+ textured_current=first;
+ textured_begin=first;
+ unread_colored_count=0;
+ SpriteColoredVertex* second=colored_vertices;
+ colored_current=second;
+ colored_begin=second;
 }
 }

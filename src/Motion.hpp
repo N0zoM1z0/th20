@@ -23,14 +23,14 @@ struct MotionFlags {
 // Shared by native BombBaseInf, Damage and EnemyInf. Unknown scalar roles retain offsets.
 struct Motion {
     FVector position, velocity;
-    float value_18;
-    Angle angle_1c;
-    float value_20, value_24;
-    Angle angle_28;
-    float value_2c;
-    Angle angle_30;
-    float value_34;
-    FVector vector_38;
+    float move_speed;
+    Angle angle;
+    float radius, radial_rate;
+    Angle ellipse_rotation;
+    float ellipse_aspect;
+    Angle wave_phase;
+    float damping;
+    FVector mode_vector;
     MotionFlags flags;
 
     Motion();
@@ -42,8 +42,8 @@ struct Motion {
     void add_position(const FVector& input);
     float position_x() const;
     float position_y() const;
-    float vector_38_x() const;
-    float vector_38_y() const;
+    float motion_x() const;
+    float motion_y() const;
     float motion_heading() const;
     void set_position_x(float value);
     void add_position_x(float value);
@@ -66,8 +66,8 @@ struct Motion {
     int is_orbit() const;
     int is_elliptic() const;
     int is_wave() const;
-    void set_parameter_20(float value);
-    void set_parameter_24(float value);
+    void set_orbit_radius(float value);
+    void set_radial_speed(float value);
     void set_frozen(std::uint32_t value);
     void clear();
     FVector& motion_vector();
@@ -86,10 +86,10 @@ struct Motion {
 static_assert(sizeof(MotionFlags) == 4);
 static_assert(sizeof(Motion) == 72);
 static_assert(offsetof(Motion, velocity) == 0x0c);
-static_assert(offsetof(Motion, angle_1c) == 0x1c);
-static_assert(offsetof(Motion, angle_28) == 0x28);
-static_assert(offsetof(Motion, angle_30) == 0x30);
-static_assert(offsetof(Motion, vector_38) == 0x38);
+static_assert(offsetof(Motion, angle) == 0x1c);
+static_assert(offsetof(Motion, ellipse_rotation) == 0x28);
+static_assert(offsetof(Motion, wave_phase) == 0x30);
+static_assert(offsetof(Motion, mode_vector) == 0x38);
 static_assert(offsetof(Motion, flags) == 0x44);
 
 } // namespace th20

@@ -29,7 +29,7 @@ namespace th20 {
 void ReplayStageSlot::begin_playback() {
     button_cursor = buttons;
     auxiliary_cursor = auxiliary;
-    field_14 = 0;
+    frame_index = 0;
 }
 
 } // namespace th20
@@ -46,25 +46,25 @@ void ReplayInf::enable() {
     if (draw_node) draw_node->enable();
     process_button_states[0].reset_replay();
     if (replay_mode == 0) {
-        auto* stage = recorded_states[session.clamped_field_1f4()];
-        release_stage_chunks(session.clamped_field_1f4());
-        active_input = append_chunk(session.clamped_field_1f4());
+        auto* stage = recorded_states[session.clamped_stage()];
+        release_stage_chunks(session.clamped_stage());
+        active_input = append_chunk(session.clamped_stage());
         stage->table = player_table();
         stage->position = player(0)->fixed_position_ref();
-        stage->field_18 = player(0)->focused_mode();
-        field_250 = 0;
+        stage->focus_mode = player(0)->focused_mode();
+        frame_count = 0;
     } else if (replay_mode == 1) {
-        auto* stage = stages[session.clamped_field_1f4()].state;
-        recording_index = session.clamped_field_1f4();
+        auto* stage = stages[session.clamped_stage()].state;
+        recording_index = session.clamped_stage();
         player_table() = stage->table;
         player(0)->restore_replay_position(stage->position);
-        player(0)->restore_replay_focus(stage->field_18 != 0);
+        player(0)->restore_replay_focus(stage->focus_mode != 0);
         player(0)->reset_position_history();
-        stages[session.clamped_field_1f4()].begin_playback();
+        stages[session.clamped_stage()].begin_playback();
         player(0)->rebuild_option_animations(-1);
         clear_playback_stopped();
     }
-    field_250 = 0;
+    frame_count = 0;
 }
 
 void ReplayInf::disable() {

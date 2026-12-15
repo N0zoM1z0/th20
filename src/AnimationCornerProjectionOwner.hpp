@@ -6,6 +6,6 @@
 namespace th20 {
 struct NativeQuadAxisLayout { float corners[3][4]; };
 static_assert(sizeof(NativeQuadAxisLayout) == 0x30);
-extern const NativeQuadAxisLayout native_quad_axis_layout[2];
-extern FVector native_projection_world_position;
+extern const NativeQuadAxisLayout quad_anchor_offsets[2];
+extern FVector corner_projection_origin;
 }

@@ -9,7 +9,7 @@
 namespace th20 {
 
 std::int32_t LaserCurveInf::draw() {
-    sprtVERTEXC* vertex = field_132c;
+    sprtVERTEXC* vertex = vertices;
     LaserCurveVtxInf* point = point_data;
     float u = 0.0f;
     Angle perpendicular;
@@ -53,10 +53,10 @@ std::int32_t LaserCurveInf::draw() {
         u = 1.0f /
             static_cast<float>(static_cast<std::int32_t>(parameters.count) - 1) + u;
     }
-    animation_0.base.flags.word_04 |= 0x200000u;
+    animation_0.base.flags.state_flags |= 0x200000u;
     current_animation_pool->draw_strip_mode9(
-        &animation_0, field_132c, parameters.count * 2);
-    if (static_cast<std::int32_t>(parameters.count) >= static_cast<std::int32_t>(timer_48)) {
+        &animation_0, vertices, parameters.count * 2);
+    if (static_cast<std::int32_t>(parameters.count) >= static_cast<std::int32_t>(path_time)) {
         animation_1.set_base_position(point_data[parameters.count - 1].position);
         animation_1.submit_draw();
     }
@@ -67,7 +67,7 @@ std::int32_t LaserInfiniteInf::draw() {
     animation_0.set_base_position(position);
     animation_0.set_rotation(add_angles(angle, 3.1415927f / 2.0f));
     animation_0.submit_draw();
-    if (field_80 == 0.0f) {
+    if (start_offset == 0.0f) {
         animation_1.set_base_position(position);
         animation_1.submit_draw();
     }
@@ -80,7 +80,7 @@ std::int32_t LaserLineInf::draw() {
     animation_0.submit_draw();
     endpoint(animation_2.position_ref());
     animation_2.submit_draw();
-    if (field_80 == 0.0f) {
+    if (start_offset == 0.0f) {
         animation_1.set_base_position(position);
         animation_1.submit_draw();
     }

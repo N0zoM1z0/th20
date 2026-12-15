@@ -4,7 +4,7 @@ namespace th20 {
 
 ReplayStageSlot::ReplayStageSlot()
     : buttons(nullptr), button_cursor(nullptr), auxiliary(nullptr),
-      auxiliary_cursor(nullptr), state(nullptr), field_14(0) {
+      auxiliary_cursor(nullptr), state(nullptr), frame_index(0) {
     link.initialize(this);
 }
 

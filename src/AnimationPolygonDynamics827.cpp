@@ -3,6 +3,7 @@
 // Original array sizes are independently exposed by the native 0x45FFE0
 // (62 floats) and 0x45FFF0 (61 Vector2) array-size accessors. The original
 // two C++20 drop(1) ranges use their library iterator/cursor call chains.
+#include "FloatConstants.hpp"
 #include "NativePolygonSegmentSlot.hpp"
 #include "Vector2.hpp"
 #include "Vector3.hpp"
@@ -16,7 +17,6 @@
 namespace th20 {
 void polar2(Vector2& destination, float direction, float length);
 extern GameRandom progress_random;
-extern const float native_two, native_four, native_pi, native_fifty_nine;
 
 void NativePolygonSegmentSlot::update_polygon_dynamics(float limit) {
     radius[0] = 0.0f;
@@ -26,11 +26,11 @@ void NativePolygonSegmentSlot::update_polygon_dynamics(float limit) {
 
     // Native std::views::drop(1) visits radii 1..61, with COMISS bounds.
     for (float& current_radius : radius | std::views::drop(1)) {
-        current_radius += progress_random.signed_unit() * native_two;
-        if (current_radius > limit + native_four) {
-            current_radius = limit + native_four;
-        } else if (current_radius < limit - native_four) {
-            current_radius = limit - native_four;
+        current_radius += progress_random.signed_unit() * constants::two;
+        if (current_radius > limit + constants::four) {
+            current_radius = limit + constants::four;
+        } else if (current_radius < limit - constants::four) {
+            current_radius = limit - constants::four;
         }
     }
 
@@ -40,7 +40,7 @@ void NativePolygonSegmentSlot::update_polygon_dynamics(float limit) {
     for (Vector2& vertex : perimeter | std::views::drop(1)) {
         polar2(vertex,
               static_cast<float>(angle), radius[index]);
-        angle += (native_pi * native_two) / native_fifty_nine;
+        angle += (constants::pi * constants::two) / constants::fifty_nine;
         ++index;
     }
     // The original explicitly duplicates point 1 into the closure point 60.

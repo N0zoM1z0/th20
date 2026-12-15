@@ -127,10 +127,10 @@ std::uint32_t InputDevice::poll() {
         map_input_byte(&flags, bindings.pad.slot3, 0x100, joystick.rgbButtons);
         map_input_byte(&flags, bindings.pad.slot2, 8, joystick.rgbButtons);
 
-        flags |= joystick.lX > static_cast<std::int16_t>(process_graphics.configuration.value_70) ? 0x80u : 0;
-        flags |= joystick.lX < -static_cast<std::int16_t>(process_graphics.configuration.value_70) ? 0x40u : 0;
-        flags |= joystick.lY > static_cast<std::int16_t>(process_graphics.configuration.value_72) ? 0x20u : 0;
-        flags |= joystick.lY < -static_cast<std::int16_t>(process_graphics.configuration.value_72) ? 0x10u : 0;
+        flags |= joystick.lX > static_cast<std::int16_t>(process_graphics.configuration.pad_axis_threshold_x) ? 0x80u : 0;
+        flags |= joystick.lX < -static_cast<std::int16_t>(process_graphics.configuration.pad_axis_threshold_x) ? 0x40u : 0;
+        flags |= joystick.lY > static_cast<std::int16_t>(process_graphics.configuration.pad_axis_threshold_y) ? 0x20u : 0;
+        flags |= joystick.lY < -static_cast<std::int16_t>(process_graphics.configuration.pad_axis_threshold_y) ? 0x10u : 0;
         for (std::int32_t i = 0; i < 32; ++i) {
             if (joystick.rgbButtons[i] != 0)
                 raw[i] = 0x80;

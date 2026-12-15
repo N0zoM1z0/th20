@@ -19,6 +19,6 @@ void NativeGraphicsModeAction::set_clip(int index) {
         *reinterpret_cast<std::uint32_t*>(&static_cast<Graphics*>(this)->current_viewport->points[2].x);
     *reinterpret_cast<std::uint32_t*>(reinterpret_cast<unsigned char*>(current_animation_pool)+0xcc)=
         *reinterpret_cast<std::uint32_t*>(&static_cast<Graphics*>(this)->current_viewport->points[2].y);
-    static_cast<Graphics*>(this)->field_b04=0;
+    static_cast<Graphics*>(this)->unread_viewport_word=0;
 }
 }

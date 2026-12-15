@@ -28,10 +28,10 @@ std::int32_t ProgressProfile::insert_current_score() {
     }
     entry->score = session.current_score();
     entry->continues = session.clamped_continue_count();
-    entry->stage = session.clamped_field_1f4();
+    entry->stage = session.clamped_stage();
     std::time(&entry->timestamp);
     strcpy_s(entry->name, sizeof(entry->name), "        ");
-    entry->slowdown = native_frame_device_5c4a00->replay_slowdown();
+    entry->slowdown = current_fps->replay_slowdown();
     return rank;
 }
 
@@ -45,18 +45,18 @@ using namespace th20;
 std::int32_t TitleInf::update_score_entry() {
     switch (substate) {
     case 0: {
-        cursor_24.set_count(30);
+        menu_cursor.set_count(30);
         process_graphics.preload_stage_music(0, "th128_08");
         process_graphics.play_front_dialogue_voice(0, 17);
-        if (handle_390 == 0) {
-            handle_390 = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
+        if (submenu_animation == 0) {
+            submenu_animation = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
         }
         spawn_handle(0x29);
         set_substate(1);
         stone_menu_info()->transition(2);
-        stone_menu_info()->set_preview_character(player_record(0)->field_0c_value());
+        stone_menu_info()->set_preview_character(player_record(0)->main_stone_value());
         spawn_handle(0x48);
-        send_event(0x48, player_record(0)->field_08_value() * 4 + player_record(0)->field_0c_value() / 2 + 0x25);
+        send_event(0x48, player_record(0)->character_value() * 4 + player_record(0)->main_stone_value() / 2 + 0x25);
         spawn_handle(session.mode() + 0x40);
         if (!handle_alive(0)) {
             spawn_handle(0);
@@ -67,8 +67,8 @@ std::int32_t TitleInf::update_score_entry() {
         { session.set_stage(0); }
         if (rank >= 0) {
             mode_timer = 0;
-            cursor_24.set_wrapping(1);
-            cursor_24 = rank;
+            menu_cursor.set_wrapping(1);
+            menu_cursor = rank;
             name_cursor = 0;
             name_cursor.set_count(std::strlen(name_entry_characters));
             name_cursor.set_wrapping(1);
@@ -81,7 +81,7 @@ std::int32_t TitleInf::update_score_entry() {
             replay_name_length = length;
             name_entered = 0;
         } else {
-            cursor_24 = -1;
+            menu_cursor = -1;
             name_entered = 1;
         }
         [[fallthrough]];
@@ -130,7 +130,7 @@ std::int32_t TitleInf::update_score_entry() {
                     --replay_name_length;
                     replay_name[replay_name_length] = ' ';
                 } else if (name_cursor.selected(length - 1)) {
-                    strcpy_s(progress_save_manager->primary_profile()->scores[session.mode()][cursor_24.current_value()].name,
+                    strcpy_s(progress_save_manager->primary_profile()->scores[session.mode()][menu_cursor.current_value()].name,
                         sizeof(replay_name), replay_name);
                     strcpy_s(progress_save_manager->metadata().name, sizeof(replay_name), replay_name);
                     set_substate(3);
@@ -165,9 +165,9 @@ std::int32_t TitleInf::update_score_entry() {
                 set_mode(16);
             } else {
                 release_scene_task(current_replay_record);
-                cancel_animation_handle(handle_390);
-                handle_390 = 0;
-                cursor_24.restore();
+                cancel_animation_handle(submenu_animation);
+                submenu_animation = 0;
+                menu_cursor.restore();
                 set_mode(1);
                 process_graphics.preload_stage_music(0, "th20_01");
                 process_graphics.play_front_dialogue_voice(0, 0);

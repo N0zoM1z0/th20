@@ -24,8 +24,8 @@ TitleInf::TitleInf()
       music_loaded(false), track_count(0), comment_line_count(0), selected_track(0),
       previous_track(0), spoiler_warning(0), track_files{}, track_titles{}, track_comments{},
       scroll_offset(0), replay_name{}, replay_name_length(0), name_entered(0),
-      field_5734(0), replay_slot(0), field_573c(0), replay_records{nullptr},
-      music_restart_frames(0), confirmed_selection(0), selected_row(0), field_58e0(0),
+      unread_replay_list_word(0), replay_slot(0), replay_start_stage(0), replay_records{nullptr},
+      music_restart_frames(0), confirmed_selection(0), selected_row(0), unread_word(0),
       entry_spells{}, show_spells(0), trophy_display_frames(0), selected_trophy(0),
       background_mesh(nullptr), wave_position(0.0f), last_stone(-1), last_stone_page(-1) {
     ecl_diagnostic_hint("initialize TitleInf\n");
@@ -42,7 +42,7 @@ TitleInf::~TitleInf() {
     for (auto& replay : replay_records) {
         release_scene_task(replay);
     }
-    cancel_animation_handle(handle_390);
+    cancel_animation_handle(submenu_animation);
     process_allocator->release_object(background_mesh);
     background_mesh = nullptr;
     process_input_inf->initialize_devices();

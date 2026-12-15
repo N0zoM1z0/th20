@@ -49,10 +49,10 @@ std::int32_t OptionTaskInf::draw() {
             }
             break;
         case 1:
-            current_ascii->render_format(point, "%d%%", static_cast<std::int8_t>(process_graphics.configuration.value_7e));
+            current_ascii->render_format(point, "%d%%", static_cast<std::int8_t>(process_graphics.configuration.music_volume));
             break;
         case 2:
-            current_ascii->render_format(point, "%d%%", static_cast<std::int8_t>(process_graphics.configuration.value_7f));
+            current_ascii->render_format(point, "%d%%", static_cast<std::int8_t>(process_graphics.configuration.effect_volume));
             break;
         }
         current_ascii->set_alignment(1, 1);
@@ -61,9 +61,9 @@ std::int32_t OptionTaskInf::draw() {
     }
     current_ascii->set_font(0);
     current_ascii->set_color(0xffffffff);
-    current_ascii->set_field_1a1e4(3);
+    current_ascii->set_japanese_font(3);
     current_ascii->set_color(0xffc0c080);
-    current_ascii->set_field_1a1c8(0xffffffff);
+    current_ascii->set_text_color(0xffffffff);
     current_ascii->set_shadow_color(0xff000000);
     current_ascii->set_alignment(0, 0);
     switch (cursor.current_value()) {

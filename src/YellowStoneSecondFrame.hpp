@@ -30,7 +30,7 @@ void TH20_YELLOW_STONE_OWNER::CalcSub() {
     passive=0;
     if (shot_timer.changed()) {
         for (std::int32_t index=0;index<player_record(0)->available_option_count();++index) {
-            std::int32_t interval=player_record(0)->field_2f_value() ? 22 : 16;
+            std::int32_t interval=player_record(0)->passive_uses_main_stone_value() ? 22 : 16;
             if (static_cast<std::int32_t>(shot_timer)%interval==index<<2) {
                 FVector position=player(0)->option(index)->previous_position_ref();
                 auto predicate=[this](FVector& hit_position) {

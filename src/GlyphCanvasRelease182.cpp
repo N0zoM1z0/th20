@@ -6,20 +6,20 @@
 #include <windows.h>
 #include <cstdint>
 namespace th20 {
-bool AflDIB::release_surface_416360() {
-    if (*reinterpret_cast<HDC*>(reinterpret_cast<std::uint8_t*>(this)+0x114)!=nullptr) {
+bool AflDIB::release_gdi_surface() {
+    if (device_context!=nullptr) {
         SelectObject(
-            *reinterpret_cast<HDC*>(reinterpret_cast<std::uint8_t*>(this)+0x114),
-            *reinterpret_cast<HGDIOBJ*>(reinterpret_cast<std::uint8_t*>(this)+0x118));
-        DeleteDC(*reinterpret_cast<HDC*>(reinterpret_cast<std::uint8_t*>(this)+0x114));
-        DeleteObject(*reinterpret_cast<HGDIOBJ*>(reinterpret_cast<std::uint8_t*>(this)+0x11C));
-        *reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x100)=-1;
-        *reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x104)=0;
-        *reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x108)=0;
-        *reinterpret_cast<HDC*>(reinterpret_cast<std::uint8_t*>(this)+0x114)=nullptr;
-        *reinterpret_cast<HBITMAP*>(reinterpret_cast<std::uint8_t*>(this)+0x11C)=nullptr;
-        *reinterpret_cast<HGDIOBJ*>(reinterpret_cast<std::uint8_t*>(this)+0x118)=nullptr;
-        *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(this)+0x120)=nullptr;
+            device_context,
+            previous_object);
+        DeleteDC(device_context);
+        DeleteObject(bitmap);
+        format=-1;
+        width=0;
+        height=0;
+        device_context=nullptr;
+        bitmap=nullptr;
+        previous_object=nullptr;
+        pixel_bytes=nullptr;
         return true;
     }
     return false;

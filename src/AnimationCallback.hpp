@@ -10,10 +10,10 @@ public:
     virtual ~SprtFuncBaseInf();
     virtual std::int32_t update();
     virtual std::int32_t draw();
-    virtual std::int32_t slot_0c();
+    virtual std::int32_t on_release();
     virtual std::int32_t interrupt(std::int32_t event);
     // Sixth slot; every reviewed vtable keeps the folded one-argument default.
-    virtual std::int32_t slot_14(std::int32_t value);
+    virtual std::int32_t unused_callback(std::int32_t value);
 };
 #if defined(_M_IX86)
 static_assert(sizeof(SprtFuncBaseInf) == 8);

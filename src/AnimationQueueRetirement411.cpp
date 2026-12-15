@@ -18,14 +18,14 @@ void SprtCtrlInf::queue_retired_animation(SprtInf* animation,IntrusiveList<SprtI
         }
     }
     if(animation->retirement_state != 2) {
-        animation->link_53c.initialize(animation);
-        pending->append(&animation->link_53c);
+        animation->retirement_link.initialize(animation);
+        pending->append(&animation->retirement_link);
     }
     animation->retirement_state=2;
-    animation->parent_558=nullptr;
-    animation->parent_55c=nullptr;
-    animation->field_554=0;
-    animation->field_550=0;
+    animation->root=nullptr;
+    animation->parent=nullptr;
+    animation->unread_cleared_word=0;
+    animation->release_guard=0;
     animation->child_links[0].detach();
 }
 }

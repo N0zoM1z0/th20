@@ -11,13 +11,13 @@
 #include <cstdint>
 #include <mutex>
 namespace th20 {
-extern const char native_anm_preload_format_56e378[];
-extern const char native_anm_slots_error_56e38c[];
+extern const char anm_preload_format[];
+extern const char anm_texture_slots_full_error[];
 SprtGroupInf* SprtCtrlInf::preload_anm(
         std::uint32_t index,const char* filename) {
-    ecl_diagnostic_hint(native_anm_preload_format_56e378,filename);
+    ecl_diagnostic_hint(anm_preload_format,filename);
     if (static_cast<std::int32_t>(index)>=42) {
-        report_log_error(&diagnostic_log,native_anm_slots_error_56e38c);
+        report_log_error(&diagnostic_log,anm_texture_slots_full_error);
         return nullptr;
     }
     SprtGroupInf* result;

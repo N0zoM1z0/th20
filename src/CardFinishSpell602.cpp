@@ -17,7 +17,7 @@
 namespace th20 {
 void CardInf::finish_spell() {
     if ((spell_flags.bits&1u)==0) return;
-    process_stage_resource->mark_finished();
+    process_stage_resource->activate();
     cancel_animation_handle(info_handles[0]);
     cancel_animation_handle(info_handles[1]);
     cancel_animation_handle(info_handles[2]);
@@ -32,7 +32,7 @@ void CardInf::finish_spell() {
         if (!current_replay_record->is_paused()) {
             // Capture kind is consumed before the same local is recycled for
             // the 113-record completion count, as observed in original x86.
-            std::int32_t capture_progress = session.field_70_is_two()?1:0;
+            std::int32_t capture_progress = session.is_spell_practice()?1:0;
             auto* primary = &progress_save_manager->primary_profile()->spells;
             std::int32_t primary_spell_index = spell_index;
             (*primary)[primary_spell_index].increment_capture(capture_progress);

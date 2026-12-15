@@ -7,17 +7,17 @@ void __fastcall set_animation_flag_byte_01_one(SprtInf* animation);
 std::int32_t LaserBeamInf::initialize_laser(const void* input) {
     parameters=*static_cast<const LaserType3Parameters*>(input);
     state=3;
-    field_24=3;
+    kind=3;
     position=parameters.position;
     select_context(parameters.view_index);
-    field_74=parameters.field_20;
+    length=parameters.length;
     angle=parameters.angle;
-    field_6e8=parameters.field_2c;
+    color_index=parameters.color;
     handle=parameters.handle;
     for (std::int32_t index=0;index<0x200;++index)
-        field_d30[index]=field_74;
-    speed=1.0f;
-    field_d2c=0.0f;
+        unread_length_samples[index]=length;
+    width=1.0f;
+    unread_scalar=0.0f;
     animation_0.reset();
     set_animation_flag_byte_01_one(&animation_0);
     return 0;

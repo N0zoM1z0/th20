@@ -6,12 +6,12 @@
 
 namespace th20 {
 
-std::int32_t Session::result_counter() {
-    return field_78;
+std::int32_t Session::credits_value() {
+    return credits;
 }
 
-void Session::set_result_counter(std::int32_t value) {
-    field_78 = value;
+void Session::set_credits(std::int32_t value) {
+    credits = value;
 }
 
 SprtGroupInf* Graphics::text_anm_file() {
@@ -19,18 +19,18 @@ SprtGroupInf* Graphics::text_anm_file() {
 }
 
 void FrontInf::snapshot_score() {
-    field_160 = session.current_score();
-    if (session.field_60_value() < static_cast<std::uint32_t>(field_160)) {
-        session.set_field_60(field_160);
+    displayed_score = session.current_score();
+    if (session.high_score_value() < static_cast<std::uint32_t>(displayed_score)) {
+        session.set_high_score(displayed_score);
     }
 }
 
 void FrontInf::resume_animation() {
-    handle_118.set_flag0_recursively();
+    tally_animation.set_flag0_recursively();
 }
 
-void OptionTaskInf::set_field_9c(std::int32_t value) {
-    field_9c = value;
+void OptionTaskInf::set_opened_from_pause(std::int32_t value) {
+    opened_from_pause = value;
 }
 
 } // namespace th20

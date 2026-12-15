@@ -34,8 +34,8 @@ struct EnemyAnimationLink {
 struct EnemyQueuedRecord {
     std::shared_ptr<ShotMetadata> owner;
     ShotParameters parameters;
-    std::uint32_t field_30;
-    FVector vector_34, vector_40;
+    std::uint32_t command_cursor;
+    FVector offset, absolute_origin;
     EnemyQueuedRecord();
     EnemyQueuedRecord& operator=(const EnemyQueuedRecord& source);
 };
@@ -53,66 +53,68 @@ struct EnemyBounds {
 
 struct EnemyStateFlags {
     union {
-        std::uint32_t word_00;
+        std::uint32_t script_word;
         struct {
-            std::uint32_t bit_0:1, bit_1:1, bit_2:1, bit_3:1, bit_4:1, bit_5:1, bit_6:1,
-                bit_7:1, bit_8:1, bit_9:1, bit_10:1, bit_11:1, bit_12:1, bit_13:1, upper:18;
-        } fields_00;
+            std::uint32_t hurtbox_disabled:1, hitbox_disabled:1, survives_offscreen_x:1,
+                survives_offscreen_y:1, invincible:1, intangible:1, unread_script_flag:1,
+                immortal:1, always_cleared:1, grazeable:1, clear_exempt:1, bomb_defeats:1,
+                rectangular_hitbox:1, no_damage_flash:1, upper:18;
+        } script_bits;
     };
     union {
-        std::uint32_t word_04;
+        std::uint32_t state_word;
         struct {
             std::uint32_t low:3, spawn_mirrored:1, middle:6, viewport_relative:1,
-                bit_11:1, bit_12:1, bits_13_14:2, bit_15:1, upper:16;
-        } fields_04;
+                untargetable:1, bomb_shield:1, shield_and_warning_bits:2, periodic_flash:1, upper:16;
+        } state_bits;
     };
     union {
-        std::uint32_t word_08;
+        std::uint32_t extra_state_word;
         struct {
-            std::uint32_t stone_player_index:2, bit_2:1, bit_3:1,
-                damage_marked:1, bit_5:1, upper:26;
-        } fields_08;
+            std::uint32_t stone_player_index:2, link_spawned_children:1, follow_parent:1,
+                damage_marked:1, special_drop_forfeited:1, upper:26;
+        } extra_state_bits;
     };
 };
 
 // Actual 752-byte subobject at EnemyInf+88. Neutral scalar names retain unresolved
 // roles. The update callback uses the observed single-inheritance member ABI.
 struct EnemyState {
-    EnemyHandle identifier, identifier_04;
+    EnemyHandle identifier, parent_identifier;
     EnemyInf* entity;
     std::pmr::vector<EnemyAnimationLink> animations;
-    std::int32_t field_1c, field_20, field_24, field_28, field_2c, field_30, field_34;
-    float field_38, field_3c, field_40;
-    std::int32_t field_44, field_48;
-    float field_4c;
-    std::int32_t field_50, field_54, field_58;
-    Vector2 bounds_5c, bounds_64;
-    FVector vector_6c;
+    std::int32_t animation_file_index, main_animation_file, main_animation_script, base_animation_script, horizontal_direction, clear_group, animation_layer;
+    float collision_rotation, slowdown, unread_float_after_slowdown;
+    std::int32_t movement_slot, pending_damage;
+    float bomb_damage_scale;
+    std::int32_t difficulty, bomb_animation_script, saved_animation_script;
+    Vector2 hurtbox_size, hitbox_size;
+    FVector damage_source;
     EnemyCounters counters;
-    Timer timer_a8, timer_b8;
-    Motion motion_c8, motion_110;
+    Timer phase_timer, lifetime_timer;
+    Motion previous_motion, combined_motion;
     std::pmr::vector<EnemyMovement> movements;
     std::pmr::forward_list<EnemyQueuedRecord> queued;
-    Vector2 vector_170;
-    EnemyBounds bounds_178;
-    Identifier32 identifier_188;
+    Vector2 main_animation_extent;
+    EnemyBounds movement_limit;
+    Identifier32 spawn_identifier;
     EnemyHealth health;
     EnemyPattern pattern;
-    std::int32_t field_250, field_254, field_258, field_25c, field_260;
-    std::int32_t field_264, field_268, field_26c, field_270;
-    float field_274;
-    std::int32_t field_278, field_27c, field_280, field_284;
-    Timer timer_288, timer_298, timer_2a8;
+    std::int32_t defeat_sound, defeat_effect_script, defeat_effect_file, damage_flash_timer, unread_after_damage_flash;
+    std::int32_t damage_sound, hit_feedback_amount, defeat_feedback_amount, boss_index;
+    float shot_safe_distance_squared;
+    std::int32_t defeat_reward, defeat_subroutine, section, section_credit;
+    Timer invulnerable_timer, hitbox_disabled_timer, recent_damage_timer;
     std::pmr::vector<EnemyPhase> phases;
     EnemyStateFlags flags;
     EnemyMeshOwner* mesh;
     using DamageCallback = int (EnemyState::*)(int);
     using CollisionCallback = void (EnemyState::*)();
-    std::uint32_t field_2d8;
+    std::uint32_t update_callback_mode;
     DamageCallback damage_callback;
     int (EnemyState::*update_callback)();
     CollisionCallback collision_callback;
-    std::uint32_t field_2e8;
+    std::uint32_t view_index;
     Context* context;
 
     EnemyState();
@@ -128,11 +130,11 @@ struct EnemyState {
     void combine_movements();
     EnemyHandle identifier_value() const;
     bool is_spawn_mirrored() const;
-    bool flag_04_bit_30();
-    bool flag_00_bit_0();
-    bool flag_00_bit_5();
-    bool flag_04_bit_11();
-    bool flag_04_bit_10();
+    bool is_stone_enemy();
+    bool is_hurtbox_disabled();
+    bool is_intangible();
+    bool is_untargetable();
+    bool is_viewport_relative();
     std::int32_t targeting_disabled();
     int update_movements();
     void update_mesh();
@@ -166,8 +168,8 @@ static_assert(sizeof(EnemyAnimationLink) == 20);
 #if defined(_M_IX86)
 static_assert(sizeof(EnemyQueuedRecord) == 76);
 static_assert(offsetof(EnemyQueuedRecord, parameters) == 8);
-static_assert(offsetof(EnemyQueuedRecord, vector_34) == 0x34);
-static_assert(offsetof(EnemyQueuedRecord, vector_40) == 0x40);
+static_assert(offsetof(EnemyQueuedRecord, offset) == 0x34);
+static_assert(offsetof(EnemyQueuedRecord, absolute_origin) == 0x40);
 static_assert(sizeof(EnemyState) == 752);
 static_assert(sizeof(decltype(EnemyState::update_callback)) == 4);
 static_assert(offsetof(EnemyState, damage_callback) == 0x2dc);
@@ -175,12 +177,12 @@ static_assert(offsetof(EnemyState, update_callback) == 0x2e0);
 static_assert(offsetof(EnemyState, collision_callback) == 0x2e4);
 static_assert(offsetof(EnemyState, entity) == 8);
 static_assert(offsetof(EnemyState, animations) == 0xc);
-static_assert(offsetof(EnemyState, field_38) == 0x38);
+static_assert(offsetof(EnemyState, collision_rotation) == 0x38);
 static_assert(offsetof(EnemyState, counters) == 0x78);
-static_assert(offsetof(EnemyState, motion_110) == 0x110);
+static_assert(offsetof(EnemyState, combined_motion) == 0x110);
 static_assert(offsetof(EnemyState, movements) == 0x158);
 static_assert(offsetof(EnemyState, queued) == 0x168);
-static_assert(offsetof(EnemyState, bounds_178) == 0x178);
+static_assert(offsetof(EnemyState, movement_limit) == 0x178);
 static_assert(offsetof(EnemyState, health) == 0x18c);
 static_assert(offsetof(EnemyState, pattern) == 0x1a8);
 static_assert(offsetof(EnemyState, phases) == 0x2b8);

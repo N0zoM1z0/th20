@@ -25,9 +25,9 @@ GameRandom progress_random(1);
 LockRegistry process_locks;
 
 // Native immutable zero vector shared by Bullet and SprtInf consumers.
-extern constinit const FVector native_zero_position = FVector::zero();
+extern constinit const FVector bullet_zero_vector = FVector::zero();
 // The SprtInf VM tangent constant is a distinct native read-only object.
-extern constinit const FVector native_animation_zero_tangent = FVector::zero();
+extern constinit const FVector animation_zero_tangent = FVector::zero();
 // The Player state update clears extra motion with a separate constant.
 extern constinit const FVector player_zero_motion = FVector::zero();
 } // namespace th20

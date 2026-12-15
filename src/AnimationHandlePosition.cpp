@@ -36,6 +36,6 @@ void SprtCtrlInf::interrupt_handle(std::uint32_t index, std::int32_t event) {
 void SprtCtrlInf::set_handle_position(std::uint32_t index,const FVector& position) {
     SprtInf* animation = getSprt(index);
     if (animation == nullptr) return;
-    animation->vector_5bc = position;
+    animation->entity_position = position;
 }
 }

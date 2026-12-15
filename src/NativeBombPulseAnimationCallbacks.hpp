@@ -7,6 +7,6 @@ struct FVector;
 // invokes its member; no artificial storage or instruction bytes exist.
 class NativeBombPulseAnimationDelegate {
 public:
-    std::int32_t update_478610(SprtInf* animation);
+    std::int32_t follow_spawn_position(SprtInf* animation);
 };
 }

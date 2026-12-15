@@ -10,7 +10,7 @@ std::array<DamageHandle,4> yellow_reimu_option_damage;
 std::array<SprtID,4> yellow_marisa_option_animations;
 std::array<DamageHandle,4> yellow_marisa_option_damage;
 
-void HitInf::set_value_9c(std::int32_t value) { value_9c = value; }
+void HitInf::set_damage_limit(std::int32_t value) { damage_limit = value; }
 void DamageHandle::set_position(const FVector& position) {
     if (resolve()) {
         HitInf* region = resolve();

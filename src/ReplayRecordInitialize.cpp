@@ -12,7 +12,7 @@ extern GameRandom script_random;
 std::int32_t starting_new_game();
 
 std::uint32_t GameRandom::last_value() { return last; }
-void GameRandom::clear_field_00() { field_00 = 0; }
+void GameRandom::clear_unread_counter() { unread_counter = 0; }
 
 template<> void IntrusiveLink<ReplayRecDataInf>::reset_links() {
     previous = nullptr;
@@ -24,10 +24,10 @@ template<> void IntrusiveLink<ReplayRecDataInf>::reset_links() {
 void PlayerRecord::set_component_weapon_choice(std::int32_t component, std::int32_t choice) {
     switch (component) {
     default:
-    case 0: set_field_1c(choice); break;
-    case 1: set_field_24(choice); break;
-    case 2: set_field_20(choice); break;
-    case 3: set_field_28(choice); break;
+    case 0: set_main_stone_choice(choice); break;
+    case 1: set_unfocused_stone_choice(choice); break;
+    case 2: set_focused_stone_choice(choice); break;
+    case 3: set_passive_stone_choice(choice); break;
     }
 }
 
@@ -56,7 +56,7 @@ using namespace th20;
 std::int32_t ReplayInf::initialize(std::int32_t mode, const char* filename) {
     replay_mode = mode;
     if (replay_mode == 0) {
-        input_heads[session.clamped_field_1f4()].reset_links();
+        input_heads[session.clamped_stage()].reset_links();
         header = process_allocator->allocate_object<ReplayFileHeaderInf>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.cpp:48 ReplayFileHeaderInf");
         header->header_size = sizeof(ReplayFileHeaderInf);
@@ -64,23 +64,23 @@ std::int32_t ReplayInf::initialize(std::int32_t mode, const char* filename) {
         header->stage_size = sizeof(ReplayStageDataHeaderInf);
         summary = process_allocator->allocate_object<ReplayInfo>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.cpp:54 ReplayDataHeaderInf");
-        recorded_states[session.clamped_field_1f4()] = process_allocator->allocate_object<ReplayStageDataHeaderInf>(
+        recorded_states[session.clamped_stage()] = process_allocator->allocate_object<ReplayStageDataHeaderInf>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.cpp:55 ReplayStageDataHeaderInf");
-        auto* stage = recorded_states[session.clamped_field_1f4()];
+        auto* stage = recorded_states[session.clamped_stage()];
         summary->character = session.primary_profile_kind();
         for (auto component : ProgressComponents::all) {
             summary->shot[component] = player_record(0)->component_weapon_choice(component);
             summary->component_states[component] = player_record(0)->component_state(component);
         }
         summary->difficulty = session.mode();
-        summary->flags.practice = session.field_70_nonzero();
-        summary->flags.spell_practice = session.field_70_is_two() ? 1 : 0;
-        summary->spell = session.clamped_field_204();
+        summary->flags.practice = session.is_practice();
+        summary->flags.spell_practice = session.is_spell_practice() ? 1 : 0;
+        summary->spell = session.clamped_practice_spell();
         if (current_game_controller) summary->configuration = current_game_controller->configuration;
-        stage->stage_number = static_cast<std::int16_t>(session.clamped_field_1f4());
+        stage->stage_number = static_cast<std::int16_t>(session.clamped_stage());
         stage->random_seed = script_random.last_value();
         ecl_diagnostic_hint("RandomSeed %d\n", stage->random_seed);
-        script_random.clear_field_00();
+        script_random.clear_unread_counter();
         stage->flags.new_game = starting_new_game();
         if (starting_new_game()) {
             stage->position.x = 0;
@@ -92,29 +92,29 @@ std::int32_t ReplayInf::initialize(std::int32_t mode, const char* filename) {
         update_node = register_update_disabled(21, replay_record_frame, this);
         extra_node = register_update_disabled(46, replay_update_overlay, this);
         draw_node = register_draw_disabled(91, replay_draw_overlay, this);
-        recording_index = session.clamped_field_1f4();
-        field_250 = -1;
+        recording_index = session.clamped_stage();
+        frame_count = -1;
     } else if (replay_mode == 1) {
         if (read_file(filename) != 0) return -1;
         current_game_controller->configuration = summary->configuration;
-        auto& playback = stages[session.clamped_field_1f4()];
+        auto& playback = stages[session.clamped_stage()];
         ReplayStageDataHeaderInf* stage = playback.state;
         {
             playback.reset_cursors();
-            session.set_player_field_08(summary->character);
+            session.set_primary_character(summary->character);
         }
         std::int32_t index = 0;
         for (auto component : ProgressComponents::all) {
             player_record(0)->set_component_weapon_choice(component, summary->shot[index++]);
         }
-        weapon_stone_info(0)->configure_from_record(player_record(0)->field_08_value());
+        weapon_stone_info(0)->configure_from_record(player_record(0)->character_value());
         session.set_mode(summary->difficulty);
         script_random.seed(stage->random_seed);
         ecl_diagnostic_hint("RandomSeed %d\n", stage->random_seed);
-        { script_random.clear_field_00(); }
+        { script_random.clear_unread_counter(); }
         player_table() = stage->table;
-        if (session.clamped_field_204() >= 0) session.set_field_70(2);
-        else session.set_field_70(0);
+        if (session.clamped_practice_spell() >= 0) session.set_practice_mode(2);
+        else session.set_practice_mode(0);
         update_node = register_update_disabled(21, replay_play_frame, this);
         extra_node = register_update_disabled(46, replay_update_overlay, this);
         draw_node = register_draw_disabled(91, replay_draw_overlay, this);

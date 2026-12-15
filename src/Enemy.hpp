@@ -31,9 +31,9 @@ public:
     th20::EnemyHealth* health_value();
     bool reward_multiplier_enabled();
     bool hud_hidden();
-    std::int32_t hud_flag5_clear();
-    std::int32_t hud_flag0_clear();
-    void set_flag08_bit5(std::uint32_t value);
+    std::int32_t is_tangible();
+    std::int32_t has_hurtbox();
+    void set_special_drop_forfeited(std::uint32_t value);
     void set_damage_marker(std::uint32_t value);
     ~EnemyInf() override;
     ::EnemyInf* parent();

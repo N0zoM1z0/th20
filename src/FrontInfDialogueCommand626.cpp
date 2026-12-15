@@ -20,7 +20,7 @@ void FrontInf::set_dialogue_command(std::int32_t command) {
 #endif
     if (command == -1 || command == -3) {
         const std::int32_t selector = command == -1 ? 1 : 0;
-        if (session.field_70_is_two() && current_game_controller->restart() == 0) {
+        if (session.is_spell_practice() && current_game_controller->restart() == 0) {
             char queued_voice_path[0x100];
             strcpy_s(queued_voice_path, 0x100, current_stage_definition->music_paths[selector]);
             char* suffix = queued_voice_path + std::strlen(queued_voice_path);

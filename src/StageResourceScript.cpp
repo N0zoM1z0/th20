@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "StageResource.hpp"
 #include "StageResourceCursor.hpp"
 #include "AnimationFile.hpp"
@@ -10,19 +11,6 @@
 #include <cstdint>
 
 namespace th20 {
-extern const float native_zero_56e0e8;
-extern const float native_pi_56e0f0;
-extern const float native_one, native_two, native_six_56f00c;
-extern const float native_0_01, native_origin_z, native_ten_56e734, native_eighty_56fa30;
-extern const float native_stage_period_512, native_stage_period_1024;
-extern const float native_stage_period_2048, native_stage_period_4800;
-extern const float native_stage_period_2000, native_stage_period_800;
-extern const float native_stage_offset_minus_10, native_stage_offset_minus_15;
-extern const float native_stage_offset_minus_20, native_stage_offset_minus_30;
-extern const float native_stage_offset_minus_40, native_stage_offset_minus_50;
-extern const float native_stage_offset_70, native_stage_offset_200;
-extern const float native_stage_offset_1200, native_stage_offset_110;
-extern const float native_stage_offset_minus_512;
 
 extern template void DiagnosticAllocator::release_referenced_object<RenderMeshInf>(RenderMeshInf* const&);
 
@@ -41,42 +29,42 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
             instruction = advance_stage_record(owner->instructions, instruction_offset);
             continue;
         case 2:
-            camera.final_vector = camera.vector_00;
-            camera.vector_00.x = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[0].real;
-            camera.vector_00.y = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[1].real;
-            camera.vector_00.z = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[2].real;
-            camera.final_vector = camera.vector_00 - camera.final_vector;
+            camera.final_vector = camera.position;
+            camera.position.x = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[0].real;
+            camera.position.y = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[1].real;
+            camera.position.z = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[2].real;
+            camera.final_vector = camera.position - camera.final_vector;
             break;
         case 3:
             position_interpolation.set_duration(static_cast<const StageResourceInstruction<5>*>(instruction)->operands[0].integer);
             position_interpolation.set_mode(static_cast<const StageResourceInstruction<5>*>(instruction)->operands[1].integer);
-            position_interpolation.set_start(camera.vector_00);
+            position_interpolation.set_start(camera.position);
             position_interpolation.set_end({static_cast<const StageResourceInstruction<5>*>(instruction)->operands[2].real,
                 static_cast<const StageResourceInstruction<5>*>(instruction)->operands[3].real, static_cast<const StageResourceInstruction<5>*>(instruction)->operands[4].real});
             position_interpolation.reset_timer();
             break;
         case 4:
-            camera.vector_0c.x = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[0].real;
-            camera.vector_0c.y = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[1].real;
-            camera.vector_0c.z = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[2].real;
+            camera.facing.x = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[0].real;
+            camera.facing.y = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[1].real;
+            camera.facing.z = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[2].real;
             break;
         case 5:
             direction_interpolation.set_duration(static_cast<const StageResourceInstruction<5>*>(instruction)->operands[0].integer);
             direction_interpolation.set_mode(static_cast<const StageResourceInstruction<5>*>(instruction)->operands[1].integer);
-            direction_interpolation.set_start(camera.vector_0c);
+            direction_interpolation.set_start(camera.facing);
             direction_interpolation.set_end({static_cast<const StageResourceInstruction<5>*>(instruction)->operands[2].real,
                 static_cast<const StageResourceInstruction<5>*>(instruction)->operands[3].real, static_cast<const StageResourceInstruction<5>*>(instruction)->operands[4].real});
             direction_interpolation.reset_timer();
             break;
         case 6:
-            camera.vector_18.x = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[0].real;
-            camera.vector_18.y = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[1].real;
-            camera.vector_18.z = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[2].real;
+            camera.up.x = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[0].real;
+            camera.up.y = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[1].real;
+            camera.up.z = static_cast<const StageResourceInstruction<3>*>(instruction)->operands[2].real;
             break;
         case 18:
             up_interpolation.set_duration(static_cast<const StageResourceInstruction<5>*>(instruction)->operands[0].integer);
             up_interpolation.set_mode(static_cast<const StageResourceInstruction<5>*>(instruction)->operands[1].integer);
-            up_interpolation.set_start(camera.vector_18);
+            up_interpolation.set_start(camera.up);
             up_interpolation.set_end({static_cast<const StageResourceInstruction<5>*>(instruction)->operands[2].real,
                 static_cast<const StageResourceInstruction<5>*>(instruction)->operands[3].real, static_cast<const StageResourceInstruction<5>*>(instruction)->operands[4].real});
             up_interpolation.reset_timer();
@@ -113,7 +101,7 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
         case 10:
             position_interpolation.set_duration(static_cast<const StageResourceInstruction<11>*>(instruction)->operands[0].integer);
             position_interpolation.set_mode(8);
-            position_interpolation.set_start(camera.vector_00);
+            position_interpolation.set_start(camera.position);
             position_interpolation.set_tangent_start({static_cast<const StageResourceInstruction<11>*>(instruction)->operands[2].real,
                 static_cast<const StageResourceInstruction<11>*>(instruction)->operands[3].real, static_cast<const StageResourceInstruction<11>*>(instruction)->operands[4].real});
             position_interpolation.set_end({static_cast<const StageResourceInstruction<11>*>(instruction)->operands[5].real,
@@ -125,7 +113,7 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
         case 11:
             direction_interpolation.set_duration(static_cast<const StageResourceInstruction<11>*>(instruction)->operands[0].integer);
             direction_interpolation.set_mode(8);
-            direction_interpolation.set_start(camera.vector_0c);
+            direction_interpolation.set_start(camera.facing);
             direction_interpolation.set_tangent_start({static_cast<const StageResourceInstruction<11>*>(instruction)->operands[2].real,
                 static_cast<const StageResourceInstruction<11>*>(instruction)->operands[3].real, static_cast<const StageResourceInstruction<11>*>(instruction)->operands[4].real});
             direction_interpolation.set_end({static_cast<const StageResourceInstruction<11>*>(instruction)->operands[5].real,
@@ -138,9 +126,9 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
         case 12:
             camera_motion = reinterpret_cast<const std::uint8_t*>(&static_cast<const StageResourceInstruction<1>*>(instruction)->operands)[0];
             if (camera_motion == 0) {
-                camera.vector_3c.x = 0.0f;
-                camera.vector_3c.y = 0.0f;
-                camera.vector_3c.z = 0.0f;
+                camera.position_offset.x = 0.0f;
+                camera.position_offset.y = 0.0f;
+                camera.position_offset.z = 0.0f;
             }
             if (camera_motion != 6)
                 motion_timer = 0;
@@ -158,7 +146,7 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
                 owner->animation_file_value->bind_animation(
                     &animations[static_cast<const StageResourceInstruction<3>*>(instruction)->operands[0].integer], static_cast<const StageResourceInstruction<3>*>(instruction)->operands[1].integer);
             } else if (static_cast<const StageResourceInstruction<3>*>(instruction)->operands[1].integer == -2) {
-                animations[static_cast<const StageResourceInstruction<3>*>(instruction)->operands[0].integer].clear_flag_02();
+                animations[static_cast<const StageResourceInstruction<3>*>(instruction)->operands[0].integer].hide();
             } else if (static_cast<const StageResourceInstruction<3>*>(instruction)->operands[1].integer == -1) {
                 animations[static_cast<const StageResourceInstruction<3>*>(instruction)->operands[0].integer].stop();
             }
@@ -177,7 +165,7 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
                 mesh_phase_y[index] = 0.0f;
                 mesh_timers[index] = 0;
                 current_animation_pool->select_view(index);
-                if (scalars.mesh_half_height[index] > native_zero_56e0e8) {
+                if (scalars.mesh_half_height[index] > constants::zero) {
                     if (mesh_mode == 1)
                         scalars.meshes[index] =
                             process_allocator->allocate_object<RenderMeshInf, int, int, int, int>(
@@ -208,39 +196,39 @@ std::int32_t __fastcall StageBackgroundScriptState::execute_script() {
 
 sample_camera:
     if (direction_interpolation.duration_value())
-        camera.vector_0c = direction_interpolation.sample();
+        camera.facing = direction_interpolation.sample();
     if (position_interpolation.duration_value())
-        camera.vector_00 = position_interpolation.sample();
+        camera.position = position_interpolation.sample();
     if (fog_interpolation.duration_value())
         camera.fog = fog_interpolation.sample();
     if (up_interpolation.duration_value())
-        camera.vector_18 = up_interpolation.sample();
+        camera.up = up_interpolation.sample();
     if (fov_interpolation.duration_value())
         camera.field_of_view = fov_interpolation.sample();
 
     if (camera_motion != 0) {
         switch (camera_motion) {
         case 1: {
-            float amplitude = motion_timer.at_least(512) ? native_one :
-                motion_timer.fraction() / native_stage_period_512;
-            float angle = normalize_angle(motion_timer.fraction() * native_pi_56e0f0 *
-                native_two / native_stage_period_1024);
-            camera.vector_3c.x = scalar_math::sine(angle) * native_stage_offset_minus_10 * amplitude;
-            camera.vector_3c.z = scalar_math::sine(normalize_angle(angle * native_two)) *
-                native_stage_offset_minus_10 * amplitude;
-            camera.vector_18.x = -scalar_math::sine(angle) * native_0_01 * amplitude;
-            camera.vector_48.x = -camera.vector_3c.x / native_two;
-            camera.vector_48.z = -camera.vector_3c.z / native_two;
+            float amplitude = motion_timer.at_least(512) ? constants::one :
+                motion_timer.fraction() / constants::five_hundred_twelve;
+            float angle = normalize_angle(motion_timer.fraction() * constants::pi *
+                constants::two / constants::one_thousand_twenty_four);
+            camera.position_offset.x = scalar_math::sine(angle) * constants::negative_ten * amplitude;
+            camera.position_offset.z = scalar_math::sine(normalize_angle(angle * constants::two)) *
+                constants::negative_ten * amplitude;
+            camera.up.x = -scalar_math::sine(angle) * constants::one_hundredth * amplitude;
+            camera.facing_offset.x = -camera.position_offset.x / constants::two;
+            camera.facing_offset.z = -camera.position_offset.z / constants::two;
             motion_timer++;
             if (motion_timer.at_least(2048))
                 motion_timer = 1024;
             break;
         }
         case 2: {
-            float angle = normalize_angle(motion_timer.fraction() * native_pi_56e0f0 *
-                native_two / (native_stage_period_512 * native_six_56f00c));
-            camera.vector_18.x = -scalar_math::sine(angle) * native_one;
-            camera.vector_18.z = scalar_math::cosine(angle) * native_one;
+            float angle = normalize_angle(motion_timer.fraction() * constants::pi *
+                constants::two / (constants::five_hundred_twelve * constants::six));
+            camera.up.x = -scalar_math::sine(angle) * constants::one;
+            camera.up.z = scalar_math::cosine(angle) * constants::one;
             motion_timer++;
             if (motion_timer.at_least(3072))
                 motion_timer = 0;
@@ -248,25 +236,25 @@ sample_camera:
         }
         case 3: {
             float angle = normalize_angle(static_cast<float>(motion_timer % 1024) *
-                native_pi_56e0f0 * native_two / native_stage_period_1024);
-            float amplitude = motion_timer.at_least(1024) ? native_eighty_56fa30 :
-                motion_timer.fraction() * native_eighty_56fa30 / native_stage_period_1024;
-            camera.vector_3c.x = scalar_math::sine(angle) * amplitude;
-            camera.vector_3c.y = 0.0f;
-            camera.vector_3c.z = 0.0f;
-            camera.vector_48.x = -camera.vector_3c.x / native_ten_56e734;
+                constants::pi * constants::two / constants::one_thousand_twenty_four);
+            float amplitude = motion_timer.at_least(1024) ? constants::eighty :
+                motion_timer.fraction() * constants::eighty / constants::one_thousand_twenty_four;
+            camera.position_offset.x = scalar_math::sine(angle) * amplitude;
+            camera.position_offset.y = 0.0f;
+            camera.position_offset.z = 0.0f;
+            camera.facing_offset.x = -camera.position_offset.x / constants::ten;
             motion_timer++;
             if (motion_timer.at_least(2048))
                 motion_timer = 1024;
             break;
         }
         case 5: {
-            float amplitude = native_one;
+            float amplitude = constants::one;
             float angle = normalize_angle(static_cast<float>(motion_timer % 1024) *
-                native_pi_56e0f0 * native_two / native_stage_period_1024);
+                constants::pi * constants::two / constants::one_thousand_twenty_four);
             if (motion_timer.less_than(512))
-                amplitude = motion_timer.fraction() / native_stage_period_512;
-            camera.vector_3c.z = scalar_math::sine(angle) * native_stage_offset_minus_50 * amplitude;
+                amplitude = motion_timer.fraction() / constants::five_hundred_twelve;
+            camera.position_offset.z = scalar_math::sine(angle) * constants::negative_fifty * amplitude;
             motion_timer++;
             if (motion_timer.at_least(2048))
                 motion_timer = 1024;
@@ -274,14 +262,14 @@ sample_camera:
         }
         case 6: {
             float angle = normalize_angle(static_cast<float>(motion_timer % 1024) *
-                native_pi_56e0f0 * native_two / native_stage_period_1024);
+                constants::pi * constants::two / constants::one_thousand_twenty_four);
             float amplitude = secondary_motion_timer.at_least(512) ? 0.0f :
-                (native_one - secondary_motion_timer.fraction() / native_stage_period_512) *
-                native_eighty_56fa30;
-            camera.vector_3c.x = scalar_math::sine(angle) * amplitude;
-            camera.vector_3c.y = 0.0f;
-            camera.vector_3c.z = 0.0f;
-            camera.vector_48.x = -camera.vector_3c.x / native_ten_56e734;
+                (constants::one - secondary_motion_timer.fraction() / constants::five_hundred_twelve) *
+                constants::eighty;
+            camera.position_offset.x = scalar_math::sine(angle) * amplitude;
+            camera.position_offset.y = 0.0f;
+            camera.position_offset.z = 0.0f;
+            camera.facing_offset.x = -camera.position_offset.x / constants::ten;
             motion_timer++;
             secondary_motion_timer++;
             if (motion_timer.at_least(2048))
@@ -289,57 +277,57 @@ sample_camera:
             break;
         }
         case 4: {
-            float angle = normalize_angle(motion_timer.fraction() * native_pi_56e0f0 *
-                native_two / (native_stage_period_512 * native_six_56f00c));
-            camera.vector_18.x = -scalar_math::sine(angle) * native_one;
-            camera.vector_18.z = -scalar_math::cosine(angle) * native_one;
+            float angle = normalize_angle(motion_timer.fraction() * constants::pi *
+                constants::two / (constants::five_hundred_twelve * constants::six));
+            camera.up.x = -scalar_math::sine(angle) * constants::one;
+            camera.up.z = -scalar_math::cosine(angle) * constants::one;
             motion_timer++;
             if (motion_timer.at_least(3072))
                 motion_timer = 0;
             break;
         }
         case 11: {
-            float angle = motion_timer.fraction() * native_pi_56e0f0 * native_two /
-                native_stage_period_2048 - native_pi_56e0f0;
-            camera.vector_3c.x = scalar_math::sine(angle) * native_stage_offset_70;
-            camera.vector_3c.z = scalar_math::sine(normalize_angle(angle * native_two)) *
-                native_stage_offset_200;
-            camera.vector_18.x = -scalar_math::sine(angle) * native_origin_z;
+            float angle = motion_timer.fraction() * constants::pi * constants::two /
+                constants::two_thousand_forty_eight - constants::pi;
+            camera.position_offset.x = scalar_math::sine(angle) * constants::seventy;
+            camera.position_offset.z = scalar_math::sine(normalize_angle(angle * constants::two)) *
+                constants::two_hundred;
+            camera.up.x = -scalar_math::sine(angle) * constants::one_tenth;
             motion_timer++;
             if (motion_timer.at_least(2048))
                 motion_timer = 0;
             break;
         }
         case 12: {
-            float angle = motion_timer.fraction() * native_pi_56e0f0 * native_two /
-                native_stage_period_1024 - native_pi_56e0f0;
-            camera.vector_3c.x = scalar_math::sine(angle) * native_stage_offset_minus_50;
-            camera.vector_18.x = -scalar_math::sine(angle) * native_origin_z;
+            float angle = motion_timer.fraction() * constants::pi * constants::two /
+                constants::one_thousand_twenty_four - constants::pi;
+            camera.position_offset.x = scalar_math::sine(angle) * constants::negative_fifty;
+            camera.up.x = -scalar_math::sine(angle) * constants::one_tenth;
             motion_timer++;
             if (motion_timer.at_least(1024))
                 motion_timer = 0;
             break;
         }
         case 13: {
-            float angle = motion_timer.fraction() * native_pi_56e0f0 * native_two /
-                native_stage_period_512 - native_pi_56e0f0;
-            camera.vector_3c.x = scalar_math::sine(angle) * native_stage_offset_minus_15;
-            camera.vector_18.x = -scalar_math::sine(angle) * native_0_01;
+            float angle = motion_timer.fraction() * constants::pi * constants::two /
+                constants::five_hundred_twelve - constants::pi;
+            camera.position_offset.x = scalar_math::sine(angle) * constants::negative_fifteen;
+            camera.up.x = -scalar_math::sine(angle) * constants::one_hundredth;
             motion_timer++;
             if (motion_timer.at_least(512))
                 motion_timer = 0;
             break;
         }
         case 7: {
-            float angle = normalize_angle(motion_timer.fraction() * native_pi_56e0f0 *
-                native_two / native_stage_period_4800);
-            camera.vector_3c.x = scalar_math::sine(angle) * native_stage_offset_1200;
-            camera.vector_3c.y = -scalar_math::cosine(angle) * native_stage_offset_1200;
-            camera.vector_3c.z = scalar_math::cosine(angle) * native_stage_offset_minus_40;
-            camera.vector_48.x = scalar_math::sine(angle) * native_stage_offset_minus_512;
-            camera.vector_48.y = -scalar_math::cosine(angle) * native_stage_offset_minus_512;
-            camera.vector_48.z = scalar_math::cosine(normalize_angle(angle * native_two)) *
-                native_stage_offset_110 + 100.0f;
+            float angle = normalize_angle(motion_timer.fraction() * constants::pi *
+                constants::two / constants::four_thousand_eight_hundred);
+            camera.position_offset.x = scalar_math::sine(angle) * constants::one_thousand_two_hundred;
+            camera.position_offset.y = -scalar_math::cosine(angle) * constants::one_thousand_two_hundred;
+            camera.position_offset.z = scalar_math::cosine(angle) * constants::negative_forty;
+            camera.facing_offset.x = scalar_math::sine(angle) * constants::negative_five_hundred_twelve;
+            camera.facing_offset.y = -scalar_math::cosine(angle) * constants::negative_five_hundred_twelve;
+            camera.facing_offset.z = scalar_math::cosine(normalize_angle(angle * constants::two)) *
+                constants::one_hundred_ten + 100.0f;
             motion_timer++;
             if (motion_timer.at_least(4800))
                 motion_timer = 0;
@@ -347,12 +335,12 @@ sample_camera:
         }
         case 8: {
             Angle angle;
-            angle = motion_timer.fraction() * native_pi_56e0f0 * native_two /
-                native_stage_period_800 - native_pi_56e0f0;
-            camera.vector_3c.x = scalar_math::sine(static_cast<float>(angle)) * native_stage_offset_minus_30;
-            camera.vector_3c.y = scalar_math::sine(static_cast<float>(angle)) * native_stage_offset_minus_15;
-            camera.vector_3c.z = scalar_math::sine(static_cast<float>(angle)) * native_stage_offset_minus_20;
-            camera.vector_18.x = -scalar_math::sine(static_cast<float>(angle)) * native_origin_z;
+            angle = motion_timer.fraction() * constants::pi * constants::two /
+                constants::eight_hundred - constants::pi;
+            camera.position_offset.x = scalar_math::sine(static_cast<float>(angle)) * constants::negative_thirty;
+            camera.position_offset.y = scalar_math::sine(static_cast<float>(angle)) * constants::negative_fifteen;
+            camera.position_offset.z = scalar_math::sine(static_cast<float>(angle)) * constants::negative_twenty;
+            camera.up.x = -scalar_math::sine(static_cast<float>(angle)) * constants::one_tenth;
             motion_timer++;
             if (motion_timer.at_least(800))
                 motion_timer = 0;
@@ -360,14 +348,14 @@ sample_camera:
         }
         case 9: {
             Angle angle;
-            angle = motion_timer.fraction() * native_pi_56e0f0 * native_two /
-                native_stage_period_2000;
-            if (static_cast<float>(angle) >= native_pi_56e0f0)
-                angle -= native_pi_56e0f0 * native_two;
-            camera.vector_3c.x = scalar_math::sine(static_cast<float>(angle)) * 5.0f;
-            camera.vector_3c.y = scalar_math::sine(static_cast<float>(angle)) * native_stage_offset_minus_15;
-            camera.vector_18.x = -scalar_math::sine(static_cast<float>(angle)) * native_one;
-            camera.vector_18.y = scalar_math::cosine(static_cast<float>(angle)) * native_one;
+            angle = motion_timer.fraction() * constants::pi * constants::two /
+                constants::two_thousand;
+            if (static_cast<float>(angle) >= constants::pi)
+                angle -= constants::pi * constants::two;
+            camera.position_offset.x = scalar_math::sine(static_cast<float>(angle)) * 5.0f;
+            camera.position_offset.y = scalar_math::sine(static_cast<float>(angle)) * constants::negative_fifteen;
+            camera.up.x = -scalar_math::sine(static_cast<float>(angle)) * constants::one;
+            camera.up.y = scalar_math::cosine(static_cast<float>(angle)) * constants::one;
             motion_timer++;
             if (motion_timer.at_least(2000))
                 motion_timer = 0;

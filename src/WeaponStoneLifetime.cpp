@@ -8,14 +8,14 @@
 
 namespace th20 {
 WeaponStoneInf::~WeaponStoneInf() {
-    process_allocator->release_object(weapon_28);
-    weapon_28=nullptr;
-    process_allocator->release_object(weapon_2c);
-    weapon_2c=nullptr;
-    process_allocator->release_object(weapon_30);
-    weapon_30=nullptr;
-    process_allocator->release_object(weapon_34);
-    weapon_34=nullptr;
+    process_allocator->release_object(main_stone);
+    main_stone=nullptr;
+    process_allocator->release_object(focused_stone);
+    focused_stone=nullptr;
+    process_allocator->release_object(unfocused_stone);
+    unfocused_stone=nullptr;
+    process_allocator->release_object(passive_stone);
+    passive_stone=nullptr;
     process_allocator->release_object(mesh);
     mesh=nullptr;
     ecl_diagnostic_hint("shitdown WeaponStoneInf\n");

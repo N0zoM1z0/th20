@@ -15,8 +15,8 @@ std::int32_t __cdecl screen_draw_flash(void* task) {
             static_cast<float>(window_state.playfield_height_value())
     };
     screen_draw_rect(rectangle,
-        (static_cast<ScreenInf*>(task)->alpha_18<<24)|
-        (static_cast<ScreenInf*>(task)->field_24&0x00ffffffu));
+        (static_cast<ScreenInf*>(task)->alpha<<24)|
+        (static_cast<ScreenInf*>(task)->param3&0x00ffffffu));
     return 1;
 }
 }

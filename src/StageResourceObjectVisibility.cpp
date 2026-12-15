@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "StageResource.hpp"
 #include "StageResourceObjectVisibility.hpp"
 
@@ -8,11 +9,6 @@
 
 namespace th20 {
 
-extern const float native_zero_56e0e8;
-extern const float native_one;
-extern const float native_cull_screen_width_56cdac;
-extern const float native_cull_screen_height_56cda8;
-extern const float native_eight_56d7bc;
 
 namespace {
 
@@ -69,8 +65,7 @@ FVector* project_culling_vertices(FVector* output, std::uint32_t output_stride,
 
 
 // The native world matrix is initialized from a shared identity value.
-extern const Matrix4 native_stage_world_identity = Matrix4::identity_value();
-extern const float native_two;
+extern const Matrix4 stage_world_identity = Matrix4::identity_value();
 float __cdecl animation_depth_squared(const FVector& delta);
 
 std::int32_t StageResourceObjectRecord::is_outside_viewport(
@@ -82,13 +77,13 @@ std::int32_t StageResourceObjectRecord::is_outside_viewport(
     Matrix4 world;
 
     corners[0] = parameters.bounds_center + instance_offset;
-    corners[0] = corners[0] - (viewport.vector_00 + viewport.vector_3c);
+    corners[0] = corners[0] - (viewport.position + viewport.position_offset);
     if (animation_depth_squared(corners[0]) > max_distance_squared)
         return 1;
     if (parameters.projected_bounds_bypass != 0)
         return 0;
 
-    half_extent = parameters.bounds_extent / native_two;
+    half_extent = parameters.bounds_extent / constants::two;
     corners[0].x = parameters.bounds_center.x + half_extent.x;
     corners[0].y = parameters.bounds_center.y + half_extent.y;
     corners[0].z = parameters.bounds_center.z + half_extent.z;
@@ -133,12 +128,12 @@ std::int32_t StageResourceObjectRecord::is_outside_viewport(
     corners[13].z = parameters.bounds_center.z;
     corners[14].x = parameters.bounds_center.x;
     corners[14].y = parameters.bounds_center.y - half_extent.y;
-    corners[14].z = parameters.bounds_center.z - half_extent.z / native_two;
+    corners[14].z = parameters.bounds_center.z - half_extent.z / constants::two;
     corners[15].x = parameters.bounds_center.x;
     corners[15].y = parameters.bounds_center.y + half_extent.y;
-    corners[15].z = half_extent.z / native_two + parameters.bounds_center.z;
+    corners[15].z = half_extent.z / constants::two + parameters.bounds_center.z;
 
-    world = native_stage_world_identity;
+    world = stage_world_identity;
     D3DXMatrixTranslation(reinterpret_cast<D3DXMATRIX*>(&world),
         instance_offset.x, instance_offset.y, instance_offset.z);
     D3DXVec3ProjectArray(reinterpret_cast<D3DXVECTOR3*>(projected), sizeof(FVector),
@@ -148,13 +143,13 @@ std::int32_t StageResourceObjectRecord::is_outside_viewport(
         reinterpret_cast<const D3DXMATRIX*>(&viewport.view),
         reinterpret_cast<const D3DXMATRIX*>(&world), 16);
 
-    float minimum_x = 0.0f + native_cull_screen_width_56cdac + native_eight_56d7bc + static_cast<float>(viewport.viewport.x);
-    float minimum_y = 0.0f + native_cull_screen_height_56cda8 + native_eight_56d7bc + static_cast<float>(viewport.viewport.y);
-    float maximum_x = 0.0f - native_eight_56d7bc + static_cast<float>(viewport.viewport.x);
-    float maximum_y = 0.0f - native_eight_56d7bc + static_cast<float>(viewport.viewport.y);
+    float minimum_x = 0.0f + constants::six_hundred_forty + constants::eight + static_cast<float>(viewport.viewport.x);
+    float minimum_y = 0.0f + constants::four_hundred_eighty + constants::eight + static_cast<float>(viewport.viewport.y);
+    float maximum_x = 0.0f - constants::eight + static_cast<float>(viewport.viewport.x);
+    float maximum_y = 0.0f - constants::eight + static_cast<float>(viewport.viewport.y);
 
     for (std::uint32_t index = 0; index < 16; ++index) {
-        if (projected[index].z >= native_zero_56e0e8 && native_one >= projected[index].z) {
+        if (projected[index].z >= constants::zero && constants::one >= projected[index].z) {
             if (minimum_x > projected[index].x)
                 minimum_x = projected[index].x;
             if (projected[index].x > maximum_x)
@@ -166,10 +161,10 @@ std::int32_t StageResourceObjectRecord::is_outside_viewport(
         }
     }
 
-    if (maximum_x >= static_cast<float>(viewport.viewport.x) + native_zero_56e0e8 &&
-        0.0f + native_cull_screen_width_56cdac + static_cast<float>(viewport.viewport.x) >= minimum_x &&
-        maximum_y >= static_cast<float>(viewport.viewport.y) + native_zero_56e0e8 &&
-        0.0f + native_cull_screen_height_56cda8 + static_cast<float>(viewport.viewport.y) >= minimum_y)
+    if (maximum_x >= static_cast<float>(viewport.viewport.x) + constants::zero &&
+        0.0f + constants::six_hundred_forty + static_cast<float>(viewport.viewport.x) >= minimum_x &&
+        maximum_y >= static_cast<float>(viewport.viewport.y) + constants::zero &&
+        0.0f + constants::four_hundred_eighty + static_cast<float>(viewport.viewport.y) >= minimum_y)
         return 0;
     return 1;
 }

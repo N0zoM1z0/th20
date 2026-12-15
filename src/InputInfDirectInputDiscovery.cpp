@@ -25,33 +25,33 @@ std::int32_t InputInf::discover_directinput_devices() {
         return -1;
     }
     IDirectInput8W* dinput = direct_input_handle();
-    if (FAILED(dinput->CreateDevice(GUID_SysKeyboard, &direct_device_2e10, nullptr))) {
+    if (FAILED(dinput->CreateDevice(GUID_SysKeyboard, &keyboard_input_device, nullptr))) {
         release_direct_input();
         report_log_message(&diagnostic_log, original_keyboard_create_error);
         return -1;
     }
-    if (FAILED(direct_device_2e10->SetDataFormat(&c_dfDIKeyboard))) {
-        if (direct_device_2e10 != nullptr) {
-            direct_device_2e10->Release();
-            direct_device_2e10 = nullptr;
+    if (FAILED(keyboard_input_device->SetDataFormat(&c_dfDIKeyboard))) {
+        if (keyboard_input_device != nullptr) {
+            keyboard_input_device->Release();
+            keyboard_input_device = nullptr;
         }
         release_direct_input();
         report_log_message(&diagnostic_log, original_keyboard_format_error);
         return -1;
     }
-    status = direct_device_2e10->SetCooperativeLevel(
+    status = keyboard_input_device->SetCooperativeLevel(
         window_state.window_handle(),
         DISCL_FOREGROUND | DISCL_NONEXCLUSIVE | DISCL_NOWINKEY);
     if (FAILED(status)) {
-        if (direct_device_2e10 != nullptr) {
-            direct_device_2e10->Release();
-            direct_device_2e10 = nullptr;
+        if (keyboard_input_device != nullptr) {
+            keyboard_input_device->Release();
+            keyboard_input_device = nullptr;
         }
         release_direct_input();
         report_log_message(&diagnostic_log, original_keyboard_cooperative_error);
         return -1;
     }
-    direct_device_2e10->Acquire();
+    keyboard_input_device->Acquire();
     report_log_message(&diagnostic_log, original_directinput_started);
     direct_input_handle()->EnumDevices(DI8DEVCLASS_GAMECTRL,
        original_directinput_enumerate_devices, nullptr, DIEDFL_ATTACHEDONLY);
@@ -59,8 +59,8 @@ std::int32_t InputInf::discover_directinput_devices() {
         if (pad_devices[i] != nullptr) {
             most_recent_pad_device = pad_devices[i];
             pad_devices[i]->EnumObjects(original_directinput_pad_object_callback, nullptr, DIDFT_ALL);
-            devices[state_14].initialize_directinput(i, state_14);
-            ++state_14;
+            devices[num_devices].initialize_directinput(i, num_devices);
+            ++num_devices;
         }
     }
     return 0;

@@ -20,11 +20,11 @@ NativeTextDrawResult8 SprtCtrlInf::submit_text(
     std::int32_t mode, std::function<void()> callback)
 {
     if (bit10 == 0) {
-        return native_text_core_415830(
+        return render_gdi_text(
             transform, horizontal_offset, layer, color, formatted,
             texture, font, align, 1, reinterpret_cast<std::uint8_t*>(mode), callback);
     } else {
-        return native_text_core_415830(
+        return render_gdi_text(
             transform, horizontal_offset, layer, 0, formatted,
             texture, font, align, 0, reinterpret_cast<std::uint8_t*>(mode), callback);
     }

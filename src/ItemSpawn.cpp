@@ -19,10 +19,10 @@ static_assert(std::is_standard_layout_v<Item>);
 static_assert(offsetof(Item,link)==0);
 Item* ItemInf::spawn(std::int32_t type,const FVector& position,std::uint32_t color,float angle,float speed,
                     std::int32_t delay,std::uint32_t extra,std::int32_t sound) {
-    if(type==1&&player_record(0)->field_a5_value()) {
+    if(type==1&&player_record(0)->item_drop_bonus_enabled_value()) {
         bonus_counter=static_cast<std::int32_t>(static_cast<std::uint32_t>(bonus_counter)+1u);
         std::int32_t interval=10;
-        if(player_record(0)->field_2f_value())interval=14;
+        if(player_record(0)->passive_uses_main_stone_value())interval=14;
         if(bonus_counter%interval==interval-1) {
             {auto* weapon=weapon_stone_info(0)->passive_weapon();weapon->set_passive(1);}
             auto y=script_random.signed_unit()*16.0f+position.y;

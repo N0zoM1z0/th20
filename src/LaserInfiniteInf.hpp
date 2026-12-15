@@ -10,7 +10,7 @@ class LaserInfiniteInf : public LaserDataInf {
 public:
     LaserInfiniteInf() noexcept = default;
     void point_at_distance(float distance, FVector& output) override;
-    std::int32_t slot_24() override;
+    std::int32_t release_resources() override;
     std::int32_t count_rectangle_hits(const FVector& center, const FVector& size,
                                       float direction, std::int32_t mode,
                                       std::int32_t argument, std::int32_t* overlap) override;
@@ -23,12 +23,12 @@ public:
                            float direction, std::int32_t sides,
                            std::int32_t mode, std::int32_t argument) override;
     std::int32_t proximity(const FVector& point, float radius) override;
-    void slot_08() override;
+    void run_commands() override;
     void set_position(const FVector& value) override;
     std::int32_t check_player_collision(std::int32_t mode) override;
     std::int32_t build_hit_records(LaserHitDataInf* output) override;
     std::int32_t initialize_laser(const void* input) override;
-    std::int32_t slot_18() override;
+    std::int32_t advance() override;
     std::int32_t update() override;
     std::int32_t draw() override;
     void set_parameter_velocity(const FVector& value);
@@ -42,7 +42,7 @@ public:
     std::int32_t erase(std::int32_t mode, std::int32_t argument) override;
 
     LaserType1Parameters parameters;
-    std::uint32_t field_76c = 0;
+    std::uint32_t unread_reset_word = 0;
     SprtInf animation_0;
     SprtInf animation_1;
 };
@@ -50,7 +50,7 @@ public:
 #if defined(_M_IX86)
 static_assert(sizeof(LaserInfiniteInf)==0x1338);
 static_assert(offsetof(LaserInfiniteInf,parameters)==0x6f8);
-static_assert(offsetof(LaserInfiniteInf,field_76c)==0x76c);
+static_assert(offsetof(LaserInfiniteInf,unread_reset_word)==0x76c);
 static_assert(offsetof(LaserInfiniteInf,animation_0)==0x770);
 static_assert(offsetof(LaserInfiniteInf,animation_1)==0xd54);
 #endif

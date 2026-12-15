@@ -6,36 +6,36 @@
 #include "ProgressRanges.hpp"
 #include "NativeCardFinishViews.hpp"
 namespace th20 {
-void PlayerRecord::set_field_2c(std::uint8_t value) { field_2c=value; }
-void PlayerRecord::set_field_2d(std::uint8_t value) { field_2d=value; }
-void PlayerRecord::set_field_2e(std::uint8_t value) { field_2e=value; }
-void PlayerRecord::set_field_2f(std::uint8_t value) { field_2f=value; }
+void PlayerRecord::set_main_component_state(std::uint8_t value) { main_component_state=value; }
+void PlayerRecord::set_focused_uses_main_stone(std::uint8_t value) { focused_uses_main_stone=value; }
+void PlayerRecord::set_unfocused_uses_main_stone(std::uint8_t value) { unfocused_uses_main_stone=value; }
+void PlayerRecord::set_passive_uses_main_stone(std::uint8_t value) { passive_uses_main_stone=value; }
 void PlayerRecord::set_component_state(std::int32_t component, std::uint8_t value) {
     switch(component) {
     default:
-    case 0: set_field_2c(value); break;
-    case 1: set_field_2e(value); break;
-    case 2: set_field_2d(value); break;
-    case 3: set_field_2f(value); break;
+    case 0: set_main_component_state(value); break;
+    case 1: set_unfocused_uses_main_stone(value); break;
+    case 2: set_focused_uses_main_stone(value); break;
+    case 3: set_passive_uses_main_stone(value); break;
     }
 }
-std::uint8_t PlayerRecord::field_2c_value() { return field_2c; }
-std::uint8_t PlayerRecord::field_2d_value() { return field_2d; }
-std::uint8_t PlayerRecord::field_2e_value() { return field_2e; }
+std::uint8_t PlayerRecord::main_component_state_value() { return main_component_state; }
+std::uint8_t PlayerRecord::focused_uses_main_stone_value() { return focused_uses_main_stone; }
+std::uint8_t PlayerRecord::unfocused_uses_main_stone_value() { return unfocused_uses_main_stone; }
 
 std::uint8_t PlayerRecord::component_state(std::int32_t component) {
     switch (component) {
     default:
-    case 0: return field_2c_value();
-    case 1: return field_2e_value();
-    case 2: return field_2d_value();
-    case 3: return field_2f_value();
+    case 0: return main_component_state_value();
+    case 1: return unfocused_uses_main_stone_value();
+    case 2: return focused_uses_main_stone_value();
+    case 3: return passive_uses_main_stone_value();
     }
 }
 
 void WeaponStoneInf::enable() {
     TaskInf::enable();
-    configure_from_record(player_record(0)->field_08_value());
+    configure_from_record(player_record(0)->character_value());
     if (current_game_controller->restart()) {
         for (auto component : ProgressComponents::all)
             player_record(0)->set_component_state(component,

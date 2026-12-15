@@ -9,7 +9,7 @@ namespace th20 {
 // Embedded THTX header, followed immediately by the compressed image bytes.
 struct EmbeddedTextureHeader {
     std::uint32_t signature;
-    std::uint16_t field_04, format;
+    std::uint16_t reserved, format;
     std::int16_t width, height;
     std::uint32_t size;
 };
@@ -26,7 +26,7 @@ std::int32_t SprtCtrlInf::create_embedded_texture(
     const EmbeddedTextureHeader* header = embedded;
     RECT source{0, 0, header->width, header->height};
     RECT destination{0, 0, header->width, header->height};
-    if (reinterpret_cast<const NativeAnmGroupHeader*>(record->header)->reserved_22 &&
+    if (reinterpret_cast<const NativeAnmGroupHeader*>(record->header)->high_resolution &&
         2.0f > window_state.scale) {
         destination.right = static_cast<LONG>(destination.right * window_state.scale * 0.5f);
         destination.bottom = static_cast<LONG>(destination.bottom * window_state.scale * 0.5f);
@@ -40,7 +40,7 @@ std::int32_t SprtCtrlInf::create_embedded_texture(
         record->texture->GetSurfaceLevel(0, &surface);
         D3DXIMAGE_INFO info;
         D3DXLoadSurfaceFromFileInMemory(surface, nullptr, &destination, embedded + 1, header->size,
-            nullptr, reinterpret_cast<const NativeAnmGroupHeader*>(record->header)->reserved_22 &&
+            nullptr, reinterpret_cast<const NativeAnmGroupHeader*>(record->header)->high_resolution &&
             2.0f > window_state.scale ? 0x30004 : D3DX_FILTER_NONE,
             0, &info);
         record->bytes_per_pixel = texture_byte_sizes[format];
@@ -71,10 +71,10 @@ std::int32_t SprtCtrlInf::refresh_texture(
                                        D3DX_FILTER_NONE, 0, nullptr);
     } else {
         const auto* header = reinterpret_cast<const NativeAnmGroupHeader*>(bytes);
-        const auto* texture = reinterpret_cast<const EmbeddedTextureHeader*>(bytes + header->field_1c);
+        const auto* texture = reinterpret_cast<const EmbeddedTextureHeader*>(bytes + header->embedded_texture_offset);
         RECT source{0, 0, texture->width, texture->height};
         D3DXLoadSurfaceFromFileInMemory(surface, nullptr, nullptr,
-            bytes + header->field_1c + sizeof(EmbeddedTextureHeader), size,
+            bytes + header->embedded_texture_offset + sizeof(EmbeddedTextureHeader), size,
             nullptr, D3DX_FILTER_NONE, 0, nullptr);
     }
     {

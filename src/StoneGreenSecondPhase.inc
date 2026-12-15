@@ -1,26 +1,27 @@
+#include "FloatConstants.hpp"
 // Both native classes have the same phase algorithm with distinct member offsets.
 void GREEN_SECOND_OWNER::reset() {
     active = 0;
-    timer_14 = 0;
-    field_10 = 1;
-    timer_24 = 0;
+    phase_timer = 0;
+    unread_reset_flag = 1;
+    shot_idle_timer = 0;
     center = FVector();
     radius = 0.0f;
     radius_curve.stop();
     phase_animation = 0;
-    phase_timer = 0;
-    secondary_timer = 0;
+    unread_first_timer = 0;
+    unread_second_timer = 0;
 }
 
 void GREEN_SECOND_OWNER::start_phase() {
-    timer_14 = weapon_phase_duration();
+    phase_timer = weapon_phase_duration();
     active = 1;
     phase_animation.retire();
     EffectParameters parameters;
-    parameters.vector_00 = player(0)->position_ref();
+    parameters.position = player(0)->position_ref();
     phase_animation = particle_effect_info_for_session(0)->spawn_effect(9, parameters, nullptr);
-    radius = native_screen_top_16_56cd90;
-    phase_animation.set_scale(radius, native_one);
+    radius = constants::sixteen;
+    phase_animation.set_scale(radius, constants::one);
     center = player(0)->position_ref();
     { radius_curve.begin(20, 4, 16.0f, 96.0f); }
     {
@@ -30,28 +31,28 @@ void GREEN_SECOND_OWNER::start_phase() {
             owner->radius = owner->radius_curve.sample();
             owner->center.y -= green_phase_travel / static_cast<float>(weapon_phase_duration());
             animation->set_position(owner->center);
-            animation->set_scale(owner->radius, native_one);
+            animation->set_scale(owner->radius, constants::one);
             return 0;
         });
     }
 }
 
 int GREEN_SECOND_OWNER::OnStoneAttack() {
-    if (timer_14.at_most(0)) {
+    if (phase_timer.at_most(0)) {
         phase_animation.retire();
         return 1;
     } else {
         phase_animation.clear_flag_4b4_recursively();
         phase_animation.set_flag0_recursively();
-        player_record(0)->set_field_4c(
-            (player_record(0)->clamped_field_50() * static_cast<std::int32_t>(timer_14)) /
+        player_record(0)->set_weapon_gauge(
+            (player_record(0)->clamped_weapon_gauge_max() * static_cast<std::int32_t>(phase_timer)) /
             weapon_phase_duration());
         bullet_controller(0)->cancel_near_limited(center, radius, 0, 99999, 0);
         laser_controller(0)->cancel_near(center, radius, 0, 1);
         auto damage = hit_controller(0)->create_circle(center, radius, 0.0f, 2, 20);
         damage.resolve()->set_bit6(1);
     }
-    timer_14--;
+    phase_timer--;
     return 0;
 }
 

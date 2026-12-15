@@ -20,7 +20,7 @@ std::int32_t BombReimuAInf::draw() { return 1; }
 
 std::int32_t BombReimuAInf::finish() {
     orbs.retire_all();
-    cancel_animation_handle(handle_74);
+    cancel_animation_handle(bomb_animation);
     process_allocator->release_object<BombBaseInf>(this);
     return 0;
 }

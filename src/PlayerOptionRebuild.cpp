@@ -35,25 +35,25 @@ void PlayerInf::rebuild_option_animations(std::int32_t requested_count) {
         context->player_record()->clamped_option_cap()) {
         option = &options.at(0);
         for (i=0; static_cast<std::int32_t>(i)<count; ++i,++option) {
-            option->handle_e0.retire();
+            option->full_power_animation.retire();
             if (context->player()->animation_file_ref() != nullptr) {
                 SprtGroupInf* file = context->player()->animation_file_ref();
                 // The shot-data script tables at +0xA8 are not yet
                 // semantically classified in the maintained file schema.
                 // Original early resource branch uses the independent +0xA8
                 // script-table base before computing the index displacement.
-                const std::int32_t* script_table = reinterpret_cast<const std::int32_t*>(reinterpret_cast<const std::uint8_t*>(shot_data) + 0xA8);
+                const std::int32_t* script_table = shot_data->full_power_option_scripts;
                 const std::int32_t displacement = weapon_stone_info(0)->option_script_variant() * 4;
                 const std::int32_t script = *reinterpret_cast<const std::int32_t*>(reinterpret_cast<const std::uint8_t*>(script_table)+displacement);
-                option->handle_e0 = file->spawn_flag2(nullptr,script,-1,nullptr);
+                option->full_power_animation = file->spawn_flag2(nullptr,script,-1,nullptr);
             }
-            option->handle_e0.resolve()->vector_5bc_ref().y = -999.0f;
+            option->full_power_animation.resolve()->entity_position_ref().y = -999.0f;
         }
     } else {
         option = &options.at(0);
         for (i=0; i<10; ++i,++option) {
-            cancel_animation_handle(option->handle_e0);
-            clear_animation_handle_value(option->handle_e0);
+            cancel_animation_handle(option->full_power_animation);
+            clear_animation_handle_value(option->full_power_animation);
         }
     }
 
@@ -61,9 +61,9 @@ void PlayerInf::rebuild_option_animations(std::int32_t requested_count) {
         option = &options.at(0);
         i=0;
         for (; static_cast<std::int32_t>(i)<count; ++i,++option) {
-            option->state_100.focused = player(0)->focused_mode();
-            option->handle_dc.retire();
-            option->field_f8 = i;
+            option->focus_state.focused = player(0)->focused_mode();
+            option->body_animation.retire();
+            option->option_index = i;
 
             IntPoint& first_dest = option->offsets[0];
             first_dest.assign_scaled(*context->weapon_stone_info()->unfocused_offset(count,i));
@@ -87,29 +87,29 @@ void PlayerInf::rebuild_option_animations(std::int32_t requested_count) {
             SprtGroupInf* file = context->player()->animation_file_ref();
             // The original indexes by a 4-byte displacement after first
             // taking the shot-data script-table base, not by direct SIB form.
-            const std::int32_t* script_table = reinterpret_cast<const std::int32_t*>(reinterpret_cast<const std::uint8_t*>(shot_data) + 0x88);
+            const std::int32_t* script_table = shot_data->option_scripts;
             const std::int32_t displacement = weapon_stone_info(0)->option_script_variant() * 4;
             const std::int32_t script = *reinterpret_cast<const std::int32_t*>(reinterpret_cast<const std::uint8_t*>(script_table)+displacement);
-            option->handle_dc = file->spawn(nullptr,script,14,nullptr);
-            option->handle_dc.resolve()->vector_5bc_ref().y = -999.0f;
+            option->body_animation = file->spawn(nullptr,script,14,nullptr);
+            option->body_animation.resolve()->entity_position_ref().y = -999.0f;
             option->state=2;
-            option->field_108=0;
-            option->state_100.flags &= ~2u;
-            option->field_10c=0;
+            option->unread_cleared_on_rebuild=0;
+            option->focus_state.flags &= ~2u;
+            option->unread_cleared_on_spawn=0;
             weapon_stone_info(0)->initialize_option_pair(option,i);
         }
         for (; i<10; ++i,++option) {
             option->state=0;
-            option->field_108=0;
-            cancel_animation_handle(option->handle_dc);
+            option->unread_cleared_on_rebuild=0;
+            cancel_animation_handle(option->body_animation);
         }
-        field_680=count;
-        context->player()->set_option_field_fc(1);
+        option_count=count;
+        context->player()->set_option_snap_frames(1);
     }
     option = &secondary_options.at(0);
     for (i=0;i<12;++i,++option) {
         option->state=0;
-        option->field_108=0;
-        option->state_100.flags &= ~2u;
+        option->unread_cleared_on_rebuild=0;
+        option->focus_state.flags &= ~2u;
     }
 }

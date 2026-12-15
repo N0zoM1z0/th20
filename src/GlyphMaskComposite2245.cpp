@@ -215,8 +215,7 @@ bool AflDIB::composite_glyph_mask(
     auto* original=process_allocator->allocate_array<std::uint8_t>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\grpfont.cpp:615 u_char",length);
     std::memcpy(original,pixels,length);
-    switch (*reinterpret_cast<const std::int32_t*>(
-        reinterpret_cast<const std::uint8_t*>(this)+0x100)) {
+    switch (format) {
     case 0x15: {
         const float radius_squared=radius*radius;
         GlyphMaskOffsets offsets;

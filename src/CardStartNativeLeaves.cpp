@@ -11,18 +11,11 @@
 #include <array>
 #include <cstdint>
 namespace th20 {
-// This 4-byte view mirrors exactly the native CardInf+0x78 bit9 field. C++
-// bitfield assignment preserves the original 42-byte read-modify-write ABI.
-struct NativeCardBit9Field {
-    std::uint32_t lower_nine:9, bit9:1, upper:22;
-};
-static_assert(sizeof(NativeCardBit9Field)==4);
 void CardInf::clear_capture_effect_flag() {
     this->spell_flags.bits &= ~0x80u;
 }
-void CardInf::set_spell_flag9(std::uint32_t value) {
-    reinterpret_cast<NativeCardBit9Field*>(
-        reinterpret_cast<std::uint8_t*>(this)+0x78)->bit9=value;
+void CardInf::set_keep_stage_background(std::uint32_t value) {
+    spell_flags.fields.keep_stage_background=value;
 }
 void ProgressSpell::increment_attempt(std::int32_t kind) {
     if (attempts[kind] < 99999)

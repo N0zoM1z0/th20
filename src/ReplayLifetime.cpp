@@ -16,10 +16,10 @@ ReplayFlagWord::ReplayFlagWord() noexcept {
 using namespace th20;
 
 ReplayInf::ReplayInf()
-    : replay_mode(0), field_14(0), header(nullptr), summary(nullptr),
+    : replay_mode(0), fast_forwarding(0), header(nullptr), summary(nullptr),
       recorded_states{nullptr}, active_input(nullptr), chunk_count(0),
-      decoded_data(nullptr), field_24c(0), field_250(0), extra_node(nullptr),
-      recording_index(0), field_260{} {}
+      decoded_data(nullptr), recorded_fps(0), frame_count(0), extra_node(nullptr),
+      recording_index(0), source_filename{} {}
 
 ReplayInf::~ReplayInf() {
     process_allocator->release_object(header);

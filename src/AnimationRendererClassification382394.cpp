@@ -1,6 +1,6 @@
 #include "IntrusiveListAnimation.hpp"
 // Full two original Renderer classification/queueing Bosses 382B and 394B.
-// The direct nested link_500.initialize(node_access()) expression preserves
+// The direct nested staging_link.initialize(node_access()) expression preserves
 // the actual original native receiver/argument evaluation order; no fake NOP.
 #include "Animation.hpp"
 #include "SprtCtrlInf.hpp"
@@ -17,12 +17,12 @@ int RendererGroup::classify_primary(int identifier) {
         for(;iterator.differs(end);iterator.advance()) {
             IntrusiveLink<SprtInf>* link=iterator.get();
             if(link->node_access()->retirement_state==0) {
-                int index=link->node_access()->base.field_14;
+                int index=link->node_access()->base.layer;
                 if(index>=46 && index<=53) index -= 17;
                 else if(index==45) index=26;
                 if(index==identifier) {
-                    link->node_access()->link_500.initialize(link->node_access());
-                    staging.append(&link->node_access()->link_500);
+                    link->node_access()->staging_link.initialize(link->node_access());
+                    staging.append(&link->node_access()->staging_link);
                     ++found;
                 }
             }
@@ -40,13 +40,13 @@ int RendererGroup::classify_secondary(int identifier) {
         for(;iterator.differs(end);iterator.advance()) {
             IntrusiveLink<SprtInf>* link=iterator.get();
             if(link->node_access()->retirement_state==0) {
-                int index=link->node_access()->base.field_14;
+                int index=link->node_access()->base.layer;
                 if(index>=29 && index<=36) index += 17;
                 else if(index==26) index=45;
                 else index=47;
                 if(index==identifier) {
-                    link->node_access()->link_500.initialize(link->node_access());
-                    staging.append(&link->node_access()->link_500);
+                    link->node_access()->staging_link.initialize(link->node_access());
+                    staging.append(&link->node_access()->staging_link);
                     ++found;
                 }
             }

@@ -14,7 +14,7 @@ void EnemyState::change_animation() {
     switch (instruction->opcode) {
     case 319: animation->set_rotation(float_argument(1)); break;
     case 329: animation->set_scale(float_argument(1), float_argument(2)); break;
-    case 335: animation->set_scale_58(float_argument(1), float_argument(2)); break;
+    case 335: animation->set_secondary_scale(float_argument(1), float_argument(2)); break;
     case 330:
         animation->interpolate_scale(integer_argument(1), integer_argument(2),
                                      float_argument(3), float_argument(4)); break;
@@ -30,15 +30,15 @@ void EnemyState::change_animation() {
     }
     case 327: animation->set_alpha(integer_argument(1)); break;
     case 328: animation->interpolate_alpha(integer_argument(1), integer_argument(2), integer_argument(3)); break;
-    case 331: animation->set_alpha_494(integer_argument(1)); break;
-    case 332: animation->interpolate_alpha_494(integer_argument(1), integer_argument(2), integer_argument(3)); break;
+    case 331: animation->set_secondary_alpha(integer_argument(1)); break;
+    case 332: animation->interpolate_secondary_alpha_to(integer_argument(1), integer_argument(2), integer_argument(3)); break;
     case 333:
         animation->interpolate_position(integer_argument(1), integer_argument(2),
-                                        animation->vector_5bc_ref(),
+                                        animation->entity_position_ref(),
                                         {float_argument(3), float_argument(4), 0.0f});
         break;
     case 336: animation->set_layer(integer_argument(1)); break;
-    case 337: animation->set_flag_byte_01(integer_argument(1)); break;
+    case 337: animation->set_blend_mode(integer_argument(1)); break;
     }
 }
 }

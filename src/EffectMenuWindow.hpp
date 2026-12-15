@@ -19,7 +19,7 @@ public:
     PackedColor color;
     // Pointer-typed (the /sdl allocation runs __autoclassinit2); no reviewed
     // method reads it.
-    void* field_24 = nullptr;
+    void* unread_pointer = nullptr;
     Timer frame_timer;
     // Counts down after the close event; the effect retires when it expires.
     Timer close_timer;
@@ -35,7 +35,7 @@ public:
 static_assert(offsetof(EffectMenuWindowInf, position) == 0x08);
 static_assert(offsetof(EffectMenuWindowInf, size) == 0x14);
 static_assert(offsetof(EffectMenuWindowInf, color) == 0x20);
-static_assert(offsetof(EffectMenuWindowInf, field_24) == 0x24);
+static_assert(offsetof(EffectMenuWindowInf, unread_pointer) == 0x24);
 static_assert(offsetof(EffectMenuWindowInf, frame_timer) == 0x28);
 static_assert(offsetof(EffectMenuWindowInf, close_timer) == 0x38);
 static_assert(sizeof(EffectMenuWindowInf) == 0x48);

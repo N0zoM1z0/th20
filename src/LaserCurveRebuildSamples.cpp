@@ -4,45 +4,45 @@
 
 namespace th20 {
 
-extern const FVector native_curve_zero_velocity_571068;
+extern const FVector curve_laser_zero_velocity;
 
-std::int32_t LaserCurveInf::slot_18() {
+std::int32_t LaserCurveInf::advance() {
     if (((flags >> 5) & 1u) != 0)
         return 0;
     flags |= 0x20;
     flags &= ~0x40u;
     std::int32_t transitions;
 retry_commands:
-    slot_08();
+    run_commands();
     if (active_commands != 0) {
         transitions = 0;
         if ((active_command_words.low & 1u) != 0)
-            transitions += slot_50();
+            transitions += advance_command0();
         if (((active_command_words.low >> 2) & 1u) != 0)
             transitions += advance_command1();
         if (((active_command_words.low >> 3) & 1u) != 0)
             transitions += advance_command2();
         if (((active_command_words.low >> 4) & 1u) != 0) {
-            switch (commands.at(3).word_3c) {
+            switch (commands.at(3).mode_or_edges) {
             case 0:
                 transitions += advance_command3();
                 break;
             case 4:
-                transitions += slot_64();
+                transitions += advance_command3_fixed_angle();
                 break;
             case 1:
-                transitions += slot_68();
+                transitions += advance_command3_aimed();
                 break;
             }
         }
         if (((active_command_words.low >> 6) & 1u) != 0)
-            transitions += slot_6c();
+            transitions += reflect_at_bounds();
         if (((active_command_words.low >> 12) & 1u) != 0)
-            transitions += slot_70();
+            transitions += wrap_screen();
         if (((active_command_words.low >> 31) & 1u) != 0)
-            transitions += slot_78();
+            transitions += advance_command7();
         if (((active_command_words.low >> 8) & 1u) != 0)
-            transitions += slot_7c();
+            transitions += advance_command11();
         if (((active_command_words.low >> 30) & 1u) != 0) {
             if (commands.at(5).timer.at_most(0)) {
                 active_command_words.low &= ~0x40000000u;
@@ -51,26 +51,26 @@ retry_commands:
                 commands.at(5).timer--;
             }
         }
-        if (field_6cc != 0)
-            --field_6cc;
+        if (cancel_protection_frames != 0)
+            --cancel_protection_frames;
         if (transitions != 0)
             goto retry_commands;
     }
 
     LaserCurveVtxInf* points = point_data;
-    if (field_1324 == 0) {
+    if (trail_mode == 0) {
         if (((flags >> 4) & 1u) == 0) {
             std::int32_t step = 0;
             for (std::int32_t index = 0; index < static_cast<std::int32_t>(parameters.count); ++index) {
-                if (timer_48.fraction() - static_cast<float>(index) >= 0.0f) {
+                if (path_time.fraction() - static_cast<float>(index) >= 0.0f) {
                     path_state.evaluate_at(points[index].position, points[index].speed,
                         points[index].direction, points[index - 1].position,
                         points[index - 1].speed, points[index - 1].direction,
-                        timer_48.fraction() - static_cast<float>(index), step);
+                        path_time.fraction() - static_cast<float>(index), step);
                     step = 1;
                 } else {
                     points[index].position = parameters.position;
-                    points[index].velocity = native_curve_zero_velocity_571068;
+                    points[index].velocity = curve_laser_zero_velocity;
                     points[index].direction = parameters.angle;
                     points[index].speed = parameters.speed;
                 }
@@ -79,25 +79,25 @@ retry_commands:
     } else {
         for (std::int32_t index = static_cast<std::int32_t>(parameters.count) - 1; index > 0; --index)
             point_data[index] = point_data[index - 1];
-        point_data[0].speed = field_7c;
+        point_data[0].speed = speed;
         point_data[0].velocity = velocity;
         point_data[0].position += velocity;
         point_data[0].direction = angle;
     }
 
     points = point_data;
-    if (timer_6ac.at_most(0) && ((active_command_words.low >> 8) & 1u) == 0) {
+    if (offscreen_grace_timer.at_most(0) && ((active_command_words.low >> 8) & 1u) == 0) {
         for (std::int32_t index = 0; index < static_cast<std::int32_t>(parameters.count); ++index) {
             FVector offset;
-            polar(offset, angle, field_74);
+            polar(offset, angle, length);
             offset += position;
-            if (bullet_position_outside_screen(points->position, speed, speed) == 0)
+            if (bullet_position_outside_screen(points->position, width, width) == 0)
                 goto visible;
             ++points;
         }
         return 1;
     } else {
-        timer_6ac--;
+        offscreen_grace_timer--;
     }
 visible:
     return 0;

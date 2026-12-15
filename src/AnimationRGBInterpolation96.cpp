@@ -8,7 +8,7 @@ void SprtInf::interpolate_primary_rgb(
     const IntegerTriple from(start);
     const IntegerTriple to(end);
     IntegerTripleInterpolation* const interpolation=
-        &this->base.interpolation_e0;
+        &this->base.color_interpolation;
     interpolation->begin(frames,curve,from,to);
 }
 }

@@ -15,7 +15,7 @@ ShotInf* PlayerShotController::acquire() {
         auto& list = active;
         list.prepend(link);
         auto identifier = field_12460;
-        link->node_value()->state_14 = identifier;
+        link->node_value()->identifier = identifier;
         advance_identifier();
         return link->node_value();
     }
@@ -26,7 +26,7 @@ ShotInf* PlayerShotController::acquire() {
         link.initialize(shot);
         auto& list = active;
         list.prepend(&shot->link);
-        shot->state_14 = field_12460 | 0x01000000u;
+        shot->identifier = field_12460 | 0x01000000u;
         shot->select_player(0);
         advance_identifier();
         return shot;

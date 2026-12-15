@@ -2,24 +2,24 @@
 #include <algorithm>
 
 namespace th20 {
-std::int32_t PlayerRecord::clamped_field_4c() {
-    field_4c=std::clamp(field_4c,0,500);
-    return field_4c;
+std::int32_t PlayerRecord::clamped_weapon_gauge() {
+    weapon_gauge=std::clamp(weapon_gauge,0,500);
+    return weapon_gauge;
 }
-std::int32_t PlayerRecord::clamped_field_50() {
-    field_50=std::clamp(field_50,100,500);
-    return field_50;
+std::int32_t PlayerRecord::clamped_weapon_gauge_max() {
+    weapon_gauge_max=std::clamp(weapon_gauge_max,100,500);
+    return weapon_gauge_max;
 }
-std::int32_t PlayerRecord::clamped_field_54() {
-    field_54 = std::clamp(field_54, 1, 100);
-    return field_54;
+std::int32_t PlayerRecord::clamped_weapon_phase_length() {
+    weapon_phase_length = std::clamp(weapon_phase_length, 1, 100);
+    return weapon_phase_length;
 }
 std::int32_t PlayerRecord::stone_gauge_limit() {
     return 5000;
 }
-void PlayerRecord::add_field_4c_clamped(std::int32_t amount) {
-    field_4c+=amount;
-    field_4c=std::clamp(field_4c,0,500);
+void PlayerRecord::add_weapon_gauge(std::int32_t amount) {
+    weapon_gauge+=amount;
+    weapon_gauge=std::clamp(weapon_gauge,0,500);
 }
-std::uint8_t PlayerRecord::field_a4_value() { return field_a4; }
+std::uint8_t PlayerRecord::item_gauge_bonus_enabled_value() { return item_gauge_bonus_enabled; }
 }

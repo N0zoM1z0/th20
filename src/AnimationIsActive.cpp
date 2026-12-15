@@ -3,7 +3,7 @@
 namespace th20 {
 
 bool SprtInf::is_active() const {
-    return base.field_28 >= 0;
+    return base.instruction_offset >= 0;
 }
 
 } // namespace th20

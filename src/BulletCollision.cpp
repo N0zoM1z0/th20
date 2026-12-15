@@ -15,7 +15,7 @@
 #include "SoundInf.hpp"
 
 namespace th20 {
-extern const FVector native_zero_position;
+extern const FVector bullet_zero_vector;
 extern GameRandom script_random, process_bullet_visual_random;
 PlayerRecord* player_record(std::int32_t index);
 void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
@@ -26,10 +26,10 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
     std::int32_t result = 0;
     std::int32_t converted_graze = 0;
     animation->set_collision_color_mode(0);
-    animation->set_base_position(native_zero_position);
+    animation->set_base_position(bullet_zero_vector);
     if (((flags.bits >> 1) & 1u) != 0) {
       if (size.x > 0.0f) {
-    timer_4d8 = 1.0f;
+    time_scale = 1.0f;
     if (((flags.bits >> 6) & 1u) == 0) {
         if (((flags.bits >> 4) & 1u) == 0) {
             Player* target = context->player();
@@ -50,10 +50,10 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
     }
     if (converted_graze != 0 && result == 0) result = 2;
     if (result == 0) {
-        timer_4c0++;
-        if (timer_4c0.at_least(60) && field_4d4 == 0) {
-            field_4d4 = 3;
-            timer_4a0 = 0;
+        graze_absence_timer++;
+        if (graze_absence_timer.at_least(60) && graze_charges == 0) {
+            graze_charges = 3;
+            graze_timer = 0;
         }
     }
     if (result == 1 && collision_cooldown == 0) {
@@ -71,28 +71,28 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
                 interrupt_animation_mode3(effect_animation);
             }
             FVector animation_offset = (velocity * static_cast<float>(default_timer_clock)) * 10.0f;
-            effect_animation->interpolate_position(30,6,native_zero_position,animation_offset);
+            effect_animation->interpolate_position(30,6,bullet_zero_vector,animation_offset);
             if (((flags.bits >> 11) & 3u) == 2) {
                 EffectParameters effect;
-                effect.vector_00 = position;
+                effect.position = position;
                 effect.color.value = color.value;
                 context->effect_info()->spawn_effect(4,effect,0);
             }
         }
     } else {
         if (result == 2) {
-        if (field_4d4 != 0) {
-            if (timer_4a0.every(static_cast<std::int32_t>(field_4d0))) {
+        if (graze_charges != 0) {
+            if (graze_timer.every(static_cast<std::int32_t>(graze_interval))) {
                 Player* target = context->player();
                 std::uint32_t graze_color = color.get();
                 target->record_bullet_graze(position,graze_color);
-                timer_4a0 = 0;
-                --field_4d4;
+                graze_timer = 0;
+                --graze_charges;
                 if (player_record(0)->graze_enabled()) {
                     player_record(0)->add_bullet_graze(1);
                     if (player_record(0)->bullet_graze_count() > 22 && collision_cooldown == 0) {
                         weapon_stone_info(0)->passive_weapon()->set_passive(1);
-                        if (player_record(0)->field_2f_value() != 0) {
+                        if (player_record(0)->passive_uses_main_stone_value() != 0) {
                             PlayerRecord* r=player_record(0);
                             std::uint32_t choice=script_random.next() % 10 + 7;
                             r->set_bullet_graze(choice);
@@ -106,12 +106,12 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
                 }
             }
         }
-        timer_4a0++;
-        timer_4b0++;
-        timer_4c0 = 0;
+        graze_timer++;
+        graze_contact_timer++;
+        graze_absence_timer = 0;
         if (((command_flags.words.high >> 1) & 1u) == 0) {
-            if (timer_4b0.at_most(1)) cancel_animation_handle_mode2(animation_handle);
-            std::int32_t alpha = 208 - (timer_4b0 * 2);
+            if (graze_contact_timer.at_most(1)) cancel_animation_handle_mode2(animation_handle);
+            std::int32_t alpha = 208 - (graze_contact_timer * 2);
             if (alpha > 255) alpha = 255;
             if (alpha < 96) alpha = 96;
             animation->set_collision_color_mode(1);
@@ -122,8 +122,8 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
             animation->set_base_position(random_offset);
         }
         } else {
-            if (timer_4b0 != 0) cancel_animation_handle_mode3(animation_handle);
-            timer_4b0 = 0;
+            if (graze_contact_timer != 0) cancel_animation_handle_mode3(animation_handle);
+            graze_contact_timer = 0;
         }
     }
       }

@@ -12,10 +12,10 @@ EnemyHandle EnemyCtrlInf::nearest_target(const FVector& position,float radius) {
         for (;iterator.differs(finish);iterator.advance()) {
             auto* entry=iterator.get();
             auto* enemy=entry->node_value();
-            if (!(enemy->state.flags.word_00&1u) &&
-                !((enemy->state.flags.word_00>>5)&1u) &&
-                !((enemy->state.flags.word_04>>11)&1u) &&
-                !((enemy->state.flags.word_04>>10)&1u)) {
+            if (!(enemy->state.flags.script_word&1u) &&
+                !((enemy->state.flags.script_word>>5)&1u) &&
+                !((enemy->state.flags.state_word>>11)&1u) &&
+                !((enemy->state.flags.state_word>>10)&1u)) {
                 float distance=geometry::squared_distance_xy(position,enemy->position_ref());
                 if (distance<radius) {
                     radius=distance;

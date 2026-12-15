@@ -5,19 +5,19 @@
 
 namespace th20 {
 
-std::int32_t SprtCtrlInf::update_44dfb0() {
+std::int32_t SprtCtrlInf::service_file_loads() {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(17));
-    native_frame_device_5c4a00->reset_time_slot(1);
+    current_fps->reset_time_slot(1);
     for (auto& file : files) {
         if (file) {
-            if (file->field_60) {
+            if (file->release_pending) {
                 this->release_file_slot(file->id);
-                file->field_60 = 0;
+                file->release_pending = 0;
             } else if (file->stage) {
                 if (!postload_file(file))
                     return -1;
-                native_frame_device_5c4a00->sample_time_slot(1);
-                if (native_frame_device_5c4a00->elapsed_time_slot(1) > 1.0 / 65.0)
+                current_fps->sample_time_slot(1);
+                if (current_fps->elapsed_time_slot(1) > 1.0 / 65.0)
                     return 0;
             }
         }

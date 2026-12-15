@@ -5,7 +5,7 @@
 #include "NativeGlyphFontResources.hpp"
 namespace th20 {
 void release_glyph_fonts() {
-    for (auto& handle : native_glyph_fonts_5b66f0) {
+    for (auto& handle : glyph_fonts) {
         DeleteObject(handle);
     }
 }

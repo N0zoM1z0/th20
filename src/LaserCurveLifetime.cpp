@@ -4,10 +4,10 @@
 namespace th20 {
 
 LaserCurveInf::~LaserCurveInf() {
-    slot_24();
+    release_resources();
 }
 
-std::int32_t LaserCurveInf::slot_24() {
+std::int32_t LaserCurveInf::release_resources() {
     CurveEquationInf* node = path_state.next;
     while (node != nullptr) {
         CurveEquationInf* next = node->next;
@@ -17,7 +17,7 @@ std::int32_t LaserCurveInf::slot_24() {
         node = next;
     }
     path_state.next = nullptr;
-    TH20_RELEASE_BYTES_AND_RESET(field_132c);
+    TH20_RELEASE_BYTES_AND_RESET(vertices);
     TH20_RELEASE_BYTES_AND_RESET(point_data);
     return 0;
 }

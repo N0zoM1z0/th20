@@ -8,7 +8,7 @@
 #include <charconv>
 
 namespace th20 {
-FPSInf* native_frame_device_5c4a00;
+FPSInf* current_fps;
 bool PlayerTable::display_fps() const { return false; }
 
 void AsciiInf::render_number(const FVector& position, float value, std::string_view suffix, int precision) {
@@ -41,17 +41,17 @@ failed:
 using namespace th20;
 
 FPSInf::FPSInf() noexcept
-    : field_10(0), last_timestamp(0), slow_frame_count(0), sample_count(0),
-      presented_frame_total(0), expected_frame_total(0), estimated_fps_value(0), time_40(0), time_48(0) {
+    : unread_task_word(0), last_timestamp(0), slow_frame_count(0), sample_count(0),
+      presented_frame_total(0), expected_frame_total(0), estimated_fps_value(0), unread_time(0), second_unread_time(0) {
     ecl_diagnostic_hint("initialize FPSInf\n");
-    native_frame_device_5c4a00 = this;
+    current_fps = this;
     reset_time_slot(0);
 }
 
 FPSInf::~FPSInf() {
     ecl_diagnostic_hint("shutdown FPSInf\n");
     process_chain->remove(draw_node);
-    native_frame_device_5c4a00 = nullptr;
+    current_fps = nullptr;
 }
 
 void FPSInf::enable() {
@@ -65,7 +65,7 @@ std::int32_t FPSInf::initialize() {
 }
 
 std::int32_t FPSInf::draw() {
-    if ((process_graphics.field_b0c_value() != 15 && process_graphics.field_b0c_value() != 4) ||
+    if ((process_graphics.next_scene_value() != 15 && process_graphics.next_scene_value() != 4) ||
         player_table().display_fps()) {
         const float fps = estimated_fps_value;
         if (current_ascii) {

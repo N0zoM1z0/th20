@@ -2,6 +2,7 @@
 // Natural C++20 source using real CardInf/Timer, Player/EnemyInf and SprtInf
 // owners. All 28 original physical E8 target roles and 8 PE HIGHLOW
 // destinations match; complete original code is whole strict exact.
+#include "FloatConstants.hpp"
 #include "Card.hpp"
 #include "StageResource.hpp"
 #include "Bomb.hpp"
@@ -15,15 +16,12 @@ namespace th20 {
 // Original external boundary floats: true native rdata addresses and
 // original compiler role. The separately observed 0.05f uses a literal,
 // just like its original pooled __real@3d4ccccd operand; no fake global.
-extern const float native_card_y_edge_96_56fe7c;
-extern const float native_card_y_edge_128_56cd98;
-extern const float native_screen_height_448_56d7c0;
 
-std::int32_t CardInf::update_486f60() {
+std::int32_t CardInf::update() {
     if ((this->spell_flags.bits&1u)!=0) {
     ++this->frames;
     if (this->age.at_least(60) && ((this->spell_flags.bits >> 9)&1u)==0)
-        process_stage_resource->clear_ui_flag0();
+        process_stage_resource->deactivate();
     if (this->age.at_least(300) && ((this->spell_flags.bits>>3)&1u)==0) {
         this->bonus-= (this->initial_bonus-this->initial_bonus/3)/(this->duration-300);
         this->bonus-=this->bonus%10;
@@ -31,20 +29,20 @@ std::int32_t CardInf::update_486f60() {
     this->age++;
     if (this->age.at_least(120)) {
         if (((this->spell_flags.bits>>2)&1u)==0) {
-            if ((this->flag8_value()==0 &&
-                 native_card_y_edge_96_56fe7c>this->context->player()->position_ref().y) ||
-                (this->flag8_value()!=0 &&
+            if ((this->info_at_bottom()==0 &&
+                 constants::ninety_six>this->context->player()->position_ref().y) ||
+                (this->info_at_bottom()!=0 &&
                  this->context->player()->position_ref().y>
-                    native_screen_height_448_56d7c0-native_card_y_edge_96_56fe7c)) {
+                    constants::four_hundred_forty_eight-constants::ninety_six)) {
                 for (std::int32_t i=0;i<3;++i) this->info_handles[i].interrupt(3);
                 this->spell_flags.bits|=4u;
             }
         } else {
             if (((this->spell_flags.bits>>8)&1u)==0 &&
-                    this->context->player()->position_ref().y>native_card_y_edge_128_56cd98 ||
+                    this->context->player()->position_ref().y>constants::one_hundred_twenty_eight ||
                 ((this->spell_flags.bits>>8)&1u)!=0 &&
                     this->context->player()->position_ref().y<
-                    native_screen_height_448_56d7c0-native_card_y_edge_128_56cd98) {
+                    constants::four_hundred_forty_eight-constants::one_hundred_twenty_eight) {
                 for (std::int32_t i=0;i<3;++i) this->info_handles[i].interrupt(2);
                 this->spell_flags.bits&=~4u;
             }

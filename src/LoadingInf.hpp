@@ -14,7 +14,7 @@ class SprtGroupInf;
 class LoadingInf : public TaskInf {
 public:
     Worker worker;
-    std::uint32_t field_20 = 0;
+    std::uint32_t unread_word = 0;
     SprtInf resident;
     SprtID signal;
     SprtGroupInf* signal_file = nullptr;

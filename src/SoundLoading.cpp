@@ -71,7 +71,7 @@ std::int32_t SoundInf::preload(std::int32_t index, const char* name) {
 
 std::int32_t SoundInf::load_track(std::int32_t index) {
     if (!device_owner) return -1;
-    if (!process_graphics.configuration.value_75) return -1;
+    if (!process_graphics.configuration.music_mode) return -1;
     if (!direct_sound) return -1;
     if (!process_graphics.uses_preloaded_music()) return reopen_track(track_names[index]);
     if (preloaded.size() <= static_cast<std::size_t>(index)) preloaded.resize(index + 1);

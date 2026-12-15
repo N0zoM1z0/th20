@@ -60,9 +60,9 @@ std::int32_t KeyConfigTaskInf::draw_bindings() {
     }
     current_ascii->set_font(0);
     current_ascii->set_color(0xffffffff);
-    current_ascii->set_field_1a1e4(3);
+    current_ascii->set_japanese_font(3);
     current_ascii->set_color(0xffc0c080);
-    current_ascii->set_field_1a1c8(0xffffffff);
+    current_ascii->set_text_color(0xffffffff);
     current_ascii->set_shadow_color(0xff000000);
     current_ascii->set_alignment(0,0);
     if (process_input_inf->selected_device(selected_view)->is_directinput() ||
@@ -115,9 +115,9 @@ std::int32_t KeyConfigTaskInf::draw_devices() {
     current_ascii->set_font(0);
     current_ascii->set_color(0xffffffff);
     current_ascii->set_alignment(1,1);
-    current_ascii->set_field_1a1e4(3);
+    current_ascii->set_japanese_font(3);
     current_ascii->set_color(0xffc0c080);
-    current_ascii->set_field_1a1c8(0xffffffff);
+    current_ascii->set_text_color(0xffffffff);
     current_ascii->set_shadow_color(0xff000000);
     current_ascii->set_alignment(0,0);
     switch (cursor.current_value()) {

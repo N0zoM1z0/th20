@@ -7,7 +7,7 @@ namespace th20 {
 
 // World-space diffuse vertices preserve their color lane while the corner
 // resource initializes the position and UV fields.
-SpriteWorldTexturedVertex native_resource_quad_vertices[4] = {
+SpriteWorldTexturedVertex world_quad_template[4] = {
     {FVector::zero(), 0xffffffffu, 0.0f, 0.0f},
     {FVector::zero(), 0xffffffffu, 0.0f, 0.0f},
     {FVector::zero(), 0xffffffffu, 0.0f, 0.0f},
@@ -36,18 +36,18 @@ void SprtCtrlInf::load_resources() {
     corners[3].v = 1.0f;
     corners[2].v = 1.0f;
 
-    native_resource_quad_vertices[0].position = corners[0].position;
-    native_resource_quad_vertices[1].position = corners[1].position;
-    native_resource_quad_vertices[2].position = corners[2].position;
-    native_resource_quad_vertices[3].position = corners[3].position;
-    native_resource_quad_vertices[0].u = corners[0].u;
-    native_resource_quad_vertices[0].v = corners[0].v;
-    native_resource_quad_vertices[1].u = corners[1].u;
-    native_resource_quad_vertices[1].v = corners[1].v;
-    native_resource_quad_vertices[2].u = corners[2].u;
-    native_resource_quad_vertices[2].v = corners[2].v;
-    native_resource_quad_vertices[3].u = corners[3].u;
-    native_resource_quad_vertices[3].v = corners[3].v;
+    world_quad_template[0].position = corners[0].position;
+    world_quad_template[1].position = corners[1].position;
+    world_quad_template[2].position = corners[2].position;
+    world_quad_template[3].position = corners[3].position;
+    world_quad_template[0].u = corners[0].u;
+    world_quad_template[0].v = corners[0].v;
+    world_quad_template[1].u = corners[1].u;
+    world_quad_template[1].v = corners[1].v;
+    world_quad_template[2].u = corners[2].u;
+    world_quad_template[2].v = corners[2].v;
+    world_quad_template[3].u = corners[3].u;
+    world_quad_template[3].v = corners[3].v;
 
     SpriteCorner* locked = nullptr;
     process_graphics.get_device()->CreateVertexBuffer(

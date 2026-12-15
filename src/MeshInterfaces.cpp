@@ -11,7 +11,7 @@ std::int32_t WindowState::mesh_view_y(std::int32_t index) const { return mesh_of
 std::int32_t WindowState::mesh_width() const { return scaled_width; }
 std::int32_t WindowState::mesh_height() const { return scaled_height; }
 sprtVERTEXC* SprtInf::mesh_vertices() { return static_cast<sprtVERTEXC*>(geometry); }
-FVector& EnemyState::position_ref() { return motion_110.position_ref(); }
+FVector& EnemyState::position_ref() { return combined_motion.position_ref(); }
 Angle& Angle::operator-=(float input) { value=normalize_angle(value-input);return *this; }
 float squared_norm_xy(const FVector& value) { return value.x*value.x+value.y*value.y; }
 } // namespace th20

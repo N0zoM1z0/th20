@@ -14,12 +14,12 @@ void __fastcall set_enemy_state_flag_04_bit_9(EnemyInf* enemy);
 using namespace th20;
 
 void EnemyCtrlInf::forget(EnemyInf* enemy) {
-    if (field_120 == reinterpret_cast<std::uintptr_t>(&enemy->controller_link)) {
-        field_120 = reinterpret_cast<std::uintptr_t>(enemy->controller_link.next_value());
+    if (iteration_cursor == reinterpret_cast<std::uintptr_t>(&enemy->controller_link)) {
+        iteration_cursor = reinterpret_cast<std::uintptr_t>(enemy->controller_link.next_value());
     }
     enemy->controller_link.detach();
-    if (((enemy->state.flags.word_04 >> 18) & 1) == 0) {
-        --field_124;
+    if (((enemy->state.flags.state_word >> 18) & 1) == 0) {
+        --enemy_count;
     }
 }
 
@@ -36,9 +36,9 @@ EnemyInf::~EnemyInf() {
     }
     parent_link.detach();
     context->enemy_controller()->forget(this);
-    if (((state.flags.word_04 >> 18) & 1) == 0) {
-        if ((state.flags.word_04 >> 7) & 1) {
-            context->enemy_controller()->set_selected(state.field_270, nullptr);
+    if (((state.flags.state_word >> 18) & 1) == 0) {
+        if ((state.flags.state_word >> 7) & 1) {
+            context->enemy_controller()->set_selected(state.boss_index, nullptr);
         }
         for (auto& animation : state.animations) {
             animation.handle.retire();

@@ -3,11 +3,11 @@
 #include "ShotData.hpp"
 namespace th20 {
 ShotInf* PlayerShotController::group_shot(std::int32_t group) {
-    auto& entries = counters_124e0;
+    auto& entries = group_shots;
     return entries[group];
 }
 std::uint32_t PlayerShotController::group_count(std::int32_t group, std::uint32_t) {
-    auto& entries = counters_12468;
+    auto& entries = group_shot_counts;
     return entries[group];
 }
 std::int32_t PlayerShotController::emit_record(std::int32_t packed_record, std::int32_t frame,

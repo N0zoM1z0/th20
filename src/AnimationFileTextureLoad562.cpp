@@ -19,36 +19,36 @@ extern const std::uint32_t texture_byte_sizes[9];
 // is not reconstructed by this texture code.
 
 std::int32_t SprtCtrlInf::create_uploaded_texture(
-    SprtGroupTexInf* record, std::int32_t native_format,
-    std::int32_t /*original_parameter_10*/,
+    SprtGroupTexInf* record, std::int32_t format_index,
+    std::int32_t /*unused_argument*/,
     std::int32_t width, std::int32_t height,
     std::int32_t left,std::int32_t top,
     std::int32_t clipped_width,std::int32_t clipped_height) {
-    native_format=static_cast<std::int32_t>(
-        select_texture_format(static_cast<std::uint32_t>(native_format)));
+    format_index=static_cast<std::int32_t>(
+        select_texture_format(static_cast<std::uint32_t>(format_index)));
     record->flags.bits&=~3u;
     const std::int32_t clip_w=width>clipped_width?clipped_width:width;
     const std::int32_t clip_h=height>clipped_height?clipped_height:height;
     RECT source_rect{left,top,left+clip_w,top+clip_h};
-    if (reinterpret_cast<const NativeAnmGroupHeader*>(record->header)->reserved_22!=0 && 2.0f>window_state.scale) {
+    if (reinterpret_cast<const NativeAnmGroupHeader*>(record->header)->high_resolution!=0 && 2.0f>window_state.scale) {
         width=static_cast<std::int32_t>(static_cast<float>(width)*window_state.scale*0.5f);
         height=static_cast<std::int32_t>(static_cast<float>(height)*window_state.scale*0.5f);
     }
     RECT dest_rect{0,0,width,height};
-    const D3DFORMAT fmt=texture_api_formats[native_format];
+    const D3DFORMAT fmt=texture_api_formats[format_index];
     auto* device=process_graphics.get_device();
     D3DXCreateTexture(device,width,height,1,0,fmt,D3DPOOL_MANAGED,&record->texture);
     IDirect3DSurface9* surface=nullptr;
     record->texture->GetSurfaceLevel(0,&surface);
 
     if (D3DXLoadSurfaceFromFileInMemory(surface,nullptr,&dest_rect,
-        record->external_bytes,record->external_size,&source_rect,(reinterpret_cast<const NativeAnmGroupHeader*>(record->header)->reserved_22!=0 && 2.0f>window_state.scale) ? 0x30004 : D3DX_FILTER_NONE,0,nullptr)!=D3D_OK) {
+        record->external_bytes,record->external_size,&source_rect,(reinterpret_cast<const NativeAnmGroupHeader*>(record->header)->high_resolution!=0 && 2.0f>window_state.scale) ? 0x30004 : D3DX_FILTER_NONE,0,nullptr)!=D3D_OK) {
         if (surface!=nullptr) {surface->Release();surface=nullptr;}
         return -1;
     }
     if (surface!=nullptr) {surface->Release();surface=nullptr;}
     finalize_uploaded_texture(record->texture);
-    record->bytes_per_pixel=texture_byte_sizes[native_format];
-    return width*height*texture_byte_sizes[native_format];
+    record->bytes_per_pixel=texture_byte_sizes[format_index];
+    return width*height*texture_byte_sizes[format_index];
 }
 }

@@ -28,13 +28,13 @@ struct Item {
 };
 class ItemInf : public TaskInf {
 public:
-    std::uint32_t field_10;
+    std::uint32_t unread_task_word;
     funcChainInf* second_draw_node;
     std::array<Item,1536> pool;
     IntrusiveList<Item> active,ordinary_free,special_free;
     float speed_scale;
     std::int32_t processed,spawn_counter,point_counter,special_count,generation,bonus_counter;
-    std::int32_t field_49c87c,field_49c880,attract;
+    std::int32_t unread_initial_hundred,unread_initial_zero,attract;
     FVector attraction_center;
     std::int32_t view_index;
     Context* context;

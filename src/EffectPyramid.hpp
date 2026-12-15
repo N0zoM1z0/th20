@@ -19,7 +19,7 @@ public:
     explicit EffectPyramidInf(th20::SprtInf* owner);
     std::int32_t update() override;
     std::int32_t draw() override;
-    std::int32_t slot_0c() override;
+    std::int32_t on_release() override;
     std::int32_t initialize(const th20::EffectParameters& parameters, std::int32_t token);
     std::int32_t interrupt(std::int32_t event) override;
 
@@ -27,7 +27,7 @@ public:
     std::array<th20::PackedColor, 12> colors, draw_colors;
     std::array<th20::SprtID, 4> markers;
     th20::SprtID center_marker, driver;
-    float field_140, radius;
+    float unread_float, radius;
     th20::PackedColor base_color;
     th20::Timer age, fade_timer;
     std::int32_t highlighted;

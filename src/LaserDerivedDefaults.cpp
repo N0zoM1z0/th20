@@ -28,11 +28,11 @@ void LaserCurveInf::point_at_distance(float distance, FVector& output) {
     output += position;
 }
 
-std::int32_t LaserLineInf::slot_24() { return 0; }
+std::int32_t LaserLineInf::release_resources() { return 0; }
 
-std::int32_t LaserInfiniteInf::slot_24() { return 0; }
+std::int32_t LaserInfiniteInf::release_resources() { return 0; }
 
-std::int32_t LaserBeamInf::slot_24() { return 0; }
+std::int32_t LaserBeamInf::release_resources() { return 0; }
 
 LaserDataInf* LaserLineInf::clone() {
     LaserDataInf* copy = process_allocator->allocate_object<LaserLineInf>("D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.h:315 LaserLineInf");

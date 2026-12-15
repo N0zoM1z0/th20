@@ -25,10 +25,10 @@ AsciiInf::~AsciiInf() {
     ecl_diagnostic_hint("shutdown AsciiInf\n");
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
-    process_chain->remove(draw_node_1a250);
-    process_chain->remove(draw_node_1a254);
-    process_chain->remove(draw_node_1a258);
-    process_chain->remove(draw_node_1a25c);
+    process_chain->remove(transition_draw_node);
+    process_chain->remove(layer2_draw_node);
+    process_chain->remove(layer3_draw_node);
+    process_chain->remove(layer4_draw_node);
     worker.close_and_join();
     current_animation_pool->release_file_slot(2);
     current_animation_pool->release_file_slot(0);
@@ -49,10 +49,10 @@ AsciiInf::~AsciiInf() {
 void AsciiInf::enable() {
     update_node->enable();
     draw_node->enable();
-    draw_node_1a250->enable();
-    draw_node_1a254->enable();
-    draw_node_1a258->enable();
-    draw_node_1a25c->enable();
+    transition_draw_node->enable();
+    layer2_draw_node->enable();
+    layer3_draw_node->enable();
+    layer4_draw_node->enable();
 }
 
 std::int32_t AsciiInf::initialize() {
@@ -69,12 +69,12 @@ std::int32_t AsciiInf::initialize() {
     }
     update_node = register_update_disabled(8, ascii_update_callback, this);
     draw_node = register_draw_disabled(102, ascii_draw_main_callback, this);
-    draw_node_1a250 = register_draw_disabled(61, ascii_draw_transition_callback, this);
-    draw_node_1a254 = register_draw_disabled(84, ascii_draw_layer2_callback, this);
-    draw_node_1a258 = register_draw_disabled(75, ascii_draw_layer3_callback, this);
-    draw_node_1a25c = register_draw_disabled(85, ascii_draw_layer4_callback, this);
-    animation_file->initialize_sprite(&animation_10, 0);
-    animation_file->initialize_sprite(&animation_5f4, 98);
+    transition_draw_node = register_draw_disabled(61, ascii_draw_transition_callback, this);
+    layer2_draw_node = register_draw_disabled(84, ascii_draw_layer2_callback, this);
+    layer3_draw_node = register_draw_disabled(75, ascii_draw_layer3_callback, this);
+    layer4_draw_node = register_draw_disabled(85, ascii_draw_layer4_callback, this);
+    animation_file->initialize_sprite(&glyph_sprite, 0);
+    animation_file->initialize_sprite(&unused_script_sprite, 98);
     texture_size.x = 2048;
     texture_size.y = 2048;
     return 0;

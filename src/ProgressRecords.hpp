@@ -24,8 +24,8 @@ struct ProgressScore {
 };
 struct PracticeScore {
     std::int64_t score;
-    std::int8_t field_08, field_09;
-    std::uint8_t field_0a[2];
+    std::int8_t cleared, reached;
+    std::uint8_t padding_after_reached[2];
     PracticeScore();
     bool available() const;
 };

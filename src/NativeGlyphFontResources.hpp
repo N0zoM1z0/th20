@@ -6,7 +6,7 @@ namespace th20 {
 // bytes: 22 native i386 HFONT words, not the old speculative 32 entries.
 // Actual original std::array<_Unchecked_begin/_Unchecked_end> methods
 // establish this native fixed extent independently of the GDI text owner.
-extern std::array<HFONT,22> native_glyph_fonts_5b66f0;
+extern std::array<HFONT,22> glyph_fonts;
 void initialize_glyph_fonts();
 void release_glyph_fonts();
 }

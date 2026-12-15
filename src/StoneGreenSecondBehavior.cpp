@@ -15,7 +15,7 @@ std::uint8_t weapon_shooting_suppressed();
 void SprtID::set_flag_4b4_recursively() {
     auto* animation = current_animation_pool->getSprt(value);
     if (!animation) return;
-    animation->set_flag_4b4_recursively();
+    animation->suspend_recursively();
 }
 }
 

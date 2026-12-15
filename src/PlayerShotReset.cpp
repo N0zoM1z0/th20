@@ -6,7 +6,7 @@
 #include "DamageRegion.hpp"
 #include "DiagnosticAllocator.hpp"
 namespace th20 {
-void PlayerShotController::reset_timer_12400(std::int32_t value) {
+void PlayerShotController::set_shot_frame(std::int32_t value) {
     timer_12400 = value;
 }
 void PlayerShotController::reset_all() {
@@ -21,15 +21,15 @@ void PlayerShotController::reset_all() {
             link->node_access()->retire();
         }
     }
-    reset_timer_12400(-1);
+    set_shot_frame(-1);
     timer_12410 = -1;
     timer_12420 = 0;
-    counters_12468.fill(0);
+    group_shot_counts.fill(0);
 }
 
 // Complete original 41B owned-shot bit predicate.
 bool ShotInf::heap_owned() const {
-    return (state_14 & 0x01000000u) ? true : false;
+    return (identifier & 0x01000000u) ? true : false;
 }
 
 // Actual 55B PlayerShotController recycle: return only pool-owned shots.
@@ -44,8 +44,8 @@ void PlayerShotController::return_to_free(ShotInf* shot) {
 // DamageHandle::resolve is independently whole exact in its own source
 // provider and has its own original native 67-byte accounting.
 void ShotInf::retire() {
-    field_9c = 0;
-    { handle_18.retire(); }
+    state = 0;
+    { animation.retire(); }
     if (context->hit_controller()) {
         HitInf* region = damage.resolve();
         if (region) { region->retire(); }
@@ -53,8 +53,8 @@ void ShotInf::retire() {
     link.detach();
     auto* controller = owner;
     controller->return_to_free(this);
-    auto previous = state_14;
-    state_14 = 0;
+    auto previous = identifier;
+    identifier = 0;
     if (previous & 0x01000000u) {
         process_allocator->release_object(this);
     }

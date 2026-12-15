@@ -8,7 +8,7 @@ SprtInf* SprtID::resolve_or_resident() {
     SprtInf* resolved=resolve();
     SprtInf* out;
     if(resolved) out=resolved;
-    else out=reinterpret_cast<SprtInf*>(reinterpret_cast<std::uint8_t*>(current_animation_pool)+0xDC);
+    else out=&current_animation_pool->fallback_animation;
     return out;
 }
 }

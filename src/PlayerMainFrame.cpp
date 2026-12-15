@@ -17,7 +17,7 @@ extern InputButtonState* process_input_views[4];
 // Original +0x5EC..+0x616 computes genuine sizeof(int)*0 and
 // sizeof(int)*1 inner subscripts, then indexes nine signed (x,y) rows.
 // A flat IntPoint[9] matched the values but omitted those native i386 ops.
-extern const std::int32_t native_player_direction_table[9][2]; // original 0x00572C48
+extern const std::int32_t player_direction_steps[9][2]; // original 0x00572C48
 
 // Source-level owner of the entire original frame; this is independent of
 // the separately exact Player::frame_changed() (25B at 0x004C0CE0).
@@ -33,34 +33,34 @@ std::int32_t PlayerInf::update_main_frame() {
     // The two-bit special movement mode plays its own timed animation and
     // suppresses normal direction decoding until the native mode timer ends.
     if (movement_mode() != 0) {
-        if (timer_2070.equals(0)) suspend_option_animations();
+        if (movement_mode_timer.equals(0)) suspend_option_animations();
         // Original E8 at 0x004F9CBC targets the distinct 22B
         // Timer::operator++(int) at 0x00423540, not the 20B prefix
         // Timer::operator++() at 0x00429400. Both are real native bodies.
-        timer_2070++;
+        movement_mode_timer++;
         if (movement_mode() == 1) {
-            if (timer_2070.equals(1)) process_sound.request_effect(0x51, 0);
+            if (movement_mode_timer.equals(1)) process_sound.request_effect(0x51, 0);
             dx = -0x100;
             dy = 0;
-            if (timer_2070.equals(8)) {
+            if (movement_mode_timer.equals(8)) {
                 dx = 0xC000;
-                set_option_field_fc(1);
-                set_secondary_option_field_fc(1);
+                set_option_snap_frames(1);
+                set_secondary_option_snap_frames(1);
             }
         } else {
-            if (timer_2070.equals(1)) process_sound.request_effect(0x50, 0);
+            if (movement_mode_timer.equals(1)) process_sound.request_effect(0x50, 0);
             dx = 0x100;
             dy = 0;
-            if (timer_2070.equals(8)) {
+            if (movement_mode_timer.equals(8)) {
                 dx = -0xC000;
-                set_option_field_fc(1);
-                set_secondary_option_field_fc(1);
+                set_option_snap_frames(1);
+                set_secondary_option_snap_frames(1);
             }
         }
         // The native equals(8) call has no following action. Keep its
         // empty condition separate from the 16-frame endpoint check.
-        if (timer_2070.equals(8)) {}
-        if (timer_2070.at_least(16)) {
+        if (movement_mode_timer.equals(8)) {}
+        if (movement_mode_timer.at_least(16)) {
             clear_option_animations();
             set_movement_mode(0);
         } else goto finish_normal_movement;
@@ -70,29 +70,29 @@ std::int32_t PlayerInf::update_main_frame() {
     // invent a fallback device or apply masks to the wrong Player.
     {
             if (((input_view < 0 || process_input_views[input_view] == nullptr)
-                ? 0 : process_input_views[input_view]->replay_current_bits(0x50)) == 0x50) field_67c = 5;
+                ? 0 : process_input_views[input_view]->replay_current_bits(0x50)) == 0x50) input_direction = 5;
             else {
                 if (((input_view < 0 || process_input_views[input_view] == nullptr)
-                    ? 0 : process_input_views[input_view]->replay_current_bits(0x60)) == 0x60) field_67c = 7;
+                    ? 0 : process_input_views[input_view]->replay_current_bits(0x60)) == 0x60) input_direction = 7;
                 else {
                     if (((input_view < 0 || process_input_views[input_view] == nullptr)
-                        ? 0 : process_input_views[input_view]->replay_current_bits(0x90)) == 0x90) field_67c = 6;
+                        ? 0 : process_input_views[input_view]->replay_current_bits(0x90)) == 0x90) input_direction = 6;
                     else {
                         if (((input_view < 0 || process_input_views[input_view] == nullptr)
-                            ? 0 : process_input_views[input_view]->replay_current_bits(0xA0)) == 0xA0) field_67c = 8;
+                            ? 0 : process_input_views[input_view]->replay_current_bits(0xA0)) == 0xA0) input_direction = 8;
                         else {
                             if (((input_view < 0 || process_input_views[input_view] == nullptr)
-                                ? 0 : process_input_views[input_view]->replay_current_bits(0x20)) != 0) field_67c = 2;
+                                ? 0 : process_input_views[input_view]->replay_current_bits(0x20)) != 0) input_direction = 2;
                             else {
                                 if (((input_view < 0 || process_input_views[input_view] == nullptr)
-                                    ? 0 : process_input_views[input_view]->replay_current_bits(0x10)) != 0) field_67c = 1;
+                                    ? 0 : process_input_views[input_view]->replay_current_bits(0x10)) != 0) input_direction = 1;
                                 else {
                                     if (((input_view < 0 || process_input_views[input_view] == nullptr)
-                                        ? 0 : process_input_views[input_view]->replay_current_bits(0x40)) != 0) field_67c = 3;
+                                        ? 0 : process_input_views[input_view]->replay_current_bits(0x40)) != 0) input_direction = 3;
                                     else {
                                         if (((input_view < 0 || process_input_views[input_view] == nullptr)
-                                            ? 0 : process_input_views[input_view]->replay_current_bits(0x80)) != 0) field_67c = 4;
-                                        else field_67c = 0;
+                                            ? 0 : process_input_views[input_view]->replay_current_bits(0x80)) != 0) input_direction = 4;
+                                        else input_direction = 0;
                                     }
                                 }
                             }
@@ -107,21 +107,21 @@ std::int32_t PlayerInf::update_main_frame() {
         // compiler's /sdl-induced security-cookie call.
         if (context->enemy_controller() != nullptr &&
             context->enemy_controller()->count() != 0 &&
-            timer_654.at_least(4)) {
+            age.at_least(4)) {
             // Both native focus-mask reads return into one-use 32-bit
             // conditional slots ([ebp-0x48] and [ebp-0x50]). Directly
             // using their results recovers the original DWORD comparisons,
             // rather than introducing bool/local-to-local copies.
             if (focused != (((input_view < 0 || process_input_views[input_view] == nullptr)
                              ? 0 : process_input_views[input_view]->replay_current_bits(8)) != 0))
-                point_630 = fixed_position;
+                focus_toggle_position = fixed_position;
             // The game intentionally requests focus a second time.
             focused = static_cast<std::uint8_t>(
                 ((input_view < 0 || process_input_views[input_view] == nullptr)
                  ? 0 : process_input_views[input_view]->replay_current_bits(8)) != 0);
         } else {
             focused = 0;
-            field_20e4 = 30;
+            option_follow_percent = 30;
         }
     }
 
@@ -134,72 +134,72 @@ std::int32_t PlayerInf::update_main_frame() {
     // All nine signed (dx,dy) direction pairs were independently read from
     // the locked original 0x00572C48 table. Multiplication/addition wraps as
     // observed by the 32-bit original IMUL and integer input lanes.
-    dx = native_player_direction_table[field_67c][0];
-    dy = native_player_direction_table[field_67c][1];
+    dx = player_direction_steps[input_direction][0];
+    dy = player_direction_steps[input_direction][1];
     if (focused_mode()) {
         // Native Player+0x60C is constructed as a real SprtID.
         // Its equality call has the exact 45-byte original physical code
         // also used by EffectAnimationHandle::matches_value at 0x00449430.
-        if (handle_60c == std::uint32_t{0}) {
+        if (focus_effect == std::uint32_t{0}) {
             SprtGroupInf* effect_file = context->effect_info()->animation_file(0);
-            handle_60c = effect_file->spawn("effect", 19, -1, nullptr);
+            focus_effect = effect_file->spawn("effect", 19, -1, nullptr);
         }
-        if (SprtInf* active = handle_60c.resolve()) {
+        if (SprtInf* active = focus_effect.resolve()) {
             // Native original computes BOTH float scale argument expressions
             // independently; sharing a local scale changes original globals
             // and compiler reference fields even though normal values agree.
             if (collision_expansion_enabled()) {
-                active->set_scale_58(
+                active->set_secondary_scale(
                     (collision_expansion - 1.0f) * 2.0f + 1.0f,
                     (collision_expansion - 1.0f) * 2.0f + 1.0f);
             } else {
-                active->set_scale_58(1.0f, 1.0f);
+                active->set_secondary_scale(1.0f, 1.0f);
             }
         }
         // Original native CMP/JL makes direction slot 5 a SIGNED
         // boundary and tests the high (diagonal) speed branch first.
         std::int32_t x_speed;
-        if (static_cast<std::int32_t>(field_67c) >= 5) x_speed = speed_20c0;
-        else x_speed = speed_20b8;
+        if (static_cast<std::int32_t>(input_direction) >= 5) x_speed = focused_diagonal_speed;
+        else x_speed = focused_speed;
         dx = static_cast<std::int32_t>(static_cast<std::uint32_t>(dx) *
                                        static_cast<std::uint32_t>(x_speed));
         std::int32_t y_speed;
-        if (static_cast<std::int32_t>(field_67c) >= 5) y_speed = speed_20c0;
-        else y_speed = speed_20b8;
+        if (static_cast<std::int32_t>(input_direction) >= 5) y_speed = focused_diagonal_speed;
+        else y_speed = focused_speed;
         dy = static_cast<std::int32_t>(static_cast<std::uint32_t>(dy) *
                                        static_cast<std::uint32_t>(y_speed));
     } else {
-        if (handle_60c.is_valid()) {
-            current_animation_pool->interrupt_handle(handle_60c.value, 1);
-            handle_60c = std::uint32_t{0};
+        if (focus_effect.is_valid()) {
+            current_animation_pool->interrupt_handle(focus_effect.value, 1);
+            focus_effect = std::uint32_t{0};
         }
         std::int32_t x_speed;
-        if (static_cast<std::int32_t>(field_67c) >= 5) x_speed = speed_20bc;
-        else x_speed = speed_20b4;
+        if (static_cast<std::int32_t>(input_direction) >= 5) x_speed = normal_diagonal_speed;
+        else x_speed = normal_speed;
         dx = static_cast<std::int32_t>(static_cast<std::uint32_t>(dx) *
                                        static_cast<std::uint32_t>(x_speed));
         std::int32_t y_speed;
-        if (static_cast<std::int32_t>(field_67c) >= 5) y_speed = speed_20bc;
-        else y_speed = speed_20b4;
+        if (static_cast<std::int32_t>(input_direction) >= 5) y_speed = normal_diagonal_speed;
+        else y_speed = normal_speed;
         dy = static_cast<std::int32_t>(static_cast<std::uint32_t>(dy) *
                                        static_cast<std::uint32_t>(y_speed));
     }
     {
     // Original +0x849..+0x880 accumulates X *before* loading Y:
-    // convert vector_20f0.x, add to dx, store dx; only then convert
-    // vector_20f0.y, add to dy, store dy. The previous stored_x/stored_y
+    // convert extra_motion.x, add to dx, store dx; only then convert
+    // extra_motion.y, add to dy, store dy. The previous stored_x/stored_y
     // pair kept both results live and generated non-original stack copies.
     // Unsigned intermediate addition preserves native 32-bit wraparound.
     dx = static_cast<std::int32_t>(
         static_cast<std::uint32_t>(dx) +
-        static_cast<std::uint32_t>(static_cast<std::int32_t>(vector_20f0.x * 128.0f)));
+        static_cast<std::uint32_t>(static_cast<std::int32_t>(extra_motion.x * 128.0f)));
     dy = static_cast<std::int32_t>(
         static_cast<std::uint32_t>(dy) +
-        static_cast<std::uint32_t>(static_cast<std::int32_t>(vector_20f0.y * 128.0f)));
+        static_cast<std::uint32_t>(static_cast<std::int32_t>(extra_motion.y * 128.0f)));
     // The original scales both accumulated components only after both
     // native source vector contributions have been consumed.
-    dx = static_cast<std::int32_t>(static_cast<float>(dx) * field_20ec);
-    dy = static_cast<std::int32_t>(static_cast<float>(dy) * field_20ec);
+    dx = static_cast<std::int32_t>(static_cast<float>(dx) * movement_scale);
+    dy = static_cast<std::int32_t>(static_cast<float>(dy) * movement_scale);
     }
 
 finish_normal_movement:
@@ -207,19 +207,19 @@ finish_normal_movement:
     // SECOND THROUGH FIFTH entries: +4,+8,+12,+16 bytes. The older
     // [0..3] source was an actual off-by-one animation behavior error.
     // Keep the previous X direction in +0x674 for each transition.
-    if (dx < 0 && static_cast<std::int32_t>(field_674) >= 0)
+    if (dx < 0 && static_cast<std::int32_t>(last_move_x) >= 0)
         animation_file->bind_animation(&animation, animation_scripts[1], nullptr);
-    else if (dx == 0 && static_cast<std::int32_t>(field_674) < 0)
+    else if (dx == 0 && static_cast<std::int32_t>(last_move_x) < 0)
         animation_file->bind_animation(&animation, animation_scripts[2], nullptr);
-    if (dx > 0 && static_cast<std::int32_t>(field_674) <= 0)
+    if (dx > 0 && static_cast<std::int32_t>(last_move_x) <= 0)
         animation_file->bind_animation(&animation, animation_scripts[3], nullptr);
-    else if (dx == 0 && static_cast<std::int32_t>(field_674) > 0)
+    else if (dx == 0 && static_cast<std::int32_t>(last_move_x) > 0)
         animation_file->bind_animation(&animation, animation_scripts[4], nullptr);
 
-    field_674 = static_cast<std::uint32_t>(dx);
-    field_678 = static_cast<std::uint32_t>(dy);
+    last_move_x = static_cast<std::uint32_t>(dx);
+    last_move_y = static_cast<std::uint32_t>(dy);
     apply_move_delta(dx, dy);
-    if (handle_60c.is_valid()) handle_60c.set_position_forward(position_ref());
+    if (focus_effect.is_valid()) focus_effect.set_position_forward(position_ref());
 
     // The original tests dy before dx, and each of the 33 history slots
     // shifts one element at a time. The RHS element is fully loaded into
@@ -228,14 +228,14 @@ finish_normal_movement:
     // without copying an additional temporary into another stack slot.
     if (dy || dx) {
         for (std::int32_t index = 0;
-             index < static_cast<std::int32_t>(points_20fc.size()) - 1; ++index) {
-            points_20fc.at(static_cast<std::int32_t>(points_20fc.size()) - 1 - index) =
-                points_20fc.at(static_cast<std::int32_t>(points_20fc.size()) - 2 - index);
+             index < static_cast<std::int32_t>(position_history.size()) - 1; ++index) {
+            position_history.at(static_cast<std::int32_t>(position_history.size()) - 1 - index) =
+                position_history.at(static_cast<std::int32_t>(position_history.size()) - 2 - index);
         }
-        points_20fc.at(0) = fixed_position_ref();
+        position_history.at(0) = fixed_position_ref();
     }
 
-    if (((entity_flags.bits >> 1) & 1u) != 0) ++field_20e8;
+    if (((entity_flags.bits >> 1) & 1u) != 0) ++option_suspend_frames;
     // Original 0x004FA78D/0x004FA798 call begin/end ONCE, on one
     // saved receiver, then compare the cached pointers during iteration.
     // A copied per-frame option pointer is the original call-argument
@@ -252,6 +252,6 @@ finish_normal_movement:
         PlayerOption* const secondary_current = secondary_it;
         update_option_frame(secondary_current);
     }
-    if (static_cast<std::int32_t>(field_20e8) >= 30) field_680 = 0;
+    if (static_cast<std::int32_t>(option_suspend_frames) >= 30) option_count = 0;
     return 0;
 }

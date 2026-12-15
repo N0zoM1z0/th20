@@ -24,7 +24,7 @@ namespace th20 {
 // Borrowed native font objects, current resource allocation and task queue.
 // The matching original absolute-address owners are kept external.
 extern bool native_font_extra_padding_5b66ec;
-extern float native_font_outline_scale_5ae120;
+extern float next_glyph_outline_scale;
 
 // Native original 73B allocator-body owner now has its own canonical
 // template instantiation; this large nonexact producer borrows that exact
@@ -36,7 +36,7 @@ extern template AflDIB* DiagnosticAllocator::allocate_object<
 // The native 542B canvas alpha processor and 2,245B outline compositor
 // are independently accounted for. This Boss invokes those real methods
 // rather than replacing their internals with approximations.
-NativeTextDrawResult8 __cdecl native_text_core_415830(
+NativeTextDrawResult8 __cdecl render_gdi_text(
     const NativeTextTransform4* transform, std::int32_t horizontal_offset,
     std::int32_t text_color_word, std::uint32_t outline_color, const char* formatted,
     IDirect3DBaseTexture9* texture, std::int32_t font, std::int32_t align,
@@ -44,7 +44,7 @@ NativeTextDrawResult8 __cdecl native_text_core_415830(
     std::function<void()> callback) {
     std::lock_guard<std::recursive_mutex> raster_guard(process_locks.slot(0x12));
     // The original selects an existing native font via array-index helper.
-    HFONT selected_font=native_glyph_fonts_5b66f0[font];
+    HFONT selected_font=glyph_fonts[font];
     float outline_radius=2.0f;
     std::int32_t baseline=2;
     auto* canvas=process_allocator->allocate_object<AflDIB>(
@@ -89,8 +89,8 @@ NativeTextDrawResult8 __cdecl native_text_core_415830(
       case 21:
         outline_radius=3.0f; baseline=7; break;
     }
-    outline_radius*=native_font_outline_scale_5ae120;
-    native_font_outline_scale_5ae120=1.0f;
+    outline_radius*=next_glyph_outline_scale;
+    next_glyph_outline_scale=1.0f;
 
     wchar_t unicode[258];
     std::memset(unicode,0,0x202);
@@ -100,7 +100,7 @@ NativeTextDrawResult8 __cdecl native_text_core_415830(
     const std::int32_t bitmap_height=(transform->field_d-transform->field_b)
                                    +3+static_cast<std::int32_t>(outline_radius);
     canvas->ensure_format(bitmap_width,bitmap_height+6,0x15);
-    HDC dc=static_cast<HDC>(canvas->device_context_415620());
+    HDC dc=static_cast<HDC>(canvas->canvas_dc());
     HGDIOBJ previous=SelectObject(dc,selected_font);
     // Original stack +0x10 supplies the GDI text color. The separate
     // +0x14 word is the glyph-mask outline color: neither is a render layer.
@@ -170,7 +170,7 @@ NativeTextDrawResult8 __cdecl native_text_core_415830(
         // address of its canvas pointer before capturing the canvas value.
         // Implicit conversion materializes the function as the queue argument.
         // Both temporaries are destroyed at this full expression's end.
-        reinterpret_cast<NativeGlyphQueueView*>(&native_glyph_task_queue_5b66e0)
+        reinterpret_cast<NativeGlyphQueueView*>(&glyph_task_queue)
             ->submit(NativeGlyphRenderJob{
                 *std::addressof(canvas),texture,native_rectangle,pixel_rectangle,
                 completion_flag,callback});

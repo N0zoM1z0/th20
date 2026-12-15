@@ -5,29 +5,29 @@
 namespace th20 {
 
 std::int32_t LaserInfiniteInf::update() {
-    if (slot_18() != 0)
+    if (advance() != 0)
         return 1;
     check_player_collision(0);
-    animation_0.set_scale_x(speed / animation_0.sprite_data()->extent_4c);
-    animation_0.set_scale_y(field_74 / animation_0.sprite_data()->extent_48);
+    animation_0.set_scale_x(width / animation_0.sprite_data()->width);
+    animation_0.set_scale_y(length / animation_0.sprite_data()->height);
     animation_0.update();
-    if (field_80 == 0.0f)
+    if (start_offset == 0.0f)
         animation_1.update();
     flags &= ~0x20u;
     return 0;
 }
 
 std::int32_t LaserLineInf::update() {
-    if (slot_18() != 0)
+    if (advance() != 0)
         return 1;
     check_player_collision(0);
-    animation_0.set_scale_x(speed / animation_0.sprite_data()->extent_4c);
-    animation_0.set_scale_y(field_74 / animation_0.sprite_data()->extent_48);
+    animation_0.set_scale_x(width / animation_0.sprite_data()->width);
+    animation_0.set_scale_y(length / animation_0.sprite_data()->height);
     animation_0.update();
-    if (field_80 == 0.0f)
+    if (start_offset == 0.0f)
         animation_1.update();
     animation_2.update();
-    timer_48++;
+    path_time++;
     flags &= ~0x20u;
     return 0;
 }

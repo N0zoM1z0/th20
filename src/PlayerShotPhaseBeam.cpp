@@ -14,7 +14,7 @@ void __fastcall cancel_animation_handle_mode3(const SprtID&);
 std::int32_t ShotInf::update_phase_beam() {
     auto* record=context->player()->shot_record(record_index);
     FVector position,offset;
-    if (field_110) field_110->previous_fixed_ref().to_vector3(position);
+    if (source_option) source_option->previous_fixed_ref().to_vector3(position);
     else position=context->player()->position_ref();
     { auto& movement=motion; movement.set_position(position); }
     { auto& movement=motion; movement.add_position({record->offset_x,record->offset_y,0.0f}); }
@@ -27,7 +27,7 @@ std::int32_t ShotInf::update_phase_beam() {
     } else {
         auto& movement=motion; movement.set_angle(static_cast<float>(desired));
     }
-    if (field_9c==2) return 0;
+    if (state==2) return 0;
     process_sound.set_effect_pan_at(20,context->player()->position_ref().x);
     if (extent.x<512.0f) {
         extent.x+=18.0f;
@@ -46,11 +46,11 @@ std::int32_t ShotInf::update_phase_beam() {
     if (region) {
         region->set_position(position);
     }
-    if (field_a4==0 && field_9c==1 && field_a8==1) {
+    if (hit_this_frame==0 && state==1 && contact_active==1) {
         cancel_animation_handle_mode3(animation_handle());
-        field_a8=0;
+        contact_active=0;
     }
-    if (field_9c==1) {
+    if (state==1) {
         if (record->beam_lifetime==0 && owner->shot_frame()<0) goto retire_beam;
         if (current_front && current_front->has_dialogue()) goto retire_beam;
         if (!context->enemy_controller()) goto retire_beam;
@@ -59,13 +59,13 @@ std::int32_t ShotInf::update_phase_beam() {
 retire_beam:
         auto* region=damage.resolve();
         if (region) region->retire();
-        field_9c=2;
+        state=2;
         cancel_animation_handle(animation_handle());
         auto* controller=owner; controller->set_group_count(record->group,0,0);
         process_sound.cancel_effect(20);
     }
 complete_frame:
-    field_a4=0;
+    hit_this_frame=0;
     return 0;
 }
 }

@@ -8,19 +8,19 @@
 namespace th20 {
 
 void SprtInf::set_collision_color_mode(std::uint8_t value) {
-    base.flags.bits_09.color_mode = value;
+    base.flags.script_bits.color_mode = value;
 }
 
 void SprtInf::set_base_position(const FVector& value) {
-    base.vector_2c = value;
+    base.position = value;
 }
 
 void SprtInf::set_tint_channels(std::uint8_t red, std::uint8_t green,
                                   std::uint8_t blue, std::uint8_t alpha) {
-    base.channels_494.red = red;
-    base.channels_494.green = green;
-    base.channels_494.blue = blue;
-    base.channels_494.alpha = alpha;
+    base.secondary_color_channels.red = red;
+    base.secondary_color_channels.green = green;
+    base.secondary_color_channels.blue = blue;
+    base.secondary_color_channels.alpha = alpha;
 }
 
 // The original fastcall head receives a live SprtID and clears

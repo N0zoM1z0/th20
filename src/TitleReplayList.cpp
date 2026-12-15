@@ -13,9 +13,9 @@
 
 namespace th20 {
 extern InputButtonState* process_input_views[4];
-extern std::int32_t native_stage_entry_mode_5c6128;
+extern std::int32_t title_return_menu;
 std::int32_t title_saved_replay_slot;
-extern char native_replay_filename_5c4b20[256];
+extern char selected_replay_path[256];
 
 void release_scene_task(void* task);
 void __fastcall cancel_animation_handle(const SprtID& handle);
@@ -77,19 +77,19 @@ using namespace th20;
 std::int32_t TitleInf::update_replay_list() {
     switch (substate) {
     case 0: {
-        cursor_24.set_count(25);
-        cursor_24 = title_saved_replay_slot % 25;
-        cursor_108.set_count(3);
-        cursor_108 = title_saved_replay_slot / 25;
-        cursor_108.set_wrapping(1);
+        menu_cursor.set_count(25);
+        menu_cursor = title_saved_replay_slot % 25;
+        page_cursor.set_count(3);
+        page_cursor = title_saved_replay_slot / 25;
+        page_cursor.set_wrapping(1);
         title_saved_replay_slot = 0;
-        if (handle_390 == 0) {
-            handle_390 = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
+        if (submenu_animation == 0) {
+            submenu_animation = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
         }
         spawn_handle(38);
         set_substate(1);
         replay_records.fill(nullptr);
-        field_5734 = 0;
+        unread_replay_list_word = 0;
         title_flags.replay_read_finished = 0;
         title_flags.replay_read_cancelled = 0;
         music_loader.start(load_title_replays, static_cast<void*>(this));
@@ -103,14 +103,14 @@ std::int32_t TitleInf::update_replay_list() {
         if (mode_timer.greater_than(6)) set_substate(2);
         break;
     case 2:
-        cursor_24.snapshot();
-        cursor_108.snapshot();
-        if (REPLAY_INPUT(repeated_or_pressed, 0x10)) cursor_24.prev();
-        if (REPLAY_INPUT(repeated_or_pressed, 0x20)) cursor_24.next();
-        if (REPLAY_INPUT(repeated_or_pressed, 0x40)) cursor_108.prev();
-        if (REPLAY_INPUT(repeated_or_pressed, 0x80)) cursor_108.next();
-        if (cursor_108.changed()) process_sound.request_effect(10, 0);
-        if (cursor_24.changed()) process_sound.request_effect(10, 0);
+        menu_cursor.snapshot();
+        page_cursor.snapshot();
+        if (REPLAY_INPUT(repeated_or_pressed, 0x10)) menu_cursor.prev();
+        if (REPLAY_INPUT(repeated_or_pressed, 0x20)) menu_cursor.next();
+        if (REPLAY_INPUT(repeated_or_pressed, 0x40)) page_cursor.prev();
+        if (REPLAY_INPUT(repeated_or_pressed, 0x80)) page_cursor.next();
+        if (page_cursor.changed()) process_sound.request_effect(10, 0);
+        if (menu_cursor.changed()) process_sound.request_effect(10, 0);
         if (REPLAY_INPUT(pressed_bits, 0x106)) {
             set_substate(5);
             process_sound.request_effect(9, 0);
@@ -118,19 +118,19 @@ std::int32_t TitleInf::update_replay_list() {
             break;
         }
         if (REPLAY_INPUT(pressed_bits, 0x80001)) {
-            if (replay_records[cursor_24.current_value() + cursor_108.current_value() * 25]) {
+            if (replay_records[menu_cursor.current_value() + page_cursor.current_value() * 25]) {
                 set_substate(4);
-                replay_slot = cursor_24.current_value() + cursor_108.current_value() * 25;
-                cursor_24.save();
+                replay_slot = menu_cursor.current_value() + page_cursor.current_value() * 25;
+                menu_cursor.save();
                 process_sound.request_effect(7, 0);
-                cursor_24.set_count(7);
-                cursor_24 = 0;
+                menu_cursor.set_count(7);
+                menu_cursor = 0;
                 for (int i = 0; i < 7; ++i) {
-                    if (!replay_records[replay_slot]->stage(i + 1)) cursor_24.exclude(i);
+                    if (!replay_records[replay_slot]->stage(i + 1)) menu_cursor.exclude(i);
                 }
                 {
-                    cursor_24.prev();
-                    cursor_24.next();
+                    menu_cursor.prev();
+                    menu_cursor.next();
                     const ReplayInfo* info = replay_records[replay_slot]->info();
                     if (info->flags.spell_practice == 1) {
                         goto confirm_stage;
@@ -142,21 +142,21 @@ std::int32_t TitleInf::update_replay_list() {
         break;
     case 4:
         if (mode_timer.less_than(15)) break;
-        cursor_24.snapshot();
-        if (REPLAY_INPUT(repeated_or_pressed, 0x10)) cursor_24.prev();
-        if (REPLAY_INPUT(repeated_or_pressed, 0x20)) cursor_24.next();
-        if (cursor_24.changed()) process_sound.request_effect(10, 0);
+        menu_cursor.snapshot();
+        if (REPLAY_INPUT(repeated_or_pressed, 0x10)) menu_cursor.prev();
+        if (REPLAY_INPUT(repeated_or_pressed, 0x20)) menu_cursor.next();
+        if (menu_cursor.changed()) process_sound.request_effect(10, 0);
         if (REPLAY_INPUT(pressed_bits, 0x106)) {
-            cursor_24.restore();
-            cursor_24.set_count(25);
-            cursor_24.clear_exclusions();
+            menu_cursor.restore();
+            menu_cursor.set_count(25);
+            menu_cursor.clear_exclusions();
             set_substate(2);
             process_sound.request_effect(9, 0);
             break;
         }
         if (REPLAY_INPUT(pressed_bits, 0x80001)) {
         confirm_stage:
-            field_573c = cursor_24.current_value();
+            replay_start_stage = menu_cursor.current_value();
             set_substate(3);
             title_flags.replay_read_cancelled = 1;
             process_sound.request_effect(50, 0);
@@ -176,24 +176,24 @@ std::int32_t TitleInf::update_replay_list() {
             }
             if (mode_timer.at_least(32) && title_flags.replay_read_finished) {
                 set_mode(2);
-                session.set_stage(field_573c + 1);
+                session.set_stage(replay_start_stage + 1);
                 process_graphics.set_next_scene(13);
-                strcpy_s(native_replay_filename_5c4b20, 256, replay_records[replay_slot]->source_path());
+                strcpy_s(selected_replay_path, 256, replay_records[replay_slot]->source_path());
                 ReplayInfo* info = replay_records[replay_slot]->info();
-                session.set_player_field_08(info->character);
-                player_record(0)->set_field_0c(info->shot[0]);
-                player_record(0)->set_field_14(info->shot[1]);
-                player_record(0)->set_field_10(info->shot[2]);
-                player_record(0)->set_field_18(info->shot[3]);
+                session.set_primary_character(info->character);
+                player_record(0)->set_main_stone(info->shot[0]);
+                player_record(0)->set_unfocused_stone(info->shot[1]);
+                player_record(0)->set_focused_stone(info->shot[2]);
+                player_record(0)->set_passive_stone(info->shot[3]);
                 session.set_mode(info->difficulty);
                 if (info->flags.spell_practice == 1) {
-                    session.set_field_70(2);
+                    session.set_practice_mode(2);
                     session.set_practice_spell(info->spell);
                 } else {
-                    session.set_field_70(0);
+                    session.set_practice_mode(0);
                     session.set_practice_spell(-1);
                 }
-                native_stage_entry_mode_5c6128 = 2;
+                title_return_menu = 2;
                 title_saved_replay_slot = replay_slot;
             }
         }
@@ -203,10 +203,10 @@ std::int32_t TitleInf::update_replay_list() {
             for (int i = 0; i < 100; ++i) release_scene_task(replay_records[i]);
             replay_records.fill(nullptr);
             interrupt_and_clear_handle(38);
-            cancel_animation_handle(handle_390);
-            handle_390 = 0;
+            cancel_animation_handle(submenu_animation);
+            submenu_animation = 0;
             set_mode(1);
-            cursor_24.restore();
+            menu_cursor.restore();
         }
     }
     return 1;

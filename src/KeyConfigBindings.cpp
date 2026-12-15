@@ -9,11 +9,11 @@ extern InputInf* process_input_inf;
 InputBindings default_input_bindings;
 
 InputDevice* InputInf::selected_device(std::int32_t view) {
-    return &devices[routing_2e24[view]];
+    return &devices[view_devices[view]];
 }
 
 void InputInf::set_routing(std::int32_t view, std::int32_t device) {
-    routing_2e24[view] = device;
+    view_devices[view] = device;
 }
 
 void InputInf::reset_bindings(std::int32_t view) {
@@ -21,7 +21,7 @@ void InputInf::reset_bindings(std::int32_t view) {
 }
 
 std::int32_t InputInf::device_count() {
-    return state_14;
+    return num_devices;
 }
 
 std::uint8_t* InputDevice::raw_buttons() {

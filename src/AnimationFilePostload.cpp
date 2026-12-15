@@ -16,14 +16,14 @@ namespace th20 {
 // header words until their independent consumers are recovered.
 struct PostloadGroupHeader : NativeAnmGroupHeader {
     std::uint16_t clipped_width, clipped_height;
-    std::uint32_t field_2c, field_30, field_34, field_38, field_3c;
+    std::uint32_t unread_reserved_first, unread_reserved_second, unread_reserved_third, unread_reserved_fourth, unread_reserved_fifth;
 };
 static_assert(sizeof(PostloadGroupHeader) == 0x40);
 
 struct AnmSpriteRecord {
     std::int32_t id;
     float x, y, width, height;
-    float field_14, field_18, field_1c, scale_x, scale_y;
+    float pivot_x, pivot_y, scale_x, scale_y, rotation;
 };
 
 std::int32_t SprtCtrlInf::postload_group(SprtGroupInf* file,
@@ -40,7 +40,7 @@ std::int32_t SprtCtrlInf::postload_group(SprtGroupInf* file,
         return -1;
     }
     file->textures[group_index].header = reinterpret_cast<AnmHeader*>(header);
-    if (!header->flag_20) {
+    if (!header->has_embedded_texture) {
         const char* texture_name = reinterpret_cast<const char*>(header) + header->embedded_name_offset;
         if (texture_name[0] == '@') {
             if (texture_name[1] == 'R') {
@@ -49,7 +49,7 @@ std::int32_t SprtCtrlInf::postload_group(SprtGroupInf* file,
                 reinterpret_cast<NativeRendererTextureOwner*>(this)->create_render_target(
                     &file->textures[group_index], window_state.scaled_width, window_state.scaled_height);
             } else {
-                file->field_64 += reinterpret_cast<NativeRendererTextureOwner*>(this)->create_dynamic_texture(
+                file->texture_bytes += reinterpret_cast<NativeRendererTextureOwner*>(this)->create_dynamic_texture(
                     &file->textures[group_index], header->texture_width, header->texture_height, header->texture_format);
             }
         } else {
@@ -62,19 +62,19 @@ std::int32_t SprtCtrlInf::postload_group(SprtGroupInf* file,
                 ecl_diagnostic_hint("\x83""e\x83""N\x83""X\x83""`\x83""\x83"" %s \x82""\xaa""\x8d""\xec""\x90""\xac""\x82""\xc5""\x82""\xab""\x82""\xdc""\x82""\xb9""\x82""\xf1""\x81""B\n", file->filename.c_str());
                 return -1;
             } else {
-                file->field_64 += bytes;
+                file->texture_bytes += bytes;
             }
         }
     } else {
         int bytes = this->create_embedded_texture(
             &file->textures[group_index],
-            reinterpret_cast<const EmbeddedTextureHeader*>(reinterpret_cast<std::uint8_t*>(header) + header->field_1c),
+            reinterpret_cast<const EmbeddedTextureHeader*>(reinterpret_cast<std::uint8_t*>(header) + header->embedded_texture_offset),
             header->texture_format, header->texture_width, header->texture_height);
         if (bytes < 0) {
             ecl_diagnostic_hint("\x83""e\x83""N\x83""X\x83""`\x83""\x83"" %s \x82""\xaa""\x8d""\xec""\x90""\xac""\x82""\xc5""\x82""\xab""\x82""\xdc""\x82""\xb9""\x82""\xf1""\x81""B\n", file->filename.c_str());
             return -1;
         } else {
-            file->field_64 += bytes;
+            file->texture_bytes += bytes;
         }
     }
     D3DSURFACE_DESC desc;
@@ -87,19 +87,19 @@ std::int32_t SprtCtrlInf::postload_group(SprtGroupInf* file,
         sprite.file_id = file->id;
         sprite.texture_id = file->texture_id(group_index);
         sprite.texture_index = group_index;
-        sprite.scale_50 = static_cast<float>(desc.Width) / header->texture_width;
-        sprite.scale_54 = static_cast<float>(desc.Height) / header->texture_height;
-        sprite.left = record->x * sprite.scale_50;
-        sprite.top = record->y * sprite.scale_54;
-        sprite.right = (record->x + record->width) * sprite.scale_50;
-        sprite.bottom = (record->y + record->height) * sprite.scale_54;
-        sprite.extent_20 = static_cast<float>(desc.Width);
-        sprite.extent_1c = static_cast<float>(desc.Height);
-        sprite.field_24 = record->field_14;
-        sprite.field_28 = record->field_18;
-        sprite.field_2c = record->field_1c;
-        sprite.field_30 = record->scale_x;
-        sprite.field_34 = record->scale_y;
+        sprite.texture_scale_x = static_cast<float>(desc.Width) / header->texture_width;
+        sprite.texture_scale_y = static_cast<float>(desc.Height) / header->texture_height;
+        sprite.left = record->x * sprite.texture_scale_x;
+        sprite.top = record->y * sprite.texture_scale_y;
+        sprite.right = (record->x + record->width) * sprite.texture_scale_x;
+        sprite.bottom = (record->y + record->height) * sprite.texture_scale_y;
+        sprite.texture_width = static_cast<float>(desc.Width);
+        sprite.texture_height = static_cast<float>(desc.Height);
+        sprite.pivot_x = record->pivot_x;
+        sprite.pivot_y = record->pivot_y;
+        sprite.scale_x = record->scale_x;
+        sprite.scale_y = record->scale_y;
+        sprite.rotation = record->rotation;
         file->store_sprite(sprite_index, sprite);
         ++sprite_index;
     }
@@ -145,8 +145,8 @@ SprtGroupInf* SprtCtrlInf::postload_file(SprtGroupInf* file) {
         file->templates[index].reset();
         file->templates[index].clear_pending_fields();
         file->prepare_template(&file->templates[index], index);
-        file->templates[index].timer_4c8 = -1;
-        file->templates[index].timer_4d8 = -1;
+        file->templates[index].script_time = -1;
+        file->templates[index].age = -1;
         file->templates[index].update();
     }
     file->stage = 0;
@@ -159,7 +159,7 @@ bool SprtCtrlInf::files_ready() {
         return true;
     for (auto& file : files) {
         if (file) {
-            if (file->field_60)
+            if (file->release_pending)
                 return false;
             else if (file->stage)
                 return false;
@@ -175,16 +175,16 @@ std::int32_t SprtGroupInf::prepare_template(SprtInf* animation, std::int32_t scr
     }
     animation->reset();
     animation->clear_pending_fields();
-    animation->base.field_440 = static_cast<std::uint16_t>(script_index);
-    animation->base.field_18 = id;
-    animation->base.field_1c = id;
-    animation->base.flags.bits_08.other_6_7 = false;
-    animation->base.flags.bits_08.mode = 2;
-    animation->base.field_24 = script_index;
-    animation->base.field_28 = 0;
-    animation->timer_4d8 = 0;
-    animation->timer_4c8 = 0;
-    animation->base.flags.bits_02.bit_10 = 0;
+    animation->base.script_id = static_cast<std::uint16_t>(script_index);
+    animation->base.script_file_id = id;
+    animation->base.sprite_file_id = id;
+    animation->base.flags.render_bits.flip_bits = false;
+    animation->base.flags.render_bits.mode = 2;
+    animation->base.script_index = script_index;
+    animation->base.instruction_offset = 0;
+    animation->age = 0;
+    animation->script_time = 0;
+    animation->base.flags.visibility_bits.visible = 0;
     return 0;
 }
 

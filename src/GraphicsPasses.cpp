@@ -26,8 +26,8 @@
 namespace th20 {
 
 extern GameRandom progress_random;
-extern GameRandom native_random_5ba4e0;
-extern GameRandom native_random_5ba4fc;
+extern GameRandom half_seed_random;
+extern GameRandom third_seed_random;
 extern template SprtInf* DiagnosticAllocator::allocate_object<SprtInf>(const char*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics* graphics);
 
@@ -51,7 +51,7 @@ void Graphics::apply_render_offset() {
 }
 
 void SprtCtrlInf::reset_layer_marker() {
-    field_6000e12 = 0xff;
+    filter_mode_cache = 0xff;
 }
 
 // Clears the offscreen target (when present) and the back buffer, then
@@ -71,17 +71,17 @@ std::int32_t __cdecl graphics_begin_frame(void* graphics) {
                                              process_graphics.clear_color, 1.0f, 0);
     }
     current_animation_pool->reset_sprite_cache();
-    current_animation_pool->restart_state_41dba0();
-    current_animation_pool->restart_state_41db60();
-    current_animation_pool->restart_state_41db40();
+    current_animation_pool->invalidate_texture_cache();
+    current_animation_pool->invalidate_state_cache();
+    current_animation_pool->invalidate_blend_mode_cache();
     current_animation_pool->reset_color_cache();
-    current_animation_pool->restart_state_41dbc0();
+    current_animation_pool->invalidate_draw_mode();
     current_animation_pool->reset_draw_cache();
     current_animation_pool->reset_layer_marker();
     current_animation_pool->invalidate_draw_owner();
-    *reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(current_animation_pool) + 0xCC) = 0.0f;
-    *reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(current_animation_pool) + 0xC8) = 0.0f;
-    current_animation_pool->restart_state_41db80();
+    current_animation_pool->viewport_origin_y = 0.0f;
+    current_animation_pool->viewport_origin_x = 0.0f;
+    current_animation_pool->invalidate_vertex_stream_cache();
     static_cast<Graphics*>(graphics)->set_clip(2);
     return 1;
 }
@@ -155,8 +155,8 @@ std::int32_t __cdecl graphics_startup(void*) {
     process_graphics.startup_seed = timeGetTime();
     script_random.seed(process_graphics.startup_seed);
     progress_random.seed(process_graphics.startup_seed);
-    native_random_5ba4e0.seed(process_graphics.startup_seed >> 1);
-    native_random_5ba4fc.seed(process_graphics.startup_seed / 3);
+    half_seed_random.seed(process_graphics.startup_seed >> 1);
+    third_seed_random.seed(process_graphics.startup_seed / 3);
     create_fps_task();
     create_input();
     current_animation_pool->load_resources();
@@ -178,7 +178,7 @@ std::int32_t __cdecl graphics_startup(void*) {
 std::int32_t register_graphics_chain() {
     Graphics* graphics = &process_graphics;
     graphics->reset_view_selection();
-    graphics->field_b14 = 0;
+    graphics->unread_chain_word = 0;
     std::int32_t result;
     funcChainInf* node = process_chain->create(graphics_update);
     node->set_userdata(graphics);
@@ -266,7 +266,7 @@ std::int32_t __cdecl graphics_draw_frame(void*) {
     if (process_graphics.scene_target != nullptr) {
         current_animation_pool->select_draw_layer(0x1F, 0);
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
-        if (process_graphics.field_b0c_value() == 7 || process_graphics.field_b0c_value() == 12) {
+        if (process_graphics.next_scene_value() == 7 || process_graphics.next_scene_value() == 12) {
             process_graphics.surface_sprite_3->submit_draw();
             process_graphics.surface_sprite_3->set_packed_color(0xFFFFFFFF);
         } else {
@@ -324,7 +324,7 @@ std::int32_t __cdecl graphics_draw_world(void*) {
         process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
         process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
         process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-        current_animation_pool->restart_state_41db40();
+        current_animation_pool->invalidate_blend_mode_cache();
         process_graphics.get_device()->SetRenderState(D3DRS_SRCBLENDALPHA, D3DBLEND_SRCALPHA);
         process_graphics.get_device()->SetRenderState(D3DRS_DESTBLENDALPHA, D3DBLEND_ONE);
         process_graphics.get_device()->SetRenderState(D3DRS_BLENDOPALPHA, D3DBLENDOP_ADD);
@@ -348,15 +348,15 @@ std::int32_t __cdecl graphics_draw_world(void*) {
 // Non-owning SprtGroupInf view; the 26B native getter at 0x004BFB00 returns
 // one loaded texture.
 struct NativeSurfaceFile : SprtGroupInf {
-    IDirect3DTexture9* texture_4bfb00(std::int32_t index);
+    IDirect3DTexture9* loaded_texture(std::int32_t index);
 };
 
-IDirect3DTexture9* NativeSurfaceFile::texture_4bfb00(std::int32_t index) {
+IDirect3DTexture9* NativeSurfaceFile::loaded_texture(std::int32_t index) {
     return textures[index].texture;
 }
 
 void NativeSurfaceSprite::set_mode_2_3(std::uint8_t value) {
-    base.flags.bits_08.other_2_3 = value;
+    base.flags.render_bits.filter_mode = value;
 }
 
 // Acquires the back buffer and both offscreen surfaces, then binds the five
@@ -370,9 +370,9 @@ void Graphics::create_surface_targets() {
                 return;
             }
         }
-        static_cast<NativeSurfaceFile*>(text_anm)->texture_4bfb00(0)->GetSurfaceLevel(
+        static_cast<NativeSurfaceFile*>(text_anm)->loaded_texture(0)->GetSurfaceLevel(
             0, reinterpret_cast<IDirect3DSurface9**>(&scene_target));
-        static_cast<NativeSurfaceFile*>(text_anm)->texture_4bfb00(1)->GetSurfaceLevel(
+        static_cast<NativeSurfaceFile*>(text_anm)->loaded_texture(1)->GetSurfaceLevel(
             0, reinterpret_cast<IDirect3DSurface9**>(&overlay_target));
         if (!animation_draw_enabled(surface_sprite_0)) {
             if (window_state.scaled_width == 640) {

@@ -36,12 +36,12 @@ struct SelectionPulse {
 
 // Named neutral scalar lanes are interpreted differently by individual effects.
 struct EffectParameters {
-    FVector vector_00, vector_0c;
-    float scalar_18 = 0, scalar_1c = 0;
+    FVector position, size;
+    float angle = 0, angle_step = 0;
     PackedColor color{0};
-    float scalar_24 = 0;
+    float length = 0;
     std::uint8_t enabled = 1;
-    FVector vector_2c;
+    FVector displacement;
 };
 
 class SprtInf;
@@ -63,7 +63,7 @@ static_assert(offsetof(SelectionPulse, radius) == 4);
 static_assert(sizeof(EffectParameters) == 56);
 static_assert(offsetof(EffectParameters, color) == 32);
 static_assert(offsetof(EffectParameters, enabled) == 40);
-static_assert(offsetof(EffectParameters, vector_2c) == 44);
+static_assert(offsetof(EffectParameters, displacement) == 44);
 static_assert(sizeof(void*) != 4 || sizeof(EffectRequest) == 72);
 static_assert(sizeof(void*) != 4 || offsetof(EffectRequest, parameters) == 16);
 

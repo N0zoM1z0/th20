@@ -13,8 +13,8 @@ std::int32_t __cdecl screen_draw_solid(void* task) {
     current_animation_pool->flush_draws();
     reinterpret_cast<NativeGraphicsModeAction*>(&process_graphics)->set_clip(2);
     screen_draw_rect(rectangle,
-        (static_cast<ScreenInf*>(task)->alpha_18<<24)|
-        static_cast<ScreenInf*>(task)->field_20);
+        (static_cast<ScreenInf*>(task)->alpha<<24)|
+        static_cast<ScreenInf*>(task)->param2);
     return 1;
 }
 }

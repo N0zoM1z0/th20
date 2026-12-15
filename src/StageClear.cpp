@@ -25,11 +25,11 @@ class StageClearInf final : public TaskInf {
 public:
     SprtGroupInf* file;
     SprtID panel_handle, secondary_handle;
-    std::int32_t field_1c, kind, state, bonus;
+    std::int32_t unread_state_word, kind, state, bonus;
     Timer age, secondary_age;
-    std::int32_t field_4c;
+    std::int32_t unread_word;
     std::int32_t counters[16];
-    std::int32_t field_90, field_94;
+    std::int32_t second_unread_word, third_unread_word;
 
     StageClearInf() noexcept;
     ~StageClearInf() override;
@@ -46,7 +46,7 @@ static_assert(offsetof(StageClearInf, counters) == 0x50);
 #endif
 
 namespace th20 {
-void* native_scene_task_5c6114;
+void* current_stage_clear;
 void release_scene_task(void* task);
 StageClearInf* create_stage_clear(std::int32_t kind);
 void format_grouped_score(char* buffer, std::int32_t capacity, std::int64_t score);
@@ -54,13 +54,13 @@ extern InputButtonState* process_input_views[4];
 } // namespace th20
 
 StageClearInf::StageClearInf() noexcept
-    : file(nullptr), panel_handle(), secondary_handle(), field_1c(0), kind(0), state(0), bonus(0),
-      age(), secondary_age(), field_4c(0) {
+    : file(nullptr), panel_handle(), secondary_handle(), unread_state_word(0), kind(0), state(0), bonus(0),
+      age(), secondary_age(), unread_word(0) {
     std::memset(counters, 0, sizeof(counters));
-    field_90 = 0;
-    field_94 = 0;
+    second_unread_word = 0;
+    third_unread_word = 0;
     ecl_diagnostic_hint("initialize StageClearInf\n");
-    native_scene_task_5c6114 = this;
+    current_stage_clear = this;
 }
 
 StageClearInf::~StageClearInf() {
@@ -68,7 +68,7 @@ StageClearInf::~StageClearInf() {
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
     secondary_handle.retire();
-    native_scene_task_5c6114 = nullptr;
+    current_stage_clear = nullptr;
 }
 
 void StageClearInf::enable() {
@@ -100,8 +100,8 @@ std::int32_t StageClearInf::initialize(std::int32_t selected_kind) {
 }
 
 StageClearInf* th20::create_stage_clear(std::int32_t index) {
-    if (native_scene_task_5c6114) {
-        release_scene_task(native_scene_task_5c6114);
+    if (current_stage_clear) {
+        release_scene_task(current_stage_clear);
     }
     auto* task = process_allocator->allocate_object<StageClearInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\stageclear.cpp:89 StageClearInf");
@@ -122,10 +122,10 @@ failed:
 
 namespace {
 struct StageClearRecordView : PlayerRecord {
-    std::int32_t level_84() { field_84 = std::clamp(field_84, 0, 999999); return field_84; }
-    std::int32_t level_88() { field_88 = std::clamp(field_88, 0, 999999); return field_88; }
-    std::int32_t level_8c() { field_8c = std::clamp(field_8c, 0, 999999); return field_8c; }
-    std::int32_t level_90() { field_90 = std::clamp(field_90, 0, 999999); return field_90; }
+    std::int32_t clamped_red_stones_summoned() { red_stones_summoned = std::clamp(red_stones_summoned, 0, 999999); return red_stones_summoned; }
+    std::int32_t clamped_blue_stones_summoned() { blue_stones_summoned = std::clamp(blue_stones_summoned, 0, 999999); return blue_stones_summoned; }
+    std::int32_t clamped_yellow_stones_summoned() { yellow_stones_summoned = std::clamp(yellow_stones_summoned, 0, 999999); return yellow_stones_summoned; }
+    std::int32_t clamped_green_stones_summoned() { green_stones_summoned = std::clamp(green_stones_summoned, 0, 999999); return green_stones_summoned; }
 };
 
 struct StageClearGameView {
@@ -135,7 +135,7 @@ struct StageClearGameView {
 
 void StageClearGameView::begin_stage_clear() {
     reinterpret_cast<GameInf*>(this)->game_flags.bits |= 0x40u;
-    reinterpret_cast<GameInf*>(this)->field_10c = 0;
+    reinterpret_cast<GameInf*>(this)->finish_frames = 0;
 }
 
 bool StageClearGameView::hide_clear_status() const {
@@ -162,17 +162,17 @@ std::int32_t StageClearInf::update() {
     case 1:
         reinterpret_cast<StageClearGameView*>(current_game_controller)->begin_stage_clear();
         panel_handle = file->spawn("front", 111, -1, nullptr);
-        bonus = session.clamped_field_1f4() * 100000;
-        bonus += player_record(0)->clamped_field_44() *
-            (STAGE_CLEAR_RECORD(0)->level_84() + STAGE_CLEAR_RECORD(0)->level_88() +
-             STAGE_CLEAR_RECORD(0)->level_90() + STAGE_CLEAR_RECORD(0)->level_8c());
+        bonus = session.clamped_stage() * 100000;
+        bonus += player_record(0)->clamped_point_value_bonus() *
+            (STAGE_CLEAR_RECORD(0)->clamped_red_stones_summoned() + STAGE_CLEAR_RECORD(0)->clamped_blue_stones_summoned() +
+             STAGE_CLEAR_RECORD(0)->clamped_green_stones_summoned() + STAGE_CLEAR_RECORD(0)->clamped_yellow_stones_summoned());
         bonus += (player_record(0)->stone_level_red() + player_record(0)->stone_level_blue() +
                   player_record(0)->stone_level_green() + player_record(0)->stone_level_yellow()) * 100000;
         bonus -= bonus % 10;
         session.add_score(bonus);
         state = 2;
-        field_1c = 0;
-        native_screen_stopped_5ba518 = 0;
+        unread_state_word = 0;
+        screen_effect_cancel_frames = 0;
         [[fallthrough]];
     case 2:
         state = 4;
@@ -214,17 +214,17 @@ std::int32_t StageClearInf::draw() {
             panel_handle.resolve())->color_ref())->alpha;
         {
             current_ascii->set_alpha(alpha);
-            current_ascii->set_field_1a1e4(4);
+            current_ascii->set_japanese_font(4);
             current_ascii->set_alignment(0, 0);
         }
         current_ascii->JPrintf({224.0f, 200.0f, 0.0f}, clear_status);
-        const auto red = STAGE_CLEAR_RECORD(0)->level_84();
+        const auto red = STAGE_CLEAR_RECORD(0)->clamped_red_stones_summoned();
         current_ascii->JPrintf({224.0f, 230.0f, 0.0f}, red_level, red);
-        const auto blue = STAGE_CLEAR_RECORD(0)->level_88();
+        const auto blue = STAGE_CLEAR_RECORD(0)->clamped_blue_stones_summoned();
         current_ascii->JPrintf({224.0f, 250.0f, 0.0f}, blue_level, blue);
-        const auto yellow = STAGE_CLEAR_RECORD(0)->level_8c();
+        const auto yellow = STAGE_CLEAR_RECORD(0)->clamped_yellow_stones_summoned();
         current_ascii->JPrintf({224.0f, 270.0f, 0.0f}, yellow_level, yellow);
-        const auto green = STAGE_CLEAR_RECORD(0)->level_90();
+        const auto green = STAGE_CLEAR_RECORD(0)->clamped_green_stones_summoned();
         current_ascii->JPrintf({224.0f, 290.0f, 0.0f}, green_level, green);
         char bonus_text[256];
         format_grouped_score(bonus_text, sizeof(bonus_text), bonus);

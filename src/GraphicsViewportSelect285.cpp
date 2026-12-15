@@ -19,13 +19,13 @@ void NativeGraphicsModeAction::recompute_view(ViewportState* state) {
     if (current_animation_pool)
         current_animation_pool->flush_draws();
 
-    const FVector direction = state->vector_24;
-    const FVector eye = state->vector_3c + state->vector_00;
+    const FVector direction = state->view_direction;
+    const FVector eye = state->position_offset + state->position;
     const FVector target = direction + eye;
     D3DXMatrixLookAtLH(reinterpret_cast<D3DXMATRIX*>(&state->view),
                        reinterpret_cast<const D3DXVECTOR3*>(&eye),
                        reinterpret_cast<const D3DXVECTOR3*>(&target),
-                       reinterpret_cast<const D3DXVECTOR3*>(&state->vector_18));
+                       reinterpret_cast<const D3DXVECTOR3*>(&state->up));
     D3DXMatrixPerspectiveFovLH(
         reinterpret_cast<D3DXMATRIX*>(&state->projection), state->field_of_view,
         static_cast<float>(state->viewport.width) /
@@ -37,25 +37,25 @@ void NativeGraphicsModeAction::recompute_view(ViewportState* state) {
     process_graphics.get_device()->SetTransform(D3DTS_PROJECTION,
         reinterpret_cast<const D3DMATRIX*>(&state->projection));
 
-    cross_vector3(state->vector_30, direction, state->vector_18);
-    normalize_vector3(state->vector_30, state->vector_30);
+    cross_vector3(state->right, direction, state->up);
+    normalize_vector3(state->right, state->right);
 }
 
-void NativeGraphicsModeAction::select_view_477520(int index) {
+void NativeGraphicsModeAction::select_camera_viewport(int index) {
     static_cast<Graphics*>(this)->current_viewport = &static_cast<Graphics*>(this)->viewports[index];
     recompute_current(static_cast<Graphics*>(this)->current_viewport, &static_cast<Graphics*>(this)->current_viewport->viewport);
     recompute_view(static_cast<Graphics*>(this)->current_viewport);
     static_cast<Graphics*>(this)->device->SetViewport(
         reinterpret_cast<const D3DVIEWPORT9*>(&static_cast<Graphics*>(this)->current_viewport->adjusted_viewport));
 
-    *reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(current_animation_pool) + 0xD0) =
+    current_animation_pool->viewport_offset_x =
         static_cast<float>(static_cast<Graphics*>(this)->current_viewport->offset_x);
-    *reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(current_animation_pool) + 0xD4) =
+    current_animation_pool->viewport_offset_y =
         static_cast<float>(static_cast<Graphics*>(this)->current_viewport->offset_y);
-    static_cast<Graphics*>(this)->field_b04 = 0;
-    *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(current_animation_pool) + 0xC8) =
+    static_cast<Graphics*>(this)->unread_viewport_word = 0;
+    reinterpret_cast<std::uint32_t&>(current_animation_pool->viewport_origin_x) =
         *reinterpret_cast<const std::uint32_t*>(&static_cast<Graphics*>(this)->current_viewport->points[2].x);
-    *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(current_animation_pool) + 0xCC) =
+    reinterpret_cast<std::uint32_t&>(current_animation_pool->viewport_origin_y) =
         *reinterpret_cast<const std::uint32_t*>(&static_cast<Graphics*>(this)->current_viewport->points[2].y);
 }
 

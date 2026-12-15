@@ -6,10 +6,10 @@
 #include <cstdint>
 
 namespace th20 {
-extern const std::int32_t native_player_direction_table[9][2] = {
+extern const std::int32_t player_direction_steps[9][2] = {
     { 0,  0}, { 0, -1}, { 0,  1},
     {-1,  0}, { 1,  0}, {-1, -1},
     { 1, -1}, {-1,  1}, { 1,  1},
 };
-static_assert(sizeof(native_player_direction_table) == 72);
+static_assert(sizeof(player_direction_steps) == 72);
 } // namespace th20

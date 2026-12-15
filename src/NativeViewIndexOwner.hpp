@@ -6,7 +6,7 @@ namespace th20 {
 // the field at +0x6C4 is currently assigned a semantic role.
 struct NativeViewIndexOwner {
     std::uint8_t unknown_000_6c4[0x6c4];
-    std::int32_t view_index_6c4;
+    std::int32_t view_index;
 };
-static_assert(offsetof(NativeViewIndexOwner,view_index_6c4)==0x6c4);
+static_assert(offsetof(NativeViewIndexOwner,view_index)==0x6c4);
 }

@@ -2,16 +2,16 @@
 #include "Animation.hpp"
 namespace th20 {
 std::int32_t ShotInf::finish_hit() {
-    if (byte_114==0) {
-        auto* animation=handle_18.resolve();
+    if (piercing==0) {
+        auto* animation=this->animation.resolve();
         motion.position_ref().z=0.1f;
         animation->interrupt_mode1();
-        field_9c=2;
+        state=2;
         auto& movement=motion; movement.set_speed(motion.speed()/8.0f);
-        animation->vector_5bc=motion.position_ref();
+        animation->entity_position=motion.position_ref();
         damage.retire();
         damage=0;
     }
-    return field_ac;
+    return damage_amount;
 }
 }

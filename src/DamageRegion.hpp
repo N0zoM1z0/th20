@@ -30,18 +30,18 @@ class HitInf {
 public:
     IntrusiveLink<HitInf> link;
     DamageRegionFlags flags;
-    float radius_a, radius_b, value_20;
+    float radius_a, radius_b, radius_growth;
     Angle angle;
     float angular_velocity;
     Vector2 dimensions;
     Motion motion;
     Timer timer;
     DamageHandle identifier;
-    std::int32_t value_90, damage, value_98, value_9c, value_a0;
+    std::int32_t shot_id, damage, accumulated_damage, damage_limit, hit_interval;
     Identifier32 target;
     std::int32_t cooldown, group;
     Identifier32 animation;
-    std::int32_t value_b4, sides, value_bc;
+    std::int32_t callback_index, sides, view_index;
     Context* context;
 
     HitInf() noexcept;
@@ -65,10 +65,10 @@ public:
     void set_beam_angle(float value);
     std::int32_t damage_value() const;
     float width_value() const;
-    void set_value_a0(std::int32_t value);
-    void set_value_9c(std::int32_t value);
-    void set_value_b4(std::int32_t value);
-    void set_value_90(std::int32_t value);
+    void set_hit_interval(std::int32_t value);
+    void set_damage_limit(std::int32_t value);
+    void set_callback_index(std::int32_t value);
+    void set_shot_id(std::int32_t value);
     void enable_flag4();
     void set_bit6(std::uint32_t value);
     void set_speed(float value);

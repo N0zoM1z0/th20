@@ -4,17 +4,17 @@
 namespace th20 {
 
 FVector& SprtInf::raw_world_position(FVector& output) {
-    output = vector_5bc + base.vector_2c + base.vector_484;
+    output = entity_position + base.position + base.position_offset;
     transform_raw_position(output);
     return output;
 }
 
 FVector& SprtInf::transform_raw_position(FVector& value) {
-    if (parent_558 && !((base.flags.word_04 >> 12) & 1u)) {
-        if ((base.flags.word_04 >> 5) & 1u)
-            rotate_xy(value, value, parent_558->rotation_z_value());
+    if (root && !((base.flags.state_flags >> 12) & 1u)) {
+        if ((base.flags.state_flags >> 5) & 1u)
+            rotate_xy(value, value, root->rotation_z_value());
         FVector parent_position;
-        parent_558->raw_world_position(parent_position);
+        root->raw_world_position(parent_position);
         value += parent_position;
     }
     return value;

@@ -3,12 +3,12 @@
 namespace th20 {
 
 std::int32_t LaserCurveInf::update() {
-    if (slot_18() != 0)
+    if (advance() != 0)
         return -1;
     check_player_collision(0);
     animation_0.update();
     animation_1.update();
-    timer_48 += field_84_real * field_88_real;
+    path_time += frame_time_scale * time_scale;
     flags &= ~0x20u;
     return 0;
 }

@@ -23,3 +23,7 @@ Points the reviewers flagged:
   numbering.
 - Rows naming a field `unread_*` mean nothing in the reconstructed source
   reads it.
+
+Rounds 2 and 3 (`round2-*.tsv`, `round3-*.tsv`) were applied on
+2026-12-15; see [SEMANTIC_HISTORY.md](../SEMANTIC_HISTORY.md). Their line
+numbers refer to the working tree before that batch.

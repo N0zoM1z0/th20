@@ -1,6 +1,7 @@
 // Whole original 583B/160-i386 alternating LINESTRIP strict exact.
 // True signed i%2 and 20B perimeter geometry, 6 E8/5 HIGHLOW actual
 // native PE sites and complete 583/583 strict relocated bytes match.
+#include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "SpriteVertices.hpp"
 #include "Graphics.hpp"
@@ -11,9 +12,8 @@
 
 namespace th20 {
 void polar2(Vector2&,float,float);
-extern const float native_one,native_pi,native_two;
 
-std::int32_t SprtCtrlInf::draw_shape_43dce0(
+std::int32_t SprtCtrlInf::draw_alternate_line(
         float x,float y,float radius_a,float radius_b,float start_angle,
         std::int32_t segment_count,std::uint32_t perimeter_color) {
     if (reinterpret_cast<std::uintptr_t>(
@@ -24,7 +24,7 @@ std::int32_t SprtCtrlInf::draw_shape_43dce0(
     flush_draws();
     SpriteColoredVertex* current=this->colored_current;
     float current_angle=start_angle;
-    start_angle=(native_pi*native_two)/static_cast<float>(segment_count);
+    start_angle=(constants::pi*constants::two)/static_cast<float>(segment_count);
     for (std::int32_t i=0;i<segment_count+1;++i) {
         float chosen_radius;
         if (i%2==0) chosen_radius=radius_a;
@@ -33,20 +33,20 @@ std::int32_t SprtCtrlInf::draw_shape_43dce0(
         current->position.x+=x;
         current->position.y+=y;
         current->position.z=0.0f;
-        current->reciprocal_w=native_one;
+        current->reciprocal_w=constants::one;
         current->color=perimeter_color;
-        current->position.x+=this->field_d0;
-        current->position.y+=this->field_d4;
+        current->position.x+=this->viewport_offset_x;
+        current->position.y+=this->viewport_offset_y;
         ++current;
         current_angle=add_angles(current_angle,start_angle);
     }
-    this->field_6000e0e=1;
+    this->vertex_stream_cache=1;
     this->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_LINESTRIP,segment_count,
         this->colored_current,sizeof(SpriteColoredVertex));
     this->colored_current+=segment_count+1;
-    ++this->field_c4;
+    ++this->draw_call_count;
     return 0;
 }
 }

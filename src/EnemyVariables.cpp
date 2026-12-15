@@ -8,9 +8,9 @@ std::int32_t* EnemyInf::integer_destination(std::int32_t index) {
     case -9984: return reinterpret_cast<std::int32_t*>(&state.counters.script_integer_1);
     case -9983: return reinterpret_cast<std::int32_t*>(&state.counters.script_integer_2);
     case -9982: return reinterpret_cast<std::int32_t*>(&state.counters.script_integer_3);
-    case -9949: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.field_38);
-    case -9948: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.field_3c);
-    case -9947: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.field_40);
+    case -9949: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.miss_count);
+    case -9948: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.bomb_count);
+    case -9947: return reinterpret_cast<std::int32_t*>(&context->enemy_controller()->data.capture_eligible);
     case -9943: return context->enemy_controller()->selected(0) ? reinterpret_cast<std::int32_t*>(&context->enemy_controller()->selected(0)->state.counters.script_integer_0) : reinterpret_cast<std::int32_t*>(&state.counters.script_integer_0);
     case -9942: return context->enemy_controller()->selected(0) ? reinterpret_cast<std::int32_t*>(&context->enemy_controller()->selected(0)->state.counters.script_integer_1) : reinterpret_cast<std::int32_t*>(&state.counters.script_integer_1);
     case -9941: return context->enemy_controller()->selected(0) ? reinterpret_cast<std::int32_t*>(&context->enemy_controller()->selected(0)->state.counters.script_integer_2) : reinterpret_cast<std::int32_t*>(&state.counters.script_integer_2);

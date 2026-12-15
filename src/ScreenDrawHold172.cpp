@@ -1,12 +1,8 @@
 // Original 172B ScreenInf hold draw callback at 0x00424E80.
+#include "FloatConstants.hpp"
 #include "NativeScreenEffect.hpp"
 #include <cstdint>
 namespace th20 {
-extern const float native_screen_rect_width_640_56cdac;
-extern const float native_screen_rect_inner_width_384_56cda4;
-extern const float native_screen_half_2_56c8d0;
-extern const float native_screen_top_16_56cd90;
-extern const float native_screen_height_448_56d7c0;
 extern void __cdecl screen_draw_rect(const float* rectangle,std::uint32_t color);
 std::int32_t __cdecl screen_draw_hold(void* task) {
     struct ScreenHoldDrawLocals {
@@ -16,17 +12,17 @@ std::int32_t __cdecl screen_draw_hold(void* task) {
         float right;
         float bottom;
     } locals;
-    locals.view_slot=static_cast<ScreenInf*>(task)->view_40;
-    locals.left=(native_screen_rect_width_640_56cdac-
-                 native_screen_rect_inner_width_384_56cda4)/native_screen_half_2_56c8d0;
-    locals.top=native_screen_top_16_56cd90;
-    locals.right=(native_screen_rect_width_640_56cdac-
-                  native_screen_rect_inner_width_384_56cda4)/native_screen_half_2_56c8d0+
-                  native_screen_rect_inner_width_384_56cda4;
-    locals.bottom=native_screen_top_16_56cd90+native_screen_height_448_56d7c0;
+    locals.view_slot=static_cast<ScreenInf*>(task)->point_index;
+    locals.left=(constants::six_hundred_forty-
+                 constants::three_hundred_eighty_four)/constants::two;
+    locals.top=constants::sixteen;
+    locals.right=(constants::six_hundred_forty-
+                  constants::three_hundred_eighty_four)/constants::two+
+                  constants::three_hundred_eighty_four;
+    locals.bottom=constants::sixteen+constants::four_hundred_forty_eight;
     screen_draw_rect(&locals.left,
-        (static_cast<ScreenInf*>(task)->alpha_18<<24)|
-        static_cast<ScreenInf*>(task)->field_20);
+        (static_cast<ScreenInf*>(task)->alpha<<24)|
+        static_cast<ScreenInf*>(task)->param2);
     return 1;
 }
 }

@@ -10,8 +10,8 @@ int __cdecl apply_shot_hit(HitInf* region, const FVector& position,
                            const Vector2* size, float direction, float radius) {
     ShotInf* shot = region->player_shot();
     [[maybe_unused]] FVector contact = position;
-    if (shot->field_4c) {
-        int damage = (shot->*shot->field_4c)(position, size, direction, radius);
+    if (shot->hit_callback) {
+        int damage = (shot->*shot->hit_callback)(position, size, direction, radius);
         return damage;
     }
     return shot->finish_hit();
@@ -23,8 +23,8 @@ int __cdecl apply_single_damage(HitInf* region, const FVector& position,
     FVector contact = region->position() + position;
     contact /= 2.0f;
     contact.z = 0.0f;
-    int damage = shot->field_ac;
-    shot->field_ac = 1;
+    int damage = shot->damage_amount;
+    shot->damage_amount = 1;
     return damage;
 }
 
@@ -53,7 +53,7 @@ int HitCtrlInf::query_damage(const FVector& position, const Vector2* bounds, flo
         for (auto it = list.begin(), *end = list.end(); it.differs(end); it.advance()) {
             auto* link = it.get();
             ++visits;
-            if (!link->node_access()->timer.every(link->node_access()->value_a0)) continue;
+            if (!link->node_access()->timer.every(link->node_access()->hit_interval)) continue;
             if (link->node_access()->cooldown > 0) continue;
             if (!link->node_access()->damage) continue;
             if (!link->node_access()->intersects(&position, bounds, angle, radius)) continue;
@@ -75,17 +75,17 @@ int HitCtrlInf::query_damage(const FVector& position, const Vector2* bounds, flo
             }
             if (secondary_damage && link->node_access()->flags.fields.bit4) *secondary_damage = 1;
             HitInf* region = link->node_access();
-            if (link->node_access()->value_9c < 9999999 &&
-                link->node_access()->value_9c <= link->node_access()->value_98) {
+            if (link->node_access()->damage_limit < 9999999 &&
+                link->node_access()->damage_limit <= link->node_access()->accumulated_damage) {
                 // The original continues with the saved region and re-reads the link.
                 link->node_access()->retire();
             }
             damage = region->damage;
             if (!preview) {
-                region->value_98 += link->node_access()->damage;
-                if (region->value_b4) {
+                region->accumulated_damage += link->node_access()->damage;
+                if (region->callback_index) {
                     region->animation.value = target.value;
-                    int result = damage_callbacks[region->value_b4](link->node_access(), position, bounds, angle, radius);
+                    int result = damage_callbacks[region->callback_index](link->node_access(), position, bounds, angle, radius);
                     if (result >= 0) damage = result;
                 }
             }

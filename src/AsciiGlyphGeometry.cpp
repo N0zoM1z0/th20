@@ -3,17 +3,17 @@
 namespace th20 {
 
 void SprtInf::set_base_position_x(float x) {
-    base.vector_2c.x = x;
+    base.position.x = x;
 }
 
 void SprtInf::set_base_position_y(float y) {
-    base.vector_2c.y = y;
+    base.position.y = y;
 }
 
 void SprtInf::set_sprite_size(float width, float height) {
-    base.vector_70.x = width;
-    base.vector_70.y = height;
-    base.flags.word_04 |= 4u;
+    base.sprite_size.x = width;
+    base.sprite_size.y = height;
+    base.flags.state_flags |= 4u;
 }
 
 } // namespace th20

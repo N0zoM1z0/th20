@@ -40,7 +40,7 @@ void TextJobTask::operator()() const {
         return;
     }
     current_animation_pool->draw_formatted_text(
-        &job->animation, job->field_650, job->shadow_color, job->font,
+        &job->animation, job->text_color, job->shadow_color, job->font,
         0, job->spacing, reinterpret_cast<std::int32_t>(&job->ready),
         // The upload job publishes ready itself; the native notification is empty.
         [] {}, text.c_str());
@@ -61,19 +61,19 @@ void __cdecl AsciiInf::JPrintf(const FVector& position, std::string_view format,
         auto* end = list.end();
         for (; it.differs(end); it.advance()) {
             auto* link = it.get();
-            if (link->node_access()->text == text && link->node_access()->font == field_1a1e4) {
+            if (link->node_access()->text == text && link->node_access()->font == japanese_font) {
                 cached = link->node_access();
                 if (cached->frames == 0) {
                     cached->position.x = position.x * window_state.scale;
                     cached->position.y = position.y * window_state.scale;
                     cached->color = color;
                     cached->shadow_color = shadow_color;
-                    cached->field_650 = field_1a1c8;
+                    cached->text_color = text_color;
                     cached->frames = 1;
                 } else {
                     auto* job = process_allocator->allocate_object<JapaneseStrInf>(
                         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\ascii.cpp:1118 JapaneseStrInf");
-                    job->font = field_1a1e4;
+                    job->font = japanese_font;
                     job->measured = cached->measured;
                     job->atlas = cached->atlas;
                     text_animation_file()->initialize_sprite(&job->animation, 52);
@@ -92,13 +92,13 @@ void __cdecl AsciiInf::JPrintf(const FVector& position, std::string_view format,
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\ascii.cpp:1139 JapaneseStrInf");
         prepare_text_job(position, job);
         text_animation_file()->initialize_sprite(&job->animation, 27);
-        job->font = field_1a1e4;
+        job->font = japanese_font;
         if (!job->spacing) {
-            job->measured = measure_glyph_text(text.c_str(), field_1a1e4);
+            job->measured = measure_glyph_text(text.c_str(), japanese_font);
             job->atlas.width = job->measured.x;
             job->atlas.height = job->measured.y;
         } else {
-            job->measured = measure_glyph_text("\x89\xbc", field_1a1e4);
+            job->measured = measure_glyph_text("\x89\xbc", japanese_font);
             job->measured.x += static_cast<int>(text.size()) * job->spacing;
             job->atlas.width = job->measured.x;
             job->atlas.height = job->measured.y;
@@ -115,7 +115,7 @@ void __cdecl AsciiInf::JPrintf(const FVector& position, std::string_view format,
         job->ready = false;
         job->cancelled = false;
         job->text = text;
-        this->enqueue_470180(
+        this->enqueue_task(
             std::function<void()>(TextJobTask(job, text)));
     }
 }

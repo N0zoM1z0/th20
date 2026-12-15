@@ -5,7 +5,7 @@
 #include <cstdint>
 namespace th20 {
 struct NativeParticleAnimationAccess : SprtInf {
-    std::int32_t age_45d0a0() const;
+    std::int32_t age_value() const;
     std::uint32_t& color_ref();
 };
 static_assert(sizeof(NativeParticleAnimationAccess)==sizeof(SprtInf));

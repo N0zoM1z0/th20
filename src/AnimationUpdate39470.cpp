@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "Animation.hpp"
 #include "ParticleEffectInfoLookup26.hpp"
 #include "TextLine.hpp"
@@ -34,9 +35,7 @@ extern "C" {
 
 extern GameInf* current_game_controller;
 extern GameRandom progress_random;
-extern const FVector native_animation_zero_tangent;
-extern const float native_zero_56e0e8, native_one, native_two, native_four;
-extern const float native_half, native_pi, native_negative_one;
+extern const FVector animation_zero_tangent;
 
 // Every original VM helper call below is expressed through a maintained C++
 // owner. No numeric-address call adapters or generic call views remain.
@@ -45,14 +44,14 @@ std::int32_t SprtInf::update() {
 
   float initial_clock_value;
 
-  if ((base.flags.word_1c & 1) != 0) {
+  if ((base.flags.suspend_flags & 1) != 0) {
     return 0;
   }
   initial_clock_value = static_cast<float>(default_timer_clock);
-  if ((base.flags.word_04 >> 8 & 1) != 0) {
-    default_timer_clock.set(native_one);
+  if ((base.flags.state_flags >> 8 & 1) != 0) {
+    default_timer_clock.set(constants::one);
   }
-  if (native_zero_56e0e8 < this->slowdown()) {
+  if (constants::zero < this->slowdown()) {
     const float slowdown = this->slowdown();
     default_timer_clock.set(initial_clock_value - slowdown * initial_clock_value);
     if (static_cast<float>(default_timer_clock) < 0.0f) {
@@ -60,73 +59,73 @@ std::int32_t SprtInf::update() {
     }
   }
   if (this->callback && this->callback->update() != 0) {
-    goto LAB_00434fd1;
+    goto return_finished;
   }
-  if (field_5dc != nullptr && this->field_5dc(this) != 0) {
-    goto LAB_00434fd1;
+  if (update_callback != nullptr && this->update_callback(this) != 0) {
+    goto return_finished;
   }
   // Preserve the two native early-out gates as distinct control-flow tests.
-  if (base.field_28 < 0) goto LAB_00434fb5;
-  if ((base.flags.word_04 >> 0x19 & 1) != 0) goto LAB_00434fb5;
+  if (base.instruction_offset < 0) goto return_alive;
+  if ((base.flags.state_flags >> 0x19 & 1) != 0) goto return_alive;
   {
-    timer_4d8++;
+    age++;
     AnmInstruction *instruction;
-    if (base.field_438 != 0) {
-      SprtGroupInf* local_774;
-      int local_770;
-      local_774 = this->previous_file();
-      local_770 = base.field_24;
+    if (base.pending_interrupt != 0) {
+      SprtGroupInf* interrupt_file;
+      int interrupt_script_index;
+      interrupt_file = this->previous_file();
+      interrupt_script_index = base.script_index;
       instruction = reinterpret_cast<AnmInstruction*>(
-          reinterpret_cast<std::uintptr_t>(local_774->script(local_770)) + base.field_28);
-      goto LAB_0042de0b;
+          reinterpret_cast<std::uintptr_t>(interrupt_file->script(interrupt_script_index)) + base.instruction_offset);
+      goto run_interrupt;
     }
-    if (base.flags.bits_08.mode == 1 && current_game_controller != nullptr &&
-        current_game_controller->animation_frozen() != 0) goto LAB_00434fb5;
+    if (base.flags.render_bits.mode == 1 && current_game_controller != nullptr &&
+        current_game_controller->animation_frozen() != 0) goto return_alive;
     {
-      SprtGroupInf* local_77c;
-      int local_778;
-LAB_0042b831:
-      local_77c = this->previous_file();
-      local_778 = base.field_24;
+      SprtGroupInf* fetch_file;
+      int fetch_script_index;
+fetch_instruction:
+      fetch_file = this->previous_file();
+      fetch_script_index = base.script_index;
       instruction = reinterpret_cast<AnmInstruction*>(
-          reinterpret_cast<std::uintptr_t>(local_77c->script(local_778)) + base.field_28);
-      if (instruction->frame <= static_cast<std::int32_t>(timer_4c8)) {
+          reinterpret_cast<std::uintptr_t>(fetch_file->script(fetch_script_index)) + base.instruction_offset);
+      if (instruction->frame <= static_cast<std::int32_t>(script_time)) {
       switch (instruction->opcode) {
       default: break;
       case -1:
       case 0x1: {
-        base.flags.bits_02.bit_10 = 0;
-        base.field_28 = 0xffffffff;
-        goto LAB_00434fd1;
+        base.flags.visibility_bits.visible = 0;
+        base.instruction_offset = 0xffffffff;
+        goto return_finished;
       }
       case 0x2: {
-        base.field_28 = 0xffffffff;
-        goto LAB_00434fb5;
+        base.instruction_offset = 0xffffffff;
+        goto return_alive;
       }
       case 0x1b0: {
-        std::uint32_t local_554;
+        std::uint32_t ignore_game_speed_value;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_554 = this->integer_value((&instruction->first_operand)[0]);
+          ignore_game_speed_value = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_554 = (&instruction->first_operand)[0];
+          ignore_game_speed_value = (&instruction->first_operand)[0];
         }
-        base.flags.bits_04.bit_8 = static_cast<std::uint8_t>(local_554);
+        base.flags.state_bits.ignore_game_speed = static_cast<std::uint8_t>(ignore_game_speed_value);
         break;
       }
       case 0x1f4: {
-        SprtGroupInf* local_57c;
-        SprtInf* local_780;
-        std::uint32_t local_558;
-        local_57c = this->previous_file();
-        local_780 = this;
+        SprtGroupInf* child_file;
+        SprtInf* child_parent;
+        std::uint32_t child_script;
+        child_file = this->previous_file();
+        child_parent = this;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_558 = this->integer_value((&instruction->first_operand)[0]);
+          child_script = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_558 = (&instruction->first_operand)[0];
+          child_script = (&instruction->first_operand)[0];
         }
-        local_57c->spawn_child(local_558,local_780,0);
+        child_file->spawn_child(child_script,child_parent,0);
         break;
       }
       case 0x1f9: {
@@ -135,12 +134,12 @@ LAB_0042b831:
                 (instruction->operand_flags & 1U) != 0
                     ? this->integer_value((&instruction->first_operand)[0])
                     : (&instruction->first_operand)[0],
-                this, (base.flags.word_04 >> 0x12 & 1) != 0 ? 4 : 0);
-        SprtInf* local_564 = local_handle.resolve();
-        local_564->base.vector_484.x = (instruction->operand_flags & 2U) != 0
+                this, (base.flags.state_flags >> 0x12 & 1) != 0 ? 4 : 0);
+        SprtInf* positioned_child = local_handle.resolve();
+        positioned_child->base.position_offset.x = (instruction->operand_flags & 2U) != 0
             ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1])
             : reinterpret_cast<float*>(&instruction->first_operand)[1];
-        local_564->base.vector_484.y = (instruction->operand_flags & 4U) != 0
+        positioned_child->base.position_offset.y = (instruction->operand_flags & 4U) != 0
             ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2])
             : reinterpret_cast<float*>(&instruction->first_operand)[2];
         break;
@@ -151,66 +150,66 @@ LAB_0042b831:
                 (instruction->operand_flags & 1U) != 0
                     ? this->integer_value((&instruction->first_operand)[0])
                     : (&instruction->first_operand)[0],
-                this, (base.flags.word_04 >> 0x12 & 1) != 0 ? 6 : 2);
-        SprtInf* local_f4 = local_handle.resolve();
-        local_f4->base.vector_484.x = (instruction->operand_flags & 2U) != 0
+                this, (base.flags.state_flags >> 0x12 & 1) != 0 ? 6 : 2);
+        SprtInf* positioned_front_child = local_handle.resolve();
+        positioned_front_child->base.position_offset.x = (instruction->operand_flags & 2U) != 0
             ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1])
             : (reinterpret_cast<float*>(&instruction->first_operand)[1]);
-        local_f4->base.vector_484.y = (instruction->operand_flags & 4U) != 0
+        positioned_front_child->base.position_offset.y = (instruction->operand_flags & 4U) != 0
             ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2])
             : (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         break;
       }
       case 0x1f6: {
-        SprtGroupInf* local_59c;
-        SprtInf* local_598;
-        std::uint32_t local_fc;
-        local_59c = this->previous_file();
-        local_598 = this;
+        SprtGroupInf* front_child_file;
+        SprtInf* front_child_parent;
+        std::uint32_t front_child_script;
+        front_child_file = this->previous_file();
+        front_child_parent = this;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_fc = this->integer_value((&instruction->first_operand)[0]);
+          front_child_script = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_fc = (&instruction->first_operand)[0];
+          front_child_script = (&instruction->first_operand)[0];
         }
-        local_59c->spawn_child(local_fc,local_598,2);
+        front_child_file->spawn_child(front_child_script,front_child_parent,2);
         break;
       }
       case 0x1f5: {
-        SprtGroupInf* local_5a4;
-        SprtInf* local_5a0;
-        std::uint32_t local_100;
-        local_5a4 = this->previous_file();
-        local_5a0 = this;
+        SprtGroupInf* secondary_child_file;
+        SprtInf* secondary_child_parent;
+        std::uint32_t secondary_child_script;
+        secondary_child_file = this->previous_file();
+        secondary_child_parent = this;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_100 = this->integer_value((&instruction->first_operand)[0]);
+          secondary_child_script = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_100 = (&instruction->first_operand)[0];
+          secondary_child_script = (&instruction->first_operand)[0];
         }
-        local_5a4->spawn_child(local_100,local_5a0,4);
+        secondary_child_file->spawn_child(secondary_child_script,secondary_child_parent,4);
         break;
       }
       case 0x1f7: {
-        SprtGroupInf* local_5ac;
-        SprtInf* local_5a8;
-        std::uint32_t local_104;
-        local_5ac = this->previous_file();
-        local_5a8 = this;
+        SprtGroupInf* secondary_front_child_file;
+        SprtInf* secondary_front_child_parent;
+        std::uint32_t secondary_front_child_script;
+        secondary_front_child_file = this->previous_file();
+        secondary_front_child_parent = this;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_104 = this->integer_value((&instruction->first_operand)[0]);
+          secondary_front_child_script = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_104 = (&instruction->first_operand)[0];
+          secondary_front_child_script = (&instruction->first_operand)[0];
         }
-        local_5ac->spawn_child(local_104,local_5a8,6);
+        secondary_front_child_file->spawn_child(secondary_front_child_script,secondary_front_child_parent,6);
         break;
       }
       case 0x1fd: {
         std::uint32_t *puVar5;
         std::uint32_t *puVar10;
-        if (parent_55c != nullptr) {
-          base.variables = parent_55c->base.variables;
+        if (parent != nullptr) {
+          base.variables = parent->base.variables;
         }
         break;
       }
@@ -219,119 +218,119 @@ LAB_0042b831:
             (instruction->operand_flags & 1U) != 0
                 ? this->integer_value((&instruction->first_operand)[0])
                 : (&instruction->first_operand)[0], this, 0);
-        SprtInf* local_114 = local_handle.resolve();
-        FVector local_a8{
+        SprtInf* updated_positioned_child = local_handle.resolve();
+        FVector transformed_child_offset{
             (instruction->operand_flags & 2U) != 0 ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]) : (reinterpret_cast<float*>(&instruction->first_operand)[1]),
             (instruction->operand_flags & 4U) != 0 ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]) : (reinterpret_cast<float*>(&instruction->first_operand)[2]),
             0.0f};
-        this->transform_direction(local_a8,1,1);
-        local_114->base.vector_484.x = local_a8.x;
-        local_114->base.vector_484.y = local_a8.y;
+        this->transform_direction(transformed_child_offset,1,1);
+        updated_positioned_child->base.position_offset.x = transformed_child_offset.x;
+        updated_positioned_child->base.position_offset.y = transformed_child_offset.y;
         break;
       }
       case 0x1f8: {
-        SprtGroupInf* local_5c0;
-        SprtInf* local_5bc;
-        std::uint32_t local_118;
-        local_5c0 = this->previous_file();
-        local_5bc = this;
+        SprtGroupInf* updated_child_file;
+        SprtInf* updated_child_parent;
+        std::uint32_t updated_child_script;
+        updated_child_file = this->previous_file();
+        updated_child_parent = this;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_118 = this->integer_value((&instruction->first_operand)[0]);
+          updated_child_script = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_118 = (&instruction->first_operand)[0];
+          updated_child_script = (&instruction->first_operand)[0];
         }
-        local_5c0->spawn_child_and_update(local_118,local_5bc,0);
+        updated_child_file->spawn_child_and_update(updated_child_script,updated_child_parent,0);
         break;
       }
       case 0x1fc: {
-        std::uint32_t local_11c;
+        std::uint32_t effect_index;
         EffectInf* const effect_info=particle_effect_info_for_session(0);
-        SprtInf* const local_5c4 = this;
+        SprtInf* const effect_parameter_owner = this;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_11c = this->integer_value((&instruction->first_operand)[0]);
+          effect_index = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_11c = (&instruction->first_operand)[0];
+          effect_index = (&instruction->first_operand)[0];
         }
         // The original VM forwards its SprtInf receiver as both the
         // opaque effect-parameter payload and the existing-animation owner.
         effect_info->spawn_effect(
-            local_11c,*reinterpret_cast<const EffectParameters*>(local_5c4),this);
+            effect_index,*reinterpret_cast<const EffectParameters*>(effect_parameter_owner),this);
         break;
       }
       case 0x13f: {
-        SprtGroupInf* local_5ec;
-        float local_5e0;
-        float local_5dc;
-        float local_5d8;
-        float local_5d4;
-        float local_5d0;
-        float local_5cc;
-        std::uint32_t local_12c;
-        std::uint32_t local_128;
-        std::uint32_t local_124;
-        std::uint32_t local_120;
-        std::uint32_t local_d8;
-        base.flags.bits_02.bit_10 = 1;
+        SprtGroupInf* directional_sprite_file;
+        float up_range_angle_low;
+        float up_range_angle_high;
+        float down_range_angle_high;
+        float down_range_angle_low;
+        float right_range_angle_high;
+        float right_range_angle_low;
+        std::uint32_t left_sprite_operand;
+        std::uint32_t up_sprite_operand;
+        std::uint32_t down_sprite_operand;
+        std::uint32_t right_sprite_operand;
+        std::uint32_t directional_sprite_index;
+        base.flags.visibility_bits.visible = 1;
         // Ordered angle intervals; each getter is evaluated only if needed.
-        if ((static_cast<float>((local_5cc = this->rotation_z_value())) > -(native_pi / native_four)) &&
-            (native_pi / native_four > (local_5d0 = this->rotation_z_value()))) {
+        if ((static_cast<float>((right_range_angle_low = this->rotation_z_value())) > -(constants::pi / constants::four)) &&
+            (constants::pi / constants::four > (right_range_angle_high = this->rotation_z_value()))) {
             if ((instruction->operand_flags & 1U) != 0) {
-              local_120 = this->integer_value((&instruction->first_operand)[0]);
+              right_sprite_operand = this->integer_value((&instruction->first_operand)[0]);
             }
             else {
-              local_120 = (&instruction->first_operand)[0];
+              right_sprite_operand = (&instruction->first_operand)[0];
             }
-            local_d8 = local_120;
+            directional_sprite_index = right_sprite_operand;
         }
-        else if ((native_pi / native_four <= static_cast<float>((local_5d4 = this->rotation_z_value()))) &&
-            ((local_5d8 = this->rotation_z_value()) < native_pi / native_two + native_pi / native_four)) {
+        else if ((constants::pi / constants::four <= static_cast<float>((down_range_angle_low = this->rotation_z_value()))) &&
+            ((down_range_angle_high = this->rotation_z_value()) < constants::pi / constants::two + constants::pi / constants::four)) {
             if ((instruction->operand_flags & 8U) != 0) {
-              local_124 = this->integer_value((&instruction->first_operand)[3]);
+              down_sprite_operand = this->integer_value((&instruction->first_operand)[3]);
             }
             else {
-              local_124 = (&instruction->first_operand)[3];
+              down_sprite_operand = (&instruction->first_operand)[3];
             }
-            local_d8 = local_124;
+            directional_sprite_index = down_sprite_operand;
         }
-        else if (((local_5dc = this->rotation_z_value()) <= -(native_pi / native_four)) &&
-            (static_cast<float>((local_5e0 = this->rotation_z_value())) > -(native_pi / native_two) - native_pi / native_four)) {
+        else if (((up_range_angle_high = this->rotation_z_value()) <= -(constants::pi / constants::four)) &&
+            (static_cast<float>((up_range_angle_low = this->rotation_z_value())) > -(constants::pi / constants::two) - constants::pi / constants::four)) {
             if ((instruction->operand_flags & 4U) != 0) {
-              local_128 = this->integer_value((&instruction->first_operand)[2]);
+              up_sprite_operand = this->integer_value((&instruction->first_operand)[2]);
             }
             else {
-              local_128 = (&instruction->first_operand)[2];
+              up_sprite_operand = (&instruction->first_operand)[2];
             }
-            local_d8 = local_128;
+            directional_sprite_index = up_sprite_operand;
         }
         else {
           if ((instruction->operand_flags & 2U) != 0) {
-            local_12c = this->integer_value((&instruction->first_operand)[1]);
+            left_sprite_operand = this->integer_value((&instruction->first_operand)[1]);
           }
           else {
-            local_12c = (&instruction->first_operand)[1];
+            left_sprite_operand = (&instruction->first_operand)[1];
           }
-          local_d8 = local_12c;
+          directional_sprite_index = left_sprite_operand;
         }
-        if (field_5e0 != nullptr) {
-          local_d8 = this->field_5e0(this,local_d8);
+        if (sprite_remap_callback != nullptr) {
+          directional_sprite_index = this->sprite_remap_callback(this,directional_sprite_index);
         }
-        if ((int)local_d8 < 0) {
+        if ((int)directional_sprite_index < 0) {
           reinterpret_cast<SprtGroupInf*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
         }
         else {
-          local_5ec = this->previous_file();
-          local_5ec->apply_sprite(this, local_d8);
+          directional_sprite_file = this->previous_file();
+          directional_sprite_file->apply_sprite(this, directional_sprite_index);
         }
-        base.field_43c = static_cast<std::int32_t>(timer_4c8);
+        base.sprite_change_time = static_cast<std::int32_t>(script_time);
         break;
       }
       case 0x12c: {
         int sprite_index;
-        base.flags.bits_02.bit_10 = 1;
-        if (field_5e0 != nullptr) {
-          sprite_index = field_5e0(this,
+        base.flags.visibility_bits.visible = 1;
+        if (sprite_remap_callback != nullptr) {
+          sprite_index = sprite_remap_callback(this,
               (instruction->operand_flags & 1U) != 0
               ? this->integer_value((&instruction->first_operand)[0])
               : (&instruction->first_operand)[0]);
@@ -348,14 +347,14 @@ LAB_0042b831:
           auto* file = this->previous_file();
           file->apply_sprite(this, sprite_index);
         }
-        base.field_43c = static_cast<std::int32_t>(timer_4c8);
+        base.sprite_change_time = static_cast<std::int32_t>(script_time);
         break;
       }
       case 0x12d: {
         int sprite_index;
-        base.flags.bits_02.bit_10 = 1;
-        if (field_5e0 != nullptr) {
-          sprite_index = field_5e0(this,
+        base.flags.visibility_bits.visible = 1;
+        if (sprite_remap_callback != nullptr) {
+          sprite_index = sprite_remap_callback(this,
               ((instruction->operand_flags & 1U) != 0
               ? this->integer_value((&instruction->first_operand)[0])
               : (&instruction->first_operand)[0]) +
@@ -378,302 +377,302 @@ LAB_0042b831:
           auto* file = this->previous_file();
           file->apply_sprite(this, sprite_index);
         }
-        base.field_43c = static_cast<std::int32_t>(timer_4c8);
+        base.sprite_change_time = static_cast<std::int32_t>(script_time);
         break;
       }
       case 0x192: {
-        float local_14c;
-        float local_148;
+        float new_scale_y;
+        float new_scale_x;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_148 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          new_scale_x = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_148 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          new_scale_x = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_50.x = local_148;
+        base.scale.x = new_scale_x;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_14c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          new_scale_y = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_14c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          new_scale_y = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_50.y = local_14c;
-        base.flags.word_04 = base.flags.word_04 | 4;
+        base.scale.y = new_scale_y;
+        base.flags.state_flags = base.flags.state_flags | 4;
         break;
       }
       case 0x1b2: {
-        float local_154;
-        float local_150;
+        float new_secondary_scale_y;
+        float new_secondary_scale_x;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_150 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          new_secondary_scale_x = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_150 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          new_secondary_scale_x = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_58.x = local_150;
+        base.secondary_scale.x = new_secondary_scale_x;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_154 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          new_secondary_scale_y = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_154 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          new_secondary_scale_y = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_58.y = local_154;
-        base.flags.word_04 = base.flags.word_04 | 4;
+        base.secondary_scale.y = new_secondary_scale_y;
+        base.flags.state_flags = base.flags.state_flags | 4;
         break;
       }
       case 0x1ad: {
-        float local_15c;
-        float local_158;
+        float new_uv_scale_y;
+        float new_uv_scale_x;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_158 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          new_uv_scale_x = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_158 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          new_uv_scale_x = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_68.x = local_158;
+        base.uv_scale.x = new_uv_scale_x;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_15c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          new_uv_scale_y = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_15c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          new_uv_scale_y = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_68.y = local_15c;
-        base.flags.word_04 = base.flags.word_04 | 8;
+        base.uv_scale.y = new_uv_scale_y;
+        base.flags.state_flags = base.flags.state_flags | 8;
         break;
       }
       case 0x193: {
-        std::uint32_t local_160;
+        std::uint32_t new_alpha;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_160 = this->integer_value((&instruction->first_operand)[0]);
+          new_alpha = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_160 = (&instruction->first_operand)[0];
+          new_alpha = (&instruction->first_operand)[0];
         }
-        base.channels_490.alpha = (std::uint8_t)local_160;
+        base.color_channels.alpha = (std::uint8_t)new_alpha;
         break;
       }
       case 0x194: {
-        std::uint32_t local_16c;
-        std::uint32_t local_168;
-        std::uint32_t local_164;
+        std::uint32_t new_blue;
+        std::uint32_t new_green;
+        std::uint32_t new_red;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_164 = this->integer_value((&instruction->first_operand)[0]);
+          new_red = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_164 = (&instruction->first_operand)[0];
+          new_red = (&instruction->first_operand)[0];
         }
-        base.channels_490.red = (std::uint8_t)local_164;
+        base.color_channels.red = (std::uint8_t)new_red;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_168 = this->integer_value((&instruction->first_operand)[1]);
+          new_green = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_168 = (&instruction->first_operand)[1];
+          new_green = (&instruction->first_operand)[1];
         }
-        base.channels_490.green = (std::uint8_t)local_168;
+        base.color_channels.green = (std::uint8_t)new_green;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_16c = this->integer_value((&instruction->first_operand)[2]);
+          new_blue = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_16c = (&instruction->first_operand)[2];
+          new_blue = (&instruction->first_operand)[2];
         }
-        base.channels_490.blue = (std::uint8_t)local_16c;
+        base.color_channels.blue = (std::uint8_t)new_blue;
         break;
       }
       case 0x195: {
-        std::uint32_t local_170;
+        std::uint32_t new_secondary_alpha;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_170 = this->integer_value((&instruction->first_operand)[0]);
+          new_secondary_alpha = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_170 = (&instruction->first_operand)[0];
+          new_secondary_alpha = (&instruction->first_operand)[0];
         }
-        base.channels_494.alpha = (std::uint8_t)local_170;
+        base.secondary_color_channels.alpha = (std::uint8_t)new_secondary_alpha;
         break;
       }
       case 0x196: {
-        std::uint32_t local_17c;
-        std::uint32_t local_178;
-        std::uint32_t local_174;
+        std::uint32_t new_secondary_blue;
+        std::uint32_t new_secondary_green;
+        std::uint32_t new_secondary_red;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_174 = this->integer_value((&instruction->first_operand)[0]);
+          new_secondary_red = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_174 = (&instruction->first_operand)[0];
+          new_secondary_red = (&instruction->first_operand)[0];
         }
-        base.channels_494.red = (std::uint8_t)local_174;
+        base.secondary_color_channels.red = (std::uint8_t)new_secondary_red;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_178 = this->integer_value((&instruction->first_operand)[1]);
+          new_secondary_green = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_178 = (&instruction->first_operand)[1];
+          new_secondary_green = (&instruction->first_operand)[1];
         }
-        base.channels_494.green = (std::uint8_t)local_178;
+        base.secondary_color_channels.green = (std::uint8_t)new_secondary_green;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_17c = this->integer_value((&instruction->first_operand)[2]);
+          new_secondary_blue = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_17c = (&instruction->first_operand)[2];
+          new_secondary_blue = (&instruction->first_operand)[2];
         }
-        base.channels_494.blue = (std::uint8_t)local_17c;
+        base.secondary_color_channels.blue = (std::uint8_t)new_secondary_blue;
         break;
       }
       case 0xc8: {
-        (timer_4c8=static_cast<std::int32_t>((reinterpret_cast<std::int32_t*>(&instruction->first_operand)[1])));
-        base.field_28 = (&instruction->first_operand)[0];
-        goto LAB_0042b831;
+        (script_time=static_cast<std::int32_t>((reinterpret_cast<std::int32_t*>(&instruction->first_operand)[1])));
+        base.instruction_offset = (&instruction->first_operand)[0];
+        goto fetch_instruction;
       }
       case 0xc9: {
-        int *local_180;
-        std::uint32_t local_184;
-        local_180 = this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
-        *local_180 = *local_180 + -1;
+        int *loop_counter_slot;
+        std::uint32_t remaining_loop_count;
+        loop_counter_slot = this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
+        *loop_counter_slot = *loop_counter_slot + -1;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_184 = this->integer_value((&instruction->first_operand)[0]);
+          remaining_loop_count = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_184 = (&instruction->first_operand)[0];
+          remaining_loop_count = (&instruction->first_operand)[0];
         }
-        if (0 < (int)local_184) {
-          (timer_4c8=static_cast<std::int32_t>((reinterpret_cast<std::int32_t*>(&instruction->first_operand)[2])));
-          base.field_28 = (&instruction->first_operand)[1];
-          goto LAB_0042b831;
+        if (0 < (int)remaining_loop_count) {
+          (script_time=static_cast<std::int32_t>((reinterpret_cast<std::int32_t*>(&instruction->first_operand)[2])));
+          base.instruction_offset = (&instruction->first_operand)[1];
+          goto fetch_instruction;
         }
         break;
       }
       case 0x134: {
-        base.flags.bits_08.other_6_7 ^= 1;
-        base.vector_50.x = base.vector_50.x * native_negative_one;
-        base.flags.word_04 = base.flags.word_04 | 4;
+        base.flags.render_bits.flip_bits ^= 1;
+        base.scale.x = base.scale.x * constants::negative_one;
+        base.flags.state_flags = base.flags.state_flags | 4;
         break;
       }
       case 0x135: {
-        base.flags.bits_08.other_6_7 ^= 2;
-        base.vector_50.y = base.vector_50.y * native_negative_one;
-        base.flags.word_04 = base.flags.word_04 | 4;
+        base.flags.render_bits.flip_bits ^= 2;
+        base.scale.y = base.scale.y * constants::negative_one;
+        base.flags.state_flags = base.flags.state_flags | 4;
         break;
       }
       case 0x1b8: {
-        if ((base.flags.bits_08.other_6_7 & 1) != 0) {
-          base.vector_50.x = base.vector_50.x * native_negative_one;
+        if ((base.flags.render_bits.flip_bits & 1) != 0) {
+          base.scale.x = base.scale.x * constants::negative_one;
         }
-        if ((base.flags.bits_08.other_6_7 & 2) != 0) {
-          base.vector_50.y = base.vector_50.y * native_negative_one;
+        if ((base.flags.render_bits.flip_bits & 2) != 0) {
+          base.scale.y = base.scale.y * constants::negative_one;
         }
-        base.flags.bits_08.other_6_7 = 0;
-        base.flags.word_04 = base.flags.word_04 | 4;
+        base.flags.render_bits.flip_bits = 0;
+        base.flags.state_flags = base.flags.state_flags | 4;
         break;
       }
       case 0x13b: {
-        base.flags.bits_04.bit_24 = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
+        base.flags.state_bits.inherit_parent_color = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
       case 0x13c: {
-        base.flags.word_04 = base.flags.word_04 | 1;
+        base.flags.state_flags = base.flags.state_flags | 1;
         break;
       }
       case 0x13d: {
-        base.flags.word_04 = base.flags.word_04 & 0xfffffffe;
+        base.flags.state_flags = base.flags.state_flags & 0xfffffffe;
         break;
       }
       case 0x1b7: {
-        base.flags.bits_04.bit_20 = static_cast<std::uint8_t>((&instruction->first_operand)[0]);
-        base.field_4b8 = (reinterpret_cast<const float*>(&instruction->first_operand)[1]);
-        base.field_4bc = (reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+        base.flags.state_bits.camera_fade_enabled = static_cast<std::uint8_t>((&instruction->first_operand)[0]);
+        base.camera_fade_start = (reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+        base.camera_fade_end = (reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         break;
       }
       case 0x191: {
-        float local_190;
-        float local_18c;
-        float local_188;
+        float new_rotation_z;
+        float new_rotation_y;
+        float new_rotation_x;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_188 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          new_rotation_x = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_188 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          new_rotation_x = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_38.x = local_188;
+        base.rotation.x = new_rotation_x;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_18c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          new_rotation_y = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_18c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          new_rotation_y = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_38.y = local_18c;
+        base.rotation.y = new_rotation_y;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_190 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          new_rotation_z = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_190 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          new_rotation_z = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        base.vector_38.z = local_190;
-        base.flags.word_04 = base.flags.word_04 | 2;
+        base.rotation.z = new_rotation_z;
+        base.flags.state_flags = base.flags.state_flags | 2;
         break;
       }
       case 0x19f: {
-        float local_19c;
-        float local_198;
-        float local_194;
+        float rotation_speed_x;
+        float rotation_speed_y;
+        float rotation_speed_z;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_194 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          rotation_speed_z = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_194 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          rotation_speed_z = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
         if ((instruction->operand_flags & 2U) != 0) {
-          local_198 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          rotation_speed_y = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_198 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          rotation_speed_y = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         if ((instruction->operand_flags & 1U) != 0) {
-          local_19c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          rotation_speed_x = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_19c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          rotation_speed_x = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        this->set_rotation_speed(local_19c, local_198, local_194);
+        this->set_rotation_speed(rotation_speed_x, rotation_speed_y, rotation_speed_z);
         break;
       }
       case 0x1a0: {
-        float local_1a4;
-        float local_1a0;
+        float scale_speed_x;
+        float scale_speed_y;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_1a0 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          scale_speed_y = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_1a0 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          scale_speed_y = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         if ((instruction->operand_flags & 1U) != 0) {
-          local_1a4 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          scale_speed_x = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_1a4 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          scale_speed_x = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        this->set_scale_speed(local_1a4, local_1a0);
+        this->set_scale_speed(scale_speed_x, scale_speed_y);
         break;
       }
       case 0x1a1: {
-        std::uint32_t local_1a8;
-        std::uint8_t local_cf;
-        std::uint8_t local_ce;
-        local_ce = (reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]);
-        local_cf = base.channels_490.alpha;
+        std::uint32_t linear_fade_duration;
+        std::uint8_t linear_fade_start_alpha;
+        std::uint8_t linear_fade_target_alpha;
+        linear_fade_target_alpha = (reinterpret_cast<std::uint8_t*>(&instruction->first_operand)[0]);
+        linear_fade_start_alpha = base.color_channels.alpha;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_1a8 = this->integer_value((&instruction->first_operand)[1]);
+          linear_fade_duration = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_1a8 = (&instruction->first_operand)[1];
+          linear_fade_duration = (&instruction->first_operand)[1];
         }
-        reinterpret_cast<NativeAnimationFadeConfig86*>(this)->interpolate_channel(local_1a8, 0, local_cf, local_ce);
+        reinterpret_cast<NativeAnimationFadeConfig86*>(this)->interpolate_channel(linear_fade_duration, 0, linear_fade_start_alpha, linear_fade_target_alpha);
         break;
       }
       case 0x12f: {
-        base.flags.bytes_00.flag_byte_01 = static_cast<std::uint8_t>((&instruction->first_operand)[0]);
+        base.flags.modes.blend_mode = static_cast<std::uint8_t>((&instruction->first_operand)[0]);
         break;
       }
       case 0x190: {
-        if ((base.flags.word_04 >> 6 & 1) == 0) {
-          base.vector_2c = FVector(
+        if ((base.flags.state_flags >> 6 & 1) == 0) {
+          base.position = FVector(
               (instruction->operand_flags & 1U) != 0
                   ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0])
                   : (reinterpret_cast<float*>(&instruction->first_operand)[0]),
@@ -685,7 +684,7 @@ LAB_0042b831:
                   : (reinterpret_cast<float*>(&instruction->first_operand)[2]));
         }
         else {
-          base.vector_484 = FVector(
+          base.position_offset = FVector(
               (instruction->operand_flags & 1U) != 0
                   ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0])
                   : (reinterpret_cast<float*>(&instruction->first_operand)[0]),
@@ -699,139 +698,139 @@ LAB_0042b831:
         break;
       }
       case 0x1b9: {
-        float local_1cc;
-        float local_1c8;
-        float local_1c4;
+        float new_offset_x;
+        float new_offset_y;
+        float new_offset_z;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_1c4 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          new_offset_z = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_1c4 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          new_offset_z = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
         if ((instruction->operand_flags & 2U) != 0) {
-          local_1c8 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          new_offset_y = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_1c8 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          new_offset_y = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         if ((instruction->operand_flags & 1U) != 0) {
-          local_1cc = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          new_offset_x = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_1cc = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          new_offset_x = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_484 = FVector(local_1cc,local_1c8,local_1c4);
+        base.position_offset = FVector(new_offset_x,new_offset_y,new_offset_z);
         break;
       }
       case 0x1b4: {
-        float local_1d4;
-        float local_1d0;
+        float new_anchor_offset_y;
+        float new_anchor_offset_x;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_1d0 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          new_anchor_offset_x = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_1d0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          new_anchor_offset_x = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_80.x = local_1d0;
+        base.anchor_offset.x = new_anchor_offset_x;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_1d4 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          new_anchor_offset_y = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_1d4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          new_anchor_offset_y = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_80.y = local_1d4;
+        base.anchor_offset.y = new_anchor_offset_y;
         break;
       }
       case 0x1b5: {
-        std::uint32_t local_1d8;
+        std::uint32_t new_rotation_order;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_1d8 = this->integer_value((&instruction->first_operand)[0]);
+          new_rotation_order = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_1d8 = (&instruction->first_operand)[0];
+          new_rotation_order = (&instruction->first_operand)[0];
         }
-        base.flags.bits_0a.middle_3 = static_cast<std::uint8_t>(local_1d8);
+        base.flags.orientation_bits.rotation_order = static_cast<std::uint8_t>(new_rotation_order);
         break;
       }
       case 0x6: {
-        Timer& target_timer = timer_4c8;
-        std::uint32_t local_1dc;
+        Timer& target_timer = script_time;
+        std::uint32_t wait_frames;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_1dc = this->integer_value((&instruction->first_operand)[0]);
+          wait_frames = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_1dc = (&instruction->first_operand)[0];
+          wait_frames = (&instruction->first_operand)[0];
         }
-        target_timer.add_unscaled(static_cast<float>(-static_cast<std::int32_t>(local_1dc)));
+        target_timer.add_unscaled(static_cast<float>(-static_cast<std::int32_t>(wait_frames)));
         break;
       }
       case 0x4:
-        base.flags.bits_02.bit_10 = 0;
+        base.flags.visibility_bits.visible = 0;
         [[fallthrough]];
       case 0x3: {
-        AnmInstruction *local_f0;
+        AnmInstruction *fallback_interrupt_label;
         AnmInstruction *scan_instruction;
-        SprtGroupInf* local_614;
-        int local_610;
-        int local_1e0;
-        int local_dc;
-        if (base.field_438 == 0) {
-          base.flags.bits_09.bit_0 = 1;
-          timer_4c8--;
-          goto LAB_00434dce;
+        SprtGroupInf* interrupt_scan_file;
+        int interrupt_scan_script_index;
+        int fallback_interrupt_offset;
+        int interrupt_scan_offset;
+        if (base.pending_interrupt == 0) {
+          base.flags.script_bits.waiting_for_interrupt = 1;
+          script_time--;
+          goto finish_script_step;
         }
         else {
-LAB_0042de0b:
-          local_dc = 0;
-          local_1e0 = 0;
-          local_f0 = nullptr;
-          local_614 = this->previous_file();
-          local_610 = base.field_24;
-          scan_instruction = local_614->script(local_610);
-          while ((scan_instruction->opcode != 5 || (base.field_438 != scan_instruction->first_operand)) &&
+run_interrupt:
+          interrupt_scan_offset = 0;
+          fallback_interrupt_offset = 0;
+          fallback_interrupt_label = nullptr;
+          interrupt_scan_file = this->previous_file();
+          interrupt_scan_script_index = base.script_index;
+          scan_instruction = interrupt_scan_file->script(interrupt_scan_script_index);
+          while ((scan_instruction->opcode != 5 || (base.pending_interrupt != scan_instruction->first_operand)) &&
                  (scan_instruction->opcode != -1)) {
             if ((scan_instruction->opcode == 5) && scan_instruction->first_operand == 0xffffffffU) {
-              local_f0 = scan_instruction;
-              local_1e0 = local_dc;
+              fallback_interrupt_label = scan_instruction;
+              fallback_interrupt_offset = interrupt_scan_offset;
             }
-            local_dc = (std::uint32_t)(std::uint16_t)scan_instruction->byte_advance + local_dc;
+            interrupt_scan_offset = (std::uint32_t)(std::uint16_t)scan_instruction->byte_advance + interrupt_scan_offset;
             scan_instruction = reinterpret_cast<AnmInstruction*>(
                 reinterpret_cast<std::uintptr_t>(scan_instruction) + scan_instruction->byte_advance);
           }
-          base.field_438 = 0;
-          base.flags.bits_09.bit_0 = 0;
+          base.pending_interrupt = 0;
+          base.flags.script_bits.waiting_for_interrupt = 0;
           if (scan_instruction->opcode != 5) {
-            if (local_f0 == nullptr) {
+            if (fallback_interrupt_label == nullptr) {
               if (instruction->opcode == 3) {
-                timer_4c8--;
-                goto LAB_00434dce;
+                script_time--;
+                goto finish_script_step;
               }
               else {
-                goto LAB_0042b831;
+                goto fetch_instruction;
               }
             }
-            scan_instruction = local_f0;
-            local_dc = local_1e0;
+            scan_instruction = fallback_interrupt_label;
+            interrupt_scan_offset = fallback_interrupt_offset;
           }
-LAB_0042df8e:
-          base.timer = timer_4c8;
-          base.field_10 = base.field_28;
-          local_dc = (std::uint32_t)(std::uint16_t)scan_instruction->byte_advance + local_dc;
-          (timer_4c8=static_cast<std::int32_t>((int)scan_instruction->frame));
+enter_interrupt_label:
+          base.timer = script_time;
+          base.interrupt_return_offset = base.instruction_offset;
+          interrupt_scan_offset = (std::uint32_t)(std::uint16_t)scan_instruction->byte_advance + interrupt_scan_offset;
+          (script_time=static_cast<std::int32_t>((int)scan_instruction->frame));
           scan_instruction = reinterpret_cast<AnmInstruction*>(
                 reinterpret_cast<std::uintptr_t>(scan_instruction) + scan_instruction->byte_advance);
-          base.field_28 = local_dc;
-          base.flags.bits_02.bit_10 = 1;
-          goto LAB_0042b831;
+          base.instruction_offset = interrupt_scan_offset;
+          base.flags.visibility_bits.visible = 1;
+          goto fetch_instruction;
         }
       }
       case 0x7: {
-        timer_4c8 = base.timer;
-        base.field_28 = base.field_10;
-        goto LAB_0042b831;
+        script_time = base.timer;
+        base.instruction_offset = base.interrupt_return_offset;
+        goto fetch_instruction;
       }
       case 0x136: {
-        base.flags.bits_02.bit_10 =
+        base.flags.visibility_bits.visible =
             static_cast<bool>(*reinterpret_cast<const std::uint8_t*>(&instruction->first_operand));
         break;
       }
@@ -843,79 +842,79 @@ LAB_0042df8e:
         break;
       }
       case 0x1a9: {
-        float local_1e4;
+        float new_u_scroll_speed;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_1e4 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          new_u_scroll_speed = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_1e4 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          new_u_scroll_speed = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.field_3a0 = local_1e4;
-        base.flags.word_04 = base.flags.word_04 | 0x80000;
+        base.u_scroll_speed = new_u_scroll_speed;
+        base.flags.state_flags = base.flags.state_flags | 0x80000;
         break;
       }
       case 0x1aa: {
-        float local_1e8;
+        float new_v_scroll_speed;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_1e8 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          new_v_scroll_speed = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_1e8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          new_v_scroll_speed = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.field_3a4 = local_1e8;
-        base.flags.word_04 = base.flags.word_04 | 0x80000;
+        base.v_scroll_speed = new_v_scroll_speed;
+        base.flags.state_flags = base.flags.state_flags | 0x80000;
         break;
       }
       case 0x131: {
-        base.flags.bits_04.depth_write_disabled =
+        base.flags.state_bits.depth_write_disabled =
             *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand);
         break;
       }
       case 0x132: {
-        base.flags.bits_09.other_09_bit_1 =
+        base.flags.script_bits.follow_stage_camera =
             *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand);
         break;
       }
       case 0x137: {
-        base.flags.bits_08.other_2_3 =
+        base.flags.render_bits.filter_mode =
             *reinterpret_cast<const std::uint8_t*>(&instruction->first_operand);
         break;
       }
       case 0x197: {
         // The end position is constructed as a temporary for the setter.
 
-        std::uint32_t local_1ec;
+        std::uint32_t move_duration;
 
-        auto* local_duration_owner = &base.interpolation_8c;
+        auto* local_duration_owner = &base.position_interpolation;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_1ec = this->integer_value((&instruction->first_operand)[0]);
+          move_duration = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_1ec = (&instruction->first_operand)[0];
+          move_duration = (&instruction->first_operand)[0];
         }
-        local_duration_owner->set_duration(local_1ec);
+        local_duration_owner->set_duration(move_duration);
 
-        auto* local_tangent_start_owner = &base.interpolation_8c;
-        local_tangent_start_owner->set_tangent_start(native_animation_zero_tangent);
+        auto* local_tangent_start_owner = &base.position_interpolation;
+        local_tangent_start_owner->set_tangent_start(animation_zero_tangent);
 
-        auto* local_tangent_end_owner = &base.interpolation_8c;
-        local_tangent_end_owner->set_tangent_end(native_animation_zero_tangent);
+        auto* local_tangent_end_owner = &base.position_interpolation;
+        local_tangent_end_owner->set_tangent_end(animation_zero_tangent);
 
-        auto* local_mode_owner = &base.interpolation_8c;
+        auto* local_mode_owner = &base.position_interpolation;
         local_mode_owner->set_mode((&instruction->first_operand)[1]);
-        if ((base.flags.word_04 >> 6 & 1) == 0) {
+        if ((base.flags.state_flags >> 6 & 1) == 0) {
 
-          Motion* local_start_owner = reinterpret_cast<Motion*>(&base.interpolation_8c);
-          local_start_owner->set_position(base.vector_2c);
+          Motion* local_start_owner = reinterpret_cast<Motion*>(&base.position_interpolation);
+          local_start_owner->set_position(base.position);
         }
         else {
 
-          Motion* local_start_owner_alt = reinterpret_cast<Motion*>(&base.interpolation_8c);
-          local_start_owner_alt->set_position(base.vector_484);
+          Motion* local_start_owner_alt = reinterpret_cast<Motion*>(&base.position_interpolation);
+          local_start_owner_alt->set_position(base.position_offset);
         }
 
         {
-          base.interpolation_8c.set_end({
+          base.position_interpolation.set_end({
               (instruction->operand_flags & 4U) != 0
                     ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2])
                     : reinterpret_cast<float*>(&instruction->first_operand)[2],
@@ -926,40 +925,40 @@ LAB_0042df8e:
                     ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[4])
                     : reinterpret_cast<float*>(&instruction->first_operand)[4]});
         }
-        base.interpolation_8c.reset_timer();
+        base.position_interpolation.reset_timer();
         break;
       }
       case 0x1b1: {
 
-        std::uint32_t local_1fc;
-        auto* local_duration_owner = &base.interpolation_8c;
+        std::uint32_t polar_move_duration;
+        auto* local_duration_owner = &base.position_interpolation;
 
         if ((instruction->operand_flags & 1U) != 0) {
-          local_1fc = this->integer_value((&instruction->first_operand)[0]);
+          polar_move_duration = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_1fc = (&instruction->first_operand)[0];
+          polar_move_duration = (&instruction->first_operand)[0];
         }
-        local_duration_owner->set_duration(local_1fc);
+        local_duration_owner->set_duration(polar_move_duration);
 
-        auto* local_tangent_start_owner = &base.interpolation_8c;
-        local_tangent_start_owner->set_tangent_start(native_animation_zero_tangent);
+        auto* local_tangent_start_owner = &base.position_interpolation;
+        local_tangent_start_owner->set_tangent_start(animation_zero_tangent);
 
-        auto* local_tangent_end_owner = &base.interpolation_8c;
-        local_tangent_end_owner->set_tangent_end(native_animation_zero_tangent);
+        auto* local_tangent_end_owner = &base.position_interpolation;
+        local_tangent_end_owner->set_tangent_end(animation_zero_tangent);
 
-        auto* local_mode_owner = &base.interpolation_8c;
+        auto* local_mode_owner = &base.position_interpolation;
         local_mode_owner->set_mode((&instruction->first_operand)[1]);
-        if ((base.flags.word_04 >> 6 & 1) == 0) {
-          Motion* local_start_owner = reinterpret_cast<Motion*>(&base.interpolation_8c);
-          local_start_owner->set_position(base.vector_2c);
+        if ((base.flags.state_flags >> 6 & 1) == 0) {
+          Motion* local_start_owner = reinterpret_cast<Motion*>(&base.position_interpolation);
+          local_start_owner->set_position(base.position);
         }
         else {
-          Motion* local_start_owner_alt = reinterpret_cast<Motion*>(&base.interpolation_8c);
-          local_start_owner_alt->set_position(base.vector_484);
+          Motion* local_start_owner_alt = reinterpret_cast<Motion*>(&base.position_interpolation);
+          local_start_owner_alt->set_position(base.position_offset);
         }
-        FVector local_b4;
-        polar(local_b4,
+        FVector polar_move_end;
+        polar(polar_move_end,
               (instruction->operand_flags & 4U) != 0
                   ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2])
                   : (reinterpret_cast<float*>(&instruction->first_operand)[2]),
@@ -967,81 +966,81 @@ LAB_0042df8e:
                   ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3])
                   : (reinterpret_cast<float*>(&instruction->first_operand)[3]));
 
-        local_b4.z = 0.0f;
-        auto* local_end_owner = &base.interpolation_8c;
-        local_end_owner->set_end(*reinterpret_cast<const FVector*>(&local_b4));
-        base.interpolation_8c.reset_timer();
+        polar_move_end.z = 0.0f;
+        auto* local_end_owner = &base.position_interpolation;
+        local_end_owner->set_end(*reinterpret_cast<const FVector*>(&polar_move_end));
+        base.position_interpolation.reset_timer();
         break;
       }
       case 0x1a4: {
-        float local_21c;
-        FVector local_90;
-        FVector local_9c;
+        float bezier_end_tangent_z;
+        FVector bezier_start_tangent;
+        FVector bezier_end_tangent;
 
-        float local_218;
-        float local_214;
-        float local_210;
-        float local_20c;
-        local_90.x = (instruction->operand_flags & 2U) != 0
+        float bezier_end_tangent_y;
+        float bezier_end_tangent_x;
+        float bezier_start_tangent_z;
+        float bezier_start_tangent_y;
+        bezier_start_tangent.x = (instruction->operand_flags & 2U) != 0
             ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1])
             : (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         if ((instruction->operand_flags & 4U) != 0) {
-          local_20c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          bezier_start_tangent_y = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_20c = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          bezier_start_tangent_y = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        local_90.y = local_20c;
+        bezier_start_tangent.y = bezier_start_tangent_y;
         if ((instruction->operand_flags & 8U) != 0) {
-          local_210 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
+          bezier_start_tangent_z = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
         }
         else {
-          local_210 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+          bezier_start_tangent_z = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         }
-        local_90.z = local_210;
+        bezier_start_tangent.z = bezier_start_tangent_z;
         if ((instruction->operand_flags & 0x80U) != 0) {
-          local_214 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[7]);
+          bezier_end_tangent_x = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[7]);
         }
         else {
-          local_214 = (reinterpret_cast<float*>(&instruction->first_operand)[7]);
+          bezier_end_tangent_x = (reinterpret_cast<float*>(&instruction->first_operand)[7]);
         }
-        local_9c.x = local_214;
+        bezier_end_tangent.x = bezier_end_tangent_x;
         if ((instruction->operand_flags & 0x100U) != 0) {
-          local_218 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[8]);
+          bezier_end_tangent_y = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[8]);
         }
         else {
-          local_218 = (reinterpret_cast<float*>(&instruction->first_operand)[8]);
+          bezier_end_tangent_y = (reinterpret_cast<float*>(&instruction->first_operand)[8]);
         }
-        local_9c.y = local_218;
+        bezier_end_tangent.y = bezier_end_tangent_y;
         if ((instruction->operand_flags & 0x200U) != 0) {
-          local_21c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[9]);
+          bezier_end_tangent_z = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[9]);
         }
         else {
-          local_21c = (reinterpret_cast<float*>(&instruction->first_operand)[9]);
+          bezier_end_tangent_z = (reinterpret_cast<float*>(&instruction->first_operand)[9]);
         }
-        local_9c.z = local_21c;
+        bezier_end_tangent.z = bezier_end_tangent_z;
 
-        base.interpolation_8c.set_duration(
+        base.position_interpolation.set_duration(
             (instruction->operand_flags & 1U) != 0
                 ? this->integer_value((&instruction->first_operand)[0])
                 : (&instruction->first_operand)[0]);
 
-        base.interpolation_8c.set_tangent_start(*reinterpret_cast<const FVector*>(&local_90));
+        base.position_interpolation.set_tangent_start(*reinterpret_cast<const FVector*>(&bezier_start_tangent));
 
-        base.interpolation_8c.set_tangent_end(*reinterpret_cast<const FVector*>(&local_9c));
+        base.position_interpolation.set_tangent_end(*reinterpret_cast<const FVector*>(&bezier_end_tangent));
 
-        base.interpolation_8c.set_mode(8);
-        if ((base.flags.word_04 >> 6 & 1) == 0) {
+        base.position_interpolation.set_mode(8);
+        if ((base.flags.state_flags >> 6 & 1) == 0) {
 
-          reinterpret_cast<Motion*>(&base.interpolation_8c.start)->set_position(base.vector_2c);
+          reinterpret_cast<Motion*>(&base.position_interpolation.start)->set_position(base.position);
         }
         else {
 
-          reinterpret_cast<Motion*>(&base.interpolation_8c.start)->set_position(base.vector_484);
+          reinterpret_cast<Motion*>(&base.position_interpolation.start)->set_position(base.position_offset);
         }
 
         {
-          base.interpolation_8c.set_end({
+          base.position_interpolation.set_end({
               (instruction->operand_flags & 0x10U) != 0
                     ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[4])
                     : reinterpret_cast<float*>(&instruction->first_operand)[4],
@@ -1052,13 +1051,13 @@ LAB_0042df8e:
                     ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[6])
                     : reinterpret_cast<float*>(&instruction->first_operand)[6]});
         }
-        base.interpolation_8c.reset_timer();
+        base.position_interpolation.reset_timer();
         break;
       }
       case 0x198: {
-        std::uint32_t local_670;
-        std::uint32_t local_23c;
-        Color3 current_color(base.channels_490.red,base.channels_490.green,base.channels_490.blue);
+        std::uint32_t rgb_fade_mode;
+        std::uint32_t rgb_fade_duration;
+        Color3 current_color(base.color_channels.red,base.color_channels.green,base.color_channels.blue);
         Color3 target_color(
             static_cast<std::uint8_t>((instruction->operand_flags & 4U) != 0
                 ? this->integer_value((&instruction->first_operand)[2])
@@ -1069,43 +1068,43 @@ LAB_0042df8e:
             static_cast<std::uint8_t>((instruction->operand_flags & 0x10U) != 0
                 ? this->integer_value((&instruction->first_operand)[4])
                 : (&instruction->first_operand)[4]));
-        local_670 = static_cast<std::uint8_t>((&instruction->first_operand)[1]);
+        rgb_fade_mode = static_cast<std::uint8_t>((&instruction->first_operand)[1]);
         if ((instruction->operand_flags & 1U) != 0) {
-          local_23c = this->integer_value((&instruction->first_operand)[0]);
+          rgb_fade_duration = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_23c = (&instruction->first_operand)[0];
+          rgb_fade_duration = (&instruction->first_operand)[0];
         }
         this->interpolate_primary_rgb(
-            local_23c,local_670,current_color,target_color);
+            rgb_fade_duration,rgb_fade_mode,current_color,target_color);
         break;
       }
       case 0x199: {
-        std::uint32_t local_674;
-        std::uint32_t local_244;
-        std::uint32_t local_240;
-        std::uint8_t local_d0;
+        std::uint32_t alpha_fade_mode;
+        std::uint32_t alpha_fade_duration;
+        std::uint32_t alpha_fade_target;
+        std::uint8_t alpha_fade_start;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_240 = this->integer_value((&instruction->first_operand)[2]);
+          alpha_fade_target = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_240 = (&instruction->first_operand)[2];
+          alpha_fade_target = (&instruction->first_operand)[2];
         }
-        local_d0 = base.channels_490.alpha;
-        local_674 = static_cast<std::uint8_t>((&instruction->first_operand)[1]);
+        alpha_fade_start = base.color_channels.alpha;
+        alpha_fade_mode = static_cast<std::uint8_t>((&instruction->first_operand)[1]);
         if ((instruction->operand_flags & 1U) != 0) {
-          local_244 = this->integer_value((&instruction->first_operand)[0]);
+          alpha_fade_duration = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_244 = (&instruction->first_operand)[0];
+          alpha_fade_duration = (&instruction->first_operand)[0];
         }
-        reinterpret_cast<NativeAnimationFadeConfig86*>(this)->interpolate_channel(local_244, local_674, local_d0, (std::uint8_t)local_240);
+        reinterpret_cast<NativeAnimationFadeConfig86*>(this)->interpolate_channel(alpha_fade_duration, alpha_fade_mode, alpha_fade_start, (std::uint8_t)alpha_fade_target);
         break;
       }
       case 0x19d: {
-        std::uint32_t local_678;
-        std::uint32_t local_254;
-        Color3 current_color(base.channels_494.red,base.channels_494.green,base.channels_494.blue);
+        std::uint32_t secondary_rgb_fade_mode;
+        std::uint32_t secondary_rgb_fade_duration;
+        Color3 current_color(base.secondary_color_channels.red,base.secondary_color_channels.green,base.secondary_color_channels.blue);
         Color3 target_color(
             static_cast<std::uint8_t>((instruction->operand_flags & 4U) != 0
                 ? this->integer_value((&instruction->first_operand)[2])
@@ -1116,60 +1115,60 @@ LAB_0042df8e:
             static_cast<std::uint8_t>((instruction->operand_flags & 0x10U) != 0
                 ? this->integer_value((&instruction->first_operand)[4])
                 : (&instruction->first_operand)[4]));
-        local_678 = static_cast<std::uint8_t>((&instruction->first_operand)[1]);
+        secondary_rgb_fade_mode = static_cast<std::uint8_t>((&instruction->first_operand)[1]);
         if ((instruction->operand_flags & 1U) != 0) {
-          local_254 = this->integer_value((&instruction->first_operand)[0]);
+          secondary_rgb_fade_duration = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_254 = (&instruction->first_operand)[0];
+          secondary_rgb_fade_duration = (&instruction->first_operand)[0];
         }
         this->interpolate_rgb(
-            local_254,local_678,current_color,target_color);
+            secondary_rgb_fade_duration,secondary_rgb_fade_mode,current_color,target_color);
         break;
       }
       case 0x19e: {
-        std::uint32_t local_67c;
-        std::uint32_t local_25c;
-        std::uint32_t local_258;
-        std::uint8_t local_d1;
+        std::uint32_t secondary_alpha_fade_mode;
+        std::uint32_t secondary_alpha_fade_duration;
+        std::uint32_t secondary_alpha_fade_target;
+        std::uint8_t secondary_alpha_fade_start;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_258 = this->integer_value((&instruction->first_operand)[2]);
+          secondary_alpha_fade_target = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_258 = (&instruction->first_operand)[2];
+          secondary_alpha_fade_target = (&instruction->first_operand)[2];
         }
-        local_d1 = base.channels_494.alpha;
-        local_67c = static_cast<std::uint8_t>((&instruction->first_operand)[1]);
+        secondary_alpha_fade_start = base.secondary_color_channels.alpha;
+        secondary_alpha_fade_mode = static_cast<std::uint8_t>((&instruction->first_operand)[1]);
         if ((instruction->operand_flags & 1U) != 0) {
-          local_25c = this->integer_value((&instruction->first_operand)[0]);
+          secondary_alpha_fade_duration = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_25c = (&instruction->first_operand)[0];
+          secondary_alpha_fade_duration = (&instruction->first_operand)[0];
         }
-        this->interpolate_secondary_alpha(local_25c, local_67c, local_d1, (std::uint8_t)local_258);
+        this->interpolate_secondary_alpha(secondary_alpha_fade_duration, secondary_alpha_fade_mode, secondary_alpha_fade_start, (std::uint8_t)secondary_alpha_fade_target);
         break;
       }
       case 0x19a: {
 
         {
-          base.interpolation_160.set_duration(
+          base.rotation_interpolation.set_duration(
               (instruction->operand_flags & 1U) != 0
                   ? this->integer_value((&instruction->first_operand)[0])
                   : (&instruction->first_operand)[0]);
 
-          auto* local_tangent_start_owner = &base.interpolation_160;
-          local_tangent_start_owner->set_tangent_start(native_animation_zero_tangent);
+          auto* local_tangent_start_owner = &base.rotation_interpolation;
+          local_tangent_start_owner->set_tangent_start(animation_zero_tangent);
 
-          auto* local_tangent_end_owner = &base.interpolation_160;
-          local_tangent_end_owner->set_tangent_end(native_animation_zero_tangent);
+          auto* local_tangent_end_owner = &base.rotation_interpolation;
+          local_tangent_end_owner->set_tangent_end(animation_zero_tangent);
 
-          auto* local_mode_owner = &base.interpolation_160;
+          auto* local_mode_owner = &base.rotation_interpolation;
           local_mode_owner->set_mode((&instruction->first_operand)[1]);
-          Motion* local_start_owner = reinterpret_cast<Motion*>(&base.interpolation_160.start);
-          local_start_owner->set_position(base.vector_38);
+          Motion* local_start_owner = reinterpret_cast<Motion*>(&base.rotation_interpolation.start);
+          local_start_owner->set_position(base.rotation);
         }
         {
-          base.interpolation_160.set_end({
+          base.rotation_interpolation.set_end({
               (instruction->operand_flags & 4U) != 0
                     ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2])
                     : reinterpret_cast<float*>(&instruction->first_operand)[2],
@@ -1180,50 +1179,50 @@ LAB_0042df8e:
                     ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[4])
                     : reinterpret_cast<float*>(&instruction->first_operand)[4]});
         }
-        base.interpolation_160.reset_timer();
-        base.flags.word_04 = base.flags.word_04 | 2;
+        base.rotation_interpolation.reset_timer();
+        base.flags.state_flags = base.flags.state_flags | 2;
         break;
       }
       case 0x19b: {
 
-        auto* local_duration_owner = &base.interpolation_1b4;
+        auto* local_duration_owner = &base.rotation_z_interpolation;
 
         local_duration_owner->set_duration(
             (instruction->operand_flags & 1U) != 0
                 ? this->integer_value((&instruction->first_operand)[0])
                 : (&instruction->first_operand)[0]);
 
-        base.interpolation_1b4.set_tangent_start(Angle(0.0f));
-        base.interpolation_1b4.set_tangent_end(Angle(0.0f));
+        base.rotation_z_interpolation.set_tangent_start(Angle(0.0f));
+        base.rotation_z_interpolation.set_tangent_end(Angle(0.0f));
 
-        reinterpret_cast<FloatInterpolation*>(&base.interpolation_1b4)->set_mode((&instruction->first_operand)[1]);
+        reinterpret_cast<FloatInterpolation*>(&base.rotation_z_interpolation)->set_mode((&instruction->first_operand)[1]);
 
-        base.interpolation_1b4.set_start(Angle(base.vector_38.z));
+        base.rotation_z_interpolation.set_start(Angle(base.rotation.z));
 
-        base.interpolation_1b4.set_end(Angle(
+        base.rotation_z_interpolation.set_end(Angle(
             (instruction->operand_flags & 4U) != 0
                 ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2])
                 : reinterpret_cast<float*>(&instruction->first_operand)[2]));
-        reinterpret_cast<FloatInterpolation*>(&base.interpolation_1b4)->reset_timer();
-        base.flags.word_04 = base.flags.word_04 | 2;
+        reinterpret_cast<FloatInterpolation*>(&base.rotation_z_interpolation)->reset_timer();
+        base.flags.state_flags = base.flags.state_flags | 2;
         break;
       }
       case 0x19c: {
         // The target scale is a temporary bound to the final reference argument.
 
-        float local_27c;
-        float local_278;
+        float target_scale_x;
+        float target_scale_y;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_27c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          target_scale_x = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_27c = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          target_scale_x = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
         if ((instruction->operand_flags & 8U) != 0) {
-          local_278 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
+          target_scale_y = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
         }
         else {
-          local_278 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+          target_scale_y = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         }
         {
           this->interpolate_scale_range(
@@ -1231,27 +1230,27 @@ LAB_0042df8e:
                   ? this->integer_value((&instruction->first_operand)[0])
                   : (&instruction->first_operand)[0],
               static_cast<std::uint8_t>((&instruction->first_operand)[1]),
-              base.vector_50,
-              {local_27c,local_278});
+              base.scale,
+              {target_scale_x,target_scale_y});
         }
-        base.flags.word_04 = base.flags.word_04 | 4;
+        base.flags.state_flags = base.flags.state_flags | 4;
         break;
       }
       case 0x1b3: {
 
-        float local_288;
-        float local_284;
+        float target_secondary_scale_x;
+        float target_secondary_scale_y;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_288 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          target_secondary_scale_x = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_288 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          target_secondary_scale_x = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
         if ((instruction->operand_flags & 8U) != 0) {
-          local_284 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
+          target_secondary_scale_y = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
         }
         else {
-          local_284 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+          target_secondary_scale_y = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         }
         {
           this->interpolate_secondary_scale(
@@ -1259,27 +1258,27 @@ LAB_0042df8e:
                   ? this->integer_value((&instruction->first_operand)[0])
                   : (&instruction->first_operand)[0],
               static_cast<std::uint8_t>((&instruction->first_operand)[1]),
-              base.vector_58,
-              {local_288,local_284});
+              base.secondary_scale,
+              {target_secondary_scale_x,target_secondary_scale_y});
         }
-        base.flags.word_04 = base.flags.word_04 | 4;
+        base.flags.state_flags = base.flags.state_flags | 4;
         break;
       }
       case 0x1ae: {
 
-        float local_294;
-        float local_290;
+        float target_uv_scale_x;
+        float target_uv_scale_y;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_294 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          target_uv_scale_x = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_294 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          target_uv_scale_x = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
         if ((instruction->operand_flags & 8U) != 0) {
-          local_290 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
+          target_uv_scale_y = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
         }
         else {
-          local_290 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+          target_uv_scale_y = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         }
         {
           this->interpolate_uv_scale(
@@ -1287,1476 +1286,1476 @@ LAB_0042df8e:
                   ? this->integer_value((&instruction->first_operand)[0])
                   : (&instruction->first_operand)[0],
               static_cast<std::uint8_t>((&instruction->first_operand)[1]),
-              base.vector_68,
-              {local_294,local_290});
+              base.uv_scale,
+              {target_uv_scale_x,target_uv_scale_y});
         }
-        base.flags.word_04 = base.flags.word_04 | 8;
+        base.flags.state_flags = base.flags.state_flags | 8;
         break;
       }
       case 0x1ab: {
 
-        std::uint32_t local_29c;
+        std::uint32_t u_scroll_fade_duration;
 
-        auto* local_duration_owner = &base.interpolation_320;
+        auto* local_duration_owner = &base.u_scroll_speed_interpolation;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_29c = this->integer_value((&instruction->first_operand)[0]);
+          u_scroll_fade_duration = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_29c = (&instruction->first_operand)[0];
+          u_scroll_fade_duration = (&instruction->first_operand)[0];
         }
-        { local_duration_owner->set_duration(local_29c); }
+        { local_duration_owner->set_duration(u_scroll_fade_duration); }
 
-        auto* local_tangent_start_owner = &base.interpolation_320;
+        auto* local_tangent_start_owner = &base.u_scroll_speed_interpolation;
         { local_tangent_start_owner->set_tangent_start(0.0f); }
 
-        auto* local_tangent_end_owner = &base.interpolation_320;
+        auto* local_tangent_end_owner = &base.u_scroll_speed_interpolation;
         { local_tangent_end_owner->set_tangent_end(0.0f); }
 
-        auto* local_mode_owner = &base.interpolation_320;
+        auto* local_mode_owner = &base.u_scroll_speed_interpolation;
         local_mode_owner->set_mode((&instruction->first_operand)[1]);
 
-        auto* local_start_owner = &base.interpolation_320;
-        { local_start_owner->set_start(*&base.field_3a0); }
+        auto* local_start_owner = &base.u_scroll_speed_interpolation;
+        { local_start_owner->set_start(*&base.u_scroll_speed); }
 
-        auto* local_end_owner = &base.interpolation_320;
+        auto* local_end_owner = &base.u_scroll_speed_interpolation;
         // set_end binds const T&; pass the conditional prvalue so the native
         // temporary is materialized for the reference argument.
         { local_end_owner->set_end((instruction->operand_flags & 4U) != 0
               ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2])
               : (reinterpret_cast<float*>(&instruction->first_operand)[2])); }
-        base.interpolation_320.reset_timer();
+        base.u_scroll_speed_interpolation.reset_timer();
         break;
       }
       case 0x1ac: {
 
-        auto* local_6ec = &base.interpolation_34c;
-        std::uint32_t local_2a4;
+        auto* v_scroll_interpolation = &base.v_scroll_speed_interpolation;
+        std::uint32_t v_scroll_fade_duration;
 
         if ((instruction->operand_flags & 1U) != 0) {
-          local_2a4 = this->integer_value((&instruction->first_operand)[0]);
+          v_scroll_fade_duration = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_2a4 = (&instruction->first_operand)[0];
+          v_scroll_fade_duration = (&instruction->first_operand)[0];
         }
-        { local_6ec->set_duration(local_2a4); }
+        { v_scroll_interpolation->set_duration(v_scroll_fade_duration); }
 
-        auto* local_tangent_start_owner = &base.interpolation_34c;
+        auto* local_tangent_start_owner = &base.v_scroll_speed_interpolation;
         { local_tangent_start_owner->set_tangent_start(0.0f); }
 
-        auto* local_tangent_end_owner = &base.interpolation_34c;
+        auto* local_tangent_end_owner = &base.v_scroll_speed_interpolation;
         { local_tangent_end_owner->set_tangent_end(0.0f); }
 
-        auto* local_mode_owner = &base.interpolation_34c;
+        auto* local_mode_owner = &base.v_scroll_speed_interpolation;
         local_mode_owner->set_mode((&instruction->first_operand)[1]);
 
-        auto* local_start_owner = &base.interpolation_34c;
-        { local_start_owner->set_start(*&base.field_3a4); }
+        auto* local_start_owner = &base.v_scroll_speed_interpolation;
+        { local_start_owner->set_start(*&base.v_scroll_speed); }
 
-        auto* local_end_owner = &base.interpolation_34c;
+        auto* local_end_owner = &base.v_scroll_speed_interpolation;
         // Preserve the same const-reference temporary as the native setter.
         { local_end_owner->set_end((instruction->operand_flags & 4U) != 0
               ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2])
               : (reinterpret_cast<float*>(&instruction->first_operand)[2])); }
-        base.interpolation_34c.reset_timer();
+        base.v_scroll_speed_interpolation.reset_timer();
         break;
       }
       case 0x12e: {
-        base.flags.bytes_00.animation_mode = static_cast<std::uint8_t>((&instruction->first_operand)[0]);
-        base.flags.bits_08.field_4_5 = 0;
+        base.flags.modes.animation_mode = static_cast<std::uint8_t>((&instruction->first_operand)[0]);
+        base.flags.render_bits.texture_combine_mode = 0;
         break;
       }
       case 0x1a6: {
-        base.vector_2c = vector_5bc;
-        vector_5bc.x = 0.0f;
-        vector_5bc.y = 0.0f;
-        vector_5bc.z = 0.0f;
+        base.position = entity_position;
+        entity_position.x = 0.0f;
+        entity_position.y = 0.0f;
+        entity_position.z = 0.0f;
         break;
       }
       case 0x258: {
-        std::uint32_t local_2ac;
-        base.flags.bytes_00.animation_mode = 9;
+        std::uint32_t texture_circle_segment_count;
+        base.flags.modes.animation_mode = 9;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_2ac = this->integer_value((&instruction->first_operand)[0]);
+          texture_circle_segment_count = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_2ac = (&instruction->first_operand)[0];
+          texture_circle_segment_count = (&instruction->first_operand)[0];
         }
-        this->allocate_geometry(local_2ac * sizeof(sprtVERTEXC) * 2);
+        this->allocate_geometry(texture_circle_segment_count * sizeof(sprtVERTEXC) * 2);
         break;
       }
       case 0x279: {
-        std::uint32_t local_2b0;
-        base.flags.bytes_00.animation_mode = 0x2f;
+        std::uint32_t textured_mesh_segment_count;
+        base.flags.modes.animation_mode = 0x2f;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_2b0 = this->integer_value((&instruction->first_operand)[0]);
+          textured_mesh_segment_count = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_2b0 = (&instruction->first_operand)[0];
+          textured_mesh_segment_count = (&instruction->first_operand)[0];
         }
-        this->allocate_geometry(local_2b0 * sizeof(sprtVERTEXC) * 2);
-        base.variables.field_00 = (instruction->operand_flags & 1U) != 0
+        this->allocate_geometry(textured_mesh_segment_count * sizeof(sprtVERTEXC) * 2);
+        base.variables.int_var0 = (instruction->operand_flags & 1U) != 0
             ? this->integer_value((&instruction->first_operand)[0])
             : (&instruction->first_operand)[0];
         break;
       }
       case 0x27a: {
-        base.flags.bytes_00.animation_mode = 0x30;
+        base.flags.modes.animation_mode = 0x30;
         this->allocate_geometry(0x54);
-        base.variables.field_10 = (instruction->operand_flags & 1U) != 0
+        base.variables.float_var0 = (instruction->operand_flags & 1U) != 0
             ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0])
             : (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         break;
       }
       case 0x259: {
-        std::uint32_t local_2bc;
-        base.flags.bytes_00.animation_mode = 0xd;
+        std::uint32_t texture_arc_even_segment_count;
+        base.flags.modes.animation_mode = 0xd;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_2bc = this->integer_value((&instruction->first_operand)[0]);
+          texture_arc_even_segment_count = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_2bc = (&instruction->first_operand)[0];
+          texture_arc_even_segment_count = (&instruction->first_operand)[0];
         }
-        this->allocate_geometry(local_2bc * sizeof(sprtVERTEXC) * 2);
+        this->allocate_geometry(texture_arc_even_segment_count * sizeof(sprtVERTEXC) * 2);
         break;
       }
       case 0x25a: {
-        std::uint32_t local_2c0;
-        base.flags.bytes_00.animation_mode = 0xe;
+        std::uint32_t texture_arc_segment_count;
+        base.flags.modes.animation_mode = 0xe;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_2c0 = this->integer_value((&instruction->first_operand)[0]);
+          texture_arc_segment_count = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_2c0 = (&instruction->first_operand)[0];
+          texture_arc_segment_count = (&instruction->first_operand)[0];
         }
-        this->allocate_geometry(local_2c0 * sizeof(sprtVERTEXC) * 2);
+        this->allocate_geometry(texture_arc_segment_count * sizeof(sprtVERTEXC) * 2);
         break;
       }
       case 0x261: {
-        std::uint32_t local_2c4;
-        base.flags.bytes_00.animation_mode = 0x18;
+        std::uint32_t texture_cylinder_segment_count;
+        base.flags.modes.animation_mode = 0x18;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_2c4 = this->integer_value((&instruction->first_operand)[0]);
+          texture_cylinder_segment_count = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_2c4 = (&instruction->first_operand)[0];
+          texture_cylinder_segment_count = (&instruction->first_operand)[0];
         }
-        this->allocate_geometry(local_2c4 * sizeof(SpriteWorldTexturedVertex) * 2);
+        this->allocate_geometry(texture_cylinder_segment_count * sizeof(SpriteWorldTexturedVertex) * 2);
         break;
       }
       case 0x262: {
-        std::uint32_t local_2c8;
-        base.flags.bytes_00.animation_mode = 0x19;
+        std::uint32_t texture_ring_segment_count;
+        base.flags.modes.animation_mode = 0x19;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_2c8 = this->integer_value((&instruction->first_operand)[0]);
+          texture_ring_segment_count = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_2c8 = (&instruction->first_operand)[0];
+          texture_ring_segment_count = (&instruction->first_operand)[0];
         }
-        this->allocate_geometry(local_2c8 * sizeof(SpriteWorldTexturedVertex) * 2);
+        this->allocate_geometry(texture_ring_segment_count * sizeof(SpriteWorldTexturedVertex) * 2);
         break;
       }
       case 0x1a2: {
         FVector corners[4];
         this->project_corners(corners);
-        normalize_coordinates(&base.vectors_378[0],&corners[0]);
-        normalize_coordinates(&base.vectors_378[1],&corners[1]);
-        normalize_coordinates(&base.vectors_378[2],&corners[2]);
-        normalize_coordinates(&base.vectors_378[3],&corners[3]);
-        base.vector_398.x=base.vectors_378[1].x-base.vectors_378[0].x;
-        base.vector_398.y=base.vectors_378[2].y-base.vectors_378[0].y;
+        normalize_coordinates(&base.uv_corners[0],&corners[0]);
+        normalize_coordinates(&base.uv_corners[1],&corners[1]);
+        normalize_coordinates(&base.uv_corners[2],&corners[2]);
+        normalize_coordinates(&base.uv_corners[3],&corners[3]);
+        base.uv_size.x=base.uv_corners[1].x-base.uv_corners[0].x;
+        base.uv_size.y=base.uv_corners[2].y-base.uv_corners[0].y;
         break;
       }
       case 0x1a3: {
-        std::uint32_t local_2cc;
+        std::uint32_t continuous_screen_uv_value;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_2cc = this->integer_value((&instruction->first_operand)[0]);
+          continuous_screen_uv_value = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_2cc = (&instruction->first_operand)[0];
+          continuous_screen_uv_value = (&instruction->first_operand)[0];
         }
-        base.flags.bits_04.bit_11 = static_cast<std::uint8_t>(local_2cc);
+        base.flags.state_bits.continuous_screen_uv = static_cast<std::uint8_t>(continuous_screen_uv_value);
         break;
       }
       case 0x25b: {
-        float local_2d4;
-        float local_2d0;
-        base.flags.bytes_00.animation_mode = 0x10;
+        float rect_height;
+        float rect_width;
+        base.flags.modes.animation_mode = 0x10;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_2d0 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          rect_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_2d0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          rect_width = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_2d0;
+        base.sprite_size.x = rect_width;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_2d4 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          rect_height = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_2d4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          rect_height = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_2d4;
+        base.sprite_size.y = rect_height;
         break;
       }
       case 0x25e: {
-        float local_2dc;
-        float local_2d8;
-        base.flags.bytes_00.animation_mode = 0x14;
+        float gradient_rect_height;
+        float gradient_rect_width;
+        base.flags.modes.animation_mode = 0x14;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_2d8 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          gradient_rect_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_2d8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          gradient_rect_width = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_2d8;
+        base.sprite_size.x = gradient_rect_width;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_2dc = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          gradient_rect_height = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_2dc = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          gradient_rect_height = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_2dc;
+        base.sprite_size.y = gradient_rect_height;
         break;
       }
       case 0x25f: {
-        float local_2e4;
-        float local_2e0;
-        base.flags.bytes_00.animation_mode = 0x15;
+        float outlined_rect_height;
+        float outlined_rect_width;
+        base.flags.modes.animation_mode = 0x15;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_2e0 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          outlined_rect_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_2e0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          outlined_rect_width = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_2e0;
+        base.sprite_size.x = outlined_rect_width;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_2e4 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          outlined_rect_height = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_2e4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          outlined_rect_height = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_2e4;
+        base.sprite_size.y = outlined_rect_height;
         break;
       }
       case 0x260: {
-        float local_2ec;
-        float local_2e8;
-        base.flags.bytes_00.animation_mode = 0x16;
+        float gradient_outlined_rect_height;
+        float gradient_outlined_rect_width;
+        base.flags.modes.animation_mode = 0x16;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_2e8 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          gradient_outlined_rect_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_2e8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          gradient_outlined_rect_width = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_2e8;
+        base.sprite_size.x = gradient_outlined_rect_width;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_2ec = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          gradient_outlined_rect_height = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_2ec = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          gradient_outlined_rect_height = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_2ec;
+        base.sprite_size.y = gradient_outlined_rect_height;
         break;
       }
       case 0x265: {
-        float local_2f4;
-        float local_2f0;
-        base.flags.bytes_00.animation_mode = 0x1a;
+        float line_height;
+        float line_length;
+        base.flags.modes.animation_mode = 0x1a;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_2f0 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          line_length = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_2f0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          line_length = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_2f0;
+        base.sprite_size.x = line_length;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_2f4 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          line_height = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_2f4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          line_height = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_2f4;
+        base.sprite_size.y = line_height;
         break;
       }
       case 0x264: {
-        float local_2fc;
-        float local_2f8;
-        base.flags.bytes_00.animation_mode = 0x1b;
+        float closed_strip_rect_height;
+        float closed_strip_rect_width;
+        base.flags.modes.animation_mode = 0x1b;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_2f8 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          closed_strip_rect_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_2f8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          closed_strip_rect_width = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_2f8;
+        base.sprite_size.x = closed_strip_rect_width;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_2fc = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          closed_strip_rect_height = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_2fc = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          closed_strip_rect_height = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_2fc;
+        base.sprite_size.y = closed_strip_rect_height;
         break;
       }
       case 0x25c: {
-        std::uint32_t local_304;
-        float local_300;
-        base.flags.bytes_00.animation_mode = 0x11;
+        std::uint32_t polygon_segment_count;
+        float polygon_radius;
+        base.flags.modes.animation_mode = 0x11;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_300 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          polygon_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_300 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          polygon_radius = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_300;
+        base.sprite_size.x = polygon_radius;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_304 = this->integer_value((&instruction->first_operand)[1]);
+          polygon_segment_count = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_304 = (&instruction->first_operand)[1];
+          polygon_segment_count = (&instruction->first_operand)[1];
         }
-        base.variables.field_00 = local_304;
+        base.variables.int_var0 = polygon_segment_count;
         break;
       }
       case 0x26f: {
-        std::uint32_t local_314;
-        float local_310;
-        float local_30c;
-        float local_308;
-        base.flags.bytes_00.animation_mode = 0x25;
+        std::uint32_t rounded_fan_segment_count;
+        float rounded_fan_corner_radius;
+        float rounded_fan_height;
+        float rounded_fan_width;
+        base.flags.modes.animation_mode = 0x25;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_308 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          rounded_fan_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_308 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          rounded_fan_width = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_308;
+        base.sprite_size.x = rounded_fan_width;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_30c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          rounded_fan_height = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_30c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          rounded_fan_height = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_30c;
+        base.sprite_size.y = rounded_fan_height;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_310 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          rounded_fan_corner_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_310 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          rounded_fan_corner_radius = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        base.variables.field_10 = local_310;
+        base.variables.float_var0 = rounded_fan_corner_radius;
         if ((instruction->operand_flags & 8U) != 0) {
-          local_314 = this->integer_value((&instruction->first_operand)[3]);
+          rounded_fan_segment_count = this->integer_value((&instruction->first_operand)[3]);
         }
         else {
-          local_314 = (&instruction->first_operand)[3];
+          rounded_fan_segment_count = (&instruction->first_operand)[3];
         }
-        base.variables.field_00 = local_314;
+        base.variables.int_var0 = rounded_fan_segment_count;
         break;
       }
       case 0x270: {
-        std::uint32_t local_324;
-        float local_320;
-        float local_31c;
-        float local_318;
-        base.flags.bytes_00.animation_mode = 0x26;
+        std::uint32_t rounded_line_segment_count;
+        float rounded_line_corner_radius;
+        float rounded_line_height;
+        float rounded_line_width;
+        base.flags.modes.animation_mode = 0x26;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_318 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          rounded_line_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_318 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          rounded_line_width = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_318;
+        base.sprite_size.x = rounded_line_width;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_31c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          rounded_line_height = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_31c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          rounded_line_height = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_31c;
+        base.sprite_size.y = rounded_line_height;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_320 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          rounded_line_corner_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_320 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          rounded_line_corner_radius = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        base.variables.field_10 = local_320;
+        base.variables.float_var0 = rounded_line_corner_radius;
         if ((instruction->operand_flags & 8U) != 0) {
-          local_324 = this->integer_value((&instruction->first_operand)[3]);
+          rounded_line_segment_count = this->integer_value((&instruction->first_operand)[3]);
         }
         else {
-          local_324 = (&instruction->first_operand)[3];
+          rounded_line_segment_count = (&instruction->first_operand)[3];
         }
-        base.variables.field_00 = local_324;
+        base.variables.int_var0 = rounded_line_segment_count;
         break;
       }
       case 0x271: {
-        std::uint32_t local_338;
-        float local_334;
-        float local_330;
-        float local_32c;
-        float local_328;
-        base.flags.bytes_00.animation_mode = 0x27;
+        std::uint32_t rounded_ring_segment_count;
+        float rounded_ring_band_width;
+        float rounded_ring_corner_radius;
+        float rounded_ring_height;
+        float rounded_ring_width;
+        base.flags.modes.animation_mode = 0x27;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_328 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          rounded_ring_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_328 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          rounded_ring_width = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_328;
+        base.sprite_size.x = rounded_ring_width;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_32c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          rounded_ring_height = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_32c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          rounded_ring_height = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_32c;
+        base.sprite_size.y = rounded_ring_height;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_330 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          rounded_ring_corner_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_330 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          rounded_ring_corner_radius = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        base.variables.field_10 = local_330;
+        base.variables.float_var0 = rounded_ring_corner_radius;
         if ((instruction->operand_flags & 8U) != 0) {
-          local_334 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
+          rounded_ring_band_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
         }
         else {
-          local_334 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+          rounded_ring_band_width = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         }
-        base.variables.field_14 = local_334;
+        base.variables.float_var1 = rounded_ring_band_width;
         if ((instruction->operand_flags & 0x10U) != 0) {
-          local_338 = this->integer_value((&instruction->first_operand)[4]);
+          rounded_ring_segment_count = this->integer_value((&instruction->first_operand)[4]);
         }
         else {
-          local_338 = (&instruction->first_operand)[4];
+          rounded_ring_segment_count = (&instruction->first_operand)[4];
         }
-        base.variables.field_00 = local_338;
+        base.variables.int_var0 = rounded_ring_segment_count;
         break;
       }
       case 0x272: {
-        std::uint32_t local_34c;
-        float local_348;
-        float local_344;
-        float local_340;
-        float local_33c;
-        base.flags.bytes_00.animation_mode = 0x28;
+        std::uint32_t outer_rounded_ring_segment_count;
+        float outer_rounded_ring_band_width;
+        float outer_rounded_ring_corner_radius;
+        float outer_rounded_ring_height;
+        float outer_rounded_ring_width;
+        base.flags.modes.animation_mode = 0x28;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_33c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          outer_rounded_ring_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_33c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          outer_rounded_ring_width = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_33c;
+        base.sprite_size.x = outer_rounded_ring_width;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_340 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          outer_rounded_ring_height = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_340 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          outer_rounded_ring_height = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_340;
+        base.sprite_size.y = outer_rounded_ring_height;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_344 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          outer_rounded_ring_corner_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_344 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          outer_rounded_ring_corner_radius = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        base.variables.field_10 = local_344;
+        base.variables.float_var0 = outer_rounded_ring_corner_radius;
         if ((instruction->operand_flags & 8U) != 0) {
-          local_348 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
+          outer_rounded_ring_band_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
         }
         else {
-          local_348 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+          outer_rounded_ring_band_width = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         }
-        base.variables.field_14 = local_348;
+        base.variables.float_var1 = outer_rounded_ring_band_width;
         if ((instruction->operand_flags & 0x10U) != 0) {
-          local_34c = this->integer_value((&instruction->first_operand)[4]);
+          outer_rounded_ring_segment_count = this->integer_value((&instruction->first_operand)[4]);
         }
         else {
-          local_34c = (&instruction->first_operand)[4];
+          outer_rounded_ring_segment_count = (&instruction->first_operand)[4];
         }
-        base.variables.field_00 = local_34c;
+        base.variables.int_var0 = outer_rounded_ring_segment_count;
         break;
       }
       case 0x273: {
-        std::uint32_t local_360;
-        float local_35c;
-        float local_358;
-        float local_354;
-        float local_350;
-        base.flags.bytes_00.animation_mode = 0x29;
+        std::uint32_t inner_rounded_ring_segment_count;
+        float inner_rounded_ring_band_width;
+        float inner_rounded_ring_corner_radius;
+        float inner_rounded_ring_height;
+        float inner_rounded_ring_width;
+        base.flags.modes.animation_mode = 0x29;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_350 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          inner_rounded_ring_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_350 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          inner_rounded_ring_width = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_350;
+        base.sprite_size.x = inner_rounded_ring_width;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_354 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          inner_rounded_ring_height = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_354 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          inner_rounded_ring_height = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_354;
+        base.sprite_size.y = inner_rounded_ring_height;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_358 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          inner_rounded_ring_corner_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_358 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          inner_rounded_ring_corner_radius = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        base.variables.field_10 = local_358;
+        base.variables.float_var0 = inner_rounded_ring_corner_radius;
         if ((instruction->operand_flags & 8U) != 0) {
-          local_35c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
+          inner_rounded_ring_band_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
         }
         else {
-          local_35c = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+          inner_rounded_ring_band_width = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         }
-        base.variables.field_14 = local_35c;
+        base.variables.float_var1 = inner_rounded_ring_band_width;
         if ((instruction->operand_flags & 0x10U) != 0) {
-          local_360 = this->integer_value((&instruction->first_operand)[4]);
+          inner_rounded_ring_segment_count = this->integer_value((&instruction->first_operand)[4]);
         }
         else {
-          local_360 = (&instruction->first_operand)[4];
+          inner_rounded_ring_segment_count = (&instruction->first_operand)[4];
         }
-        base.variables.field_00 = local_360;
+        base.variables.int_var0 = inner_rounded_ring_segment_count;
         break;
       }
       case 0x25d: {
-        std::uint32_t local_368;
-        float local_364;
-        base.flags.bytes_00.animation_mode = 0x12;
+        std::uint32_t polygon_outline_segment_count;
+        float polygon_outline_radius;
+        base.flags.modes.animation_mode = 0x12;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_364 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          polygon_outline_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_364 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          polygon_outline_radius = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_364;
+        base.sprite_size.x = polygon_outline_radius;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_368 = this->integer_value((&instruction->first_operand)[1]);
+          polygon_outline_segment_count = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_368 = (&instruction->first_operand)[1];
+          polygon_outline_segment_count = (&instruction->first_operand)[1];
         }
-        base.variables.field_00 = local_368;
+        base.variables.int_var0 = polygon_outline_segment_count;
         break;
       }
       case 0x263: {
-        std::uint32_t local_374;
-        float local_370;
-        float local_36c;
-        base.flags.bytes_00.animation_mode = 0x13;
+        std::uint32_t ring_segment_count;
+        float ring_band_width;
+        float ring_radius;
+        base.flags.modes.animation_mode = 0x13;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_36c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          ring_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_36c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          ring_radius = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_36c;
+        base.sprite_size.x = ring_radius;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_370 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          ring_band_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_370 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          ring_band_width = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_370;
+        base.sprite_size.y = ring_band_width;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_374 = this->integer_value((&instruction->first_operand)[2]);
+          ring_segment_count = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_374 = (&instruction->first_operand)[2];
+          ring_segment_count = (&instruction->first_operand)[2];
         }
-        base.variables.field_00 = local_374;
+        base.variables.int_var0 = ring_segment_count;
         break;
       }
       case 0x267: {
-        std::uint32_t local_380;
-        float local_37c;
-        float local_378;
-        base.flags.bytes_00.animation_mode = 0x1d;
+        std::uint32_t outer_ring_segment_count;
+        float outer_ring_band_width;
+        float outer_ring_radius;
+        base.flags.modes.animation_mode = 0x1d;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_378 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          outer_ring_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_378 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          outer_ring_radius = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_378;
+        base.sprite_size.x = outer_ring_radius;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_37c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          outer_ring_band_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_37c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          outer_ring_band_width = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_37c;
+        base.sprite_size.y = outer_ring_band_width;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_380 = this->integer_value((&instruction->first_operand)[2]);
+          outer_ring_segment_count = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_380 = (&instruction->first_operand)[2];
+          outer_ring_segment_count = (&instruction->first_operand)[2];
         }
-        base.variables.field_00 = local_380;
+        base.variables.int_var0 = outer_ring_segment_count;
         break;
       }
       case 0x268: {
-        std::uint32_t local_38c;
-        float local_388;
-        float local_384;
-        base.flags.bytes_00.animation_mode = 0x1e;
+        std::uint32_t inner_ring_segment_count;
+        float inner_ring_band_width;
+        float inner_ring_radius;
+        base.flags.modes.animation_mode = 0x1e;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_384 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          inner_ring_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_384 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          inner_ring_radius = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_384;
+        base.sprite_size.x = inner_ring_radius;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_388 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          inner_ring_band_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_388 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          inner_ring_band_width = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_388;
+        base.sprite_size.y = inner_ring_band_width;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_38c = this->integer_value((&instruction->first_operand)[2]);
+          inner_ring_segment_count = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_38c = (&instruction->first_operand)[2];
+          inner_ring_segment_count = (&instruction->first_operand)[2];
         }
-        base.variables.field_00 = local_38c;
+        base.variables.int_var0 = inner_ring_segment_count;
         break;
       }
       case 0x269: {
-        std::uint32_t local_394;
-        float local_390;
-        base.flags.bytes_00.animation_mode = 0x1f;
+        std::uint32_t elliptic_fan_segment_count;
+        float elliptic_fan_radius;
+        base.flags.modes.animation_mode = 0x1f;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_390 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          elliptic_fan_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_390 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          elliptic_fan_radius = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_390;
+        base.sprite_size.x = elliptic_fan_radius;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_394 = this->integer_value((&instruction->first_operand)[1]);
+          elliptic_fan_segment_count = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_394 = (&instruction->first_operand)[1];
+          elliptic_fan_segment_count = (&instruction->first_operand)[1];
         }
-        base.variables.field_00 = local_394;
+        base.variables.int_var0 = elliptic_fan_segment_count;
         break;
       }
       case 0x26b: {
-        std::uint32_t local_39c;
-        float local_398;
-        base.flags.bytes_00.animation_mode = 0x21;
+        std::uint32_t elliptic_line_segment_count;
+        float elliptic_line_radius;
+        base.flags.modes.animation_mode = 0x21;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_398 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          elliptic_line_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_398 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          elliptic_line_radius = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_398;
+        base.sprite_size.x = elliptic_line_radius;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_39c = this->integer_value((&instruction->first_operand)[1]);
+          elliptic_line_segment_count = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_39c = (&instruction->first_operand)[1];
+          elliptic_line_segment_count = (&instruction->first_operand)[1];
         }
-        base.variables.field_00 = local_39c;
+        base.variables.int_var0 = elliptic_line_segment_count;
         break;
       }
       case 0x26c: {
-        std::uint32_t local_3a8;
-        float local_3a4;
-        float local_3a0;
-        base.flags.bytes_00.animation_mode = 0x22;
+        std::uint32_t rotated_ring_segment_count;
+        float rotated_ring_band_width;
+        float rotated_ring_radius;
+        base.flags.modes.animation_mode = 0x22;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_3a0 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          rotated_ring_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_3a0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          rotated_ring_radius = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_3a0;
+        base.sprite_size.x = rotated_ring_radius;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_3a4 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          rotated_ring_band_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_3a4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          rotated_ring_band_width = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_3a4;
+        base.sprite_size.y = rotated_ring_band_width;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_3a8 = this->integer_value((&instruction->first_operand)[2]);
+          rotated_ring_segment_count = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_3a8 = (&instruction->first_operand)[2];
+          rotated_ring_segment_count = (&instruction->first_operand)[2];
         }
-        base.variables.field_00 = local_3a8;
+        base.variables.int_var0 = rotated_ring_segment_count;
         break;
       }
       case 0x26d: {
-        std::uint32_t local_3b4;
-        float local_3b0;
-        float local_3ac;
-        base.flags.bytes_00.animation_mode = 0x23;
+        std::uint32_t outer_rotated_ring_segment_count;
+        float outer_rotated_ring_band_width;
+        float outer_rotated_ring_radius;
+        base.flags.modes.animation_mode = 0x23;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_3ac = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          outer_rotated_ring_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_3ac = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          outer_rotated_ring_radius = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_3ac;
+        base.sprite_size.x = outer_rotated_ring_radius;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_3b0 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          outer_rotated_ring_band_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_3b0 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          outer_rotated_ring_band_width = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_3b0;
+        base.sprite_size.y = outer_rotated_ring_band_width;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_3b4 = this->integer_value((&instruction->first_operand)[2]);
+          outer_rotated_ring_segment_count = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_3b4 = (&instruction->first_operand)[2];
+          outer_rotated_ring_segment_count = (&instruction->first_operand)[2];
         }
-        base.variables.field_00 = local_3b4;
+        base.variables.int_var0 = outer_rotated_ring_segment_count;
         break;
       }
       case 0x26e: {
-        std::uint32_t local_3c0;
-        float local_3bc;
-        float local_3b8;
-        base.flags.bytes_00.animation_mode = 0x24;
+        std::uint32_t inner_rotated_ring_segment_count;
+        float inner_rotated_ring_band_width;
+        float inner_rotated_ring_radius;
+        base.flags.modes.animation_mode = 0x24;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_3b8 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          inner_rotated_ring_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_3b8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          inner_rotated_ring_radius = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_3b8;
+        base.sprite_size.x = inner_rotated_ring_radius;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_3bc = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          inner_rotated_ring_band_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_3bc = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          inner_rotated_ring_band_width = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_3bc;
+        base.sprite_size.y = inner_rotated_ring_band_width;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_3c0 = this->integer_value((&instruction->first_operand)[2]);
+          inner_rotated_ring_segment_count = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_3c0 = (&instruction->first_operand)[2];
+          inner_rotated_ring_segment_count = (&instruction->first_operand)[2];
         }
-        base.variables.field_00 = local_3c0;
+        base.variables.int_var0 = inner_rotated_ring_segment_count;
         break;
       }
       case 0x274: {
-        std::uint32_t local_3c8;
-        float local_3c4;
-        base.flags.bytes_00.animation_mode = 0x2a;
+        std::uint32_t alternating_fan_point_count;
+        float alternating_fan_radius;
+        base.flags.modes.animation_mode = 0x2a;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_3c4 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          alternating_fan_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_3c4 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          alternating_fan_radius = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_3c4;
+        base.sprite_size.x = alternating_fan_radius;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_3c8 = this->integer_value((&instruction->first_operand)[1]);
+          alternating_fan_point_count = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_3c8 = (&instruction->first_operand)[1];
+          alternating_fan_point_count = (&instruction->first_operand)[1];
         }
-        base.variables.field_00 = local_3c8 << 1;
+        base.variables.int_var0 = alternating_fan_point_count << 1;
         break;
       }
       case 0x275: {
-        std::uint32_t local_3d0;
-        float local_3cc;
-        base.flags.bytes_00.animation_mode = 0x2b;
+        std::uint32_t alternating_line_point_count;
+        float alternating_line_radius;
+        base.flags.modes.animation_mode = 0x2b;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_3cc = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          alternating_line_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_3cc = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          alternating_line_radius = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_3cc;
+        base.sprite_size.x = alternating_line_radius;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_3d0 = this->integer_value((&instruction->first_operand)[1]);
+          alternating_line_point_count = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_3d0 = (&instruction->first_operand)[1];
+          alternating_line_point_count = (&instruction->first_operand)[1];
         }
-        base.variables.field_00 = local_3d0 << 1;
+        base.variables.int_var0 = alternating_line_point_count << 1;
         break;
       }
       case 0x276: {
-        std::uint32_t local_3dc;
-        float local_3d8;
-        float local_3d4;
-        base.flags.bytes_00.animation_mode = 0x2c;
+        std::uint32_t alternating_strip_point_count;
+        float alternating_strip_band_width;
+        float alternating_strip_radius;
+        base.flags.modes.animation_mode = 0x2c;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_3d4 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          alternating_strip_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_3d4 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          alternating_strip_radius = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_3d4;
+        base.sprite_size.x = alternating_strip_radius;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_3d8 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          alternating_strip_band_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_3d8 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          alternating_strip_band_width = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_3d8;
+        base.sprite_size.y = alternating_strip_band_width;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_3dc = this->integer_value((&instruction->first_operand)[2]);
+          alternating_strip_point_count = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_3dc = (&instruction->first_operand)[2];
+          alternating_strip_point_count = (&instruction->first_operand)[2];
         }
-        base.variables.field_00 = local_3dc << 1;
+        base.variables.int_var0 = alternating_strip_point_count << 1;
         break;
       }
       case 0x277: {
-        std::uint32_t local_3e8;
-        float local_3e4;
-        float local_3e0;
-        base.flags.bytes_00.animation_mode = 0x2d;
+        std::uint32_t outer_alternating_strip_point_count;
+        float outer_alternating_strip_band_width;
+        float outer_alternating_strip_radius;
+        base.flags.modes.animation_mode = 0x2d;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_3e0 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          outer_alternating_strip_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_3e0 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          outer_alternating_strip_radius = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_3e0;
+        base.sprite_size.x = outer_alternating_strip_radius;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_3e4 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          outer_alternating_strip_band_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_3e4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          outer_alternating_strip_band_width = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_3e4;
+        base.sprite_size.y = outer_alternating_strip_band_width;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_3e8 = this->integer_value((&instruction->first_operand)[2]);
+          outer_alternating_strip_point_count = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_3e8 = (&instruction->first_operand)[2];
+          outer_alternating_strip_point_count = (&instruction->first_operand)[2];
         }
-        base.variables.field_00 = local_3e8 << 1;
+        base.variables.int_var0 = outer_alternating_strip_point_count << 1;
         break;
       }
       case 0x278: {
-        std::uint32_t local_3f4;
-        float local_3f0;
-        float local_3ec;
-        base.flags.bytes_00.animation_mode = 0x2e;
+        std::uint32_t inner_alternating_strip_point_count;
+        float inner_alternating_strip_band_width;
+        float inner_alternating_strip_radius;
+        base.flags.modes.animation_mode = 0x2e;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_3ec = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          inner_alternating_strip_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_3ec = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          inner_alternating_strip_radius = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_3ec;
+        base.sprite_size.x = inner_alternating_strip_radius;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_3f0 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          inner_alternating_strip_band_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_3f0 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          inner_alternating_strip_band_width = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_3f0;
+        base.sprite_size.y = inner_alternating_strip_band_width;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_3f4 = this->integer_value((&instruction->first_operand)[2]);
+          inner_alternating_strip_point_count = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_3f4 = (&instruction->first_operand)[2];
+          inner_alternating_strip_point_count = (&instruction->first_operand)[2];
         }
-        base.variables.field_00 = local_3f4 << 1;
+        base.variables.int_var0 = inner_alternating_strip_point_count << 1;
         break;
       }
       case 0x266: {
-        float local_3fc;
-        float local_3f8;
-        base.flags.bytes_00.animation_mode = 0x1c;
+        float triangle_height;
+        float triangle_width;
+        base.flags.modes.animation_mode = 0x1c;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_3f8 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          triangle_width = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_3f8 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          triangle_width = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        base.vector_70.x = local_3f8;
+        base.sprite_size.x = triangle_width;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_3fc = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          triangle_height = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_3fc = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          triangle_height = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        base.vector_70.y = local_3fc;
+        base.sprite_size.y = triangle_height;
         break;
       }
       case 0x26a: {
-        base.flags.bytes_00.animation_mode = 0x20;
+        base.flags.modes.animation_mode = 0x20;
         break;
       }
       case 0x1fb: {
-        std::uint32_t local_400;
+        std::uint32_t detached_from_root_value;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_400 = this->integer_value((&instruction->first_operand)[0]);
+          detached_from_root_value = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_400 = (&instruction->first_operand)[0];
+          detached_from_root_value = (&instruction->first_operand)[0];
         }
-        base.flags.bits_04.bit_12 = static_cast<std::uint8_t>(local_400);
+        base.flags.state_bits.detached_from_root = static_cast<std::uint8_t>(detached_from_root_value);
         break;
       }
       case 0x138: {
-        std::uint32_t local_408;
-        std::uint32_t local_404;
+        std::uint32_t address_mode_v_value;
+        std::uint32_t address_mode_u_value;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_404 = this->integer_value((&instruction->first_operand)[0]);
+          address_mode_u_value = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_404 = (&instruction->first_operand)[0];
+          address_mode_u_value = (&instruction->first_operand)[0];
         }
-        base.flags.bits_0a.low_2 = static_cast<std::uint8_t>(local_404);
+        base.flags.orientation_bits.address_mode_u = static_cast<std::uint8_t>(address_mode_u_value);
         if ((instruction->operand_flags & 2U) != 0) {
-          local_408 = this->integer_value((&instruction->first_operand)[1]);
+          address_mode_v_value = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_408 = (&instruction->first_operand)[1];
+          address_mode_v_value = (&instruction->first_operand)[1];
         }
-        base.flags.bits_09.other_09_5_6 = static_cast<std::uint8_t>(local_408);
+        base.flags.script_bits.address_mode_v = static_cast<std::uint8_t>(address_mode_v_value);
         break;
       }
       case 0x139: {
-        std::uint32_t local_40c;
+        std::uint32_t new_scale_mode;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_40c = this->integer_value((&instruction->first_operand)[0]);
+          new_scale_mode = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_40c = (&instruction->first_operand)[0];
+          new_scale_mode = (&instruction->first_operand)[0];
         }
-        base.flags.scale_mode = (std::uint8_t)local_40c;
-        base.flags.word_04 = base.flags.word_04 | 0x800000;
+        base.flags.scale_mode = (std::uint8_t)new_scale_mode;
+        base.flags.state_flags = base.flags.state_flags | 0x800000;
         break;
       }
       case 0x13a: {
-        std::uint32_t local_410;
+        std::uint32_t inherit_root_rotation_value;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_410 = this->integer_value((&instruction->first_operand)[0]);
+          inherit_root_rotation_value = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_410 = (&instruction->first_operand)[0];
+          inherit_root_rotation_value = (&instruction->first_operand)[0];
         }
-        base.flags.bits_04.bit_5 = static_cast<std::uint8_t>(local_410);
+        base.flags.state_bits.inherit_root_rotation = static_cast<std::uint8_t>(inherit_root_rotation_value);
         break;
       }
       case 0x13e: {
-        std::uint32_t local_414;
+        std::uint32_t inherit_root_scale_value;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_414 = this->integer_value((&instruction->first_operand)[0]);
+          inherit_root_scale_value = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_414 = (&instruction->first_operand)[0];
+          inherit_root_scale_value = (&instruction->first_operand)[0];
         }
-        base.flags.bits_04.bit_22 = static_cast<std::uint8_t>(local_414);
+        base.flags.state_bits.inherit_root_scale = static_cast<std::uint8_t>(inherit_root_scale_value);
         break;
       }
       case 0x64: {
-        std::uint32_t local_418;
+        std::uint32_t int_set_value;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_418 = this->integer_value((&instruction->first_operand)[1]);
+          int_set_value = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_418 = (&instruction->first_operand)[1];
+          int_set_value = (&instruction->first_operand)[1];
         }
-        *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_418;
+        *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = int_set_value;
         break;
       }
       case 0x65: {
-        float local_41c;
+        float float_set_value;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_41c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_set_value = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_41c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_set_value = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_41c;
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = float_set_value;
         break;
       }
       case 0x70: {
-        std::uint32_t local_424;
-        std::uint32_t local_420;
+        std::uint32_t int_sum_rhs;
+        std::uint32_t int_sum_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_420 = this->integer_value((&instruction->first_operand)[1]);
+          int_sum_lhs = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_420 = (&instruction->first_operand)[1];
+          int_sum_lhs = (&instruction->first_operand)[1];
         }
         if ((instruction->operand_flags & 4U) != 0) {
-          local_424 = this->integer_value((&instruction->first_operand)[2]);
+          int_sum_rhs = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_424 = (&instruction->first_operand)[2];
+          int_sum_rhs = (&instruction->first_operand)[2];
         }
-        *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_420 + local_424;
+        *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = int_sum_lhs + int_sum_rhs;
         break;
       }
       case 0x71: {
-        float local_42c;
-        float local_428;
+        float float_sum_rhs;
+        float float_sum_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_428 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_sum_lhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_428 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_sum_lhs = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         if ((instruction->operand_flags & 4U) != 0) {
-          local_42c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          float_sum_rhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_42c = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          float_sum_rhs = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_428 + local_42c;
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = float_sum_lhs + float_sum_rhs;
         break;
       }
       case 0x72: {
-        std::uint32_t local_434;
-        std::uint32_t local_430;
+        std::uint32_t int_difference_rhs;
+        std::uint32_t int_difference_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_430 = this->integer_value((&instruction->first_operand)[1]);
+          int_difference_lhs = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_430 = (&instruction->first_operand)[1];
+          int_difference_lhs = (&instruction->first_operand)[1];
         }
         if ((instruction->operand_flags & 4U) != 0) {
-          local_434 = this->integer_value((&instruction->first_operand)[2]);
+          int_difference_rhs = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_434 = (&instruction->first_operand)[2];
+          int_difference_rhs = (&instruction->first_operand)[2];
         }
-        *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_430 - local_434;
+        *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = int_difference_lhs - int_difference_rhs;
         break;
       }
       case 0x73: {
-        float local_43c;
-        float local_438;
+        float float_difference_rhs;
+        float float_difference_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_438 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_difference_lhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_438 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_difference_lhs = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         if ((instruction->operand_flags & 4U) != 0) {
-          local_43c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          float_difference_rhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_43c = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          float_difference_rhs = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_438 - local_43c;
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = float_difference_lhs - float_difference_rhs;
         break;
       }
       case 0x74: {
-        std::uint32_t local_444;
-        std::uint32_t local_440;
+        std::uint32_t int_product_rhs;
+        std::uint32_t int_product_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_440 = this->integer_value((&instruction->first_operand)[1]);
+          int_product_lhs = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_440 = (&instruction->first_operand)[1];
+          int_product_lhs = (&instruction->first_operand)[1];
         }
         if ((instruction->operand_flags & 4U) != 0) {
-          local_444 = this->integer_value((&instruction->first_operand)[2]);
+          int_product_rhs = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_444 = (&instruction->first_operand)[2];
+          int_product_rhs = (&instruction->first_operand)[2];
         }
-        *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_440 * local_444;
+        *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = int_product_lhs * int_product_rhs;
         break;
       }
       case 0x75: {
-        float local_44c;
-        float local_448;
+        float float_product_rhs;
+        float float_product_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_448 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_product_lhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_448 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_product_lhs = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         if ((instruction->operand_flags & 4U) != 0) {
-          local_44c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          float_product_rhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_44c = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          float_product_rhs = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_448 * local_44c;
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = float_product_lhs * float_product_rhs;
         break;
       }
       case 0x76: {
-        std::uint32_t local_454;
-        std::uint32_t local_450;
+        std::uint32_t int_quotient_rhs;
+        std::uint32_t int_quotient_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_450 = this->integer_value((&instruction->first_operand)[1]);
+          int_quotient_lhs = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_450 = (&instruction->first_operand)[1];
+          int_quotient_lhs = (&instruction->first_operand)[1];
         }
         if ((instruction->operand_flags & 4U) != 0) {
-          local_454 = this->integer_value((&instruction->first_operand)[2]);
+          int_quotient_rhs = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_454 = (&instruction->first_operand)[2];
+          int_quotient_rhs = (&instruction->first_operand)[2];
         }
-        *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = (int)local_450 / (int)local_454;
+        *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = (int)int_quotient_lhs / (int)int_quotient_rhs;
         break;
       }
       case 0x77: {
-        float local_45c;
-        float local_458;
+        float float_quotient_rhs;
+        float float_quotient_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_458 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_quotient_lhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_458 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_quotient_lhs = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         if ((instruction->operand_flags & 4U) != 0) {
-          local_45c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          float_quotient_rhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_45c = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          float_quotient_rhs = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_458 / local_45c;
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = float_quotient_lhs / float_quotient_rhs;
         break;
       }
       case 0x78: {
-        std::uint32_t local_464;
-        std::uint32_t local_460;
+        std::uint32_t int_remainder_rhs;
+        std::uint32_t int_remainder_lhs;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_460 = this->integer_value((&instruction->first_operand)[1]);
+          int_remainder_lhs = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_460 = (&instruction->first_operand)[1];
+          int_remainder_lhs = (&instruction->first_operand)[1];
         }
         if ((instruction->operand_flags & 4U) != 0) {
-          local_464 = this->integer_value((&instruction->first_operand)[2]);
+          int_remainder_rhs = this->integer_value((&instruction->first_operand)[2]);
         }
         else {
-          local_464 = (&instruction->first_operand)[2];
+          int_remainder_rhs = (&instruction->first_operand)[2];
         }
-        *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = (int)local_460 % (int)local_464;
+        *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = (int)int_remainder_lhs % (int)int_remainder_rhs;
         break;
       }
       case 0x79: {
-        float local_720;
-        float local_46c;
-        float local_468;
+        float float_remainder_result;
+        float float_remainder_lhs;
+        float float_remainder_rhs;
         if ((instruction->operand_flags & 4U) != 0) {
-          local_468 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          float_remainder_rhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_468 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          float_remainder_rhs = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
         if ((instruction->operand_flags & 2U) != 0) {
-          local_46c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_remainder_lhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_46c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_remainder_lhs = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        local_720 = scalar_math::floating_remainder(local_46c,local_468);
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_720;
+        float_remainder_result = scalar_math::floating_remainder(float_remainder_lhs,float_remainder_rhs);
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = float_remainder_result;
         break;
       }
       case 0x66: {
-        int *local_474;
-        std::uint32_t local_470;
+        int *int_add_target;
+        std::uint32_t int_add_operand;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_470 = this->integer_value((&instruction->first_operand)[1]);
+          int_add_operand = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_470 = (&instruction->first_operand)[1];
+          int_add_operand = (&instruction->first_operand)[1];
         }
-        local_474 = this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
-        *local_474 = *local_474 + local_470;
+        int_add_target = this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
+        *int_add_target = *int_add_target + int_add_operand;
         break;
       }
       case 0x67: {
-        float *local_47c;
-        float local_478;
+        float *float_add_target;
+        float float_add_operand;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_478 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_add_operand = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_478 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_add_operand = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        local_47c = this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
-        *local_47c = *local_47c + local_478;
+        float_add_target = this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
+        *float_add_target = *float_add_target + float_add_operand;
         break;
       }
       case 0x68: {
-        int *local_484;
-        std::uint32_t local_480;
+        int *int_subtract_target;
+        std::uint32_t int_subtract_operand;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_480 = this->integer_value((&instruction->first_operand)[1]);
+          int_subtract_operand = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_480 = (&instruction->first_operand)[1];
+          int_subtract_operand = (&instruction->first_operand)[1];
         }
-        local_484 = this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
-        *local_484 = *local_484 - local_480;
+        int_subtract_target = this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
+        *int_subtract_target = *int_subtract_target - int_subtract_operand;
         break;
       }
       case 0x69: {
-        float *local_48c;
-        float local_488;
+        float *float_subtract_target;
+        float float_subtract_operand;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_488 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_subtract_operand = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_488 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_subtract_operand = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        local_48c = this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
-        *local_48c = *local_48c - local_488;
+        float_subtract_target = this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
+        *float_subtract_target = *float_subtract_target - float_subtract_operand;
         break;
       }
       case 0x6a: {
-        int *local_494;
-        std::uint32_t local_490;
+        int *int_multiply_target;
+        std::uint32_t int_multiply_operand;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_490 = this->integer_value((&instruction->first_operand)[1]);
+          int_multiply_operand = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_490 = (&instruction->first_operand)[1];
+          int_multiply_operand = (&instruction->first_operand)[1];
         }
-        local_494 = this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
-        *local_494 = *local_494 * local_490;
+        int_multiply_target = this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
+        *int_multiply_target = *int_multiply_target * int_multiply_operand;
         break;
       }
       case 0x6b: {
-        float *local_49c;
-        float local_498;
+        float *float_multiply_target;
+        float float_multiply_operand;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_498 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_multiply_operand = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_498 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_multiply_operand = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        local_49c = this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
-        *local_49c = *local_49c * local_498;
+        float_multiply_target = this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
+        *float_multiply_target = *float_multiply_target * float_multiply_operand;
         break;
       }
       case 0x6c: {
-        int *local_4a4;
-        std::uint32_t local_4a0;
+        int *int_divide_target;
+        std::uint32_t int_divide_operand;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_4a0 = this->integer_value((&instruction->first_operand)[1]);
+          int_divide_operand = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_4a0 = (&instruction->first_operand)[1];
+          int_divide_operand = (&instruction->first_operand)[1];
         }
-        local_4a4 = this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
-        *local_4a4 = *local_4a4 / (int)local_4a0;
+        int_divide_target = this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
+        *int_divide_target = *int_divide_target / (int)int_divide_operand;
         break;
       }
       case 0x6d: {
-        float *local_4ac;
-        float local_4a8;
+        float *float_divide_target;
+        float float_divide_operand;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_4a8 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_divide_operand = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_4a8 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_divide_operand = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        local_4ac = this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
-        *local_4ac = *local_4ac / local_4a8;
+        float_divide_target = this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
+        *float_divide_target = *float_divide_target / float_divide_operand;
         break;
       }
       case 0x6e: {
-        int *local_4b4;
-        std::uint32_t local_4b0;
+        int *int_modulo_target;
+        std::uint32_t int_modulo_operand;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_4b0 = this->integer_value((&instruction->first_operand)[1]);
+          int_modulo_operand = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_4b0 = (&instruction->first_operand)[1];
+          int_modulo_operand = (&instruction->first_operand)[1];
         }
-        local_4b4 = this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
-        *local_4b4 = *local_4b4 % (int)local_4b0;
+        int_modulo_target = this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0);
+        *int_modulo_target = *int_modulo_target % (int)int_modulo_operand;
         break;
       }
       case 0x6f: {
-        float local_724;
-        float local_4bc;
-        float local_4b8;
+        float float_modulo_result;
+        float float_modulo_current;
+        float float_modulo_operand;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_4b8 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_modulo_operand = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_4b8 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_modulo_operand = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
         if ((instruction->operand_flags & 1U) != 0) {
-          local_4bc = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          float_modulo_current = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_4bc = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          float_modulo_current = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        local_724 = scalar_math::floating_remainder(local_4bc,local_4b8);
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_724;
+        float_modulo_result = scalar_math::floating_remainder(float_modulo_current,float_modulo_operand);
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = float_modulo_result;
         break;
       }
       case 0x7a: {
-        std::uint32_t local_728;
-        std::uint32_t local_4c0;
+        std::uint32_t random_int_result;
+        std::uint32_t random_int_limit;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_4c0 = this->integer_value((&instruction->first_operand)[1]);
+          random_int_limit = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_4c0 = (&instruction->first_operand)[1];
+          random_int_limit = (&instruction->first_operand)[1];
         }
-        local_728 = progress_random.bounded(local_4c0);
-        *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_728;
+        random_int_result = progress_random.bounded(random_int_limit);
+        *this->integer_argument(&reinterpret_cast<std::int32_t*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = random_int_result;
         break;
       }
       case 0x7b: {
-        float local_72c;
-        float local_4c4;
+        float random_float_result;
+        float random_float_range;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_4c4 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          random_float_range = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_4c4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          random_float_range = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        local_72c = progress_random.range(local_4c4);
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_72c;
+        random_float_result = progress_random.range(random_float_range);
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = random_float_result;
         break;
       }
       case 0x7c: {
-        float local_730;
-        float local_4c8;
+        float sine_result;
+        float sine_input;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_4c8 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          sine_input = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_4c8 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          sine_input = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        local_730 = scalar_math::sine(local_4c8);
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_730;
+        sine_result = scalar_math::sine(sine_input);
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = sine_result;
         break;
       }
       case 0x7d: {
-        float local_734;
-        float local_4cc;
+        float cosine_result;
+        float cosine_input;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_4cc = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          cosine_input = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_4cc = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          cosine_input = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        local_734 = scalar_math::cosine(local_4cc);
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_734;
+        cosine_result = scalar_math::cosine(cosine_input);
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = cosine_result;
         break;
       }
       case 0x7e: {
-        float local_738;
-        float local_4d0;
+        float tangent_result;
+        float tangent_input;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_4d0 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          tangent_input = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_4d0 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          tangent_input = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        local_738 = native_tan_439850(local_4d0);
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_738;
+        tangent_result = native_tan_439850(tangent_input);
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = tangent_result;
         break;
       }
       case 0x7f: {
-        float local_73c;
-        float local_4d4;
+        float arccosine_result;
+        float arccosine_input;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_4d4 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          arccosine_input = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_4d4 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          arccosine_input = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        local_73c = scalar_math::arccosine(local_4d4);
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_73c;
+        arccosine_result = scalar_math::arccosine(arccosine_input);
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = arccosine_result;
         break;
       }
       case 0x80: {
-        float local_740;
-        float local_4d8;
+        float arctangent_result;
+        float arctangent_input;
         if ((instruction->operand_flags & 2U) != 0) {
-          local_4d8 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          arctangent_input = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_4d8 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          arctangent_input = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        local_740 = scalar_math::arctangent_single(local_4d8);
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_740;
+        arctangent_result = scalar_math::arctangent_single(arctangent_input);
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = arctangent_result;
         break;
       }
       case 0x81: {
-        float local_744;
-        float local_4dc;
+        float normalized_angle;
+        float angle_to_normalize;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_4dc = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          angle_to_normalize = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_4dc = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          angle_to_normalize = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
-        local_744 = (float)add_angles(local_4dc, 0.0f);
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_744;
+        normalized_angle = (float)add_angles(angle_to_normalize, 0.0f);
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = normalized_angle;
         break;
       }
       case 0x82: {
-        float *local_74c;
-        float *local_748;
-        float local_4e4;
-        float local_4e0;
+        float *polar_x_target;
+        float *polar_y_target;
+        float polar_angle;
+        float polar_radius;
         if ((instruction->operand_flags & 8U) != 0) {
-          local_4e0 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
+          polar_radius = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3]);
         }
         else {
-          local_4e0 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
+          polar_radius = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         }
         if ((instruction->operand_flags & 4U) != 0) {
-          local_4e4 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
+          polar_angle = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2]);
         }
         else {
-          local_4e4 = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
+          polar_angle = (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         }
-        local_748 = this->float_argument(
+        polar_y_target = this->float_argument(
             &reinterpret_cast<float*>(&instruction->first_operand)[1],
             static_cast<std::uint16_t>(instruction->operand_flags),1);
-        local_74c = this->float_argument(
+        polar_x_target = this->float_argument(
             &reinterpret_cast<float*>(&instruction->first_operand)[0],
             static_cast<std::uint16_t>(instruction->operand_flags),0);
-        polar_components(local_74c,local_748,local_4e4,local_4e0);
+        polar_components(polar_x_target,polar_y_target,polar_angle,polar_radius);
         break;
       }
       case 0x83: {
-        float local_760;
-        float local_75c;
-        float local_4f0;
-        FVector local_c0;
-        local_4f0 = (instruction->operand_flags & 4U) != 0
+        float random_angle;
+        float random_radius;
+        float random_inner_radius;
+        FVector random_circle_point;
+        random_inner_radius = (instruction->operand_flags & 4U) != 0
             ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[2])
             : (reinterpret_cast<float*>(&instruction->first_operand)[2]);
         float sampled_outer_radius = (instruction->operand_flags & 8U) != 0
             ? this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[3])
             : (reinterpret_cast<float*>(&instruction->first_operand)[3]);
-        local_75c = (sampled_outer_radius - local_4f0) * progress_random.signed_unit() + local_4f0;
-        local_760 = progress_random.radians();
-        polar(local_c0,local_760,local_75c);
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = local_c0.x;
-        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1],static_cast<std::uint16_t>(instruction->operand_flags),1) = local_c0.y;
+        random_radius = (sampled_outer_radius - random_inner_radius) * progress_random.signed_unit() + random_inner_radius;
+        random_angle = progress_random.radians();
+        polar(random_circle_point,random_angle,random_radius);
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = random_circle_point.x;
+        *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[1],static_cast<std::uint16_t>(instruction->operand_flags),1) = random_circle_point.y;
         break;
       }
       case 0x1b6: {
-        base.flags.bits_0b.viewport_placement_mode =
+        base.flags.placement_bits.viewport_placement_mode =
             reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
       case 0x1af: {
-        base.flags.bits_04.bit_7 = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
+        base.flags.state_bits.unread_script_toggle = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
       case 0x130: {
@@ -2764,269 +2763,269 @@ LAB_0042df8e:
         break;
       }
       case 0x1a7: {
-        base.flags.bits_09.color_mode =
+        base.flags.script_bits.color_mode =
             reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
       case 0x1a8: {
-        base.flags.bits_0a.upper_3 = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
+        base.flags.orientation_bits.auto_rotate_mode = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
       case 0x133: {
-        base.flags.bits_04.bit_9 = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
+        base.flags.state_bits.random_mode = reinterpret_cast<const std::uint8_t*>(&instruction->first_operand)[0];
         break;
       }
       case 0xca: {
-        std::uint32_t local_4f8;
-        std::uint32_t local_4f4;
+        std::uint32_t int_equal_rhs;
+        std::uint32_t int_equal_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_4f4 = this->integer_value((&instruction->first_operand)[0]);
+          int_equal_lhs = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_4f4 = (&instruction->first_operand)[0];
+          int_equal_lhs = (&instruction->first_operand)[0];
         }
         if ((instruction->operand_flags & 2U) != 0) {
-          local_4f8 = this->integer_value((&instruction->first_operand)[1]);
+          int_equal_rhs = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_4f8 = (&instruction->first_operand)[1];
+          int_equal_rhs = (&instruction->first_operand)[1];
         }
-        if (local_4f4 == local_4f8) goto LAB_00434d6a;
+        if (int_equal_lhs == int_equal_rhs) goto take_conditional_jump;
         break;
       }
       case 0xcb: {
-        float local_500;
-        float local_4fc;
+        float float_equal_rhs;
+        float float_equal_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_4fc = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          float_equal_lhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_4fc = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          float_equal_lhs = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
         if ((instruction->operand_flags & 2U) != 0) {
-          local_500 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_equal_rhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_500 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_equal_rhs = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        if (local_4fc == local_500) goto LAB_00434d6a;
+        if (float_equal_lhs == float_equal_rhs) goto take_conditional_jump;
         break;
       }
       case 0xcc: {
-        std::uint32_t local_508;
-        std::uint32_t local_504;
+        std::uint32_t int_not_equal_rhs;
+        std::uint32_t int_not_equal_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_504 = this->integer_value((&instruction->first_operand)[0]);
+          int_not_equal_lhs = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_504 = (&instruction->first_operand)[0];
+          int_not_equal_lhs = (&instruction->first_operand)[0];
         }
         if ((instruction->operand_flags & 2U) != 0) {
-          local_508 = this->integer_value((&instruction->first_operand)[1]);
+          int_not_equal_rhs = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_508 = (&instruction->first_operand)[1];
+          int_not_equal_rhs = (&instruction->first_operand)[1];
         }
-        if (local_504 != local_508) goto LAB_00434d6a;
+        if (int_not_equal_lhs != int_not_equal_rhs) goto take_conditional_jump;
         break;
       }
       case 0xcd: {
-        float local_510;
-        float local_50c;
+        float float_not_equal_rhs;
+        float float_not_equal_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_50c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          float_not_equal_lhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_50c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          float_not_equal_lhs = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
         if ((instruction->operand_flags & 2U) != 0) {
-          local_510 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_not_equal_rhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_510 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_not_equal_rhs = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        if (local_50c != local_510) goto LAB_00434d6a;
+        if (float_not_equal_lhs != float_not_equal_rhs) goto take_conditional_jump;
         break;
       }
       case 0xce: {
-        std::uint32_t local_518;
-        std::uint32_t local_514;
+        std::uint32_t int_less_rhs;
+        std::uint32_t int_less_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_514 = this->integer_value((&instruction->first_operand)[0]);
+          int_less_lhs = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_514 = (&instruction->first_operand)[0];
+          int_less_lhs = (&instruction->first_operand)[0];
         }
         if ((instruction->operand_flags & 2U) != 0) {
-          local_518 = this->integer_value((&instruction->first_operand)[1]);
+          int_less_rhs = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_518 = (&instruction->first_operand)[1];
+          int_less_rhs = (&instruction->first_operand)[1];
         }
-        if ((int)local_514 < (int)local_518) goto LAB_00434d6a;
+        if ((int)int_less_lhs < (int)int_less_rhs) goto take_conditional_jump;
         break;
       }
       case 0xcf: {
-        float local_520;
-        float local_51c;
+        float float_less_lhs;
+        float float_less_rhs;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_520 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          float_less_lhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_520 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          float_less_lhs = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
         if ((instruction->operand_flags & 2U) != 0) {
-          local_51c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_less_rhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_51c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_less_rhs = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        if (local_520 < local_51c) goto LAB_00434d6a;
+        if (float_less_lhs < float_less_rhs) goto take_conditional_jump;
         break;
       }
       case 0xd0: {
-        std::uint32_t local_528;
-        std::uint32_t local_524;
+        std::uint32_t int_less_equal_rhs;
+        std::uint32_t int_less_equal_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_524 = this->integer_value((&instruction->first_operand)[0]);
+          int_less_equal_lhs = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_524 = (&instruction->first_operand)[0];
+          int_less_equal_lhs = (&instruction->first_operand)[0];
         }
         if ((instruction->operand_flags & 2U) != 0) {
-          local_528 = this->integer_value((&instruction->first_operand)[1]);
+          int_less_equal_rhs = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_528 = (&instruction->first_operand)[1];
+          int_less_equal_rhs = (&instruction->first_operand)[1];
         }
-        if ((int)local_524 <= (int)local_528) goto LAB_00434d6a;
+        if ((int)int_less_equal_lhs <= (int)int_less_equal_rhs) goto take_conditional_jump;
         break;
       }
       case 0xd1: {
-        float local_530;
-        float local_52c;
+        float float_less_equal_lhs;
+        float float_less_equal_rhs;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_530 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          float_less_equal_lhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_530 = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          float_less_equal_lhs = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
         if ((instruction->operand_flags & 2U) != 0) {
-          local_52c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_less_equal_rhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_52c = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_less_equal_rhs = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        if (local_530 <= local_52c) goto LAB_00434d6a;
+        if (float_less_equal_lhs <= float_less_equal_rhs) goto take_conditional_jump;
         break;
       }
       case 0xd2: {
-        std::uint32_t local_538;
-        std::uint32_t local_534;
+        std::uint32_t int_greater_rhs;
+        std::uint32_t int_greater_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_534 = this->integer_value((&instruction->first_operand)[0]);
+          int_greater_lhs = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_534 = (&instruction->first_operand)[0];
+          int_greater_lhs = (&instruction->first_operand)[0];
         }
         if ((instruction->operand_flags & 2U) != 0) {
-          local_538 = this->integer_value((&instruction->first_operand)[1]);
+          int_greater_rhs = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_538 = (&instruction->first_operand)[1];
+          int_greater_rhs = (&instruction->first_operand)[1];
         }
-        if ((int)local_534 > (int)local_538) goto LAB_00434d6a;
+        if ((int)int_greater_lhs > (int)int_greater_rhs) goto take_conditional_jump;
         break;
       }
       case 0xd3: {
-        float local_540;
-        float local_53c;
+        float float_greater_rhs;
+        float float_greater_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_53c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          float_greater_lhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_53c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          float_greater_lhs = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
         if ((instruction->operand_flags & 2U) != 0) {
-          local_540 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_greater_rhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_540 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_greater_rhs = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        if (local_540 < local_53c) goto LAB_00434d6a;
+        if (float_greater_rhs < float_greater_lhs) goto take_conditional_jump;
         break;
       }
       case 0xd4: {
-        std::uint32_t local_548;
-        std::uint32_t local_544;
+        std::uint32_t int_greater_equal_rhs;
+        std::uint32_t int_greater_equal_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_544 = this->integer_value((&instruction->first_operand)[0]);
+          int_greater_equal_lhs = this->integer_value((&instruction->first_operand)[0]);
         }
         else {
-          local_544 = (&instruction->first_operand)[0];
+          int_greater_equal_lhs = (&instruction->first_operand)[0];
         }
         if ((instruction->operand_flags & 2U) != 0) {
-          local_548 = this->integer_value((&instruction->first_operand)[1]);
+          int_greater_equal_rhs = this->integer_value((&instruction->first_operand)[1]);
         }
         else {
-          local_548 = (&instruction->first_operand)[1];
+          int_greater_equal_rhs = (&instruction->first_operand)[1];
         }
-        if ((int)local_544 >= (int)local_548) goto LAB_00434d6a;
+        if ((int)int_greater_equal_lhs >= (int)int_greater_equal_rhs) goto take_conditional_jump;
         break;
       }
       case 0xd5: {
-        float local_550;
-        float local_54c;
+        float float_greater_equal_rhs;
+        float float_greater_equal_lhs;
         if ((instruction->operand_flags & 1U) != 0) {
-          local_54c = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
+          float_greater_equal_lhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[0]);
         }
         else {
-          local_54c = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
+          float_greater_equal_lhs = (reinterpret_cast<float*>(&instruction->first_operand)[0]);
         }
         if ((instruction->operand_flags & 2U) != 0) {
-          local_550 = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
+          float_greater_equal_rhs = this->float_value(reinterpret_cast<const float*>(&instruction->first_operand)[1]);
         }
         else {
-          local_550 = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
+          float_greater_equal_rhs = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        if (local_550 <= local_54c) goto LAB_00434d6a;
+        if (float_greater_equal_rhs <= float_greater_equal_lhs) goto take_conditional_jump;
         break;
-LAB_00434d6a:
-        timer_4c8 = static_cast<std::int32_t>((reinterpret_cast<std::int32_t*>(&instruction->first_operand)[3]));
-        base.field_28 = (&instruction->first_operand)[2];
-        goto LAB_0042b831;
+take_conditional_jump:
+        script_time = static_cast<std::int32_t>((reinterpret_cast<std::int32_t*>(&instruction->first_operand)[3]));
+        base.instruction_offset = (&instruction->first_operand)[2];
+        goto fetch_instruction;
       }
       }
-LAB_00434dad:
-      base.field_28 = (std::uint32_t)(std::uint16_t)instruction->byte_advance + base.field_28;
-      goto LAB_0042b831;
+advance_instruction:
+      base.instruction_offset = (std::uint32_t)(std::uint16_t)instruction->byte_advance + base.instruction_offset;
+      goto fetch_instruction;
       }
     }
   }
-LAB_00434dce:
-  if ((base.flags.word_04 >> 0x13 & 1) != 0) {
+finish_script_step:
+  if ((base.flags.state_flags >> 0x13 & 1) != 0) {
     this->update_motion();
   }
-  if (base.flags.bits_09.other_09_bit_1 != 0) {
-    vector_5bc += process_graphics.viewports[3].final_vector;
+  if (base.flags.script_bits.follow_stage_camera != 0) {
+    entity_position += process_graphics.viewports[3].final_vector;
   }
-  if ((base.flags.word_04 >> 0xb & 1) != 0) {
+  if ((base.flags.state_flags >> 0xb & 1) != 0) {
     FVector corners[4];
     this->project_corners(corners);
-    normalize_coordinates(&base.vectors_378[0],&corners[0]);
-    normalize_coordinates(&base.vectors_378[1],&corners[1]);
-    normalize_coordinates(&base.vectors_378[2],&corners[2]);
-    normalize_coordinates(&base.vectors_378[3],&corners[3]);
-    base.vector_398.x=base.vectors_378[1].x-base.vectors_378[0].x;
-    base.vector_398.y=base.vectors_378[2].y-base.vectors_378[0].y;
+    normalize_coordinates(&base.uv_corners[0],&corners[0]);
+    normalize_coordinates(&base.uv_corners[1],&corners[1]);
+    normalize_coordinates(&base.uv_corners[2],&corners[2]);
+    normalize_coordinates(&base.uv_corners[3],&corners[3]);
+    base.uv_size.x=base.uv_corners[1].x-base.uv_corners[0].x;
+    base.uv_size.y=base.uv_corners[2].y-base.uv_corners[0].y;
   }
   this->update_interpolations();
   this->update_geometry();
-  timer_4c8++;
-LAB_00434fb5:
+  script_time++;
+return_alive:
   default_timer_clock.set(initial_clock_value);
   return 0;
-LAB_00434fd1:
+return_finished:
   default_timer_clock.set(initial_clock_value);
   return 1;
 }

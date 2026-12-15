@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "StageResourceScriptAdapters.hpp"
 #include "AnimationFile.hpp"
@@ -9,7 +10,6 @@
 #include <cstdint>
 
 namespace th20 {
-extern const float native_zero_56e0e8;
 
 void stage_vm_assign_animation(StageBackgroundScriptState& state,
                                std::int32_t index, std::int32_t script) {
@@ -34,7 +34,7 @@ void stage_vm_reset_meshes(StageBackgroundScriptState& state) {
         state.mesh_phase_y[index].value = 0.0f;
         state.mesh_timers[index] = 0;
         current_animation_pool->select_view(index);
-        if (native_zero_56e0e8 < 112.0f) {
+        if (constants::zero < 112.0f) {
             auto* created = process_allocator->allocate_object<
                 RenderMeshInf, std::int32_t, std::int32_t, std::int32_t, std::int32_t>(
                     "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\effect.cpp:430 SprtID",

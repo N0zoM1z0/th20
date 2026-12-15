@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Item.hpp"
 #include "Session.hpp"
@@ -14,13 +15,6 @@
 #include "ScalarMath.hpp"
 
 namespace th20 {
-extern const float native_one;
-extern const float native_two;
-extern const float native_screen_height_448_56d7c0;
-extern const float native_screen_rect_inner_width_384_56cda4;
-extern const float native_zero_56e0e8;
-extern const float native_three;
-extern const float native_eight_56d7bc;
 std::uint32_t __fastcall animation_draw_enabled(SprtInf* animation);
 
 std::int32_t ItemInf::update_main() {
@@ -51,9 +45,9 @@ std::int32_t ItemInf::update_main() {
                     continue;
                 }
                 if ((context->player()->state_value() != 2 && context->player()->state_value() != 4 &&
-                     context->player()->position_ref().y < context->player()->motion_parameter_10_value()) ||
+                     context->player()->position_ref().y < context->player()->collection_line_y_value()) ||
                     context->bomb_controller()->active_for(60) || current_front->has_dialogue()) {
-                    link->node_access()->attraction_speed = context->player()->motion_parameter_00_value();
+                    link->node_access()->attraction_speed = context->player()->item_attract_speed_value();
                     link->node_access()->state = 3;
                     goto chase_player;
                 } else {
@@ -65,15 +59,15 @@ std::int32_t ItemInf::update_main() {
                     if (link->node_access()->timer.at_least(32)) {
                         // The native age test has no conditional action.
                     }
-                    if (link->node_access()->velocity.y >= native_zero_56e0e8) {
+                    if (link->node_access()->velocity.y >= constants::zero) {
                         link->node_access()->velocity.x = 0.0f;
                     }
-                    if (link->node_access()->velocity.y > native_two) {
+                    if (link->node_access()->velocity.y > constants::two) {
                         link->node_access()->velocity.y = 2.0f;
                     }
-                    if (link->node_access()->position.y > 16.0f + native_screen_height_448_56d7c0 + native_eight_56d7bc ||
+                    if (link->node_access()->position.y > 16.0f + constants::four_hundred_forty_eight + constants::eight ||
                         scalar_math::absolute(link->node_access()->position.x) >=
-                            native_screen_rect_inner_width_384_56cda4 / native_two + native_eight_56d7bc) {
+                            constants::three_hundred_eighty_four / constants::two + constants::eight) {
                         link->node_access()->retire();
                         continue;
                     }
@@ -81,12 +75,12 @@ std::int32_t ItemInf::update_main() {
             } else if (link->node_access()->state == 2) {
                 { link->node_access()->position += link->node_access()->velocity * static_cast<float>(default_timer_clock); }
                 link->node_access()->velocity.y += static_cast<float>(default_timer_clock) * 0.03f;
-                if (link->node_access()->velocity.y >= native_zero_56e0e8) {
+                if (link->node_access()->velocity.y >= constants::zero) {
                     link->node_access()->state = 1;
                 }
-                if (link->node_access()->position.y > 16.0f + native_screen_height_448_56d7c0 + native_eight_56d7bc ||
+                if (link->node_access()->position.y > 16.0f + constants::four_hundred_forty_eight + constants::eight ||
                     scalar_math::absolute(link->node_access()->position.x) >=
-                        native_screen_rect_inner_width_384_56cda4 / native_two + native_eight_56d7bc) {
+                        constants::three_hundred_eighty_four / constants::two + constants::eight) {
                     link->node_access()->retire();
                     continue;
                 }
@@ -105,9 +99,9 @@ chase_player:
                 }
             } else if (link->node_access()->state == 4) {
                 if ((context->player()->state_value() != 2 && context->player()->state_value() != 4 &&
-                     context->player()->position_ref().y < context->player()->motion_parameter_10_value()) ||
+                     context->player()->position_ref().y < context->player()->collection_line_y_value()) ||
                     context->bomb_controller()->active_for(60) || current_front->has_dialogue()) {
-                    link->node_access()->attraction_speed = context->player()->motion_parameter_00_value();
+                    link->node_access()->attraction_speed = context->player()->item_attract_speed_value();
                     link->node_access()->state = 3;
                     goto chase_player;
                 }
@@ -127,12 +121,12 @@ chase_player:
             if (context->player()->state_value() != 2) {
                 // The native path computes a rectangle with zero width and height before the distance tests.
                 FVector collision_minimum, collision_maximum;
-                collision_minimum.x = link->node_access()->position.x - 0.0f / native_two;
-                collision_minimum.y = link->node_access()->position.y - 0.0f / native_two;
-                collision_maximum.x = link->node_access()->position.x + 0.0f / native_two;
-                collision_maximum.y = link->node_access()->position.y + 0.0f / native_two;
+                collision_minimum.x = link->node_access()->position.x - 0.0f / constants::two;
+                collision_minimum.y = link->node_access()->position.y - 0.0f / constants::two;
+                collision_maximum.x = link->node_access()->position.x + 0.0f / constants::two;
+                collision_maximum.y = link->node_access()->position.y + 0.0f / constants::two;
                 if (geometry::squared_distance_xy(context->player()->position_ref(), link->node_access()->position) <
-                        context->player()->motion_parameter_04_value() * context->player()->motion_parameter_04_value() ||
+                        context->player()->item_collect_radius_value() * context->player()->item_collect_radius_value() ||
                     (attract != 0 && 256.0f >
                         geometry::squared_distance_xy(attraction_center, link->node_access()->position))) {
                     switch (link->node_access()->type) {
@@ -150,56 +144,56 @@ chase_player:
                         { item_award_reward_type_2(link->node_access()); }
                         break;
                     case 6:
-                        { player_record(0)->tick_progress_d0(1); }
+                        { player_record(0)->add_bomb_pieces(1); }
                         break;
                     case 7:
-                        { player_record(0)->advance_progress_cc(1); }
+                        { player_record(0)->add_bombs(1); }
                         break;
                     case 4:
-                        { player_record(0)->tick_progress_c0(1); }
+                        { player_record(0)->add_life_pieces(1); }
                         break;
                     case 5:
-                        { player_record(0)->advance_progress_c4(); }
+                        { player_record(0)->award_extend(); }
                         break;
                     case 9:
                     case 13:
                         {
                             weapon_stone_info(0)->process_item_drop(1);
-                            player_record(0)->add_field_44(1);
+                            player_record(0)->add_point_value_bonus(1);
                         }
-                        if (stone_enemy_controller()->byte_b0_value() == 0) {
-                            player_record(0)->add_field_5c(1);
-                            player_record(0)->add_field_64(10);
+                        if (stone_enemy_controller()->stone_active_value() == 0) {
+                            player_record(0)->add_stone_gauge(1);
+                            player_record(0)->add_red_stone_charge(10);
                         }
                         break;
                     case 10:
                         {
                             weapon_stone_info(0)->process_item_drop(1);
-                            player_record(0)->add_field_44(1);
+                            player_record(0)->add_point_value_bonus(1);
                         }
-                        if (stone_enemy_controller()->byte_b0_value() == 0) {
-                            player_record(0)->add_field_5c(1);
-                            player_record(0)->add_field_68(10);
+                        if (stone_enemy_controller()->stone_active_value() == 0) {
+                            player_record(0)->add_stone_gauge(1);
+                            player_record(0)->add_blue_stone_charge(10);
                         }
                         break;
                     case 11:
                         {
                             weapon_stone_info(0)->process_item_drop(1);
-                            player_record(0)->add_field_44(1);
+                            player_record(0)->add_point_value_bonus(1);
                         }
-                        if (stone_enemy_controller()->byte_b0_value() == 0) {
-                            player_record(0)->add_field_5c(1);
-                            player_record(0)->add_field_6c(10);
+                        if (stone_enemy_controller()->stone_active_value() == 0) {
+                            player_record(0)->add_stone_gauge(1);
+                            player_record(0)->add_yellow_stone_charge(10);
                         }
                         break;
                     case 12:
                         {
                             weapon_stone_info(0)->process_item_drop(1);
-                            player_record(0)->add_field_44(1);
+                            player_record(0)->add_point_value_bonus(1);
                         }
-                        if (stone_enemy_controller()->byte_b0_value() == 0) {
-                            player_record(0)->add_field_5c(1);
-                            player_record(0)->add_field_70(10);
+                        if (stone_enemy_controller()->stone_active_value() == 0) {
+                            player_record(0)->add_stone_gauge(1);
+                            player_record(0)->add_green_stone_charge(10);
                         }
                         break;
                     }
@@ -210,8 +204,8 @@ chase_player:
                     continue;
                 } else if (link->node_access()->state != 4 && link->node_access()->state != 3 && link->node_access()->state != 2 &&
                            geometry::squared_distance_xy(context->player()->position_ref(), link->node_access()->position) <
-                               context->player()->motion_parameter_08_value() * context->player()->motion_parameter_08_value()) {
-                    link->node_access()->attraction_speed = context->player()->motion_parameter_00_value() / native_three;
+                               context->player()->item_attract_radius_value() * context->player()->item_attract_radius_value()) {
+                    link->node_access()->attraction_speed = context->player()->item_attract_speed_value() / constants::three;
                     link->node_access()->state = 4;
                 }
             }
@@ -226,7 +220,7 @@ chase_player:
             ++processed;
         }
     }
-    if (native_one > speed_scale) {
+    if (constants::one > speed_scale) {
         set_speed_scale(speed_scale + 0.1f);
     }
     attract = 0;

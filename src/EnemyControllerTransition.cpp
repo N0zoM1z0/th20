@@ -22,8 +22,8 @@ void EnemyCtrlInf::retire_for_transition() {
     data.handles.fill(EnemyHandle(0));
     loaded_names.clear();
     disable_callbacks();
-    field_cc = 0;
-    data.field_34 = 0;
-    data.field_30 = 0;
+    countdown_active = 0;
+    data.unwritten_script_value_b = 0;
+    data.unwritten_script_value_a = 0;
     data.counters.reset();
 }

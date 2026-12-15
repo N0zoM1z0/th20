@@ -8,7 +8,7 @@
 // Original FPSInf task, including the native frame-time storage.
 class FPSInf : public th20::TaskInf {
 public:
-    std::uint32_t field_10;
+    std::uint32_t unread_task_word;
     // Frame-rate sampling, refreshed once per second by sample_frame_rate.
     double last_timestamp;
     std::uint32_t slow_frame_count, sample_count;
@@ -17,7 +17,7 @@ public:
     // replay_slowdown reports their ratio as a percentage.
     double presented_frame_total, expected_frame_total;
     float estimated_fps_value;
-    double time_40, time_48;
+    double unread_time, second_unread_time;
     std::chrono::steady_clock::time_point start_times[8], sampled_times[8];
     // Wall-clock timestamp for replay/date display; frame timing above uses steady_clock.
     std::chrono::system_clock::time_point frame_timestamp;
@@ -48,6 +48,6 @@ static_assert(offsetof(FPSInf,frame_timestamp)==0xd0);
 static_assert(offsetof(FPSInf,frame_breakdown)==0xe0);
 #endif
 namespace th20 {
-extern FPSInf* native_frame_device_5c4a00;
+extern FPSInf* current_fps;
 FPSInf* create_fps_task();
 }

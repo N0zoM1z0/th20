@@ -15,29 +15,29 @@ namespace th20 {
 struct ReplayFileHeaderInf {
     std::uint32_t magic;
     std::uint16_t version;
-    std::uint8_t byte_06, byte_07, byte_08;
-    std::uint32_t field_0c, field_10, field_14;
-    std::uint8_t byte_18, byte_19;
-    std::uint8_t field_1a[2];
+    std::uint8_t reserved_after_version, reserved_middle_byte, reserved_before_user_data_offset;
+    std::uint32_t user_data_offset, unchecked_constant, reserved_after_constant;
+    std::uint8_t reserved_first_trailing_byte, reserved_second_trailing_byte;
+    std::uint8_t padding_before_header_size[2];
     std::uint32_t header_size, summary_size, stage_size, packed_size, unpacked_size;
     ReplayFileHeaderInf();
 };
 static_assert(sizeof(ReplayFileHeaderInf) == 0x30);
-static_assert(offsetof(ReplayFileHeaderInf, field_0c) == 0x0c);
+static_assert(offsetof(ReplayFileHeaderInf, user_data_offset) == 0x0c);
 static_assert(offsetof(ReplayFileHeaderInf, packed_size) == 0x28);
 
 // Replay summary read by the title replay list. Only the fields the list
 // prints are typed; array extents are bounded by the next observed field.
 struct ReplayInfo {
     char name[9];
-    char field_09;
+    char name_padding;
     struct Flags {
         std::uint8_t practice : 1;
         std::uint8_t spell_practice : 1;
         std::uint8_t unresolved : 6;
         Flags();
     } flags;
-    std::uint8_t field_0b[1];
+    std::uint8_t padding_after_flags[1];
     __time64_t timestamp;
     std::uint64_t score;
     Configuration configuration;
@@ -72,7 +72,7 @@ struct ReplayStageDataHeaderInf {
     std::uint32_t random_seed;
     std::int32_t button_count, stream_size;
     IntPoint position;
-    std::uint32_t field_18;
+    std::uint32_t focus_mode;
     std::uint32_t samples[20];
     ReplayPlayerTable table;
     struct Flags {
@@ -117,7 +117,7 @@ struct ReplayStageSlot {
     std::uint8_t* auxiliary;
     std::uint8_t* auxiliary_cursor;
     ReplayStageDataHeaderInf* state;
-    std::int32_t field_14;
+    std::int32_t frame_index;
     IntrusiveLink<ReplayStageSlot> link;
     ReplayStageSlot();
     ~ReplayStageSlot();
@@ -141,7 +141,7 @@ public:
     ReplayInf();
     ~ReplayInf() override;
     std::int32_t replay_mode;
-    std::uint32_t field_14;
+    std::uint32_t fast_forwarding;
     th20::ReplayFileHeaderInf* header;
     th20::ReplayInfo* summary;
     std::array<th20::ReplayStageDataHeaderInf*, 8> recorded_states;
@@ -150,12 +150,12 @@ public:
     std::int32_t chunk_count;
     std::array<th20::ReplayStageSlot, 8> stages;
     std::uint8_t* decoded_data;
-    std::uint8_t field_24c;
-    std::int32_t field_250;
+    std::uint8_t recorded_fps;
+    std::int32_t frame_count;
     th20::funcChainInf* extra_node;
     std::int32_t recording_index;
     th20::ReplayFlagWord replay_flags;
-    char field_260[0x100];
+    char source_filename[0x100];
     th20::IntrusiveLink<th20::ReplayRecDataInf>* append_chunk(std::int32_t stage_index);
     th20::ReplayInfo* info() const;
     // State recorded at the start of stage INDEX, or nullptr. Bound by address:
@@ -195,5 +195,5 @@ static_assert(offsetof(ReplayRecord, replay_flags) == 0x25c);
 ReplayRecord* load_replay(const char* path);
 ReplayRecord* create_replay(std::int32_t mode, const char* path);
 static_assert(offsetof(ReplayRecord, stages) == 0xE8);
-static_assert(offsetof(ReplayRecord, field_260) == 0x260);
+static_assert(offsetof(ReplayRecord, source_filename) == 0x260);
 } // namespace th20

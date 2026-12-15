@@ -12,7 +12,7 @@
 namespace th20 {
 JapaneseStrInf::Extent __cdecl measure_glyph_text(const char* encoded,
                                                   std::int32_t font) {
-    HFONT selected_font=native_glyph_fonts_5b66f0[font];
+    HFONT selected_font=glyph_fonts[font];
     wchar_t unicode[257];
     std::memset(unicode,0,0x202);
     MultiByteToWideChar(932,0,encoded,-1,unicode,0x100);

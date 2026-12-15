@@ -3,7 +3,7 @@
 
 namespace th20 {
 void Context::release_bomb_controller() {
-    if (object_18) {process_allocator->release_object(object_18);object_18=nullptr;}
+    if (bombs) {process_allocator->release_object(bombs);bombs=nullptr;}
 }
 template BombInf* DiagnosticAllocator::allocate_object<BombInf>(const char*);
 BombInf* create_bomb_controller(std::int32_t index) {

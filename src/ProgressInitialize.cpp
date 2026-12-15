@@ -37,8 +37,8 @@ void ProgressMetadata::initialize() {
     header.version=2;
     header.size=sizeof(ProgressMetadata);
     strcpy_s(name, sizeof(name), progress_metadata_default_name);
-    for (std::int32_t index=0; index<32; ++index) salt_1b0[index]=progress_random.next()&0xff;
-    for (std::int32_t index=0; index<32; ++index) salt_1d2[index]=progress_random.next()&0xff;
+    for (std::int32_t index=0; index<32; ++index) integrity_salt_before_counter[index]=progress_random.next()&0xff;
+    for (std::int32_t index=0; index<32; ++index) integrity_salt_after_checksum[index]=progress_random.next()&0xff;
     auto& owned_stones=stones;
     // The independently reviewed native accessor checks the nine-element bound.
     owned_stones.at(8)=9;

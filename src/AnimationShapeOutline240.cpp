@@ -7,7 +7,7 @@
 
 namespace th20 {
 
-std::int32_t SprtCtrlInf::draw_shape_43a1c0(
+std::int32_t SprtCtrlInf::draw_outlined_rect(
     float x, float y, float width, float height, float angle,
     std::uint32_t color_first, std::uint32_t color_second,
     std::int32_t horizontal_anchor, std::int32_t vertical_anchor) {

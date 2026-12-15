@@ -5,7 +5,7 @@
 namespace th20 {
 void CardInf::refresh() {
     if (this->active()) {
-        if (this->elapsed_4887d0()) {
+        if (this->bonus_grace_elapsed()) {
             this->bonus = 0;
             this->spell_flags.bits &= ~2u;
             this->spell_flags.bits &= ~0x20u;

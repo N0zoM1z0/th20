@@ -20,7 +20,7 @@ namespace th20 {
 void __fastcall set_animation_flag_byte_01_zero(SprtInf*);
 void __fastcall set_animation_flag_byte_01_one(SprtInf*);
 
-void LaserCurveInf::slot_08() {
+void LaserCurveInf::run_commands() {
     for (;;) {
         if (command_index >= parameters.commands.size())
             return;
@@ -39,34 +39,34 @@ void LaserCurveInf::slot_08() {
         case 0:
             active_command_words.low |= 1;
             commands.at(0).timer = 0;
-            commands.at(0).vector_24.z = 0.0f;
+            commands.at(0).velocity_or_target.z = 0.0f;
             break;
 
         case 2: {
             CurveEquationInf* path = append_path_node(
-                static_cast<float>(command->operand_14));
-            path->field_10 = 1;
+                static_cast<float>(command->int_b));
+            path->equation = 1;
 
-            path->previous->evaluate(path->vector_20, path->field_30,
-                                     path->angle_2c.reference(), path->previous->field_0c);
-            path->vector_20.z = 0.0f;
-            polar(path->vector_14, static_cast<float>(path->angle_2c), 1.0f);
-            path->vector_14.z = 0.0f;
-            path->field_34 = command->operand_00;
-            path->field_38 = command->operand_04;
-            if (command->operand_10 >= 0) {
-                path->field_0c = static_cast<float>(command->operand_14) +
-                    static_cast<float>(command->operand_10);
-                path = append_path_node(path->field_0c);
-                path->field_10 = 0;
-                path->previous->evaluate(path->vector_20, path->field_30,
-                                         path->angle_2c.reference(), path->previous->field_0c);
-                path->vector_20.z = 0.0f;
-                polar(path->vector_14, static_cast<float>(path->angle_2c), 1.0f);
-                path->vector_14.z = 0.0f;
-                path->field_0c = 999999.0f;
+            path->previous->evaluate(path->origin, path->initial_speed,
+                                     path->start_angle.reference(), path->previous->end_time);
+            path->origin.z = 0.0f;
+            polar(path->unit_direction, static_cast<float>(path->start_angle), 1.0f);
+            path->unit_direction.z = 0.0f;
+            path->speed_change = command->float_r;
+            path->angle_operand = command->float_s;
+            if (command->int_a >= 0) {
+                path->end_time = static_cast<float>(command->int_b) +
+                    static_cast<float>(command->int_a);
+                path = append_path_node(path->end_time);
+                path->equation = 0;
+                path->previous->evaluate(path->origin, path->initial_speed,
+                                         path->start_angle.reference(), path->previous->end_time);
+                path->origin.z = 0.0f;
+                polar(path->unit_direction, static_cast<float>(path->start_angle), 1.0f);
+                path->unit_direction.z = 0.0f;
+                path->end_time = 999999.0f;
             } else {
-                path->field_0c = 999999.0f;
+                path->end_time = 999999.0f;
             }
             ++command_index;
             continue;
@@ -74,69 +74,69 @@ void LaserCurveInf::slot_08() {
 
         case 3: {
             CurveEquationInf* path = append_path_node(
-                static_cast<float>(command->operand_14));
-            path->field_10 = 2;
+                static_cast<float>(command->int_b));
+            path->equation = 2;
 
-            path->previous->evaluate(path->vector_20, path->field_30,
-                                     path->angle_2c.reference(), path->previous->field_0c);
-            path->vector_20.z = 0.0f;
-            polar(path->vector_14, static_cast<float>(path->angle_2c), 1.0f);
-            path->vector_14.z = 0.0f;
-            path->field_34 = command->operand_00;
-            path->field_38 = command->operand_04;
-            if (command->operand_10 >= 0) {
-                path->field_0c = static_cast<float>(command->operand_14) +
-                    static_cast<float>(command->operand_10);
-                path = append_path_node(path->field_0c);
-                path->field_10 = 0;
-                path->previous->evaluate(path->vector_20, path->field_30,
-                                         path->angle_2c.reference(), path->previous->field_0c);
-                path->vector_20.z = 0.0f;
-                polar(path->vector_14, static_cast<float>(path->angle_2c), 1.0f);
-                path->vector_14.z = 0.0f;
-                path->field_0c = 999999.0f;
+            path->previous->evaluate(path->origin, path->initial_speed,
+                                     path->start_angle.reference(), path->previous->end_time);
+            path->origin.z = 0.0f;
+            polar(path->unit_direction, static_cast<float>(path->start_angle), 1.0f);
+            path->unit_direction.z = 0.0f;
+            path->speed_change = command->float_r;
+            path->angle_operand = command->float_s;
+            if (command->int_a >= 0) {
+                path->end_time = static_cast<float>(command->int_b) +
+                    static_cast<float>(command->int_a);
+                path = append_path_node(path->end_time);
+                path->equation = 0;
+                path->previous->evaluate(path->origin, path->initial_speed,
+                                         path->start_angle.reference(), path->previous->end_time);
+                path->origin.z = 0.0f;
+                polar(path->unit_direction, static_cast<float>(path->start_angle), 1.0f);
+                path->unit_direction.z = 0.0f;
+                path->end_time = 999999.0f;
             } else {
-                path->field_0c = 999999.0f;
+                path->end_time = 999999.0f;
             }
             break;
         }
 
         case 4:
             active_command_words.low |= 0x10;
-            commands.at(3).scalar_14 = command->operand_00;
-            commands.at(3).scalar_10 =
-                command->operand_04 > (-999.0f) ? command->operand_04 : field_7c;
+            commands.at(3).angle = command->float_r;
+            commands.at(3).speed =
+                command->float_s > (-999.0f) ? command->float_s : speed;
             commands.at(3).timer = 0;
-            commands.at(3).word_30 = command->operand_10_word;
-            commands.at(3).word_34 = command->operand_14_word;
-            commands.at(3).word_38 = 0;
-            commands.at(3).word_3c = command->operand_18_word;
+            commands.at(3).duration_or_count = command->int_a_word;
+            commands.at(3).limit_or_mode = command->int_b_word;
+            commands.at(3).counter_or_edges = 0;
+            commands.at(3).mode_or_edges = command->int_c_word;
             break;
 
         case 6:
-            if (command->operand_10 > 0) {
+            if (command->int_a > 0) {
                 active_command_words.low |= 0x40;
-                if (command->operand_00 >= 0.0f)
-                    commands.at(4).scalar_10 = command->operand_00;
+                if (command->float_r >= 0.0f)
+                    commands.at(4).speed = command->float_r;
                 else
-                    commands.at(4).scalar_10 = field_7c;
+                    commands.at(4).speed = speed;
 
-                --command->operand_10;
-                commands.at(4).word_34 = command->operand_10_word;
-                commands.at(4).word_30 = 0;
-                commands.at(4).word_38 = command->operand_14_word;
+                --command->int_a;
+                commands.at(4).limit_or_mode = command->int_a_word;
+                commands.at(4).duration_or_count = 0;
+                commands.at(4).counter_or_edges = command->int_b_word;
             }
             break;
 
         case 12:
             active_command_words.low |= 0x1000;
-            commands.at(6).timer = command->operand_10;
+            commands.at(6).timer = command->int_a;
             break;
 
         case 30:
-            if (command->operand_10 > 0) {
+            if (command->int_a > 0) {
                 active_command_words.low |= 0x40000000;
-                commands.at(5).timer = command->operand_10;
+                commands.at(5).timer = command->int_a;
             } else {
                 ++command_index;
                 continue;
@@ -145,14 +145,14 @@ void LaserCurveInf::slot_08() {
 
         case 8:
             active_command_words.low |= 0x100;
-            commands.at(11).timer = command->operand_10;
-            commands.at(11).word_30 = command->operand_14_word;
+            commands.at(11).timer = command->int_a;
+            commands.at(11).duration_or_count = command->int_b_word;
             ++command_index;
             continue;
 
         case 9:
             context->bullet_controller()->file->bind_animation(
-                &animation_0, type_to_script(command->operand_10) + command->operand_14);
+                &animation_0, type_to_script(command->int_a) + command->int_b);
             ++command_index;
             continue;
 
@@ -161,7 +161,7 @@ void LaserCurveInf::slot_08() {
             break;
 
         case 11:
-            process_sound.request_effect_at(command->operand_10, position.x);
+            process_sound.request_effect_at(command->int_a, position.x);
             ++command_index;
             continue;
 
@@ -171,28 +171,28 @@ void LaserCurveInf::slot_08() {
             ShotMetadata* shot = metadata.get();
             ShotParameters spawn;
 
-            polar(spawn.position, angle, field_74);
+            polar(spawn.position, angle, length);
             spawn.position += position;
             spawn.position.z = 0.0f;
-            shot->spread_pattern = static_cast<std::int16_t>(command->operand_10);
-            shot->initial_command_index = command->operand_14_word;
-            spawn.count = static_cast<std::int16_t>(command->operand_18_word);
-            spawn.rows = static_cast<std::int16_t>(command->operand_1c_word);
+            shot->spread_pattern = static_cast<std::int16_t>(command->int_a);
+            shot->initial_command_index = command->int_b_word;
+            spawn.count = static_cast<std::int16_t>(command->int_c_word);
+            spawn.rows = static_cast<std::int16_t>(command->int_d_word);
 
-            spawn.angle = (-9.9999e+05f) >= command->operand_00
+            spawn.angle = (-9.9999e+05f) >= command->float_r
                 ? angle
-                : (command->operand_00 >= 9.9999e+05f
-                    ? context->player()->direction_to(position) : command->operand_00);
-            spawn.angle_step = command->operand_04;
-            spawn.speed = (-9.9999e+05f) >= command->operand_08
-                ? field_7c : command->operand_08;
-            spawn.speed_step = command->operand_0c;
+                : (command->float_r >= 9.9999e+05f
+                    ? context->player()->direction_to(position) : command->float_r);
+            spawn.angle_step = command->float_s;
+            spawn.speed = (-9.9999e+05f) >= command->float_m
+                ? speed : command->float_m;
+            spawn.speed_step = command->float_n;
 
             ++command;
             ++command_index;
-            spawn.type = command->operand_10_word;
-            spawn.color = command->operand_14_word;
-            const std::uint32_t erase_after = command->operand_18_word;
+            spawn.type = command->int_a_word;
+            spawn.color = command->int_b_word;
+            const std::uint32_t erase_after = command->int_c_word;
 
             std::memcpy(shot->commands._Unchecked_begin(),
                         parameters.commands._Unchecked_begin(), 0x420);
@@ -206,30 +206,30 @@ void LaserCurveInf::slot_08() {
             continue;
 
         case 15:
-            handle = command->operand_10_word;
+            handle = command->int_a_word;
             ++command_index;
             continue;
 
         case 16:
-            command_index = command->operand_10_word;
+            command_index = command->int_a_word;
             continue;
 
         case 7:
-            field_6cc = command->operand_10_word;
+            cancel_protection_frames = command->int_a_word;
             break;
 
         case 31:
-            field_1324 = 1;
+            trail_mode = 1;
             active_command_words.low |= 0x80000000;
-            commands.at(7).scalar_10 = command->operand_00;
-            commands.at(7).scalar_14 = command->operand_04;
-            commands.at(7).vector_24.x = command->operand_08;
+            commands.at(7).speed = command->float_r;
+            commands.at(7).angle = command->float_s;
+            commands.at(7).velocity_or_target.x = command->float_m;
             commands.at(7).timer = 0;
-            commands.at(7).word_30 = command->operand_10_word;
+            commands.at(7).duration_or_count = command->int_a_word;
             break;
 
         case 20:
-            if (command->operand_10_word != 0)
+            if (command->int_a_word != 0)
                 set_animation_flag_byte_01_one(&animation_0);
             else
                 set_animation_flag_byte_01_zero(&animation_0);
@@ -237,11 +237,11 @@ void LaserCurveInf::slot_08() {
             continue;
 
         case 28:
-            flag_fields.bit_4 = command->operand_10_word;
+            flag_fields.bit_4 = command->int_a_word;
             break;
 
         case 33:
-            active_command_fields.bit_33 = command->operand_10_word;
+            active_command_fields.graze_tint_suppressed = command->int_a_word;
             break;
         }
 

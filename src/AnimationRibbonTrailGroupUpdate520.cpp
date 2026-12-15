@@ -13,30 +13,30 @@ namespace th20 {
 void polar2(Vector2& destination, float direction, float length);
 extern GameRandom progress_random;
 std::int32_t EffectLineEffectInf::update() {
-    if (timer_30c.less_than(64)) {
-        if (timer_30c.changed()) {
-            std::int32_t count = static_cast<std::int32_t>(timer_30c);
+    if (age.less_than(64)) {
+        if (age.changed()) {
+            std::int32_t count = static_cast<std::int32_t>(age);
             for (std::int32_t index=0;index<count;++index) {
-                if (colors_208[index].channels.alpha >= 16) {
-                    std::uint8_t* const alpha = &colors_208[index].channels.alpha;
+                if (colors[index].channels.alpha >= 16) {
+                    std::uint8_t* const alpha = &colors[index].channels.alpha;
                     *alpha-=16;
                 } else {
-                    colors_208[index].channels.alpha=0;
+                    colors[index].channels.alpha=0;
                 }
             }
             float radius = progress_random.unit()*5.0f + 4.0f;
-            float direction=angle_308;
-            Vector2* const point = &vertices_08[count];
-            polar2(*point, direction, radius);
+            float heading=direction;
+            Vector2* const point = &points[count];
+            polar2(*point, heading, radius);
             if (count>0) {
-                (void)(vertices_08[count] += vertices_08[count-1]);
+                (void)(points[count] += points[count-1]);
             }
-            angle_308=add_angles(angle_308,progress_random.radians()/5.0f);
+            direction=add_angles(direction,progress_random.radians()/5.0f);
         }
     } else {
         return 1;
     }
-    timer_30c++;
+    age++;
     return 0;
 }
 }

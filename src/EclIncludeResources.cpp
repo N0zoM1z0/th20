@@ -22,7 +22,7 @@ SprtGroupInf* SprtCtrlInf::find_file(std::string_view filename) {
     return nullptr;
 }
 
-extern const char native_front_resource_error_56f610[];
+extern const char corrupt_data_message[];
 
 struct EclIncludeHeader {
     std::uint32_t magic, count;
@@ -42,7 +42,7 @@ std::int32_t EclResourceInf::include_resources(std::uint8_t* block) {
             } else {
                 if (!context->enemy_controller()->set_animation_file(index + 2,
                     current_animation_pool->find_or_load_file(file_index + 25, name))) {
-                    report_log_message(&diagnostic_log, native_front_resource_error_56f610);
+                    report_log_message(&diagnostic_log, corrupt_data_message);
                     return -1;
                 }
             }

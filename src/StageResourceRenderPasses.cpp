@@ -21,7 +21,7 @@ std::int32_t BackGroundInf::draw_background_late() {
         *reinterpret_cast<std::uint32_t*>(&script_state.camera.points[0].y) =
             *reinterpret_cast<const std::uint32_t*>(&process_graphics.viewports[3].points[2].y);
         process_graphics.viewports[3] = script_state.camera;
-        process_graphics.select_view_477520(3);
+        process_graphics.select_camera_viewport(3);
         graphics_disable_fog(&process_graphics);
         graphics_disable_depth_writes(&process_graphics);
         process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_ALWAYS);
@@ -89,7 +89,7 @@ std::int32_t BackGroundInf::draw_background_early() {
         *reinterpret_cast<std::uint32_t*>(&script_state.camera.points[0].y) =
             *reinterpret_cast<const std::uint32_t*>(&process_graphics.viewports[3].points[2].y);
         process_graphics.viewports[3] = script_state.camera;
-        process_graphics.select_view_477520(3);
+        process_graphics.select_camera_viewport(3);
         graphics_enable_depth_writes(&process_graphics);
         process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
         process_graphics.set_render_state(D3DRS_FOGCOLOR, script_state.camera.fog.packed);

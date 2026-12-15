@@ -19,7 +19,7 @@ void AsciiInf::prepare_text_job(const FVector& position, JapaneseStrInf* job) {
     job->position.x = position.x * window_state.scale;
     job->position.y = position.y * window_state.scale;
     job->color = color;
-    job->field_650 = field_1a1c8;
+    job->text_color = text_color;
     job->shadow_color = shadow_color;
     job->layer = layer;
     job->scale_x = scale_x;
@@ -30,7 +30,7 @@ void AsciiInf::prepare_text_job(const FVector& position, JapaneseStrInf* job) {
     job->shadow = shadow;
     job->requested_frames = frames;
     job->spacing = field_1a1e8;
-    animation_10.base.flags.scale_mode = 6;
+    glyph_sprite.base.flags.scale_mode = 6;
     auto& link = job->link;
     link.initialize(job);
     auto& list = jobs;

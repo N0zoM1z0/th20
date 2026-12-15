@@ -6,7 +6,7 @@
 using namespace th20;
 
 EffectInf::EffectInf() noexcept
-    : files{nullptr}, field_1c(0), handle_cursor(0), field_24(0), ready(0),
+    : files{nullptr}, unread_word(0), handle_cursor(0), second_unread_word(0), ready(0),
       view_index(0), context(nullptr) {
     ecl_diagnostic_hint("initialize EffectInf\n");
 }

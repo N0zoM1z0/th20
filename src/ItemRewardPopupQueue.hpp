@@ -12,8 +12,8 @@ using ItemRewardPopupEntry = ScoreEntry;
 class SmallScoreInf : public TaskInf {
 public:
     SprtGroupInf* animation_file;
-    std::int32_t current, field_18;
-    SprtInf animation_1c;
+    std::int32_t current, unread_word;
+    SprtInf digit_animation;
     ScoreEntry entries[18];
     ScoreEntry secondary_entries[18];
     std::int32_t view_index;
@@ -30,7 +30,7 @@ public:
 #if defined(_M_IX86)
 static_assert(sizeof(SmallScoreInf) == 0xf98);
 static_assert(offsetof(SmallScoreInf, current) == 0x14);
-static_assert(offsetof(SmallScoreInf, animation_1c) == 0x1c);
+static_assert(offsetof(SmallScoreInf, digit_animation) == 0x1c);
 static_assert(offsetof(SmallScoreInf, entries) == 0x600);
 static_assert(offsetof(SmallScoreInf, secondary_entries) == 0xac8);
 static_assert(offsetof(SmallScoreInf, view_index) == 0xf90);

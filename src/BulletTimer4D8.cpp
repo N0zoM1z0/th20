@@ -2,8 +2,8 @@
 
 namespace th20 {
 
-void Bullet::set_timer_4d8(float value) {
-    timer_4d8 = value;
+void Bullet::set_time_scale(float value) {
+    time_scale = value;
 }
 
 } // namespace th20

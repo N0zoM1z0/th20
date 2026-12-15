@@ -29,8 +29,8 @@ std::int32_t ScoreInf::write(const char* filename, ProgressSnapshot* snapshot) {
     for (auto character : ProgressCharacters::all) {
         for (auto index : ProgressProfiles::all) {
             if (snapshot->profiles[character][index].header.magic==0x5243) {
-                snapshot->profiles[character][index].field_0c=character;
-                snapshot->profiles[character][index].field_10=index;
+                snapshot->profiles[character][index].character=character;
+                snapshot->profiles[character][index].profile_index=index;
                 snapshot->profiles[character][index].header.checksum=
                     snapshot->profiles[character][index].header.calculate_checksum(sizeof(ProgressProfile));
                 std::memcpy(staging+count, &snapshot->profiles[character][index], sizeof(ProgressProfile));
@@ -38,7 +38,7 @@ std::int32_t ScoreInf::write(const char* filename, ProgressSnapshot* snapshot) {
             }
         }
     }
-    snapshot->fallback.field_0c=2;
+    snapshot->fallback.character=2;
     snapshot->fallback.header.checksum=snapshot->fallback.header.calculate_checksum(sizeof(ProgressProfile));
     std::memcpy(staging+count, &snapshot->fallback, sizeof(ProgressProfile));
     count+=sizeof(ProgressProfile);

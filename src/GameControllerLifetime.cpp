@@ -22,8 +22,8 @@
 #include "SoundInf.hpp"
 
 namespace th20 {
-extern void* native_scene_task_5c06a0;
-extern void* native_scene_task_5c6114;
+extern void* secondary_stage_background;
+extern void* current_stage_clear;
 void release_scene_task(void* task);
 void destroy_stone_enemy_controller();
 TaskInf* pause_task();
@@ -35,32 +35,32 @@ GameInf::~GameInf() {
     default_timer_clock.set(1.0f);
     graphics_scene_draw_hook = nullptr;
     graphics_overlay_draw_hook = nullptr;
-    if (process_graphics.field_b0c_value() == 10 || process_graphics.field_b0c_value() == 11) {
+    if (process_graphics.next_scene_value() == 10 || process_graphics.next_scene_value() == 11) {
         current_ascii->create_transition_animation(480.0f, 392.0f);
-        if (process_graphics.field_b0c_value() == 22) session.set_flag1(1);
+        if (process_graphics.next_scene_value() == 22) session.set_flag1(1);
         session.set_flag0(1);
-    } else if (process_graphics.field_b0c_value() == 4) {
+    } else if (process_graphics.next_scene_value() == 4) {
         current_ascii->create_transition_animation(480.0f, 392.0f);
         ecl_diagnostic_hint(" Goto Title\n");
-    } else if (process_graphics.field_b0c_value() == 16) {
+    } else if (process_graphics.next_scene_value() == 16) {
         current_ascii->create_transition_animation(480.0f, 392.0f);
         ecl_diagnostic_hint(" Goto Title\n");
-    } else if (process_graphics.field_b0c_value() == 14) {
+    } else if (process_graphics.next_scene_value() == 14) {
         current_ascii->create_transition_animation(480.0f, 392.0f);
         ecl_diagnostic_hint(" Continue\n");
-        if (player_table().clamped_field_1f8() != player_table().clamped_field_1f4()) {
+        if (player_table().clamped_start_stage() != player_table().clamped_stage()) {
             session.increment_continue_count();
             session.set_flag4(1);
         }
         session.set_flag0(1);
-    } else if (process_graphics.field_b0c_value()) {
+    } else if (process_graphics.next_scene_value()) {
         // Preserve the native fallback scene predicate.
     }
     if (!session.flag2_value()) {
-        if (process_graphics.field_b0c_value() != 15 && process_graphics.field_b0c_value() != 16)
+        if (process_graphics.next_scene_value() != 15 && process_graphics.next_scene_value() != 16)
             release_scene_task(current_replay_record);
         release_scene_task(process_stage_resource);
-        release_scene_task(native_scene_task_5c06a0);
+        release_scene_task(secondary_stage_background);
         release_scene_task(current_pause);
         release_scene_task(current_front);
         destroy_player(0);
@@ -71,8 +71,8 @@ GameInf::~GameInf() {
         destroy_stone_enemy_controller();
     } else {
         current_front->release_stage_resources();
-        release_scene_task(native_scene_task_5c06a0);
-        native_scene_task_5c06a0 = process_stage_resource;
+        release_scene_task(secondary_stage_background);
+        secondary_stage_background = process_stage_resource;
         TaskInf* pause = pause_task();
         pause->disable();
         TaskInf* bullets = bullet_controller(0);
@@ -96,7 +96,7 @@ GameInf::~GameInf() {
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
     current_game_controller = nullptr;
-    if (!(session.field_70_is_two() && session.flag0_value()) && !session.flag2_value()
+    if (!(session.is_spell_practice() && session.flag0_value()) && !session.flag2_value()
             && !((session.flags.bits >> 5) & 1u)) {
         process_graphics.stop_background_music();
         process_sound.clear_queued_track();
@@ -104,6 +104,6 @@ GameInf::~GameInf() {
     process_sound.clear_effect_requests();
     if (session.flag0_value()) process_graphics.clear_color = 0;
     else process_graphics.clear_color = 0xff000000;
-    release_scene_task(native_scene_task_5c6114);
+    release_scene_task(current_stage_clear);
 }
 } // namespace th20

@@ -6,7 +6,7 @@
 #include "Vector3.hpp"
 #include <cstdint>
 namespace th20 {
-void NativePolygonSegmentSlot::initialize_palette_45fc90(std::uint32_t value) {
+void NativePolygonSegmentSlot::initialize_palette(std::uint32_t value) {
     auto* color_fields = &colors;
     PackedColor color(value);
     color_fields->fill(color);

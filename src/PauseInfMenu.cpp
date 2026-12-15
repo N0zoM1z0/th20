@@ -57,16 +57,16 @@ void PauseInf::update_menu() {
                     menu_animation.interrupt(static_cast<std::int16_t>(menu_cursor.current_value() + 7));
                 }
                 pause_child_event5(menu_animation
-                                       .find_child_handle_44c7b0(0x79, 0));
+                                       .resolve_child_handle(0x79, 0));
                 pause_child_event5(menu_animation
-                                       .find_child_handle_44c7b0(0x7f, 0));
+                                       .resolve_child_handle(0x7f, 0));
                 pause_child_event5(menu_animation
-                                       .find_child_handle_44c7b0(0x8a, 0));
+                                       .resolve_child_handle(0x8a, 0));
             }
             menu_cursor.set_wrapping(1);
             menu_cursor = 0;
             menu_animation.interrupt(static_cast<std::int16_t>(menu_cursor.current_value() + 7));
-            field_e8 = 0;
+            replay_end_menu = 0;
         }
         break;
     case 1:
@@ -80,7 +80,7 @@ void PauseInf::update_menu() {
             menu_cursor.set_wrapping(1);
             menu_cursor = 1;
             menu_animation.interrupt(static_cast<std::int16_t>(menu_cursor.current_value() + 7));
-            field_e8 = 1;
+            replay_end_menu = 1;
         }
         break;
     case 2:
@@ -92,7 +92,7 @@ void PauseInf::update_menu() {
                 current_front->snapshot_score();
                 prepare_name_entry();
             }
-            if (field_e4 == 0) {
+            if (skip_name_entry == 0) {
                 change_substate(15);
                 menu_animation.clear_flag0_recursively();
             } else {
@@ -102,12 +102,12 @@ void PauseInf::update_menu() {
                     menu_cursor.set_count(6);
                     menu_cursor.set_wrapping(1);
                 }
-                if (!pause_flags.practice && !session.field_70_nonzero()) {
+                if (!pause_flags.practice && !session.is_practice()) {
                     menu_animation = front_file->spawn_flag4("front", 0x93, nullptr);
                     if (session.clamped_continue_count() > 0) {
                         menu_cursor.exclude(2u);
                     }
-                    if (session.result_counter() <= 0) {
+                    if (session.credits_value() <= 0) {
                         menu_cursor.exclude(0u);
                         menu_cursor = 1;
                     } else {
@@ -130,7 +130,7 @@ void PauseInf::update_menu() {
         }
         break;
     case 6:
-        if (substate_timer.at_most(1) && mode == 2 && session.result_counter() <= 0) {
+        if (substate_timer.at_most(1) && mode == 2 && session.credits_value() <= 0) {
             menu_cursor.exclude(0u);
         }
         menu_cursor.snapshot();
@@ -156,15 +156,15 @@ void PauseInf::update_menu() {
                 break;
             case 1:
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x78, 0));
+                                       .resolve_child_handle(0x78, 0));
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x7e, 0));
+                                       .resolve_child_handle(0x7e, 0));
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x84, 0));
+                                       .resolve_child_handle(0x84, 0));
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x87, 0));
+                                       .resolve_child_handle(0x87, 0));
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x89, 0));
+                                       .resolve_child_handle(0x89, 0));
                 if (!current_game_controller->restart() && mode == 1) {
                     change_substate(7);
                 } else {
@@ -173,11 +173,11 @@ void PauseInf::update_menu() {
                 break;
             case 2:
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x79, 0));
+                                       .resolve_child_handle(0x79, 0));
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x7f, 0));
+                                       .resolve_child_handle(0x7f, 0));
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x8a, 0));
+                                       .resolve_child_handle(0x8a, 0));
                 if (mode == 1) {
                     change_substate(9);
                 } else {
@@ -186,16 +186,16 @@ void PauseInf::update_menu() {
                 break;
             case 3:
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x7a, 0));
+                                       .resolve_child_handle(0x7a, 0));
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x80, 0));
+                                       .resolve_child_handle(0x80, 0));
                 change_substate(14);
                 break;
             case 4:
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x7b, 0));
+                                       .resolve_child_handle(0x7b, 0));
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x81, 0));
+                                       .resolve_child_handle(0x81, 0));
                 change_substate(16);
                 break;
             case 5:
@@ -203,12 +203,12 @@ void PauseInf::update_menu() {
             }
             substate_timer = 0;
         }
-        if (field_e8 == 0) {
+        if (replay_end_menu == 0) {
             if (PAUSE_INPUT(pressed_bits, 0x200000) && !menu_cursor.is_excluded(5)) {
             select_quit:
                 { process_sound.request_effect(7, 0); }
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x7c, 0));
+                                       .resolve_child_handle(0x7c, 0));
                 { menu_cursor = 5; }
                 if (!current_game_controller->restart() && mode == 1) {
                     change_substate(7);
@@ -230,7 +230,7 @@ void PauseInf::update_menu() {
         if (PAUSE_INPUT(pressed_bits, 0x10000)) {
             { process_sound.request_effect(7, 0); }
             pause_child_event6(menu_animation
-                                   .find_child_handle_44c7b0(0x78, 0));
+                                   .resolve_child_handle(0x78, 0));
             menu_cursor = 1;
             change_substate(18);
         }
@@ -266,7 +266,7 @@ void PauseInf::update_menu() {
             switch (menu_cursor.current_value()) {
             case 0:
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x8e, 0));
+                                       .resolve_child_handle(0x8e, 0));
                 if (substate == 9) {
                     change_substate(10);
                 } else {
@@ -276,7 +276,7 @@ void PauseInf::update_menu() {
                 break;
             case 1:
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x8f, 0));
+                                       .resolve_child_handle(0x8f, 0));
                 change_substate(8);
                 process_sound.request_effect(9, 0);
                 break;
@@ -291,7 +291,7 @@ void PauseInf::update_menu() {
                 break;
             case 1:
                 pause_child_event6(menu_animation
-                                       .find_child_handle_44c7b0(0x8f, 0));
+                                       .resolve_child_handle(0x8f, 0));
                 change_substate(8);
                 break;
             }
@@ -452,7 +452,7 @@ void PauseInf::update_menu() {
             name_cursor = 0;
             name_cursor.set_count(std::strlen(name_entry_characters));
             name_cursor.set_wrapping(1);
-            if (!field_e0 || session.field_70_nonzero()) {
+            if (!stage_cleared || session.is_practice()) {
                 current_replay_record->capture_session(0);
             } else {
                 current_replay_record->capture_session(1);
@@ -488,7 +488,7 @@ void PauseInf::update_menu() {
             } else {
                 change_substate(6);
                 menu_animation.set_flag0_recursively();
-                if (session.field_70_nonzero()) {
+                if (session.is_practice()) {
                     menu_cursor.exclude(0u);
                     menu_cursor.exclude(3u);
                 }
@@ -516,7 +516,7 @@ void PauseInf::update_menu() {
             static_assert(alignof(D3DXVECTOR3) == alignof(FVector));
             D3DXVECTOR3 position(52.0f, 76.0f, 0.0f);
             create_option_task(reinterpret_cast<const FVector*>(&position));
-            current_option->set_field_9c(1);
+            current_option->set_opened_from_pause(1);
         }
         if (substate_timer.greater_than(20) && !current_option) {
             change_substate(6);
@@ -538,27 +538,27 @@ void PauseInf::update_menu() {
                     process_sound.resume_channels();
                     process_sound.queue_resume_music();
                 } else if (mode == 2) {
-                    if (field_e0) {
+                    if (stage_cleared) {
                         process_graphics.set_next_scene(10);
-                    } else if (session.clamped_field_1f4() == 7) {
+                    } else if (session.clamped_stage() == 7) {
                         process_graphics.set_next_scene(14);
                     } else {
                         {
-                            player_record(0)->set_field_b8(2);
-                            player_record(0)->set_field_c0(0);
-                            player_record(0)->set_field_cc_clamped(3);
-                            player_record(0)->set_field_d0(0);
-                            player_record(0)->set_field_30(0);
-                            player_record(0)->add_field_30_and_check(player_record(0)->starting_power() * 4);
+                            player_record(0)->set_lives(2);
+                            player_record(0)->set_life_pieces(0);
+                            player_record(0)->set_bombs(3);
+                            player_record(0)->set_bomb_pieces(0);
+                            player_record(0)->set_power(0);
+                            player_record(0)->add_power_and_check_level(player_record(0)->starting_power() * 4);
                             player(0)->rebuild_option_animations(-1);
-                            static_cast<FrontInf*>(front_task())->update_progress_handles_50(
-                                player_record(0)->clamped_field_b8(), player_record(0)->clamped_field_c0(),
-                                player_record(0)->clamped_field_bc());
-                            static_cast<FrontInf*>(front_task())->update_progress_handles_6c(
-                                player_record(0)->clamped_field_cc(), player_record(0)->clamped_field_d0(),
-                                player_record(0)->clamped_field_d8());
+                            static_cast<FrontInf*>(front_task())->update_life_icons(
+                                player_record(0)->clamped_lives(), player_record(0)->clamped_life_pieces(),
+                                player_record(0)->clamped_max_lives());
+                            static_cast<FrontInf*>(front_task())->update_bomb_icons(
+                                player_record(0)->clamped_bombs(), player_record(0)->clamped_bomb_pieces(),
+                                player_record(0)->clamped_max_bombs());
                             session.increment_continue_count();
-                            session.set_result_counter(session.result_counter() - 1);
+                            session.set_credits(session.credits_value() - 1);
                             session.set_primary_score(0);
                         }
                         current_game_controller->game_flags.bits &= ~0x10u;
@@ -582,13 +582,13 @@ void PauseInf::update_menu() {
                     menu_animation.retire();
                     process_graphics.request_scene(4);
                 }
-                if (session.clamped_field_1f4() >= 4 && session.clamped_field_1f4() <= 6 &&
-                    mode == 2 && !session.field_70_nonzero() && !current_game_controller->restart()) {
-                    const auto shot = player_record(0)->field_0c_value();
+                if (session.clamped_stage() >= 4 && session.clamped_stage() <= 6 &&
+                    mode == 2 && !session.is_practice() && !current_game_controller->restart()) {
+                    const auto shot = player_record(0)->main_stone_value();
                     if (progress_save_manager->continue_statistic(shot) < 9) {
-                        const auto flag = player_record(0)->field_0c_value() + 1;
+                        const auto flag = player_record(0)->main_stone_value() + 1;
                         progress_save_manager->mark_continue_flag(flag);
-                        const auto index = player_record(0)->field_0c_value();
+                        const auto index = player_record(0)->main_stone_value();
                         progress_save_manager->increment_continue_statistic(index);
                     }
                 }
@@ -601,7 +601,7 @@ void PauseInf::update_menu() {
                 }
                 if (current_game_controller->restart()) {
                     process_graphics.set_next_scene(11);
-                } else if (session.field_70_nonzero()) {
+                } else if (session.is_practice()) {
                     process_graphics.set_next_scene(10);
                 } else if (session.mode() == 4) {
                     process_graphics.set_next_scene(10);

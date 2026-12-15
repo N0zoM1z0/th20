@@ -3,10 +3,10 @@
 
 namespace th20 {
 // Native shared exception metadata corroborates nonthrowing construction.
-HitInf::HitInf() noexcept : link(this), flags{},radius_a(0),radius_b(0),value_20(0),
-    angle(),angular_velocity(0),dimensions(),motion(),timer(),identifier(),value_90(0),damage(0),
-    value_98(0),value_9c(0),value_a0(0),target(),cooldown(0),group(0),animation(),value_b4(0),
-    sides(0),value_bc(0),context(nullptr) {}
+HitInf::HitInf() noexcept : link(this), flags{},radius_a(0),radius_b(0),radius_growth(0),
+    angle(),angular_velocity(0),dimensions(),motion(),timer(),identifier(),shot_id(0),damage(0),
+    accumulated_damage(0),damage_limit(0),hit_interval(0),target(),cooldown(0),group(0),animation(),callback_index(0),
+    sides(0),view_index(0),context(nullptr) {}
 
 bool HitInf::intersects(const FVector* center,const Vector2* size,float direction,float radius) {
     using namespace geometry;
@@ -73,10 +73,10 @@ std::uint32_t HitInf::configure_rectangle(const FVector& center,float width,floa
     angular_velocity=0;
     timer=duration;
     damage=input_damage;
-    value_98=0;
-    value_9c=9999999;
-    value_a0=1;
-    value_b4=0;
+    accumulated_damage=0;
+    damage_limit=9999999;
+    hit_interval=1;
+    callback_index=0;
     target=0u;
     cooldown=0;
     group=0;
@@ -91,13 +91,13 @@ std::uint32_t HitInf::configure_circle(const FVector& center,float radius,float 
     motion.clear();
     set_position(center);
     radius_a=radius;
-    value_20=value;
+    radius_growth=value;
     timer=duration;
     damage=input_damage;
-    value_98=0;
-    value_9c=9999999;
-    value_a0=1;
-    value_b4=0;
+    accumulated_damage=0;
+    damage_limit=9999999;
+    hit_interval=1;
+    callback_index=0;
     target=0u;
     cooldown=0;
     group=0;
@@ -108,7 +108,7 @@ std::uint32_t HitInf::configure_circle(const FVector& center,float radius,float 
 namespace th20 {
 void HitInf::update() {
     motion.update();
-    radius_a += value_20;
+    radius_a += radius_growth;
     angle += angular_velocity;
     target = 0u;
     Timer& lifetime = timer;

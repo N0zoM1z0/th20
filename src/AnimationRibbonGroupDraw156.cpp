@@ -11,7 +11,7 @@ std::int32_t EffectLineSparkInf::draw() {
     FVector position;
     animation->position(position);
     {
-        auto* const segment_array = &segments_08;
+        auto* const segment_array = &segments;
         auto* current = segment_array->_Unchecked_begin();
         auto* finish = segment_array->_Unchecked_end();
         for (; current != finish; ++current) {

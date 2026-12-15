@@ -31,7 +31,7 @@ public:
 };
 struct EnemyMeshOwner {
     RenderMeshInf* mesh = nullptr;
-    std::uint32_t field_04 = 0;
+    std::uint32_t unread_word_after_mesh = 0;
     float radius = 0.0f, current_radius = 0.0f;
     std::uint32_t color = 0;
     Angle phase_x{}, phase_y{};

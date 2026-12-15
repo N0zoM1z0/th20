@@ -7,7 +7,7 @@
 namespace th20 {
 std::uint8_t NativeRendererRandomPulse::random_byte() {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(10));
-    last_14=random_04();
-    return static_cast<std::uint8_t>(last_14);
+    last_value=engine();
+    return static_cast<std::uint8_t>(last_value);
 }
 }

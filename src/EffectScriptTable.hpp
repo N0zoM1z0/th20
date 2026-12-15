@@ -20,5 +20,5 @@ struct EffectScriptSpec {
 static_assert(sizeof(EffectScriptSpec) == 0x20);
 static_assert(offsetof(EffectScriptSpec, setup) == 0x18);
 #endif
-extern EffectScriptSpec native_effect_scripts[16];
+extern EffectScriptSpec effect_script_specs[16];
 }

@@ -32,8 +32,8 @@ std::int32_t Bullet::cancel(std::int32_t mode) {
             }
             if (((flags.bits >> 11)&3u)==2) {
                 EffectParameters parameters;
-                parameters.vector_00=position;
-                parameters.vector_00.z=0.0f;
+                parameters.position=position;
+                parameters.position.z=0.0f;
                 parameters.color.value=color.value;
                 context->effect_info()->spawn_effect(4,parameters,0);
             }
@@ -43,9 +43,9 @@ std::int32_t Bullet::cancel(std::int32_t mode) {
     }
     position += (velocity * static_cast<float>(default_timer_clock)) / 2.0f;
     state=4;
-    timer_4d8 = 1.0f;
-    timer_4e8 = 1.0f;
-    timer_4f8=0;
+    time_scale = 1.0f;
+    secondary_time_scale = 1.0f;
+    state_timer=0;
     current_animation_pool->select_view(original_view);
     return 0;
 }

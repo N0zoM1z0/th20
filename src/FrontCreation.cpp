@@ -11,8 +11,8 @@
 namespace th20 {
 
 Worker front_resource_worker{};
-std::uint32_t native_front_animation_ready_5c4a18 = 0;
-extern const char native_front_resource_error_56f610[];
+std::uint32_t front_animation_loaded = 0;
+extern const char corrupt_data_message[];
 
 FrontInf* create_front_controller() {
     auto* owner = process_allocator->allocate_object<FrontInf>(
@@ -28,18 +28,18 @@ failed:
 }
 
 std::int32_t FrontInf::initialize() {
-    while (native_front_animation_ready_5c4a18 == 0)
+    while (front_animation_loaded == 0)
         Sleep(10);
     SprtGroupInf* loaded_file = current_animation_pool->find_or_load_file(5, "fronttr.anm");
     front_file = loaded_file;
     if (!loaded_file) {
-        report_log_message(&diagnostic_log, native_front_resource_error_56f610);
+        report_log_message(&diagnostic_log, corrupt_data_message);
         return -1;
     }
     if (load_stage_resources()) return -1;
     update_node = register_update_disabled(42, update_callback, this);
     draw_node = register_draw_disabled(58, draw_callback, this);
-    field_150 = register_draw_disabled(52, secondary_draw_callback, this);
+    secondary_draw_node = register_draw_disabled(52, secondary_draw_callback, this);
     return 0;
 }
 
@@ -56,10 +56,10 @@ std::int32_t __cdecl FrontInf::secondary_draw_callback(void* owner) {
 std::int32_t load_front_animation(void*) {
     if (!current_animation_pool
             ->load_file(5, "front.anm")) {
-        report_log_message(&diagnostic_log, native_front_resource_error_56f610);
+        report_log_message(&diagnostic_log, corrupt_data_message);
         return 1;
     }
-    native_front_animation_ready_5c4a18 = 1;
+    front_animation_loaded = 1;
     return 0;
 }
 

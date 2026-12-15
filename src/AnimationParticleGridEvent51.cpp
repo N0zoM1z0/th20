@@ -6,7 +6,7 @@ namespace th20 {
 std::int32_t EffectChargePointInf::interrupt(std::int32_t event) {
     switch (event) {
     case 1:
-        timer_1930 += 300;
+        emission_timer += 300;
         break;
     default:
         break;

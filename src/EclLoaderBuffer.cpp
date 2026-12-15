@@ -10,9 +10,9 @@ struct EclFilePrefix {
     std::uint32_t magic;
     std::uint16_t version;
     std::uint16_t include_size;
-    std::uint8_t fields_08[8];
+    std::uint8_t reserved_after_include_size[8];
     std::uint16_t subroutine_count;
-    std::uint8_t fields_12[18];
+    std::uint8_t reserved_after_subroutine_count[18];
 };
 static_assert(offsetof(EclFilePrefix, subroutine_count) == 0x10);
 static_assert(sizeof(EclFilePrefix) == 36);

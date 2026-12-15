@@ -34,8 +34,8 @@ void EnemyState::update_mesh() {
         center=position_ref();
         mesh->mesh->initialize((center.x-radius)-20.0f,(center.y-radius)-20.0f,
                                radius*2.0f+40.0f,radius*2.0f+40.0f);
-        center.x=float(window_state.mesh_view_x(field_2e8))+center.x;
-        center.y=float(window_state.mesh_view_y(field_2e8))+center.y;
+        center.x=float(window_state.mesh_view_x(view_index))+center.x;
+        center.y=float(window_state.mesh_view_y(view_index))+center.y;
         auto* vertex=mesh->mesh->vertices;
         for (std::int32_t column=0;column<mesh->mesh->columns;++column) {
             for (std::int32_t row=0;row<mesh->mesh->rows;++row) {

@@ -1,0 +1,129 @@
+class	old	new	rung	evidence
+AnimationFlags	field_00	mode_word	1	src/Animation.hpp:104 raw 16-bit view over bytes_00 (animation_mode, blend_mode); no source user reads the raw word
+AnimationFlags	bytes_00	modes	3	src/AnimationParameters.cpp:76 blend_mode setter and src/AnimationGeometry.cpp:41 animation_mode dispatch go through this view; pairs with mode_word
+AnimationFlags	byte_02	visibility_flags	3	src/Animation.hpp:105 raw byte of the visibility view; only bit 0 (visible) has users
+AnimationFlags	bits_02	visibility_bits	4	src/AnimationDrawAccess.cpp:18 animation_draw_enabled returns bits_02.visible; src/AnimationUpdate39470.cpp:834 ins 310 and src/AnimationClearFlag02.cpp:6 hide() write it
+AnimationFlagByte02	byte_02	raw	1	src/Animation.hpp:70 whole-byte alias inside the visibility union; no direct user
+AnimationFlagByte02	other_02	unused_bits	1	src/Animation.hpp:71 bits 1-7 of +0x49A; no source user and no separate native access to them
+AnimationFlags	field_03	unused_byte_after_visibility	1	src/Animation.hpp:106 no instruction in the executable uses displacement 0x49B; only the flags={} reset touches it
+AnimationFlags	word_04	state_flags	3	src/AnimationUpdates.cpp:27 mask producers (dirty bits, motion, inheritance); 220 mask uses of the 32-bit word; pairs with state_bits
+AnimationFlags	bits_04	state_bits	3	src/AnimationUpdate39470.cpp:870 bit-field view of state_flags (depth_write_disabled and the script-set bits)
+AnimationWord04Bits	other_00_03	enabled_and_dirty_bits	4	split recommended: bit0 render_enabled (src/AnimationDrawBoss.cpp:70 draw returns -1 when clear; set/cleared recursively by src/AnimationChildren.cpp:6,18 and ins 316/317 at src/AnimationUpdate39470.cpp:571,575), bit1 rotation_dirty (set by src/AnimationUpdates.cpp:27, cleared after rebuild src/AnimationDrawMode8.cpp:92), bit2 scale_dirty (src/AnimationUpdates.cpp:39, cleared src/AnimationDrawMode8.cpp:50), bit3 uv_scale_dirty (src/AnimationUpdates.cpp:75)
+AnimationWord04Bits	bit_5	inherit_root_rotation	4	src/AnimationGeometry.cpp:19 rotates the offset by root rotation_z when set; src/AnimationUpdate39470.cpp:2250 ins 314 (thtk attached) writes it
+AnimationWord04Bits	bit_6	position_writes_offset	4	src/AnimationUpdate39470.cpp:675 ins 400 writes position_offset instead of position when set; same choice for interpolation at src/AnimationUpdates.cpp:58
+AnimationWord04Bits	bit_7	unread_script_toggle	1	src/AnimationUpdate39470.cpp:2759 ins 431 writes it from its operand; no reader found in source
+AnimationWord04Bits	bit_8	ignore_game_speed	4	src/AnimationUpdate39470.cpp:52 forces default_timer_clock to 1 for this update; ins 432 writes it at :114
+AnimationWord04Bits	bit_9	random_mode	3	src/AnimationUpdate39470.cpp:2776 ins 307 (thtk randMode) writes it; src/AnimationFileSpawn922.cpp:33 file spawns set it; no reader in source
+AnimationWord04Bits	bit_10	text_outline_disabled	4	src/AsciiTextSubmit294.cpp:22 when set the text core gets outline_color 0 and is_special 0; src/DialogueText.cpp:79 clears it on dialogue lines; no setter found
+AnimationWord04Bits	bit_11	continuous_screen_uv	4	src/AnimationUpdate39470.cpp:3013 projects corners into uv_corners every frame when set (ins 418 does it once at :1458); ins 419 writes it at :1477
+AnimationWord04Bits	bit_12	detached_from_root	4	src/AnimationUpdates.cpp:21 slowdown, src/Animation.cpp:78 scale, src/AnimationGeometry.cpp:18 position all skip the root when set; ins 507 writes it at src/AnimationUpdate39470.cpp:2208
+AnimationWord04Bits	other_13_18	unused_and_secondary_list_bits	3	split recommended: bits 13-17 have no reader or writer; bit18 spawned_in_secondary_list set by src/AnimationFileSpawn922.cpp:54 when spawn flag 4 routes to the secondary list, read at src/AnimationUpdate39470.cpp:138,154 so script children spawn into the same list
+AnimationWord04Bits	bit_19	motion_enabled	4	src/AnimationUpdate39470.cpp:3007 runs update_motion (rotation/scale speeds, uv scroll) when set; set by src/AnimationParameters.cpp:12,17 and ins 425/426 at :854,866
+AnimationWord04Bits	bit_20	camera_fade_enabled	4	src/AnimationDrawMode6.cpp:88 fades/culls by depth between camera_fade_start/end when set; ins 439 writes it with both distances at src/AnimationUpdate39470.cpp:579
+AnimationWord04Bits	bit_21	strip_offset_applied	4	src/AnimationDrawStripMode9.cpp:24 adds the viewport origin to strip vertices only when clear, then sets it; src/AnimationGeometry.cpp:53 clears it when vertices are rebuilt; src/LaserDrawParents.cpp:56 presets it
+AnimationWord04Bits	bit_22	inherit_root_scale	4	src/AnimationGeometry.cpp:20 scales the offset by root scale when set; src/AnimationUpdate39470.cpp:2261 ins 318 writes it
+AnimationWord04Bits	bit_23	scale_mode_explicit	4	src/AnimationUpdate39470.cpp:2239 ins 313 sets scale_mode and this bit; src/AnimationParameters.cpp:90 set_layer only defaults scale_mode when clear
+AnimationWord04Bits	bit_24	inherit_parent_color	4	src/AnimationQuadSubmit.cpp:142 multiplies by parent effective_color when set; src/AnimationUpdates.cpp:8 children copy it; ins 315 (thtk colorizeChildren) writes it at src/AnimationUpdate39470.cpp:567
+AnimationWord04Bits	high	update_lock_bits	3	split recommended: bit25 update_disabled (src/AnimationUpdate39470.cpp:70 skips the script entirely), bit26 keep_transform_matrix (src/AnimationDrawMode7Setup.cpp:22, src/AnimationDrawMode8.cpp:46 skip rebuilding transform_matrix), bits 27-31 unused; no setter found for 25/26
+AnimationFlags	byte_08	render_flags	3	src/AnimationQuadTextureStates.cpp:129 raw byte of the render view; pairs with render_bits
+AnimationFlags	bits_08	render_bits	3	src/AnimationQuadTextureStates.cpp:100 filter_mode and src/AnimationQuadSubmit.cpp:201 texture combine mode are read through it at draw time
+AnimationModeBits	field_4_5	texture_combine_mode	4	src/AnimationQuadSubmit.cpp:201 and src/AnimationDrawStripMode9.cpp:52 pass mode 3 to select_render_color_mode (alpha from vertex color only, src/AnimationQuadBlendState.cpp:47) when it equals 3; src/GraphicsMesh.cpp:12 sets 3, ins 302 resets 0
+AnimationFlags	byte_09	script_flags	3	src/Animation.hpp:112 raw byte; every bit is script/VM state (interrupt wait, camera follow, color mode, V addressing); pairs with script_bits
+AnimationFlags	bits_09	script_bits	3	src/AnimationUpdate39470.cpp:779 waiting_for_interrupt, :875 camera follow, :2227 address_mode_v, src/AnimationQuadSubmit.cpp:137 color_mode
+AnimationFlagByte09	byte_09	raw	1	src/Animation.hpp:76 whole-byte alias inside the union; no direct user
+AnimationFlagByte09	other_09_low	wait_and_camera_bits	3	src/Animation.hpp:78 bits 0-1 in the first view; the second view names them waiting_for_interrupt and follow_stage_camera
+AnimationFlagByte09	other_09_bit_1	follow_stage_camera	4	src/AnimationUpdate39470.cpp:3010 adds viewports[3].final_vector (the stage camera delta, src/StageResourceScript.cpp:48) to entity_position each update; ins 306 writes it at :875
+AnimationFlagByte09	other_09_bit_7	unused_top_bit	1	src/Animation.hpp:81 no source user
+AnimationFlagByte09	other_09_high_bits	address_v_and_top_bits	3	src/Animation.hpp:87 bits 5-7 in the second view; they hold address_mode_v and unused_top_bit from the first view
+AnimationFlags	field_0a	orientation_flags	3	src/AnimationQuadTextureStates.cpp:112 raw byte; holds address_mode_u, rotation_order and auto_rotate_mode; pairs with orientation_bits
+AnimationFlags	bits_0a	orientation_bits	3	src/BulletDrawGroup.cpp:16 and src/AnimationUpdate39470.cpp:753,2220,2772 use this bit view
+AnimationFlags	low_2	address_mode_u	4	src/AnimationUpdate39470.cpp:2220 ins 312 first operand (second goes to address_mode_v); src/AnimationQuadTextureStates.cpp:112 drives sampler state 1 (D3DSAMP_ADDRESSU)
+AnimationFlags	middle_3	rotation_order	4	src/AnimationDrawMode8.cpp:59 selects the X/Y/Z rotation multiplication order; ins 437 writes it at src/AnimationUpdate39470.cpp:753
+AnimationFlags	upper_3	auto_rotate_mode	4	src/AnimationUpdate39470.cpp:2772 ins 424 writes it; src/BulletDrawGroup.cpp:16, src/PlayerShotFrame.cpp:50, src/EnemyStateFrame.cpp:27 rotate the sprite to the owner heading per mode
+AnimationFlags	byte_0b	placement_flags	3	src/Animation.hpp:122 raw byte; only viewport_placement_mode has users; pairs with placement_bits
+AnimationFlags	bits_0b	placement_bits	3	src/AnimationParameters.cpp:85 set_layer writes and src/AnimationDrawMesh2425.cpp:71 reads viewport_placement_mode through it
+AnimationFlagByte0B	byte_0b	raw	1	src/Animation.hpp:93 whole-byte alias inside the union; no direct user
+AnimationFlagByte0B	other_0b	unused_bits	1	src/Animation.hpp:96 bits 2-7 of +0x4A3; native accesses (set_layer, spawn, bullets) only rewrite the low two bits
+AnimationFlags	field_0c	scale_mode	3	drop the alias: src/Animation.hpp:125 field_0c shares storage with scale_mode, which all users already spell (src/AnimationGeometry.cpp:16)
+AnimationFlags	field_0d	unused_byte_after_scale_mode	1	no instruction in the executable uses displacement 0x4A5; only the flags={} reset touches it
+AnimationFlags	field_0e	unused_second_byte_after_scale_mode	1	no instruction in the executable uses displacement 0x4A6
+AnimationFlags	field_0f	unused_third_byte_after_scale_mode	1	no instruction in the executable uses displacement 0x4A7
+AnimationFlags	word_10	horizontal_anchor	3	drop the alias: src/AnimationUpdate39470.cpp:841 and every user already spell horizontal_anchor
+AnimationFlags	word_14	vertical_anchor	3	drop the alias: src/AnimationUpdate39470.cpp:842 and every user already spell vertical_anchor
+AnimationFlags	word_18	lifetime_flags	3	src/AnimationRendererFileDetach691.cpp:23 reads bit 1 through a cast of this word; pairs with lifetime_bits
+AnimationFlags	bits_18	lifetime_bits	3	src/EffectPyramidCommands.cpp:23 set_keep_on_file_detach writes bit 1 through this view
+AnimationFlags	first	unused_low_bit	1	src/Animation.hpp:137 bit 0 of +0x4B0; no source user
+AnimationFlags	bit_1	keep_on_file_detach	4	src/AnimationRendererFileDetach691.cpp:23 detach_file(file, flag!=0) skips retiring animations with this bit; src/EffectPyramidCommands.cpp:23 setter of the same name
+AnimationFlags	rest	unused_bits	1	src/Animation.hpp:139 bits 2-7 of +0x4B0; no source user
+AnimationBase	field_78	texture_offset_u	3	drop the alias: src/AnimationUpdates.cpp:46 scrolls it by u_scroll_speed and wraps to [0,2); same storage as texture_offset_u
+AnimationBase	field_7c	texture_offset_v	3	drop the alias: src/AnimationUpdates.cpp:51 scrolls it by v_scroll_speed and wraps to [0,2); same storage as texture_offset_v
+SprtInf	field_550	release_guard	2	src/Animation.cpp:102 a nonzero value at release enters an endless loop; cleared every update (src/AnimationRendererListUpdate508.cpp:20) and on retirement (src/AnimationQueueRetirement411.cpp:28); nothing sets it nonzero
+SprtInf	field_554	unread_cleared_word	1	src/AnimationRendererListUpdate511.cpp:19 and src/AnimationQueueRetirement411.cpp:27 clear it next to release_guard; no instruction reads +0x554
+SprtInf	field_570	retirement_state	3	drop the alias: src/AnimationBinding.cpp:40 and src/Animation.cpp:73 are the last field_570 spellings of retirement_state
+SprtInf	field_578	unread_text_setting	1	src/DialogueText.cpp:68 writes 0x15 on dialogue lines and ruby, src/EndingMessageLifetime.cpp:20 writes 16 on ending lines; no instruction reads +0x578
+SprtInf	field_579	unread_text_setting_pair	1	src/DialogueText.cpp:69 and src/EndingMessageLifetime.cpp:21 always write the same value as field_578; no instruction reads +0x579
+SprtGroupInf	field_6c	auxiliary_allocation	2	src/AnimationFileClear284.cpp:19 clear() releases it as an owned allocation and zeroes it; no allocation site found
+AnmSpriteRecord	scale_y	rotation	3	rename first: src/AnimationFilePostload.cpp:102 stores it into sprite.rotation
+AnmSpriteRecord	scale_x	scale_y	3	rename second: src/AnimationFilePostload.cpp:101 stores it into sprite.scale_y
+AnmSpriteRecord	field_1c	scale_x	3	rename last: src/AnimationFilePostload.cpp:100 stores it into sprite.scale_x
+AnmSpriteRecord	field_14	pivot_x	3	src/AnimationFilePostload.cpp:98 stores it into sprite.pivot_x
+AnmSpriteRecord	field_18	pivot_y	3	src/AnimationFilePostload.cpp:99 stores it into sprite.pivot_y
+PostloadGroupHeader	field_2c	unread_reserved_first	1	src/AnimationFilePostload.cpp:19 header words after clipped_width/height; no reader in source
+PostloadGroupHeader	field_30	unread_reserved_second	1	src/AnimationFilePostload.cpp:19 no reader in source
+PostloadGroupHeader	field_34	unread_reserved_third	1	src/AnimationFilePostload.cpp:19 no reader in source
+PostloadGroupHeader	field_38	unread_reserved_fourth	1	src/AnimationFilePostload.cpp:19 no reader in source
+PostloadGroupHeader	field_3c	unread_reserved_fifth	1	src/AnimationFilePostload.cpp:19 no reader in source; a single unread_reserved[5] array would read better
+NativeAnmGroupHeader	field_08	unread_render_target_slot	1	src/NativeAnimationFileLoadView.hpp:12 no reader in source; thtk anm_header06 calls header+0x08 rt_textureslot
+NativeAnmGroupHeader	field_14	texture_origin	3	src/NativeAnimationFileLoadView.hpp:14 raw word over texture_x/texture_y, which src/AnimationFilePostload.cpp:59 passes as the upload origin
+NativeAnmGroupHeader	field_18	unread_memory_priority	1	src/NativeAnimationFileLoadView.hpp:15 no reader in source; thtk anm_header06 calls header+0x18 memorypriority
+NativeAnmGroupHeader	reserved_21	embedded_flag_high_byte	1	src/NativeAnimationFileLoadView.hpp:18 high byte of thtk's 16-bit hasdata; only the low byte has_embedded_texture is read
+NativeAnmGroupHeader	reserved_23	resolution_flag_high_byte	1	src/NativeAnimationFileLoadView.hpp:18 high byte of thtk's 16-bit lowresscale; only high_resolution is read
+SprtCtrlInf	field_00	texture_combine_cache	4	src/AnimationQuadBlendState.cpp:17 select_render_color_mode compares and stores the texture-stage combine mode here; src/RendererStageDrawReset.cpp:20 invalidate_draw_owner writes 0xFF
+SprtCtrlInf	worker_4	unused_worker	1	src/SprtCtrlInf.hpp:65 only constructed and destroyed; no start/close call reaches it
+SprtCtrlInf	field_14	unused_word_after_worker	1	src/SprtCtrlInf.hpp:66 default member initializer only; no SprtCtrlInf code uses displacement 0x14 on this object
+SprtCtrlInf	field_bc	unread_frame_counter	2	src/RendererStageDrawReset.cpp:8 common_init zeroes it with the per-frame counters at +B8/+C0/+C4; no reader
+SprtCtrlInf	field_6000710	unread_pool_reset_word	1	src/AnimationRendererConstruction.cpp:115 zeroed after the pool free list is built; native has only the two constructor stores
+SprtCtrlInf	field_6000714	unread_device_setup_word	1	src/AnimationRendererConstruction.cpp:169 zeroed after SetVertexShader(nullptr); native has only the two constructor stores
+SprtCtrlInf	resident_6000818	unused_resident_animation	1	src/SprtCtrlInf.hpp:80 no instruction uses any displacement in 0x6000818..0x6000DFF; only construction/destruction
+SprtCtrlInf	field_6000dfc	unused_tail_word	1	src/SprtCtrlInf.hpp:83 never written or read in the executable
+SprtCtrlInf	field_6000e00	unused_cache_word	1	src/SprtCtrlInf.hpp:84 constructor zero is the only native access
+SprtCtrlInf	field_6000e0d	unread_state_cache	1	src/AnimationRendererConstruction.cpp:96 zeroed, src/RendererDeviceResetHooks108.cpp:12 reset to 0xFF; never read in the executable
+SprtCtrlInf	field_6000e0f	unread_color_cache	1	src/RendererDeviceResetHooks108.cpp:27 reset_color_cache writes 0xFF, constructor writes 0; never read in the executable
+SprtCtrlInf	field_6000e10	unread_draw_mode	2	src/RendererStageDrawReset.cpp:23 set_draw_mode(1) from stage object draw, reset to 0xFF by src/RendererDeviceResetHooks108.cpp:21; never read in the executable
+SprtCtrlInf	field_6000e11	unused_cache_byte	1	src/SprtCtrlInf.hpp:87 constructor zero is the only native access
+SprtCtrlInf	field_7c00e7c	unread_colored_count	3	src/AnimationPoolResetStaging111.cpp:15 zeroed with the colored-vertex cursors, mirroring quad_count before textured_vertices; never read
+SprtCtrlInf	restart_state_41db40	invalidate_blend_mode_cache	4	src/RendererDeviceResetHooks108.cpp:9 writes 0x0B, outside the blend modes handled at src/AnimationQuadTextureStates.cpp:33, so the next draw reapplies blend state
+SprtCtrlInf	restart_state_41db60	invalidate_state_cache	2	src/RendererDeviceResetHooks108.cpp:12 writes 0xFF to unread_state_cache (+0x6000E0D)
+SprtCtrlInf	restart_state_41db80	invalidate_vertex_stream_cache	4	src/RendererDeviceResetHooks108.cpp:15 writes 0xFF to vertex_stream_cache (+0x6000E0E)
+SprtCtrlInf	restart_state_41dba0	invalidate_texture_cache	4	src/RendererDeviceResetHooks108.cpp:18 writes -1 to texture_id (+0x6000E08), forcing the next SetTexture
+SprtCtrlInf	restart_state_41dbc0	invalidate_draw_mode	2	src/RendererDeviceResetHooks108.cpp:21 writes 0xFF to unread_draw_mode (+0x6000E10), the byte set_draw_mode writes
+Graphics	object_00	instance_handle	3	src/GraphicsInstance.cpp:6 set_instance_handle stores the module instance here
+Graphics	field_1a8	unused_after_back_buffer	1	src/Graphics.cpp:23 constructor zero is the only access (no register or absolute reference)
+Graphics	field_1c0	unused_after_surface_sprites	1	src/Graphics.cpp:25 constructor zero is the only access
+Graphics	field_b04	unread_viewport_word	1	src/GraphicsViewportClip284.cpp:22 and src/GraphicsViewportSelect285.cpp:55 zero it whenever the current viewport is applied; never read
+Graphics	field_b14	unread_chain_word	1	src/GraphicsPasses.cpp:181 register_graphics_chain zeroes it; never read
+Graphics	field_b1c	unread_new_game_mode	2	src/GraphicsScenes.cpp:157,172,185,193 written with new_game=1: 1 for scene 19, 0 for scenes 10, 24 and 11; never read
+Graphics	field_b20	unused_scene_word	1	src/Graphics.cpp:27 constructor zero is the only access
+Graphics	field_b24	unused_scene_word_next	1	src/Graphics.cpp:27 constructor zero is the only access
+Graphics	field_b28	unused_scene_word_last	1	src/Graphics.cpp:27 constructor zero is the only access
+Graphics	field_b30	unused_before_vsync_word	1	src/Graphics.cpp:28 constructor zero is the only access
+Graphics	field_b44	unused_after_text_anm	1	src/Graphics.cpp:29 constructor zero is the only access
+Graphics	field_b50	unused_after_startup_seed	1	src/Graphics.cpp:29 constructor zero is the only access
+Graphics	field_dcc	unused_tail_word	1	src/Graphics.cpp:32 constructor zero is the only access
+Graphics	field_dd0	unused_tail_word_next	1	src/Graphics.cpp:32 constructor zero is the only access
+Graphics	field_dd4	unused_tail_word_last	1	src/Graphics.cpp:32 constructor zero is the only access
+GraphicsFlags	bit4	unused_after_device_recreated	1	src/Graphics.cpp:17 constructor writes 0; native masks on Graphics+0xB48 otherwise touch only bits 0-3, 5-6, 9 and 12
+GraphicsFlags	bit7	unused_after_shutdown_request	1	src/Graphics.cpp:17 constructor writes 1; no other native mask touches bit 7
+GraphicsFlags	bit8	unused_before_redirect	1	src/Graphics.cpp:17 constructor writes 0; no other native mask touches bit 8
+GraphicsFlags	bit10	unused_after_redirect	1	src/Graphics.cpp:18 constructor writes 0; no other native access
+GraphicsFlags	bit11	unused_before_joystick	1	src/Graphics.cpp:18 constructor writes 1; no other native access
+GraphicsFlags	bit13	unused_after_joystick	1	src/Graphics.cpp:18 constructor writes 0; no other native access
+ViewportState	field_58	unread_target_width	1	src/GraphicsViewports.cpp:48 stores window_state.scaled_width (others copy it); never read
+ViewportState	field_5c	unread_target_height	1	src/GraphicsViewports.cpp:49 stores window_state.scaled_height; never read
+ViewportState	field_f8	unread_kind	2	src/GraphicsViewports.cpp:45,62,75,88,101,116 tags viewports 0-5 with 0,1,2,3,1,1; never read
+WindowState	field_2098	unused_double_after_reset_delay	1	src/WindowLifetime.cpp:16 constructor 0.0 is the only access
+WindowState	field_20f8	unused_after_draw_times	1	src/WindowLifetime.cpp:21 constructor 0 is the only access
+Configuration	value_7d	unused_three_way_option	2	src/ConfigurationValue.cpp:6 defaults to 2; src/GraphicsConfigurationFile.cpp:40 rejects the file when it is 3 or more; nothing else reads it
+EffectLineSpark2Inf	value_b98	unread_effect_token	1	src/AnimationPolygonMotionGroup233.cpp:66 stores the factory token argument (src/AnimationPolygonMotionGroup233.cpp:105); never read
+EffectChargePointInf	scalar_192c	unused_value	1	src/AnimationParticleGridGroupCtor172.cpp:4 constructor zero is the only access
+EffectChargePointInf	provisional_pointer_192c	unused_value_pointer	1	src/NativeParticleGridGroup.hpp:24 pointer view kept only for the /sdl autozero codegen; no user

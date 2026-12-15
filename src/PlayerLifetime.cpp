@@ -9,7 +9,7 @@ namespace th20 {
 extern PlayerShotData* carried_shot_data;
 HitCtrlInf* create_hit_controller(std::int32_t view);
 
-PlayerFeedback::~PlayerFeedback() { handle_4c.retire(); }
+PlayerFeedback::~PlayerFeedback() { combo_gauge.retire(); }
 } // namespace th20
 
 using namespace th20;

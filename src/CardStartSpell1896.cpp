@@ -63,7 +63,7 @@ void CardInf::Start(std::int32_t index, const char* spell_name,
     this->clear_capture_effect_flag();
 
     if (!current_replay_record->is_paused()) {
-        const std::int32_t attempt_kind = session.field_70_is_two() ? 1 : 0;
+        const std::int32_t attempt_kind = session.is_spell_practice() ? 1 : 0;
         strcpy_s(progress_save_manager->primary_profile()->spells[index].name,
                  0xC0,spell_name);
         auto* main_records = &progress_save_manager->primary_profile()->spells;
@@ -101,7 +101,7 @@ void CardInf::Start(std::int32_t index, const char* spell_name,
     // after enqueue, before sound and effect operations.
     std::pmr::string display_name(spell_name);
     current_ascii->
-        enqueue_470180(std::function<void()>(NativeCardTextPayload(
+        enqueue_task(std::function<void()>(NativeCardTextPayload(
             this,display_name,info_handles[1].resolve())));
     process_sound.request_effect(0x21,0);
 
@@ -115,15 +115,15 @@ void CardInf::Start(std::int32_t index, const char* spell_name,
         position = {0.0f,0.0f,0.0f};
     }
     effect_handle.set_position(position);
-    effect_handle.find_child(4,0)->variables().field_08=duration_frames;
-    effect_handle.find_child(5,0)->variables().field_08=duration_frames;
+    effect_handle.find_child(4,0)->variables().int_var2=duration_frames;
+    effect_handle.find_child(5,0)->variables().int_var2=duration_frames;
     duration=duration_frames;
 
     // The original reads the clamped base before the player mode, then
     // applies the actual difficulty-dependent tier; not a constant reward.
     const std::int32_t reward_multipliers[5]={500000,1000000,1500000,2000000,1000000};
     const std::int32_t reward = static_cast<std::int32_t>(
-        static_cast<std::uint32_t>(session.clamped_field_1f4()) *
+        static_cast<std::uint32_t>(session.clamped_stage()) *
         static_cast<std::uint32_t>(reward_multipliers[session.mode()]));
     bonus = reward;
     initial_bonus = reward;
@@ -150,7 +150,7 @@ void CardInf::Start(std::int32_t index, const char* spell_name,
         background_handle = file->spawn(nullptr, script, -1, nullptr);
     }
 
-    this->set_spell_flag9(
+    this->set_keep_stage_background(
         static_cast<std::uint32_t>(CARD_SCRIPT_ENTRY(table_stage, script_variant)[2]));
 
     if (CARD_SCRIPT_ENTRY(group, 2)[0] != -1) {

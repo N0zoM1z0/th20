@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "StoneBlueReimu2.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
@@ -11,7 +12,6 @@
 namespace th20 {
 std::uint8_t weapon_shooting_suppressed();
 void __fastcall cancel_animation_handle(const SprtID&);
-extern const float native_screen_height_448_56d7c0;
 }
 using namespace th20;
 
@@ -30,18 +30,18 @@ using namespace th20;
 #undef BLUE_SECOND_OWNER
 
 void StoneBlueReimu2Inf::start_phase() {
-    timer_14 = weapon_phase_duration();
+    phase_timer = weapon_phase_duration();
     active = 1;
     phase_animation.retire();
-    phase_y = native_screen_height_448_56d7c0;
+    phase_y = constants::four_hundred_forty_eight;
     FVector position(0.0f, phase_y, 0.0f);
     phase_animation = player(0)->animation_file_ref()->spawn("pl00", 25, position, 0.0f, -1, nullptr);
 }
 void StoneBlueMarisa2Inf::start_phase() {
-    timer_14 = weapon_phase_duration();
+    phase_timer = weapon_phase_duration();
     active = 1;
     phase_animation.retire();
-    phase_y = native_screen_height_448_56d7c0;
+    phase_y = constants::four_hundred_forty_eight;
     FVector position(0.0f, phase_y, 0.0f);
     phase_animation = player(0)->animation_file_ref()->spawn("pl01", 24, position, 0.0f, -1, nullptr);
 }

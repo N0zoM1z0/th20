@@ -14,7 +14,7 @@
 #include <cstdint>
 
 namespace th20 {
-extern const TransformMatrix native_projection_identity;
+extern const TransformMatrix animation_identity_matrix;
 extern const float projection_mode_offsets[2][3][4];
 
 std::int32_t SprtCtrlInf::prepare_complex_mode6(SprtInf* animation) {
@@ -26,10 +26,10 @@ std::int32_t SprtCtrlInf::prepare_complex_mode6(SprtInf* animation) {
     D3DXVECTOR3 projected_view;
     D3DXVECTOR3 delta_projected;
     FVector zero(0.0f,0.0f,0.0f);
-    world=native_projection_identity;
-    world.elements[3][0]=animation->base.vector_2c.x+animation->vector_5bc.x+animation->base.vector_484.x;
-    world.elements[3][1]=animation->base.vector_2c.y+animation->vector_5bc.y+animation->base.vector_484.y;
-    world.elements[3][2]=animation->base.vector_2c.z+animation->vector_5bc.z+animation->base.vector_484.z;
+    world=animation_identity_matrix;
+    world.elements[3][0]=animation->base.position.x+animation->entity_position.x+animation->base.position_offset.x;
+    world.elements[3][1]=animation->base.position.y+animation->entity_position.y+animation->base.position_offset.y;
+    world.elements[3][2]=animation->base.position.z+animation->entity_position.z+animation->base.position_offset.z;
     D3DXVec3Project(&projected_zero,reinterpret_cast<const D3DXVECTOR3*>(&zero),
         reinterpret_cast<const D3DVIEWPORT9*>(&process_graphics.current_viewport->viewport),
         reinterpret_cast<const D3DXMATRIX*>(&process_graphics.current_viewport->projection),
@@ -41,7 +41,7 @@ std::int32_t SprtCtrlInf::prepare_complex_mode6(SprtInf* animation) {
     // it is not hand-authored padding or a dummy source statement.
     {
     D3DXVec3Project(&projected_view,
-        reinterpret_cast<const D3DXVECTOR3*>(&process_graphics.current_viewport->vector_30),
+        reinterpret_cast<const D3DXVECTOR3*>(&process_graphics.current_viewport->right),
         reinterpret_cast<const D3DVIEWPORT9*>(&process_graphics.current_viewport->viewport),
         reinterpret_cast<const D3DXMATRIX*>(&process_graphics.current_viewport->projection),
         reinterpret_cast<const D3DXMATRIX*>(&process_graphics.current_viewport->view),
@@ -53,25 +53,25 @@ std::int32_t SprtCtrlInf::prepare_complex_mode6(SprtInf* animation) {
     // The original reuses this *same* live float slot after scaling.
     // A second independent offset-x local changed the stack and x86.
     float scaled_half=distance*0.5f;
-    const float scale_x=scaled_half*animation->base.vector_70.x*animation->base.vector_50.x*animation->base.vector_58.x;
-    const float scale_y=scaled_half*animation->base.vector_70.y*animation->base.vector_50.y*animation->base.vector_58.y;
+    const float scale_x=scaled_half*animation->base.sprite_size.x*animation->base.scale.x*animation->base.secondary_scale.x;
+    const float scale_y=scaled_half*animation->base.sprite_size.y*animation->base.scale.y*animation->base.secondary_scale.y;
     scaled_half=projected_zero.x;
     const float offset_y=projected_zero.y;
-    native_quad_vertices[3].position.z=projected_zero.z;
-    native_quad_vertices[2].position.z=projected_zero.z;
-    native_quad_vertices[1].position.z=projected_zero.z;
-    native_quad_vertices[0].position.z=projected_zero.z;
+    screen_quad_vertices[3].position.z=projected_zero.z;
+    screen_quad_vertices[2].position.z=projected_zero.z;
+    screen_quad_vertices[1].position.z=projected_zero.z;
+    screen_quad_vertices[0].position.z=projected_zero.z;
     // The actual original immutable data owner is [2 axes][3 modes][4
     // corners], with 0x30-byte axis stride and 0x10-byte mode stride.
     const float* x_offsets=projection_mode_offsets[0][animation->base.flags.horizontal_anchor];
     const float* y_offsets=projection_mode_offsets[1][animation->base.flags.vertical_anchor];
-    transform_projected_xy(reinterpret_cast<Vector2*>(&native_quad_vertices[0].position),
+    transform_projected_xy(reinterpret_cast<Vector2*>(&screen_quad_vertices[0].position),
         x_offsets[0]*scale_x,y_offsets[0]*scale_y,sine,cosine,scaled_half,offset_y);
-    transform_projected_xy(reinterpret_cast<Vector2*>(&native_quad_vertices[1].position),
+    transform_projected_xy(reinterpret_cast<Vector2*>(&screen_quad_vertices[1].position),
         x_offsets[1]*scale_x,y_offsets[1]*scale_y,sine,cosine,scaled_half,offset_y);
-    transform_projected_xy(reinterpret_cast<Vector2*>(&native_quad_vertices[2].position),
+    transform_projected_xy(reinterpret_cast<Vector2*>(&screen_quad_vertices[2].position),
         x_offsets[2]*scale_x,y_offsets[2]*scale_y,sine,cosine,scaled_half,offset_y);
-    transform_projected_xy(reinterpret_cast<Vector2*>(&native_quad_vertices[3].position),
+    transform_projected_xy(reinterpret_cast<Vector2*>(&screen_quad_vertices[3].position),
         x_offsets[3]*scale_x,y_offsets[3]*scale_y,sine,cosine,scaled_half,offset_y);
     }
     return 0;

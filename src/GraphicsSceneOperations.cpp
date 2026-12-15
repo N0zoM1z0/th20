@@ -7,7 +7,7 @@
 namespace th20 {
 
 void Graphics::set_next_scene(std::int32_t scene) {
-    field_b0c = scene;
+    next_scene = scene;
 }
 
 std::int32_t Graphics::preload_stage_music(std::int32_t index, const char* filename) {

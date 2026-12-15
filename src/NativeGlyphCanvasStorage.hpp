@@ -9,7 +9,7 @@ struct NativeGlyphPixelFormat;
 // storage with unresolved glyph/render state, not invented padding or RTTI.
 class AflDIB {
 public:
-    std::uint8_t unresolved_glyph_state_00[0x100];
+    std::uint8_t unread_leading_storage[0x100];
     std::int32_t format, width, height, byte_count, stride;
     HDC device_context;
     HGDIOBJ previous_object;
@@ -20,15 +20,15 @@ public:
     // std::destroy_at exist as distinct physical native heads.
     ~AflDIB();
     // Original 681B bitmap/DC creator is source-present, but not exact.
-    bool release_surface_416360();
-    const NativeGlyphPixelFormat* pixel_format_415640(std::int32_t format);
+    bool release_gdi_surface();
+    const NativeGlyphPixelFormat* find_pixel_format(std::int32_t format);
     bool create_gdi_surface(std::int32_t width, std::int32_t height,
                                    std::int32_t pixel_format);
     bool ensure_format(std::int32_t width, std::int32_t height,
                               std::int32_t pixel_format);
     // Three distinct native 20-byte accessors observed directly in the
     // original 2,227B text core /2,245B glyph compositor call graph.
-    void* device_context_415620() const;
+    void* canvas_dc() const;
     std::uint8_t* bitmap_pixels() const;
     std::int32_t pixel_stride() const;
     // Original glyph compositor reads this width four times from +0x104.

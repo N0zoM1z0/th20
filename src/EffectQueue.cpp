@@ -60,7 +60,7 @@ using namespace th20;
 
 SprtID EffectInf::spawn_effect(std::int32_t kind, const EffectParameters& parameters,
                                          SprtInf* existing_animation) {
-    const EffectScriptSetup* spec = &native_effect_scripts[kind].setup;
+    const EffectScriptSetup* spec = &effect_script_specs[kind].setup;
     SprtID result;
     clear_animation_handle_value(result);
     if (spec->script_index >= 0) {
@@ -92,7 +92,7 @@ using namespace th20;
 
 SprtID EffectInf::spawn_effect_variant(std::int32_t kind,const EffectParameters* parameters,
                                                  SprtInf* existing_animation) {
-    const EffectScriptSetup* spec = &native_effect_scripts[kind].setup;
+    const EffectScriptSetup* spec = &effect_script_specs[kind].setup;
     SprtID result;
     clear_animation_handle_value(result);
     if (spec->script_index >= 0) {

@@ -5,6 +5,7 @@
 // A distinct D3D9 Reset device scope naturally reproduces the native
 // 0x004193E0 code and the compiler-generated NOP after device loss.
 // No handmade instructions, padding, or synthetic object allocation.
+#include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "WindowState.hpp"
 #include "Graphics.hpp"
@@ -13,21 +14,15 @@
 #include <d3d9.h>
 #include <cstdint>
 namespace th20 {
-extern const double native_scheduler_one_56c468;
-extern const double native_scheduler_sixty_56c470;
-extern const double native_scheduler_thousand_56cd88;
-extern const double native_scheduler_bias_56cd78;
-extern const double native_scheduler_refresh_56cd60;
-extern const double native_scheduler_poll_56cd58;
 void __cdecl window_frame_clock_dispatch();
 void __cdecl window_frame_initialize();
 
 void WindowState::present_scheduled() {
     current_time=current_seconds();
     sleep_budget=static_cast<std::int32_t>(
-        ((native_scheduler_one_56c468/native_scheduler_sixty_56c470+
-          previous_draw_time-current_time)*native_scheduler_thousand_56cd88)-
-        native_scheduler_bias_56cd78);
+        ((constants::one_double/constants::sixty_double+
+          previous_draw_time-current_time)*constants::one_thousand_double)-
+        constants::scheduler_bias);
 
     if (active_present_sleep()->current_ms >= sleep_budget) {
         if (sleep_budget >= 0)
@@ -51,10 +46,10 @@ void WindowState::present_scheduled() {
     const double now=current_seconds();
     if (now < current_draw_time)
         current_draw_time=now;
-    if (now-current_draw_time < native_scheduler_refresh_56cd60) {
+    if (now-current_draw_time < constants::scheduler_refresh_interval) {
         if (process_graphics.windowed()==0) {
             std::uint32_t captured_scanline=0;
-            while (current_seconds()-current_draw_time < native_scheduler_poll_56cd58)
+            while (current_seconds()-current_draw_time < constants::scheduler_poll_interval)
                 Sleep(1);
             raster.InVBlank=FALSE;
             while (1) {

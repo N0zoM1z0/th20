@@ -1,5 +1,6 @@
 // Original 500B second virtual entry of the six-slot BombBaseInf vtable at
 // 0x0056FB0C. Complete native source reconstruction.
+#include "FloatConstants.hpp"
 #include "Bomb.hpp"
 #include "Player.hpp"
 #include "EnemyController.hpp"
@@ -13,11 +14,10 @@
 #include "NativeScreenEffect.hpp"
 #include <cstdint>
 namespace th20 {
-extern const float native_negative_pi, native_two;
 std::int32_t BombMarisaAInf::start(std::int32_t) {
     FVector current_position;
     spawn_position=player(0)->position_ref();
-    spawn_heading=native_negative_pi/native_two;
+    spawn_heading=constants::negative_pi/constants::two;
     process_sound.request_effect(0x31,0);
 
     {
@@ -28,14 +28,14 @@ std::int32_t BombMarisaAInf::start(std::int32_t) {
     }
 
     SprtGroupInf* second_file=player(0)->animation_file_ref();
-    handle_74=second_file->spawn("pl01",0x41,spawn_position,0.0f,-1,nullptr);
-    (&handle_74)->bind_owner(this);
-    handle_74.set_entry_callback_forward(bomb_pulse_animation_callback);
+    bomb_animation=second_file->spawn("pl01",0x41,spawn_position,0.0f,-1,nullptr);
+    (&bomb_animation)->bind_owner(this);
+    bomb_animation.set_entry_callback_forward(bomb_pulse_animation_callback);
 
     current_position=spawn_position;
     card(0)->refresh();
-    player(0)->set_invulnerability_479060(120);
-    enemy_controller(0)->advance_477f40(1);
+    player(0)->set_bomb_invulnerability(120);
+    enemy_controller(0)->add_bomb_count(1);
     (void)screen_effect_default(8,3,60,240,30);
     player(0)->mark_bomb_used();
     return 0;

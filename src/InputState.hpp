@@ -14,10 +14,10 @@ struct InputButtonState {
     InputButtonState();
     std::uint32_t current, previous, repeat8, repeat12, pressed, released;
     std::array<std::uint32_t, 32> repeat8_count, repeat12_count;
-    std::array<std::uint32_t, 32> retained_118, held_frames, retained_218;
-    std::uint32_t field_298, replay_current, replay_previous, replay_repeat;
+    std::array<std::uint32_t, 32> replay_repeat8_count, held_frames, replay_held_frames;
+    std::uint32_t unread_replay_word, replay_current, replay_previous, replay_repeat;
     std::uint32_t replay_pressed, replay_released;
-    std::uint32_t held8, retained_2b4, last_input_kind, suppress_previous;
+    std::uint32_t held8, replay_held8, last_input_kind, suppress_previous;
     void update();
     void reset_replay();
     void update_replay();
@@ -44,7 +44,7 @@ struct InputDevice {
     InputButtonState buttons;
     // Actual contiguous 256-byte native keyboard/pad byte buffer.
     std::uint8_t raw[256];
-    std::uint32_t retained_3d0;
+    std::uint32_t unread_word_after_raw;
     void reset_header();
     void initialize_keyboard(std::int32_t index);
     void initialize_xinput(std::int32_t physical, std::int32_t logical);

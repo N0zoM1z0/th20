@@ -16,40 +16,40 @@ void __fastcall set_animation_flag_byte_01_one(SprtInf*);
 std::int32_t LaserInfiniteInf::initialize_laser(const void* input) {
     parameters = *static_cast<const LaserType1Parameters*>(input);
     state = 3;
-    field_24 = 1;
-    field_6e4 = static_cast<std::int32_t>(parameters.type);
-    field_6e8 = parameters.color;
+    kind = 1;
+    bullet_type = static_cast<std::int32_t>(parameters.type);
+    color_index = parameters.color;
     select_context(parameters.view_index);
 
-    field_6d0 = 0xffd08080u;
-    switch (bullet_style(field_6e4)->cancel_type) {
+    graze_color = 0xffd08080u;
+    switch (bullet_style(bullet_type)->cancel_type) {
     case BulletCancelBehavior::color_entry_script: {
-        BulletColorStyle* colors = bullet_style(field_6e4)->colors;
-        const std::uint32_t color_offset = field_6e8 * sizeof(BulletColorStyle);
-        field_6d0 = reinterpret_cast<const BulletColorStyle*>(
+        BulletColorStyle* colors = bullet_style(bullet_type)->colors;
+        const std::uint32_t color_offset = color_index * sizeof(BulletColorStyle);
+        graze_color = reinterpret_cast<const BulletColorStyle*>(
             reinterpret_cast<const unsigned char*>(colors) + color_offset)->words[BulletColorStyle::graze_color_index];
         break;
     }
     }
 
     animation_0.reset();
-    animation_0.set_field_5e0(&laser_infinite_animation_script_callback);
+    animation_0.set_sprite_remap_callback(&laser_infinite_animation_script_callback);
     animation_0.user_data = this;
-    context->laser_controller()->file->load_script(&animation_0, type_to_script(field_6e4));
+    context->laser_controller()->file->load_script(&animation_0, type_to_script(bullet_type));
     animation_0.interrupt(2);
     animation_0.update();
     set_animation_flag_byte_01_one(&animation_0);
-    animation_0.base.flags.bytes_00.animation_mode = 1;
+    animation_0.base.flags.modes.animation_mode = 1;
     animation_0.base.flags.horizontal_anchor = 0;
     animation_0.base.flags.vertical_anchor = 2;
-    animation_0.base.flags.bits_0b.viewport_placement_mode = 1;
+    animation_0.base.flags.placement_bits.viewport_placement_mode = 1;
 
     context->laser_controller()->file->bind_animation(&animation_1, parameters.color + 0x3a);
     animation_1.interrupt(2);
     animation_1.update();
     set_animation_flag_byte_01_one(&animation_1);
-    animation_1.base.flags.bytes_00.animation_mode = 1;
-    animation_1.base.flags.bits_0b.viewport_placement_mode = 1;
+    animation_1.base.flags.modes.animation_mode = 1;
+    animation_1.base.flags.placement_bits.viewport_placement_mode = 1;
 
     if (parameters.sound >= 0) process_sound.request_effect_at(parameters.sound, 0.0f);
 
@@ -60,18 +60,18 @@ std::int32_t LaserInfiniteInf::initialize_laser(const void* input) {
         position.x += offset.x;
         position.y += offset.y;
     }
-    field_74 = parameters.length;
-    speed = 2.0f;
-    field_7c = parameters.growth_speed;
+    length = parameters.length;
+    width = 2.0f;
+    speed = parameters.growth_speed;
     angle = parameters.angle;
     command_index = parameters.command_index;
     handle = parameters.handle;
-    timer_38 = 0;
-    field_76c = 0;
-    runtime_state_6d8 = process_allocator->allocate_object<LaserHitDataInf>(
+    graze_timer = 0;
+    unread_reset_word = 0;
+    hit_data = process_allocator->allocate_object<LaserHitDataInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:1730 LaserHitDataInf");
-    field_6dc = 1;
-    if (field_6e4 == 0x26) flags |= 0x80;
+    hit_capacity = 1;
+    if (bullet_type == 0x26) flags |= 0x80;
     return 0;
 }
 

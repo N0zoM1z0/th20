@@ -12,8 +12,8 @@ void __fastcall cancel_animation_handle(const SprtID& handle);
 
 using namespace th20;
 
-void EnemyInf::set_flag08_bit5(std::uint32_t value) {
-    state.flags.fields_08.bit_5 = value;
+void EnemyInf::set_special_drop_forfeited(std::uint32_t value) {
+    state.flags.extra_state_bits.special_drop_forfeited = value;
 }
 
 void EnemyCtrlInf::notify_player_death() {
@@ -22,48 +22,48 @@ void EnemyCtrlInf::notify_player_death() {
     auto* end = list.end();
     for (; iterator.differs(end); iterator.advance()) {
         auto* link = iterator.get();
-        link->node_value()->set_flag08_bit5(1);
+        link->node_value()->set_special_drop_forfeited(1);
     }
 }
 
-void EnemyCtrlInf::add_field_48(std::int32_t amount) {
-    data.field_38 += amount;
+void EnemyCtrlInf::add_miss_count(std::int32_t amount) {
+    data.miss_count += amount;
 }
 
-void EnemyCtrlInf::set_field_50(std::uint32_t value) {
-    data.field_40 = value;
+void EnemyCtrlInf::set_capture_eligible(std::uint32_t value) {
+    data.capture_eligible = value;
 }
 
 namespace th20 {
-void PlayerRecord::add_field_c8_clamped(std::int32_t amount) {
-    field_c8 = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_c8)
+void PlayerRecord::add_miss(std::int32_t amount) {
+    miss_count = static_cast<std::int32_t>(static_cast<std::uint32_t>(miss_count)
         + static_cast<std::uint32_t>(amount));
-    field_c8 = std::clamp(field_c8, 0, 999);
+    miss_count = std::clamp(miss_count, 0, 999);
 }
-void PlayerRecord::add_field_74_clamped(std::int32_t amount) {
-    field_74 = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_74)
+void PlayerRecord::add_red_stone_level(std::int32_t amount) {
+    red_stone_level = static_cast<std::int32_t>(static_cast<std::uint32_t>(red_stone_level)
         + static_cast<std::uint32_t>(amount));
-    field_74 = std::clamp(field_74, 0, 4);
+    red_stone_level = std::clamp(red_stone_level, 0, 4);
 }
-void PlayerRecord::add_field_78_clamped(std::int32_t amount) {
-    field_78 = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_78)
+void PlayerRecord::add_blue_stone_level(std::int32_t amount) {
+    blue_stone_level = static_cast<std::int32_t>(static_cast<std::uint32_t>(blue_stone_level)
         + static_cast<std::uint32_t>(amount));
-    field_78 = std::clamp(field_78, 0, 4);
+    blue_stone_level = std::clamp(blue_stone_level, 0, 4);
 }
-void PlayerRecord::add_field_7c_clamped(std::int32_t amount) {
-    field_7c = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_7c)
+void PlayerRecord::add_yellow_stone_level(std::int32_t amount) {
+    yellow_stone_level = static_cast<std::int32_t>(static_cast<std::uint32_t>(yellow_stone_level)
         + static_cast<std::uint32_t>(amount));
-    field_7c = std::clamp(field_7c, 0, 4);
+    yellow_stone_level = std::clamp(yellow_stone_level, 0, 4);
 }
-void PlayerRecord::add_field_80_clamped(std::int32_t amount) {
-    field_80 = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_80)
+void PlayerRecord::add_green_stone_level(std::int32_t amount) {
+    green_stone_level = static_cast<std::int32_t>(static_cast<std::uint32_t>(green_stone_level)
         + static_cast<std::uint32_t>(amount));
-    field_80 = std::clamp(field_80, 0, 4);
+    green_stone_level = std::clamp(green_stone_level, 0, 4);
 }
-void PlayerTable::add_field_208_clamped(std::int32_t amount) {
-    field_208 = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_208)
+void PlayerTable::add_miss_count(std::int32_t amount) {
+    miss_count = static_cast<std::int32_t>(static_cast<std::uint32_t>(miss_count)
         + static_cast<std::uint32_t>(amount));
-    field_208 = std::clamp(field_208, 0, 99999);
+    miss_count = std::clamp(miss_count, 0, 99999);
 }
 } // namespace th20
 
@@ -83,19 +83,19 @@ std::uint32_t EffectInf::spawn_script(std::int32_t file_index, std::int32_t scri
 
 void PlayerInf::enter_death_state() {
     {
-        if (!session.field_70_is_two() && current_front->has_dialogue()) {}
+        if (!session.is_spell_practice() && current_front->has_dialogue()) {}
         enemy_controller(0)->notify_player_death();
         context->effect_info()->spawn_script(0, 21, position_ref(), 0.0f);
-        context->player_record()->advance_progress_b8(-1);
-        context->player_record()->add_field_c8_clamped(1);
-        player_record(0)->add_field_74_clamped(-3);
-        player_record(0)->add_field_78_clamped(-3);
-        player_record(0)->add_field_7c_clamped(-3);
-        player_record(0)->add_field_80_clamped(-3);
-        player_record(0)->add_field_5c(-100);
+        context->player_record()->add_lives(-1);
+        context->player_record()->add_miss(1);
+        player_record(0)->add_red_stone_level(-3);
+        player_record(0)->add_blue_stone_level(-3);
+        player_record(0)->add_yellow_stone_level(-3);
+        player_record(0)->add_green_stone_level(-3);
+        player_record(0)->add_stone_gauge(-100);
         set_state_value(2);
-        timer_644 = 0;
-        timer_2050 = 180;
+        state_timer = 0;
+        invulnerability_timer = 180;
         animation_file->bind_animation(&animation, 0, nullptr);
     }
     {
@@ -103,22 +103,22 @@ void PlayerInf::enter_death_state() {
         for (auto* current = values.begin(), *end = values.end(); current != end; ++current) {
             auto* option = current;
             option->state = 0;
-            cancel_animation_handle(option->handle_dc);
-            cancel_animation_handle(option->handle_e0);
+            cancel_animation_handle(option->body_animation);
+            cancel_animation_handle(option->full_power_animation);
         }
     }
-    field_680 = 0;
+    option_count = 0;
     {
         auto& values = secondary_options;
         for (auto* current = values.begin(), *end = values.end(); current != end; ++current) {
             auto* option = current;
             option->state = 0;
-            cancel_animation_handle(option->handle_dc);
-            cancel_animation_handle(option->handle_e0);
+            cancel_animation_handle(option->body_animation);
+            cancel_animation_handle(option->full_power_animation);
         }
     }
     context->card()->refresh();
-    context->enemy_controller()->add_field_48(1);
-    context->enemy_controller()->set_field_50(0);
-    player_table().add_field_208_clamped(1);
+    context->enemy_controller()->add_miss_count(1);
+    context->enemy_controller()->set_capture_eligible(0);
+    player_table().add_miss_count(1);
 }

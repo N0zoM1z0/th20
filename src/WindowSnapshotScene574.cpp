@@ -17,8 +17,8 @@
 namespace th20 {
 bool game_file_exists(const char* filename);
 extern InputButtonState* process_input_views[4];
-extern const char native_snapshot_subdir_56caac[9];
-extern const char native_snapshot_pattern_56cabc[14];
+extern const char snapshot_directory_name[9];
+extern const char snapshot_filename_format[14];
 int __cdecl native_snapshot_format_41f220(char* out, std::size_t capacity,
                                            const char* pattern, std::int32_t number);
 
@@ -33,15 +33,15 @@ void WindowState::prepare_present() {
         snapshot_trigger=0;
     if (snapshot_trigger && ((window_state.flags.word >>6)&1u)==0) {
         std::filesystem::path target(window_state.user_data_directory);
-        target/=native_snapshot_subdir_56caac;
+        target/=snapshot_directory_name;
         std::filesystem::create_directories(target);
         char filename[256];
         std::int32_t index=0;
         for (;index<10000;++index) {
             native_snapshot_format_41f220(filename,sizeof filename,
-                    native_snapshot_pattern_56cabc,index);
+                    snapshot_filename_format,index);
             target=window_state.user_data_directory;
-            target/=native_snapshot_subdir_56caac;
+            target/=snapshot_directory_name;
             target/=filename;
             const std::string expanded=target.string();
             const char* expanded_name=expanded.c_str();

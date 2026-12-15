@@ -8,12 +8,12 @@
 namespace th20 {
 
 std::int32_t PlayerRecord::clamped_phase_bonus() {
-    field_a8 = std::clamp(field_a8, 0, 100);
-    return field_a8;
+    weapon_phase_bonus = std::clamp(weapon_phase_bonus, 0, 100);
+    return weapon_phase_bonus;
 }
 
 std::int32_t weapon_phase_duration() {
-    std::int32_t duration = player_record(0)->clamped_field_54() * 1200 / 100;
+    std::int32_t duration = player_record(0)->clamped_weapon_phase_length() * 1200 / 100;
     return player_record(0)->clamped_phase_bonus() * duration / 100 + duration;
 }
 
@@ -26,8 +26,8 @@ std::uint8_t weapon_shooting_suppressed() {
 using namespace th20;
 
 void StoneBaseInf::reset() {
-    timer_14 = 0;
-    timer_24 = 0;
+    phase_timer = 0;
+    shot_idle_timer = 0;
     active = 0;
     passive = 0;
 }

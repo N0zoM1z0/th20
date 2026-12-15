@@ -48,11 +48,11 @@ void __cdecl screen_draw_rect(const float* rectangle,std::uint32_t color) {
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,2,vertex_storage,sizeof(ColoredVertex));
 
-    current_animation_pool->restart_state_41db80();
+    current_animation_pool->invalidate_vertex_stream_cache();
     current_animation_pool->reset_sprite_cache();
-    current_animation_pool->restart_state_41dba0();
-    current_animation_pool->restart_state_41db60();
-    current_animation_pool->restart_state_41db40();
+    current_animation_pool->invalidate_texture_cache();
+    current_animation_pool->invalidate_state_cache();
+    current_animation_pool->invalidate_blend_mode_cache();
     current_animation_pool->reset_color_cache();
 
     process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(4),4);

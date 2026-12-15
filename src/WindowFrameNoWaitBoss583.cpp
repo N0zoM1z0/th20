@@ -3,6 +3,7 @@
 // update/draw, D3D9 scene, 164B Presenter and frame-end lexical scope
 // naturally restore all 16 E8 /20 HIGHLOW native relocations and 439
 // remaining ordinary original bytes, with no fake locals or padding.
+#include "FloatConstants.hpp"
 #include "WindowState.hpp"
 #include "Graphics.hpp"
 #include "FunctionChainController.hpp"
@@ -11,21 +12,17 @@
 #include <windows.h>
 #include <cstdint>
 namespace th20 {
-extern const double native_frame_thousand_56cd88;
-extern const double native_frame_sleep_threshold_56cd70;
-extern const double native_sched_one_56c468;
-extern const double native_sched_sixty_56c470;
 std::int32_t __fastcall graphics_disable_fog(Graphics* graphics);
 std::int32_t WindowState::run_frame_fixed_step() {
     current_time=current_seconds();
     if (current_time < previous_time)
         next_update_time=current_time;
     previous_time=current_time;
-    if ((next_update_time-current_time)*native_frame_thousand_56cd88>=native_frame_sleep_threshold_56cd70)
+    if ((next_update_time-current_time)*constants::one_thousand_double>=constants::frame_sleep_threshold)
         Sleep(1);
     if (current_time>next_update_time) {
         while (current_time > next_update_time) {
-            next_update_time=native_sched_one_56c468/native_sched_sixty_56c470+next_update_time;
+            next_update_time=constants::one_double/constants::sixty_double+next_update_time;
         }
         current_animation_pool->flush_draws();
         process_graphics.set_clip(2);

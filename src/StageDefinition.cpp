@@ -90,17 +90,17 @@ StageDefinition* current_stage_definition;
 
 void PlayerTable::set_stage(std::int32_t value) {
     current_stage_definition = &stage_definitions[value];
-    field_1f4 = value;
+    stage = value;
 }
 
 void PlayerTable::advance_stage() {
-    if (field_1f4 < 7) ++field_1f4;
-    current_stage_definition = &stage_definitions[field_1f4];
+    if (stage < 7) ++stage;
+    current_stage_definition = &stage_definitions[stage];
 }
 
 void PlayerTable::restore_stage() {
-    field_1f4 = field_1f8;
-    current_stage_definition = &stage_definitions[field_1f4];
+    stage = start_stage;
+    current_stage_definition = &stage_definitions[stage];
 }
 
 void Session::set_stage(std::int32_t value) { table.set_stage(value); }

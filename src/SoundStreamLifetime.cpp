@@ -107,7 +107,7 @@ CStreamingSound::CStreamingSound(IDirectSoundBuffer* buffer, DWORD size, CWaveFi
     last_play_position = 0;
     play_progress = 0;
     next_write_offset = 0;
-    field_98 = 0;
+    end_reached = 0;
     notify_size = notify;
 }
 

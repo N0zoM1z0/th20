@@ -5,7 +5,7 @@
 using namespace th20;
 
 StoneEnemyInf::StoneEnemyInf()
-    : link(), enemy_14(), handle_18(), timer_1c() {
+    : link(), enemy_handle(), marker_animation(), effect_timer() {
     // The original constructor first default-constructs the five-pointer link,
     // then publishes this record as its node. Keep the separate initialize call.
     link.initialize(this);

@@ -36,9 +36,9 @@ void SoundInf::queue_volume_update() {
 }
 
 void OptionTaskInf::apply_volume() {
-    process_sound.music_level = static_cast<std::int8_t>(process_graphics.configuration.value_7e);
+    process_sound.music_level = static_cast<std::int8_t>(process_graphics.configuration.music_volume);
     process_sound.queue_volume_update();
-    process_sound.effect_level = static_cast<std::int8_t>(process_graphics.configuration.value_7f);
+    process_sound.effect_level = static_cast<std::int8_t>(process_graphics.configuration.effect_volume);
     float scale = static_cast<float>(process_sound.music_level) / 100.0f;
     if (process_sound.effect_level != 0) {
         scale = 1.0f - scale;

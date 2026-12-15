@@ -10,7 +10,7 @@
 namespace th20 {
 
 extern InputButtonState* process_input_views[4];
-extern std::int32_t native_starting_mode_5afcfc;
+extern std::int32_t achievement_stage_mode;
 
 // This is the same guarded input dispatch used by the other menu tasks.
 #define PAUSE_PRESSED(mask) \
@@ -24,14 +24,14 @@ std::int32_t PauseInf::update() {
     switch (mode) {
     case 0:
         if (!session.flag5_value() && !(current_game_controller->game_flags.bits >> 16 & 1u) &&
-            native_starting_mode_5afcfc < 0 &&
+            achievement_stage_mode < 0 &&
             (PAUSE_PRESSED(0x100) || process_graphics.flags.device_recreated) &&
             current_game_controller->update_node_enabled() && current_game_controller->elapsed_frames() >= 30) {
             open_pause_menu();
         }
-        if (native_starting_mode_5afcfc >= 0 && PAUSE_PRESSED(0x100)) {
+        if (achievement_stage_mode >= 0 && PAUSE_PRESSED(0x100)) {
             process_graphics.request_scene(4);
-            native_starting_mode_5afcfc = -1;
+            achievement_stage_mode = -1;
             return 1;
         }
         break;

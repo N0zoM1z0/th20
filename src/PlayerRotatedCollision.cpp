@@ -36,7 +36,7 @@ std::int32_t PlayerInf::collision_rectangle_circle(const FVector& source,
     if (state_value()==2) return 0;
     if (state_value()==4) return 0;
     if (state_value()==3) return 0;
-    if (timer_2050.greater_than(0)) return 0;
+    if (invulnerability_timer.greater_than(0)) return 0;
     apply_player_hit();
     return 1;
 }

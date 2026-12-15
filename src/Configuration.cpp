@@ -31,7 +31,7 @@ InputBindings::InputBindings() {
 }
 
 ConfigurationFlags::ConfigurationFlags()
-    : bit0(0), reference_rasterizer(0), disable_fog(0), disable_direct_input(0),
-      preload_music(0), disable_vsync(0), disable_text_detection(0), bit7(1), bit8(0) {}
+    : force_16bit_textures(0), reference_rasterizer(0), disable_fog(0), disable_direct_input(0),
+      preload_music(0), disable_vsync(0), disable_text_detection(0), show_startup_dialog(1), hold_shot_to_focus(0) {}
 
 } // namespace th20

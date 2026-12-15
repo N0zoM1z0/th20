@@ -18,7 +18,7 @@ std::int32_t PlayerShotController::update() {
                 0 : process_input_views[input_view]->replay_current_bits(1))!=0 &&
                 ((flags_1255c.bits>>2)&1)==0) {
                 if (timer_12410.less_than(0)) timer_12410=0;
-                reset_timer_12400(0);
+                set_shot_frame(0);
                 goto advance_primary;
             }
         } else {

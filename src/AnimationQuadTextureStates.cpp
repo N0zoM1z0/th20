@@ -12,33 +12,23 @@
 #include <cstdint>
 
 namespace th20 {
-// Original native 8-bit source lanes: the real 2-bit C++ bitfield protocols
-// are kept local rather than editing shared SprtInf.hpp and triggering
-// unrelated protected compiler inputs. These overlays describe *reads*
-// of actual packed AnimationFlags bytes, not new persistent owner storage.
-struct NativeRenderByteA2 { std::uint8_t mode:2; std::uint8_t upper:6; };
-struct NativeRenderByteA1 { std::uint8_t low5:5; std::uint8_t mode:2; std::uint8_t top:1; };
-static_assert(sizeof(NativeRenderByteA1)==1 && sizeof(NativeRenderByteA2)==1);
-#define NATIVE_DRAW_CACHE(byte_offset) (*reinterpret_cast<std::uint8_t*>( \
-    reinterpret_cast<std::uint8_t*>(this) + (byte_offset)))
-#define ANIM_RAW_BYTE(byte_offset) (reinterpret_cast<const std::uint8_t*>(animation)[byte_offset])
 #define D3D_SET_RENDER(state, value) (process_graphics.get_device()->SetRenderState( \
     static_cast<D3DRENDERSTATETYPE>(state), value))
 #define D3D_SET_SAMPLER(state, value) (process_graphics.get_device()->SetSamplerState( \
     0, static_cast<D3DSAMPLERSTATETYPE>(state), value))
 
 void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
-    // Real original owner offsets +6000E0C/+6000E12/13/14 are byte-sized
-    // state caches; source macros re-evaluate actual pointer expressions.
-    if (NATIVE_DRAW_CACHE(0x6000E0C) != animation->base.flags.bytes_00.flag_byte_01) {
+    // Each cached render state is set again only when the animation's own
+    // setting differs; a change first flushes the queued quads.
+    if (blend_mode_cache != animation->base.flags.modes.blend_mode) {
         flush_draws();
-        NATIVE_DRAW_CACHE(0x6000E0C) = animation->base.flags.bytes_00.flag_byte_01;
+        blend_mode_cache = animation->base.flags.modes.blend_mode;
         D3D_SET_RENDER(0x0F, 1);
         D3D_SET_RENDER(0xCE, 1);
         D3D_SET_RENDER(0xCF, 2);
         D3D_SET_RENDER(0xD0, 1);
         D3D_SET_RENDER(0xD1, 1);
-        switch (NATIVE_DRAW_CACHE(0x6000E0C)) {
+        switch (blend_mode_cache) {
         case 0:
         default:
             D3D_SET_RENDER(0x13, 5);
@@ -97,10 +87,10 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
         }
     }
     // Real sampler MAG/MIN (5/6) state cache uses SprtInf+0x4A0 bits2-3.
-    if (NATIVE_DRAW_CACHE(0x6000E12) != animation->base.flags.bits_08.other_2_3) {
+    if (filter_mode_cache != animation->base.flags.render_bits.filter_mode) {
         flush_draws();
-        NATIVE_DRAW_CACHE(0x6000E12) = animation->base.flags.bits_08.other_2_3;
-        if (NATIVE_DRAW_CACHE(0x6000E12) == 0) {
+        filter_mode_cache = animation->base.flags.render_bits.filter_mode;
+        if (filter_mode_cache == 0) {
             D3D_SET_SAMPLER(5, 2);
             D3D_SET_SAMPLER(6, 2);
         } else {
@@ -109,10 +99,10 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
         }
     }
     // Original +0x4A2 bit 0..1 sampler state 1.
-    if (NATIVE_DRAW_CACHE(0x6000E13) != (reinterpret_cast<const NativeRenderByteA2&>(animation->base.flags.field_0a).mode)) {
+    if (address_u_cache != animation->base.flags.orientation_bits.address_mode_u) {
         flush_draws();
-        NATIVE_DRAW_CACHE(0x6000E13) = (reinterpret_cast<const NativeRenderByteA2&>(animation->base.flags.field_0a).mode);
-        switch (NATIVE_DRAW_CACHE(0x6000E13)) {
+        address_u_cache = animation->base.flags.orientation_bits.address_mode_u;
+        switch (address_u_cache) {
         case 0:
             D3D_SET_SAMPLER(1, 1);
             break;
@@ -126,10 +116,10 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
         }
     }
     // Original +0x4A1 bits 5..6 sampler state 2.
-    if (NATIVE_DRAW_CACHE(0x6000E14) != (reinterpret_cast<const NativeRenderByteA1*>(reinterpret_cast<const std::uint8_t*>(&animation->base.flags.byte_08) + 1)->mode)) {
+    if (address_v_cache != animation->base.flags.script_bits.address_mode_v) {
         flush_draws();
-        NATIVE_DRAW_CACHE(0x6000E14) = (reinterpret_cast<const NativeRenderByteA1*>(reinterpret_cast<const std::uint8_t*>(&animation->base.flags.byte_08) + 1)->mode);
-        switch (NATIVE_DRAW_CACHE(0x6000E14)) {
+        address_v_cache = animation->base.flags.script_bits.address_mode_v;
+        switch (address_v_cache) {
         case 0:
             D3D_SET_SAMPLER(2, 1);
             break;
@@ -142,10 +132,8 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
         default: break;
         }
     }
-    ++*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this) + 0xC0);
+    ++texture_state_bind_count;
 }
-#undef NATIVE_DRAW_CACHE
-#undef ANIM_RAW_BYTE
 #undef D3D_SET_RENDER
 #undef D3D_SET_SAMPLER
 } // namespace th20

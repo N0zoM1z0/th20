@@ -10,7 +10,7 @@ extern InputButtonState process_button_states[4];
 // InputBindings 48-byte assignment incorrectly compiles to rep movsd.
 std::int32_t InputInf::start() {
     ecl_diagnostic_hint("start InputInf\n");
-    state_10 = 0;
+    poll_count = 0;
     for (std::int32_t i = 0; i < 2; ++i) {
         bindings[i].pad = process_graphics.configuration.bindings[i].pad;
         bindings[i].alternate_pad = process_graphics.configuration.bindings[i].alternate_pad;

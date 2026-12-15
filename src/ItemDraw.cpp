@@ -5,7 +5,7 @@
 namespace th20 {
 std::uint32_t __fastcall animation_draw_enabled(SprtInf* animation);
 
-float SprtInf::base_position_y() const { return base.vector_2c.y; }
+float SprtInf::base_position_y() const { return base.position.y; }
 
 std::int32_t ItemInf::draw(std::int32_t pass) {
     current_animation_pool->select_draw_layer(pass == 1 ? 12 : 6, view_index);
@@ -17,8 +17,8 @@ std::int32_t ItemInf::draw(std::int32_t pass) {
             if (!animation_draw_enabled(&link->node_access()->animation)) continue;
             if (link->node_access()->delay > 0) continue;
             if (!pass) continue;
-            link->node_access()->animation.vector_5bc = link->node_access()->position;
-            link->node_access()->secondary_animation.vector_5bc = link->node_access()->position;
+            link->node_access()->animation.entity_position = link->node_access()->position;
+            link->node_access()->secondary_animation.entity_position = link->node_access()->position;
             if (-8.0f > link->node_access()->animation.base_position_y()) {
                 if (animation_draw_enabled(&link->node_access()->secondary_animation)) {
                     const float y = link->node_access()->secondary_animation.base_position_y() + 8.0f;

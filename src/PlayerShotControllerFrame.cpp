@@ -4,13 +4,13 @@
 #include "HudGauge.hpp"
 #include "SoundInf.hpp"
 namespace th20 {
-extern void* native_scene_task_5c6114;
+extern void* current_stage_clear;
 std::int32_t PlayerShotController::update_frame() {
     {
         flags_1255c.bits &= ~2u;
         if (!current_front->has_dialogue() &&
             !current_game_controller->primary_enemies_empty() &&
-            !native_scene_task_5c6114 &&
+            !current_stage_clear &&
             !current_game_controller->flag_7_value() &&
             timer_12420.at_least(20) && context->player()->shot_enabled() &&
             !context->player()->movement_mode() &&

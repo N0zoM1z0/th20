@@ -53,7 +53,7 @@ struct SprtID {
     void set_rotation(float value);
     void set_position(const FVector& position);
     void set_scale(float x, float y);
-    void set_scale_58(float x, float y);
+    void set_secondary_scale(float x, float y);
     // Read base scale through the resident-animation fallback.
     float scale_x();
     float scale_y();
@@ -65,7 +65,7 @@ struct SprtID {
     void clear_flag_4b4_recursively();
     void set_flag_4b4_recursively();
     void rebind_animation(std::int32_t script);
-    SprtID find_child_handle_44c7b0(int identifier, int ordinal);
+    SprtID resolve_child_handle(int identifier, int ordinal);
     void bind_owner(void* owner);
 };
 

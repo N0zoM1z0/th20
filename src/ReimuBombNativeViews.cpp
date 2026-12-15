@@ -5,11 +5,11 @@
 namespace th20 {
 
 void ReimuMotionView::add_orbit_radius(float delta) {
-    reinterpret_cast<Motion*>(this)->value_20 += delta;
+    reinterpret_cast<Motion*>(this)->radius += delta;
 }
 
 std::int32_t ReimuDamageRegionView::accumulated_damage() const {
-    return reinterpret_cast<const HitInf*>(this)->value_98;
+    return reinterpret_cast<const HitInf*>(this)->accumulated_damage;
 }
 
 void ReimuDamageHandleView::set_position(const FVector& position) {

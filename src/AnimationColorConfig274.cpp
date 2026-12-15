@@ -7,19 +7,19 @@ void SprtInf::interpolate_secondary_alpha(
     const std::int32_t from=start;
     const std::int32_t to=end;
     IntegerInterpolation* const interpolation=
-        &this->base.interpolation_2f4;
+        &this->base.secondary_alpha_interpolation;
     interpolation->begin(frames,curve,from,to);
-    if (!this->base.flags.bits_09.color_mode)
-        this->base.flags.bits_09.color_mode=1;
+    if (!this->base.flags.script_bits.color_mode)
+        this->base.flags.script_bits.color_mode=1;
 }
 void SprtInf::interpolate_rgb(
         std::int32_t frames,std::int32_t curve,const Color3& start,const Color3& end) {
     const IntegerTriple from(start);
     const IntegerTriple to(end);
     IntegerTripleInterpolation* const interpolation=
-        &this->base.interpolation_2a0;
+        &this->base.secondary_color_interpolation;
     interpolation->begin(frames,curve,from,to);
-    if (!this->base.flags.bits_09.color_mode)
-        this->base.flags.bits_09.color_mode=1;
+    if (!this->base.flags.script_bits.color_mode)
+        this->base.flags.script_bits.color_mode=1;
 }
 }

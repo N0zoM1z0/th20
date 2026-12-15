@@ -24,11 +24,11 @@ NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_formatted_text(
     va_end(arguments);
     SprtDataInf* sprite = animation->sprite_data();
     NativeTextTransform4 transform {
-        animation->base.field_3a8, animation->base.field_3ac,
-        animation->base.field_3b0, animation->base.field_3b4
+        animation->base.source_left, animation->base.source_top,
+        animation->base.source_right, animation->base.source_bottom
     };
-    animation->base.flags.bits_02.bit_10 = 1;
-    std::uint32_t bit10 = (animation->base.flags.word_04 >> 10) & 1;
+    animation->base.flags.visibility_bits.visible = 1;
+    std::uint32_t bit10 = (animation->base.flags.state_flags >> 10) & 1;
     auto* texture = this->texture_for_sprite(sprite->texture_id);
     return submit_text(texture, sprite, horizontal << 1, layer, color,
         formatted, bit10, font, align << 1,

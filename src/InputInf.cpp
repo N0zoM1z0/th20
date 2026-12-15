@@ -8,16 +8,16 @@ namespace th20 {
 // The same native bytes admit another source-present interpolation setter;
 // this alias has no separately accepted canonical exact unit.
 void InputInf::set_last_input_kind(std::int32_t kind) {
-    state_18 = static_cast<std::uint32_t>(kind);
+    last_input_kind = static_cast<std::uint32_t>(kind);
 }
 
 std::int32_t InputInf::for_view(std::int32_t logical_index) {
-    return view_indices_2e30[logical_index];
+    return logical_views[logical_index];
 }
 // Original 49B native logical-view routing lookup. View 1 is a native
 // disabled-routing sentinel; other views use the genuine +0x2E24 table.
 std::int32_t InputInf::routing_for_view(std::int32_t view) const {
-    return view == 1 ? -1 : routing_2e24[view];
+    return view == 1 ? -1 : view_devices[view];
 }
 
 // Original 27B direct 0x30-stride bindings pointer used in the
@@ -41,17 +41,17 @@ IDirectInputDevice8W** InputInf::pad_device_slot(std::int32_t index) {
 // the value getter and setter are native linker-folded aliases that
 // already have independent canonical physical exact units elsewhere.
 IDirectInput8W* InputInf::direct_input_handle() const {
-    return direct_input_1c;
+    return direct_input;
 }
 
 IDirectInput8W** InputInf::direct_input_handle_slot() {
-    return &direct_input_1c;
+    return &direct_input;
 }
 
 void InputInf::set_direct_input_handle(IDirectInput8W* value) {
-    direct_input_1c = value;
+    direct_input = value;
 }
 
 
-IDirectInputDevice8W* InputInf::keyboard_device() { return direct_device_2e10; }
+IDirectInputDevice8W* InputInf::keyboard_device() { return keyboard_input_device; }
 } // namespace th20

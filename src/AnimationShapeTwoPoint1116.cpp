@@ -12,7 +12,7 @@ namespace th20 {
 void __cdecl animation_shape_xy(FVector&,float,float,float,float,float,float);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
-std::int32_t SprtCtrlInf::draw_shape_43cd40(
+std::int32_t SprtCtrlInf::draw_two_point_line(
        float x,float y,float width,float angle,
        std::uint32_t color_first,std::uint32_t color_second,
        std::int32_t horizontal_anchor,std::int32_t /*reserved*/) {
@@ -49,10 +49,10 @@ std::int32_t SprtCtrlInf::draw_shape_43cd40(
                        anchors_x[1],anchors_y[1],sine,cosine,x,y);
     vertices[1].position.z=0.0f;
     vertices[0].position.z=0.0f;
-    vertices[0].position.x+=this->field_d0;
-    vertices[0].position.y+=this->field_d4;
-    vertices[1].position.x+=this->field_d0;
-    vertices[1].position.y+=this->field_d4;
+    vertices[0].position.x+=this->viewport_offset_x;
+    vertices[0].position.y+=this->viewport_offset_y;
+    vertices[1].position.x+=this->viewport_offset_x;
+    vertices[1].position.y+=this->viewport_offset_y;
     vertices[4].reciprocal_w=1.0f;
     vertices[3].reciprocal_w=1.0f;
     vertices[2].reciprocal_w=1.0f;
@@ -61,13 +61,13 @@ std::int32_t SprtCtrlInf::draw_shape_43cd40(
     vertices[0].color=color_first;
     vertices[1].color=color_second;
     graphics_disable_depth_writes(&process_graphics);
-    this->field_6000e0e=1;
+    this->vertex_stream_cache=1;
     this->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_LINESTRIP,1,
            this->colored_current,sizeof(SpriteColoredVertex));
     this->colored_current+=2;
-    ++this->field_c4;
+    ++this->draw_call_count;
     return 0;
 }
 }

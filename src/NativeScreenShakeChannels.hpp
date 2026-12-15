@@ -2,5 +2,5 @@
 #include <cstdint>
 namespace th20 {
 // ScreenInf mode callbacks share these original process-level owners.
-extern std::int32_t native_screen_stopped_5ba518;
+extern std::int32_t screen_effect_cancel_frames;
 }

@@ -8,7 +8,7 @@ void CurveEquationInf::evaluate_at(
     float time, std::int32_t step) {
     CurveEquationInf* node = this;
     while (node != nullptr) {
-        if (node->field_08 <= time && time < node->field_0c) {
+        if (node->start_time <= time && time < node->end_time) {
             if (step == 0)
                 node->evaluate(output, speed, direction, time);
             else

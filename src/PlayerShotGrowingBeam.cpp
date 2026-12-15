@@ -7,7 +7,7 @@ std::int32_t ShotInf::update_growing_beam() {
     auto& movement=motion;
     movement.accelerate(0.1f);
     float length=16.0f;
-    auto& handle=handle_18;
+    auto& handle=animation;
     auto* animation=handle.find_child(9,0);
     if (animation) {
         animation->set_scale_x(motion.speed()+animation->scale_x_value());
@@ -23,9 +23,9 @@ std::int32_t ShotInf::update_growing_beam() {
         region->set_angle(static_cast<float>(motion.angle_ref()));
         dimensions={length,28.0f};
         region->set_dimensions(dimensions);
-        region->set_damage(field_ac);
+        region->set_damage(damage_amount);
     }
-    auto& clock=timer_1c;
+    auto& clock=age;
     if (clock.at_least(130)) return 1;
     return 0;
 }

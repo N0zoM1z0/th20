@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "LaserLineInf.hpp"
 #include "AnimationFile.hpp"
 #include "Bullet.hpp"
@@ -8,12 +9,10 @@
 #include <cstring>
 
 namespace th20 {
-extern const float native_screen_top_16_56cd90;
-extern const float native_screen_half_2_56c8d0;
 
 std::int32_t LaserLineInf::cancel_circle(const FVector& center, float radius,
                                          std::int32_t mode, std::int32_t argument) {
-    if (argument!=0 && field_6cc!=0) return 0;
+    if (argument!=0 && cancel_protection_frames!=0) return 0;
 
     std::int32_t hit_count=0;
     std::int32_t segment_count=0;
@@ -21,19 +20,19 @@ std::int32_t LaserLineInf::cancel_circle(const FVector& center, float radius,
     FVector step;
     // The native body also materializes a separate copy of the base position.
     const FVector base_position_snapshot=this->position;
-    float distance=native_screen_top_16_56cd90/native_screen_half_2_56c8d0;
+    float distance=constants::sixteen/constants::two;
     std::uint8_t segment_mask[512];
     std::memset(segment_mask,0,sizeof(segment_mask));
 
     step.z=0.0f;
-    polar(step,angle,native_screen_top_16_56cd90/native_screen_half_2_56c8d0);
+    polar(step,angle,constants::sixteen/constants::two);
     position=this->position+step;
     position.z=0.0f;
     step+=step;
 
     radius*=radius;
     std::int32_t hit_index=0;
-    while (native_screen_top_16_56cd90/native_screen_half_2_56c8d0+distance<=field_74) {
+    while (constants::sixteen/constants::two+distance<=length) {
         float squared_distance=geometry::squared_distance_xy(center,position);
         // Keep the native forward miss edge as ordinary C++ control flow.
         // Under the locked MSVC /Od profile this also preserves the original
@@ -45,15 +44,15 @@ std::int32_t LaserLineInf::cancel_circle(const FVector& center, float radius,
             ++context->bullet_controller()->cancel_counter;
 
             if (hit_index%4==0) {
-                if (field_6e4<=0x11 || field_6e4==0x22 || field_6e4==0x26) {
+                if (bullet_type<=0x11 || bullet_type==0x22 || bullet_type==0x26) {
                     context->bullet_controller()->animation_file()->spawn(
                         "bullet",static_cast<std::int32_t>(parameters.color*2u+0xd4u),
                         position,0.0f,-1,nullptr);
-                } else if (field_6e4<=0x1f || field_6e4==0x1b) {
+                } else if (bullet_type<=0x1f || bullet_type==0x1b) {
                     context->bullet_controller()->animation_file()->spawn(
                         "bullet",static_cast<std::int32_t>(parameters.color*2u+0x104u),
                         position,0.0f,-1,nullptr);
-                } else if (field_6e4<=0x21) {
+                } else if (bullet_type<=0x21) {
                     context->bullet_controller()->animation_file()->spawn(
                         "bullet",static_cast<std::int32_t>(parameters.color*2u+0x11cu),
                         position,0.0f,-1,nullptr);
@@ -64,7 +63,7 @@ std::int32_t LaserLineInf::cancel_circle(const FVector& center, float radius,
 
 line_iteration_tail:
         position+=step;
-        distance+=native_screen_top_16_56cd90;
+        distance+=constants::sixteen;
         ++segment_count;
     }
 

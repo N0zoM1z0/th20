@@ -42,7 +42,7 @@ void NativeCardTickCallback::operator()() const {
 void NativeCardTextPayload::operator()() const {
     // The native layer number is 0x00FFFFFF, NOT -1: both values are distinct
     // and MSVC emits different instructions for their original pushes.
-    current_animation_pool->draw_44b020(
+    current_animation_pool->draw_right_aligned_text(
         animation, 0x00FFFFFF, 0xFF000000u, 4, 0, 0,
         std::function<void()>(NativeCardTickCallback(card)), text.c_str());
 }

@@ -3,6 +3,7 @@
 // source-level zero-position branch are all intentionally retained.
 // Renderer/stem helper receiver names remain provisional physical ABIs;
 // strict exactness is established against the original PE call targets.
+#include "FloatConstants.hpp"
 #include "AnimationFile.hpp"
 #include "Animation.hpp"
 #include "SprtCtrlInf.hpp"
@@ -11,17 +12,16 @@
 #include <mutex>
 #include <cstdint>
 namespace th20 {
-extern const float native_screen_rect_inner_width_384_56cda4;
-extern const char native_spawn_bad_name_hint[];
+extern const char sprite_group_mismatch_hint[];
 SprtID SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
     const FVector* position,float rotation,std::int32_t layer,
     std::uint32_t flags,SprtInf** output) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));
-    ++field_68;
+    ++spawn_count;
     SprtInf* anim=current_animation_pool->allocate_animation();
     if (output) *output=anim;
     if (expected_stem && stem != expected_stem)
-        ecl_diagnostic_hint(native_spawn_bad_name_hint);
+        ecl_diagnostic_hint(sprite_group_mismatch_hint);
     auto* renderer=current_animation_pool->choose_renderer(0);
     int secondary=0;
     if ((flags&16u) || current_animation_pool->prefer_alternate()) {
@@ -29,43 +29,43 @@ SprtID SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
         renderer=current_animation_pool->choose_renderer(1);
     }
     apply_template(anim,script);
-    anim->field_4e8=reinterpret_cast<std::uintptr_t>(renderer);
-    anim->base.flags.word_04 |= 0x200u;
+    anim->renderer_group=reinterpret_cast<std::uintptr_t>(renderer);
+    anim->base.flags.state_flags |= 0x200u;
     if (layer>=0) {
-        anim->base.field_14=layer;
-        if (layer<=23) anim->base.flags.bits_0b.viewport_placement_mode=1;
+        anim->base.layer=layer;
+        if (layer<=23) anim->base.flags.placement_bits.viewport_placement_mode=1;
     }
     if (position != nullptr || (flags&8u)!=0) {
         if ((flags&1u)!=0) {
             if (position) {
-                anim->vector_5bc.x=(6.4e+02f-native_screen_rect_inner_width_384_56cda4)/2.0f
-                                    +native_screen_rect_inner_width_384_56cda4/2.0f+position->x;
-                anim->vector_5bc.y=position->y+16.0f;
-                anim->vector_5bc.z=position->z;
+                anim->entity_position.x=(6.4e+02f-constants::three_hundred_eighty_four)/2.0f
+                                    +constants::three_hundred_eighty_four/2.0f+position->x;
+                anim->entity_position.y=position->y+16.0f;
+                anim->entity_position.z=position->z;
             }
         } else {
-            if (position) anim->vector_5bc=*position;
+            if (position) anim->entity_position=*position;
         }
     } else {
-        anim->vector_5bc=FVector(0.0f,0.0f,0.0f);
-        if (position) anim->base.vector_2c=*position;
+        anim->entity_position=FVector(0.0f,0.0f,0.0f);
+        if (position) anim->base.position=*position;
     }
-    anim->base.vector_38.z=rotation;
-    if ((flags&4u)!=0) anim->base.flags.word_04 |= 0x40000u;
-    else anim->base.flags.word_04 &= ~0x40000u;
+    anim->base.rotation.z=rotation;
+    if ((flags&4u)!=0) anim->base.flags.state_flags |= 0x40000u;
+    else anim->base.flags.state_flags &= ~0x40000u;
     anim->update();
     FVector world;
     anim->position(world);
     SprtID result;
-    anim->field_574=flags;
+    anim->spawn_flags=flags;
     if ((flags&4u)!=0 && (flags&2u)!=0) {
         result=renderer->spawn_flag6(anim);
-        anim->base.flags.bits_08.mode = 0;
+        anim->base.flags.render_bits.mode = 0;
     } else if ((flags&4u)!=0) {
-        result=renderer->spawn_flag4_44b8e0(anim);
-        anim->base.flags.bits_08.mode = 0;
+        result=renderer->spawn_secondary_back(anim);
+        anim->base.flags.render_bits.mode = 0;
     } else if ((flags&2u)!=0) {
-        result=renderer->spawn_flag2_44b840(anim);
+        result=renderer->spawn_main_front(anim);
     } else {
         result=renderer->spawn_normal(anim);
     }

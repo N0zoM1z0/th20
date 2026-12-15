@@ -7,7 +7,7 @@ EnemyID::EnemyID() noexcept : value(0) {}
 void EnemyID::operator=(std::uint32_t input) { value = input; }
 
 namespace th20 {
-EnemyData::EnemyData() : field_30(0), field_34(0), field_38(0), field_3c(0), field_40(0), field_84{}, field_88(0), field_9c(0), field_a0(0) {}
+EnemyData::EnemyData() : unwritten_script_value_a(0), unwritten_script_value_b(0), miss_count(0), bomb_count(0), capture_eligible(0), hud_flags{}, spawn_limit(0), frame_secondary_damage(0), frame_damage(0) {}
 } // namespace th20
 
 using namespace th20;
@@ -16,10 +16,10 @@ void EnemyCtrlInf::set_selected(std::uint32_t index, EnemyInf* enemy) {
     data.handles.at(index) = enemy ? enemy->identifier_value().get() : 0u;
 }
 
-void EnemyCtrlInf::set_field_84_bit_0(std::uint32_t input) {
-    data.field_84.bits.bit_0 = input;
+void EnemyCtrlInf::set_hud_disabled(std::uint32_t input) {
+    data.hud_flags.bits.hud_disabled = input;
 }
 
-void EnemyCtrlInf::set_field_88(std::uint32_t value) {
-    data.field_88 = value;
+void EnemyCtrlInf::set_spawn_limit(std::uint32_t value) {
+    data.spawn_limit = value;
 }

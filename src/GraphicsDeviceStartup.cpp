@@ -159,7 +159,7 @@ std::int32_t WindowState::initialize_graphics_device() {
     process_graphics.adapter_mode = mode;
     if (process_graphics.windowed() && mode.RefreshRate != 60)
         window_state.flags.bits.unlimited = 0;
-    if (window_state.field_0088)
+    if (window_state.force_disable_vsync)
         process_graphics.disable_vsync = 1;
     if (!process_graphics.windowed()) {
         if (process_graphics.texture_format_mode() == 1) {
@@ -220,7 +220,7 @@ std::int32_t WindowState::initialize_graphics_device() {
             process_graphics.flags.argb_textures = 1;
         else {
             process_graphics.flags.argb_textures = 0;
-            process_graphics.configuration.flags.bit0 = 1;
+            process_graphics.configuration.flags.force_16bit_textures = 1;
             report_log_message(&diagnostic_log, "D3DFMT_A8R8G8B8 \x82\xf0\x83T\x83|\x81[\x83g\x82\xb5\x82\xc4\x82\xa2\x82\xdc\x82\xb9\x82\xf1\x81\x41\x8c\xb8\x90\x46\x83\x82\x81[\x83h\x82\xc5\x93\xae\x8d\xec\x82\xb5\x82\xdc\x82\xb7\x0d\x0a");
         }
     }

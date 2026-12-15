@@ -16,15 +16,15 @@
 namespace th20 {
 // Context owns these objects through TaskInf's virtual destruction protocol.
 void Context::release_player() {
-    if (object_04) {
-        process_allocator->release_object<TaskInf>(static_cast<Player*>(object_04));
-        object_04 = nullptr;
+    if (player_task) {
+        process_allocator->release_object<TaskInf>(static_cast<Player*>(player_task));
+        player_task = nullptr;
     }
 }
 void Context::release_reward_popup_queue() {
-    if (object_1c) {
-        process_allocator->release_object<TaskInf>(static_cast<SmallScoreInf*>(object_1c));
-        object_1c = nullptr;
+    if (reward_popups) {
+        process_allocator->release_object<TaskInf>(static_cast<SmallScoreInf*>(reward_popups));
+        reward_popups = nullptr;
     }
 }
 void Context::release_bullet_controller() {
@@ -40,9 +40,9 @@ void Context::release_card() {
     }
 }
 void Context::release_effects() {
-    if (object_20) {
-        process_allocator->release_object<TaskInf>(object_20);
-        object_20 = nullptr;
+    if (effects) {
+        process_allocator->release_object<TaskInf>(effects);
+        effects = nullptr;
     }
 }
 void Context::release_enemy_controller() {
@@ -58,15 +58,15 @@ void Context::release_hit_controller() {
     }
 }
 void Context::release_item_controller() {
-    if (object_0c) {
-        process_allocator->release_object<TaskInf>(object_0c);
-        object_0c = nullptr;
+    if (items) {
+        process_allocator->release_object<TaskInf>(items);
+        items = nullptr;
     }
 }
 void Context::release_laser_controller() {
-    if (object_14) {
-        process_allocator->release_object<TaskInf>(object_14);
-        object_14 = nullptr;
+    if (lasers) {
+        process_allocator->release_object<TaskInf>(lasers);
+        lasers = nullptr;
     }
 }
 void Context::release_weapon_stone_info() {

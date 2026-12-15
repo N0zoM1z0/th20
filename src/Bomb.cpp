@@ -3,9 +3,9 @@
 #include "FunctionChainController.hpp"
 
 namespace th20 {
-BombBaseInf::BombBaseInf():field_04(0),field_78(0),field_7c(0),view_index(0),context(nullptr) {}
+BombBaseInf::BombBaseInf():unread_word_after_vtable(0),unread_word_after_animations(0),unread_word_before_interpolation(0),view_index(0),context(nullptr) {}
 BombBaseInf::~BombBaseInf() {
-    handle_70.retire();handle_74.retire();
+    unused_animation.retire();bomb_animation.retire();
     bomb_controller(0)->active_bomb=nullptr;
     bomb_controller(0)->active_state=0;
 }
@@ -17,7 +17,7 @@ std::int32_t BombBaseInf::draw() {return 0;}
 std::int32_t BombBaseInf::finish() {return 0;}
 std::int32_t BombBaseInf::event(const FVector*,const Vector2*) {return 0;}
 BombInf::BombInf() noexcept
-    :field_10(0),active_bomb(nullptr),active_state(0),field_2c(0),field_30(0),
+    :unread_word_after_task(0),active_bomb(nullptr),active_state(0),unread_word_after_age(0),unread_word_before_view_index(0),
      view_index(0),context(nullptr) {
     ecl_diagnostic_hint("initialize BombInf \n");
 }

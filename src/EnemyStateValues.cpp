@@ -11,7 +11,7 @@ EnemyHandle EnemyState::identifier_value() const {
 }
 
 bool EnemyState::is_spawn_mirrored() const {
-    return flags.fields_04.spawn_mirrored ? 1 : 0;
+    return flags.state_bits.spawn_mirrored ? 1 : 0;
 }
 
 } // namespace th20

@@ -16,12 +16,12 @@ void Bullet::deactivate() {
     link.detach();
     context->bullet_controller()->free_list().prepend(&link);
     state = 0;
-    timer_4f8 = 0;
-    timer_508 = 0;
-    timer_4a0 = 0;
-    timer_4b0 = 0;
-    timer_4c0 = 0;
-    field_54 = 0;
+    state_timer = 0;
+    lifetime_timer = 0;
+    graze_timer = 0;
+    graze_contact_timer = 0;
+    graze_absence_timer = 0;
+    unread_word_after_state = 0;
     script_parameter = 0;
     flags.bits &= ~1u;
     flags.bits &= ~0x100u;

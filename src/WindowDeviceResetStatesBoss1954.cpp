@@ -52,11 +52,11 @@ void __cdecl window_frame_initialize() {
     process_graphics.get_device()->SetSamplerState(0,static_cast<D3DSAMPLERSTATETYPE>(0x1),1);
     process_graphics.get_device()->SetSamplerState(0,static_cast<D3DSAMPLERSTATETYPE>(0x2),1);
     if (current_animation_pool) {
-        current_animation_pool->restart_state_41db40();
-        current_animation_pool->restart_state_41db60();
-        current_animation_pool->restart_state_41db80();
-        current_animation_pool->restart_state_41dba0();
-        current_animation_pool->restart_state_41dbc0();
+        current_animation_pool->invalidate_blend_mode_cache();
+        current_animation_pool->invalidate_state_cache();
+        current_animation_pool->invalidate_vertex_stream_cache();
+        current_animation_pool->invalidate_texture_cache();
+        current_animation_pool->invalidate_draw_mode();
     }
 }
 }

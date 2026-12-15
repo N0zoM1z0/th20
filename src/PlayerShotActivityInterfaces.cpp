@@ -20,13 +20,13 @@ std::int32_t PlayerInf::shot_enabled() {
 namespace th20 {
 void WeaponStoneInf::update_shot_activity(bool idle) {
     if (idle) {
-        weapon_28->activate_main();
-        if (player(0)->focused_mode()) weapon_2c->activate_focused();
-        else weapon_30->activate_unfocused();
+        main_stone->activate_main();
+        if (player(0)->focused_mode()) focused_stone->activate_focused();
+        else unfocused_stone->activate_unfocused();
     } else {
-        if (player_record(0)->field_10_value() != player_record(0)->field_14_value()) {
-            if (!player(0)->focused_mode()) weapon_2c->activate_focused();
-            else weapon_30->activate_unfocused();
+        if (player_record(0)->focused_stone_value() != player_record(0)->unfocused_stone_value()) {
+            if (!player(0)->focused_mode()) focused_stone->activate_focused();
+            else unfocused_stone->activate_unfocused();
         }
     }
 }

@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "Bullet.hpp"
 #include "BulletScreenBounds.hpp"
 #include "Item.hpp"
@@ -5,16 +6,12 @@
 
 namespace th20 {
 extern GameRandom script_random;
-extern const float native_32;
-extern const float native_neg_pi;
-extern const float native_two;
-extern const float native_speed;
 
 // Complete native 419-byte cancellation-to-item gameplay routing. Preserve
 // original per-branch Context lookups, signed remainder and short-circuit RNG.
 void Bullet::cancel_drops(const FVector& at, std::int32_t mode) {
     if (mode != 0) {
-        if (!bullet_position_outside_screen(at, native_32, native_32)) {
+        if (!bullet_position_outside_screen(at, constants::thirty_two, constants::thirty_two)) {
             ++context->bullet_controller()->item_counter;
             if (mode == 1) {
                 context->item_controller()->spawn_many(&at, 1, 13);
@@ -28,7 +25,7 @@ void Bullet::cancel_drops(const FVector& at, std::int32_t mode) {
                      (script_random.next() % 3 == 0))) {
                     ItemInf* item_owner = context->item_controller();
                     item_owner->spawn(2, at, 0xffffffffu,
-                                      native_neg_pi / native_two, native_speed, 0, 0, -1);
+                                      constants::negative_pi / constants::two, constants::two_point_two, 0, 0, -1);
                 } else {
                     context->item_controller()->spawn_many(&at, 1, 13);
                 }

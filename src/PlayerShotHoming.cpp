@@ -1,33 +1,33 @@
+#include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "EnemyController.hpp"
 #include "CollisionGeometry.hpp"
 #include "MotionMath.hpp"
 #include "ScalarMath.hpp"
 namespace th20 {
-extern const float native_pi, native_one;
 std::int32_t ShotInf::update_homing() {
-    if (field_9c==2) return 0;
+    if (state==2) return 0;
     if (!context->enemy_controller()) {
-        handle_a0=0;
+        target=0;
         goto accelerate_without_target;
-    } else if (!handle_a0.get()) {
+    } else if (!target.get()) {
         auto* controller=context->enemy_controller();
         auto& position=motion.position_ref();
-        handle_a0=controller->nearest_target(position,256.0f);
+        target=controller->nearest_target(position,256.0f);
     }
-    if (handle_a0.get()) {
+    if (target.get()) {
         {
             auto* controller=context->enemy_controller();
-            auto identifier=handle_a0.get();
+            auto identifier=target.get();
             if (!controller->has_identifier(identifier)) {
-                handle_a0=0;
+                target=0;
                 goto accelerate_without_target;
             }
         }
         {
-            auto* enemy=handle_a0.resolve();
+            auto* enemy=target.resolve();
             if (enemy->targeting_disabled()) {
-                handle_a0=0;
+                target=0;
                 goto accelerate_without_target;
             }
             auto& target=enemy->position_ref();
@@ -37,10 +37,10 @@ std::int32_t ShotInf::update_homing() {
             float speed=motion.speed();
             auto& clock=timer_ref();
             if (clock.less_than(60)) {
-                if (scalar_math::absolute(difference)>=native_pi*native_one/4.0f) {
+                if (scalar_math::absolute(difference)>=constants::pi*constants::one/4.0f) {
                     speed-=0.2f;
                     if (speed<4.0f) speed=4.0f;
-                } else if (scalar_math::absolute(difference)<native_pi/12.0f) {
+                } else if (scalar_math::absolute(difference)<constants::pi/12.0f) {
                     speed+=0.2f;
                     if (speed>16.0f) speed=16.0f;
                 }

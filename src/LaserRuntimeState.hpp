@@ -16,12 +16,12 @@ struct LaserRuntimeFlags { std::uint32_t word; };
 // +0x34; a pointer at either offset emits identical bytes.
 class LaserHitDataInf {
 public:
-    FVector vector_00;
-    FVector vector_0c;
-    Vector2 vector_18;
-    float field_20, field_24, field_28, field_2c;
-    void* field_30;
-    std::uint32_t field_34;
+    FVector center;
+    FVector unread_vector;
+    Vector2 size;
+    float unread_scalar, angle, motion_direction, speed;
+    void* unread_pointer;
+    std::uint32_t unread_word;
     LaserRuntimeFlags flags;
 
     LaserHitDataInf() noexcept;
@@ -30,8 +30,8 @@ static_assert(sizeof(LaserRuntimeFlags)==4);
 static_assert(sizeof(LaserHitDataInf)==0x3c);
 static_assert(offsetof(LaserHitDataInf,flags)==0x38);
 static_assert(std::is_trivially_destructible_v<LaserHitDataInf>);
-static_assert(offsetof(LaserHitDataInf,vector_0c)==0x0c);
-static_assert(offsetof(LaserHitDataInf,vector_18)==0x18);
+static_assert(offsetof(LaserHitDataInf,unread_vector)==0x0c);
+static_assert(offsetof(LaserHitDataInf,size)==0x18);
 
 
 } // namespace th20

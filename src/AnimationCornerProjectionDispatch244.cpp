@@ -9,9 +9,9 @@ static_assert(offsetof(AnimationBase, flags) == 0x498);
 static_assert(sizeof(FVector) == 12);
 
 void SprtInf::project_corners(FVector* corners) {
-    switch (base.flags.bytes_00.animation_mode) {
+    switch (base.flags.modes.animation_mode) {
     case 0:
-        current_animation_pool->project_corners_43eb40(
+        current_animation_pool->project_axis_aligned_corners(
             this,
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[0],
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[1],
@@ -28,7 +28,7 @@ void SprtInf::project_corners(FVector* corners) {
         break;
     case 2:
     case 3:
-        current_animation_pool->project_corners_43eb40(
+        current_animation_pool->project_axis_aligned_corners(
             this,
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[0],
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[1],

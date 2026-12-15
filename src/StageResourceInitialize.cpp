@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "StageResource.hpp"
 #include "Graphics.hpp"
 #include "Session.hpp"
@@ -6,8 +7,7 @@
 #include "FunctionChainController.hpp"
 
 namespace th20 {
-extern void* native_scene_task_5c06a0;
-extern const float native_stage_cull_distance_56fa4c;
+extern void* secondary_stage_background;
 
 std::int32_t __cdecl stage_background_early_callback(void*);
 std::int32_t __cdecl stage_background_late_callback(void*);
@@ -20,8 +20,8 @@ std::int32_t BackGroundInf::initialize_background(const char* filename, std::int
     if (index == 0)
         process_stage_resource = this;
     else
-        native_scene_task_5c06a0 = this;
-    stage_id = session.clamped_field_1f4();
+        secondary_stage_background = this;
+    stage_id = session.clamped_stage();
     if (load_background(filename) != 0) {
         report_log_error(&diagnostic_log, "ステージデータが読み込めません。データが壊れています\r\n");
         return -1;
@@ -29,13 +29,13 @@ std::int32_t BackGroundInf::initialize_background(const char* filename, std::int
 
     script_state.owner = this;
     script_state.camera = process_graphics.viewports[3];
-    script_state.camera.vector_00 = FVector(0.0f, 0.0f, -600.0f);
-    script_state.camera.vector_0c = FVector(0.0f, 300.0f, 600.0f);
-    script_state.camera.vector_18 = FVector(0.0f, 1.0f, 0.0f);
-    script_state.camera.vector_3c = FVector(0.0f, 0.0f, 0.0f);
-    script_state.camera.vector_48 = FVector(0.0f, 0.0f, 0.0f);
+    script_state.camera.position = FVector(0.0f, 0.0f, -600.0f);
+    script_state.camera.facing = FVector(0.0f, 300.0f, 600.0f);
+    script_state.camera.up = FVector(0.0f, 1.0f, 0.0f);
+    script_state.camera.position_offset = FVector(0.0f, 0.0f, 0.0f);
+    script_state.camera.facing_offset = FVector(0.0f, 0.0f, 0.0f);
     script_state.scalars.cull_distance_squared =
-        native_stage_cull_distance_56fa4c * native_stage_cull_distance_56fa4c;
+        constants::stage_cull_distance * constants::stage_cull_distance;
 
     update_node = register_update_disabled(
         index + 0x16, stage_background_update_callback, this);

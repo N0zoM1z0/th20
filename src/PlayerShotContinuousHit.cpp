@@ -4,10 +4,10 @@ namespace th20 {
 void __fastcall cancel_animation_handle_mode2(const SprtID&);
 void shot_hit_notification(std::int32_t);
 std::int32_t ShotInf::hit_continuous(const FVector&, const Vector2*, float, float) {
-    field_a4=1;
-    if (field_a8==0) {
+    hit_this_frame=1;
+    if (contact_active==0) {
         cancel_animation_handle_mode2(animation_handle());
-        field_a8=1;
+        contact_active=1;
     }
     if (timer_ref().every(1)) {
         shot_hit_notification(100);

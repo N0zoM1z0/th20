@@ -43,8 +43,8 @@ struct EnemyMotionInterpolation {
 struct EnemyMovement {
     Motion motion;
     EnemyMotionInterpolation position;
-    FloatInterpolation scalar_ac, scalar_d8;
-    Vector2Interpolation vector_104, vector_144;
+    FloatInterpolation angle_interpolation, speed_interpolation;
+    Vector2Interpolation orbit_interpolation, ellipse_interpolation;
 
     EnemyMovement();
 };
@@ -61,9 +61,9 @@ static_assert(offsetof(EnemyMotionInterpolation, mode) == 0x5c);
 static_assert(offsetof(EnemyMotionInterpolation, flags) == 0x60);
 static_assert(sizeof(EnemyMovement) == 388);
 static_assert(offsetof(EnemyMovement, position) == 0x48);
-static_assert(offsetof(EnemyMovement, scalar_ac) == 0xac);
-static_assert(offsetof(EnemyMovement, scalar_d8) == 0xd8);
-static_assert(offsetof(EnemyMovement, vector_104) == 0x104);
-static_assert(offsetof(EnemyMovement, vector_144) == 0x144);
+static_assert(offsetof(EnemyMovement, angle_interpolation) == 0xac);
+static_assert(offsetof(EnemyMovement, speed_interpolation) == 0xd8);
+static_assert(offsetof(EnemyMovement, orbit_interpolation) == 0x104);
+static_assert(offsetof(EnemyMovement, ellipse_interpolation) == 0x144);
 
 } // namespace th20

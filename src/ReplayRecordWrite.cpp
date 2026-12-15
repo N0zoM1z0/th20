@@ -64,7 +64,7 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     }
     summary->recorded_stage_count = stage_count;
     summary->score = session.current_score();
-    summary->slowdown = native_frame_device_5c4a00->replay_slowdown();
+    summary->slowdown = current_fps->replay_slowdown();
 
     auto* staging = static_cast<std::uint8_t*>(process_allocator->allocate_bytes(size,
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.cpp:530 void"));
@@ -98,7 +98,7 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     archive_encrypt(packed, packed_size, 0x5c, 0xe1, 0x400, packed_size);
     header->unpacked_size = size;
     header->packed_size = packed_size;
-    header->field_0c = header->packed_size + sizeof(ReplayFileHeaderInf);
+    header->user_data_offset = header->packed_size + sizeof(ReplayFileHeaderInf);
     {
         std::filesystem::path path(window_state.user_data_directory);
         path /= "replay";

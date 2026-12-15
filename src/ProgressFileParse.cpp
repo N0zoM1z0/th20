@@ -33,7 +33,7 @@ create_default:
         std::memset(snapshot->file_buffer, 0, sizeof(ProgressFileHeader));
         reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->magic=0x32304854;
         reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->version=4;
-        reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->field_20=0x100;
+        reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->unchecked_constant=0x100;
         reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->spell_size=sizeof(ProgressSpell);
         reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->profile_size=sizeof(ProgressProfile);
         reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->metadata_size=sizeof(ProgressMetadata);
@@ -65,8 +65,8 @@ create_default:
                 if (cursor->version==1 && cursor->calculate_checksum(sizeof(ProgressProfile))==cursor->checksum &&
                     cursor->size==sizeof(ProgressProfile)) {
                     auto* profile=reinterpret_cast<ProgressProfile*>(cursor);
-                    if (profile->field_0c!=2) {
-                        snapshot->profiles[profile->field_0c][profile->field_10]=*profile;
+                    if (profile->character!=2) {
+                        snapshot->profiles[profile->character][profile->profile_index]=*profile;
                     } else snapshot->fallback=*profile;
                 }
             } else if (cursor->magic==0x5453) {

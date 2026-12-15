@@ -12,7 +12,7 @@ std::int32_t ScoreInf::configuration_choice_forward(
 bool ScoreInf::configuration_available(std::int32_t player, std::int32_t choice) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
     verify_metadata();
-    return profile(player, choice)->statistics.field_40 ? true : false;
+    return profile(player, choice)->statistics.no_continue_clear ? true : false;
 }
 void ScoreInf::set_configuration_choice(
         std::int32_t component, std::int32_t player, std::int32_t choice) {
@@ -44,10 +44,10 @@ void ProgressMetadata::register_used_stone(std::uint32_t choice) {
 void PlayerRecord::set_starting_configuration(std::int32_t index, std::int32_t value) {
     switch (index) {
     case 0:
-    default: set_field_0c(value); break;
-    case 1: set_field_14(value); break;
-    case 2: set_field_10(value); break;
-    case 3: set_field_18(value); break;
+    default: set_main_stone(value); break;
+    case 1: set_unfocused_stone(value); break;
+    case 2: set_focused_stone(value); break;
+    case 3: set_passive_stone(value); break;
     }
 }
 } // namespace th20

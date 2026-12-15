@@ -5,10 +5,10 @@
 using namespace th20;
 
 EffectPyramidInf::EffectPyramidInf(SprtInf* owner)
-    : SprtFuncBaseInf(owner), field_140(0.0f), radius(0.0f),
+    : SprtFuncBaseInf(owner), unread_float(0.0f), radius(0.0f),
       highlighted(0), draw_center(0), flashes{} {}
 
-std::int32_t EffectPyramidInf::slot_0c() {
+std::int32_t EffectPyramidInf::on_release() {
     for (auto& marker : markers) {
         marker.retire();
     }

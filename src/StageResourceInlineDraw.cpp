@@ -19,7 +19,7 @@ void StageBackgroundScriptState::draw_inline_animations_for_layer(std::int32_t l
             if (animations[index].sprite_data() != nullptr)
                 animations[index].submit_draw();
             graphics_enable_depth_writes(&process_graphics);
-            process_graphics.select_view_477520(3);
+            process_graphics.select_camera_viewport(3);
         }
     }
 }

@@ -43,19 +43,19 @@ public:
     std::int32_t previous_mode;
     std::int32_t substate;
     // Four menu cursors, constructed in order by Cursor::Cursor (0x004AEF00).
-    th20::Cursor cursor_24, cursor_70, cursor_bc, cursor_108;
+    th20::Cursor menu_cursor, unused_cursor, difficulty_cursor, page_cursor;
     th20::Timer mode_timer;
     std::array<th20::SprtID, 139> handles;
-    th20::SprtID handle_390;
+    th20::SprtID submenu_animation;
     std::array<th20::SprtID, 16> entry_handles;
     // Music room: the track-title and comment-line animations.
     std::array<th20::SprtID, 32> track_handles;
     std::array<th20::SprtID, 8> comment_handles;
     // Main-menu demo animation spawned after 120 idle frames.
-    th20::SprtID handle_474;
+    th20::SprtID demo_animation;
     // Set by the music-room loader task when the track list is ready.
     std::atomic<bool> music_loaded;
-    std::uint8_t unresolved_479[0x3];
+    std::uint8_t padding_after_music_loaded[0x3];
     // Music room: track and comment-line counts, the selected track, the
     // spoiler-warning flag, then the loaded titles and comments.
     std::int32_t track_count;
@@ -73,9 +73,9 @@ public:
     // Set once the score-entry name is confirmed.
     std::int32_t name_entered;
     th20::Cursor name_cursor;
-    std::int32_t field_5734;
+    std::int32_t unread_replay_list_word;
     std::int32_t replay_slot;
-    std::int32_t field_573c;
+    std::int32_t replay_start_stage;
     std::array<th20::ReplayRecord*, 100> replay_records;
     // Frames since the title music restart was armed, and the title state flags.
     std::int32_t music_restart_frames;
@@ -83,7 +83,7 @@ public:
     std::int32_t confirmed_selection;
     // Spell-select row saved when a row is confirmed.
     std::int32_t selected_row;
-    std::int32_t field_58e0;
+    std::int32_t unread_word;
     // Spell-default indices for the five entries; negative means unused.
     std::int32_t entry_spells[5];
     // Player-data view: nonzero shows spell records instead of scores.
@@ -99,7 +99,7 @@ public:
     th20::Angle wave_angle;
     float wave_position;
     th20::TitleWaveColor wave_color;
-    th20::TitleQuadWords unresolved_5940, unresolved_5950;
+    th20::TitleQuadWords unread_words_after_wave, unread_words_before_stone;
     // Stone-select state: the last shown stone and stone-menu page.
     std::int32_t last_stone;
     std::int32_t last_stone_page;
@@ -196,8 +196,8 @@ static_assert(offsetof(TitleInf, animation_file) == 0x10);
 static_assert(offsetof(TitleInf, mode) == 0x18);
 static_assert(offsetof(TitleInf, previous_mode) == 0x1C);
 static_assert(offsetof(TitleInf, substate) == 0x20);
-static_assert(offsetof(TitleInf, cursor_24) == 0x24);
-static_assert(offsetof(TitleInf, cursor_108) == 0x108);
+static_assert(offsetof(TitleInf, menu_cursor) == 0x24);
+static_assert(offsetof(TitleInf, page_cursor) == 0x108);
 static_assert(offsetof(TitleInf, mode_timer) == 0x154);
 static_assert(offsetof(TitleInf, handles) == 0x164);
 static_assert(offsetof(TitleInf, entry_handles) == 0x394);
@@ -209,7 +209,7 @@ static_assert(offsetof(TitleInf, entry_spells) == 0x58E4);
 static_assert(offsetof(TitleInf, track_handles) == 0x3D4);
 static_assert(offsetof(TitleInf, music_loaded) == 0x478);
 static_assert(offsetof(TitleInf, music_loader) == 0x5968);
-static_assert(offsetof(TitleInf, handle_474) == 0x474);
+static_assert(offsetof(TitleInf, demo_animation) == 0x474);
 static_assert(offsetof(TitleInf, track_count) == 0x47C);
 static_assert(offsetof(TitleInf, track_titles) == 0xC90);
 static_assert(offsetof(TitleInf, scroll_offset) == 0x56D0);

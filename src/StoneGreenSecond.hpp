@@ -8,7 +8,7 @@
 class StoneGreenReimu2Inf : public th20::Weapon {
 public:
     th20::SprtID phase_animation;
-    th20::Timer phase_timer, secondary_timer;
+    th20::Timer unread_first_timer, unread_second_timer;
     th20::FVector center;
     float radius = 0.0f;
     th20::FloatInterpolation radius_curve;
@@ -33,7 +33,7 @@ public:
 class StoneGreenMarisa2Inf : public th20::Weapon {
 public:
     th20::SprtID phase_animation;
-    th20::Timer phase_timer, secondary_timer;
+    th20::Timer unread_first_timer, unread_second_timer;
     float radius = 0.0f;
     th20::FloatInterpolation radius_curve;
     th20::FVector center;

@@ -17,7 +17,7 @@ struct NativeGlyphRenderJob {
     NativeTextTransform4 geometry;
     NativeTextTransform4 texture_region;
     std::uint8_t* completion_flag;
-    std::uint32_t unresolved_2c;
+    std::uint32_t padding_before_callback;
     std::function<void()> callback;
     NativeGlyphRenderJob(AflDIB* source,
                          IDirect3DBaseTexture9* const& texture_value,

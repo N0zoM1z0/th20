@@ -3,8 +3,8 @@
 #include "NativePolygonMotionGroup.hpp"
 namespace th20 {
 EffectLineSpark2Inf::EffectLineSpark2Inf(SprtInf* owner)
-    : SprtFuncBaseInf(owner), control_b84_float(0.0f), timer_b88(),
-      value_b98(nullptr), saved_position_b9c(), use_animation_position_ba8(1) {
+    : SprtFuncBaseInf(owner), control_b84_float(0.0f), age(),
+      unread_effect_token(nullptr), fixed_position(), follow_animation(1) {
     // Native +0xB84 is initialized as a real float member.
 }
 // The generated 49B deleting wrapper is whole exact; ordinary destructor

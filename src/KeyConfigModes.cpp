@@ -107,8 +107,8 @@ std::int32_t KeyConfigTaskInf::update_devices() {
         break;
     case 4:
     finish:
-        process_graphics.configuration.values_68.values[0] = process_input_inf->routing_for_view(0);
-        process_graphics.configuration.values_68.values[1] = process_input_inf->routing_for_view(1);
+        process_graphics.configuration.saved_view_devices.values[0] = process_input_inf->routing_for_view(0);
+        process_graphics.configuration.saved_view_devices.values[1] = process_input_inf->routing_for_view(1);
         change_mode(3);
         break;
     }

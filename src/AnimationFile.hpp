@@ -24,18 +24,18 @@ struct SprtGroupTexInf {
 struct SprtDataInf {
     std::uint32_t file_id, texture_index, texture_id;
     float left, top, right, bottom;
-    float extent_1c, extent_20;
+    float texture_height, texture_width;
     // Independent construction and loading use float lanes for these values.
-    float field_24, field_28, field_2c, field_30, field_34;
+    float pivot_x, pivot_y, scale_x, scale_y, rotation;
     float u0, v0, u1, v1;
-    float extent_48, extent_4c, scale_50, scale_54;
+    float height, width, texture_scale_x, texture_scale_y;
     SprtDataInf() noexcept;
 };
 static_assert(sizeof(TextureRecordFlags)==4);
 static_assert(sizeof(SprtDataInf)==0x58);
-static_assert(offsetof(SprtDataInf,field_24)==0x24);
+static_assert(offsetof(SprtDataInf,pivot_x)==0x24);
 static_assert(offsetof(SprtDataInf,u0)==0x38);
-static_assert(offsetof(SprtDataInf,scale_50)==0x50);
+static_assert(offsetof(SprtDataInf,texture_scale_x)==0x50);
 class SprtGroupInf {
 public:
     std::uint32_t id;
@@ -49,7 +49,7 @@ public:
     AnmInstruction** scripts;
     SprtGroupTexInf* textures;
     std::atomic<std::uint32_t> stage;
-    std::uint32_t field_60, field_64, field_68, field_6c;
+    std::uint32_t release_pending, texture_bytes, spawn_count, auxiliary_allocation;
     AnmInstruction* script(std::int32_t index);
     std::uint32_t texture_id(std::uint32_t index);
     SprtGroupTexInf* texture_record(std::int32_t index);
@@ -105,7 +105,7 @@ public:
                           const FVector* position,float rotation,std::int32_t layer,
                           std::uint32_t flags,SprtInf** output);
     std::int32_t load_resource(const char* path);
-    SprtID spawn_45d210(const char* expected_stem,
+    SprtID spawn_with_renderer_choice(const char* expected_stem,
     std::int32_t script, const FVector* position, float rotation,
     std::int32_t special);
 };

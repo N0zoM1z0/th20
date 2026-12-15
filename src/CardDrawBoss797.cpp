@@ -18,7 +18,7 @@ namespace th20 {
 #define CARD_CAPTURE() CARD_RECORD().captures[which]
 #define CARD_ATTEMPT() CARD_RECORD().attempts[which]
 
-std::int32_t CardInf::draw_487590() {
+std::int32_t CardInf::draw() {
     if ((this->spell_flags.bits&1u)!=0) {
         SprtInf* animation=this->info_handles[2].resolve();
         if (animation!=nullptr) {
@@ -35,7 +35,7 @@ std::int32_t CardInf::draw_487590() {
                 current_ascii->render_text(dollar_position,"$");
             }
             FVector score_position(3.6e+02f,37.0f,0.0f);
-            std::int32_t which=session.field_70_is_two()?1:0;
+            std::int32_t which=session.is_spell_practice()?1:0;
             if (CARD_CAPTURE()>=100) {
                 current_ascii->render_text(score_position,"MASTER");
             } else if (CARD_ATTEMPT()>=100) {

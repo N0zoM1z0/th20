@@ -10,7 +10,7 @@ namespace th20 {
 struct SoundEffectDefinition {
     std::int32_t id, file_index;
     std::int16_t volume, cooldown;
-    std::uint32_t play_flags, retained_10;
+    std::uint32_t play_flags, unread_flag;
 };
 static_assert(sizeof(SoundEffectDefinition) == 20);
 

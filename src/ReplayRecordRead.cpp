@@ -17,7 +17,7 @@ void* read_game_input_bytes(std::uint32_t length);
 void ReplayStageSlot::reset_cursors() {
     button_cursor = buttons;
     auxiliary_cursor = auxiliary;
-    field_14 = -1;
+    frame_index = -1;
 }
 
 } // namespace th20
@@ -25,7 +25,7 @@ void ReplayStageSlot::reset_cursors() {
 using namespace th20;
 
 std::int32_t ReplayInf::read_file(const char* filename) {
-    strcpy_s(field_260, sizeof(field_260), filename);
+    strcpy_s(source_filename, sizeof(source_filename), filename);
     std::filesystem::path path(window_state.user_data_directory);
     path /= "replay";
     path /= filename;

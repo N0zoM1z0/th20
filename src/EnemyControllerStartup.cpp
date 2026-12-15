@@ -22,7 +22,7 @@ void EnemyCtrlInf::bind_player(std::int32_t index) {
 }
 
 std::int32_t EnemyCtrlInf::reset_for_stage(const char* filename) {
-    data.timer_8c = 0;
+    data.unread_update_clock = 0;
     enemies.reset(nullptr);
     // The original clears its local filename parameter, not the caller's pointer.
     filename = nullptr;
@@ -64,9 +64,9 @@ std::int32_t EnemyCtrlInf::initialize(std::int32_t index, const char* filename) 
     loader->load(filename);
     update_node = register_update_disabled(36, enemy_controller_update_callback, this);
     draw_node = register_draw_disabled(23, enemy_controller_draw_callback, this);
-    data.timer_8c = 0;
-    data.field_88 = 99999;
-    field_c8 = 0;
+    data.unread_update_clock = 0;
+    data.spawn_limit = 99999;
+    nonboss_collision_disabled = 0;
     return 0;
 }
 

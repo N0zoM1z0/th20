@@ -15,10 +15,10 @@ namespace th20 {
 
 bool AflDIB::create_gdi_surface(
     std::int32_t width,std::int32_t height,std::int32_t format) {
- release_surface_416360();
+ release_gdi_surface();
  BITMAPV4HEADER info;
  std::memset(&info,0,sizeof(info));
- const auto* descriptor=pixel_format_415640(format);
+ const auto* descriptor=find_pixel_format(format);
  if (descriptor==nullptr) return false;
  const std::int32_t stride = (((width * static_cast<std::int32_t>(descriptor->bits_per_pixel)) / 8)+3)/4*4;
  info.bV4Size=sizeof(info);
@@ -39,20 +39,20 @@ bool AflDIB::create_gdi_surface(
  if (bitmap==nullptr) return false;
  auto hdc=CreateCompatibleDC(nullptr);
  auto previous=SelectObject(hdc,bitmap);
- *reinterpret_cast<HDC*>(reinterpret_cast<std::uint8_t*>(this)+0x114)=hdc;
- *reinterpret_cast<HBITMAP*>(reinterpret_cast<std::uint8_t*>(this)+0x11C)=bitmap;
- *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(this)+0x120)=pixels;
- *reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x10C)=info.bV4SizeImage;
- *reinterpret_cast<HGDIOBJ*>(reinterpret_cast<std::uint8_t*>(this)+0x118)=previous;
- *reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x104)=width;
- *reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x108)=height;
- *reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x100)=format;
- *reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x110)=stride;
- switch(*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x100)) {
+ device_context=hdc;
+ this->bitmap=bitmap;
+ pixel_bytes=pixels;
+ byte_count=info.bV4SizeImage;
+ previous_object=previous;
+ this->width=width;
+ this->height=height;
+ this->format=format;
+ this->stride=stride;
+ switch(this->format) {
  case 0x15: {
   auto* writer=static_cast<std::uint32_t*>(pixels);
   std::uint32_t opaque_pixel=0xff000000u;
-  for (std::int32_t offset=0;offset<*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x10C);offset+=4,++writer) {
+  for (std::int32_t offset=0;offset<byte_count;offset+=4,++writer) {
    *writer=opaque_pixel;
   }
   break;
@@ -60,7 +60,7 @@ bool AflDIB::create_gdi_surface(
  case 0x1A: {
   auto* writer=static_cast<std::uint16_t*>(pixels);
   std::uint16_t translucent_pixel=0xf000;
-  for (std::int32_t offset=0;offset<*reinterpret_cast<std::int32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x10C);offset+=2,++writer) {
+  for (std::int32_t offset=0;offset<byte_count;offset+=2,++writer) {
    *writer=translucent_pixel;
   }
   break;

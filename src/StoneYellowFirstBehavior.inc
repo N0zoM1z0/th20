@@ -1,8 +1,8 @@
 void YELLOW_FIRST_OWNER::reset() {
     active = 0;
-    timer_14 = 0;
-    field_10 = 1;
-    timer_24 = 0;
+    phase_timer = 0;
+    unread_reset_flag = 1;
+    shot_idle_timer = 0;
     auxiliary_timer = 0;
     YELLOW_FIRST_ANIMATIONS.fill(SprtID(0));
     YELLOW_FIRST_DAMAGE.fill(DamageHandle(0));
@@ -48,17 +48,17 @@ void YELLOW_FIRST_OWNER::activate_unfocused() {
 }
 
 void YELLOW_FIRST_OWNER::initialize_passive() {
-    player_record(0)->set_field_b0(1);
+    player_record(0)->set_graze_passive_enabled(1);
     player_record(0)->set_bullet_graze(0);
 }
 int YELLOW_FIRST_OWNER::script_variant() { return stone_id; }
-Timer& YELLOW_FIRST_OWNER::phase_timer_ref() { return timer_14; }
+Timer& YELLOW_FIRST_OWNER::phase_timer_ref() { return phase_timer; }
 
 void YELLOW_FIRST_OWNER::start_phase() {
-    timer_14 = weapon_phase_duration();
+    phase_timer = weapon_phase_duration();
     active = 1;
     EffectParameters parameters;
-    parameters.vector_00 = player(0)->position_ref();
+    parameters.position = player(0)->position_ref();
     YELLOW_FIRST_PHASE_ANIMATION.retire();
     YELLOW_FIRST_PHASE_ANIMATION = particle_effect_info_for_session(0)->spawn_effect(7, parameters, nullptr);
     (&YELLOW_FIRST_PHASE_ANIMATION)->bind_owner(this);
@@ -72,16 +72,16 @@ void YELLOW_FIRST_OWNER::start_phase() {
 }
 
 int YELLOW_FIRST_OWNER::OnStoneAttack() {
-    if (timer_14.at_most(0)) {
+    if (phase_timer.at_most(0)) {
         return 1;
     } else {
         YELLOW_FIRST_PHASE_ANIMATION.clear_flag_4b4_recursively();
         YELLOW_FIRST_PHASE_ANIMATION.set_flag0_recursively();
-        player_record(0)->set_field_4c(
-            (player_record(0)->clamped_field_50() * static_cast<int>(timer_14)) /
+        player_record(0)->set_weapon_gauge(
+            (player_record(0)->clamped_weapon_gauge_max() * static_cast<int>(phase_timer)) /
             weapon_phase_duration());
     }
-    timer_14--;
+    phase_timer--;
     return 0;
 }
 
@@ -89,7 +89,7 @@ int YELLOW_FIRST_OWNER::end_phase() {
     if (weapon_stone_info(0)->phase_value() == 2) {
         bullet_controller(0)->cancel_near_limited(player(0)->position_ref(),32.0f,0,99999,0);
         laser_controller(0)->cancel_near(player(0)->position_ref(),32.0f,0,1);
-        timer_14 -= 200.0f;
+        phase_timer -= 200.0f;
         return 1;
     }
     YELLOW_FIRST_PHASE_ANIMATION.retire();

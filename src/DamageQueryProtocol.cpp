@@ -14,7 +14,7 @@ std::int32_t Timer::every(std::int32_t divisor) const {
 
 using namespace th20;
 
-std::int32_t PlayerInf::frame_changed() {return timer_644.changed();}
+std::int32_t PlayerInf::frame_changed() {return state_timer.changed();}
 
 ShotInf* PlayerInf::find_shot(std::int32_t identifier) {
     auto& controller=shots;
@@ -30,14 +30,14 @@ ShotInf* PlayerShotController::find(std::int32_t identifier) {
         auto* finish=list.end();
         for (;iterator.differs(finish);iterator.advance()) {
             auto* entry=iterator.get();
-            if (entry->node_access()->state_14==static_cast<std::uint32_t>(identifier)) return entry->node_access();
+            if (entry->node_access()->identifier==static_cast<std::uint32_t>(identifier)) return entry->node_access();
         }
     }
     return nullptr;
 }
 ShotInf* HitInf::player_shot() {
     auto* owner=context_value()->player();
-    auto id=value_90;
+    auto id=shot_id;
     return owner->find_shot(id);
 }
 }
@@ -85,9 +85,9 @@ void EnemyHealth::force_defeat() {flags.bits|=2;}
 
 using namespace th20;
 
-bool EnemyInf::reward_multiplier_enabled() {return (state.flags.word_04>>30)&1;}
+bool EnemyInf::reward_multiplier_enabled() {return (state.flags.state_word>>30)&1;}
 
-void EnemyInf::set_damage_marker(std::uint32_t value) {state.flags.fields_08.damage_marked=value;}
+void EnemyInf::set_damage_marker(std::uint32_t value) {state.flags.extra_state_bits.damage_marked=value;}
 
 namespace th20 {
 }

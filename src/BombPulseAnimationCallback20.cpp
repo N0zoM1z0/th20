@@ -4,6 +4,6 @@
 namespace th20 {
 std::int32_t __cdecl bomb_pulse_animation_callback(SprtInf* animation) {
     NativeBombPulseAnimationDelegate delegate;
-    return delegate.update_478610(animation);
+    return delegate.follow_spawn_position(animation);
 }
 }

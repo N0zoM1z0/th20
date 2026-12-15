@@ -15,7 +15,7 @@ extern const char* player_names[];
 extern const char* stage_names[];
 extern const char* stage_short_names[];
 extern const char* replay_result_difficulty_names[];
-std::uint32_t __fastcall animation_draw_color_490(SprtInf* animation);
+std::uint32_t __fastcall animation_draw_color(SprtInf* animation);
 
 } // namespace th20
 
@@ -26,7 +26,7 @@ std::int32_t PauseInf::draw() {
     if (secondary_animation.is_valid()) {
         auto* child = secondary_animation.find_child(0x5c, 0);
         if (child) {
-            const std::uint32_t color = animation_draw_color_490(child) | 0xff000000u;
+            const std::uint32_t color = animation_draw_color(child) | 0xff000000u;
             process_graphics.surface_sprite_2->set_packed_color(color);
         }
     }
@@ -40,13 +40,13 @@ std::int32_t PauseInf::draw() {
         if (substate == 15) draw_score_ranking();
         if (pause_flags.mode == 1) draw_replay_list();
         else if (pause_flags.mode == 2) draw_replay_name();
-        else if (substate != 14 && substate != 16 && !session.field_70_is_two()) {
+        else if (substate != 14 && substate != 16 && !session.is_spell_practice()) {
             FVector position(184.0f, 448.0f, 0.0f);
-            current_ascii->render_format(position, "Credit %d", session.result_counter());
+            current_ascii->render_format(position, "Credit %d", session.credits_value());
         }
-        if (session.clamped_field_1f4() >= 4 && session.clamped_field_1f4() <= 6 &&
-            !session.field_70_nonzero() && substate == 6 && !current_game_controller->restart() &&
-            progress_save_manager->continue_statistic(player_record(0)->field_0c_value()) < 9) {
+        if (session.clamped_stage() >= 4 && session.clamped_stage() <= 6 &&
+            !session.is_practice() && substate == 6 && !current_game_controller->restart() &&
+            progress_save_manager->continue_statistic(player_record(0)->main_stone_value()) < 9) {
             FVector position(64.0f, 400.0f, 0.0f);
             current_ascii->reset_style();
             current_ascii->set_color(0xffffff80u);
@@ -145,7 +145,7 @@ void PauseInf::draw_score_ranking() {
     current_ascii->render_format(position, "            Score Ranking!!");
     position.y = rank * 18.0f + 96.0f;
     position.x += 27.0f;
-    if (field_e4 == 0) draw_name_entry(position);
+    if (skip_name_entry == 0) draw_name_entry(position);
     else rank = -1;
     position.x = 48.0f;
     position.y = 96.0f;

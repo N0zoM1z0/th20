@@ -3,11 +3,11 @@
 
 namespace th20 {
 
-Motion::Motion() : position(), velocity(), value_18(0.0f), angle_1c(),
-    value_20(0.0f), value_24(0.0f), angle_28(), value_2c(0.0f), angle_30(),
-    value_34(0.0f), vector_38(), flags{} {}
+Motion::Motion() : position(), velocity(), move_speed(0.0f), angle(),
+    radius(0.0f), radial_rate(0.0f), ellipse_rotation(), ellipse_aspect(0.0f), wave_phase(),
+    damping(0.0f), mode_vector(), flags{} {}
 
-void Motion::set_motion_vector(const FVector& value) { vector_38 = value; }
+void Motion::set_motion_vector(const FVector& value) { mode_vector = value; }
 
 void Motion::update() {
     update_velocity();
@@ -27,8 +27,8 @@ Motion& Motion::operator=(const FVector& input) {
 }
 int Motion::is_orbit() const { return (flags.bits & 0xfu) == 2 ? 1 : 0; }
 int Motion::is_elliptic() const { return (flags.bits & 0xfu) == 3 ? 1 : 0; }
-void Motion::set_parameter_20(float value) { value_20 = value; }
-void Motion::set_parameter_24(float value) { value_24 = value; }
+void Motion::set_orbit_radius(float value) { radius = value; }
+void Motion::set_radial_speed(float value) { radial_rate = value; }
 } // namespace th20
 
 namespace th20 {

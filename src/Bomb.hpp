@@ -19,13 +19,13 @@ public:
     // Query caller passes position/dimensions pointers. Native base ignores
     // both arguments; original parameter type spellings remain inferred.
     virtual std::int32_t event(const FVector* position,const Vector2* dimensions);
-    std::uint32_t field_04;
+    std::uint32_t unread_word_after_vtable;
     Timer age,secondary_age;
     Motion motion;
-    SprtID handle_70,handle_74;
-    std::uint32_t field_78,field_7c;
+    SprtID unused_animation,bomb_animation;
+    std::uint32_t unread_word_after_animations,unread_word_before_interpolation;
     IntegerInterpolation interpolation;
-    SprtID handle_ac;
+    SprtID unread_ac;
     std::int32_t view_index;
     Context* context;
     BombBaseInf();
@@ -33,11 +33,11 @@ public:
 };
 class BombInf : public TaskInf {
 public:
-    std::uint32_t field_10;
+    std::uint32_t unread_word_after_task;
     BombBaseInf* active_bomb;
     std::int32_t active_state;
     Timer age;
-    std::uint32_t field_2c,field_30;
+    std::uint32_t unread_word_after_age,unread_word_before_view_index;
     std::int32_t view_index;
     Context* context;
     BombInf() noexcept;

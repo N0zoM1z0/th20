@@ -59,10 +59,10 @@ void ScoreInf::unlock_all() {
         fallback_profile()->spells[spell].increment_attempt(0);
     for (auto character : ProgressCharacters::all) {
         for (auto index : ProgressProfiles::all) {
-            profile(character, index)->statistics.field_40 = 1;
+            profile(character, index)->statistics.no_continue_clear = 1;
             for (std::int32_t mode = 0; mode < 6; mode++)
                 for (std::int32_t entry = 0; entry < 8; entry++)
-                    profile(character, index)->practice[mode][entry].field_09 = 1;
+                    profile(character, index)->practice[mode][entry].reached = 1;
         }
     }
     update_metadata();

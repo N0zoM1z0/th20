@@ -28,20 +28,20 @@ void FrontInf::retire_for_transition() {
     }
     if (update_node) update_node->disable();
     {
-        handles_bc[0].retire();
-        handles_bc[1].retire();
-        handle_cc.retire();
+        result_banner_handles[0].retire();
+        result_banner_handles[1].retire();
+        boss_profile_marker.retire();
     }
     for (std::int32_t i = 0; i < 10; ++i) {
-        handles_d0[i] = 0;
+        boss_icon_handles[i] = 0;
     }
     for (std::int32_t i = 0; i < 10; ++i) {
-        handles_94[i].retire();
+        bonus_digit_handles[i].retire();
     }
-    set_field_180(0);
-    boss_panels[0].field_4c = 0;
-    boss_panels[1].field_4c = 0;
-    boss_panels[2].field_4c = 0;
+    set_boss_icon_count(0);
+    boss_panels[0].handles_spawned = 0;
+    boss_panels[1].handles_spawned = 0;
+    boss_panels[2].handles_spawned = 0;
     front_flags.bits |= 0xe0u;
 }
 }

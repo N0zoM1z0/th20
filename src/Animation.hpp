@@ -28,72 +28,72 @@ struct sprtVERTEXC;
 struct AnimationColorChannels { std::uint8_t blue, green, red, alpha; };
 struct AnimationFlagBytes {
     std::uint8_t animation_mode;
-    std::uint8_t flag_byte_01;
+    std::uint8_t blend_mode;
 };
 static_assert(sizeof(AnimationFlagBytes) == 2);
 static_assert(offsetof(AnimationFlagBytes, animation_mode) == 0);
-static_assert(offsetof(AnimationFlagBytes, flag_byte_01) == 1);
+static_assert(offsetof(AnimationFlagBytes, blend_mode) == 1);
 // Mixed flag storage observed through byte/word producers and consumers.
 // Offset labels preserve unresolved roles; no packing or explicit padding.
 // Native renderer reads bits 4..5 together; their mode meaning is unresolved.
 struct AnimationModeBits {
     std::uint8_t mode : 2;
-    std::uint8_t other_2_3 : 2;
-    std::uint8_t field_4_5 : 2;
-    std::uint8_t other_6_7 : 2;
+    std::uint8_t filter_mode : 2;
+    std::uint8_t texture_combine_mode : 2;
+    std::uint8_t flip_bits : 2;
 };
 struct AnimationWord04Bits {
-    std::uint32_t other_00_03 : 4;
+    std::uint32_t enabled_and_dirty_bits : 4;
     std::uint32_t depth_write_disabled : 1;
-    std::uint32_t bit_5 : 1;
-    std::uint32_t bit_6 : 1;
-    std::uint32_t bit_7 : 1;
-    std::uint32_t bit_8 : 1;
-    std::uint32_t bit_9 : 1;
-    std::uint32_t bit_10 : 1;
-    std::uint32_t bit_11 : 1;
-    std::uint32_t bit_12 : 1;
-    std::uint32_t other_13_18 : 6;
-    std::uint32_t bit_19 : 1;
-    std::uint32_t bit_20 : 1;
-    std::uint32_t bit_21 : 1;
-    std::uint32_t bit_22 : 1;
-    std::uint32_t bit_23 : 1;
-    std::uint32_t bit_24 : 1;
-    std::uint32_t high : 7;
+    std::uint32_t inherit_root_rotation : 1;
+    std::uint32_t position_writes_offset : 1;
+    std::uint32_t unread_script_toggle : 1;
+    std::uint32_t ignore_game_speed : 1;
+    std::uint32_t random_mode : 1;
+    std::uint32_t text_outline_disabled : 1;
+    std::uint32_t continuous_screen_uv : 1;
+    std::uint32_t detached_from_root : 1;
+    std::uint32_t unused_and_secondary_list_bits : 6;
+    std::uint32_t motion_enabled : 1;
+    std::uint32_t camera_fade_enabled : 1;
+    std::uint32_t strip_offset_applied : 1;
+    std::uint32_t inherit_root_scale : 1;
+    std::uint32_t scale_mode_explicit : 1;
+    std::uint32_t inherit_parent_color : 1;
+    std::uint32_t update_lock_bits : 7;
 };
 static_assert(sizeof(AnimationWord04Bits) == 4);
 struct AnimationFlagByte02 {
     // Raw byte alias preserves the native flag-byte operations while keeping
     // the independently observed bit names available to other owners.
     union {
-        std::uint8_t byte_02;
-        struct { std::uint8_t bit_10 : 1; std::uint8_t other_02 : 7; };
+        std::uint8_t raw;
+        struct { std::uint8_t visible : 1; std::uint8_t unused_bits : 7; };
     };
 };
 struct AnimationFlagByte09 {
     union {
-        std::uint8_t byte_09;
+        std::uint8_t raw;
         struct {
-            std::uint8_t other_09_low : 2;
+            std::uint8_t wait_and_camera_bits : 2;
             std::uint8_t color_mode : 3;
-            std::uint8_t other_09_5_6 : 2;
-            std::uint8_t other_09_bit_7 : 1;
+            std::uint8_t address_mode_v : 2;
+            std::uint8_t unused_top_bit : 1;
         };
         struct {
-            std::uint8_t bit_0 : 1;
-            std::uint8_t other_09_bit_1 : 1;
+            std::uint8_t waiting_for_interrupt : 1;
+            std::uint8_t follow_stage_camera : 1;
             std::uint8_t color_mode_bits : 3;
-            std::uint8_t other_09_high_bits : 3;
+            std::uint8_t address_v_and_top_bits : 3;
         };
     };
 };
 struct AnimationFlagByte0B {
     union {
-        std::uint8_t byte_0b;
+        std::uint8_t raw;
         struct {
             std::uint8_t viewport_placement_mode : 2;
-            std::uint8_t other_0b : 6;
+            std::uint8_t unused_bits : 6;
         };
     };
 };
@@ -101,51 +101,45 @@ static_assert(sizeof(AnimationFlagByte02) == 1);
 static_assert(sizeof(AnimationFlagByte09) == 1);
 static_assert(sizeof(AnimationFlagByte0B) == 1);
 struct AnimationFlags {
-    union { std::uint16_t field_00; AnimationFlagBytes bytes_00; };
-    union { std::uint8_t byte_02; AnimationFlagByte02 bits_02; };
-    std::uint8_t field_03;
-    union { std::uint32_t word_04; AnimationWord04Bits bits_04; };
+    union { std::uint16_t mode_word; AnimationFlagBytes modes; };
+    union { std::uint8_t visibility_flags; AnimationFlagByte02 visibility_bits; };
+    std::uint8_t unused_byte_after_visibility;
+    union { std::uint32_t state_flags; AnimationWord04Bits state_bits; };
     union {
-        std::uint8_t byte_08;
-        AnimationModeBits bits_08;
+        std::uint8_t render_flags;
+        AnimationModeBits render_bits;
     };
-    union { std::uint8_t byte_09; AnimationFlagByte09 bits_09; };
+    union { std::uint8_t script_flags; AnimationFlagByte09 script_bits; };
     // Native SprtInf+0x4A2 high three bits are read as a true byte bitfield
     // by the entire BulletInf single draw-group loop. Keep the exact
     // original one-byte raw alias for existing consumers.
     union {
-        std::uint8_t field_0a;
-        struct { std::uint8_t low_2 : 2; std::uint8_t middle_3 : 3; std::uint8_t upper_3 : 3; } bits_0a;
+        std::uint8_t orientation_flags;
+        struct { std::uint8_t address_mode_u : 2; std::uint8_t rotation_order : 3; std::uint8_t auto_rotate_mode : 3; } orientation_bits;
     };
     // Selects the screen/viewport placement path; values 1 and 2 choose
     // distinct WindowState origin pairs, while zero stays mesh-relative.
-    union { std::uint8_t byte_0b; AnimationFlagByte0B bits_0b; };
+    union { std::uint8_t placement_flags; AnimationFlagByte0B placement_bits; };
     // The byte selects how animation geometry is scaled against the window.
-    union {
-        std::uint8_t field_0c : 8;
-        std::uint8_t scale_mode : 8;
-    };
-    std::uint8_t field_0d, field_0e, field_0f;
+    std::uint8_t scale_mode : 8;
+    std::uint8_t unused_byte_after_scale_mode, unused_second_byte_after_scale_mode, unused_third_byte_after_scale_mode;
     // Horizontal/vertical corner anchors are independent 32-bit script words.
-    // The word_* aliases preserve raw-layout users while semantic consumers
-    // use the recovered names from the native corner and triangle paths.
-    union { std::uint32_t horizontal_anchor; std::uint32_t word_10; };
-    union { std::uint32_t vertical_anchor; std::uint32_t word_14; };
+    std::uint32_t horizontal_anchor, vertical_anchor;
     union {
-        std::uint32_t word_18;
+        std::uint32_t lifetime_flags;
         struct {
-            std::uint8_t first : 1;
-            std::uint8_t bit_1 : 1;
-            std::uint8_t rest : 6;
-        } bits_18;
+            std::uint8_t unused_low_bit : 1;
+            std::uint8_t keep_on_file_detach : 1;
+            std::uint8_t unused_bits : 6;
+        } lifetime_bits;
     };
-    std::uint32_t word_1c;
+    std::uint32_t suspend_flags;
 };
 static_assert(sizeof(AnimationFlags) == 0x20);
-static_assert(offsetof(AnimationFlags, byte_02) == 2);
-static_assert(offsetof(AnimationFlags, byte_09) == 9);
-static_assert(offsetof(AnimationFlags, field_0a) == 10);
-static_assert(offsetof(AnimationFlags, byte_0b) == 11);
+static_assert(offsetof(AnimationFlags, visibility_flags) == 2);
+static_assert(offsetof(AnimationFlags, script_flags) == 9);
+static_assert(offsetof(AnimationFlags, orientation_flags) == 10);
+static_assert(offsetof(AnimationFlags, placement_flags) == 11);
 static_assert(offsetof(AnimationFlags, horizontal_anchor) == 0x10);
 static_assert(offsetof(AnimationFlags, vertical_anchor) == 0x14);
 // Native immutable identity value at 0056E068; production data definition
@@ -154,93 +148,82 @@ extern const Matrix4 identity_matrix;
 // Native nested constructors establish every value owner and its stride.
 struct AnimationBase {
     Timer timer;
-    std::int32_t field_10, field_14, field_18, field_1c, field_20, field_24, field_28;
-    FVector vector_2c, vector_38, vector_44;
-    Vector2 vector_50, vector_58, vector_60, vector_68, vector_70;
-    union {
-        float field_78;
-        float texture_offset_u;
-    };
-    union {
-        float field_7c;
-        float texture_offset_v;
-    };
-    FVector vector_80;
-    VectorInterpolation interpolation_8c;
-    IntegerTripleInterpolation interpolation_e0;
-    IntegerInterpolation interpolation_134;
-    VectorInterpolation interpolation_160;
-    AngleInterpolation interpolation_1b4;
-    Vector2Interpolation interpolation_1e0, interpolation_220, interpolation_260;
-    IntegerTripleInterpolation interpolation_2a0;
-    IntegerInterpolation interpolation_2f4;
-    FloatInterpolation interpolation_320, interpolation_34c;
-    Vector2 vectors_378[4], vector_398;
-    float field_3a0, field_3a4;
-    std::int32_t field_3a8, field_3ac, field_3b0, field_3b4;
-    Matrix4 matrix_3b8, matrix_3f8;
-    std::int32_t field_438, field_43c;
-    std::uint16_t field_440;
+    std::int32_t interrupt_return_offset, layer, script_file_id, sprite_file_id, sprite_index, script_index, instruction_offset;
+    FVector position, rotation, rotation_speed;
+    Vector2 scale, secondary_scale, scale_speed, uv_scale, sprite_size;
+    float texture_offset_u, texture_offset_v;
+    FVector anchor_offset;
+    VectorInterpolation position_interpolation;
+    IntegerTripleInterpolation color_interpolation;
+    IntegerInterpolation alpha_interpolation;
+    VectorInterpolation rotation_interpolation;
+    AngleInterpolation rotation_z_interpolation;
+    Vector2Interpolation scale_interpolation, secondary_scale_interpolation, uv_scale_interpolation;
+    IntegerTripleInterpolation secondary_color_interpolation;
+    IntegerInterpolation secondary_alpha_interpolation;
+    FloatInterpolation u_scroll_speed_interpolation, v_scroll_speed_interpolation;
+    Vector2 uv_corners[4], uv_size;
+    float u_scroll_speed, v_scroll_speed;
+    std::int32_t source_left, source_top, source_right, source_bottom;
+    Matrix4 size_matrix, texture_matrix;
+    std::int32_t pending_interrupt, sprite_change_time;
+    std::uint16_t script_id;
     AnmVariables variables;
-    FVector vector_484;
-    union { std::uint32_t color_490; AnimationColorChannels channels_490; };
-    union { std::uint32_t color_494; AnimationColorChannels channels_494; };
+    FVector position_offset;
+    union { std::uint32_t color; AnimationColorChannels color_channels; };
+    union { std::uint32_t secondary_color; AnimationColorChannels secondary_color_channels; };
     AnimationFlags flags;
-    float field_4b8, field_4bc;
+    float camera_fade_start, camera_fade_end;
     AnimationBase() noexcept;
 };
 static_assert(offsetof(AnimationBase, timer) == 0);
-static_assert(offsetof(AnimationBase, flags) + offsetof(AnimationFlags, byte_02) == 0x49a);
+static_assert(offsetof(AnimationBase, flags) + offsetof(AnimationFlags, visibility_flags) == 0x49a);
 class SprtInf {
 public:
     AnimationBase base;
     SprtID handle;
     std::uint32_t index;
-    Timer timer_4c8, timer_4d8;
-    std::uint32_t field_4e8;
-    IntrusiveLink<SprtInf> link_4ec, link_500;
+    Timer script_time, age;
+    std::uint32_t renderer_group;
+    IntrusiveLink<SprtInf> renderer_link, staging_link;
     AnimationChildLinks child_links;
-    IntrusiveLink<SprtInf> link_53c;
+    IntrusiveLink<SprtInf> retirement_link;
     // These two observed words remain semantically unresolved.
-    std::uint32_t field_550, field_554;
-    SprtInf* parent_558;
-    SprtInf* parent_55c;
-    float field_560;
+    std::uint32_t release_guard, unread_cleared_word;
+    SprtInf* root;
+    SprtInf* parent;
+    float local_slowdown;
     void* geometry;
     SprtFuncBaseInf* callback;
     std::uint32_t geometry_bytes;
-    // Lifecycle view used by the renderer/retirement pipeline. Keep the
-    // original field_570 spelling for the already-exact clear_field_570 ABI.
-    union {
-        std::uint32_t field_570;
-        std::uint32_t retirement_state;
-    };
-    std::uint32_t field_574;
-    std::uint8_t field_578, field_579;
-    Matrix4 matrix_57c;
-    FVector vector_5bc;
+    // Lifecycle state used by the renderer/retirement pipeline.
+    std::uint32_t retirement_state;
+    std::uint32_t spawn_flags;
+    std::uint8_t unread_text_setting, unread_text_setting_pair;
+    Matrix4 transform_matrix;
+    FVector entity_position;
     // Native callers publish different callback-owner pointers at +5C8.
     void* user_data;
-    std::uint32_t field_5cc;
-    FVector vector_5d0;
-    AnimationEntryCallback field_5dc;
-    AnimationScriptCallback field_5e0;
+    std::uint32_t effective_color;
+    FVector accumulated_rotation;
+    AnimationEntryCallback update_callback;
+    AnimationScriptCallback sprite_remap_callback;
     SprtInf() noexcept;
     ~SprtInf() noexcept;
-    // Nonzero field_550 enters the native repeated-handle-clear loop.
+    // Nonzero release_guard enters the native repeated-handle-clear loop.
     void release_resources();
     void* allocate_geometry(std::int32_t bytes);
     AnmVariables& variables();
     SprtInf* find_child(std::int32_t identifier, std::int32_t ordinal);
     void clear_flag0_recursively();
     void set_flag0_recursively();
-    void clear_flag_4b4_recursively();
-    void set_flag_4b4_recursively();
+    void resume_recursively();
+    void suspend_recursively();
     void copy_base(const SprtInf* source);
-    void clear_field_570();
+    void clear_retirement_state();
     void clear_pending_fields();
-    void set_field_5dc(AnimationEntryCallback value);
-    void set_field_5e0(AnimationScriptCallback value);
+    void set_update_callback(AnimationEntryCallback value);
+    void set_sprite_remap_callback(AnimationScriptCallback value);
     std::int32_t* integer_argument(std::int32_t* value, std::uint16_t mask, std::int32_t index);
     float* float_argument(float* value, std::uint16_t mask, std::int32_t index);
     std::int32_t integer_value(std::int32_t value);
@@ -254,7 +237,7 @@ public:
     std::int32_t submit_draw();
     float texture_v(std::int32_t corner);
     bool is_active() const;
-    void clear_flag_02();
+    void hide();
     FVector& position(FVector& output);
     // Recursive raw world-position composition used by VM child spawning.
     FVector& world_position_for_spawn(FVector& output);
@@ -314,7 +297,7 @@ public:
     void set_texture_rectangle(std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height);
     void set_scale_x(float x);
     void set_scale_y(float y);
-    void set_scale_58(float x, float y);
+    void set_secondary_scale(float x, float y);
     void interpolate_scale(std::int32_t duration, std::int32_t mode, float x, float y);
     void interpolate_scale_range(std::int32_t duration, std::int32_t mode,
                                  const Vector2& from, const Vector2& to);
@@ -332,9 +315,9 @@ public:
     void interrupt_mode1();
     void set_alpha(std::uint8_t alpha);
     void interpolate_alpha(std::int32_t duration, std::int32_t mode, std::uint8_t alpha);
-    void set_alpha_494(std::uint8_t alpha);
-    void interpolate_alpha_494(std::int32_t duration, std::int32_t mode, std::uint8_t alpha);
-    FVector& vector_5bc_ref();
+    void set_secondary_alpha(std::uint8_t alpha);
+    void interpolate_secondary_alpha_to(std::int32_t duration, std::int32_t mode, std::uint8_t alpha);
+    FVector& entity_position_ref();
     Vector2& scale_ref();
     void interpolate_position(std::int32_t duration, std::int32_t mode,
                               const FVector& from, const FVector& to);
@@ -342,10 +325,10 @@ public:
     // Writes flags.scale_mode (SprtInf +0x4A4).
     void set_scale_mode(std::uint8_t mode);
     void update_layer();
-    void set_flag_byte_01(std::uint32_t value);
-    void set_flag_4b0_bit1(std::uint8_t value);
+    void set_blend_mode(std::uint32_t value);
+    void set_keep_on_file_detach(std::uint8_t value);
     std::uint8_t color_alpha() const;
-    FVector& vector_484_44cb00();
+    FVector& position_offset_ref();
     SprtGroupInf* previous_file();
     void interpolate_secondary_alpha(std::int32_t frames, std::int32_t curve,
     std::uint8_t start, std::uint8_t end);
@@ -357,12 +340,12 @@ public:
     const Vector2& from, const Vector2& to);
     void interpolate_uv_scale(std::int32_t frames, std::int32_t curve,
     const Vector2& from, const Vector2& to);
-    void configure_45d150(std::int32_t frames, const FVector& from,
+    void interpolate_position_bezier(std::int32_t frames, const FVector& from,
     const FVector& tangent_first, const FVector& to,
     const FVector& tangent_last);
-    SprtID find_child_handle_44c830(int identifier, int ordinal);
+    SprtID find_child_handle(int identifier, int ordinal);
     void release_geometry();
-    void set_position_forward_450320(const FVector& position);
+    void set_position_through_pool(const FVector& position);
     void start_stage();
     void finish_stage();
 };
@@ -384,7 +367,7 @@ struct AnimationPool {
     PooledAnimation* end() noexcept { return records + capacity; }
     PooledAnimation& operator[](std::size_t index) { return records[index]; }
 };
-static_assert(offsetof(AnimationFlags, field_0d) == 0x0d);
+static_assert(offsetof(AnimationFlags, unused_byte_after_scale_mode) == 0x0d);
 static_assert(sizeof(AnimationBase) == 0x4c0);
 static_assert(offsetof(AnimationBase, texture_offset_u) == 0x78);
 static_assert(offsetof(AnimationBase, texture_offset_v) == 0x7c);
@@ -392,11 +375,11 @@ static_assert(offsetof(AnimationBase, variables) == 0x444);
 static_assert(offsetof(AnimationBase, flags) == 0x498);
 #if defined(_M_IX86)
 static_assert(sizeof(SprtInf) == 0x5e4);
-static_assert(offsetof(SprtInf, link_4ec) == 0x4ec);
+static_assert(offsetof(SprtInf, renderer_link) == 0x4ec);
 static_assert(sizeof(AnimationChildLinks) == 0x28);
 static_assert(offsetof(SprtInf, child_links) == 0x514);
-static_assert(offsetof(SprtInf, link_53c) == 0x53c);
-static_assert(offsetof(SprtInf, matrix_57c) == 0x57c);
+static_assert(offsetof(SprtInf, retirement_link) == 0x53c);
+static_assert(offsetof(SprtInf, transform_matrix) == 0x57c);
 static_assert(sizeof(PooledAnimation) == 0x600);
 static_assert(offsetof(PooledAnimation, active) == 0x5f8);
 static_assert(sizeof(AnimationPool) == 0x6000000);

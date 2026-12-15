@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "ItemRewardPopupQueue.hpp"
 #include "SprtCtrlInf.hpp"
 #include "ClockScalar.hpp"
@@ -60,12 +61,10 @@ failed:
     return nullptr;
 }
 
-extern const float native_eight_56d7bc;
 extern const float popup_half_width;
 extern const float popup_origin_x;
 extern const float popup_origin_y;
 extern const float popup_bonus_line_step;
-extern const float native_two_56c8d0;
 
 std::int32_t SmallScoreInf::draw() {
     current_animation_pool->select_draw_layer(21, view_index);
@@ -76,11 +75,11 @@ std::int32_t SmallScoreInf::draw() {
     for (i = 0; i < 13; ++i, ++entry) {
         if (!entry->active) continue;
         float spacing;
-        if (entry->age.less_than(8)) spacing = native_eight_56d7bc / entry->age.fraction();
-        else spacing = native_eight_56d7bc;
-        animation_1c.set_position_x(entry->position.x - (float(entry->length) * spacing) / native_two_56c8d0);
-        animation_1c.set_position_y(entry->position.y);
-        animation_1c.set_packed_color(entry->color);
+        if (entry->age.less_than(8)) spacing = constants::eight / entry->age.fraction();
+        else spacing = constants::eight;
+        digit_animation.set_position_x(entry->position.x - (float(entry->length) * spacing) / constants::two);
+        digit_animation.set_position_y(entry->position.y);
+        digit_animation.set_packed_color(entry->color);
         float dx = context->player()->position_ref().x - entry->position.x;
         float dy = context->player()->position_ref().y - entry->position.y;
         std::int32_t alpha = std::int32_t(dx * dx + dy * dy);
@@ -90,19 +89,19 @@ std::int32_t SmallScoreInf::draw() {
         std::uint8_t* digit = &entry->digits[entry->length - 1];
         for (std::int32_t remaining = entry->length; remaining > 0; --remaining) {
             if (entry->age.less_than(52 - remaining * 2) || *digit == 10) {
-                animation_1c.select_sprite(*digit + 289);
-                animation_1c.set_alpha(alpha);
+                digit_animation.select_sprite(*digit + 289);
+                digit_animation.set_alpha(alpha);
             } else if (entry->age.less_than(56 - remaining * 2)) {
-                animation_1c.select_sprite(*digit + 300);
-                animation_1c.set_alpha(alpha);
+                digit_animation.select_sprite(*digit + 300);
+                digit_animation.set_alpha(alpha);
             } else if (entry->age.less_than(60 - remaining * 2)) {
-                animation_1c.select_sprite(*digit + 310);
-                animation_1c.set_alpha(alpha);
+                digit_animation.select_sprite(*digit + 310);
+                digit_animation.set_alpha(alpha);
             } else goto next_digit;
-            animation_1c.set_width(animation_1c.sprite_data()->extent_4c);
-            current_animation_pool->draw_quad_mode0(&animation_1c);
+            digit_animation.set_width(digit_animation.sprite_data()->width);
+            current_animation_pool->draw_quad_mode0(&digit_animation);
         next_digit:
-            animation_1c.vector_5bc_ref().x += spacing;
+            digit_animation.entity_position_ref().x += spacing;
             --digit;
         }
     }
@@ -136,9 +135,9 @@ std::int32_t SmallScoreInf::initialize(std::int32_t index) {
     animation_file = current_ascii->animation_file;
     update_node = register_update_disabled(25, update_item_reward_popup_queue, this);
     draw_node = register_draw_disabled(51, draw_item_reward_popup_queue, this);
-    animation_file->initialize_sprite(&animation_1c, 289);
-    animation_1c.base.flags.bits_0b.viewport_placement_mode = 2;
-    animation_1c.base.flags.scale_mode = 3;
+    animation_file->initialize_sprite(&digit_animation, 289);
+    digit_animation.base.flags.placement_bits.viewport_placement_mode = 2;
+    digit_animation.base.flags.scale_mode = 3;
     select_context(index);
     session.context(index).set_item_reward_popup_queue(this);
     return 0;

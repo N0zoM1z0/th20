@@ -16,34 +16,34 @@ std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 std::int32_t SprtCtrlInf::draw_strip_mode11(SprtInf* animation,
         void* stream, std::int32_t vertex_count) {
     if (vertex_count<3) return -1;
-    if (*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E70))
+    if (quad_count)
         flush_draws();
-    if (((animation->base.flags.word_04>>21)&1u)==0) {
-        animation->base.flags.word_04 |= 0x200000u;
+    if (((animation->base.flags.state_flags>>21)&1u)==0) {
+        animation->base.flags.state_flags |= 0x200000u;
         auto* current=reinterpret_cast<sprtVERTEXC*>(stream);
         for (std::int32_t i=0; i<vertex_count; ++i) {
-            current->position.x+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD0);
-            current->position.y+=*reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(this)+0xD4);
+            current->position.x+=viewport_offset_x;
+            current->position.y+=viewport_offset_y;
             ++current;
         }
     }
-    if (*reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E)!=3) {
+    if (vertex_stream_cache!=3) {
         process_graphics.get_device()->SetFVF(0x144);
-        *reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E)=3;
+        vertex_stream_cache=3;
     }
     this->prepare_texture_states(animation);
     SprtDataInf* sprite=animation->sprite_data();
-    if (*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08)!=sprite->texture_id) {
-        *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08)=sprite->texture_id;
+    if (texture_id!=sprite->texture_id) {
+        texture_id=sprite->texture_id;
         process_graphics.get_device()->SetTexture(0,
             this->texture_for_sprite(
-                *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08)));
+                texture_id));
     }
     graphics_disable_depth_writes(&process_graphics);
-    if (*reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E)!=1) {
+    if (vertex_stream_cache!=1) {
         process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(6),0);
         process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(3),0);
-        *reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E)=1;
+        vertex_stream_cache=1;
     }
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLEFAN,vertex_count-2,stream,sizeof(sprtVERTEXC));
     return 0;

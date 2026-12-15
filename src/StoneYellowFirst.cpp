@@ -57,10 +57,10 @@ using namespace th20;
 #undef YELLOW_FIRST_OWNER
 
 void StoneYellowReimuInf::initialize_focused_option(PlayerOption* option,int) {
-    option->field_11c = &PlayerOption::default_option_motion;
+    option->focused_motion = &PlayerOption::default_option_motion;
 }
 void StoneYellowReimuInf::initialize_unfocused_option(PlayerOption* option,int) {
-    option->field_120 = &PlayerOption::default_option_motion;
+    option->unfocused_motion = &PlayerOption::default_option_motion;
 }
 
 namespace th20 {

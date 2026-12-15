@@ -1,7 +1,7 @@
+#include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "Session.hpp"
 namespace th20 {
-extern const float native_negative_pi, native_two;
 void PlayerShotController::initialize(std::int32_t index) {
     select_context(index);
     field_12558=context->player()->shot_data_value();
@@ -12,10 +12,10 @@ void PlayerShotController::initialize(std::int32_t index) {
         auto& link=shot.link; link.initialize(&shot);
         auto& destination=free; destination.append(&shot.link);
     }
-    reset_timer_12400(-1);
+    set_shot_frame(-1);
     timer_12410=-1;
     timer_12420=0;
-    angle_12560=native_negative_pi/native_two;
+    fire_angle=constants::negative_pi/constants::two;
     field_12564=0.0f;
     timer_12568=0;
     field_12460=1;

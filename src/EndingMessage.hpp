@@ -22,7 +22,7 @@ struct EndingInstruction {
 
 struct EndingResource {
     struct Entry {
-        std::uint32_t field_00;
+        std::uint32_t unread_leading_word;
         std::uint32_t script_offset;
     } entries[1];
 };
@@ -63,7 +63,7 @@ public:
 // interpreter at +0x18.
 class EndingInf : public th20::TaskInf {
 public:
-    std::uint32_t field_10;
+    std::uint32_t unread_task_word;
     th20::EndingResource* script_resource;
     th20::EndingMsgInf* message;
     std::int32_t ending_index;

@@ -13,24 +13,24 @@ using StoneEnemyRecord = ::StoneEnemyInf;
 class StoneEnemyCtrlInf {
 public:
     IntrusiveList<StoneEnemyRecord> records;
-    Timer timer_18, timer_28;
-    FloatInterpolation scalar_38;
-    Interpolation<std::uint8_t> scalar_64;
-    FloatInterpolation scalar_84;
-    std::uint8_t byte_b0 = 0;
+    Timer appearance_timer, gauge_fill_timer;
+    FloatInterpolation announcement_scale;
+    Interpolation<std::uint8_t> announcement_alpha;
+    FloatInterpolation gauge_drain;
+    std::uint8_t stone_active = 0;
     void add_record(std::int32_t enemy_handle, std::int32_t color);
     void update();
     void draw_announcement();
     StoneEnemyCtrlInf();
     ~StoneEnemyCtrlInf();
-    std::uint8_t byte_b0_value();
+    std::uint8_t stone_active_value();
     std::int32_t dominant_stone_class();
 };
 extern StoneEnemyCtrlInf* process_stone_enemies;
 StoneEnemyCtrlInf* stone_enemy_controller();
 #if defined(_M_IX86)
 static_assert(sizeof(StoneEnemyCtrlInf)==0xb4);
-static_assert(offsetof(StoneEnemyCtrlInf,byte_b0)==0xb0);
+static_assert(offsetof(StoneEnemyCtrlInf,stone_active)==0xb0);
 #endif
 struct Context;
 using Weapon = ::StoneBaseInf;
@@ -38,21 +38,21 @@ struct PlayerOption;
 class RenderMeshInf;
 class WeaponStoneInf : public TaskInf {
 public:
-    Timer timer_10;
-    SprtID handle_20;
+    Timer active_frames;
+    SprtID aura;
     SprtGroupInf* animation_file;
-    Weapon* weapon_28;
-    Weapon* weapon_2c;
-    Weapon* weapon_30;
-    Weapon* weapon_34;
+    Weapon* main_stone;
+    Weapon* focused_stone;
+    Weapon* unfocused_stone;
+    Weapon* passive_stone;
     OverlayCounter counter;
     RenderMeshInf* mesh;
-    Timer timer_44;
+    Timer progress_mesh_timer;
     std::int32_t phase;
     FVector position;
-    Timer timer_64;
+    Timer bullet_cancel_timer;
     float radius;
-    std::uint8_t byte_78;
+    std::uint8_t phase_shot_active;
     std::int32_t view_index;
     Context* context;
     WeaponStoneInf();
@@ -79,8 +79,8 @@ public:
     ~WeaponStoneInf() override;
     std::int32_t retire_for_transition();
     std::int32_t reset_for_stage();
-    void clear_field_78();
-    void set_field_78();
+    void clear_phase_shot_active();
+    void set_phase_shot_active();
     void enable() override;
     void disable() override;
     bool phase_one();

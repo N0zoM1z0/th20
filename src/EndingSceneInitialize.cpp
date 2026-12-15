@@ -12,7 +12,7 @@
 namespace th20 {
 EndingInf* current_ending = nullptr;
 extern const char* ending_message_paths[23];
-extern const char native_front_resource_error_56f610[];
+extern const char corrupt_data_message[];
 const char* stage_background_path(const char* name);
 std::int32_t __cdecl ending_update_callback(void* owner);
 extern template EndingMsgInf* DiagnosticAllocator::allocate_object<EndingMsgInf>(
@@ -27,11 +27,11 @@ std::int32_t __cdecl ending_draw_callback(void* owner) {
 
 std::int32_t Session::select_ending() {
     if (session.clamped_continue_count() == 0) {
-        field_2b8 = player_record(0)->field_08_value() * 8 + player_record(0)->field_0c_value();
+        ending_index = player_record(0)->character_value() * 8 + player_record(0)->main_stone_value();
     } else {
-        field_2b8 = player_record(0)->field_08_value() + 16;
+        ending_index = player_record(0)->character_value() + 16;
     }
-    return field_2b8;
+    return ending_index;
 }
 
 std::int32_t ScoreInf::ending_seen(std::uint32_t index) {
@@ -82,7 +82,7 @@ std::int32_t EndingInf::initialize() {
     script_resource = reinterpret_cast<EndingResource*>(
         read_game_resource(stage_background_path(ending_message_paths[ending_index]), nullptr, 0));
     if (!script_resource) {
-        report_log_message(&diagnostic_log, native_front_resource_error_56f610);
+        report_log_message(&diagnostic_log, corrupt_data_message);
         return -1;
     }
     message = process_allocator->allocate_object<EndingMsgInf>(

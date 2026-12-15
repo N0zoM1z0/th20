@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "StageResource.hpp"
 
 #include "SprtCtrlInf.hpp"
@@ -14,7 +15,6 @@
 
 namespace th20 {
 
-extern const float native_zero_56e0e8;
 
 std::int32_t __fastcall graphics_enable_fog(Graphics* graphics);
 std::int32_t __fastcall graphics_disable_fog(Graphics* graphics);
@@ -39,7 +39,7 @@ std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
     current_animation_pool->flush_draws();
     graphics_enable_fog(&process_graphics);
     reinterpret_cast<NativeGraphicsModeAction&>(process_graphics)
-        .select_view_477520(3);
+        .select_camera_viewport(3);
     current_animation_pool
         ->set_draw_mode(1);
 
@@ -55,8 +55,7 @@ std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
                                           cursor.instance->position.z);
             if (object.is_outside_viewport(
                     instance_offset,
-                    *reinterpret_cast<const float*>(
-                        reinterpret_cast<const std::uint8_t*>(this) + 0x32c4),
+                    script_state.scalars.cull_distance_squared,
                     process_graphics.viewports[3]) != 0) {
                 ++render_counts.culled_objects;
                 *reinterpret_cast<std::uint16_t*>(
@@ -76,7 +75,7 @@ std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
                 switch (primitive_type) {
                 case 0:
                     original_rotation = animation->rotation_y_value();
-                    if (animation->base.flags.bytes_00.animation_mode >= 4) {
+                    if (animation->base.flags.modes.animation_mode >= 4) {
                         NativeDrawVectorScratch local_position;
                         local_position.x = cursor.primitive->position_x;
                         local_position.y = cursor.primitive->position_y;
@@ -84,7 +83,7 @@ std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
 
                         if (*reinterpret_cast<const float*>(
                                 reinterpret_cast<const std::byte*>(&object) + 0x0c) !=
-                            native_zero_56e0e8) {
+                            constants::zero) {
                             D3DXMATRIX rotation;
                             D3DXVECTOR3 transformed_position;
                             D3DXMatrixIdentity(&rotation);
@@ -99,25 +98,25 @@ std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
                                     reinterpret_cast<const std::byte*>(&object) + 0x0c)));
                         }
 
-                        animation->vector_5bc.x =
+                        animation->entity_position.x =
                             local_position.x + cursor.instance->position.x;
-                        animation->vector_5bc.y =
+                        animation->entity_position.y =
                             local_position.y + cursor.instance->position.y;
-                        animation->vector_5bc.z =
+                        animation->entity_position.z =
                             local_position.z + cursor.instance->position.z;
 
-                        if (cursor.primitive->scale_x != native_zero_56e0e8) {
+                        if (cursor.primitive->scale_x != constants::zero) {
                             animation->set_scale_x(cursor.primitive->scale_x /
-                                animation->sprite_data()->extent_4c);
+                                animation->sprite_data()->width);
                         }
-                        if (cursor.primitive->scale_y != native_zero_56e0e8) {
+                        if (cursor.primitive->scale_y != constants::zero) {
                             animation->set_scale_y(cursor.primitive->scale_y /
-                                animation->sprite_data()->extent_48);
+                                animation->sprite_data()->height);
                         }
                     }
 
-                    if (animation->base.flags.bytes_00.animation_mode == 8 ||
-                        animation->base.flags.bytes_00.animation_mode == 24) {
+                    if (animation->base.flags.modes.animation_mode == 8 ||
+                        animation->base.flags.modes.animation_mode == 24) {
                         graphics_enable_fog(&process_graphics);
                     } else {
                         graphics_disable_fog(&process_graphics);

@@ -10,8 +10,8 @@ struct Graphics;
 // Graphics receiver. Graphics inherits this at offset zero; method symbols
 // retain the original NativeGraphicsModeAction owner name.
 struct NativeGraphicsModeAction {
-    void set_mode_44f720(int mode, int variant);
-    void set_mode_44f700(int mode, int variant);
+    void select_screen_viewport(int mode, int variant);
+    void forward_select_screen_viewport(int mode, int variant);
     void set_clip(int value);
     void reset_stage();
     void reset_view();
@@ -19,7 +19,7 @@ struct NativeGraphicsModeAction {
     void recompute_current(ViewportState* state, NativeViewport* adjusted);
     void prepare_device(ViewportState* state);
     void recompute_view(ViewportState* state);
-    void select_view_477520(int index);
+    void select_camera_viewport(int index);
 };
 
 } // namespace th20

@@ -29,7 +29,7 @@
 
 namespace th20 {
 extern InputButtonState* process_input_views[4];
-extern std::int32_t native_screen_stopped_5ba518;
+extern std::int32_t screen_effect_cancel_frames;
 
 const char* ending_message_paths[23] = {
     "e00a0.msg", "e00a1.msg", "e00a2.msg", "e00a3.msg",
@@ -102,10 +102,10 @@ int EndingMsgInf::execute_frame() {
                 const int spacing = std::atoi(&separator[1]);
                 separator = std::strchr(&separator[1], ',');
                 std::pmr::string ruby(&separator[1]);
-                ENDING_TEXT_QUEUE->enqueue_470180(std::function<void()>(
+                ENDING_TEXT_QUEUE->enqueue_task(std::function<void()>(
                     EndingRubyText(this, ruby, horizontal, spacing, ruby_lines[line_index].resolve())));
             } else {
-                ENDING_TEXT_QUEUE->enqueue_470180(std::function<void()>(
+                ENDING_TEXT_QUEUE->enqueue_task(std::function<void()>(
                     EndingText(this, text, lines[line_index].resolve())));
                 ++line_index;
                 if (line_index >= 5) line_index = 0;
@@ -141,7 +141,7 @@ int EndingMsgInf::execute_frame() {
                 process_sound.request_effect(0, 0);
                 wait = 0;
                 line_index = 0;
-                native_screen_stopped_5ba518 = 0;
+                screen_effect_cancel_frames = 0;
                 break;
             }
             if (!ENDING_TASK->skip_locked() &&
@@ -149,7 +149,7 @@ int EndingMsgInf::execute_frame() {
                 wait % 6 == 0) {
                 wait = 0;
                 line_index = 0;
-                native_screen_stopped_5ba518 = 0;
+                screen_effect_cancel_frames = 0;
                 break;
             }
             goto next_frame;

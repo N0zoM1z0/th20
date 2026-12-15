@@ -7,18 +7,18 @@ namespace th20 {
 extern GameRandom progress_random;
 void __fastcall set_animation_flag_byte_01_zero(SprtInf* animation);
 std::int32_t EffectLineEffectInf::configure_gray(const FVector& position, std::int32_t unused_token) {
-    vertices_08[0].x=0.0f;
-    vertices_08[0].y=0.0f;
-    angle_308=progress_random.range(3.1415927f);
-    timer_30c = 1;
+    points[0].x=0.0f;
+    points[0].y=0.0f;
+    direction=progress_random.range(3.1415927f);
+    age = 1;
     std::int32_t tail_alpha=0;
     for (std::int32_t index=0;index<64;++index) {
-        colors_208[index].value=0xff505050u;
+        colors[index].value=0xff505050u;
         if (index < 8) {
-            colors_208[index].channels.blue = static_cast<std::uint8_t>(255-(index<<5));
+            colors[index].channels.blue = static_cast<std::uint8_t>(255-(index<<5));
         }
         if (index >= 32) {
-            colors_208[index].channels.alpha = static_cast<std::uint8_t>(255-(tail_alpha<<4));
+            colors[index].channels.alpha = static_cast<std::uint8_t>(255-(tail_alpha<<4));
             ++tail_alpha;
         }
     }

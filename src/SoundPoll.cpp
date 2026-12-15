@@ -151,7 +151,7 @@ command_loop:
             process_sound.fade_out(static_cast<float>(command->argument));
             break;
         case 6:
-            if (process_graphics.configuration.value_75 == 1) {
+            if (process_graphics.configuration.music_mode == 1) {
                 if (stream) {
                     if (stream->busy) {
                         ecl_diagnostic_hint("locked\n");
@@ -163,7 +163,7 @@ command_loop:
             }
             break;
         case 7:
-            if (process_graphics.configuration.value_75 == 1) {
+            if (process_graphics.configuration.music_mode == 1) {
                 if (stream) {
                     if (stream->busy)
                     goto effects_pending;
@@ -193,7 +193,7 @@ command_loop:
     if (repeat)
         goto command_loop;
 effects_pending:
-    if (!process_graphics.configuration.value_76)
+    if (!process_graphics.configuration.sound_effects_enabled)
         return commands[0].type;
     {
         std::lock_guard<std::recursive_mutex> guard(process_locks.slot(11));

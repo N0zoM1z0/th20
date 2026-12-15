@@ -8,14 +8,14 @@
 namespace th20 {
 
 
-std::int32_t LaserInfiniteInf::slot_18() {
+std::int32_t LaserInfiniteInf::advance() {
     if (((flags >> 5) & 1u) != 0)
         return 0;
-    if (runtime_state_6d8 == nullptr)
+    if (hit_data == nullptr)
         return 0;
     flags |= 0x20;
     flags &= ~0x40u;
-    slot_08();
+    run_commands();
     if (active_commands != 0) {
         if (((active_command_words.low >> 30) & 1u) != 0) {
             if (commands.at(5).timer.at_most(0)) {
@@ -24,13 +24,13 @@ std::int32_t LaserInfiniteInf::slot_18() {
                 commands.at(5).timer--;
             }
         }
-        if (field_6cc != 0)
-            --field_6cc;
+        if (cancel_protection_frames != 0)
+            --cancel_protection_frames;
     }
-    if (parameters.length_limit > field_74) {
-        field_74 += field_7c * static_cast<float>(default_timer_clock);
-        if (field_74 > parameters.length_limit)
-            field_74 = parameters.length_limit;
+    if (parameters.length_limit > length) {
+        length += speed * static_cast<float>(default_timer_clock);
+        if (length > parameters.length_limit)
+            length = parameters.length_limit;
     }
     angle = add_angles(angle, parameters.angular_velocity * static_cast<float>(default_timer_clock));
     position = parameters.position;
@@ -54,10 +54,10 @@ std::int32_t LaserInfiniteInf::slot_18() {
         if (age.at_least(parameters.grow_time)) {
             age = 0;
             state = 2;
-            speed = parameters.width;
+            width = parameters.width;
             goto sustained;
         }
-        speed = parameters.width * age.fraction() / static_cast<float>(parameters.grow_time);
+        width = parameters.width * age.fraction() / static_cast<float>(parameters.grow_time);
         break;
     sustained:
     case 2:
@@ -71,7 +71,7 @@ std::int32_t LaserInfiniteInf::slot_18() {
     case 5:
         if (age.at_least(parameters.shrink_time))
             return 1;
-        speed = parameters.width - parameters.width * age.fraction() / static_cast<float>(parameters.shrink_time);
+        width = parameters.width - parameters.width * age.fraction() / static_cast<float>(parameters.shrink_time);
         break;
     }
     return 0;

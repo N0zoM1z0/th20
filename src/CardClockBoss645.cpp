@@ -3,6 +3,7 @@
 // MSVC floating-point exception mode. Native calls __ftol2_sse_excpt, not
 // ordinary __ftol2_sse; there are no inserted NOPs or hand opcodes.
 // Every original E8 / PE HIGHLOW target and physical offset is preserved.
+#include "FloatConstants.hpp"
 #include "Card.hpp"
 #include "ReplayRecords.hpp"
 #include "Session.hpp"
@@ -24,25 +25,25 @@ void CardInf::process_clock() {
     } else if (((this->spell_flags.bits>>6)&1u)!=0) {
         this->last_frames=this->frames;
         this->elapsed=window_state.current_seconds()-this->start_time;
-        const double fraction=std::fmod(this->elapsed,native_card_tick_seconds_56fe60);
+        const double fraction=std::fmod(this->elapsed,constants::card_tick_seconds);
         this->elapsed-=fraction;
-        if(fraction >= native_card_tick_seconds_56fe60/native_card_double_two_56fe68)
-            this->elapsed+=native_card_tick_seconds_56fe60;
+        if(fraction >= constants::card_tick_seconds/constants::two_double)
+            this->elapsed+=constants::card_tick_seconds;
         std::int32_t seconds=static_cast<std::int32_t>(std::floor(this->elapsed));
         if (seconds>=1000) seconds=999;
         std::int32_t hundredths=static_cast<std::int32_t>(
-            (this->elapsed-std::floor(this->elapsed))*native_card_double_hundred_56fe70);
+            (this->elapsed-std::floor(this->elapsed))*constants::one_hundred_double);
         this->encode_time(seconds,hundredths);
         this->elapsed=0.0;
         this->spell_flags.bits &=~0x40u;
         if (current_game_controller->restart()==0) {
             const std::int32_t encoded=this->encoded_time;
-            std::int32_t diff=session.clamped_field_1f4();
+            std::int32_t diff=session.clamped_stage();
             auto* record=current_replay_record->primary_record(diff)+0x1c;
             const std::uint32_t offset=this->capture_index*4;
             *reinterpret_cast<std::int32_t*>(record+offset)=encoded;
         } else {
-            std::int32_t diff=session.clamped_field_1f4();
+            std::int32_t diff=session.clamped_stage();
             auto* record=current_replay_record->alternate_record(diff)+0x1c;
             const std::uint32_t offset=this->capture_index*4;
             this->encoded_time=*reinterpret_cast<std::int32_t*>(record+offset);

@@ -16,7 +16,7 @@ struct EnemyHealthFlags {
 // The real 28-byte value at EnemyState+18c. Integer storage preserves native
 // modulo32 accounting; queries and division interpret the required signed bits.
 struct EnemyHealth {
-    std::uint32_t health, field_04, phase_health, scaled_health, threshold, damage;
+    std::uint32_t health, initial_health, phase_health, scaled_health, threshold, damage;
     EnemyHealthFlags flags;
 
     EnemyHealth();

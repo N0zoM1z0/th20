@@ -1,0 +1,79 @@
+#include "FloatConstants.hpp"
+#include "PlayfieldExtents.hpp"
+
+namespace th20 {
+namespace constants {
+extern const float one = 1.0f;
+extern const float two = 2.0f;
+extern const float three = 3.0f;
+extern const float three_and_a_half = 3.5f;
+extern const float four = 4.0f;
+extern const double scheduler_poll_interval = 0.013;
+extern const double scheduler_refresh_interval = 0.019;
+extern const double frame_sleep_threshold = 1.5;
+extern const double scheduler_bias = 2.5;
+extern const double window_pacing_bias = 3.5;
+extern const float sixteen = 16.0f;
+extern const float thirty_two = 32.0f;
+extern const float one_hundred_twenty_eight = 128.0f;
+extern const float three_hundred_eighty_four = playfield::width;
+extern const float four_hundred_eighty = 480.0f;
+extern const float six_hundred_forty = 640.0f;
+extern const float one_thousand_twenty_four = 1024.0f;
+extern const float negative_five_hundred_twelve = -512.0f;
+extern const float eight = 8.0f;
+extern const float four_hundred_forty_eight = playfield::height;
+extern const float zero = 0.0f;
+extern const float half = 0.5f;
+extern const float pi = 3.1415927410125732f;
+extern const float negative_one = -1.0f;
+extern const float one_hundredth = 0.01f;
+extern const float negative_two_hundred_fifty_six = -256.0f;
+extern const float ten = 10.0f;
+extern const float two_hundred = 200.0f;
+extern const float two_hundred_twenty_four = 224.0f;
+extern const float fifty_nine = 59.0f;
+extern const float one_tenth = 0.1f;
+extern const float six = 6.0f;
+extern const float five_hundred_twelve = 512.0f;
+extern const float thirty = 30.0f;
+extern const float seven = 7.0f;
+extern const float nine = 9.0f;
+extern const float twelve = 12.0f;
+extern const float fourteen = 14.0f;
+extern const float twenty_three = 23.0f;
+extern const float twenty_four = 24.0f;
+extern const float thirty_five = 35.0f;
+extern const float forty_seven = 47.0f;
+extern const float negative_four = -4.0f;
+extern const float two_point_one = 2.1f;
+extern const float four_point_seven = 4.7f;
+extern const float sixty_four = 64.0f;
+extern const float seventy = 70.0f;
+extern const float eighty = 80.0f;
+extern const float one_hundred_ten = 110.0f;
+extern const float eight_hundred = 800.0f;
+extern const float one_thousand_two_hundred = 1200.0f;
+extern const float two_thousand = 2000.0f;
+extern const float two_thousand_forty_eight = 2048.0f;
+extern const float stage_cull_distance = 3100.0f;
+extern const float four_thousand_eight_hundred = 4800.0f;
+extern const float negative_ten = -10.0f;
+extern const float negative_fifteen = -15.0f;
+extern const float negative_twenty = -20.0f;
+extern const float negative_thirty = -30.0f;
+extern const float negative_forty = -40.0f;
+extern const float negative_fifty = -50.0f;
+extern const float negative_one_hundred_ninety_two = -192.0f;
+extern const float twenty_eight = 28.0f;
+extern const float negative_sixty_four = -64.0f;
+extern const float negative_four_hundred_forty_eight = -448.0f;
+extern const float negative_nine_hundred_ninety_eight = -998.0f;
+extern const double card_tick_seconds = 0.0167;
+extern const double two_double = 2.0;
+extern const float ninety_six = 96.0f;
+extern const float forty = 40.0f;
+extern const float three_quarters = 0.75f;
+extern const float negative_thirty_two = -32.0f;
+} // namespace constants
+} // namespace th20

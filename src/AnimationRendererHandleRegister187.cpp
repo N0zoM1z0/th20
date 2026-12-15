@@ -7,7 +7,7 @@
 #include <cstdint>
 #include <cstddef>
 namespace th20 {
-SprtID SprtCtrlInf::register_44c8f0(SprtInf* anim) {
+SprtID SprtCtrlInf::assign_handle(SprtInf* anim) {
     this->generation.operator++(0);
     this->generation &= 0xFFFFu;
     if (this->generation.slot_matches(0)) {

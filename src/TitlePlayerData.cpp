@@ -6,7 +6,7 @@
 #include <cstring>
 
 void StoneMenuInf::set_preview_character(std::int32_t character) {
-    handle_e4.interrupt_offset_7(character);
+    character_preview.interrupt_offset_7(character);
 }
 
 namespace th20 {
@@ -52,21 +52,21 @@ std::int32_t TitleInf::update_player_data() {
     case 0:
         stone_menu_info()->transition(2);
         stone_menu_info()->set_preview_character(0);
-        show_spells = cursor_24.current_value();
+        show_spells = menu_cursor.current_value();
         if (show_spells == 1) {
-            cursor_108.set_count((count_spells_by_kind(cursor_bc.current_value()) + 9) / 10);
-            cursor_108 = 0;
-            cursor_108.set_wrapping(1);
+            page_cursor.set_count((count_spells_by_kind(difficulty_cursor.current_value()) + 9) / 10);
+            page_cursor = 0;
+            page_cursor.set_wrapping(1);
         }
         {
-            cursor_24.set_count(16);
-            cursor_24 = 0;
-            cursor_bc.set_count(5);
-            cursor_bc = 1;
-            cursor_bc.set_wrapping(1);
+            menu_cursor.set_count(16);
+            menu_cursor = 0;
+            difficulty_cursor.set_count(5);
+            difficulty_cursor = 1;
+            difficulty_cursor.set_wrapping(1);
             set_substate(1);
             spawn_handle(0x48);
-            spawn_handle(cursor_bc.current_value() + 0x40);
+            spawn_handle(difficulty_cursor.current_value() + 0x40);
             spawn_handle(0x49);
             spawn_handle(0x4a);
             spawn_handle(0x4b);
@@ -82,53 +82,53 @@ std::int32_t TitleInf::update_player_data() {
         break;
     case 2:
         {
-            cursor_24.snapshot();
-            cursor_bc.snapshot();
-            cursor_108.snapshot();
+            menu_cursor.snapshot();
+            difficulty_cursor.snapshot();
+            page_cursor.snapshot();
         }
         if (PLAYER_DATA_INPUT(repeated_or_pressed, 0x10)) {
-            cursor_bc.prev();
+            difficulty_cursor.prev();
             send_event_2(0x4b);
         }
         if (PLAYER_DATA_INPUT(repeated_or_pressed, 0x20)) {
-            cursor_bc.next();
+            difficulty_cursor.next();
             send_event_2(0x4c);
         }
-        if (cursor_bc.changed()) {
+        if (difficulty_cursor.changed()) {
             {
                 process_sound.request_effect(10, 0);
-                interrupt_and_clear_handle(cursor_bc.previous_value() + 0x40);
-                spawn_handle(cursor_bc.current_value() + 0x40);
+                interrupt_and_clear_handle(difficulty_cursor.previous_value() + 0x40);
+                spawn_handle(difficulty_cursor.current_value() + 0x40);
             }
             if (show_spells == 1) {
-                cursor_108 = 0;
+                page_cursor = 0;
                 update_unused();
             }
-            cursor_108.set_count((count_spells_by_kind(cursor_bc.current_value()) + 9) / 10);
+            page_cursor.set_count((count_spells_by_kind(difficulty_cursor.current_value()) + 9) / 10);
         }
         if (PLAYER_DATA_INPUT(repeated_or_pressed, 0x40)) {
-            cursor_24.prev();
+            menu_cursor.prev();
             send_event_2(0x49);
         }
         if (PLAYER_DATA_INPUT(repeated_or_pressed, 0x80)) {
-            cursor_24.next();
+            menu_cursor.next();
             send_event_2(0x4a);
         }
-        if (cursor_24.changed()) {
+        if (menu_cursor.changed()) {
             {
                 process_sound.request_effect(10, 0);
-                stone_menu_info()->set_preview_character(cursor_24 % 8);
-                send_event(0x48, cursor_24 / 2 + 0x25);
+                stone_menu_info()->set_preview_character(menu_cursor % 8);
+                send_event(0x48, menu_cursor / 2 + 0x25);
                 mode_timer = 0;
             }
             if (show_spells == 1) update_unused();
         }
         if (show_spells == 1 && PLAYER_DATA_INPUT(pressed_bits, 0x80001)) {
-            cursor_108.next();
+            page_cursor.next();
             update_unused();
             process_sound.request_effect(7, 0);
         }
-        if (cursor_bc.current_value() == 3 && cursor_24.current_value() == 7) {
+        if (difficulty_cursor.current_value() == 3 && menu_cursor.current_value() == 7) {
             if (PLAYER_DATA_INPUT(pressed_bits, 0x8010f)) {
                 player_data_key_progress = 0;
                 player_data_key_timeout = 0;
@@ -192,7 +192,7 @@ std::int32_t TitleInf::update_player_data() {
             {
                 set_substate(3);
                 process_sound.request_effect(9, 0);
-                interrupt_and_clear_handle(cursor_bc.current_value() + 0x40);
+                interrupt_and_clear_handle(difficulty_cursor.current_value() + 0x40);
                 interrupt_and_clear_handle(0x49);
                 interrupt_and_clear_handle(0x4a);
                 interrupt_and_clear_handle(0x4b);
@@ -214,7 +214,7 @@ std::int32_t TitleInf::update_player_data() {
             stone_menu_info()->close();
             interrupt_and_clear_handle(0x27);
             set_mode(10);
-            cursor_24.restore();
+            menu_cursor.restore();
         }
     }
     return 1;

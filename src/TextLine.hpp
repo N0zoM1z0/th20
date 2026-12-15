@@ -27,8 +27,8 @@ struct TextLine {
     float scale_x;
     float scale_y;
     float rotation;
-    std::uint32_t field_120;
-    std::uint32_t field_124;
+    std::uint32_t unread_word;
+    std::uint32_t unread_queue_word;
     std::int32_t font;
     std::uint32_t shadow;
     std::int32_t layer;
@@ -46,8 +46,8 @@ static_assert(offsetof(TextLine, blend) == 0x110);
 static_assert(offsetof(TextLine, scale_x) == 0x114);
 static_assert(offsetof(TextLine, scale_y) == 0x118);
 static_assert(offsetof(TextLine, rotation) == 0x11C);
-static_assert(offsetof(TextLine, field_120) == 0x120);
-static_assert(offsetof(TextLine, field_124) == 0x124);
+static_assert(offsetof(TextLine, unread_word) == 0x120);
+static_assert(offsetof(TextLine, unread_queue_word) == 0x124);
 static_assert(offsetof(TextLine, font) == 0x128);
 static_assert(offsetof(TextLine, shadow) == 0x12C);
 static_assert(offsetof(TextLine, layer) == 0x130);
@@ -63,21 +63,21 @@ class JapaneseStrInf;
 // The three Animations are separate members in the native constructor.
 class AsciiInf : public TaskInf {
 public:
-    SprtInf animation_10;
-    SprtInf animation_5f4;
-    SprtInf animation_bd8;
+    SprtInf glyph_sprite;
+    SprtInf unused_script_sprite;
+    SprtInf unused_sprite;
     std::array<TextLine, 320> lines;
     std::int32_t line_count;
     union { std::uint32_t color; AnimationColorChannels color_channels; };
     union { std::uint32_t shadow_color; AnimationColorChannels shadow_channels; };
-    std::uint32_t field_1a1c8;
+    std::uint32_t text_color;
     float scale_x;
     float scale_y;
     std::uint32_t field_1a1d4;
-    std::uint32_t field_1a1d8;
+    std::uint32_t unread_style_word;
     std::uint32_t shadow;
     std::int32_t font;
-    std::int32_t field_1a1e4;
+    std::int32_t japanese_font;
     std::uint32_t field_1a1e8;
     std::int32_t layer;
     std::int32_t frames;
@@ -94,10 +94,10 @@ public:
     SprtGroupInf* animation_file;
     SprtID animation_handle;
     SprtID loading_handle;
-    funcChainInf* draw_node_1a250;
-    funcChainInf* draw_node_1a254;
-    funcChainInf* draw_node_1a258;
-    funcChainInf* draw_node_1a25c;
+    funcChainInf* transition_draw_node;
+    funcChainInf* layer2_draw_node;
+    funcChainInf* layer3_draw_node;
+    funcChainInf* layer4_draw_node;
     char text_buffer[256];
 
     AsciiInf() noexcept;
@@ -127,9 +127,9 @@ public:
     void set_shadow_color(std::uint32_t value);
     void set_shadow_alpha(std::uint8_t value);
     void set_shadow(std::uint32_t value);
-    void set_field_1a1e4(std::int32_t value);
-    void set_field_1a1c8(std::uint32_t value);
-    void set_field_1a1d8(std::uint32_t value);
+    void set_japanese_font(std::int32_t value);
+    void set_text_color(std::uint32_t value);
+    void set_unread_style_word(std::uint32_t value);
     void set_font_width(std::int32_t value);
     void set_frames(std::int32_t value);
     void set_blend(std::uint32_t value);
@@ -153,7 +153,7 @@ public:
     void __cdecl render_format(const FVector& position, const char* format, ...);
     // Formats Shift-JIS text and draws it through a cached JapaneseStrInf (0x0046C210).
     void __cdecl JPrintf(const FVector& position, std::string_view format, ...);
-    void enqueue_470180(std::function<void()> task);
+    void enqueue_task(std::function<void()> task);
 };
 
 extern AsciiInf* current_ascii;
@@ -161,9 +161,9 @@ extern AsciiInf* current_ascii;
 
 #if defined(_M_IX86)
 static_assert(sizeof(AsciiInf) == 0x1A360);
-static_assert(offsetof(AsciiInf, animation_10) == 0x10);
-static_assert(offsetof(AsciiInf, animation_5f4) == 0x5F4);
-static_assert(offsetof(AsciiInf, animation_bd8) == 0xBD8);
+static_assert(offsetof(AsciiInf, glyph_sprite) == 0x10);
+static_assert(offsetof(AsciiInf, unused_script_sprite) == 0x5F4);
+static_assert(offsetof(AsciiInf, unused_sprite) == 0xBD8);
 static_assert(offsetof(AsciiInf, lines) == 0x11BC);
 static_assert(offsetof(AsciiInf, line_count) == 0x1A1BC);
 static_assert(offsetof(AsciiInf, scale_x) == 0x1A1CC);

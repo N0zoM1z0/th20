@@ -12,8 +12,7 @@
 
 namespace th20 {
 void SprtCtrlInf::flush_draws() {
-    if (*reinterpret_cast<std::uint32_t*>(
-            reinterpret_cast<std::uint8_t*>(this) + 0x6000E70) != 0) {
+    if (quad_count != 0) {
         graphics_api::Device* device = process_graphics.get_device();
         device->SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
         graphics_api::Device* draw_device = process_graphics.get_device();
@@ -21,15 +20,12 @@ void SprtCtrlInf::flush_draws() {
         void* stream;
         draw_device->DrawPrimitiveUP(
             D3DPT_TRIANGLELIST,
-            (primitive_count = *reinterpret_cast<std::uint32_t*>(
-                reinterpret_cast<std::uint8_t*>(this) + 0x6000E70) * 2),
-            (stream = *reinterpret_cast<void**>(
-                reinterpret_cast<std::uint8_t*>(this) + 0x7C00E78)),
+            (primitive_count = quad_count * 2),
+            (stream = textured_begin),
             sizeof(sprtVERTEXC));
-        *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(this) + 0x7C00E78) =
-            *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(this) + 0x7C00E74);
-        *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this) + 0x6000E70) = 0;
-        ++*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this) + 0xC4);
+        textured_begin = textured_current;
+        quad_count = 0;
+        ++draw_call_count;
     }
 }
 } // namespace th20

@@ -7,7 +7,7 @@
 namespace th20 {
 class KeyConfigTaskInf : public TaskInf {
 public:
-    std::uint32_t field_10 = 0;
+    std::uint32_t unread_task_word = 0;
     Cursor cursor;
     std::int16_t pad[16]{};
     std::int16_t alternate_pad[16]{};

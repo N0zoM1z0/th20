@@ -26,22 +26,32 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CATEGORIES = ("anonymous-member", "address-name", "view-overlay", "raw-offset",
-              "absolute-address", "link-binding")
-WORDS = ("field|unk|unknown|value|object|point|vector|timer|word|byte|dword|flag|flags|pointer|"
+CATEGORIES = ("anonymous-member", "offset-suffix", "address-name", "view-overlay", "native-name",
+              "raw-offset", "absolute-address", "link-binding")
+WORDS = ("field|unk|unknown|value|object|point|vector|timer|word|byte|dword|flag|flags|pointer|local|"
          "scalar|handle|resource|counter|bits|state|data|float|int|matrix|callback|node|list|array")
 PATTERNS = {
     "anonymous-member": re.compile(rf"\b(?:{WORDS})_[0-9a-f]{{2,4}}\b"),
     "address-name": re.compile(r"\b[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)*_(?:00)?[45][0-9a-f]{5}\b"),
+    # Any other identifier whose last component is a hex offset or size
+    # (`operand_10`, `timer_12400`, `draw_mesh_2425`); the suffix has a digit.
+    "offset-suffix": re.compile(r"\b(?!(?:%s)_)[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)*?_(?:0x)?"
+                                r"(?=[0-9a-f]*[0-9])[0-9a-f]{2,7}(?:_to_[0-9a-f]+)?\b(?<!_00[45][0-9a-f]{5})" % WORDS),
     "view-overlay": re.compile(r"\bNative[A-Za-z0-9]*View\b"),
-    "raw-offset": re.compile(r"reinterpret_cast\s*<\s*(?:const\s+)?(?:std::)?u?int8_t\s*\*\s*>[^;]*?\+\s*0x[0-9a-f]+",
+    "native-name": re.compile(r"\b(?:Native[A-Z][A-Za-z0-9]*|native_[A-Za-z0-9_]+)\b(?<!View)"),
+    "raw-offset": re.compile(r"reinterpret_cast\s*<\s*(?:const\s+)?(?:(?:std::)?u?int8_t|unsigned\s+char|char|std::byte|BYTE)"
+                             r"\s*\*\s*>[^;]*?\+\s*0x[0-9a-f]+",
                              re.IGNORECASE),
     "absolute-address": re.compile(r"reinterpret_cast\s*<[^>\n]+\*>\s*\(\s*0x[0-9a-f]+", re.IGNORECASE),
 }
-COMMENT = re.compile(r"//.*?$|/\*.*?\*/", re.DOTALL | re.MULTILINE)
+# Decimal indices of a recorded protocol (renderer group 10, draw mode 9)
+# are names, not offsets.
+PROTOCOL_INDEX = re.compile(r"_(?:group|mode|layer|stage|opcode|command)_?\d+$")
+COMMENT = re.compile(r"//.*?$|/\*.*?\*/|\"(?:\\.|[^\"\\\n])*\"", re.DOTALL | re.MULTILINE)
 
 
 def strip_comments(text: str) -> str:
+    """Blank comments and string literals, keeping line numbers."""
     return COMMENT.sub(lambda m: "\n" * m.group(0).count("\n"), text)
 
 
@@ -55,7 +65,7 @@ def main() -> int:
     args = parser.parse_args()
     selected = args.category or list(CATEGORIES)
     base = (ROOT / args.path).resolve()
-    files = [base] if base.is_file() else sorted(p for p in base.rglob("*") if p.suffix in (".cpp", ".hpp", ".h", ".inl"))
+    files = [base] if base.is_file() else sorted(p for p in base.rglob("*") if p.suffix in (".cpp", ".hpp", ".h", ".inl", ".inc"))
     findings: list[dict] = []
     for path in files:
         text = strip_comments(path.read_text(errors="replace"))
@@ -64,6 +74,8 @@ def main() -> int:
             if pattern is None:
                 continue
             for match in pattern.finditer(text):
+                if category == "offset-suffix" and PROTOCOL_INDEX.search(match.group(0)):
+                    continue
                 findings.append({"category": category, "path": str(path.relative_to(ROOT)),
                                  "line": text.count("\n", 0, match.start()) + 1, "match": match.group(0)[:80]})
     if "link-binding" in selected:

@@ -12,11 +12,11 @@ void WeaponStoneInf::set_phase(std::int32_t value) { phase = value; }
 using namespace th20;
 
 void PlayerInf::set_invulnerability(std::int32_t frames) {
-    timer_2050 = frames;
+    invulnerability_timer = frames;
 }
 
-void PlayerInf::set_field_2204(std::uint32_t value) {
-    field_2204 = value;
+void PlayerInf::set_deathbomb_window(std::uint32_t value) {
+    deathbomb_window = value;
 }
 
 void PlayerInf::apply_player_hit() {
@@ -36,10 +36,10 @@ void PlayerInf::apply_player_hit() {
         context->effect_info()->animation_file(0)->spawn(
             "effect", 22, position_ref(), 0.0f, -1, nullptr);
         context->card()->refresh();
-        timer_644 = 0;
+        state_timer = 0;
         set_state_value(4);
-        timer_2050 = 6;
+        invulnerability_timer = 6;
         animation_file->bind_animation(&animation, 0, nullptr);
-        set_field_2204(8);
+        set_deathbomb_window(8);
     }
 }

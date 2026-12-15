@@ -3,17 +3,17 @@
 // original zero-Handle fallback. No manual x86, fake NOP or stack padding.
 #include "NativeAnimationChildHandleLookup.hpp"
 namespace th20 {
-SprtID SprtInf::find_child_handle_44c830(int identifier,int ordinal) {
+SprtID SprtInf::find_child_handle(int identifier,int ordinal) {
     SprtInf* const child=find_child(identifier,ordinal);
     if(child) return child->handle;
     SprtID empty;
     empty = 0u;
     return empty;
 }
-SprtID SprtID::find_child_handle_44c7b0(int identifier,int ordinal) {
+SprtID SprtID::resolve_child_handle(int identifier,int ordinal) {
     SprtID empty;
     SprtInf* child=resolve();
     empty=0u;
-    return child ? child->find_child_handle_44c830(identifier,ordinal) : empty;
+    return child ? child->find_child_handle(identifier,ordinal) : empty;
 }
 }

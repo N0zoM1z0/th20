@@ -11,15 +11,15 @@ address,name,module,confidence,evidence
 0x005BA568,th20::session,Session,high,EXACT-073; original initializer401180/CRT56C3CC/ctor422E40/704-byte BSS; docs/EXACT_SESSION_RECONSTRUCTION.md
 0x005B66D8,th20::process_chain,FunctionChainController,high,CORE/EXACT-097; four registration helpers and HitCtrlInf destruction independently read controller pointer; startup open
 0x005C06A4,th20::current_front,FrontInf,high,"CORE159; FrontInf constructor4AF2E5 publication, destructor4AFBCE clearing and independent HUD/ECL consumers; docs/FRONT_OWNER_RECONSTRUCTION.md"
-0x0056C8CC,th20::native_one,float,high,CORE/RECON-1143; original reward popup clock value 1.0 and PE relocation at 0x005107F1
+0x0056C8CC,th20::constants::one,float,high,CORE/RECON-1143; original reward popup clock value 1.0 and PE relocation at 0x005107F1
 0x005C0028,th20::current_animation_pool,SprtCtrlInf*,high,Shared writable null pointer; original main publishes at 0x0041E99A and clears at 0x0041EF7A; renderer and view-index consumers share one storage owner
-0x0056FD48,th20::native_progress_marker_spacing_56fd48,FrontInf,high,CORE/RECON-1151; original PE float at 0x0056FD48 is exactly 28.0f and is used by both 412B progress update functions.
-0x00570780,th20::native_progress_script_frames_570780,FrontInf,high,"CORE/RECON-1151; original PE three-entry signed script selector table at 0x00570780 is exactly {0, 1, 2} and is used by the +0x50 seven-marker updater."
-0x0057078C,th20::native_progress_script_frames_57078c,FrontInf,high,"CORE/RECON-1151; original PE three-entry signed script selector table at 0x0057078C is exactly {0, 1, 2} and is used by the +0x6C seven-marker updater."
-0x005AFED8,th20::native_item_progress_thresholds_standard,PlayerRecord,high,CORE/RECON-1152; exact original PE 31-entry signed threshold table: thirty 3-frame thresholds followed by 99999999.
-0x005AFF54,th20::native_item_progress_thresholds_mode4,PlayerRecord,high,CORE/RECON-1152; exact original PE 10-entry signed mode-4 threshold table: nine 3-frame thresholds followed by 99999999.
-0x0056E0E8,th20::native_zero_56e0e8,Constants,high,CORE/RECON-1240; file-backed .rdata float 0.0 shared by Infinite Laser comparisons and Bullet/Player/Animation consumers (former native_zero alias)
-0x0056E1A0,th20::native_0_01,Constants,high,CORE/RECON-1240; file-backed .rdata float 0.01 used by Infinite Laser length-threshold initialization
+0x0056FD48,th20::constants::twenty_eight,FrontInf,high,CORE/RECON-1151; original PE float at 0x0056FD48 is exactly 28.0f and is used by both 412B progress update functions.
+0x00570780,th20::life_icon_piece_interrupts,FrontInf,high,"CORE/RECON-1151; original PE three-entry signed script selector table at 0x00570780 is exactly {0, 1, 2} and is used by the +0x50 seven-marker updater."
+0x0057078C,th20::bomb_icon_piece_interrupts,FrontInf,high,"CORE/RECON-1151; original PE three-entry signed script selector table at 0x0057078C is exactly {0, 1, 2} and is used by the +0x6C seven-marker updater."
+0x005AFED8,th20::life_piece_thresholds,PlayerRecord,high,CORE/RECON-1152; exact original PE 31-entry signed threshold table: thirty 3-frame thresholds followed by 99999999.
+0x005AFF54,th20::extra_life_piece_thresholds,PlayerRecord,high,CORE/RECON-1152; exact original PE 10-entry signed mode-4 threshold table: nine 3-frame thresholds followed by 99999999.
+0x0056E0E8,th20::constants::zero,Constants,high,CORE/RECON-1240; file-backed .rdata float 0.0 shared by Infinite Laser comparisons and Bullet/Player/Animation consumers (former native_zero alias)
+0x0056E1A0,th20::constants::one_hundredth,Constants,high,CORE/RECON-1240; file-backed .rdata float 0.01 used by Infinite Laser length-threshold initialization
 0x0056CDD0,th20::native_unsigned_length_correction_56cdd0,,high,"CORE/RECON-1173; locked TH20 1.00a PE data is {0.0, 4294967296.0}; original AsciiTextRender578 adds indexed qword at native +0x14E to convert unsigned 32-bit strlen result to double."
 0x005BA828,th20::current_game_controller,GameController*,high,CORE/EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md; native current-controller pointer consumed by FrontInf dialogue commands
 0x005BA830,th20::process_sound,SoundInf,high,CORE/EXACT-111; docs/SOUND_PROTOCOL_RECONSTRUCTION.md; native SoundInf owner and command queue
@@ -28,18 +28,18 @@ address,name,module,confidence,evidence
 0x005C6108,th20::progress_save_manager,ProgressSaveManager,high,GPT61/EXACT-PROGRESS-PRIMARY-01; docs/PROGRESS_PRIMARY_PROFILE_EXACT.md; actual four-byte zero-filled process pointer shared by Game lifetime and primary/fallback/metadata consumers
 0x005C6110,th20::native_card_script_table_5c6110,const std::uint8_t*,medium,CORE/RECON-1206; docs/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; table supplies FrontInf voice file and voice-id records
 0x005706F8,th20::front_dialogue_allocator_label,const char[],medium,CORE/RECON-1206; docs/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; native FrontInf dialogue factory allocation diagnostic label
-0x0056E734,th20::native_ten_56e734,float,high,CORE/RECON-1259; original 10.0f radius used by Enemy opcode 629 Player overlap and WeaponStone progress-mesh updater
-0x0056F00C,th20::native_six_56f00c,float,high,CORE/RECON-1259; original 6.0f Bullet radius used by Enemy opcode 629 animation-rectangle callback
+0x0056E734,th20::constants::ten,float,high,CORE/RECON-1259; original 10.0f radius used by Enemy opcode 629 Player overlap and WeaponStone progress-mesh updater
+0x0056F00C,th20::constants::six,float,high,CORE/RECON-1259; original 6.0f Bullet radius used by Enemy opcode 629 animation-rectangle callback
 0x005C069C,th20::process_stage_resource,StageResourceOwner*,high,CORE/RECON-1270; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md; original VM opcode 22 and helper 0x00477790 use this owner; BackGroundInf is a partial view of the same +0x3344 state_flags word.
-0x00435284,th20::native_animation_opcode_dispatch_435284,Animation,high,CORE/RECON-1161; docs/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; original 636-byte signed-opcode sentinel map in .rdata; SHA-256 a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d; scripts/probe-animation-opcode-dispatch-table.py verifies all bytes and ABI symbol.
+0x00435284,th20::anm_opcode_case_index,Animation,high,CORE/RECON-1161; docs/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; original 636-byte signed-opcode sentinel map in .rdata; SHA-256 a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d; scripts/probe-animation-opcode-dispatch-table.py verifies all bytes and ABI symbol.
 0x00571790,th20::native_curve_path_end_time_571790,float,high,GPT61/EXACT-LASER-CURVE-01; original path interval sentinel is 999999.0f; docs/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md
-0x00571068,th20::native_curve_zero_velocity_571068,Vector3,high,GPT61/EXACT-LASER-CURVE-04; docs/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md; full 12-byte zero seed and independent sample consumer at 0x004D7050
-0x005AFD08,th20::initial_session_78,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
-0x005AFD20,th20::initial_table_218,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
-0x005AFD38,th20::initial_table_21c,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
-0x0056E058,th20::native_animation_zero_tangent,Vector3,high,CORE/RECON-1161; docs/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; distinct file-backed 12-byte zero Vector3 passed by six PE-relocated Animation::update tangent setter reads
-0x0056E0F0,th20::native_pi,float,high,Same file-backed 3.141592741f value as native_pi_56e0f0; original BulletAimSelector threshold/fallback xrefs.
-0x0056FC08,th20::native_zero_position,Vector3,high,Original 12-byte read-only all-zero vector passed by Bullet opcode 17 to native interpolation setters at 0x004803DC and 0x004803FD.
+0x00571068,th20::curve_laser_zero_velocity,Vector3,high,GPT61/EXACT-LASER-CURVE-04; docs/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md; full 12-byte zero seed and independent sample consumer at 0x004D7050
+0x005AFD08,th20::starting_credits,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
+0x005AFD20,th20::bounded_minimum_by_mode,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
+0x005AFD38,th20::bounded_maximum_by_mode,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
+0x0056E058,th20::animation_zero_tangent,Vector3,high,CORE/RECON-1161; docs/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; distinct file-backed 12-byte zero Vector3 passed by six PE-relocated Animation::update tangent setter reads
+0x0056E0F0,th20::constants::pi,float,high,Same file-backed 3.141592741f value as native_pi_56e0f0; original BulletAimSelector threshold/fallback xrefs.
+0x0056FC08,th20::bullet_zero_vector,Vector3,high,Original 12-byte read-only all-zero vector passed by Bullet opcode 17 to native interpolation setters at 0x004803DC and 0x004803FD.
 0x0056FD4C,th20::native_990,float,high,Original PE .rdata float 990.0f; native Bullet::run_extended_commands references at 0x0047EB6E and 0x00480481.
 0x0056FD54,th20::native_selector_player_lo,float,high,Original PE .rdata float 999990.0f; native Bullet aim selector/player-boundary comparison.
 0x0056FD58,th20::native_selector_player_hi,float,high,Original PE .rdata float 1999990.0f; native Bullet aim selector/player-boundary comparison.
@@ -49,32 +49,32 @@ address,name,module,confidence,evidence
 0x0056FD74,th20::native_minus_990,float,high,"Original PE .rdata float -990.0f; native Bullet::run_extended_commands comparisons at 0x0048051F and 0x00480555 plus independent consumers at 0x00482C97, 0x004D647C, 0x004D68D0, and 0x00492E0D."
 0x0056FD80,th20::native_selector_min,float,high,Original PE .rdata float -999990.0f; native Bullet command and aim selector sentinel comparison.
 0x005C0240,th20::process_locks,LockRegistry,high,Native startup 0x00401240 calls the exact 0x00452E00 constructor on this 0x438-byte BSS owner; CRT slot 0x0056C3D8 follows script_random at 0x0056C3BC; independent canonical slot consumers.
-0x0056C8D0,th20::native_two,Constants,high,File-backed read-only float 2.0; independent canonical Player direction and Bullet motion consumers; other provisional names at the same address remain declarations only.
+0x0056C8D0,th20::constants::two,Constants,high,File-backed read-only float 2.0; independent canonical Player direction and Bullet motion consumers; other provisional names at the same address remain declarations only.
 0x005AE6E8,th20::sound_effect_definitions,SoundEffects,high,90 native writable 20-byte records; 0x00426390 scans the true base by id and 0x00426D70 reads signed cooldown at +0xA; typed source definition in SoundEffects.cpp.
-0x0056E0EC,th20::native_half,Constants,high,Native file-backed 0.5f used by alternating spread offsets and existing independent motion consumers; original BulletEmitter relocation anchors.
-0x0056E0F4,th20::native_negative_one,Constants,high,Native file-backed -1.0f shared by Bullet spread and Animation VM and graphics camera.
-0x0056EF28,th20::native_origin_z,Constants,high,Native file-backed 0.1f assigned to the emitted Bullet position z lane; original BulletEmitter relocation anchors.
+0x0056E0EC,th20::constants::half,Constants,high,Native file-backed 0.5f used by alternating spread offsets and existing independent motion consumers; original BulletEmitter relocation anchors.
+0x0056E0F4,th20::constants::negative_one,Constants,high,Native file-backed -1.0f shared by Bullet spread and Animation VM and graphics camera.
+0x0056EF28,th20::constants::one_tenth,Constants,high,Native file-backed 0.1f assigned to the emitted Bullet position z lane; original BulletEmitter relocation anchors.
 0x005AF018,th20::bullet_palette,BulletStyle,high,Original 16 packed color DWORDs in writable .data; 479 independently decoded native style initializer loads.
 0x005C06A8,th20::bullet_styles,BulletStyle,high,Original 50 writable 344-byte records; CRT initializer at 0x00401280 assigns 17200 bytes; real C++ BSS and typed startup records in BulletStyleData.cpp.
-0x0056D7C0,th20::native_screen_height_448_56d7c0,Constants,high,Native read-only 448.0f shared by Bullet reflection and wrapping and card and animation consumers; one source definition in NativeFloatGlobals.cpp.
-0x0056CDA4,th20::native_screen_rect_inner_width_384_56cda4,Constants,high,Native read-only 384.0f shared by Bullet reflection and wrapping and spawn bounds; one source definition in NativeFloatGlobals.cpp.
+0x0056D7C0,th20::constants::four_hundred_forty_eight,Constants,high,Native read-only 448.0f shared by Bullet reflection and wrapping and card and animation consumers; one source definition in NativeFloatGlobals.cpp.
+0x0056CDA4,th20::constants::three_hundred_eighty_four,Constants,high,Native read-only 384.0f shared by Bullet reflection and wrapping and spawn bounds; one source definition in NativeFloatGlobals.cpp.
 0x005BA4C4,th20::progress_random,GameRandom,high,Native CRT slot 0x0056C3C0 calls stream-one initializer 0x00401100; shared Animation and progress consumers
-0x0056C8E0,th20::native_four,Constants,high,Native read-only 4.0f shared by Animation and glyph outline consumers.
-0x0056D7BC,th20::native_eight_56d7bc,Constants,high,8.0f shared by laser sampling and stage bounds; file-backed native float and independent consumer relocation anchors.
-0x0056FA30,th20::native_eighty_56fa30,Constants,high,80.0f shared by laser width weighting and stage mesh; file-backed native float and independent consumer relocation anchors.
-0x0056C8D8,th20::native_three,Constants,high,3.0f native laser width weighting and collision bounds; file-backed native float and independent consumer relocation anchors.
-0x0056FE7C,th20::native_card_y_edge_96_56fe7c,Constants,high,96.0f native card and laser width threshold; file-backed native float and independent consumer relocation anchors.
-0x00571788,th20::native_laser_enemy_sprite_scale_571788,Constants,high,0.75f native laser enemy sprite extent factor; file-backed native float and independent consumer relocation anchors.
-0x0056F7A8,th20::native_laser_weight_speed_high_56f7a8,Constants,high,12.0f native laser speed weight threshold; file-backed native float and independent consumer relocation anchors.
+0x0056C8E0,th20::constants::four,Constants,high,Native read-only 4.0f shared by Animation and glyph outline consumers.
+0x0056D7BC,th20::constants::eight,Constants,high,8.0f shared by laser sampling and stage bounds; file-backed native float and independent consumer relocation anchors.
+0x0056FA30,th20::constants::eighty,Constants,high,80.0f shared by laser width weighting and stage mesh; file-backed native float and independent consumer relocation anchors.
+0x0056C8D8,th20::constants::three,Constants,high,3.0f native laser width weighting and collision bounds; file-backed native float and independent consumer relocation anchors.
+0x0056FE7C,th20::constants::ninety_six,Constants,high,96.0f native card and laser width threshold; file-backed native float and independent consumer relocation anchors.
+0x00571788,th20::constants::three_quarters,Constants,high,0.75f native laser enemy sprite extent factor; file-backed native float and independent consumer relocation anchors.
+0x0056F7A8,th20::constants::twelve,Constants,high,12.0f native laser speed weight threshold; file-backed native float and independent consumer relocation anchors.
 0x005C4C20,th20::stage_background_path_buffer,StageResource,high,Native path helper uses all 260 bytes of the writable process buffer.
-0x005C06A0,th20::native_scene_task_5c06a0,StageResource,high,Secondary background publication and game transition consumers.
-0x0056FA4C,th20::native_stage_cull_distance_56fa4c,Constants,high,Native read-only 3100.0f squared by background initialization.
-0x0056F7C8,th20::native_stage_world_identity,StageResource,high,Complete file-backed 4x4 identity matrix copied before D3DXMatrixTranslation.
+0x005C06A0,th20::secondary_stage_background,StageResource,high,Secondary background publication and game transition consumers.
+0x0056FA4C,th20::constants::stage_cull_distance,Constants,high,Native read-only 3100.0f squared by background initialization.
+0x0056F7C8,th20::stage_world_identity,StageResource,high,Complete file-backed 4x4 identity matrix copied before D3DXMatrixTranslation.
 0x00573170,th20::native_feedback_x_enter,PlayerFeedback,high,Native PlayerFeedback entry/exit hysteresis boundary; file-backed float.
 0x0057316C,th20::native_feedback_x_exit,PlayerFeedback,high,Native PlayerFeedback entry/exit hysteresis boundary; file-backed float.
-0x0056C8DC,th20::native_font_size_56c8dc,Constants,high,Original shared float; independently identified consumers and file-backed value.
-0x00570560,th20::native_radius_margin_minimum,Constants,high,Original shared float; independently identified consumers and file-backed value.
-0x0056ED14,th20::native_frame_origin_y,Constants,high,Original shared float; independently identified consumers and file-backed value.
+0x0056C8DC,th20::constants::three_and_a_half,Constants,high,Original shared float; independently identified consumers and file-backed value.
+0x00570560,th20::constants::forty,Constants,high,Original shared float; independently identified consumers and file-backed value.
+0x0056ED14,th20::constants::two_hundred_twenty_four,Constants,high,Original shared float; independently identified consumers and file-backed value.
 0x005AEFEC,th20::bomb_factories,Bomb,high,Native writable two-entry factory table; original HIGHLOW slots target 0x0047A610 and 0x00479120; actual candidate COFF has both distinct function relocations.
 0x00572664,th20::player_zero_motion,Player,high,Read-only 12-byte zero Vector3 immediately after the independently referenced 400.0f at 0x00572660 and before the std::bad_cast complete-object locator pointer at 0x00572670. Attested native data xref and complete Vector3 setter identify the role; no candidate-solved destination.
 0x005B8898,th20::process_input_inf,Input,high,Native owner pointer published and cleared by InputInf lifetime.
@@ -91,24 +91,24 @@ address,name,module,confidence,evidence
 0x005B66EC,th20::meiryo_available,FontDetection,high,"GPTWEB/GLYPH-FONT-INIT; native initializer, callback and table consumers"
 0x005B66ED,th20::yu_gothic_available,FontDetection,high,"GPTWEB/GLYPH-FONT-INIT; native initializer, callback and table consumers"
 0x005B66EE,th20::yu_mincho_available,FontDetection,high,"GPTWEB/GLYPH-FONT-INIT; native initializer, callback and table consumers"
-0x005B66F0,th20::native_glyph_fonts_5b66f0,FontDetection,high,"GPTWEB/GLYPH-FONT-INIT; native initializer, callback and table consumers"
+0x005B66F0,th20::glyph_fonts,FontDetection,high,"GPTWEB/GLYPH-FONT-INIT; native initializer, callback and table consumers"
 0x005B6748,th20::current_font_probe,FontDetection,high,"GPTWEB/GLYPH-FONT-INIT; native initializer, callback and table consumers"
 0x005AEDF0,th20::sound_effect_files,SoundStream,high,GPTWEB/SOUND-INITIALIZATION; 72 native pointer relocations and all terminated resource strings verified
 0x005C000C,th20::process_sound.music_level,SoundStream,high,GPTWEB/SOUND-PLAYBACK; original configuration producer 0x004E0FC0 and playback curve consumers; member of process_sound (SoundInf+0x57DC); CLAUDE/SEMANTIC-SOUND-LEVELS
 0x005C0010,th20::process_sound.effect_level,SoundStream,high,GPTWEB/SOUND-PLAYBACK; original configuration producer 0x004E0FC0 and playback curve consumers; member of process_sound (SoundInf+0x57E0); CLAUDE/SEMANTIC-SOUND-LEVELS
 0x005C0004,th20::process_sound.wave_file_base_offset,SoundStream,high,GPTWEB/WAVE-RESET-SEEK; original BSS word and both direct read references; member of process_sound (SoundInf+0x57D4); CLAUDE/SEMANTIC-SOUND-LEVELS
-0x005AEF80,th20::native_resource_quad_vertices,AnimationPool,high,GPTWEB/RENDERER-RESOURCE-GRID; verified 96 initialized bytes and 12 native relocation references
+0x005AEF80,th20::world_quad_template,AnimationPool,high,GPTWEB/RENDERER-RESOURCE-GRID; verified 96 initialized bytes and 12 native relocation references
 0x005C4D2C,th20::current_loading,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH; native constructor, worker and destructor publication"
 0x005C5880,th20::process_graphics.text_anm,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH; native text.anm publication and Ascii accessor"
 0x005B8858,th20::window_state.present_sleep_profile,LoadingScene,high,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH; native zero-filled flag set by loading transition; other scene consumers remain under review"
-0x0056F308,th20::native_text_identity_56f308,Ascii,high,GPTWEB/TEXT-ATLAS-RECTANGLE; verified native 64-byte identity matrix and COFF constant
-0x0056F7A0,th20::native_ascii_seven,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
-0x0056F7A4,th20::native_ascii_nine,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
-0x0056F7AC,th20::native_ascii_fourteen,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
-0x0056F7B0,th20::native_ascii_twenty_three,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
-0x0056F7B8,th20::native_ascii_thirty_five,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
-0x0056F7BC,th20::native_ascii_forty_seven,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
-0x0056F7C0,th20::native_ascii_punctuation,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
+0x0056F308,th20::text_atlas_identity_matrix,Ascii,high,GPTWEB/TEXT-ATLAS-RECTANGLE; verified native 64-byte identity matrix and COFF constant
+0x0056F7A0,th20::constants::seven,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
+0x0056F7A4,th20::constants::nine,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
+0x0056F7AC,th20::constants::fourteen,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
+0x0056F7B0,th20::constants::twenty_three,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
+0x0056F7B8,th20::constants::thirty_five,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
+0x0056F7BC,th20::constants::forty_seven,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
+0x0056F7C0,th20::constants::negative_four,Ascii,high,GPTWEB/ASCII-GLYPH-RENDER; original file-backed float and verified COFF data
 0x005C5B38,th20::current_notice,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol; native publication and retirement"
 0x005C5B40,th20::notice_text,Notice,high,"GPTWEB/NOTICE-STATE; 25 pairs of native PMR strings, verified literal contents and compiler lifetime contributions"
 0x005C60B8,th20::current_option,Option,high,"GPTWEB/OPTION-LIFETIME; native 0xA4-byte task layout, vtable and EH ownership, volume controls and scene lifecycle; native option owner publication/retirement"
@@ -136,6 +136,6 @@ address,name,module,confidence,evidence
 0x005731FC,th20::shot_auxiliary_callbacks,PlayerShot,medium,"CLAUDE/SHOT-AUX-TABLE; PlayerShot rdata keeps one zero word after each callback table (init 0x573178+33*4, update 0x573200+18*4, hit 0x573248+12*4 end exactly at the next object), placing the one-entry auxiliary table at 0x005731FC between the init trailer and the update table; content zero"
 0x00573200,th20::shot_update_callbacks,PlayerShot,high,docs/PLAYER_SHOT_INITIALIZATION_SOURCE.md; independently unique typed prefix and native HIGHLOW sites.
 0x00573248,th20::shot_hit_callbacks,PlayerShot,high,docs/PLAYER_SHOT_INITIALIZATION_SOURCE.md; independently unique typed prefix and native HIGHLOW sites.
-0x005AFAA0,th20::native_effect_scripts,EffectInf,high,docs/EFFECT_SCRIPT_TABLE.md; complete 512-byte writable array and 15 independently compared callbacks.
+0x005AFAA0,th20::effect_script_specs,EffectInf,high,docs/EFFECT_SCRIPT_TABLE.md; complete 512-byte writable array and 15 independently compared callbacks.
 0x0057038C,EnemyID::position::absent_enemy_position,Enemy,high,CLAUDE/ENEMY-ID-POSITION; 12 zero bytes in Enemy .rdata between Enemy vtables; Ghidra xrefs_to lists only EnemyID::position (0x004AADD9) as the reader; function-local static Vector3 zero fallback
 0x00574240,th20::stone_enemy_record_diagnostic_label,StoneEnemyRecord,high,CLAUDE/STONE-ADD-RECORD; file bytes are the stoneenemy.cpp:76 StoneEnemyInf allocation label maintained in src/StoneEnemyRecord.cpp

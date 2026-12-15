@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "EffectPyramid.hpp"
 
 #include "Angle.hpp"
@@ -17,22 +18,21 @@ constexpr char stone_stem[] = "stone";
 
 namespace th20 {
 void polar2(Vector2& destination, float direction, float length);
-extern const float native_pi;
 
-void SprtInf::set_flag_4b0_bit1(std::uint8_t value) {
-    base.flags.bits_18.bit_1 = value;
+void SprtInf::set_keep_on_file_detach(std::uint8_t value) {
+    base.flags.lifetime_bits.keep_on_file_detach = value;
 }
 }
 
 std::int32_t EffectPyramidInf::initialize(const EffectParameters& parameters, std::int32_t) {
-    Angle direction(parameters.scalar_18);
-    radius = parameters.scalar_24;
+    Angle direction(parameters.angle);
+    radius = parameters.length;
     int vertex = 0;
     for (int face = 0; face < 4; ++face) {
         points[vertex++] = Vector2(0.0f, 0.0f);
-        polar2(points[vertex++], static_cast<float>(direction), parameters.scalar_24);
-        direction += native_pi / 2.0f;
-        polar2(points[vertex++], static_cast<float>(direction), parameters.scalar_24);
+        polar2(points[vertex++], static_cast<float>(direction), parameters.length);
+        direction += constants::pi / 2.0f;
+        polar2(points[vertex++], static_cast<float>(direction), parameters.length);
     }
     colors[0] = 0xff202020u;
     colors[1] = 0x80202020u;
@@ -49,9 +49,9 @@ std::int32_t EffectPyramidInf::initialize(const EffectParameters& parameters, st
     base_color = parameters.color;
     {
         animation->set_packed_color(base_color.get());
-        animation->set_position(parameters.vector_00);
+        animation->set_position(parameters.position);
         animation->set_layer(30);
-        animation->set_flag_4b0_bit1(1);
+        animation->set_keep_on_file_detach(1);
     }
     int component = 0;
     for (auto& marker : markers) {
@@ -85,7 +85,7 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
     case 2:
         for (int component : ProgressComponents::all) {
             markers[component].update_descendants_event(
-                progress_save_manager->configuration_choice(component, player_record(0)->field_08_value()) + 7);
+                progress_save_manager->configuration_choice(component, player_record(0)->character_value()) + 7);
         }
         animation->interpolate_alpha(20, 0, 255);
         for (auto& marker : markers) marker.interrupt(event);
@@ -98,7 +98,7 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         break;
     case 13:
         markers[0].update_descendants_event(
-            progress_save_manager->configuration_choice(0, player_record(0)->field_08_value()) + 7);
+            progress_save_manager->configuration_choice(0, player_record(0)->character_value()) + 7);
         [[fallthrough]];
     case 8:
         markers[0].interrupt(2);
@@ -110,7 +110,7 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         break;
     case 14:
         markers[1].update_descendants_event(
-            progress_save_manager->configuration_choice(1, player_record(0)->field_08_value()) + 7);
+            progress_save_manager->configuration_choice(1, player_record(0)->character_value()) + 7);
         [[fallthrough]];
     case 9:
         markers[0].interrupt(3);
@@ -122,7 +122,7 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         break;
     case 15:
         markers[2].update_descendants_event(
-            progress_save_manager->configuration_choice(2, player_record(0)->field_08_value()) + 7);
+            progress_save_manager->configuration_choice(2, player_record(0)->character_value()) + 7);
         [[fallthrough]];
     case 10:
         markers[0].interrupt(3);
@@ -134,7 +134,7 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         break;
     case 16:
         markers[3].update_descendants_event(
-            progress_save_manager->configuration_choice(3, player_record(0)->field_08_value()) + 7);
+            progress_save_manager->configuration_choice(3, player_record(0)->character_value()) + 7);
         [[fallthrough]];
     case 11:
         markers[0].interrupt(3);

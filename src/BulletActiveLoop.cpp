@@ -23,7 +23,7 @@ std::int32_t BulletInf::rebuild_active_bullets() {
         if (current_game_controller && ((current_game_controller->game_flags.bits >> 11) & 1u))
             goto publish_draw;
             if (((link->node_access()->flags.bits >> 8) & 1u) &&
-                 ((link->node_access()->state == 2 && link->node_access()->timer_4f8.at_least(8)) ||
+                 ((link->node_access()->state == 2 && link->node_access()->state_timer.at_least(8)) ||
                    link->node_access()->state == 1)) {
                 link->node_access()->process_collision(1);
             } else if (link->node_access()->step_update() != 0) {
@@ -41,7 +41,7 @@ std::int32_t BulletInf::rebuild_active_bullets() {
             link->node_access()->draw_next = nullptr;
         }
         ++bullet_count;
-        link->node_access()->timer_4f8++;
+        link->node_access()->state_timer++;
     }
     }
     return 1;

@@ -33,8 +33,8 @@ struct NotifyTextReady {
         if constexpr (Reset) {
             static_assert(Immediate);
             play_text_ready_event(dialogue->*Slot);
-            dialogue->field_108 = 0;
-            dialogue->field_10c = 0;
+            dialogue->line_index = 0;
+            dialogue->continue_box = 0;
         } else if constexpr (Immediate) {
             play_text_ready_event(dialogue->*Slot);
         } else {
@@ -63,7 +63,7 @@ struct WriteLiveText {
         }
         const int color = *reinterpret_cast<const std::int32_t*>(
             reinterpret_cast<const unsigned char*>(dialogue) +
-            (offsetof(MsgInf, fields_118) + dialogue->field_114 * sizeof(std::int32_t)));
+            (offsetof(MsgInf, speaker_colors) + dialogue->speaker * sizeof(std::int32_t)));
         SprtInf* const target = animation;
         current_animation_pool->draw_formatted_text(
             target, color, 0, font, 0, 0, 0,
@@ -81,7 +81,7 @@ struct ClearText {
 
     void operator()() const {
         if constexpr (KeepColor) {
-            const int color = dialogue->fields_118[dialogue->field_114];
+            const int color = dialogue->speaker_colors[dialogue->speaker];
             SprtInf* const target = animation;
             current_animation_pool->draw_formatted_text(
                 target, color, 0x20ffffffu, Font, 0, 0, 0, [] {}, text_clear_spaces);
@@ -113,7 +113,7 @@ struct WriteTextCopy {
         }
         const int color = *reinterpret_cast<const std::int32_t*>(
             reinterpret_cast<const unsigned char*>(dialogue) +
-            (offsetof(MsgInf, fields_118) + dialogue->field_114 * sizeof(std::int32_t)));
+            (offsetof(MsgInf, speaker_colors) + dialogue->speaker * sizeof(std::int32_t)));
         SprtInf* const target = animation;
         current_animation_pool->draw_formatted_text(
             target, color, 0x20000000u, font, 0, 0, 0,
@@ -148,9 +148,9 @@ struct WriteRubyText {
 };
 
 #if defined(_M_IX86)
-static_assert(sizeof(WriteLiveText<&MsgInf::handle_58>) == 8);
-static_assert(sizeof(WriteTextCopy<&MsgInf::handle_58, false>) == 0x24);
-static_assert(sizeof(WriteRubyText<&MsgInf::handle_60, false>) == 0x2c);
+static_assert(sizeof(WriteLiveText<&MsgInf::first_line>) == 8);
+static_assert(sizeof(WriteTextCopy<&MsgInf::first_line, false>) == 0x24);
+static_assert(sizeof(WriteRubyText<&MsgInf::first_ruby, false>) == 0x2c);
 #endif
 
 } // namespace dialogue_frame

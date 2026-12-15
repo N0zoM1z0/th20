@@ -20,14 +20,14 @@ std::int32_t LaserInf::update() {
             if (link->node_access()->frame_flags.retirement_phase != 0) {
                 ++link->node_access()->frame_flags.retirement_phase;
                 if (link->node_access()->frame_flags.retirement_phase >= 2) {
-                    link->node_access()->slot_24();
+                    link->node_access()->release_resources();
                     unlink_laser(link->node_access());
                     process_allocator->release_referenced_object(link->node_access());
                     continue;
                 }
             }
             if (link->node_access()->state == 1) {
-                link->node_access()->slot_24();
+                link->node_access()->release_resources();
                 unlink_laser(link->node_access());
                 process_allocator->release_referenced_object(link->node_access());
                 continue;
@@ -37,7 +37,7 @@ std::int32_t LaserInf::update() {
                 continue;
             }
             if (link->node_access()->update() != 0) {
-                link->node_access()->slot_24();
+                link->node_access()->release_resources();
                 unlink_laser(link->node_access());
                 process_allocator->release_referenced_object(link->node_access());
                 continue;

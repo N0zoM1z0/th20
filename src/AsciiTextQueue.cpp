@@ -20,7 +20,7 @@ void AsciiInf::enqueue_text(const FVector& position) {
     line.color = color;
     line.scale_x = scale_x;
     line.scale_y = scale_y;
-    line.field_124 = field_1a1d4;
+    line.unread_queue_word = field_1a1d4;
     line.font = font;
     line.shadow = shadow;
     line.frames = frames;

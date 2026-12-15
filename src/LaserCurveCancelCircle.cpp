@@ -10,7 +10,7 @@ namespace th20 {
 
 std::int32_t LaserCurveInf::cancel_circle(const FVector& center, float radius,
                                          std::int32_t mode, std::int32_t argument) {
-    if (argument!=0 && field_6cc!=0) return 0;
+    if (argument!=0 && cancel_protection_frames!=0) return 0;
 
     LaserCurveVtxInf* current_point;
     std::int32_t hit_count=0;

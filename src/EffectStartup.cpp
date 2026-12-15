@@ -7,9 +7,9 @@
 #include <windows.h>
 
 namespace th20 {
-extern const char native_front_resource_error_56f610[];
+extern const char corrupt_data_message[];
 
-void Context::set_effect_info(EffectInf* value) { object_20 = value; }
+void Context::set_effect_info(EffectInf* value) { effects = value; }
 
 } // namespace th20
 
@@ -25,19 +25,19 @@ std::int32_t EffectInf::load_files() {
     auto* bullet = current_animation_pool->load_file(7, "bullet.anm");
     files[1] = bullet;
     if (!bullet) {
-        report_log_message(&diagnostic_log, native_front_resource_error_56f610);
+        report_log_message(&diagnostic_log, corrupt_data_message);
         return -1;
     }
     auto* effect = current_animation_pool->load_file(8, "effect.anm");
     files[0] = effect;
     if (!effect) {
-        report_log_message(&diagnostic_log, native_front_resource_error_56f610);
+        report_log_message(&diagnostic_log, corrupt_data_message);
         return -1;
     }
     auto* screen = current_animation_pool->load_file(21, "screenswitch.anm");
     files[2] = screen;
     if (!screen) {
-        report_log_message(&diagnostic_log, native_front_resource_error_56f610);
+        report_log_message(&diagnostic_log, corrupt_data_message);
         return -1;
     }
     ready = 1;

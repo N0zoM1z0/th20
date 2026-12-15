@@ -9,8 +9,8 @@ namespace th20 {
 // by the renderer constructor, before the first draw.
 struct UncoloredTexturedVertex { FVector position; float reciprocal_w, u, v; };
 static_assert(sizeof(UncoloredTexturedVertex)==24);
-UncoloredTexturedVertex native_world_quad_vertices[4];
-sprtVERTEXC native_quad_vertices[4];
+UncoloredTexturedVertex uncolored_quad_vertices[4];
+sprtVERTEXC screen_quad_vertices[4];
 
 int __cdecl update_secondary_renderers(SprtCtrlInf*);
 int __cdecl draw_renderer_group_0(SprtCtrlInf*);
@@ -65,39 +65,39 @@ int __cdecl draw_renderer_group_14(SprtCtrlInf*);
 int __cdecl draw_renderer_group_13(SprtCtrlInf*);
 
 SprtCtrlInf::SprtCtrlInf() noexcept : capture_requests() {
-    native_world_quad_vertices[3].reciprocal_w = 1.0f;
-    native_world_quad_vertices[2].reciprocal_w = 1.0f;
-    native_world_quad_vertices[1].reciprocal_w = 1.0f;
-    native_world_quad_vertices[0].reciprocal_w = 1.0f;
-    native_world_quad_vertices[0].u = 0.0f;
-    native_world_quad_vertices[0].v = 0.0f;
-    native_world_quad_vertices[1].u = 1.0f;
-    native_world_quad_vertices[1].v = 0.0f;
-    native_world_quad_vertices[2].u = 0.0f;
-    native_world_quad_vertices[2].v = 1.0f;
-    native_world_quad_vertices[3].u = 1.0f;
-    native_world_quad_vertices[3].v = 1.0f;
-    native_quad_vertices[3].reciprocal_w = 1.0f;
-    native_quad_vertices[2].reciprocal_w = 1.0f;
-    native_quad_vertices[1].reciprocal_w = 1.0f;
-    native_quad_vertices[0].reciprocal_w = 1.0f;
-    native_quad_vertices[0].u = 0.0f;
-    native_quad_vertices[0].v = 0.0f;
-    native_quad_vertices[1].u = 1.0f;
-    native_quad_vertices[1].v = 0.0f;
-    native_quad_vertices[2].u = 0.0f;
-    native_quad_vertices[2].v = 1.0f;
-    native_quad_vertices[3].u = 1.0f;
-    native_quad_vertices[3].v = 1.0f;
+    uncolored_quad_vertices[3].reciprocal_w = 1.0f;
+    uncolored_quad_vertices[2].reciprocal_w = 1.0f;
+    uncolored_quad_vertices[1].reciprocal_w = 1.0f;
+    uncolored_quad_vertices[0].reciprocal_w = 1.0f;
+    uncolored_quad_vertices[0].u = 0.0f;
+    uncolored_quad_vertices[0].v = 0.0f;
+    uncolored_quad_vertices[1].u = 1.0f;
+    uncolored_quad_vertices[1].v = 0.0f;
+    uncolored_quad_vertices[2].u = 0.0f;
+    uncolored_quad_vertices[2].v = 1.0f;
+    uncolored_quad_vertices[3].u = 1.0f;
+    uncolored_quad_vertices[3].v = 1.0f;
+    screen_quad_vertices[3].reciprocal_w = 1.0f;
+    screen_quad_vertices[2].reciprocal_w = 1.0f;
+    screen_quad_vertices[1].reciprocal_w = 1.0f;
+    screen_quad_vertices[0].reciprocal_w = 1.0f;
+    screen_quad_vertices[0].u = 0.0f;
+    screen_quad_vertices[0].v = 0.0f;
+    screen_quad_vertices[1].u = 1.0f;
+    screen_quad_vertices[1].v = 0.0f;
+    screen_quad_vertices[2].u = 0.0f;
+    screen_quad_vertices[2].v = 1.0f;
+    screen_quad_vertices[3].u = 1.0f;
+    screen_quad_vertices[3].v = 1.0f;
 
     corner_vertex_buffer = nullptr;
     texture_id = -1;
-    field_6000e0c = 0;
-    field_6000e0d = 0;
-    field_6000e04 = 1;
-    field_6000e0e = 0;
-    field_6000e10 = 0xff;
-    field_6000e0f = 0;
+    blend_mode_cache = 0;
+    unread_state_cache = 0;
+    texture_factor_cache = 1;
+    vertex_stream_cache = 0;
+    unread_draw_mode = 0xff;
+    unread_color_cache = 0;
     for (int i = 0; i < 4; ++i)
         capture_requests[i].file_index = -1;
     free_head.initialize(nullptr);
@@ -112,7 +112,7 @@ SprtCtrlInf::SprtCtrlInf() noexcept : capture_requests() {
             free_head.insert_after(&record.free_link);
         }
     }
-    field_6000710 = 0;
+    unread_pool_reset_word = 0;
     register_update(44, reinterpret_cast<FunctionChainCallback>(animation_renderer_update_if_running), this);
     register_update(14, reinterpret_cast<FunctionChainCallback>(update_secondary_renderers), this);
     register_draw(5, reinterpret_cast<FunctionChainCallback>(draw_renderer_group_0), this);
@@ -166,7 +166,7 @@ SprtCtrlInf::SprtCtrlInf() noexcept : capture_requests() {
     register_draw(106, reinterpret_cast<FunctionChainCallback>(draw_renderer_group_54), this);
     register_draw(108, reinterpret_cast<FunctionChainCallback>(draw_renderer_group_55), this);
     process_graphics.get_device()->SetVertexShader(nullptr);
-    field_6000714 = 0;
+    unread_device_setup_word = 0;
 }
 
 } // namespace th20

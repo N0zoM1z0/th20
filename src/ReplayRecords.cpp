@@ -1,9 +1,9 @@
 #include "ReplayRecords.hpp"
 namespace th20 {
 ReplayFileHeaderInf::ReplayFileHeaderInf()
-    : magic(0x72303274), version(1), byte_06(0), byte_07(0), byte_08(0),
-      field_0c(0), field_10(0x100), field_14(0), byte_18(0), byte_19(0),
-      field_1a{}, header_size(0), summary_size(0), stage_size(0), packed_size(0),
+    : magic(0x72303274), version(1), reserved_after_version(0), reserved_middle_byte(0), reserved_before_user_data_offset(0),
+      user_data_offset(0), unchecked_constant(0x100), reserved_after_constant(0), reserved_first_trailing_byte(0), reserved_second_trailing_byte(0),
+      padding_before_header_size{}, header_size(0), summary_size(0), stage_size(0), packed_size(0),
       unpacked_size(0) {}
 
 } // namespace th20
@@ -12,6 +12,6 @@ using namespace th20;
 
 std::int32_t ReplayInf::capture_session(std::int32_t stage_code) {
     std::time(&summary->timestamp);
-    summary->stage = stage_code != 0 ? stage_code + 7 : session.clamped_field_1f4();
+    summary->stage = stage_code != 0 ? stage_code + 7 : session.clamped_stage();
     return 0;
 }

@@ -8,7 +8,7 @@
 #include "DiagnosticAllocator.hpp"
 namespace th20 {
 AflDIB::~AflDIB() {
-    this->release_surface_416360();
+    this->release_gdi_surface();
 }
 // The original method has a distinct 97-byte physical templated body;
 // this instantiation naturally emits its genuine lock-guard, destructor

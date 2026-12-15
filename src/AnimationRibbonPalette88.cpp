@@ -5,13 +5,13 @@
 #include "EffectParameters.hpp"
 #include <cstdint>
 namespace th20 {
-void NativeRibbonSegment::initialize_palette_45ec10(std::uint32_t packed) {
+void NativeRibbonSegment::initialize_ribbon_palette(std::uint32_t packed) {
     {
-    auto* color_fields=&color_cells_1e0;
+    auto* color_fields=&vertex_colors;
     PackedColor color(packed);
     color_fields->fill(color);
     }
-    auto* radius_fields=&radius_2d0;
+    auto* radius_fields=&radii;
     float radius=32.0f;
     radius_fields->fill(radius);
 }

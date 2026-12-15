@@ -16,9 +16,9 @@ void NativeGraphicsModeAction::prepare_device(ViewportState* state) {
     process_graphics.get_device()->SetTransform(D3DTS_PROJECTION,
             reinterpret_cast<const D3DMATRIX*>(&state->projection));
     if (current_animation_pool) {
-        *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(current_animation_pool)+0xC8)=
+        reinterpret_cast<std::uint32_t&>(current_animation_pool->viewport_origin_x) =
             *reinterpret_cast<const std::uint32_t*>(&state->points[0].x);
-        *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(current_animation_pool)+0xCC)=
+        reinterpret_cast<std::uint32_t&>(current_animation_pool->viewport_origin_y) =
             *reinterpret_cast<const std::uint32_t*>(&state->points[0].y);
     }
 }

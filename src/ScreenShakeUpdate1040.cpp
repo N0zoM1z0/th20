@@ -10,40 +10,40 @@
 namespace th20 {
 extern GameRandom progress_random;
 std::int32_t __cdecl screen_update_shake(void* task) {
-    if (native_screen_stopped_5ba518!=0) return 7;
-    static_cast<ScreenInf*>(task)->timer_30++;
-    if (static_cast<ScreenInf*>(task)->timer_30.at_least(
-            static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->field_1c))) return 7;
+    if (screen_effect_cancel_frames!=0) return 7;
+    static_cast<ScreenInf*>(task)->timer++;
+    if (static_cast<ScreenInf*>(task)->timer.at_least(
+            static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->param1))) return 7;
 
-    float amplitude=static_cast<ScreenInf*>(task)->timer_30.fraction()*static_cast<float>(static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->field_24)-
-        static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->field_20));
+    float amplitude=static_cast<ScreenInf*>(task)->timer.fraction()*static_cast<float>(static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->param3)-
+        static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->param2));
     amplitude/=static_cast<float>(static_cast<std::int32_t>(
-        static_cast<ScreenInf*>(task)->field_1c));
+        static_cast<ScreenInf*>(task)->param1));
     amplitude+=static_cast<float>(static_cast<std::int32_t>(
-        static_cast<ScreenInf*>(task)->field_20));
+        static_cast<ScreenInf*>(task)->param2));
 
     switch (progress_random.bounded(3)) {
     case 0:
     default:
         process_graphics.viewports[3].points[0].x=0.0f;
-        process_graphics.viewports[1].points[static_cast<ScreenInf*>(task)->view_40].x=0.0f;
-        process_graphics.viewports[0].points[static_cast<ScreenInf*>(task)->view_40].x=0.0f;
-        process_graphics.viewports[5].points[static_cast<ScreenInf*>(task)->view_40].x=0.0f;
+        process_graphics.viewports[1].points[static_cast<ScreenInf*>(task)->point_index].x=0.0f;
+        process_graphics.viewports[0].points[static_cast<ScreenInf*>(task)->point_index].x=0.0f;
+        process_graphics.viewports[5].points[static_cast<ScreenInf*>(task)->point_index].x=0.0f;
         break;
     case 1: {
         process_graphics.viewports[3].points[0].x=amplitude;
         const float scaled=amplitude*window_state.scale;
-        process_graphics.viewports[1].points[static_cast<ScreenInf*>(task)->view_40].x=scaled;
-        process_graphics.viewports[0].points[static_cast<ScreenInf*>(task)->view_40].x=scaled;
-        process_graphics.viewports[5].points[static_cast<ScreenInf*>(task)->view_40].x=scaled;
+        process_graphics.viewports[1].points[static_cast<ScreenInf*>(task)->point_index].x=scaled;
+        process_graphics.viewports[0].points[static_cast<ScreenInf*>(task)->point_index].x=scaled;
+        process_graphics.viewports[5].points[static_cast<ScreenInf*>(task)->point_index].x=scaled;
         break;
     }
     case 2: {
         process_graphics.viewports[3].points[0].x=-amplitude;
         const float scaled=(-amplitude)*window_state.scale;
-        process_graphics.viewports[1].points[static_cast<ScreenInf*>(task)->view_40].x=scaled;
-        process_graphics.viewports[0].points[static_cast<ScreenInf*>(task)->view_40].x=scaled;
-        process_graphics.viewports[5].points[static_cast<ScreenInf*>(task)->view_40].x=scaled;
+        process_graphics.viewports[1].points[static_cast<ScreenInf*>(task)->point_index].x=scaled;
+        process_graphics.viewports[0].points[static_cast<ScreenInf*>(task)->point_index].x=scaled;
+        process_graphics.viewports[5].points[static_cast<ScreenInf*>(task)->point_index].x=scaled;
         break;
     }
     }
@@ -51,25 +51,25 @@ std::int32_t __cdecl screen_update_shake(void* task) {
     switch (progress_random.bounded(3)) {
     case 0:
     default:
-        process_graphics.viewports[1].points[static_cast<ScreenInf*>(task)->view_40].y=0.0f;
+        process_graphics.viewports[1].points[static_cast<ScreenInf*>(task)->point_index].y=0.0f;
         process_graphics.viewports[3].points[2].y=0.0f;
-        process_graphics.viewports[0].points[static_cast<ScreenInf*>(task)->view_40].y=0.0f;
-        process_graphics.viewports[5].points[static_cast<ScreenInf*>(task)->view_40].y=0.0f;
+        process_graphics.viewports[0].points[static_cast<ScreenInf*>(task)->point_index].y=0.0f;
+        process_graphics.viewports[5].points[static_cast<ScreenInf*>(task)->point_index].y=0.0f;
         break;
     case 1: {
         process_graphics.viewports[3].points[0].y=amplitude;
         const float scaled=amplitude*window_state.scale;
-        process_graphics.viewports[1].points[static_cast<ScreenInf*>(task)->view_40].y=scaled;
-        process_graphics.viewports[0].points[static_cast<ScreenInf*>(task)->view_40].y=scaled;
-        process_graphics.viewports[5].points[static_cast<ScreenInf*>(task)->view_40].y=scaled;
+        process_graphics.viewports[1].points[static_cast<ScreenInf*>(task)->point_index].y=scaled;
+        process_graphics.viewports[0].points[static_cast<ScreenInf*>(task)->point_index].y=scaled;
+        process_graphics.viewports[5].points[static_cast<ScreenInf*>(task)->point_index].y=scaled;
         break;
     }
     case 2: {
         process_graphics.viewports[3].points[0].y=-amplitude;
         const float scaled=(-amplitude)*window_state.scale;
-        process_graphics.viewports[1].points[static_cast<ScreenInf*>(task)->view_40].y=scaled;
-        process_graphics.viewports[0].points[static_cast<ScreenInf*>(task)->view_40].y=scaled;
-        process_graphics.viewports[5].points[static_cast<ScreenInf*>(task)->view_40].y=scaled;
+        process_graphics.viewports[1].points[static_cast<ScreenInf*>(task)->point_index].y=scaled;
+        process_graphics.viewports[0].points[static_cast<ScreenInf*>(task)->point_index].y=scaled;
+        process_graphics.viewports[5].points[static_cast<ScreenInf*>(task)->point_index].y=scaled;
         break;
     }
     }

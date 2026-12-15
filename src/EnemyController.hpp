@@ -14,17 +14,17 @@ using EnemyHandles = std::array<EnemyHandle,16>;
 struct EnemyDataWord {
     union {
         std::uint32_t value;
-        struct { std::uint32_t bit_0:1, upper:31; } bits;
+        struct { std::uint32_t hud_disabled:1, upper:31; } bits;
     };
 };
 struct EnemyData {
     EnemyCounters counters;
-    std::uint32_t field_30, field_34, field_38, field_3c, field_40;
+    std::uint32_t unwritten_script_value_a, unwritten_script_value_b, miss_count, bomb_count, capture_eligible;
     EnemyHandles handles;
-    EnemyDataWord field_84;
-    std::uint32_t field_88;
-    Timer timer_8c;
-    std::uint32_t field_9c, field_a0;
+    EnemyDataWord hud_flags;
+    std::uint32_t spawn_limit;
+    Timer unread_update_clock;
+    std::uint32_t frame_secondary_damage, frame_damage;
     EnemyData();
 };
 } // namespace th20
@@ -34,15 +34,15 @@ class EnemyCtrlInf : public th20::TaskInf {
 public:
     th20::EnemyData data;
     std::pmr::vector<std::pmr::string> loaded_names;
-    std::uint32_t field_c4, field_c8;
-    std::int32_t field_cc;
-    th20::Timer timer_d0;
-    std::uint32_t field_e0;
+    std::uint32_t unread_word_after_names, nonboss_collision_disabled;
+    std::int32_t countdown_active;
+    th20::Timer countdown_timer;
+    std::uint32_t script_shared_word;
     std::array<th20::SprtGroupInf*,8> animation_files;
     th20::SptResourceInf* loader;
     th20::IntrusiveList<::EnemyInf> enemies;
-    std::uint32_t field_120, field_124;
-    th20::Angle angle_128;
+    std::uint32_t iteration_cursor, enemy_count;
+    th20::Angle last_defeat_direction;
     std::int32_t player_index;
     th20::Context* context;
     EnemyCtrlInf() noexcept;
@@ -53,8 +53,8 @@ public:
     std::uint32_t hud_disabled();
     ::EnemyInf* selected(std::uint32_t index);
     void set_selected(std::uint32_t index, ::EnemyInf* enemy);
-    void set_field_84_bit_0(std::uint32_t input);
-    void set_field_88(std::uint32_t value);
+    void set_hud_disabled(std::uint32_t input);
+    void set_spawn_limit(std::uint32_t value);
     ::EnemyInf* find(std::uint32_t identifier);
     bool has_identifier(std::uint32_t identifier);
     th20::EnemyHandle nearest_target(const th20::FVector& position, float radius);
@@ -63,9 +63,9 @@ public:
     std::int32_t count() const;
     std::int32_t visible_enemy_count();
     ::EnemyInf* first_reward_target();
-    std::int32_t data_field_38_value() const;
-    std::int32_t data_field_3c_value() const;
-    std::int32_t data_field_40_value() const;
+    std::int32_t miss_count_value() const;
+    std::int32_t bomb_count_value() const;
+    std::int32_t capture_eligible_value() const;
     std::int32_t capacity() const;
     ::EnemyInf* create(const char* name, const th20::EnemySpawn& parameters, ::EnemyInf* parent);
     void notify_player_death();
@@ -74,20 +74,20 @@ public:
     std::int32_t initialize(std::int32_t index, const char* filename);
     void bind_player(std::int32_t index);
     void forget(::EnemyInf* enemy);
-    void add_field_48(std::int32_t amount);
-    void set_field_50(std::uint32_t value);
+    void add_miss_count(std::int32_t amount);
+    void set_capture_eligible(std::uint32_t value);
     void clear();
     void retire_for_transition();
     std::int32_t reset_for_stage(const char* filename);
-    void clear_matching(std::int32_t field_30);
-    void clear_variant_565();
-    void clear_variant_573();
-    void set_angle_128(float angle);
+    void clear_matching(std::int32_t group);
+    void clear_without_defeat_scripts();
+    void clear_non_stone();
+    void set_last_defeat_direction(float angle);
     th20::SptResourceInf* script_loader() const;
     std::uint32_t generation() const;
     std::uint32_t previous_generation() const;
     std::uint32_t advance_generation();
-    void advance_477f40(std::int32_t delta);
+    void add_bomb_count(std::int32_t delta);
 };
 
 namespace th20 {
@@ -101,10 +101,10 @@ extern std::int32_t enemy_script_globals[4];
 #if defined(_M_IX86)
 static_assert(sizeof(EnemyData)==0xa4);
 static_assert(offsetof(EnemyData, handles)==0x44);
-static_assert(offsetof(EnemyData, field_84)==0x84);
+static_assert(offsetof(EnemyData, hud_flags)==0x84);
 static_assert(sizeof(EnemyCtrlInf)==0x134);
 static_assert(offsetof(EnemyCtrlInf,animation_files)==0xe4);
 static_assert(offsetof(EnemyCtrlInf,context)==0x130);
-static_assert(offsetof(EnemyCtrlInf,data) + offsetof(EnemyData,field_88) == 0x98);
+static_assert(offsetof(EnemyCtrlInf,data) + offsetof(EnemyData,spawn_limit) == 0x98);
 #endif
 }

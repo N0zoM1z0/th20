@@ -14,7 +14,7 @@ std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
 void SprtCtrlInf::select_draw_layer(int identifier,int view_index) {
     if(identifier==0x29) {
-        process_graphics.set_mode_44f720(3,view_index);
+        process_graphics.select_screen_viewport(3,view_index);
         graphics_disable_fog(&process_graphics);
         this->selected_view=view_index+1;
     } else if(identifier==0x2b || identifier==0x2c) {
@@ -25,25 +25,25 @@ void SprtCtrlInf::select_draw_layer(int identifier,int view_index) {
         this->selected_view=0;
     } else if(identifier<=5) {
         if(this->selected_view!=view_index+1) {
-            process_graphics.set_mode_44f720(0,view_index);
+            process_graphics.select_screen_viewport(0,view_index);
             graphics_disable_fog(&process_graphics);
             this->selected_view=view_index+1;
         }
     } else if(identifier<=0xb) {
         if(this->selected_view!=view_index+3) {
-            process_graphics.set_mode_44f720(0,view_index);
+            process_graphics.select_screen_viewport(0,view_index);
             graphics_disable_fog(&process_graphics);
             this->selected_view=view_index+3;
         }
     } else if(identifier<=0x13) {
         if(this->selected_view!=view_index+5) {
-            process_graphics.set_mode_44f720(0,view_index);
+            process_graphics.select_screen_viewport(0,view_index);
             graphics_disable_fog(&process_graphics);
             this->selected_view=view_index+5;
         }
     } else if(identifier<=0x17) {
         if(this->selected_view!=view_index+7) {
-            process_graphics.set_mode_44f700(1,view_index);
+            process_graphics.forward_select_screen_viewport(1,view_index);
             graphics_disable_depth_writes(&process_graphics);
             process_graphics.set_render_state(0x17,8);
         }
@@ -52,8 +52,8 @@ void SprtCtrlInf::select_draw_layer(int identifier,int view_index) {
             process_graphics.set_clip(4);
             graphics_disable_depth_writes(&process_graphics);
             process_graphics.set_render_state(0x17,8);
-            current_animation_pool->field_c8=0.0f;
-            current_animation_pool->field_cc=0.0f;
+            current_animation_pool->viewport_origin_x=0.0f;
+            current_animation_pool->viewport_origin_y=0.0f;
             this->selected_view=9;
         }
     } else if(identifier<=0x1f || (identifier>=0x22 && identifier<=0x24) ||
@@ -62,16 +62,16 @@ void SprtCtrlInf::select_draw_layer(int identifier,int view_index) {
             process_graphics.set_clip(2);
             graphics_disable_depth_writes(&process_graphics);
             process_graphics.set_render_state(0x17,8);
-            current_animation_pool->field_c8=0.0f;
-            current_animation_pool->field_cc=0.0f;
+            current_animation_pool->viewport_origin_x=0.0f;
+            current_animation_pool->viewport_origin_y=0.0f;
             this->selected_view=10;
         }
     } else if(((identifier>=0x20 && identifier<=0x21) || (identifier>=0x31 && identifier<=0x32)) && this->selected_view!=view_index+11) {
-        process_graphics.set_mode_44f700(5,view_index);
+        process_graphics.forward_select_screen_viewport(5,view_index);
         graphics_disable_depth_writes(&process_graphics);
         process_graphics.set_render_state(0x17,8);
-        current_animation_pool->field_c8=0.0f;
-        current_animation_pool->field_cc=0.0f;
+        current_animation_pool->viewport_origin_x=0.0f;
+        current_animation_pool->viewport_origin_y=0.0f;
         this->selected_view=view_index+11;
     }
 }

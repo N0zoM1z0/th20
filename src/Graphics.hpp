@@ -19,24 +19,24 @@ struct GraphicsFlags {
     // Set when WinMain recreated the device; cleared after the next frame
     // runs. PauseInf opens the pause menu while it is set.
     std::uint32_t device_recreated:1;
-    std::uint32_t bit4:1;
+    std::uint32_t unused_after_device_recreated:1;
     // 1 after WM_CLOSE or scene release; loaders stop waiting and the
     // graphics update node requests scene 3 once worker_0 has finished.
     std::uint32_t shutdown_request:2;
-    std::uint32_t bit7:1, bit8:1;
+    std::uint32_t unused_after_shutdown_request:1, unused_before_redirect:1;
     // While set, request_scene replaces every requested scene with 2.
     // LoadingInf clears it; no writer of 1 is known.
     std::uint32_t redirect_scene_requests:1;
-    std::uint32_t bit10:1, bit11:1;
+    std::uint32_t unused_after_redirect:1, unused_before_joystick:1;
     // Set when joyGetPosEx answers for either legacy joystick.
     std::uint32_t legacy_joystick_present:1;
-    std::uint32_t bit13:1, retained:18;
+    std::uint32_t unused_after_joystick:1, retained:18;
     GraphicsFlags();
 };
 // Complete native owner: two matrices, three presentation records, six
 // viewports and two actual Workers. Unknown scalar roles retain offsets.
 struct Graphics : NativeGraphicsModeAction {
-    void* object_00;
+    void* instance_handle;
     void set_instance_handle(void* instance);
     graphics_api::Direct3D* direct3d;
     graphics_api::Device* device;
@@ -52,49 +52,49 @@ struct Graphics : NativeGraphicsModeAction {
     graphics_api::Resource* scene_target;
     graphics_api::Resource* overlay_target;
     graphics_api::Resource* back_buffer;
-    std::uint32_t field_1a8;
+    std::uint32_t unused_after_back_buffer;
     SprtInf* surface_sprite_0;
     SprtInf* surface_sprite_1;
     SprtInf* surface_sprite_2;
     SprtInf* surface_sprite_3;
     SprtInf* surface_sprite_4;
-    std::uint32_t field_1c0;
+    std::uint32_t unused_after_surface_sprites;
     // Particle effect spawned with the title transition; GameInf
     // start cancels it.
     SprtID title_transition_effect;
     Configuration configuration;
     ViewportState viewports[6];
     ViewportState* current_viewport;
-    std::uint32_t field_b04;
-    std::int32_t field_b08, field_b0c, field_b10;
-    std::uint32_t field_b14;
+    std::uint32_t unread_viewport_word;
+    std::int32_t current_scene, next_scene, previous_scene;
+    std::uint32_t unread_chain_word;
     // 1 when the next game controller starts a new game, 0 when it restarts
     // the current one (scene 12). Read through starting_new_game().
     std::uint32_t new_game;
-    std::uint32_t field_b1c, field_b20, field_b24, field_b28;
+    std::uint32_t unread_new_game_mode, unused_scene_word, unused_scene_word_next, unused_scene_word_last;
     // Written 3 when WinMain recreates the device and 2 after a successful
     // Reset in a present; no reader is known.
     std::uint32_t device_reset_status;
-    std::uint32_t field_b30, disable_vsync, graphics_ready, render_counter;
+    std::uint32_t unused_before_vsync_word, disable_vsync, graphics_ready, render_counter;
     // text.anm, loaded by LoadingInf; it also supplies the two offscreen
     // render-target textures and the surface sprites.
     SprtGroupInf* text_anm;
-    std::uint32_t field_b44;
+    std::uint32_t unused_after_text_anm;
     GraphicsFlags flags;
-    std::uint32_t startup_seed, field_b50;
+    std::uint32_t startup_seed, unused_after_startup_seed;
     graphics_api::DeviceCaps device_caps;
     std::uint8_t* snapshot_pixels;
     std::int32_t snapshot_pitch;
     char snapshot_path[260];
     Worker worker_0, worker_1;
-    std::uint32_t field_db0, field_db4;
+    std::uint32_t scene_update_block, loading_transition_state;
     // Cached D3DRS_FOGENABLE value; each drawn frame stores 0xFF so the next
     // fog enable or disable reaches the device.
     std::uint32_t fog_enable_state;
-    std::uint32_t field_dbc, version_data_size;
+    std::uint32_t depth_write_state, version_data_size;
     void* dynamic_buffer;
     TaskInf* startup_scene;
-    std::uint32_t field_dcc, field_dd0, field_dd4;
+    std::uint32_t unused_tail_word, unused_tail_word_next, unused_tail_word_last;
     // Seconds the last frame runner spent between its start and end.
     double update_duration;
     std::uint32_t clear_color;
@@ -118,7 +118,7 @@ struct Graphics : NativeGraphicsModeAction {
     std::int32_t load_configuration(const char* filename);
     std::int32_t save_configuration();
     std::int32_t write_snapshot(const char* path);
-    std::int32_t field_b0c_value() const;
+    std::int32_t next_scene_value() const;
     std::int32_t windowed() const;
     std::uint32_t reference_rasterizer_enabled() const;
     std::int32_t uses_desktop_display_mode() const;

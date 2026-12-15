@@ -6,19 +6,19 @@
 #include "ScalarMath.hpp"
 namespace th20 {
 std::int32_t Bullet::advance_command8() {
-    if (commands.at(8).timer.at_least(commands.at(8).word_30)) {
+    if (commands.at(8).timer.at_least(commands.at(8).duration_or_count)) {
         command_flags.words.low &= ~0x20000u;
-        position = commands.at(8).vector_24;
-        speed = commands.at(8).scalar_10;
+        position = commands.at(8).velocity_or_target;
+        speed = commands.at(8).speed;
         polar(velocity, static_cast<float>(angle), speed);
         velocity.z = 0.0f;
         return 1;
     } else {
         if (commands.at(8).timer.equals(0)) {
-            interpolation_420.set_start(position);
+            position_interpolation.set_start(position);
         }
         FVector old_position = position;
-        velocity = interpolation_420.sample() - old_position;
+        velocity = position_interpolation.sample() - old_position;
         float abs_x = scalar_math::absolute(velocity.x);
         if (abs_x > 0.0001f ||
             scalar_math::absolute(velocity.y) > 0.0001f) {

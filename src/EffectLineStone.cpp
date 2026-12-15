@@ -62,8 +62,8 @@ std::int32_t EffectLineStoneInf::configure(const EffectParameters& parameters, s
     token = id;
     points[0].x = 0.0f;
     points[0].y = 0.0f;
-    turn = parameters.scalar_1c;
-    angle = parameters.scalar_18;
+    turn = parameters.angle_step;
+    angle = parameters.angle;
     timer = 1;
     std::int32_t tail = 0;
     for (std::int32_t i = 0; i < 80; ++i) {
@@ -77,7 +77,7 @@ std::int32_t EffectLineStoneInf::configure(const EffectParameters& parameters, s
         }
         if (i < 8) colors[i].channels.alpha = static_cast<std::uint8_t>(i << 5);
     }
-    animation->set_position(parameters.vector_00);
+    animation->set_position(parameters.position);
     animation->set_layer(5);
     reinterpret_cast<NativeAnimationFadeConfig86*>(animation)->interpolate_channel(80,0,255,0);
     return 0;

@@ -77,7 +77,7 @@ std::int32_t EffectStoneGaugeLineInf::configure(const EffectParameters& paramete
     points[0].x = 0.0f;
     points[0].y = 0.0f;
     {
-        angle = parameters.scalar_18;
+        angle = parameters.angle;
         timer = 1;
     }
     int alpha = 255;
@@ -88,16 +88,16 @@ std::int32_t EffectStoneGaugeLineInf::configure(const EffectParameters& paramete
     }
     points.fill({0.0f,0.0f});
     {
-        animation->set_position(parameters.vector_00);
+        animation->set_position(parameters.position);
     }
-    drift = Vector2{parameters.vector_2c.x * window_state.scale_value() * 0.5f,
-                    parameters.vector_2c.y * window_state.scale_value() * 0.5f};
+    drift = Vector2{parameters.displacement.x * window_state.scale_value() * 0.5f,
+                    parameters.displacement.y * window_state.scale_value() * 0.5f};
     offset = Vector2(0.0f,0.0f);
     animation->set_layer(5);
     reinterpret_cast<NativeAnimationFadeConfig86*>(animation)->interpolate_channel(30,0,255,0);
     animation->set_layer(34);
     animation->set_scale_mode(2);
-    animation->set_flag_byte_01(1);
+    animation->set_blend_mode(1);
     amplitude = progress_random.unit() * 16.0f + 8.0f;
     angle = progress_random.radians();
     return 0;

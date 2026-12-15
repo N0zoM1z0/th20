@@ -5,9 +5,9 @@
 using namespace th20;
 
 ScreenInf::ScreenInf() noexcept
-    : TaskInf(), mode_10(0), field_14(0), alpha_18(0),
-      field_1c(0), field_20(0), field_24(0), field_28(0), field_2c(0),
-      timer_30(), view_40(0) {
+    : TaskInf(), effect_mode(0), unread_word(0), alpha(0),
+      param1(0), param2(0), param3(0), param4(0), release_requested(0),
+      timer(), point_index(0) {
     ecl_diagnostic_hint("initialize ScreenInf\n");
 }
 ScreenInf::~ScreenInf() {

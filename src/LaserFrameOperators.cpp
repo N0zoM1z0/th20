@@ -18,7 +18,7 @@ Angle& Angle::operator+=(const Angle& other) {
 }
 
 float SprtInf::texture_v(std::int32_t corner) {
-    return base.vectors_378[corner].y;
+    return base.uv_corners[corner].y;
 }
 
 } // namespace th20

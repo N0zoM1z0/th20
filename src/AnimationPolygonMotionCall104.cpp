@@ -6,9 +6,9 @@
 #include <cstdint>
 namespace th20 {
 
-void NativePolygonSegmentSlot::draw_polygon_outline_45faa0(const Vector2* center) {
+void NativePolygonSegmentSlot::draw_polygon_outline(const Vector2* center) {
     auto* const color_array = &colors;
-    current_animation_pool->draw_polygon_outline_43d370(
+    current_animation_pool->draw_polygon_outline(
         60, center, &perimeter.data()[1],
         reinterpret_cast<const std::uint32_t*>(&(*color_array)[1]), 16.0f, 1);
 }

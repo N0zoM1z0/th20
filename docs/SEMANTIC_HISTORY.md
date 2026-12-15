@@ -474,3 +474,46 @@ bases such as `update` or `draw`, along with the `native_*` pooled
 constants.
 
 Oracles: all objects rebuilt; all 3815 units exact; PI unchanged.
+
+### Member, constant and protocol names, rounds 1-3 — 2026-12-15
+
+Question: what does each offset-named member, address-named function and
+pooled constant hold or do?
+
+Proposals with a producer or consumer citation for every row are in
+[semantic-name-proposals/](semantic-name-proposals/) (`names-*.tsv` round 1,
+`round2-*.tsv`, `round3-*.tsv`). Applied:
+- about 1,400 member renames across the player, enemy/ECL, animation,
+  laser/bullet, HUD, dialogue, system and text classes, including the bit
+  views of `AnimationFlags`, `EnemyStateFlags`, `FrontFlags` and `CardFlags`
+  (for example `state_bits.camera_fade_enabled`,
+  `script_bits.rectangular_hitbox`, `fields.keep_stage_background`);
+- the 291 Ghidra-style `local_XX` names in the ANM interpreter
+  `SprtInf::update`;
+- shape and cache methods (`draw_shape_43b960` is `draw_simple_fan`,
+  `restart_state_41db40` is `invalidate_blend_mode_cache`), goto labels
+  of the ANM interpreter, and the non-numeric `native_*` globals and strings;
+- the 112 pooled float/double names (`native_two`, `native_pi_56e0f0`, ...)
+  became 91 constants in `th20::constants`, declared once in
+  `FloatConstants.hpp` with their original addresses. Names state the value
+  (`constants::two`), or the role where one exists (`card_tick_seconds`).
+  Names that shared one address merged, so link-time aliases went from 105
+  to 85;
+- raw `this + 0x...` accesses in `SprtCtrlInf`, `AflDIB`, the stage
+  background and the FPS clock name their members.
+
+Fields nothing reads are named for that (`unread_*`, `unused_*`) without an
+offset. `PlayerShotData` gained the two option script tables at 0x88/0xA8
+the option code read through byte offsets.
+
+Pitfalls met and fixed: a renamed member shadowed by a local or parameter
+of the new name (laser curve paths, hit records, AflDIB, ribbon trail), a
+renamed base member hidden by a derived member of the same name (green
+stones), a bit-field alias turned into a plain byte (`scale_mode : 8` keeps
+its bit-field), and integer copies of float members that must stay integer
+copies (`reinterpret_cast<std::uint32_t&>(viewport_origin_x)`).
+`scripts/semantic/check_shadowing.py` lists candidate shadowing sites.
+
+Oracles: all objects rebuilt; all 3,815 units exact; game links and runs to
+player select; PI unchanged (the documented `native_quad_vertices` static
+colors).

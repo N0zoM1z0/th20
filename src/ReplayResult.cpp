@@ -30,12 +30,12 @@ void ReplayInf::mark_playback_stopped() {
 namespace th20 {
 
 void FrontInf::clear_replay_front_handle() {
-    handle_118.clear_flag0_recursively();
+    tally_animation.clear_flag0_recursively();
 }
 
 void FrontInf::clear_replay_front_panels() {
-    (*animations_88.slot(0))->clear_flag0_recursively();
-    (*animations_88.slot(1))->clear_flag0_recursively();
+    (*timer_digits.slot(0))->clear_flag0_recursively();
+    (*timer_digits.slot(1))->clear_flag0_recursively();
 }
 
 void MsgInf::clear_replay_dialogue_handles() {
@@ -43,14 +43,14 @@ void MsgInf::clear_replay_dialogue_handles() {
         portraits[i].clear_flag0_recursively();
         portrait_overlays[i].clear_flag0_recursively();
     }
-    handle_54.clear_flag0_recursively();
-    handle_58.clear_flag0_recursively();
-    handle_5c.clear_flag0_recursively();
-    handle_60.clear_flag0_recursively();
-    handle_64.clear_flag0_recursively();
-    handle_68.clear_flag0_recursively();
-    handle_70.clear_flag0_recursively();
-    handle_6c.clear_flag0_recursively();
+    unspawned_speaker_handle.clear_flag0_recursively();
+    first_line.clear_flag0_recursively();
+    second_line.clear_flag0_recursively();
+    first_ruby.clear_flag0_recursively();
+    second_ruby.clear_flag0_recursively();
+    boss_name_animation.clear_flag0_recursively();
+    unspawned_pause_handle.clear_flag0_recursively();
+    box.clear_flag0_recursively();
 }
 
 } // namespace th20
@@ -85,7 +85,7 @@ namespace th20 {
 std::uint32_t SprtGroupInf::file_index() { return id; }
 
 std::uint32_t SprtInf::sprite_texture_index() {
-    return animation_file()->sprite(base.field_20)->texture_index;
+    return animation_file()->sprite(base.sprite_index)->texture_index;
 }
 
 } // namespace th20
@@ -99,8 +99,8 @@ void PauseInf::build_replay_result_panel() {
     auto* sprite = animation->sprite_data();
     const RECT destination{
         static_cast<LONG>(sprite->left), static_cast<LONG>(sprite->top),
-        static_cast<LONG>(sprite->left + sprite->extent_4c - 1.0f),
-        static_cast<LONG>(sprite->top + sprite->extent_48 - 1.0f),
+        static_cast<LONG>(sprite->left + sprite->width - 1.0f),
+        static_cast<LONG>(sprite->top + sprite->height - 1.0f),
     };
     const auto& view = process_graphics.viewports[1];
     const RECT source{

@@ -12,14 +12,14 @@ namespace th20 {
 std::int32_t BulletInf::draw_group(std::int32_t group) {
     Bullet* current = draw_heads[group];
     while (current) {
-        current->animation->vector_5bc = current->position;
-        if (current->animation->base.flags.bits_0a.upper_3 != 0) {
+        current->animation->entity_position = current->position;
+        if (current->animation->base.flags.orientation_bits.auto_rotate_mode != 0) {
             SprtInf* a = current->animation;
             float rotation = add_angles(current->angle, 3.14159265f / 2.0f);
             a->set_rotation(rotation);
         }
         if (((current->flags.bits >> 6) & 1u) != 0)
-            current->animation->set_scale_58(current->scale, current->scale);
+            current->animation->set_secondary_scale(current->scale, current->scale);
         current_animation_pool->draw(current->animation);
         current = current->draw_next;
     }

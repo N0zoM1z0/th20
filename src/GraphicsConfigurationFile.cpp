@@ -33,11 +33,11 @@ std::int32_t Graphics::load_configuration(const char* filename) {
         process_graphics.configuration = *loaded;
         TH20_RELEASE_BYTES_AND_RESET(loaded);
         if (process_graphics.configuration.alternate_pixel_format >= 2 ||
-            process_graphics.configuration.value_75 >= 3 ||
-            process_graphics.configuration.value_76 >= 2 ||
+            process_graphics.configuration.music_mode >= 3 ||
+            process_graphics.configuration.sound_effects_enabled >= 2 ||
             process_graphics.configuration.saved_display_mode >= 10 ||
             process_graphics.configuration.frame_skip >= 3 ||
-            process_graphics.configuration.value_7d >= 3 ||
+            process_graphics.configuration.unused_three_way_option >= 3 ||
             process_graphics.configuration.version != 0x200002 ||
             file_size != sizeof(Configuration))
             goto defaults;

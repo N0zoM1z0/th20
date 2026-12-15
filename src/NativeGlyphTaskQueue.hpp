@@ -7,7 +7,7 @@ namespace th20 {
 // polymorphic allocator resource, sentinel/head node, and live task count.
 // The separate exact 56B submission method borrows its +0x04 node slot.
 using GlyphTaskQueue = std::pmr::list<std::function<void()>>;
-extern GlyphTaskQueue native_glyph_task_queue_5b66e0;
+extern GlyphTaskQueue glyph_task_queue;
 #if defined(_M_IX86)
 static_assert(sizeof(GlyphTaskQueue)==12);
 #endif

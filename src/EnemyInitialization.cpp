@@ -6,8 +6,8 @@
 using namespace th20;
 
 void EnemyState::select_context(std::int32_t index) {
-    field_2e8 = index;
-    context = &session.context(field_2e8);
+    view_index = index;
+    context = &session.context(view_index);
 }
 
 void EnemyInf::select_context(std::int32_t index) {

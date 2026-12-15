@@ -80,14 +80,14 @@ std::int32_t SprtCtrlInf::draw_rect(
     vertices[1].position.z=0.0f;
     vertices[0].position.z=0.0f;
     // Native emits eight separate 20B indexed vertex XY offset updates.
-    vertices[0].position.x+=this->field_d0;
-    vertices[0].position.y+=this->field_d4;
-    vertices[1].position.x+=this->field_d0;
-    vertices[1].position.y+=this->field_d4;
-    vertices[2].position.x+=this->field_d0;
-    vertices[2].position.y+=this->field_d4;
-    vertices[3].position.x+=this->field_d0;
-    vertices[3].position.y+=this->field_d4;
+    vertices[0].position.x+=this->viewport_offset_x;
+    vertices[0].position.y+=this->viewport_offset_y;
+    vertices[1].position.x+=this->viewport_offset_x;
+    vertices[1].position.y+=this->viewport_offset_y;
+    vertices[2].position.x+=this->viewport_offset_x;
+    vertices[2].position.y+=this->viewport_offset_y;
+    vertices[3].position.x+=this->viewport_offset_x;
+    vertices[3].position.y+=this->viewport_offset_y;
     vertices[3].reciprocal_w=1.0f;
     vertices[2].reciprocal_w=1.0f;
     vertices[1].reciprocal_w=1.0f;
@@ -97,12 +97,12 @@ std::int32_t SprtCtrlInf::draw_rect(
     vertices[3].color=second_color;
     vertices[1].color=second_color;
     graphics_disable_depth_writes(&process_graphics);
-    this->field_6000e0e=1;
+    this->vertex_stream_cache=1;
     this->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,2,this->colored_current,sizeof(SpriteColoredVertex));
     this->colored_current+=4;
-    ++this->field_c4;
+    ++this->draw_call_count;
     return 0;
 }
 }

@@ -24,25 +24,25 @@ int EnemyState::spawn_from_opcode() {
     parameters.position.y = float_argument_value(2, SPAWN_FLOAT(instruction, words + 1));
     if (instruction->opcode == 300 || instruction->opcode == 309 ||
         instruction->opcode == 321 || instruction->opcode == 311 || instruction->opcode == 304) {
-        parameters.position.x = motion_110.position_x() + parameters.position.x;
-        parameters.position.y = motion_110.position_y() + parameters.position.y;
+        parameters.position.x = combined_motion.position_x() + parameters.position.x;
+        parameters.position.y = combined_motion.position_y() + parameters.position.y;
     }
     if (instruction->opcode == 311 || instruction->opcode == 304 ||
         instruction->opcode == 312 || instruction->opcode == 305)
-        parameters.flags_18 = 1;
-    if ((flags.word_04 >> 3) & 1) {
+        parameters.mirrored = 1;
+    if ((flags.state_word >> 3) & 1) {
         parameters.position.x *= -1.0f;
-        parameters.flags_18 ^= 1;
+        parameters.mirrored ^= 1;
     }
     parameters.health = integer_argument_value(3, SPAWN_INTEGER(instruction, words + 2));
     parameters.identifier = integer_argument_value(4, SPAWN_INTEGER(instruction, words + 3));
     parameters.base_pattern_kind = integer_argument_value(5, SPAWN_INTEGER(instruction, words + 4));
     parameters.script_variables = counters;
     auto& enemy = *entity;
-    parameters.field_50 = enemy.identifier_value();
+    parameters.parent_identifier = enemy.identifier_value();
     auto& controller = *context->enemy_controller();
     controller.create(reinterpret_cast<const char*>(&SPAWN_INTEGER(instruction, 1)),
-                      parameters, ((flags.word_08 >> 2) & 1) ? entity : nullptr);
+                      parameters, ((flags.extra_state_word >> 2) & 1) ? entity : nullptr);
     return 0;
 }
 

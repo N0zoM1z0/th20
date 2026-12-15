@@ -4,7 +4,7 @@ namespace th20 {
 void __fastcall set_animation_flag_byte_01_zero(SprtInf*);
 void __fastcall set_animation_flag_byte_01_one(SprtInf*);
 
-void LaserInfiniteInf::slot_08() {
+void LaserInfiniteInf::run_commands() {
     for (;;) {
         if (command_index >= parameters.commands.size())
             return;
@@ -21,17 +21,17 @@ void LaserInfiniteInf::slot_08() {
             state = 3;
             break;
         case 7:
-            field_6cc = command->operand_10_word;
+            cancel_protection_frames = command->int_a_word;
             break;
         case 20:
-            if (command->operand_10 != 0)
+            if (command->int_a != 0)
                 set_animation_flag_byte_01_one(&animation_0);
             else
                 set_animation_flag_byte_01_zero(&animation_0);
             ++command_index;
             continue;
         case 33:
-            active_command_fields.bit_33 = command->operand_10_word;
+            active_command_fields.graze_tint_suppressed = command->int_a_word;
             break;
         }
         ++command_index;

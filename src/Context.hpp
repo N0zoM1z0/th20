@@ -17,14 +17,14 @@ class SmallScoreInf;
 // Twelve independent context slots. Unresolved pointer roles retain offsets.
 struct Context {
     BulletInf* primary_owner;
-    void* object_04;
+    void* player_task;
     EnemyCtrlInf* enemies;
-    ItemInf* object_0c;
+    ItemInf* items;
     CardInf* card_owner;
-    LaserInf* object_14;
-    BombInf* object_18;
-    void* object_1c;
-    EffectInf* object_20;
+    LaserInf* lasers;
+    BombInf* bombs;
+    void* reward_popups;
+    EffectInf* effects;
     PlayerRecord* current_player;
     HitCtrlInf* hits;
     TaskInf* overlay_owner;

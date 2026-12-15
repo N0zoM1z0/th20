@@ -14,7 +14,7 @@ namespace th20 {
 std::uint32_t __fastcall animation_draw_enabled(SprtInf*);
 std::int32_t __fastcall graphics_enable_depth_writes(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
-extern const Matrix4 native_projection_identity;
+extern const Matrix4 animation_identity_matrix;
 // Original native ECX +0x20/+0x24 WindowState integer field getters,
 // folded with existing 17B member getter heads. Source identifiers unknown.
 struct NativeMeshWindowGetter {
@@ -25,60 +25,60 @@ struct NativeMeshWindowGetter {
 // head is folded with the existing constructor; both calls before each
 // D3DX matrix multiply are real original E8, not duplicate code credit.
 
-std::int32_t SprtCtrlInf::draw_mesh_2425(
+std::int32_t SprtCtrlInf::draw_world_strip(
         SprtInf* animation, void* stream, std::int32_t vertex_count) {
     Matrix4 rotation;
     Matrix4 world;
     if (!animation_draw_enabled(animation)) return -1;
-    if ((animation->base.flags.word_04&1u)==0) return -1;
+    if ((animation->base.flags.state_flags&1u)==0) return -1;
     if (vertex_count<=2) return -1;
 
     if (this->quad_count)
         flush_draws();
-    if (((animation->base.flags.word_04>>4)&1u)==0)
+    if (((animation->base.flags.state_flags>>4)&1u)==0)
         graphics_enable_depth_writes(&process_graphics);
     else
         graphics_disable_depth_writes(&process_graphics);
 
-    animation->base.matrix_3b8=native_projection_identity;
-    animation->matrix_57c=animation->base.matrix_3b8;
-    animation->matrix_57c.elements[0][0] *=
-        animation->base.vector_50.x*animation->base.vector_58.x;
-    animation->matrix_57c.elements[1][1] *=
-        animation->base.vector_50.y*animation->base.vector_58.y;
-    animation->base.flags.word_04 &= ~4u;
-    if (static_cast<double>(animation->base.vector_38.x)!=0.0) {
-        D3DXMatrixRotationX(reinterpret_cast<D3DXMATRIX*>(&rotation),animation->base.vector_38.x);
-        D3DXMatrixMultiply(animation->matrix_57c.as_d3dx(),
-            animation->matrix_57c.as_d3dx(),
+    animation->base.size_matrix=animation_identity_matrix;
+    animation->transform_matrix=animation->base.size_matrix;
+    animation->transform_matrix.elements[0][0] *=
+        animation->base.scale.x*animation->base.secondary_scale.x;
+    animation->transform_matrix.elements[1][1] *=
+        animation->base.scale.y*animation->base.secondary_scale.y;
+    animation->base.flags.state_flags &= ~4u;
+    if (static_cast<double>(animation->base.rotation.x)!=0.0) {
+        D3DXMatrixRotationX(reinterpret_cast<D3DXMATRIX*>(&rotation),animation->base.rotation.x);
+        D3DXMatrixMultiply(animation->transform_matrix.as_d3dx(),
+            animation->transform_matrix.as_d3dx(),
             reinterpret_cast<const D3DXMATRIX*>(&rotation));
     }
-    if (static_cast<double>(animation->base.vector_38.y)!=0.0) {
-        D3DXMatrixRotationY(reinterpret_cast<D3DXMATRIX*>(&rotation),animation->base.vector_38.y);
-        D3DXMatrixMultiply(animation->matrix_57c.as_d3dx(),
-            animation->matrix_57c.as_d3dx(),
+    if (static_cast<double>(animation->base.rotation.y)!=0.0) {
+        D3DXMatrixRotationY(reinterpret_cast<D3DXMATRIX*>(&rotation),animation->base.rotation.y);
+        D3DXMatrixMultiply(animation->transform_matrix.as_d3dx(),
+            animation->transform_matrix.as_d3dx(),
             reinterpret_cast<const D3DXMATRIX*>(&rotation));
     }
-    if (static_cast<double>(animation->base.vector_38.z)!=0.0) {
-        D3DXMatrixRotationZ(reinterpret_cast<D3DXMATRIX*>(&rotation),animation->base.vector_38.z);
-        D3DXMatrixMultiply(animation->matrix_57c.as_d3dx(),
-            animation->matrix_57c.as_d3dx(),
+    if (static_cast<double>(animation->base.rotation.z)!=0.0) {
+        D3DXMatrixRotationZ(reinterpret_cast<D3DXMATRIX*>(&rotation),animation->base.rotation.z);
+        D3DXMatrixMultiply(animation->transform_matrix.as_d3dx(),
+            animation->transform_matrix.as_d3dx(),
             reinterpret_cast<const D3DXMATRIX*>(&rotation));
     }
-    animation->base.flags.word_04 &= ~2u;
-    world=animation->matrix_57c;
-    world.elements[3][0]=animation->base.vector_2c.x +
-        animation->vector_5bc.x+animation->base.vector_484.x;
-    if (!animation->base.flags.bits_0b.viewport_placement_mode && !animation->parent_55c) {
+    animation->base.flags.state_flags &= ~2u;
+    world=animation->transform_matrix;
+    world.elements[3][0]=animation->base.position.x +
+        animation->entity_position.x+animation->base.position_offset.x;
+    if (!animation->base.flags.placement_bits.viewport_placement_mode && !animation->parent) {
         world.elements[3][0]+=static_cast<float>(
             reinterpret_cast<NativeMeshWindowGetter*>(&window_state)->mesh_x());
         world.elements[3][1]+=static_cast<float>(
             reinterpret_cast<NativeMeshWindowGetter*>(&window_state)->mesh_y());
     }
-    world.elements[3][1]=animation->base.vector_2c.y +
-        animation->vector_5bc.y+animation->base.vector_484.y;
-    world.elements[3][2]=animation->base.vector_2c.z +
-        animation->vector_5bc.z+animation->base.vector_484.z;
+    world.elements[3][1]=animation->base.position.y +
+        animation->entity_position.y+animation->base.position_offset.y;
+    world.elements[3][2]=animation->base.position.z +
+        animation->entity_position.z+animation->base.position_offset.z;
     process_graphics.get_device()->SetTransform(D3DTS_WORLD,
         reinterpret_cast<const D3DMATRIX*>(&world));
     this->bind_native_texture_state(animation);
@@ -90,29 +90,29 @@ std::int32_t SprtCtrlInf::draw_mesh_2425(
             this->texture_for_sprite((this->texture_id)));
     }
 
-    if ((this->cached_sprite)!=sprite || animation->base.field_78!=0.0f ||
-        animation->base.field_7c!=0.0f ||
-        animation->base.vector_68.x!=1.0f ||
-        animation->base.vector_68.y!=1.0f) {
+    if ((this->cached_sprite)!=sprite || animation->base.texture_offset_u!=0.0f ||
+        animation->base.texture_offset_v!=0.0f ||
+        animation->base.uv_scale.x!=1.0f ||
+        animation->base.uv_scale.y!=1.0f) {
         (this->cached_sprite)=sprite;
-        Matrix4 texture=animation->base.matrix_3f8;
-        texture.elements[2][0]=animation->base.vectors_378[0].x+animation->base.field_78;
-        texture.elements[2][1]=animation->base.vectors_378[0].y+animation->base.field_7c;
-        texture.elements[0][0]*=animation->base.vector_68.x;
-        texture.elements[1][1]*=animation->base.vector_68.y;
+        Matrix4 texture=animation->base.texture_matrix;
+        texture.elements[2][0]=animation->base.uv_corners[0].x+animation->base.texture_offset_u;
+        texture.elements[2][1]=animation->base.uv_corners[0].y+animation->base.texture_offset_v;
+        texture.elements[0][0]*=animation->base.uv_scale.x;
+        texture.elements[1][1]*=animation->base.uv_scale.y;
         process_graphics.get_device()->SetTransform(D3DTS_TEXTURE0,
             reinterpret_cast<const D3DMATRIX*>(&texture));
     }
     this->select_render_color_mode(1);
 
-    if (this->field_6000e0e!=5) {
+    if (this->vertex_stream_cache!=5) {
         process_graphics.get_device()->SetFVF(0x142);
         // Original native pushes the 0 value with stage-state IDs 6 and 3.
         process_graphics.get_device()->SetTextureStageState(
             0,static_cast<D3DTEXTURESTAGESTATETYPE>(6),0);
         process_graphics.get_device()->SetTextureStageState(
             0,static_cast<D3DTEXTURESTAGESTATETYPE>(3),0);
-        this->field_6000e0e=5;
+        this->vertex_stream_cache=5;
     }
     process_graphics.get_device()->DrawPrimitiveUP(
         D3DPT_TRIANGLESTRIP,vertex_count-2,stream,0x18);

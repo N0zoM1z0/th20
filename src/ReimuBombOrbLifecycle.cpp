@@ -20,7 +20,7 @@ void ReimuBombOrb::initialize(std::int32_t index, const FVector& position, std::
     ordinal = index;
     damage = hit_controller(0)->create_circle(motion.position_ref(),56.0f,0.0f,9999,strength);
     HitInf* region = damage.resolve();
-    region->set_value_a0(3);
+    region->set_hit_interval(3);
     region->enable_flag4();
 }
 

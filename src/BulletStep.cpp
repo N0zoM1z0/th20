@@ -8,7 +8,7 @@ std::int32_t Bullet::step_update() {
     if (animation_handle != 0u) animation_handle.set_position(position);
     switch (state) {
         case 2:
-            if (timer_4f8.at_least(8) && process_collision(0) == 1) break;
+            if (state_timer.at_least(8) && process_collision(0) == 1) break;
             [[fallthrough]];
         case 1:
             // The original short-circuit expression uses the return value

@@ -9,7 +9,7 @@
 #include "EclDiagnostic.hpp"
 
 namespace th20 {
-extern void* native_scene_task_5c06a0;
+extern void* secondary_stage_background;
 extern template void DiagnosticAllocator::release_referenced_object<RenderMeshInf>(RenderMeshInf* const&);
 
 StageResourceFlags::StageResourceFlags() noexcept
@@ -73,8 +73,8 @@ BackGroundInf::~BackGroundInf() {
         current_animation_pool->release_file_slot((stage_id & 1) + 3);
     if (process_stage_resource == this)
         process_stage_resource = nullptr;
-    if (native_scene_task_5c06a0 == this)
-        native_scene_task_5c06a0 = nullptr;
+    if (secondary_stage_background == this)
+        secondary_stage_background = nullptr;
 }
 
 void BackGroundInf::enable() {

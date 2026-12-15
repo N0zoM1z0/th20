@@ -6,6 +6,6 @@
 #include "NativeRibbonPolygonGroup.hpp"
 namespace th20 {
 EffectLineSparkInf::EffectLineSparkInf(SprtInf* owner)
-    : SprtFuncBaseInf(owner), control_b48_float(0.0f), timer_b4c(),
+    : SprtFuncBaseInf(owner), control_b48_float(0.0f), age(),
       resource_token_b5c(nullptr) {}
 } // namespace th20

@@ -7,9 +7,9 @@
 #include <cstdint>
 namespace th20 {
 void NativeRibbonSegment::draw_ribbon(const FVector* position) {
-    auto* const color_array = &color_cells_1e0;
+    auto* const color_array = &vertex_colors;
     const std::uint32_t* const colors = &(*color_array)[0].value;
-    const Vector2* const points = perimeter_00._Unchecked_begin();
+    const Vector2* const points = perimeter._Unchecked_begin();
     current_animation_pool->draw_vertex_line(
         60, reinterpret_cast<const Vector2*>(position), points,
         colors);

@@ -18,7 +18,7 @@ static_assert(sizeof(LaserParameterFlags) == 4);
 // Aggregate Type0 flag view used by the Infinite-to-Line segment transfer.
 struct LaserType0FlagFields {
     std::uint32_t bit_0 : 1;
-    std::uint32_t upper_31 : 31;
+    std::uint32_t remaining_bits : 31;
 };
 static_assert(sizeof(LaserType0FlagFields) == 4);
 
@@ -65,7 +65,7 @@ struct LaserType2Parameters {
     std::uint32_t command_index;
     CurveNode* path;
     float time;
-    std::uint32_t field_50, field_54;
+    std::uint32_t split_marker, trail_mode;
     std::int32_t view_index;
     LaserType2Parameters() noexcept;
     LaserType2Parameters(const LaserType2Parameters& other);
@@ -73,17 +73,17 @@ struct LaserType2Parameters {
     ~LaserType2Parameters();
 };
 struct LaserType3Parameters {
-    FVector position, vector_0c;
-    float angle, field_1c, field_20, field_24;
-    std::uint32_t handle, field_2c;
-    float field_30;
-    std::uint32_t field_34;
+    FVector position, velocity;
+    float angle, angular_velocity, length, width;
+    std::uint32_t handle, color;
+    float radial_offset;
+    std::uint32_t delay;
     union {
         std::uint32_t flags;
         LaserParameterFlags flags_alias_38;
         struct {
             std::uint32_t bit_0 : 1;
-            std::uint32_t upper_31 : 31;
+            std::uint32_t remaining_bits : 31;
         } flag_fields;
     };
     std::pmr::vector<BulletCommand> commands;
@@ -106,7 +106,7 @@ public:
     FVector cancel_position;
     FVector cancel_size;
     SprtGroupInf* file;
-    std::uint32_t field_4c;
+    std::uint32_t hit_weight;
     std::int32_t view_index;
     Context* context;
 
@@ -152,11 +152,11 @@ static_assert(offsetof(LaserType0Parameters, angle) == 0x0c);
 static_assert(offsetof(LaserType0Parameters, initial_length) == 0x14);
 static_assert(offsetof(LaserType1Parameters, velocity) == 0x0c);
 static_assert(offsetof(LaserType2Parameters, angle) == 0x0c);
-static_assert(offsetof(LaserType3Parameters, vector_0c) == 0x0c);
+static_assert(offsetof(LaserType3Parameters, velocity) == 0x0c);
 static_assert(offsetof(LaserType0Parameters, width) == 0x1c);
 static_assert(offsetof(LaserType1Parameters, angular_velocity) == 0x1c);
 static_assert(offsetof(LaserType2Parameters, color) == 0x1c);
-static_assert(offsetof(LaserType3Parameters, field_1c) == 0x1c);
+static_assert(offsetof(LaserType3Parameters, angular_velocity) == 0x1c);
 static_assert(offsetof(LaserType0Parameters, initial_sound) == 0x48);
 static_assert(offsetof(LaserType0Parameters, motion_sound) == 0x4c);
 static_assert(offsetof(LaserType0Parameters, commands) == 0x38);
@@ -165,7 +165,7 @@ static_assert(offsetof(LaserType1Parameters, commands) == 0x60);
 static_assert(offsetof(LaserType2Parameters, flags) == 0x28);
 static_assert(offsetof(LaserType2Parameters, commands) == 0x2c);
 static_assert(offsetof(LaserType2Parameters, path) == 0x48);
-static_assert(offsetof(LaserType3Parameters, field_30) == 0x30);
+static_assert(offsetof(LaserType3Parameters, radial_offset) == 0x30);
 static_assert(offsetof(LaserType3Parameters, flags) == 0x38);
 static_assert(offsetof(LaserType3Parameters, commands) == 0x3c);
 #endif
@@ -193,14 +193,14 @@ public:
     void select_context(std::int32_t index);
     virtual void set_position(const FVector&);            // slot 00
     virtual void point_at_distance(float, FVector&);      // slot 04
-    virtual void slot_08();
+    virtual void run_commands();
     virtual void set_parameter_flag(std::uint32_t);       // slot 0C; common no-op for Line/Curve/Infinite
     virtual std::int32_t build_hit_records(LaserHitDataInf* output); // slot 10
     virtual std::int32_t initialize_laser(const void* parameters); // Native slot +0x14; returns negative on failure
-    virtual std::int32_t slot_18();
+    virtual std::int32_t advance();
     virtual std::int32_t update();                    // slot 1C
     virtual std::int32_t draw();                      // slot 20
-    virtual std::int32_t slot_24();
+    virtual std::int32_t release_resources();
     virtual std::int32_t count_rectangle_hits(
         const FVector& center, const FVector& size, float direction,
         std::int32_t mode, std::int32_t argument, std::int32_t* enemy_overlap); // slot 28
@@ -225,27 +225,27 @@ public:
     virtual std::int32_t proximity(const FVector&, float); // slot 48
     virtual std::int32_t check_player_collision(std::int32_t mode); // slot 4C
     void set_angle(float value);
+    void set_width(float value);
     void set_speed(float value);
-    void set_field_7c(float value);
-    void set_parameter_vector_704(const FVector& value);
-    void set_parameter_field_714(float value);
+    void set_infinite_velocity(const FVector& value);
+    void set_infinite_angular_velocity(float value);
     void set_handle(std::uint32_t value);
-    virtual std::int32_t slot_50();
+    virtual std::int32_t advance_command0();
     virtual std::int32_t advance_command1();      // slot 54; base returns 0
     virtual std::int32_t advance_command10();     // slot 58; base returns 0
     virtual std::int32_t advance_command2();      // slot 5C; base returns 0
     virtual std::int32_t advance_command3();      // slot 60; base returns 0
-    virtual std::int32_t slot_64();
-    virtual std::int32_t slot_68();
-    virtual std::int32_t slot_6c();
-    virtual std::int32_t slot_70();
-    virtual std::int32_t slot_74();
-    virtual std::int32_t slot_78();
-    virtual std::int32_t slot_7c();
+    virtual std::int32_t advance_command3_fixed_angle();
+    virtual std::int32_t advance_command3_aimed();
+    virtual std::int32_t reflect_at_bounds();
+    virtual std::int32_t wrap_screen();
+    virtual std::int32_t unused_command_stepper();
+    virtual std::int32_t advance_command7();
+    virtual std::int32_t advance_command11();
     virtual LaserDataInf* clone();
     virtual ~LaserDataInf();                                     // slot 84
 
-    std::uint32_t field_04;
+    std::uint32_t unread_header_word;
     IntrusiveLink<LaserDataInf> link;                            // +08
     // The 24 actual 64-byte command records are constructed by the native
     // base constructor before its final whole-prefix zeroing pass.
@@ -264,41 +264,41 @@ public:
         } frame_flags;
     };
     std::int32_t state;
-    std::uint32_t field_24;
+    std::uint32_t kind;
     Timer age;
-    Timer timer_38, timer_48;
+    Timer graze_timer, path_time;
     FVector position, velocity;
-    float angle, field_74, speed, field_7c, field_80;
-    union { std::uint32_t field_84; float field_84_real; };
-    union { std::uint32_t field_88; float field_88_real; };
+    float angle, length, width, speed, start_offset;
+    union { std::uint32_t frame_time_scale_bits; float frame_time_scale; };
+    union { std::uint32_t time_scale_bits; float time_scale; };
     std::uint32_t handle;
     LaserExtendedCommands commands;
-    std::uint32_t command_index, field_694;
+    std::uint32_t command_index, unread_command_word;
     union {
         std::uint64_t active_commands;
         struct { std::uint32_t low, high; } active_command_words;
         struct {
             std::uint32_t low;
-            std::uint32_t bit_32 : 1;
-            std::uint32_t bit_33 : 1;
-            std::uint32_t upper_30 : 30;
+            std::uint32_t scale_speed_command_bit : 1;
+            std::uint32_t graze_tint_suppressed : 1;
+            std::uint32_t remaining_command_bits : 30;
         } active_command_fields;
     };
     // The native constructor clears this two-word record together.
     union {
-        struct { std::uint32_t field_6a0, field_6a4; };
-        struct { std::uint32_t low, high; } field_6a0_words;
+        struct { std::uint32_t unread_pair_low, unread_pair_high; };
+        struct { std::uint32_t low, high; } unread_pair_words;
     };
-    std::uint32_t field_6a8;
-    Timer timer_6ac, timer_6bc;
-    std::uint32_t field_6cc, field_6d0, field_6d4;
-    LaserHitDataInf* runtime_state_6d8;
-    std::uint32_t field_6dc, field_6e0;
-    std::int32_t field_6e4; // signed laser-family discriminator (+0x6E4)
-    std::uint32_t field_6e8;
+    std::uint32_t loop_counter;
+    Timer offscreen_grace_timer, offscreen_hold_timer;
+    std::uint32_t cancel_protection_frames, graze_color, graze_frames;
+    LaserHitDataInf* hit_data;
+    std::uint32_t hit_capacity, hit_count;
+    std::int32_t bullet_type; // signed laser-family discriminator (+0x6E4)
+    std::uint32_t color_index;
     std::int32_t view_index;
     Context* context;
-    std::uint32_t field_6f4;
+    std::uint32_t unread_tail_word;
 };
 #if defined(_M_IX86)
 #pragma pack(pop)
@@ -313,13 +313,13 @@ static_assert(offsetof(LaserDataInf, velocity) == 0x64);
 static_assert(offsetof(LaserDataInf, commands) == 0x90);
 static_assert(offsetof(LaserDataInf, command_index) == 0x690);
 static_assert(offsetof(LaserDataInf, active_commands) == 0x698);
-static_assert(offsetof(LaserDataInf, timer_6ac) == 0x6ac);
-static_assert(offsetof(LaserDataInf, field_6cc) == 0x6cc);
-static_assert(offsetof(LaserDataInf, runtime_state_6d8) == 0x6d8);
-static_assert(offsetof(LaserDataInf, field_6e4) == 0x6e4);
-static_assert(offsetof(LaserDataInf, field_6e8) == 0x6e8);
+static_assert(offsetof(LaserDataInf, offscreen_grace_timer) == 0x6ac);
+static_assert(offsetof(LaserDataInf, cancel_protection_frames) == 0x6cc);
+static_assert(offsetof(LaserDataInf, hit_data) == 0x6d8);
+static_assert(offsetof(LaserDataInf, bullet_type) == 0x6e4);
+static_assert(offsetof(LaserDataInf, color_index) == 0x6e8);
 static_assert(offsetof(LaserDataInf, context) == 0x6f0);
-static_assert(offsetof(LaserDataInf, field_6f4) == 0x6f4);
+static_assert(offsetof(LaserDataInf, unread_tail_word) == 0x6f4);
 #endif
 
 } // namespace th20

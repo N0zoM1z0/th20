@@ -2,6 +2,6 @@
 #include "NativeBombPulseViews.hpp"
 #include "EnemyController.hpp"
 using namespace th20;
-void EnemyCtrlInf::advance_477f40(std::int32_t delta) {
-    data.field_3c += delta;
+void EnemyCtrlInf::add_bomb_count(std::int32_t delta) {
+    data.bomb_count += delta;
 }

@@ -41,17 +41,17 @@ std::int32_t OptionTaskInf::update() {
         if (OPTION_REPEAT(0x40)) {
             switch (cursor.current_value()) {
             case 1:
-                if (static_cast<std::int8_t>(process_graphics.configuration.value_7e) < 5)
-                    process_graphics.configuration.value_7e = 0;
+                if (static_cast<std::int8_t>(process_graphics.configuration.music_volume) < 5)
+                    process_graphics.configuration.music_volume = 0;
                 else
-                    process_graphics.configuration.value_7e = static_cast<std::int8_t>(process_graphics.configuration.value_7e) - 5;
+                    process_graphics.configuration.music_volume = static_cast<std::int8_t>(process_graphics.configuration.music_volume) - 5;
                 apply_volume();
                 break;
             case 2:
-                if (static_cast<std::int8_t>(process_graphics.configuration.value_7f) < 5)
-                    process_graphics.configuration.value_7f = 0;
+                if (static_cast<std::int8_t>(process_graphics.configuration.effect_volume) < 5)
+                    process_graphics.configuration.effect_volume = 0;
                 else
-                    process_graphics.configuration.value_7f = static_cast<std::int8_t>(process_graphics.configuration.value_7f) - 5;
+                    process_graphics.configuration.effect_volume = static_cast<std::int8_t>(process_graphics.configuration.effect_volume) - 5;
                 apply_volume();
                 break;
             case 0:
@@ -83,15 +83,15 @@ std::int32_t OptionTaskInf::update() {
         if (OPTION_REPEAT(0x80)) {
             switch (cursor.current_value()) {
             case 1:
-                process_graphics.configuration.value_7e = static_cast<std::int8_t>(process_graphics.configuration.value_7e) + 5;
-                if (static_cast<std::int8_t>(process_graphics.configuration.value_7e) > 100)
-                    process_graphics.configuration.value_7e = 100;
+                process_graphics.configuration.music_volume = static_cast<std::int8_t>(process_graphics.configuration.music_volume) + 5;
+                if (static_cast<std::int8_t>(process_graphics.configuration.music_volume) > 100)
+                    process_graphics.configuration.music_volume = 100;
                 apply_volume();
                 break;
             case 2:
-                process_graphics.configuration.value_7f = static_cast<std::int8_t>(process_graphics.configuration.value_7f) + 5;
-                if (static_cast<std::int8_t>(process_graphics.configuration.value_7f) > 100)
-                    process_graphics.configuration.value_7f = 100;
+                process_graphics.configuration.effect_volume = static_cast<std::int8_t>(process_graphics.configuration.effect_volume) + 5;
+                if (static_cast<std::int8_t>(process_graphics.configuration.effect_volume) > 100)
+                    process_graphics.configuration.effect_volume = 100;
                 apply_volume();
                 break;
             case 0:
@@ -132,13 +132,13 @@ std::int32_t OptionTaskInf::update() {
                 cursor = 5;
             }
         }
-        if (field_9c && OPTION_PRESS(0x100))
+        if (opened_from_pause && OPTION_PRESS(0x100))
             goto finish;
         if (OPTION_PRESS(0x80001)) {
             switch (cursor.current_value()) {
             case 4:
-                process_graphics.configuration.value_7e = 100;
-                process_graphics.configuration.value_7f = 80;
+                process_graphics.configuration.music_volume = 100;
+                process_graphics.configuration.effect_volume = 80;
                 process_sound.request_effect(7, 0);
                 break;
             case 5:

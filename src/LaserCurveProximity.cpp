@@ -17,8 +17,8 @@ std::int32_t Family::proximity(const FVector& point, float radius) { \
     lower.y = upper.y - radius; \
     upper.x += radius; \
     upper.y += radius; \
-    if (lower.x > field_74 || lower.y > speed / 2.0f || \
-        upper.x < 0.0f || upper.y < -speed / 2.0f) \
+    if (lower.x > length || lower.y > width / 2.0f || \
+        upper.x < 0.0f || upper.y < -width / 2.0f) \
         return 0; \
     return 2; \
 }

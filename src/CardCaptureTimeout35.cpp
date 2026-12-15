@@ -3,7 +3,7 @@
 #include "Card.hpp"
 #include "NativeCardCaptureTimeoutView.hpp"
 namespace th20 {
-std::int32_t CardInf::elapsed_4887d0() const {
+std::int32_t CardInf::bonus_grace_elapsed() const {
     const Timer* timer = &this->age;
     return timer->at_least(60);
 }

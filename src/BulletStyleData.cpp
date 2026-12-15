@@ -445,7 +445,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 6.0f, 2, BulletCancelBehavior::fixed_script_107, 12, 0 };
+        }, 6.0f, 2, BulletCancelBehavior::fixed_red_large_cancel, 12, 0 };
         // Type 26
         bullet_styles[26] = { 111, {
             {{0xffffffffu, 0xffffffffu, 0, 263, bullet_palette[2]}},
@@ -464,7 +464,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 6.0f, 2, BulletCancelBehavior::fixed_script_10a, 12, 0 };
+        }, 6.0f, 2, BulletCancelBehavior::fixed_magenta_large_cancel, 12, 0 };
         // Type 27
         bullet_styles[27] = { 112, {
             {{0xffffffffu, 0xffffffffu, 0, 269, bullet_palette[6]}},
@@ -483,7 +483,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 4.0f, 2, BulletCancelBehavior::fixed_script_10d, 12, 0 };
+        }, 4.0f, 2, BulletCancelBehavior::fixed_blue_large_cancel, 12, 0 };
         // Type 28
         bullet_styles[28] = { 113, {
             {{0xffffffffu, 0xffffffffu, 0, 278, bullet_palette[13]}},
@@ -502,7 +502,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 4.0f, 2, BulletCancelBehavior::fixed_script_116, 12, 0 };
+        }, 4.0f, 2, BulletCancelBehavior::fixed_yellow_large_cancel, 12, 0 };
         // Type 29
         bullet_styles[29] = { 83, {
             {{444, 323, 0, 260, bullet_palette[0]}},

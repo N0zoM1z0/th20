@@ -15,20 +15,20 @@ void __fastcall play_text_ready_event(SprtID& handle) {
 }
 
 std::uint32_t InputButtonState::replay_held_frame_count(std::uint32_t index) const {
-    return replay_current_bits(1u << index) ? retained_218[index] : 0;
+    return replay_current_bits(1u << index) ? replay_held_frames[index] : 0;
 }
 
 void MsgInf::retire_box() {
-    handle_6c.retire();
+    box.retire();
 }
 
 void MsgInf::size_box(float width, std::int32_t) {
     int ordinal = 0;
     SprtInf* child;
     do {
-        child = handle_6c.find_child(-1, ordinal);
+        child = box.find_child(-1, ordinal);
         if (child) {
-            child->variables().field_10 = width + 16.0f;
+            child->variables().float_var0 = width + 16.0f;
         }
         ++ordinal;
     } while (child);
@@ -37,21 +37,21 @@ void MsgInf::size_box(float width, std::int32_t) {
 void MsgInf::rebuild_box(float x, float y, float width, std::int32_t style) {
     retire_box();
     FVector position(x, y, 0.0f);
-    handle_6c = current_front->front_animation_file()->spawn("front", style + 270, position, 0.0f, -1, nullptr);
+    box = current_front->front_animation_file()->spawn("front", style + 270, position, 0.0f, -1, nullptr);
     int ordinal = 0;
     SprtInf* child;
     do {
-        child = handle_6c.find_child(-1, ordinal);
+        child = box.find_child(-1, ordinal);
         if (child) {
-            child->variables().field_10 = width;
+            child->variables().float_var0 = width;
         }
         ++ordinal;
     } while (child);
-    field_13c = style;
+    box_style = style;
 }
 
 void FrontInf::spawn_dialogue_marker() {
-    handle_104 = front_animation_file()->spawn("front", 48, -1, nullptr);
+    dialogue_marker_handle = front_animation_file()->spawn("front", 48, -1, nullptr);
 }
 
 void GameInf::mark_dialogue_complete() {

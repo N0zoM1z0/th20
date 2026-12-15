@@ -12,7 +12,7 @@ void SprtInf::interpolate_color(std::int32_t duration, std::int32_t mode,
     IntegerTriple to(static_cast<std::uint8_t>((to_color >> 16) & 255u),
                      static_cast<std::uint8_t>((to_color >> 8) & 255u),
                      static_cast<std::uint8_t>(to_color & 255u));
-    auto& interpolation = base.interpolation_e0;
+    auto& interpolation = base.color_interpolation;
     interpolation.begin(duration, mode, from, to);
 }
 void SprtID::set_packed_color(std::uint32_t color) {

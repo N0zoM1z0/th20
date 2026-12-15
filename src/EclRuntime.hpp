@@ -21,8 +21,8 @@ struct EclInstruction {
     std::uint8_t rank;
     std::uint8_t argument_count;
     std::uint8_t stack_drop;
-    std::uint8_t field_0d;
-    std::uint16_t field_0e;
+    std::uint8_t reserved_after_stack_drop;
+    std::uint16_t reserved_tail;
 };
 static_assert(sizeof(EclInstruction) == 16);
 
@@ -94,7 +94,7 @@ public:
     std::uint32_t file_count;
     std::uint32_t subroutine_count;
     std::array<std::uint8_t*, 64> files;
-    std::uint32_t fields_10c[64];
+    std::uint32_t unused_file_words[64];
     std::pmr::vector<EclSubroutineRecord> records;
     ScriptStack globals;
 
@@ -119,8 +119,8 @@ public:
     virtual float read_float(std::int32_t index);
     virtual float* float_destination(std::int32_t index);
 
-    std::uint32_t field_04;
-    std::uint32_t field_08;
+    std::uint32_t unread_first_word;
+    std::uint32_t unread_second_word;
     EclRuntime* current_runtime;
     EclRuntime main;
     SptResourceInf* loader;
@@ -164,7 +164,7 @@ static_assert(offsetof(SptInf, loader) == 88);
 static_assert(offsetof(SptInf, runtimes) == 92);
 static_assert(sizeof(SptResourceInf) == 564);
 static_assert(offsetof(SptResourceInf, files) == 12);
-static_assert(offsetof(SptResourceInf, fields_10c) == 268);
+static_assert(offsetof(SptResourceInf, unused_file_words) == 268);
 static_assert(offsetof(SptResourceInf, records) == 524);
 static_assert(offsetof(SptResourceInf, globals) == 540);
 #endif

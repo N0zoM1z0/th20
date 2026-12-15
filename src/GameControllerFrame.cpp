@@ -13,21 +13,21 @@
 namespace th20 {
 
 extern InputButtonState* process_input_views[4];
-extern void* native_scene_task_5c06a0;
+extern void* secondary_stage_background;
 void release_scene_task(void* task);
 
 std::int32_t GameInf::update() {
     ++load_stage;
-    player_table().add_field_1f0(1);
+    player_table().add_music_frames(1);
     if (process_graphics.flags.shutdown_request != 0) return 0;
     if (flag_7_value()) {
         if (game_flags.bits >> 4 & 1u) return 3;
-        ++field_10c;
-        if (restart() != 0 && field_10c == 120)
+        ++finish_frames;
+        if (restart() != 0 && finish_frames == 120)
             current_pause->open_replay_result();
-        if (restart() == 0 && field_10c == 180)
+        if (restart() == 0 && finish_frames == 180)
             screen_effect_priority(5,60,0,0,0,0x67);
-        if (restart() == 0 && static_cast<std::int32_t>(field_10c) >= 240) {
+        if (restart() == 0 && static_cast<std::int32_t>(finish_frames) >= 240) {
             if (session.mode() != 4) process_graphics.request_scene(15);
             else process_graphics.request_scene(16);
         }
@@ -37,8 +37,8 @@ std::int32_t GameInf::update() {
     } else if (frame_timer.equals(30)) {
         prepare_stage_frame();
     }
-    if (native_scene_task_5c06a0 && static_cast<BackGroundInf*>(native_scene_task_5c06a0)->flag_3_value())
-        release_scene_task(native_scene_task_5c06a0);
+    if (secondary_stage_background && static_cast<BackGroundInf*>(secondary_stage_background)->flag_3_value())
+        release_scene_task(secondary_stage_background);
     if (frame_timer.equals(5)) window_state.present_sleep_profile = 2;
     if (game_flags.bits >> 2 & 1u) {
         game_flags.bits |= 0x100u;
@@ -66,11 +66,11 @@ std::int32_t GameInf::update() {
     process_graphics.surface_sprite_2->update();
     process_graphics.surface_sprite_3->update();
     player_record(0)->frame_hook();
-    player_table().add_field_1ec(0);
-    player_table().add_field_1f0(0);
-    if (native_screen_stopped_5ba518 != 0) --native_screen_stopped_5ba518;
+    player_table().add_stage_frames(0);
+    player_table().add_music_frames(0);
+    if (screen_effect_cancel_frames != 0) --screen_effect_cancel_frames;
     frame_timer++;
-    player_table().add_field_1ec(1);
+    player_table().add_stage_frames(1);
     return 1;
 }
 
@@ -94,23 +94,23 @@ std::uint32_t BackGroundInf::flag_3_value() const {
     return state_flags.hidden;
 }
 
-void PlayerTable::add_field_1ec(std::int32_t value) {
-    field_1ec = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_1ec) +
+void PlayerTable::add_stage_frames(std::int32_t value) {
+    stage_frames = static_cast<std::int32_t>(static_cast<std::uint32_t>(stage_frames) +
         static_cast<std::uint32_t>(value));
-    field_1ec = std::clamp(field_1ec,0,999999999);
+    stage_frames = std::clamp(stage_frames,0,999999999);
 }
-void PlayerTable::add_field_1f0(std::int32_t value) {
-    field_1f0 = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_1f0) +
+void PlayerTable::add_music_frames(std::int32_t value) {
+    music_frames = static_cast<std::int32_t>(static_cast<std::uint32_t>(music_frames) +
         static_cast<std::uint32_t>(value));
-    field_1f0 = std::clamp(field_1f0,0,999999999);
+    music_frames = std::clamp(music_frames,0,999999999);
 }
 
 // The complete locked-target hook has an empty body and a saved receiver.
 void PlayerRecord::frame_hook() {}
 
 void Graphics::request_scene(std::int32_t scene) {
-    if (!flags.redirect_scene_requests) field_b0c = scene;
-    else field_b0c = 2;
+    if (!flags.redirect_scene_requests) next_scene = scene;
+    else next_scene = 2;
 }
 
 ScreenInf* screen_effect_priority(std::int32_t mode, std::uint32_t p1,

@@ -5,6 +5,6 @@
 namespace th20 {
 void SprtCtrlInf::set_animation_position(SprtInf* animation,
                                                                      const FVector& position) {
-    animation->vector_5bc=position;
+    animation->entity_position=position;
 }
 }

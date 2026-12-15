@@ -12,6 +12,7 @@
 // original E8 call sequence without faking a game-owned trampoline.
 // This is a pinned-library ABI overlay; final linked COMDAT/ODR selection
 // and portable standard-library behavior remain unverified.
+#include "FloatConstants.hpp"
 #include "ShotMetadata.hpp"
 #include <memory>
 #include <utility>
@@ -48,9 +49,6 @@ namespace th20 {
 std::int32_t bullet_cancel_scripts_by_color[8] = {6,10,14,18,22,26,30,36};
 
 extern GameRandom script_random;
-extern const float native_zero_56e0e8, native_one, native_two;
-extern const float native_pi, native_half, native_negative_one;
-extern const float native_origin_z;
 
 std::int32_t BulletInf::emit(const ShotParameters& shot,
                                     std::shared_ptr<ShotMetadata> descriptor,
@@ -75,13 +73,13 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
     float base_speed;
     // Original native +0x112..+0x16E tests rows > 1 before entering the
     // stepped-speed branch; under /Od the branch direction is visible.
-    if (bullet->timer_4d8 = native_one, bullet->timer_4e8 = native_one; shot.rows > 1)
+    if (bullet->time_scale = constants::one, bullet->secondary_time_scale = constants::one; shot.rows > 1)
         base_speed = shot.speed - ((shot.speed-shot.speed_step)*static_cast<float>(row)) /
-                (static_cast<float>(shot.rows)-native_one);
+                (static_cast<float>(shot.rows)-constants::one);
     else
         base_speed = shot.speed;
     float speed = base_speed;
-    bullet->field_24 = speed;
+    bullet->initial_speed = speed;
     // The original /Od source stores exactly one switch-word copy rather
     // than both a named `mode` local and a compiler switch temporary.
     switch (static_cast<std::uint16_t>(metadata_source->spread_pattern)) {
@@ -93,9 +91,9 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
         if (shot.count & 1)
             angular = static_cast<float>((column+1)/2) * shot.angle_step;
         else
-            angular = static_cast<float>(column/2) * shot.angle_step + shot.angle_step*native_half;
+            angular = static_cast<float>(column/2) * shot.angle_step + shot.angle_step*constants::half;
         heading+=angular;
-        if (column & 1) heading*=native_negative_one;
+        if (column & 1) heading*=constants::negative_one;
         // Original +0x223 re-reads the actual 16-bit mode from metadata
         // and tests it as an unsigned word, rather than using the earlier
         // widened switch-local copy.
@@ -107,15 +105,15 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
       case 3:
         // Original SSE computes pi*two first, then multiplies the column,
         // adds the resulting fraction to heading BEFORE row/angle terms.
-        heading += (static_cast<float>(column)*(native_pi*native_two))/static_cast<float>(shot.count);
+        heading += (static_cast<float>(column)*(constants::pi*constants::two))/static_cast<float>(shot.count);
         heading = static_cast<float>(row)*shot.angle_step+shot.angle+heading;
         break;
       case 4: heading+=player_direction; [[fallthrough]];
       case 5:
         // Original 0x2B9..0x33A accumulates pi/count, column fraction,
         // then the row/shot angle in this precise floating-point order.
-        heading += native_pi/static_cast<float>(shot.count);
-        heading += (static_cast<float>(column)*(native_pi*native_two))/static_cast<float>(shot.count);
+        heading += constants::pi/static_cast<float>(shot.count);
+        heading += (static_cast<float>(column)*(constants::pi*constants::two))/static_cast<float>(shot.count);
         heading = static_cast<float>(row)*shot.angle_step+shot.angle+heading;
         break;
       case 6: {
@@ -133,7 +131,7 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
         sample_speed7 = script_random.range(shot.speed_step);
         speed = sample_speed7 + shot.speed;
         // Original adds column/pi fraction to heading first, not last.
-        heading += (static_cast<float>(column)*(native_pi*native_two))/static_cast<float>(shot.count);
+        heading += (static_cast<float>(column)*(constants::pi*constants::two))/static_cast<float>(shot.count);
         heading = static_cast<float>(row)*shot.angle_step+shot.angle+heading;
         break;
       }
@@ -149,7 +147,7 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
         break;
       }
       case 9: case 10:
-        heading = (static_cast<float>(column)*(native_pi*native_two))/static_cast<float>(shot.count);
+        heading = (static_cast<float>(column)*(constants::pi*constants::two))/static_cast<float>(shot.count);
         // Original +0x48A also executes ODD rows first and jumps to
         // the even branch at +0x4FE. Both paths retain their real
         // signed-half arithmetic and independent stepped-speed formula.
@@ -163,18 +161,18 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
              speed=(static_cast<float>((row+1)&0xfffe)*(shot.speed_step-shot.speed)) /
                    static_cast<float>(shot.rows-1)+shot.speed;
         } else {
-           heading = static_cast<float>(row/2)*shot.angle_step+shot.angle_step*native_half+heading;
+           heading = static_cast<float>(row/2)*shot.angle_step+shot.angle_step*constants::half+heading;
            if (shot.rows>1)
              speed=(static_cast<float>(row&0xfffe)*(shot.speed_step-shot.speed)) /
                    static_cast<float>(shot.rows-1)+shot.speed;
         }
-        if (row&1)heading*=native_negative_one;
+        if (row&1)heading*=constants::negative_one;
         // Original +0x596 reloads the 16-bit metadata mode separately.
         if (static_cast<std::uint16_t>(metadata_source->spread_pattern)==9)heading+=player_direction;
         heading+=shot.angle;
         break;
       case 11: {
-        float circle_angle = (static_cast<float>(column)*(native_pi*native_two))/static_cast<float>(shot.count);
+        float circle_angle = (static_cast<float>(column)*(constants::pi*constants::two))/static_cast<float>(shot.count);
         heading=circle_angle;
         // Original 0x00481EE0 and 0x00481F08 pass the stored heading,
         // not the temporary circle-angle slot, to both x87 trig calls.
@@ -192,14 +190,14 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
         break;
       }
       case 12: {
-        float circle_angle=(static_cast<float>(column)*(native_pi*native_two))/static_cast<float>(shot.count)+native_pi/static_cast<float>(shot.count);
+        float circle_angle=(static_cast<float>(column)*(constants::pi*constants::two))/static_cast<float>(shot.count)+constants::pi/static_cast<float>(shot.count);
         // Original +0x1FDD adds the previous heading, not an overwrite.
         heading+=circle_angle+shot.angle;
         // Original 0x00481FF2 sine -> 0x00481FFA absolute; omitting abs
         // changes the actual wave/amplitude for negative sine values.
         // The nested return is immediately reloaded before fetching the
         // independent shot.speed_step operand (native +0x722..+0x72D).
-        speed=(native_one-scalar_math::absolute(scalar_math::sine(circle_angle))*shot.speed_step)*speed;
+        speed=(constants::one-scalar_math::absolute(scalar_math::sine(circle_angle))*shot.speed_step)*speed;
         break;
       }
     }
@@ -212,40 +210,40 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
         bullet->position.x += delta.x;
         bullet->position.y += delta.y;
     }
-    bullet->position.z=native_origin_z;
+    bullet->position.z=constants::one_tenth;
     bullet->state=1;
     bullet->flags.bits|=1u;
-    bullet->timer_4f8=0;
-    bullet->timer_508=0;
+    bullet->state_timer=0;
+    bullet->lifetime_timer=0;
     bullet->collision_cooldown=0;
-    bullet->scale=native_one;
-    bullet->interpolation_474.stop();
+    bullet->scale=constants::one;
+    bullet->scale_interpolation.stop();
     polar(bullet->velocity,heading,speed);
     bullet->bullet_color_index=static_cast<std::int16_t>(shot.color);
     bullet->bullet_type=static_cast<std::int16_t>(shot.type);
-    bullet->field_54=0;
+    bullet->unread_word_after_state=0;
     bullet->flags.bits&=~8u;
     bullet->flags.bits&=~4u;
     bullet->flags.bits|=2u;
-    bullet->field_4d0=60;
-    bullet->timer_4a0=0;
-    bullet->timer_4b0=0;
-    bullet->timer_4c0=0;
-    bullet->field_4d4=3;
+    bullet->graze_interval=60;
+    bullet->graze_timer=0;
+    bullet->graze_contact_timer=0;
+    bullet->graze_absence_timer=0;
+    bullet->graze_charges=3;
 
     bullet->animation=current_animation_pool->allocate_animation();
     // Original native +0x972 immediately E8-calls 0x004299D0 reset
     // on the newly returned pool SprtInf before binding its bullet owner.
     bullet->animation->reset();
     bullet->animation->user_data=bullet;
-    bullet->animation->set_field_5e0(bullet_animation_script);
+    bullet->animation->set_sprite_remap_callback(bullet_animation_script);
     // Original emitter E8 at 0x004822C5 goes to the 338B direct
     // script loader, not the distinct 32B bind_animation wrapper.
     // Original 0x00482297 separately calls 0x004856C0 to resolve script
     // by shot type; directly reading bullet_styles[shot.type].script lost this real E8.
     file->load_script(bullet->animation,type_to_script(shot.type));
     bullet->flags.bits|=0x10u;
-    bullet->animation->base.flags.bits_0b.viewport_placement_mode=1;
+    bullet->animation->base.flags.placement_bits.viewport_placement_mode=1;
 
     // Original x86 recalculates the 0x158-byte BulletStyle index for
     // each independent use, rather than caching a style reference.
@@ -265,8 +263,8 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
         bullet->cancel_script=bullet_cancel_scripts_by_color[shot.color];
         break;
       case BulletCancelBehavior::no_cancel_script: bullet->cancel_script=-1;bullet->flags.bits|=0x10u;break;
-      case BulletCancelBehavior::fixed_script_12: bullet->cancel_script=18;break;
-      case BulletCancelBehavior::fixed_script_08: bullet->cancel_script=8;break;
+      case BulletCancelBehavior::fixed_blue_cancel: bullet->cancel_script=18;break;
+      case BulletCancelBehavior::fixed_red_cancel: bullet->cancel_script=8;break;
       case BulletCancelBehavior::color_entry_script:
         // Original +0xB48/+0xB74 sign-extends the *stored Bullet type*
         // at +0x4C, not the 32-bit ShotParameters.type, before each
@@ -274,10 +272,10 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
         bullet->cancel_script=bullet_styles[static_cast<std::int16_t>(bullet->bullet_type)].colors[shot.color].words[BulletColorStyle::cancel_script_index];
         bullet->color=bullet_styles[static_cast<std::int16_t>(bullet->bullet_type)].colors[shot.color].words[BulletColorStyle::graze_color_index];
         bullet->flags.bits|=0x10u;break;
-      case BulletCancelBehavior::fixed_script_107: bullet->cancel_script=263;bullet->flags.bits|=0x10u;break;
-      case BulletCancelBehavior::fixed_script_10a: bullet->cancel_script=266;bullet->flags.bits|=0x10u;break;
-      case BulletCancelBehavior::fixed_script_10d: bullet->cancel_script=269;bullet->flags.bits|=0x10u;break;
-      case BulletCancelBehavior::fixed_script_116: bullet->cancel_script=278;bullet->flags.bits|=0x10u;break;
+      case BulletCancelBehavior::fixed_red_large_cancel: bullet->cancel_script=263;bullet->flags.bits|=0x10u;break;
+      case BulletCancelBehavior::fixed_magenta_large_cancel: bullet->cancel_script=266;bullet->flags.bits|=0x10u;break;
+      case BulletCancelBehavior::fixed_blue_large_cancel: bullet->cancel_script=269;bullet->flags.bits|=0x10u;break;
+      case BulletCancelBehavior::fixed_yellow_large_cancel: bullet->cancel_script=278;bullet->flags.bits|=0x10u;break;
     }
     bullet->flags.bits &= ~0x1800u;
     bullet->draw_group=bullet_styles[shot.type].draw_group;
@@ -286,9 +284,9 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
     bullet->command_index=5;
     // Original x87 result is stored once at [EBP-0x54], then separately
     // MOVSS-copied into Bullet+0x80 (Y) followed by +0x7C (X).
-    float native_radius = bullet_radius(static_cast<int>(shot.type));
-    bullet->size.y=native_radius;
-    bullet->size.x=native_radius;
+    float radius = bullet_radius(static_cast<int>(shot.type));
+    bullet->size.y=radius;
+    bullet->size.x=radius;
     bullet->command_flags.bits=0;
     // Original writes zero to Bullet+0x3C, then copies the full 32-bit
     // ShotMetadata::initial_command_index to Bullet::extended_command_index.
@@ -306,9 +304,9 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
             // testing opcode at 0x004825C4. The opcode-1 operand at +0x10
             // is a genuine signed 16-bit ECL event ID (MOVSX WORD), not
             // the 32-bit view used for other BulletCommand opcodes.
-            if (static_cast<std::int16_t>(metadata_source->commands[bullet->extended_command_index].operand_10)!=1)
+            if (static_cast<std::int16_t>(metadata_source->commands[bullet->extended_command_index].int_a)!=1)
                 bullet->animation->interrupt(
-                    static_cast<std::int16_t>(metadata_source->commands[bullet->extended_command_index].operand_10)+7);
+                    static_cast<std::int16_t>(metadata_source->commands[bullet->extended_command_index].int_a)+7);
             bullet->state=2;
             // Original 0x00482681 uses FVector::operator-=, not +=.
             // Its native scalar at +0xD7F is the actual file-backed 4.0f
@@ -318,13 +316,13 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
     } else bullet->animation->interrupt(2);
     bullet->run_extended_commands();
     bullet->animation->update();
-    if (field_48>0.0f) {
+    if (safe_distance_squared>0.0f) {
         // Original 0x004826E5..0x004826F4 passes Player::position_ref's
         // returned reference directly as an EAX argument to the native
         // squared-distance helper. Saving a local const-reference introduces
         // two non-original mov instructions and changes the EH stack frame.
         if (geometry::squared_distance_xy(
-                bullet->position,context->player()->position_ref())<field_48) {
+                bullet->position,context->player()->position_ref())<safe_distance_squared) {
             bullet->deactivate();
             return -1;
         }

@@ -15,17 +15,17 @@
 using namespace th20;
 
 int TH20_YELLOW_STONE_OWNER::OnStoneAttack() {
-    if (timer_14.at_most(0)) {
+    if (phase_timer.at_most(0)) {
         return 1;
     } else {
-        player_record(0)->set_field_4c(
-            (player_record(0)->clamped_field_50() * static_cast<std::int32_t>(timer_14)) /
+        player_record(0)->set_weapon_gauge(
+            (player_record(0)->clamped_weapon_gauge_max() * static_cast<std::int32_t>(phase_timer)) /
             weapon_phase_duration());
         for (std::int32_t index=0;index<player_record(0)->available_option_count();++index) {
             FVector position=player(0)->option(index)->previous_position_ref();
             if (TH20_YELLOW_STONE_ANIMATIONS[index]==0) {
                 EffectParameters parameters;
-                parameters.vector_00=player(0)->position_ref();
+                parameters.position=player(0)->position_ref();
                 TH20_YELLOW_STONE_ANIMATIONS[index].value=
                     particle_effect_info_for_session(0)->spawn_effect(8,parameters,nullptr).value;
                 TH20_YELLOW_STONE_ANIMATIONS[index].set_scale(32.0f,1.0f);
@@ -45,6 +45,6 @@ int TH20_YELLOW_STONE_OWNER::OnStoneAttack() {
             }
         }
     }
-    timer_14--;
+    phase_timer--;
     return 0;
 }

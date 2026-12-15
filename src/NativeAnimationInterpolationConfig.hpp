@@ -6,5 +6,5 @@
 #include <cstddef>
 #include <cstdint>
 namespace th20 {
-static_assert(offsetof(AnimationBase,interpolation_8c)==0x8C);
+static_assert(offsetof(AnimationBase,position_interpolation)==0x8C);
 }

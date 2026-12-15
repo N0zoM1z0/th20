@@ -9,8 +9,8 @@ std::int32_t WeaponStoneInf::retire_for_transition() {
     current_animation_pool
         ->retire_file_animations(23, 0);
     phase = 0;
-    handle_20.retire();
-    handle_20 = 0;
+    aura.retire();
+    aura = 0;
     process_allocator->release_object(mesh);
     mesh = nullptr;
     disable();

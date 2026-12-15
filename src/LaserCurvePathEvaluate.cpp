@@ -7,28 +7,28 @@ namespace th20 {
 
 void CurveEquationInf::evaluate(FVector& output, float& speed,
                                     float& direction, float time) {
-    time -= field_08;
-    switch (field_10) {
+    time -= start_time;
+    switch (equation) {
     case 0:
-        output = vector_20 + vector_14 * time * field_30;
-        speed = field_30;
-        direction = static_cast<float>(angle_2c);
+        output = origin + unit_direction * time * initial_speed;
+        speed = initial_speed;
+        direction = static_cast<float>(start_angle);
         break;
     case 1:
-        if ((-9.9e+02f) > field_38) {
-            output = vector_20 + vector_14 * (time * field_34 +
-                field_30 * 2.0f) *
+        if ((-9.9e+02f) > angle_operand) {
+            output = origin + unit_direction * (time * speed_change +
+                initial_speed * 2.0f) *
                 (time + 1.0f) / 2.0f;
-            speed = field_34 * time + field_30;
-            direction = static_cast<float>(angle_2c);
+            speed = speed_change * time + initial_speed;
+            direction = static_cast<float>(start_angle);
         } else {
-            FVector position = vector_20;
+            FVector position = origin;
             FVector velocity;
             FVector acceleration;
             velocity.z = 0.0f;
             acceleration.z = 0.0f;
-            polar(velocity, static_cast<float>(angle_2c), field_30);
-            polar(acceleration, field_38, field_34);
+            polar(velocity, static_cast<float>(start_angle), initial_speed);
+            polar(acceleration, angle_operand, speed_change);
             velocity += acceleration;
             position += velocity * time;
             output = position;
@@ -37,15 +37,15 @@ void CurveEquationInf::evaluate(FVector& output, float& speed,
         }
         break;
     case 2: {
-        FVector position = vector_20;
+        FVector position = origin;
         FVector step;
         step.z = 0.0f;
-        float angle = static_cast<float>(angle_2c);
-        float magnitude = field_30;
+        float angle = static_cast<float>(start_angle);
+        float magnitude = initial_speed;
         for (int i = 0; i < static_cast<int>(time); ++i) {
             polar(step, angle, magnitude);
-            angle = normalize_angle(angle + field_38);
-            magnitude += field_34;
+            angle = normalize_angle(angle + angle_operand);
+            magnitude += speed_change;
             position += step;
         }
         polar(step, angle, magnitude);

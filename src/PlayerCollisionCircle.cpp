@@ -12,8 +12,8 @@ namespace th20 {
 extern FrontInf* process_front;
 
 std::int32_t PlayerRecord::collision_radius_multiplier() {
-    field_e8 = std::clamp(field_e8, 0, 100);
-    return field_e8;
+    hitbox_scale_percent = std::clamp(hitbox_scale_percent, 0, 100);
+    return hitbox_scale_percent;
 }
 
 } // namespace th20
@@ -49,7 +49,7 @@ std::int32_t PlayerInf::collision_circle(const FVector& bullet_position,
     if (state_value() == 2) return 0;
     if (state_value() == 4) return 0;
     if (state_value() == 3) return 0;
-    if (timer_2050.greater_than(0)) return 1;
+    if (invulnerability_timer.greater_than(0)) return 1;
     apply_player_hit();
     return 1;
 }

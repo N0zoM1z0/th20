@@ -3,6 +3,7 @@
 // roles and all 1204/1204 relocated native bytes independently verified.
 // The original reserves count+1 and publishes count vertices even after
 // generating TWO source vertices per input; preserve this observable state.
+#include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "SpriteVertices.hpp"
 #include "Graphics.hpp"
@@ -11,9 +12,8 @@
 #include "BulletCommand11Geometry.hpp"
 #include <cstdint>
 namespace th20 {
-extern const float native_one, native_two, native_negative_pi;
 
-std::int32_t SprtCtrlInf::draw_polygon_outline_43d370(
+std::int32_t SprtCtrlInf::draw_polygon_outline(
         std::int32_t count, const Vector2* origin, const Vector2* points,
         const std::uint32_t* colors, float thickness, std::uint8_t closed) {
     if (reinterpret_cast<std::uintptr_t>(
@@ -25,7 +25,7 @@ std::int32_t SprtCtrlInf::draw_polygon_outline_43d370(
     flush_draws();
     Vector2 direction;
     Vector2 next;
-    thickness/=native_two;
+    thickness/=constants::two;
     for (std::int32_t i=0;i<count;++i) {
         if (i==0) {
             direction=points[1]-points[0];
@@ -45,34 +45,34 @@ std::int32_t SprtCtrlInf::draw_polygon_outline_43d370(
             next=points[i+1]-points[i];
             direction+=next;
         }
-        rotate_xy(next,direction,native_negative_pi/native_two);
+        rotate_xy(next,direction,constants::negative_pi/constants::two);
         normalize_vector2(direction,next);
         direction*=thickness;
         current->position.x=points[i].x+origin->x+direction.x;
         current->position.y=points[i].y+origin->y+direction.y;
         current->position.z=0.0f;
-        current->reciprocal_w=native_one;
+        current->reciprocal_w=constants::one;
         current->color=*colors;
-        current->position.x+=this->field_d0;
-        current->position.y+=this->field_d4;
+        current->position.x+=this->viewport_offset_x;
+        current->position.y+=this->viewport_offset_y;
         ++current;
         current->position.x=(points[i].x+origin->x)-direction.x;
         current->position.y=(points[i].y+origin->y)-direction.y;
         current->position.z=0.0f;
-        current->reciprocal_w=native_one;
+        current->reciprocal_w=constants::one;
         current->color=*colors;
-        current->position.x+=this->field_d0;
-        current->position.y+=this->field_d4;
+        current->position.x+=this->viewport_offset_x;
+        current->position.y+=this->viewport_offset_y;
         ++current;
         ++colors;
     }
-    this->field_6000e0e=1;
+    this->vertex_stream_cache=1;
     this->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,count*2-2,
         this->colored_current,sizeof(SpriteColoredVertex));
     this->colored_current+=count;
-    ++this->field_c4;
+    ++this->draw_call_count;
     return 0;
 }
 }

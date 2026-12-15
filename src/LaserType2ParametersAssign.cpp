@@ -18,8 +18,8 @@ LaserType2Parameters LaserType2Parameters::operator=(const LaserType2Parameters&
     command_index = other.command_index;
     path = other.path;
     time = other.time;
-    field_50 = other.field_50;
-    field_54 = other.field_54;
+    split_marker = other.split_marker;
+    trail_mode = other.trail_mode;
     view_index = other.view_index;
     return *this;
 }

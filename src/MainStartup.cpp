@@ -66,7 +66,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int) {
     initialize_legacy_joysticks();
     clear_keyboard_toggles();
     show_startup_dialog(instance);
-    if (window_state.flags.bits.field_3_4)
+    if (window_state.flags.bits.startup_dialog_state)
         goto cleanup;
     window_state.display_mode_value = process_graphics.configuration.saved_display_mode;
     // Native startup discards the result of the shared all-ones return

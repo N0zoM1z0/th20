@@ -10,26 +10,26 @@ void Motion::update_velocity() {
     float delta;
     switch (flags.fields.mode) {
     case 0:
-        polar(motion_vector(), angle_1c, value_18 * static_cast<float>(default_timer_clock));
-        if (value_34 > 0.0f) vector_38 -= vector_38 * value_34;
+        polar(motion_vector(), angle, move_speed * static_cast<float>(default_timer_clock));
+        if (damping > 0.0f) mode_vector -= mode_vector * damping;
         if (flags.fields.spin) {
-            delta = value_24 * static_cast<float>(default_timer_clock);
-            angle_1c = (delta - delta * value_34) + static_cast<float>(angle_1c);
+            delta = radial_rate * static_cast<float>(default_timer_clock);
+            angle = (delta - delta * damping) + static_cast<float>(angle);
         }
         break;
     case 1:
         break;
     case 2:
     case 3:
-        delta = value_24 * static_cast<float>(default_timer_clock);
-        value_20 += delta - delta * value_34;
-        delta = value_18 * static_cast<float>(default_timer_clock);
-        angle_1c = (delta - delta * value_34) + static_cast<float>(angle_1c);
+        delta = radial_rate * static_cast<float>(default_timer_clock);
+        radius += delta - delta * damping;
+        delta = move_speed * static_cast<float>(default_timer_clock);
+        angle = (delta - delta * damping) + static_cast<float>(angle);
         break;
     case 4:
-        delta = value_24 * static_cast<float>(default_timer_clock);
-        angle_30 += delta - delta * value_34;
-        polar(motion_vector(), angle_28, value_18 * static_cast<float>(default_timer_clock));
+        delta = radial_rate * static_cast<float>(default_timer_clock);
+        wave_phase += delta - delta * damping;
+        polar(motion_vector(), ellipse_rotation, move_speed * static_cast<float>(default_timer_clock));
         set_motion_z(0.0f);
         break;
     }
@@ -48,14 +48,14 @@ void Motion::update_position() {
         position += step;
         break;
     case 2:
-        polar(step, angle_1c, value_20);
+        polar(step, angle, radius);
         step.z = 0.0f;
         position = motion_vector() + step;
         break;
     case 3:
-        polar(step, normalize_angle(angle_1c - angle_28), value_20);
-        step.x *= value_2c;
-        rotate_xy(step, step, angle_28);
+        polar(step, normalize_angle(angle - ellipse_rotation), radius);
+        step.x *= ellipse_aspect;
+        rotate_xy(step, step, ellipse_rotation);
         step.z = 0.0f;
         position = motion_vector() + step;
         break;
@@ -64,13 +64,13 @@ void Motion::update_position() {
         FVector previous;
         previous = position;
         velocity += motion_vector();
-        const float heading = normalize_angle(angle_28 + 3.1415927410125732f / 2.0f);
+        const float heading = normalize_angle(ellipse_rotation + 3.1415927410125732f / 2.0f);
         polar(displacement, heading,
-              scalar_math::sine(angle_30) * value_20 * static_cast<float>(default_timer_clock));
+              scalar_math::sine(wave_phase) * radius * static_cast<float>(default_timer_clock));
         displacement.z = 0.0f;
         position = displacement + velocity;
         displacement = position - previous;
-        angle_1c = vector_direction(displacement);
+        angle = vector_direction(displacement);
         break;
     }
     }
@@ -85,8 +85,8 @@ void Motion::snap_position() {
     position.y = floor_scalar(position.y * 100.0f) / 100.0f;
 }
 
-FVector& Motion::motion_vector() { return vector_38; }
+FVector& Motion::motion_vector() { return mode_vector; }
 
-void Motion::set_motion_z(float value) { vector_38.z = value; }
+void Motion::set_motion_z(float value) { mode_vector.z = value; }
 
 } // namespace th20

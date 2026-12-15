@@ -4,5 +4,5 @@
 // Only radius is value-initialized; this is the native no-EH ABI.
 #include "NativeRibbonPolygonGroup.hpp"
 namespace th20 {
-NativeRibbonSegment::NativeRibbonSegment() noexcept : radius_2d0{} {}
+NativeRibbonSegment::NativeRibbonSegment() noexcept : radii{} {}
 }

@@ -18,7 +18,7 @@ using namespace th20;
 
 PauseInf::PauseInf()
     : mode(0), previous_mode(0), substate(0), name_length(0),
-      field_e0(0), field_e4(0), field_e8(0), saved_present_sleep_profile(0),
+      stage_cleared(0), skip_name_entry(0), replay_end_menu(0), saved_present_sleep_profile(0),
       replay_tasks{nullptr}, replay_name{}, saved_game_speed(0.0f),
       saved_music_time(0.0), saved_music_name{}, front_file(nullptr) {
     ecl_diagnostic_hint("initialize PauseInf\n");

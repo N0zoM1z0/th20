@@ -2,6 +2,7 @@
 // Real WindowState frame interval, FunctionChain callbacks, D3D9 scene
 // transition, 15 E8, 18 genuine data relocations and 301 ordinary bytes.
 // The nested frame-end scope naturally generates native original NOP.
+#include "FloatConstants.hpp"
 #include "WindowState.hpp"
 #include "Graphics.hpp"
 #include "FunctionChainController.hpp"
@@ -9,13 +10,11 @@
 #include <d3d9.h>
 #include <cstdint>
 namespace th20 {
-extern const double native_sched_one_56c468;
-extern const double native_sched_sixty_56c470;
 std::int32_t __fastcall graphics_disable_fog(Graphics* graphics);
 std::int32_t WindowState::run_frame_scheduled() {
     if ((window_state.flags.word >> 2) & 1) {
         while (current_time > next_update_time) {
-            next_update_time = native_sched_one_56c468/native_sched_sixty_56c470+next_update_time;
+            next_update_time = constants::one_double/constants::sixty_double+next_update_time;
         }
     }
     current_animation_pool->flush_draws();

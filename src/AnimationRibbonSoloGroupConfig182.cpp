@@ -8,18 +8,18 @@ namespace th20 {
 struct NativeRibbonSoloGroupOptions {
     FVector position;
     std::uint8_t unknown_0c_to_24[0x18];
-    std::uint32_t control_24;
+    std::uint32_t length_bits;
 };
-static_assert(offsetof(NativeRibbonSoloGroupOptions,control_24)==0x24);
+static_assert(offsetof(NativeRibbonSoloGroupOptions,length_bits)==0x24);
 
-std::int32_t EffectFanSparkInf::configure_group_45db30(
+std::int32_t EffectFanSparkInf::configure(
         const NativeRibbonSoloGroupOptions& config,std::int32_t token) {
     resource_token_3dc = reinterpret_cast<void*>(static_cast<std::uintptr_t>(token));
-    control_3c8 = config.control_24;
-    timer_3cc = 0;
-    auto* const array = &segments_08;
+    unread_length_bits = config.length_bits;
+    age = 0;
+    auto* const array = &segments;
     NativeRibbonSegment* const slot = &(*array)[0];
-    slot->initialize_palette_45dbf0(0x00FF0000u);
+    slot->initialize_fan_palette(0x00FF0000u);
     SprtInf* const anim0 = animation;
     anim0->set_position(config.position);
     SprtInf* const anim1 = animation;
@@ -27,7 +27,7 @@ std::int32_t EffectFanSparkInf::configure_group_45db30(
     SprtInf* const anim2 = animation;
     reinterpret_cast<NativeAnimationFadeConfig86*>(anim2)->interpolate_channel(30,0,255,0);
     SprtInf* const anim3 = animation;
-    anim3->set_flag_byte_01(1);
+    anim3->set_blend_mode(1);
     return 0;
 }
 }

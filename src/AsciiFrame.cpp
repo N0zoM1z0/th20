@@ -73,9 +73,9 @@ std::int32_t AsciiInf::draw_text_layer(std::int32_t selected_layer) {
 std::int32_t AsciiInf::draw_transition_layer() {
     process_graphics.set_clip(0);
     current_animation_pool->flush_draws();
-    animation_10.base.flags.bits_0b.viewport_placement_mode = 2;
+    glyph_sprite.base.flags.placement_bits.viewport_placement_mode = 2;
     draw_text_layer(1);
-    animation_10.base.flags.bits_0b.viewport_placement_mode = 0;
+    glyph_sprite.base.flags.placement_bits.viewport_placement_mode = 0;
     current_animation_pool->flush_draws();
     process_graphics.set_clip(2);
     return 1;
@@ -94,7 +94,7 @@ std::int32_t ascii_draw_transition_callback(void* ascii) {
 }
 
 std::int32_t ascii_draw_layer2_callback(void* ascii) {
-    process_graphics.set_mode_44f720(2, 0);
+    process_graphics.select_screen_viewport(2, 0);
     std::int32_t result = static_cast<AsciiInf*>(ascii)->draw_text_layer(2);
     process_graphics.set_clip(2);
     return result;

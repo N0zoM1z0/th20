@@ -7,7 +7,7 @@ EclScriptPosition::EclScriptPosition() noexcept : subroutine(0), offset(0) {}
 EclRuntime::EclRuntime() noexcept
     : time(0), async_id(0), manager(nullptr), signal(0), rank(0), flags{} {}
 SptInf::SptInf()
-    : field_04(0), field_08(0), current_runtime(nullptr), loader(nullptr) {}
+    : unread_first_word(0), unread_second_word(0), current_runtime(nullptr), loader(nullptr) {}
 SptInf::~SptInf() { terminate_async(); }
 
 // Valid clearing walks heap-owned async nodes. The sentinel is reset by the

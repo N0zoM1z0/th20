@@ -6,16 +6,16 @@
 
 namespace th20 {
 bool WeaponStoneInf::main_phase_active() {
-    return weapon_28 && weapon_28->phase_active();
+    return main_stone && main_stone->phase_active();
 }
 bool WeaponStoneInf::unfocused_shooting() {
-    return weapon_30 && weapon_30->unfocused_shooting();
+    return unfocused_stone && unfocused_stone->unfocused_shooting();
 }
 bool WeaponStoneInf::focused_shooting() {
-    return weapon_2c && weapon_2c->focused_shooting();
+    return focused_stone && focused_stone->focused_shooting();
 }
 bool WeaponStoneInf::passive_active() {
-    return weapon_34 && weapon_34->passive_active();
+    return passive_stone && passive_stone->passive_active();
 }
 }
 

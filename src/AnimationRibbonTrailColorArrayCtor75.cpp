@@ -2,10 +2,10 @@
 #include "NativeRibbonTrailGroup.hpp"
 #include <memory>
 namespace th20 {
-void construct_native_trail_colors_64(std::array<PackedColor,64>& cells) {
+void construct_trail_colors(std::array<PackedColor,64>& cells) {
     std::construct_at(&cells);
 }
-void construct_ribbon_points_64(std::array<Vector2,64>& points) {
+void construct_trail_points(std::array<Vector2,64>& points) {
     std::construct_at(&points);
 }
 }

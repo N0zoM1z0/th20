@@ -2,7 +2,7 @@
 // Boss calls this method twice, which calls our strict-exact 280B setter.
 #include "NativeGraphicsModeAction.hpp"
 namespace th20 {
-void NativeGraphicsModeAction::set_mode_44f700(int mode,int variant) {
-    this->set_mode_44f720(mode,variant);
+void NativeGraphicsModeAction::forward_select_screen_viewport(int mode,int variant) {
+    this->select_screen_viewport(mode,variant);
 }
 }

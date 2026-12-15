@@ -10,13 +10,13 @@ EnemyInf::EnemyInf() noexcept : SptInf(), flags{}, controller_link(this), state(
 
 EnemyInf* EnemyInf::parent() { return parent_link.owner_value()->node_value(); }
 
-FVector& EnemyInf::position_ref() { return state.motion_110.position_ref(); }
+FVector& EnemyInf::position_ref() { return state.combined_motion.position_ref(); }
 
-bool EnemyInf::bomb_drop_disabled() { return (state.flags.word_08 >> 5) & 1u; }
+bool EnemyInf::bomb_drop_disabled() { return (state.flags.extra_state_word >> 5) & 1u; }
 
 SprtGroupInf* EnemyInf::animation_file(std::int32_t index) {
     auto* controller = context->enemy_controller();
     return controller->animation_file(index);
 }
 
-bool EnemyInf::damage_marked() { return (state.flags.word_08 >> 4) & 1u; }
+bool EnemyInf::damage_marked() { return (state.flags.extra_state_word >> 4) & 1u; }

@@ -30,7 +30,7 @@ std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
 
     current_animation_pool->flush_draws();
     graphics_enable_fog(&process_graphics);
-    process_graphics.select_view_477520(3);
+    process_graphics.select_camera_viewport(3);
     current_animation_pool->set_draw_mode(1);
 
     while (instance->object_index >= 0) {
@@ -67,7 +67,7 @@ std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
                 switch (primitive->type) {
                 case StageResourcePrimitiveKind::animation_transform: {
                     const float original_rotation = animation->rotation_y_value();
-                    if (animation->base.flags.bytes_00.animation_mode >= 4) {
+                    if (animation->base.flags.modes.animation_mode >= 4) {
                         D3DXVECTOR3 local_position;
                         D3DXMATRIX rotation;
                         local_position.x =
@@ -90,35 +90,35 @@ std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
                                 original_rotation + object.parameters.rotation_y));
                         }
 
-                        animation->vector_5bc.x =
+                        animation->entity_position.x =
                             local_position.x + instance->position.x;
-                        animation->vector_5bc.y =
+                        animation->entity_position.y =
                             local_position.y + instance->position.y;
-                        animation->vector_5bc.z =
+                        animation->entity_position.z =
                             local_position.z + instance->position.z;
 
                         if (static_cast<const StageResourcePrimitiveTransform*>(primitive)->scale_x !=
                             0.0f) {
                             animation->set_scale_x(
                                 static_cast<const StageResourcePrimitiveTransform*>(primitive)->scale_x /
-                                animation->sprite_data()->extent_4c);
+                                animation->sprite_data()->width);
                         }
                         if (static_cast<const StageResourcePrimitiveTransform*>(primitive)->scale_y !=
                             0.0f) {
                             animation->set_scale_y(
                                 static_cast<const StageResourcePrimitiveTransform*>(primitive)->scale_y /
-                                animation->sprite_data()->extent_48);
+                                animation->sprite_data()->height);
                         }
                     }
 
-                    if (animation->base.flags.bytes_00.animation_mode == 8 ||
-                        animation->base.flags.bytes_00.animation_mode == 24) {
+                    if (animation->base.flags.modes.animation_mode == 8 ||
+                        animation->base.flags.modes.animation_mode == 24) {
                         graphics_enable_fog(&process_graphics);
                     } else {
                         graphics_disable_fog(&process_graphics);
                     }
 
-                    if (animation->base.flags.bits_04.depth_write_disabled != 0) {
+                    if (animation->base.flags.state_bits.depth_write_disabled != 0) {
                         graphics_disable_depth_writes(&process_graphics);
                         depth_write_state = DepthWriteState::disabled;
                     } else {

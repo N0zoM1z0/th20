@@ -29,10 +29,10 @@ void BulletInf::reset_for_stage() {
         free.prepend(&bullet.link);
     }
     active.reset(nullptr);
-    set_vector_4c(0.0f, 0.0f);
+    set_reflection_bounds(0.0f, 0.0f);
     item_counter = 0;
-    field_286d90 = 0;
-    field_286d94 = 0;
-    field_286d98 = 0;
+    unread_stage_word_first = 0;
+    unread_stage_word_second = 0;
+    unread_stage_word_third = 0;
 }
 }

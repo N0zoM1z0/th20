@@ -6,7 +6,7 @@
 #include "EclDiagnostic.hpp"
 
 namespace th20 {
-extern const char native_front_resource_error_56f610[];
+extern const char corrupt_data_message[];
 std::int32_t __cdecl weapon_stone_update_callback(void* owner);
 
 void WeaponStoneInf::select_context(std::int32_t index) {
@@ -35,15 +35,15 @@ std::int32_t WeaponStoneInf::initialize(std::int32_t index) {
     auto* loaded_file=current_animation_pool->load_file(0x17,"aura.anm");
     animation_file=loaded_file;
     if (loaded_file==nullptr) {
-        report_log_message(&diagnostic_log,native_front_resource_error_56f610);
+        report_log_message(&diagnostic_log,corrupt_data_message);
         return -1;
     }
     update_node=register_update(0x1b,weapon_stone_update_callback,this);
     draw_node=register_draw(0x37,weapon_stone_draw_callback,this);
     configure_from_record(1);
     configure_from_record(0);
-    timer_10=0;
-    timer_64=0;
+    active_frames=0;
+    bullet_cancel_timer=0;
     return 0;
 }
 }

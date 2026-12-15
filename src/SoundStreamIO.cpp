@@ -157,7 +157,7 @@ HRESULT CStreamingSound::reset(DWORD offset) {
     play_progress = 0;
     next_write_offset = 0;
     fill_silence = FALSE;
-    field_98 = 0;
+    end_reached = 0;
     BOOL restored;
     HRESULT result = restore_buffer(buffers[0], &restored);
     if (FAILED(result))

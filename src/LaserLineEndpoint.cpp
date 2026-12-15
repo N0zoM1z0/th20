@@ -4,7 +4,7 @@
 namespace th20 {
 
 void LaserLineInf::endpoint(FVector& output) {
-    polar(output, angle, field_74);
+    polar(output, angle, length);
     output.z = 0.0f;
     output.x += position.x;
     output.y += position.y;

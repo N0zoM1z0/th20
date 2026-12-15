@@ -9,7 +9,7 @@
 #include <cstdint>
 #include <d3d9.h>
 namespace th20 {
-void NativeGraphicsModeAction::set_mode_44f720(int index,int unused) {
+void NativeGraphicsModeAction::select_screen_viewport(int index,int unused) {
     static_cast<Graphics*>(this)->current_viewport=&static_cast<Graphics*>(this)->viewports[index];
     unused=0;
     recompute_current(static_cast<Graphics*>(this)->current_viewport,&static_cast<Graphics*>(this)->current_viewport->adjusted_viewport);

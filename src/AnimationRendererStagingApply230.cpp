@@ -14,8 +14,8 @@ void __fastcall apply_renderer_staging(RendererGroup* renderer) {
         IntrusiveLink<SprtInf>* link=iterator.get();
         SprtInf* animation=link->node_access();
         current_animation_pool->draw(animation);
-        current_animation_pool->field_d8=
-            current_animation_pool->field_d8+1u;
+        current_animation_pool->staged_draw_count=
+            current_animation_pool->staged_draw_count+1u;
     }
 }
 }

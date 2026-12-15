@@ -16,8 +16,8 @@ void __fastcall animation_list_update(IntrusiveList<SprtInf>* list) {
         IntrusiveIterator<SprtInf>* end = active->end();
         for (; iterator.differs(end); iterator.advance()) {
             IntrusiveLink<SprtInf>* link = iterator.get();
-            link->node_access()->field_554 = 0;
-            link->node_access()->field_550 = 0;
+            link->node_access()->unread_cleared_word = 0;
+            link->node_access()->release_guard = 0;
             if (link->node_access()->retirement_state == 1) {
                 current_animation_pool
                     ->queue_retired_animation(link->node_access(), &pending);

@@ -25,7 +25,7 @@ static_assert(sizeof(EffectAnimationHandle)==4);
 class EffectInf : public th20::TaskInf {
 public:
     std::array<th20::SprtGroupInf*,3> files;
-    std::int32_t field_1c, handle_cursor, field_24;
+    std::int32_t unread_word, handle_cursor, second_unread_word;
     th20::Worker worker;
     std::uint32_t ready;
     std::array<th20::EffectAnimationHandle,1024> handles;
@@ -76,13 +76,13 @@ public:
     th20::Timer age;
     th20::Cursor category, selection;
     std::int32_t saved_selection;
-    th20::SprtID handle_c4, handle_c8, handle_cc, handle_d0, handle_d4;
-    th20::SprtID handle_d8, handle_dc, handle_e0, handle_e4;
+    th20::SprtID category_highlight, selection_backdrop, category_banner, description_anchor, description_panel;
+    th20::SprtID selection_cursor, category_selector, stone_gauge, character_preview;
     th20::FVector selection_position;
     char names[88][256];
     char descriptions[88][5][256];
     std::int32_t state;
-    std::uint8_t field_210f8;
+    std::uint8_t gauge_faded;
     std::int32_t view_index;
     th20::Context* context;
     StoneMenuInf();
@@ -114,15 +114,15 @@ StoneMenuInfo* stone_menu_info();
 #if defined(_M_IX86)
 static_assert(sizeof(EffectInf)==0x13044);
 static_assert(offsetof(EffectInf,files)==0x10);
-static_assert(offsetof(EffectInf,field_1c)==0x1c);
+static_assert(offsetof(EffectInf,unread_word)==0x1c);
 static_assert(offsetof(EffectInf,handle_cursor)==0x20);
 static_assert(offsetof(EffectInf,worker)==0x28);
 static_assert(offsetof(EffectInf,requests)==0x103c);
 static_assert(sizeof(StoneMenuInfo)==0x21104);
 static_assert(offsetof(StoneMenuInfo,category)==0x28);
-static_assert(offsetof(StoneMenuInfo,handle_c4)==0xc4);
-static_assert(offsetof(StoneMenuInfo,handle_dc)==0xdc);
-static_assert(offsetof(StoneMenuInfo,handle_e4)==0xe4);
+static_assert(offsetof(StoneMenuInfo,category_highlight)==0xc4);
+static_assert(offsetof(StoneMenuInfo,category_selector)==0xdc);
+static_assert(offsetof(StoneMenuInfo,character_preview)==0xe4);
 static_assert(offsetof(StoneMenuInfo,selection_position)==0xe8);
 static_assert(offsetof(StoneMenuInfo,names)==0xf4);
 static_assert(offsetof(StoneMenuInfo,descriptions)==0x58f4);

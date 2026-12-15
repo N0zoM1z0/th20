@@ -23,7 +23,7 @@ struct StageResourceFileHeader {
     std::int16_t animation_count;
     std::uint32_t instance_offset;
     std::uint32_t script_offset;
-    std::uint32_t field_0c;
+    std::uint32_t reserved_after_script_offset;
     char animation_name[128];
 };
 static_assert(sizeof(StageResourceFileHeader) == 0x90);
@@ -38,8 +38,8 @@ struct StageResourceObjectParameters {
     std::uint32_t projected_bounds_bypass;
     float rotation_y_velocity;
     float rotation_y;
-    float field_0c;
-    float field_10;
+    float reserved_after_rotation;
+    float reserved_before_bounds;
     FVector bounds_center;
     FVector bounds_extent;
 };
@@ -226,7 +226,7 @@ struct StageBackgroundFogOwner {
     Timer timer;
     std::uint32_t instruction_offset;
     std::uint8_t camera_motion;
-    std::byte unknown_015[3];
+    std::byte camera_motion_padding[3];
     Timer motion_timer;
     Timer secondary_motion_timer;
     VectorInterpolation direction_interpolation;
@@ -305,8 +305,8 @@ public:
     std::int32_t load_background(const char* filename);
     std::int32_t load_background_file(const char* filename);
     std::int32_t draw_background_late();
-    void clear_ui_flag0();
-    void mark_finished();
+    void deactivate();
+    void activate();
 };
 
 extern BackGroundInf* process_stage_resource;

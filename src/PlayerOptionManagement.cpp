@@ -5,7 +5,7 @@
 using namespace th20;
 
 std::int32_t PlayerInf::active_option_count() const {
-    return static_cast<std::int32_t>(field_680);
+    return static_cast<std::int32_t>(option_count);
 }
 
 namespace th20 {
@@ -18,9 +18,9 @@ void PlayerShotController::set_flag0(std::uint32_t flag) {
 
 using namespace th20;
 
-void PlayerInf::set_option_field_fc(std::int32_t value) {
-    for (auto& option : options) option.field_fc = value;
-    for (auto& option : secondary_options) option.field_fc = value;
+void PlayerInf::set_option_snap_frames(std::int32_t value) {
+    for (auto& option : options) option.snap_frames = value;
+    for (auto& option : secondary_options) option.snap_frames = value;
 }
 
 namespace th20 {
@@ -44,25 +44,25 @@ namespace th20 {
 using namespace th20;
 
 std::uint32_t PlayerInf::set_movement_mode(std::uint32_t value) {
-    timer_2070 = 0;
+    movement_mode_timer = 0;
     return entity_flags.mode_6_view.mode = value;
 }
 
 namespace th20 {
 
 // The original 90-byte method updates only the twelve secondary options;
-// the previously exact set_option_field_fc updates both option arrays.
+// the previously exact set_option_snap_frames updates both option arrays.
 } // namespace th20
 
 using namespace th20;
 
-void PlayerInf::set_secondary_option_field_fc(std::int32_t value) {
+void PlayerInf::set_secondary_option_snap_frames(std::int32_t value) {
     auto& items = secondary_options;
     auto* current = items.begin();
     auto* end = items.end();
     for (; current != end; ++current) {
         PlayerOption* entry = current;
-        entry->field_fc = value;
+        entry->snap_frames = value;
     }
 }
 

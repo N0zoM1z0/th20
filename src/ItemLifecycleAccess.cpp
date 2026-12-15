@@ -8,7 +8,7 @@ EffectAnimationHandle::EffectAnimationHandle() noexcept {}
 bool EffectAnimationHandle::matches_value(std::uint32_t input) { return handle.value == input; }
 bool EffectAnimationHandle::missing() { return handle.resolve() == nullptr; }
 StoneMenuInfo* stone_menu_info() {return process_stone_menu;}
-EffectInf* Context::effect_info() {return object_20;}
+EffectInf* Context::effect_info() {return effects;}
 } // namespace th20
 
 using namespace th20;
@@ -46,18 +46,18 @@ namespace th20 {
 std::int32_t PlayerRecord::starting_configuration(std::int32_t index) {
     switch(index) {
     case 0:
-    default:return field_0c_value();
-    case 1:return field_14_value();
-    case 2:return field_10_value();
-    case 3:return field_18_value();
+    default:return main_stone_value();
+    case 1:return unfocused_stone_value();
+    case 2:return focused_stone_value();
+    case 3:return passive_stone_value();
     }
 }
-std::int32_t PlayerRecord::field_0c_value() {return field_0c;}
-std::int32_t PlayerRecord::field_18_value() {return field_18;}
-void SprtInf::set_position(const FVector& value) {vector_5bc=value;}
+std::int32_t PlayerRecord::main_stone_value() {return main_stone;}
+std::int32_t PlayerRecord::passive_stone_value() {return passive_stone;}
+void SprtInf::set_position(const FVector& value) {entity_position=value;}
 void SprtInf::stop() {
-    base.field_28=-1;
-    base.flags.bits_02.bit_10=0;
+    base.instruction_offset=-1;
+    base.flags.visibility_bits.visible=0;
 }
 
 } // namespace th20

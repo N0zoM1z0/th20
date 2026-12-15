@@ -22,14 +22,14 @@ void MsgInf::resume_animation() {
         portraits[i].set_flag0_recursively();
         portrait_overlays[i].set_flag0_recursively();
     }
-    handle_54.set_flag0_recursively();
-    handle_58.set_flag0_recursively();
-    handle_5c.set_flag0_recursively();
-    handle_60.set_flag0_recursively();
-    handle_64.set_flag0_recursively();
-    handle_68.set_flag0_recursively();
-    handle_70.set_flag0_recursively();
-    handle_6c.set_flag0_recursively();
+    unspawned_speaker_handle.set_flag0_recursively();
+    first_line.set_flag0_recursively();
+    second_line.set_flag0_recursively();
+    first_ruby.set_flag0_recursively();
+    second_ruby.set_flag0_recursively();
+    boss_name_animation.set_flag0_recursively();
+    unspawned_pause_handle.set_flag0_recursively();
+    box.set_flag0_recursively();
 }
 
 } // namespace th20
@@ -66,18 +66,18 @@ void PauseInf::open_stage_result() {
         current_game_controller->game_flags.bits |= 0x10u;
         process_sound.clear_effect_requests();
         process_sound.request_effect(14, 0);
-        if (!session.field_70_is_two()) process_sound.queue_pause_music();
+        if (!session.is_spell_practice()) process_sound.queue_pause_music();
         while (process_sound.poll()) {}
         build_replay_result_panel();
         front_file = current_front->front_animation_file();
-        if (!session.field_70_is_two()) {
+        if (!session.is_spell_practice()) {
             strcpy_s(saved_music_name, 256,
                 process_sound.queued_track_name());
             saved_music_time = process_sound.music_elapsed_seconds();
             process_graphics.preload_stage_music(0, "th128_08");
             process_graphics.play_front_dialogue_voice(0, 0);
         }
-        field_e0 = 0;
+        stage_cleared = 0;
         saved_game_speed = default_timer_clock;
         default_timer_clock.set(1.0f);
         saved_present_sleep_profile = window_state.present_sleep_profile;
@@ -100,7 +100,7 @@ void PauseInf::open_pause_menu() {
     cancel_animation_handle_mode3(menu_animation);
     process_sound.clear_effect_requests();
     process_sound.request_effect(14, 0);
-    if (!session.field_70_is_two()) process_sound.queue_pause_music();
+    if (!session.is_spell_practice()) process_sound.queue_pause_music();
     while (process_sound.poll()) {}
     build_replay_result_panel();
     saved_game_speed = default_timer_clock;
@@ -121,8 +121,8 @@ void PauseInf::open_practice_result() {
         current_game_controller->game_flags.bits |= 0x10u;
         change_mode(3);
         change_substate(3);
-        if (session.field_70_is_two()) change_substate(5);
-        if (!session.field_70_nonzero() && !session.field_70_is_two()) {
+        if (session.is_spell_practice()) change_substate(5);
+        if (!session.is_practice() && !session.is_spell_practice()) {
             secondary_animation = current_ascii->text_animation_file()->spawn_flag4("text", 87, nullptr);
             current_animation_pool->queue_sprite_capture(
                 secondary_animation, static_cast<std::int32_t>(32.0f * window_state.scale),
@@ -131,7 +131,7 @@ void PauseInf::open_practice_result() {
                 static_cast<std::int32_t>(448.0f * window_state.scale));
         }
         front_file = current_front->front_animation_file();
-        field_e0 = 1;
+        stage_cleared = 1;
         saved_game_speed = default_timer_clock;
         default_timer_clock.set(1.0f);
         saved_present_sleep_profile = window_state.present_sleep_profile;
@@ -150,11 +150,11 @@ std::int32_t SprtCtrlInf::queue_sprite_capture(SprtID handle, std::int32_t x,
     std::int32_t y, std::int32_t width, std::int32_t height) {
     auto* animation = handle.resolve();
     auto* sprite = animation->sprite_data();
-    const auto dest_height = static_cast<std::int32_t>(sprite->extent_48);
-    const auto dest_width = static_cast<std::int32_t>(sprite->extent_4c);
+    const auto dest_height = static_cast<std::int32_t>(sprite->height);
+    const auto dest_width = static_cast<std::int32_t>(sprite->width);
     const auto dest_y = static_cast<std::int32_t>(sprite->top);
     const auto dest_x = static_cast<std::int32_t>(sprite->left);
-    return queue_capture(animation->base.field_1c, animation->sprite_texture_index(), x, y, width, height,
+    return queue_capture(animation->base.sprite_file_id, animation->sprite_texture_index(), x, y, width, height,
         dest_x, dest_y, dest_width, dest_height);
 }
 

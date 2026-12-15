@@ -41,8 +41,35 @@ def compile_source(src):
     return src, r.returncode, r.stdout + r.stderr
 
 
+SRC_TEXT = '\n'.join(q.read_text() for q in Path('src').iterdir() if q.suffix in ('.cpp', '.hpp', '.inc', '.inl'))
+BASES = {}
+for m in re.finditer(r'(?:class|struct)\s+(\w+)(?:\s+final)?\s*:\s*([^{;]+)\{', SRC_TEXT):
+    BASES.setdefault(m.group(1), set()).update(re.findall(r'(?:public|private|protected)?\s*(?:th20::)?(\w+)(?:<[^>]*>)?\s*(?:,|$)', m.group(2).strip()))
+
+
+def ancestry(cls):
+    seen, todo = [], [cls]
+    while todo:
+        c = todo.pop(0)
+        if c and c not in seen:
+            seen.append(c)
+            todo.extend(sorted(BASES.get(c, ())))
+    return seen
+
+
+def pick(cands, cls):
+    for c in ancestry(cls):
+        choice = [n for k, n in cands if k == c]
+        if choice:
+            return choice
+    return []
+
+
 def owner_at(path, line_no):
     lines = Path(path).read_text().split('\n')[:line_no]
+    m = re.search(r'\b(\w+)::~?\w+\s*\(', lines[-1]) if lines else None
+    if m and not lines[-1].lstrip().startswith(('//', 'return', 'if', 'while')):
+        return m.group(1)
     for l in reversed(lines):
         m = re.search(r'\b(\w+)::~?\w+\s*\([^;]*$', l)
         if m and not l.lstrip().startswith(('//', 'return', 'if', 'while')):
@@ -58,6 +85,8 @@ for iteration in range(6):
         results = list(pool.map(compile_source, sources))
     fixes = {}
     overrides = set()
+    Path('build/semantic/fix-errors.txt').write_text(''.join(
+        l + '\n' for src, code, out in results if code for l in out.splitlines() if ': error ' in l))
     other = 0
     for src, code, out in results:
         if code == 0:
@@ -65,7 +94,7 @@ for iteration in range(6):
         for m in re.finditer(r"([A-Za-z]:\\[^\n(]+|src/[^\n(]+)\((\d+)\): error (C\d+): ([^\n]*)", out):
             path = 'src/' + m.group(1).replace('\\', '/').split('/src/')[-1] if '\\' in m.group(1) else m.group(1)
             line, code_, msg = int(m.group(2)), m.group(3), m.group(4)
-            mm = re.match(r"'(\w+)': (?:is not a member of '(?:th20::)?(\w+)'|undeclared identifier|identifier not found)", msg) \
+            mm = re.match(r"'(\w+)': (?:is not a member of '(?:\w+::)*(\w+)'|undeclared identifier|identifier not found)", msg) \
                 or re.match(r"'(?:th20::)?(\w+)': illegal member initialization: '(\w+)'", msg)
             if not mm and code_ == 'C3668':
                 mo = re.match(r"'(?:th20::)?(\w+)::(\w+)': method with override", msg)
@@ -80,7 +109,7 @@ for iteration in range(6):
                 hit = False
                 for old, cands in by_old.items():
                     if re.search(r'(?<![.>\w])%s\b' % re.escape(old), text_line):
-                        choice = [n for c, n in cands if c == cls]
+                        choice = pick(cands, cls)
                         if choice:
                             fixes.setdefault(path, {}).setdefault(line, {})[old] = choice[0]
                             hit = True
@@ -97,7 +126,7 @@ for iteration in range(6):
             cands = by_old[old]
             if cls is None:
                 cls = owner_at(path, line)
-            choice = [n for c, n in cands if c == cls] or ([cands[0][1]] if len(cands) == 1 else [])
+            choice = pick(cands, cls) or ([cands[0][1]] if len(cands) == 1 else [])
             if not choice:
                 other += 1
                 continue
@@ -134,3 +163,5 @@ for iteration in range(6):
             n += before != text[line - 1]
         p.write_text('\n'.join(text))
     print(f'  fixed {n} lines in {len(fixes)} files; {other} other errors', flush=True)
+    if not n and not overrides:
+        break

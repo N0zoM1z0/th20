@@ -7,7 +7,7 @@
 namespace th20 {
 
 std::int32_t LaserCurveInf::check_player_collision(std::int32_t mode) {
-    LaserHitDataInf* record = runtime_state_6d8;
+    LaserHitDataInf* record = hit_data;
     struct RecordSelection {
         std::int32_t index;
         const LaserHitDataInf* grazed_record;
@@ -16,16 +16,16 @@ std::int32_t LaserCurveInf::check_player_collision(std::int32_t mode) {
     selection.grazed_record = record;
     if (((flags >> 6) & 1u) == 0)
         build_hit_records(nullptr);
-    if (field_6e0 == 0)
+    if (hit_count == 0)
         return 0;
     FVector center;
     FVector player_position;
     FVector selected_player_position;
     std::int32_t found_graze = 0;
-    for (selection.index = 0; selection.index < static_cast<std::int32_t>(field_6e0); ++selection.index) {
-        center = record->vector_00;
+    for (selection.index = 0; selection.index < static_cast<std::int32_t>(hit_count); ++selection.index) {
+        center = record->center;
         selection.collision = context->player()->collision_rectangle_circle(
-            center, record->field_24, record->vector_18.y, record->vector_18.x, mode);
+            center, record->angle, record->size.y, record->size.x, mode);
         if (selection.collision == 2)
             player_position = context->player()->position_ref();
         if (selection.collision == 1) {
@@ -36,19 +36,19 @@ std::int32_t LaserCurveInf::check_player_collision(std::int32_t mode) {
             selection.grazed_record = record;
             selected_player_position = player_position;
         } else {
-            field_6d4 = 0;
+            graze_frames = 0;
         }
         ++record;
     }
-    if (found_graze != 0 && timer_38 % 8 == 0) {
+    if (found_graze != 0 && graze_timer % 8 == 0) {
         FVector nearest;
-        geometry::nearest_width_segment(selection.grazed_record->vector_00,
-            selection.grazed_record->vector_18.x, selection.grazed_record->field_24,
+        geometry::nearest_width_segment(selection.grazed_record->center,
+            selection.grazed_record->size.x, selection.grazed_record->angle,
             selected_player_position, nearest);
-        context->player()->record_bullet_graze(nearest, field_6d0);
-        ++field_6d4;
+        context->player()->record_bullet_graze(nearest, graze_color);
+        ++graze_frames;
     }
-    timer_38++;
+    graze_timer++;
     return 0;
 }
 } // namespace th20

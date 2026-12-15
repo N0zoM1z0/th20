@@ -6,7 +6,7 @@ namespace th20 {
 CardInf::CardInf() noexcept
     : name{}, spell_index(0), spell_flags{}, bonus(0), initial_bonus(0),
       duration(0), capture_index(0), frames(0), last_frames(0), start_time(0),
-      elapsed(0), encoded_time(0), field_b8(0), player_index(0), context(nullptr) {
+      elapsed(0), encoded_time(0), unread_word(0), player_index(0), context(nullptr) {
     ecl_diagnostic_hint("initialize CardInf\n");
 }
 
@@ -28,14 +28,14 @@ std::int32_t CardInf::invalid_encoded_time() {
 
 bool CardInf::active() { return (spell_flags.bits&1u) != 0; }
 
-void CardInf::request_flag_3() { spell_flags.bits |= 8u; }
+void CardInf::freeze_bonus() { spell_flags.bits |= 8u; }
 
-void CardInf::request_flag_4() {
+void CardInf::remove_spell_effect() {
     spell_flags.bits |= 16u;
     effect_handle.retire();
 }
 
-void CardInf::set_flag_8(std::uint32_t value) { spell_flags.fields.bit_8 = value; }
+void CardInf::set_info_at_bottom(std::uint32_t value) { spell_flags.fields.info_at_bottom = value; }
 
 void CardInf::bind_context(std::int32_t index) {
     player_index=index;

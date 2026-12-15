@@ -7,21 +7,21 @@
 
 namespace th20 {
 void Session::commit_elapsed_play_time() {
-    if (!current_game_controller->restart() && process_graphics.field_b0c_value() != -1 &&
-        process_graphics.field_b0c_value() != 3) {
-        const double elapsed = window_state.current_seconds() - field_2b0;
+    if (!current_game_controller->restart() && process_graphics.next_scene_value() != -1 &&
+        process_graphics.next_scene_value() != 3) {
+        const double elapsed = window_state.current_seconds() - play_time_start;
         if (elapsed >= 0.0) {
             progress_save_manager->metadata().add_play_time(static_cast<std::uint64_t>(elapsed * 100.0));
             progress_save_manager->primary_profile()->add_play_time(static_cast<std::uint64_t>(elapsed * 100.0));
         }
-        field_2b0 = window_state.current_seconds();
+        play_time_start = window_state.current_seconds();
     }
 }
 
 void ProgressProfile::add_play_time(std::uint64_t hundredths) { statistics.play_time += hundredths; }
 
 void ProgressMetadata::add_play_time(std::uint64_t hundredths) {
-    field_60 += hundredths;
+    play_time += hundredths;
     update_integrity();
 }
 

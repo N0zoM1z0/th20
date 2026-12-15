@@ -23,14 +23,14 @@ enum class BulletCancelBehavior : std::uint32_t {
     color_index_pair = 0,
     per_color_script = 1,
     no_cancel_script = 2,
-    fixed_script_12 = 3,
-    fixed_script_08 = 4,
-    fixed_script_0e = 5,
+    fixed_blue_cancel = 3,
+    fixed_red_cancel = 4,
+    fixed_magenta_cancel = 5,
     color_entry_script = 6,
-    fixed_script_107 = 7,
-    fixed_script_10a = 8,
-    fixed_script_10d = 9,
-    fixed_script_116 = 10,
+    fixed_red_large_cancel = 7,
+    fixed_magenta_large_cancel = 8,
+    fixed_blue_large_cancel = 9,
+    fixed_yellow_large_cancel = 10,
 };
 static_assert(sizeof(BulletCancelBehavior) == sizeof(std::uint32_t));
 
@@ -40,7 +40,7 @@ struct BulletStyle {
     float radius;
     std::uint32_t draw_group;
     BulletCancelBehavior cancel_type;
-    std::uint32_t word_150;
+    std::uint32_t unread_style_parameter;
     std::uint32_t child_script;
 };
 

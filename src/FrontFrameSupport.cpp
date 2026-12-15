@@ -10,9 +10,9 @@
 namespace th20 {
 
 void FrontInf::reset_transition() {
-    cancel_animation_handle(handle_118);
-    front_flags.fields.field_11=1;
-    timer_1a8=0;
+    cancel_animation_handle(tally_animation);
+    front_flags.fields.tally_state=1;
+    tally_timer=0;
 }
 SprtGroupInf* FrontInf::front_animation_file() { return front_file; }
 
@@ -20,7 +20,7 @@ SprtGroupInf* FrontInf::front_animation_file() { return front_file; }
 
 using namespace th20;
 
-std::uint32_t EnemyCtrlInf::hud_disabled() { return data.field_84.value&1u; }
+std::uint32_t EnemyCtrlInf::hud_disabled() { return data.hud_flags.value&1u; }
 
 namespace th20 {
 std::uint32_t GameInf::flag16_value() { return game_flags.bits>>16&1u; }
@@ -29,16 +29,16 @@ std::uint32_t GameInf::flag16_value() { return game_flags.bits>>16&1u; }
 using namespace th20;
 
 bool EnemyInf::hud_hidden() {
-    return ((state.flags.word_00>>5&1u)==0 && (state.flags.word_00&1u)==0 &&
-            (state.flags.word_00>>4&1u)==0 && !state.timer_288.greater_than(0)) ? 0 : 1;
+    return ((state.flags.script_word>>5&1u)==0 && (state.flags.script_word&1u)==0 &&
+            (state.flags.script_word>>4&1u)==0 && !state.invulnerable_timer.greater_than(0)) ? 0 : 1;
 }
 
-std::int32_t EnemyInf::hud_flag5_clear() { return (state.flags.word_00>>5&1u)==0 ? 1 : 0; }
+std::int32_t EnemyInf::is_tangible() { return (state.flags.script_word>>5&1u)==0 ? 1 : 0; }
 
-std::int32_t EnemyInf::hud_flag0_clear() { return (state.flags.word_00&1u)==0 ? 1 : 0; }
+std::int32_t EnemyInf::has_hurtbox() { return (state.flags.script_word&1u)==0 ? 1 : 0; }
 
 namespace th20 {
-std::int32_t EnemyHealth::initial_health_value() { return static_cast<std::int32_t>(field_04); }
+std::int32_t EnemyHealth::initial_health_value() { return static_cast<std::int32_t>(initial_health); }
 std::int32_t EnemyHealth::phase_health_value() { return static_cast<std::int32_t>(phase_health); }
 
 void __fastcall interrupt_animation_mode4(SprtInf* animation) { animation->interrupt(4); }
@@ -46,8 +46,8 @@ void __fastcall restart_hud_animation(SprtInf* animation) {
     animation->activate_display(4);
 }
 void SprtInf::set_rotation_x(float angle) {
-    base.vector_38.x=angle;
-    base.flags.word_04|=2u;
+    base.rotation.x=angle;
+    base.flags.state_flags|=2u;
 }
 void SprtInf::set_rotation_x_forward(float angle) { set_rotation_x(angle); }
 std::int32_t SprtGroupInf::apply_sprite_forward(SprtInf* animation,std::int32_t script) {
@@ -59,7 +59,7 @@ void SprtInf::set_sprite_from_previous_file(std::int32_t script) {
 }
 std::int32_t MsgInf::update() {
     if (execute_frame()) return 1;
-    timer_04++;
+    age++;
     return 0;
 }
 }

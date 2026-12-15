@@ -20,7 +20,7 @@ TH20_EFFECT_FACTORY(spawn_menu_window_effect);
 TH20_EFFECT_FACTORY(spawn_stone_gauge_line_effect);
 #undef TH20_EFFECT_FACTORY
 
-EffectScriptSpec native_effect_scripts[16] = {
+EffectScriptSpec effect_script_specs[16] = {
     {{}, {2, 0, spawn_screen_switch_effect}},
     {{}, {0, 0, create_particle_grid}},
     {{}, {0, 0, create_trail_pink}},

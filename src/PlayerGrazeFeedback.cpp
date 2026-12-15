@@ -20,10 +20,10 @@ using namespace th20;
 
 void PlayerInf::record_bullet_graze(const FVector& location, std::uint32_t bullet_color) {
     {
-        context->player_record()->add_field_e4(1);
+        context->player_record()->add_graze_count(1);
     }
     EffectParameters effect;
-    effect.vector_00 = location;
+    effect.position = location;
     effect.color = bullet_color;
     *(reinterpret_cast<std::uint8_t*>(&effect.color.value) + 3) = 0xff;
     {
@@ -31,7 +31,7 @@ void PlayerInf::record_bullet_graze(const FVector& location, std::uint32_t bulle
     }
     WeaponStoneInf* stones=weapon_stone_info(0);
     std::int32_t amount;
-    if (stone_enemy_controller()->byte_b0_value()) amount=1500;
+    if (stone_enemy_controller()->stone_active_value()) amount=1500;
     else amount=1000;
     stones->record_damage(&location, amount, 13);
     std::int32_t reward;
@@ -39,7 +39,7 @@ void PlayerInf::record_bullet_graze(const FVector& location, std::uint32_t bulle
     else reward=10;
     {
         const std::int32_t reward_amount = reward;
-        player_record(0)->add_field_44(reward_amount);
+        player_record(0)->add_point_value_bonus(reward_amount);
     }
     process_sound.request_effect_at(42,location.x);
 }

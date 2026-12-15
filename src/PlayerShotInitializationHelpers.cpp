@@ -12,13 +12,13 @@ PlayerOption* PlayerInf::shot_option(std::int32_t index) {
 
 namespace th20 {
 
-std::int32_t PlayerRecord::clamped_field_9c() {
-    field_9c = std::clamp(field_9c, 0, 100);
-    return field_9c;
+std::int32_t PlayerRecord::clamped_focused_shot_damage_bonus() {
+    focused_shot_damage_bonus = std::clamp(focused_shot_damage_bonus, 0, 100);
+    return focused_shot_damage_bonus;
 }
-std::int32_t PlayerRecord::clamped_field_a0() {
-    field_a0 = std::clamp(field_a0, 0, 100);
-    return field_a0;
+std::int32_t PlayerRecord::clamped_unfocused_shot_damage_bonus() {
+    unfocused_shot_damage_bonus = std::clamp(unfocused_shot_damage_bonus, 0, 100);
+    return unfocused_shot_damage_bonus;
 }
 } // namespace th20
 
@@ -29,16 +29,16 @@ IntPoint& PlayerInf::option_previous_fixed(std::int32_t index) {
 }
 
 float PlayerInf::option_angle(std::int32_t index) {
-    return static_cast<float>(shot_option(index)->direction_d4);
+    return static_cast<float>(shot_option(index)->orbit_angle);
 }
 
 namespace th20 {
 void PlayerShotController::set_group_shot(std::int32_t index, ShotInf* shot) {
-    counters_124e0[index] = shot;
+    group_shots[index] = shot;
 }
 bool PlayerShotController::reduced_shot_scale() {
     return flags_1255c.shot_scale_view.reduced_scale != 0;
 }
-void HitInf::set_value_b4(std::int32_t value) { value_b4 = value; }
-void HitInf::set_value_90(std::int32_t value) { value_90 = value; }
+void HitInf::set_callback_index(std::int32_t value) { callback_index = value; }
+void HitInf::set_shot_id(std::int32_t value) { shot_id = value; }
 }

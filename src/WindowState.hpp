@@ -15,7 +15,7 @@ union WindowFlags {
         std::uint32_t started : 1 = 0;
         std::uint32_t device_reset : 1 = 0;
         std::uint32_t unlimited : 1 = 0;
-        std::uint32_t field_3_4 : 2 = 0;
+        std::uint32_t startup_dialog_state : 2 = 0;
         std::uint32_t bit5 : 1 = 0;
         std::uint32_t bit6 : 1 = 0;
         std::uint32_t bit7 : 1 = 0;
@@ -36,10 +36,10 @@ struct WindowState {
     std::int32_t nominal_width, nominal_height;
     std::int32_t playfield_width, playfield_height;
     std::int32_t offset_x, offset_y;
-    std::int32_t retained_28[2], retained_30[2];
+    std::int32_t playfield_left[2], playfield_top[2];
     std::int32_t mesh_offset_x[2], mesh_offset_y[2];
-    std::int32_t retained_48[2], retained_50[2];
-    std::int32_t field_0058, field_005c, field_0060, field_0064;
+    std::int32_t scaled_playfield_left[2], scaled_playfield_top[2];
+    std::int32_t centered_playfield_origin_x, centered_playfield_origin_y, scaled_playfield_origin_x, scaled_playfield_origin_y;
     std::uint8_t active, cursor_latch;
     std::uint32_t startup_status;
     std::int8_t draw_counter;
@@ -49,14 +49,14 @@ struct WindowState {
         std::uint64_t value;
     };
     PerformanceCounter performance_frequency, performance_origin;
-    std::uint8_t field_0088;
+    std::uint8_t force_disable_vsync;
     char user_data_directory[0x1000];
     char module_directory[0x1000];
     std::uint8_t saved_screen_saver, saved_low_power, saved_power_off;
     std::int32_t display_mode_value;
     WindowFlags flags;
     std::uint32_t reset_delay;
-    double field_2098;
+    double unused_double_after_reset_delay;
     // The 640x480 render target multiplied by scale.
     std::int32_t scaled_width, scaled_height;
     std::int32_t client_width, client_height;
@@ -65,7 +65,7 @@ struct WindowState {
     float scale;
     double current_time, previous_time, next_update_time, clock_offset;
     double previous_draw_time, current_draw_time;
-    std::int32_t field_20f8;
+    std::int32_t unused_after_draw_times;
     // Milliseconds left before the next 1/60 s frame boundary, computed by
     // present_scheduled before it waits for vertical blank.
     std::int32_t sleep_budget;
@@ -89,10 +89,10 @@ struct WindowState {
     void set_dialog_handle(HWND__* value);
     HINSTANCE__* instance_handle() const;
     float scale_value();
-    std::int32_t field_0058_value();
-    std::int32_t field_005c_value();
-    std::int32_t field_0060_value();
-    std::int32_t field_0064_value();
+    std::int32_t centered_playfield_origin_x_value();
+    std::int32_t centered_playfield_origin_y_value();
+    std::int32_t scaled_playfield_origin_x_value();
+    std::int32_t scaled_playfield_origin_y_value();
     std::int32_t display_mode() const;
     std::int32_t mesh_view_x(std::int32_t index) const;
     std::int32_t mesh_view_y(std::int32_t index) const;
@@ -119,16 +119,16 @@ struct WindowState {
     void set_playfield_height(std::int32_t value);
     void set_offset_x(std::int32_t value);
     void set_offset_y(std::int32_t value);
-    void set_retained_28(std::int32_t index, std::int32_t value);
-    void set_retained_30(std::int32_t index, std::int32_t value);
+    void set_playfield_left(std::int32_t index, std::int32_t value);
+    void set_playfield_top(std::int32_t index, std::int32_t value);
     void set_mesh_offset_x(std::int32_t index, std::int32_t value);
     void set_mesh_offset_y(std::int32_t index, std::int32_t value);
-    void set_retained_48(std::int32_t index, std::int32_t value);
-    void set_retained_50(std::int32_t index, std::int32_t value);
-    void set_field_0058(std::int32_t value);
-    void set_field_005c(std::int32_t value);
-    void set_field_0060(std::int32_t value);
-    void set_field_0064(std::int32_t value);
+    void set_scaled_playfield_left(std::int32_t index, std::int32_t value);
+    void set_scaled_playfield_top(std::int32_t index, std::int32_t value);
+    void set_centered_playfield_origin_x(std::int32_t value);
+    void set_centered_playfield_origin_y(std::int32_t value);
+    void set_scaled_playfield_origin_x(std::int32_t value);
+    void set_scaled_playfield_origin_y(std::int32_t value);
     void set_display_mode(std::int32_t value);
     void compute_layout(std::int32_t choose_scale);
     void set_window(HWND__* value);
@@ -172,7 +172,7 @@ static_assert(sizeof(void*) != 4 || offsetof(WindowState, performance_frequency)
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, user_data_directory) == 0x89);
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, display_mode_value) == 0x208c);
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, flags) == 0x2090);
-static_assert(sizeof(void*) != 4 || offsetof(WindowState, field_2098) == 0x2098);
+static_assert(sizeof(void*) != 4 || offsetof(WindowState, unused_double_after_reset_delay) == 0x2098);
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, current_time) == 0x20c8);
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, playfield_width) == 0x18);
 static_assert(sizeof(void*) != 4 || offsetof(WindowState, playfield_height) == 0x1c);

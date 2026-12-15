@@ -72,7 +72,7 @@ ArchiveEntry* ArchiveOwner::parse_catalog(char* bytes,std::int32_t size,std::int
             cursor.advance_word();
             result[index].decoded_size=*reinterpret_cast<std::int32_t*>(cursor.pointer);
             cursor.advance_word();
-            result[index].field_0c=*reinterpret_cast<std::int32_t*>(cursor.pointer);
+            result[index].reserved_catalog_word=*reinterpret_cast<std::int32_t*>(cursor.pointer);
             cursor.advance_word();
         }
     }

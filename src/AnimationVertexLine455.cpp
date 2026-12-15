@@ -23,19 +23,19 @@ std::int32_t SprtCtrlInf::draw_vertex_line(
         current->position.z=0.0f;
         current->reciprocal_w=1.0f;
         current->color=*colors;
-        current->position.x+=this->field_d0;
-        current->position.y+=this->field_d4;
+        current->position.x+=this->viewport_offset_x;
+        current->position.y+=this->viewport_offset_y;
         ++points;
         ++colors;
         ++current;
     }
-    this->field_6000e0e=1;
+    this->vertex_stream_cache=1;
     this->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_LINESTRIP,count-1,
         this->colored_current,sizeof(SpriteColoredVertex));
     this->colored_current+=count;
-    ++this->field_c4;
+    ++this->draw_call_count;
     return 0;
 }
 }

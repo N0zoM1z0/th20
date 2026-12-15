@@ -18,13 +18,13 @@ union GameFlagWord {
 class GameInf final : public TaskInf {
 public:
     Timer frame_timer, secondary_timer;
-    std::uint32_t load_stage, field_34;
+    std::uint32_t load_stage, chapter;
     Configuration configuration;
     GameFlagWord game_flags;
-    std::uint32_t field_ec,field_f0,field_f4;
-    double field_f8,field_100;
+    std::uint32_t unread_word,second_unread_word,unread_load_value;
+    double unread_double,second_unread_double;
     std::int32_t restart_mode;
-    std::uint32_t field_10c;
+    std::uint32_t finish_frames;
     GameInf() noexcept;
     // Native retirement coordinates the scene and Session ownership protocols.
     ~GameInf() override;
@@ -35,7 +35,7 @@ public:
     std::uint8_t flag_7_value() const;
     std::int32_t initialize_first_frame();
     std::int32_t prepare_stage_frame();
-    void set_flag_23(std::uint32_t value);
+    void set_unread_game_flag(std::uint32_t value);
     void mark_dialogue_complete();
     std::int32_t conclude_dialogue();
     void request_stage_finish();
@@ -49,16 +49,16 @@ public:
     std::int32_t primary_enemies_empty();
     std::int32_t restart() const;
     void clear_flag_6();
-    void set_field_34(std::uint32_t value);
+    void set_chapter(std::uint32_t value);
 };
 extern GameInf* current_game_controller;
 #if defined(_M_IX86)
 static_assert(sizeof(GameInf)==0x110);
 static_assert(offsetof(GameInf,frame_timer)==0x10);
-static_assert(offsetof(GameInf,field_34)==0x34);
+static_assert(offsetof(GameInf,chapter)==0x34);
 static_assert(offsetof(GameInf,configuration)==0x38);
 static_assert(offsetof(GameInf,game_flags)==0xe8);
-static_assert(offsetof(GameInf,field_f8)==0xf8);
+static_assert(offsetof(GameInf,unread_double)==0xf8);
 static_assert(offsetof(GameInf,restart_mode)==0x108);
 #endif
 }

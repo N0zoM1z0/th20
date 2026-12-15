@@ -6,7 +6,7 @@ namespace th20 {
 
 void Session::capture_load_time() {
     if (current_game_controller->restart() == 0)
-        field_2b0 = window_state.current_seconds();
+        play_time_start = window_state.current_seconds();
 }
 
 } // namespace th20

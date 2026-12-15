@@ -7,7 +7,7 @@ namespace th20 {
 
 std::int32_t LaserCurveInf::erase(std::int32_t, std::int32_t argument) {
     if (argument!=0) {
-        if (field_6cc!=0) return 0;
+        if (cancel_protection_frames!=0) return 0;
     }
 
     std::int32_t result=0;

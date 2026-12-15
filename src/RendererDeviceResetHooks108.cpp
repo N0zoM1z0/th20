@@ -5,25 +5,25 @@
 #include "SprtCtrlInf.hpp"
 #include <cstdint>
 namespace th20 {
-void SprtCtrlInf::restart_state_41db40() {
-    *reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0C)=0x0B;
+void SprtCtrlInf::invalidate_blend_mode_cache() {
+    blend_mode_cache=0x0B;
 }
-void SprtCtrlInf::restart_state_41db60() {
-    *reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0D)=0xFF;
+void SprtCtrlInf::invalidate_state_cache() {
+    unread_state_cache=0xFF;
 }
-void SprtCtrlInf::restart_state_41db80() {
-    *reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0E)=0xFF;
+void SprtCtrlInf::invalidate_vertex_stream_cache() {
+    vertex_stream_cache=0xFF;
 }
-void SprtCtrlInf::restart_state_41dba0() {
-    *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E08)=0xFFFFFFFFu;
+void SprtCtrlInf::invalidate_texture_cache() {
+    texture_id=0xFFFFFFFFu;
 }
-void SprtCtrlInf::restart_state_41dbc0() {
-    *reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E10)=0xFF;
+void SprtCtrlInf::invalidate_draw_mode() {
+    unread_draw_mode=0xFF;
 }
 void SprtCtrlInf::reset_sprite_cache() {
-    *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E18)=0;
+    cached_sprite=0;
 }
 void SprtCtrlInf::reset_color_cache() {
-    *reinterpret_cast<std::uint8_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000E0F)=0xFF;
+    unread_color_cache=0xFF;
 }
 }

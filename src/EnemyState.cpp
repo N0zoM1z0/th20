@@ -6,84 +6,84 @@ EnemyAnimationLink::EnemyAnimationLink() : handle(), offset(), parent(-1) {}
 
 // Default-initialize the owner and parameters. The native record constructor
 // calls their constructors without the zeroing pass of value initialization.
-EnemyQueuedRecord::EnemyQueuedRecord() : field_30(0), vector_34(), vector_40() {}
+EnemyQueuedRecord::EnemyQueuedRecord() : command_cursor(0), offset(), absolute_origin() {}
 
 EnemyBounds::EnemyBounds() : x(0.0f), y(0.0f), width(0.0f), height(0.0f) {}
 
-EnemyState::EnemyState() : identifier(), identifier_04(), entity(nullptr),
-    animations(), field_1c(0), field_20(0), field_24(0), field_28(0), field_2c(0),
-    field_30(0), field_34(0), field_38(0.0f), field_3c(0.0f), field_40(0.0f),
-    field_44(0), field_48(0), field_4c(0.0f), field_50(0), field_54(0), field_58(0),
-    bounds_5c(), bounds_64(), vector_6c(), counters(), timer_a8(), timer_b8(),
-    motion_c8(), motion_110(), movements(), queued(), vector_170(), bounds_178(),
-    identifier_188(), health(), pattern(), field_250(0), field_254(0),
-    field_258(0), field_25c(0), field_260(0), field_264(0), field_268(0),
-    field_26c(0), field_270(0), field_274(0.0f), field_278(10), field_27c(-1),
-    field_280(0), field_284(0), timer_288(), timer_298(), timer_2a8(), phases(),
-    flags{}, mesh(nullptr), field_2d8(0), damage_callback(nullptr), update_callback(nullptr),
-    collision_callback(nullptr), field_2e8(0), context(nullptr) {}
+EnemyState::EnemyState() : identifier(), parent_identifier(), entity(nullptr),
+    animations(), animation_file_index(0), main_animation_file(0), main_animation_script(0), base_animation_script(0), horizontal_direction(0),
+    clear_group(0), animation_layer(0), collision_rotation(0.0f), slowdown(0.0f), unread_float_after_slowdown(0.0f),
+    movement_slot(0), pending_damage(0), bomb_damage_scale(0.0f), difficulty(0), bomb_animation_script(0), saved_animation_script(0),
+    hurtbox_size(), hitbox_size(), damage_source(), counters(), phase_timer(), lifetime_timer(),
+    previous_motion(), combined_motion(), movements(), queued(), main_animation_extent(), movement_limit(),
+    spawn_identifier(), health(), pattern(), defeat_sound(0), defeat_effect_script(0),
+    defeat_effect_file(0), damage_flash_timer(0), unread_after_damage_flash(0), damage_sound(0), hit_feedback_amount(0),
+    defeat_feedback_amount(0), boss_index(0), shot_safe_distance_squared(0.0f), defeat_reward(10), defeat_subroutine(-1),
+    section(0), section_credit(0), invulnerable_timer(), hitbox_disabled_timer(), recent_damage_timer(), phases(),
+    flags{}, mesh(nullptr), update_callback_mode(0), damage_callback(nullptr), update_callback(nullptr),
+    collision_callback(nullptr), view_index(0), context(nullptr) {}
 
 EnemyState::~EnemyState() = default;
 
-bool EnemyState::flag_04_bit_30() { return (flags.word_04 >> 30) & 1u; }
+bool EnemyState::is_stone_enemy() { return (flags.state_word >> 30) & 1u; }
 
 int EnemyState::initialize() {
     movements.clear();
     auto& movement_records = movements;
     movement_records.resize(1);
-    field_268 = 20;
-    field_26c = 3;
-    field_264 = -1;
-    field_254 = 0;
-    field_254 = 0; // Both stores are present in the native initialization protocol.
-    motion_110.clear();
-    bounds_5c.x = 24.0f;
-    bounds_5c.y = 24.0f;
-    bounds_64.x = 24.0f;
-    bounds_64.y = 24.0f;
-    field_38 = 0.0f;
-    field_270 = -1;
+    hit_feedback_amount = 20;
+    defeat_feedback_amount = 3;
+    damage_sound = -1;
+    defeat_effect_script = 0;
+    defeat_effect_script = 0; // Both stores are present in the native initialization protocol.
+    combined_motion.clear();
+    hurtbox_size.x = 24.0f;
+    hurtbox_size.y = 24.0f;
+    hitbox_size.x = 24.0f;
+    hitbox_size.y = 24.0f;
+    collision_rotation = 0.0f;
+    boss_index = -1;
     pattern.reset();
-    timer_a8 = 0;
-    timer_b8 = 0;
-    timer_288 = 0;
-    timer_298 = 0;
-    field_34 = 1;
-    field_27c = -1;
-    field_3c = 0.0f;
-    field_40 = 0.0f;
+    phase_timer = 0;
+    lifetime_timer = 0;
+    invulnerable_timer = 0;
+    hitbox_disabled_timer = 0;
+    animation_layer = 1;
+    defeat_subroutine = -1;
+    slowdown = 0.0f;
+    unread_float_after_slowdown = 0.0f;
     health.reset();
     phases.clear();
     auto& animation_records = animations;
     animation_records.resize(1);
-    field_4c = 1.0f;
-    field_284 = 0;
+    bomb_damage_scale = 1.0f;
+    section_credit = 0;
     return 0;
 }
 
 void EnemyState::combine_movements() {
     FVector total;
     for (auto& movement : movements) total += movement.motion.position_ref();
-    total -= motion_110.position_ref();
-    auto& combined = motion_110;
+    total -= combined_motion.position_ref();
+    auto& combined = combined_motion;
     combined.set_motion_vector(total);
-    motion_110.update_position();
-    if ((flags.word_04 >> 1) & 1u) {
-        if (motion_110.position_x() < bounds_178.x - bounds_178.width / 2.0f) {
-            auto& motion = motion_110;
-            motion.set_position_x(bounds_178.x - bounds_178.width / 2.0f);
-        } else if (motion_110.position_x() > bounds_178.width / 2.0f + bounds_178.x) {
-            auto& motion = motion_110;
-            motion.set_position_x(bounds_178.width / 2.0f + bounds_178.x);
+    combined_motion.update_position();
+    if ((flags.state_word >> 1) & 1u) {
+        if (combined_motion.position_x() < movement_limit.x - movement_limit.width / 2.0f) {
+            auto& motion = combined_motion;
+            motion.set_position_x(movement_limit.x - movement_limit.width / 2.0f);
+        } else if (combined_motion.position_x() > movement_limit.width / 2.0f + movement_limit.x) {
+            auto& motion = combined_motion;
+            motion.set_position_x(movement_limit.width / 2.0f + movement_limit.x);
         }
-        if (motion_110.position_y() < bounds_178.y - bounds_178.height / 2.0f) {
-            auto& motion = motion_110;
-            motion.set_position_y(bounds_178.y - bounds_178.height / 2.0f);
-        } else if (motion_110.position_y() > bounds_178.height / 2.0f + bounds_178.y) {
-            auto& motion = motion_110;
-            motion.set_position_y(bounds_178.height / 2.0f + bounds_178.y);
+        if (combined_motion.position_y() < movement_limit.y - movement_limit.height / 2.0f) {
+            auto& motion = combined_motion;
+            motion.set_position_y(movement_limit.y - movement_limit.height / 2.0f);
+        } else if (combined_motion.position_y() > movement_limit.height / 2.0f + movement_limit.y) {
+            auto& motion = combined_motion;
+            motion.set_position_y(movement_limit.height / 2.0f + movement_limit.y);
         }
-        total = motion_110.position_ref();
+        total = combined_motion.position_ref();
         int index = 0;
         for (auto& movement : movements) {
             if (index > 0) total -= movement.motion.position_ref();

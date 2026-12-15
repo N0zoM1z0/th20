@@ -13,7 +13,7 @@ namespace th20 {
 std::int32_t LaserInfiniteInf::count_rectangle_hits(
     const FVector& center, const FVector& size, float direction,
     std::int32_t, std::int32_t argument, std::int32_t* enemy_overlap) {
-    if (argument != 0 && field_6cc != 0) return 0;
+    if (argument != 0 && cancel_protection_frames != 0) return 0;
 
     std::int32_t hit_count = 0;
     std::int32_t segment_count = 0;
@@ -41,11 +41,11 @@ std::int32_t LaserInfiniteInf::count_rectangle_hits(
     sample_position.z = 0.0f;
     step += step;
 
-    while (16.0f / 2.0f + distance <= field_74) {
+    while (16.0f / 2.0f + distance <= length) {
         if (*enemy_overlap == 0) {
-            float enemy_height = context->enemy_controller()->selected(0)->animation(0)->sprite_data()->extent_48 *
+            float enemy_height = context->enemy_controller()->selected(0)->animation(0)->sprite_data()->height *
                 0.75f;
-            float enemy_width = context->enemy_controller()->selected(0)->animation(0)->sprite_data()->extent_4c *
+            float enemy_width = context->enemy_controller()->selected(0)->animation(0)->sprite_data()->width *
                 0.75f;
             float enemy_y = context->enemy_controller()->selected(0)->position_ref().y;
             float enemy_x = context->enemy_controller()->selected(0)->position_ref().x;
@@ -63,16 +63,16 @@ std::int32_t LaserInfiniteInf::count_rectangle_hits(
             segment_mask[segment_count] = 1;
             ++hit_count;
             std::int32_t weight = 18;
-            if (speed >= 96.0f) {
+            if (width >= 96.0f) {
                 weight = static_cast<std::int32_t>(weight +
                     (96.0f - 16.0f) / 8e+01f *
                     3.0f + 1.0f);
-            } else if (speed >= 16.0f && speed < 96.0f) {
+            } else if (width >= 16.0f && width < 96.0f) {
                 weight = static_cast<std::int32_t>(weight +
-                    (speed - 16.0f) / 8e+01f *
+                    (width - 16.0f) / 8e+01f *
                     3.0f + 1.0f);
             }
-            context->laser_controller()->field_4c += weight;
+            context->laser_controller()->hit_weight += weight;
         }
 infinite_rectangle_hit_tail:
         sample_position += step;

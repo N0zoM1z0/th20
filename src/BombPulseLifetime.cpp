@@ -10,7 +10,7 @@ std::int32_t BombMarisaAInf::draw() {
 }
 
 std::int32_t BombMarisaAInf::finish() {
-    cancel_animation_handle(handle_74);
+    cancel_animation_handle(bomb_animation);
     cancel_animation_handle(pulse_handle);
     process_allocator->release_object<BombBaseInf>(this);
     return 0;

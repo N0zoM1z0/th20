@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "PlayerShotRecord.hpp"
 #include "AnimationFile.hpp"
@@ -17,34 +18,33 @@ extern const ShotUpdateCallback shot_update_callbacks[];
 extern const std::uint32_t shot_auxiliary_callbacks[];
 extern const ShotHitCallback shot_hit_callbacks[];
 extern const FVector shot_origin;
-extern const float native_pi, native_negative_pi;
 extern GameRandom script_random;
 
 std::int32_t ShotInf::initialize(std::int32_t packed_record, std::int32_t frame,
                                     const FVector& position, PlayerOption* option, std::int32_t index) {
     select_player(index);
     auto* record = context->player()->shot_record(packed_record);
-    field_9c = 1;
+    state = 1;
     record_index = packed_record;
-    timer_1c = 0;
-    field_ac = record->damage;
+    age = 0;
+    damage_amount = record->damage;
     extent.x = record->width;
     extent.y = record->height;
-    field_110 = option;
-    byte_114 = 0;
+    source_option = option;
+    piercing = 0;
     const auto focused = context->player()->focused_mode();
-    flags_3c.focus_view.focused = focused;
+    flags.focus_view.focused = focused;
     if ((record->anchor & 15) != 0) {
-        if (flags_3c.focus_view.focused) {
-            field_ac += player_record(0)->clamped_field_9c() * field_ac / 100;
+        if (flags.focus_view.focused) {
+            damage_amount += player_record(0)->clamped_focused_shot_damage_bonus() * damage_amount / 100;
         } else {
-            field_ac += player_record(0)->clamped_field_a0() * field_ac / 100;
+            damage_amount += player_record(0)->clamped_unfocused_shot_damage_bonus() * damage_amount / 100;
         }
     }
-    field_40 = shot_init_callbacks[record->initialize_callback];
-    field_44 = shot_update_callbacks[record->update_callback];
-    field_48 = shot_auxiliary_callbacks[record->callback_50];
-    field_4c = shot_hit_callbacks[record->hit_callback];
+    initialize_callback = shot_init_callbacks[record->initialize_callback];
+    update_callback = shot_update_callbacks[record->update_callback];
+    auxiliary_callback = shot_auxiliary_callbacks[record->auxiliary_callback];
+    hit_callback = shot_hit_callbacks[record->hit_callback];
     motion.clear();
     if ((record->anchor & 15) == 0) {
         motion.set_position(position);
@@ -56,7 +56,7 @@ std::int32_t ShotInf::initialize(std::int32_t packed_record, std::int32_t frame,
         motion.set_position(from_option);
     }
     if (record->kind == 2) {
-        angle_98 = record->angle;
+        beam_record_angle = record->angle;
         owner->set_group_count(record->group, 1, 0);
         owner->set_group_shot(record->group, this);
     }
@@ -66,7 +66,7 @@ std::int32_t ShotInf::initialize(std::int32_t packed_record, std::int32_t frame,
             motion.set_angle(record->angle);
         } else {
             motion.set_angle(context->player()->option_angle((record->anchor & 15) - 1) +
-                script_random.signed_unit() * native_pi / 12.0f);
+                script_random.signed_unit() * constants::pi / 12.0f);
             motion.set_speed(record->speed + script_random.signed_unit() * 2.0f);
         }
     } else if (record->angle >= 995.0f) {
@@ -86,64 +86,64 @@ std::int32_t ShotInf::initialize(std::int32_t packed_record, std::int32_t frame,
         motion.position_ref().x += record->offset_x;
         motion.position_ref().y += record->offset_y;
     }
-    field_10c = context->player()->shot_animation_file();
-    handle_18 = field_10c->spawn(nullptr, record->animation_script, -1, nullptr);
-    auto* animation = handle_18.resolve();
-    switch (animation->base.flags.bits_0a.upper_3) {
+    animation_file = context->player()->shot_animation_file();
+    animation = animation_file->spawn(nullptr, record->animation_script, -1, nullptr);
+    auto* animation = this->animation.resolve();
+    switch (animation->base.flags.orientation_bits.auto_rotate_mode) {
     case 1:
         animation->set_rotation(record->angle);
         break;
     case 2: {
         Angle angle(record->angle);
-        if (static_cast<float>(angle) >= native_negative_pi / 2.0f &&
-            static_cast<float>(angle) <= native_pi / 2.0f) {
+        if (static_cast<float>(angle) >= constants::negative_pi / 2.0f &&
+            static_cast<float>(angle) <= constants::pi / 2.0f) {
             animation->set_rotation(static_cast<float>(angle));
             animation->set_scale_x(scalar_math::absolute(animation->scale_x_value()));
         } else {
-            animation->set_rotation(static_cast<float>(angle + native_pi));
+            animation->set_rotation(static_cast<float>(angle + constants::pi));
             animation->set_scale_x(-scalar_math::absolute(animation->scale_x_value()));
         }
         break;
     }
     case 3:
-        animation->set_rotation(normalize_angle(record->angle + native_pi));
+        animation->set_rotation(normalize_angle(record->angle + constants::pi));
         break;
     case 4:
-        animation->set_rotation(normalize_angle(record->angle + native_pi / 2.0f));
+        animation->set_rotation(normalize_angle(record->angle + constants::pi / 2.0f));
         break;
     case 5:
-        animation->set_rotation(normalize_angle(record->angle - native_pi / 2.0f));
+        animation->set_rotation(normalize_angle(record->angle - constants::pi / 2.0f));
         break;
     }
     if (owner->reduced_shot_scale()) {
         extent.x *= 0.8f;
         extent.y *= 0.8f;
         if (record->kind != 2) {
-            animation->set_scale_58(0.8f, 0.8f);
+            animation->set_secondary_scale(0.8f, 0.8f);
         } else {
-            animation->set_scale_58(1.0f, 1.0f);
+            animation->set_secondary_scale(1.0f, 1.0f);
         }
     } else if (record->kind != 2) {
-        animation->set_scale_58(1.1f, 1.1f);
+        animation->set_secondary_scale(1.1f, 1.1f);
     } else {
-        animation->set_scale_58(1.0f, 1.0f);
+        animation->set_secondary_scale(1.0f, 1.0f);
     }
     damage = context->hit_controller()->create_rectangle(motion.position_ref(), extent.x,
-        extent.y, static_cast<float>(motion.angle_ref()), 9999999, field_ac);
+        extent.y, static_cast<float>(motion.angle_ref()), 9999999, damage_amount);
     if (auto* region = damage.resolve()) {
-        region->set_value_b4(1);
-        region->set_value_90(state_14);
+        region->set_callback_index(1);
+        region->set_shot_id(identifier);
         region->set_bit6(1);
     }
-    flags_3c.bit0_view.bit0 = 1;
-    if (field_40 && (this->*field_40)(frame) != 0) {
+    flags.bit0_view.bit0 = 1;
+    if (initialize_callback && (this->*initialize_callback)(frame) != 0) {
         retire();
         return -1;
     }
     if (record->sound >= 0) {
         process_sound.request_effect_at(record->sound, motion.position_ref().x);
     }
-    animation->vector_5bc = motion.position_ref();
+    animation->entity_position = motion.position_ref();
     return 0;
 }
 } // namespace th20

@@ -62,7 +62,7 @@ std::int32_t EffectShortLineEffectInf::configure(const EffectParameters& paramet
             ++tail;
         }
     }
-    animation->set_position(parameters.vector_00);
+    animation->set_position(parameters.position);
     animation->set_layer(19);
     set_animation_flag_byte_01_zero(animation);
     return 0;
@@ -126,7 +126,7 @@ std::int32_t EffectShortLineEffect2Inf::configure(const EffectParameters& parame
             ++tail;
         }
     }
-    animation->set_position(parameters.vector_00);
+    animation->set_position(parameters.position);
     animation->set_layer(5);
     set_animation_flag_byte_01_zero(animation);
     return 0;

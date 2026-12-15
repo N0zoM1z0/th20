@@ -15,15 +15,15 @@
 namespace th20 {
 std::int32_t SprtCtrlInf::release_animation(SprtInf* animation) {
     if(animation->callback) {
-        animation->callback->slot_0c();
+        animation->callback->on_release();
         process_allocator->release_object(animation->callback);
         animation->callback=nullptr;
     }
     animation->release_geometry();
-    animation->link_4ec.detach();
-    animation->link_53c.detach();
-    animation->parent_558=nullptr;
-    animation->parent_55c=nullptr;
+    animation->renderer_link.detach();
+    animation->retirement_link.detach();
+    animation->root=nullptr;
+    animation->parent=nullptr;
     if(this->belongs_to_pool(animation)) {
         auto& pool=this->pool;
         pool[animation->index].active=0;

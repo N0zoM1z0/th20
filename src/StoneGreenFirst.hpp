@@ -6,7 +6,7 @@
 class Name : public th20::Weapon { \
 public: \
     th20::SprtID phase_animation; \
-    th20::Timer phase_timer, secondary_timer; \
+    th20::Timer unread_first_timer, unread_second_timer; \
     Name() = default; \
     void reset() override; \
     void shoot_main(int, int, int) override; \
@@ -32,5 +32,5 @@ TH20_DECLARE_GREEN_FIRST(StoneGreenMarisaInf)
 static_assert(sizeof(StoneGreenReimuInf) == 0x5c);
 static_assert(sizeof(StoneGreenMarisaInf) == 0x5c);
 static_assert(offsetof(StoneGreenReimuInf, phase_animation) == 0x38);
-static_assert(offsetof(StoneGreenMarisaInf, secondary_timer) == 0x4c);
+static_assert(offsetof(StoneGreenMarisaInf, unread_second_timer) == 0x4c);
 #endif

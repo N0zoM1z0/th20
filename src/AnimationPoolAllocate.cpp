@@ -33,9 +33,9 @@ SprtInf* SprtCtrlInf::allocate_animation() {
         reinterpret_cast<PooledAnimation*>(animation)->active = 1;
         animation->reset();
         animation->clear_pending_fields();
-        animation->parent_558 = nullptr;
-        animation->parent_55c = nullptr;
-        animation->link_4ec.initialize(animation);
+        animation->root = nullptr;
+        animation->parent = nullptr;
+        animation->renderer_link.initialize(animation);
         animation->child_links[0].initialize(animation);
         animation->child_links[1].initialize(animation);
         return animation;

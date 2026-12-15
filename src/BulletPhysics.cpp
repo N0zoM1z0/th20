@@ -14,18 +14,18 @@ namespace th20 {
 
 std::int32_t Bullet::update_physics() {
     flags.bits |= 0x400u;
-    timer_508++;
+    lifetime_timer++;
     if (((flags.bits >> 3) & 1u) != 0) {
         deactivate();
         return -1;
     }
     const float previous_clock = static_cast<float>(default_timer_clock);
     if (state != 2 && state != 3 && state != 4 && !((flags.bits >> 9) & 1u)) {
-        default_timer_clock.set(timer_4d8.fraction() * timer_4e8.fraction());
+        default_timer_clock.set(time_scale.fraction() * secondary_time_scale.fraction());
     }
     if (((command_flags.words.low >> 22) & 1u) != 0) {
-        scale = interpolation_474.sample();
-        if (interpolation_474.duration_value() == 0) {
+        scale = scale_interpolation.sample();
+        if (scale_interpolation.duration_value() == 0) {
             command_flags.words.low &= ~0x400000u;
             if (scale == 1.0f) flags.bits &= ~0x40u;
         }
@@ -34,10 +34,10 @@ std::int32_t Bullet::update_physics() {
     case 2:
         position += velocity / 2.0f;
 reset_command_timers:
-        timer_4d8 = 1.0f;
-        timer_4e8 = 1.0f;
+        time_scale = 1.0f;
+        secondary_time_scale = 1.0f;
         default_timer_clock.set(1.0f);
-        if (animation->variables().field_00 == 0) break;
+        if (animation->variables().int_var0 == 0) break;
         state = 1;
         [[fallthrough]];
     case 1: {
@@ -84,14 +84,14 @@ command_loop:
         break;
     }
     case 3:
-        timer_4d8 = 1.0f;
-        timer_4e8 = 1.0f;
+        time_scale = 1.0f;
+        secondary_time_scale = 1.0f;
         default_timer_clock.set(1.0f);
         position += (velocity * static_cast<float>(default_timer_clock)) / 2.0f;
         break;
     case 4:
-        timer_4d8 = 1.0f;
-        timer_4e8 = 1.0f;
+        time_scale = 1.0f;
+        secondary_time_scale = 1.0f;
         default_timer_clock.set(1.0f);
         break;
     }
@@ -99,8 +99,8 @@ after_motion:
     if (animation->sprite_data() != nullptr) {
         if (((command_flags.words.low >> 12) & 1u) != 0) wrap_screen();
         if (!((command_flags.words.low >> 8) & 1u) && static_cast<std::int32_t>(command_index) < 1) {
-            float height = animation->sprite_data()->extent_48 * scale;
-            float width = animation->sprite_data()->extent_4c * scale;
+            float height = animation->sprite_data()->height * scale;
+            float width = animation->sprite_data()->width * scale;
             if (bullet_wrap_outside_with_floor(position,width,height)) {
                 deactivate();
                 default_timer_clock.set(previous_clock);

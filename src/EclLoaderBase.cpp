@@ -3,7 +3,7 @@
 namespace th20 {
 
 SptResourceInf::SptResourceInf() noexcept
-    : file_count(0), subroutine_count(0), files{}, fields_10c{} {}
+    : file_count(0), subroutine_count(0), files{}, unused_file_words{} {}
 
 SptResourceInf::~SptResourceInf() = default;
 

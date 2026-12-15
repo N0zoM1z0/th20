@@ -15,19 +15,19 @@ void SprtGroupInf::load_script(SprtInf* animation, std::int32_t script_index) {
         // The original zeros the entire real 0x5E4-byte SprtInf object.
         std::memset(animation, 0, sizeof(SprtInf));
     } else {
-        animation->base.field_440 = static_cast<std::uint16_t>(script_index);
-        animation->base.field_18 = id;
-        animation->base.field_1c = id;
+        animation->base.script_id = static_cast<std::uint16_t>(script_index);
+        animation->base.script_file_id = id;
+        animation->base.sprite_file_id = id;
         // Original +0x4A0 first drops the upper two mode bits, then sets
         // the low two bits to 2 through a separate byte write.
-        animation->base.flags.bits_08.other_6_7 = false;
-        animation->base.flags.bits_08.mode = 2;
-        animation->base.field_24 = script_index;
-        animation->base.field_28 = 0;
-        animation->timer_4d8 = 0;
-        animation->timer_4c8 = 0;
-        animation->base.flags.bits_02.bit_10 = 0;
-        animation->field_5dc = nullptr;
+        animation->base.flags.render_bits.flip_bits = false;
+        animation->base.flags.render_bits.mode = 2;
+        animation->base.script_index = script_index;
+        animation->base.instruction_offset = 0;
+        animation->age = 0;
+        animation->script_time = 0;
+        animation->base.flags.visibility_bits.visible = 0;
+        animation->update_callback = nullptr;
         current_animation_pool->update_animation(animation);
 
         // This owner is still opaque; native x86 independently accesses a
@@ -35,8 +35,8 @@ void SprtGroupInf::load_script(SprtInf* animation, std::int32_t script_index) {
         // documents only this observed member, not a fabricated full class.
         *reinterpret_cast<std::uint32_t*>(reinterpret_cast<unsigned char*>(current_animation_pool) + 0xb8) =
         *reinterpret_cast<std::uint32_t*>(reinterpret_cast<unsigned char*>(current_animation_pool) + 0xb8) + 1;
-        if (animation->base.flags.bits_08.mode == 2)
-            animation->base.flags.bits_08.mode = 1;
+        if (animation->base.flags.render_bits.mode == 2)
+            animation->base.flags.render_bits.mode = 1;
     }
 }
 }

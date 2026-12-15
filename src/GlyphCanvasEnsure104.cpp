@@ -14,22 +14,18 @@ bool AflDIB::ensure_format(
     }
     return false;
 }
-void* AflDIB::device_context_415620() const {
-    return *reinterpret_cast<void* const*>(
-        reinterpret_cast<const std::uint8_t*>(this) + 0x114);
+void* AflDIB::canvas_dc() const {
+    return device_context;
 }
 std::uint8_t* AflDIB::bitmap_pixels() const {
-    return *reinterpret_cast<std::uint8_t* const*>(
-        reinterpret_cast<const std::uint8_t*>(this) + 0x120);
+    return static_cast<std::uint8_t*>(pixel_bytes);
 }
 std::int32_t AflDIB::pixel_stride() const {
-    return *reinterpret_cast<const std::int32_t*>(
-        reinterpret_cast<const std::uint8_t*>(this) + 0x110);
+    return stride;
 }
 
 std::int32_t AflDIB::canvas_width() const {
-    return *reinterpret_cast<const std::int32_t*>(
-        reinterpret_cast<const std::uint8_t*>(this) + 0x104);
+    return width;
 }
 
 }

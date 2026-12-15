@@ -64,8 +64,8 @@ public:
     CWaveFile* wave;
     DWORD buffer_count;
     std::int32_t fade_progress, fade_total, fade_type;
-    DWORD priority, play_flags, field_2c, field_30;
-    double start_time, pause_time, accumulated_pause, field_50;
+    DWORD priority, play_flags, untouched_word, unread_play_word;
+    double start_time, pause_time, accumulated_pause, unread_play_time;
     BOOL playing, paused;
     DSBUFFERDESC description;
     CSoundManager* manager;
@@ -84,7 +84,7 @@ public:
 
     DWORD last_play_position, play_progress, next_write_offset;
     BOOL fill_silence;
-    DWORD field_98, notify_size;
+    DWORD end_reached, notify_size;
     HANDLE notify_event;
     BOOL busy;
 };

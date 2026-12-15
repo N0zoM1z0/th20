@@ -19,24 +19,24 @@ int EnemyState::spawn_animation() {
 
     animations[index].handle.retire();
     if (script >= 0) {
-        auto* file = context->enemy_controller()->animation_file(field_1c);
+        auto* file = context->enemy_controller()->animation_file(animation_file_index);
         const std::int32_t layer =
-            static_cast<std::int32_t>(static_cast<std::uint32_t>(field_34) + 7u);
+            static_cast<std::int32_t>(static_cast<std::uint32_t>(animation_layer) + 7u);
         const std::int32_t spawn_script = integer_argument(1);
         animations[index].handle = file->spawn_flag2(nullptr, spawn_script, layer, nullptr);
 
         if (index == 0) {
-            field_24 = integer_argument(1);
-            field_20 = field_1c;
+            main_animation_script = integer_argument(1);
+            main_animation_file = animation_file_index;
         }
 
         SprtInf* animation = animations[index].handle.resolve();
         if (index == 0) {
-            vector_170.x = animation->height();
-            vector_170.y = animation->width();
+            main_animation_extent.x = animation->height();
+            main_animation_extent.y = animation->width();
         }
 
-        if ((flags.word_00 >> 5) & 1u)
+        if ((flags.script_word >> 5) & 1u)
             animations[index].handle.clear_flag0_recursively();
     }
     return 0;

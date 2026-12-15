@@ -6,15 +6,15 @@
 namespace th20 {
 
 void __fastcall set_animation_flag_byte_01_zero(SprtInf* animation) {
-    animation->base.flags.bytes_00.flag_byte_01 = 0;
+    animation->base.flags.modes.blend_mode = 0;
 }
 
 void __fastcall set_animation_flag_byte_01_one(SprtInf* animation) {
-    animation->base.flags.bytes_00.flag_byte_01 = 1;
+    animation->base.flags.modes.blend_mode = 1;
 }
 
 void __fastcall set_animation_flag_byte_01_two(SprtInf* animation) {
-    animation->base.flags.bytes_00.flag_byte_01 = 2;
+    animation->base.flags.modes.blend_mode = 2;
 }
 
 void __fastcall interrupt_animation_mode2(SprtInf* animation) {

@@ -5,6 +5,7 @@
 // original renderer matrix write. The final return is EAX=0 / RET 4.
 // The original corner constructors and assignments are real native
 // operations, not compiler padding or a fabricated ABI shape.
+#include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "Viewport.hpp"
@@ -13,47 +14,46 @@
 #include <cstdint>
 
 namespace th20 {
-extern const float native_screen_height_448_56d7c0;
 std::int32_t SprtCtrlInf::prepare_simple_mode7(SprtInf* animation) {
     // Original order constructs the projection value at [ebp-0x80]
     // before the 64B rotation matrix at [ebp-0xC0].
     TransformMatrix transformed;
     TransformMatrix rotation;
-    if (!((animation->base.flags.word_04 >> 26) & 1u)) {
-        animation->matrix_57c = animation->base.matrix_3b8;
-        animation->matrix_57c.elements[0][0] *= animation->base.vector_50.x * animation->base.vector_58.x;
-        animation->matrix_57c.elements[1][1] *= animation->base.vector_50.y * animation->base.vector_58.y;
-        animation->base.flags.word_04 &= ~4u;
+    if (!((animation->base.flags.state_flags >> 26) & 1u)) {
+        animation->transform_matrix = animation->base.size_matrix;
+        animation->transform_matrix.elements[0][0] *= animation->base.scale.x * animation->base.secondary_scale.x;
+        animation->transform_matrix.elements[1][1] *= animation->base.scale.y * animation->base.secondary_scale.y;
+        animation->base.flags.state_flags &= ~4u;
         const FVector angles=animation->rotation_sum();
         if (static_cast<double>(angles.x) != 0.0) {
             D3DXMatrixRotationX(reinterpret_cast<D3DXMATRIX*>(&rotation),angles.x);
-            D3DXMatrixMultiply(reinterpret_cast<D3DXMATRIX*>(&animation->matrix_57c),
-                reinterpret_cast<const D3DXMATRIX*>(&animation->matrix_57c),reinterpret_cast<D3DXMATRIX*>(&rotation));
+            D3DXMatrixMultiply(reinterpret_cast<D3DXMATRIX*>(&animation->transform_matrix),
+                reinterpret_cast<const D3DXMATRIX*>(&animation->transform_matrix),reinterpret_cast<D3DXMATRIX*>(&rotation));
         }
         if (static_cast<double>(angles.y) != 0.0) {
             D3DXMatrixRotationY(reinterpret_cast<D3DXMATRIX*>(&rotation),angles.y);
-            D3DXMatrixMultiply(reinterpret_cast<D3DXMATRIX*>(&animation->matrix_57c),
-                reinterpret_cast<const D3DXMATRIX*>(&animation->matrix_57c),reinterpret_cast<D3DXMATRIX*>(&rotation));
+            D3DXMatrixMultiply(reinterpret_cast<D3DXMATRIX*>(&animation->transform_matrix),
+                reinterpret_cast<const D3DXMATRIX*>(&animation->transform_matrix),reinterpret_cast<D3DXMATRIX*>(&rotation));
         }
         if (static_cast<double>(angles.z) != 0.0) {
             D3DXMatrixRotationZ(reinterpret_cast<D3DXMATRIX*>(&rotation),angles.z);
-            D3DXMatrixMultiply(reinterpret_cast<D3DXMATRIX*>(&animation->matrix_57c),
-                reinterpret_cast<const D3DXMATRIX*>(&animation->matrix_57c),reinterpret_cast<D3DXMATRIX*>(&rotation));
+            D3DXMatrixMultiply(reinterpret_cast<D3DXMATRIX*>(&animation->transform_matrix),
+                reinterpret_cast<const D3DXMATRIX*>(&animation->transform_matrix),reinterpret_cast<D3DXMATRIX*>(&rotation));
         }
-        animation->base.flags.word_04 &= ~2u;
+        animation->base.flags.state_flags &= ~2u;
     }
-    transformed = *reinterpret_cast<TransformMatrix*>(&animation->matrix_57c);
-    transformed.elements[3][0] += animation->vector_5bc.x + animation->base.vector_2c.x + animation->base.vector_484.x;
-    if (animation->base.flags.bits_0b.viewport_placement_mode && !animation->parent_55c) {
+    transformed = *reinterpret_cast<TransformMatrix*>(&animation->transform_matrix);
+    transformed.elements[3][0] += animation->entity_position.x + animation->base.position.x + animation->base.position_offset.x;
+    if (animation->base.flags.placement_bits.viewport_placement_mode && !animation->parent) {
         transformed.elements[3][0] += static_cast<float>(window_state.scaled_width)/2.0f;
-        transformed.elements[3][1] += (static_cast<float>(window_state.scaled_height)-native_screen_height_448_56d7c0)/2.0f;
+        transformed.elements[3][1] += (static_cast<float>(window_state.scaled_height)-constants::four_hundred_forty_eight)/2.0f;
     }
-    transformed.elements[3][1] += animation->vector_5bc.y + animation->base.vector_2c.y + animation->base.vector_484.y;
-    transformed.elements[3][2] = animation->base.vector_2c.z + animation->vector_5bc.z + animation->base.vector_484.z;
-    if (animation->parent_55c && !((animation->base.flags.word_04 >> 12) & 1u)) {
-        transformed.elements[3][0] += animation->parent_55c->vector_5bc.x + animation->parent_55c->base.vector_2c.x + animation->parent_55c->base.vector_484.x;
-        transformed.elements[3][1] += animation->parent_55c->vector_5bc.y + animation->parent_55c->base.vector_2c.y + animation->parent_55c->base.vector_484.y;
-        transformed.elements[3][2] += animation->parent_55c->vector_5bc.z + animation->parent_55c->base.vector_2c.z + animation->parent_55c->base.vector_484.z;
+    transformed.elements[3][1] += animation->entity_position.y + animation->base.position.y + animation->base.position_offset.y;
+    transformed.elements[3][2] = animation->base.position.z + animation->entity_position.z + animation->base.position_offset.z;
+    if (animation->parent && !((animation->base.flags.state_flags >> 12) & 1u)) {
+        transformed.elements[3][0] += animation->parent->entity_position.x + animation->parent->base.position.x + animation->parent->base.position_offset.x;
+        transformed.elements[3][1] += animation->parent->entity_position.y + animation->parent->base.position.y + animation->parent->base.position_offset.y;
+        transformed.elements[3][2] += animation->parent->entity_position.z + animation->parent->base.position.z + animation->parent->base.position_offset.z;
     }
     // Original code really constructs all four 12B local corner vectors,
     // assigns fixed anchor coordinates for each state and clears all Z
@@ -90,7 +90,7 @@ std::int32_t SprtCtrlInf::prepare_simple_mode7(SprtInf* animation) {
         break;
     }
     corners[3].z=0.0f; corners[2].z=0.0f; corners[1].z=0.0f; corners[0].z=0.0f;
-    *reinterpret_cast<TransformMatrix*>(reinterpret_cast<std::uint8_t*>(this)+0x60007d8)=transformed;
+    reinterpret_cast<TransformMatrix&>(matrix)=transformed;
     return 0;
 }
 }

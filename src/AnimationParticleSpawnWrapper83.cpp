@@ -5,7 +5,7 @@
 #include "NativeAnimationFileLoadView.hpp"
 #include <cstdint>
 namespace th20 {
-SprtID SprtGroupInf::spawn_45d210(
+SprtID SprtGroupInf::spawn_with_renderer_choice(
     const char* expected_stem,std::int32_t script,const FVector* position,
     float rotation,std::int32_t special) {
     std::int32_t flag;

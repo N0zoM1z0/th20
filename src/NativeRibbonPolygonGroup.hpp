@@ -17,45 +17,45 @@ struct NativeRibbonGroupOptions;
 // Native element boundaries independently confirm 60 two-float positions,
 // 60 four-byte color cells, and 60 float radii: 0x1E0+0xF0+0xF0=0x3C0.
 struct NativeRibbonSegment {
-    std::array<Vector2,60> perimeter_00;
-    std::array<PackedColor, 60> color_cells_1e0;
-    std::array<float,60> radius_2d0;
+    std::array<Vector2,60> perimeter;
+    std::array<PackedColor, 60> vertex_colors;
+    std::array<float,60> radii;
     NativeRibbonSegment() noexcept;
     void update_ribbon(float scale);
-    void update_45d780(float limit);
+    void update_fan(float limit);
     void draw_ribbon(const FVector* position);
-    void draw_45dae0(const FVector* position);
-    void initialize_palette_45dbf0(std::uint32_t color);
-    void initialize_palette_45ec10(std::uint32_t color);
+    void draw_fan(const FVector* position);
+    void initialize_fan_palette(std::uint32_t color);
+    void initialize_ribbon_palette(std::uint32_t color);
 };
-static_assert(offsetof(NativeRibbonSegment, color_cells_1e0) == 0x1E0);
-static_assert(offsetof(NativeRibbonSegment, radius_2d0) == 0x2D0);
+static_assert(offsetof(NativeRibbonSegment, vertex_colors) == 0x1E0);
+static_assert(offsetof(NativeRibbonSegment, radii) == 0x2D0);
 struct NativeRibbonGroupOptions {
     FVector position;
-    std::uint8_t unresolved_0c_to_24[0x18];
-    std::uint32_t control_24;
+    std::uint8_t unused_parameter_lanes[0x18];
+    std::uint32_t length_bits;
 };
-static_assert(offsetof(NativeRibbonGroupOptions, control_24) == 0x24);
+static_assert(offsetof(NativeRibbonGroupOptions, length_bits) == 0x24);
 class EffectLineSparkInf : public SprtFuncBaseInf {
 public:
     // Native group constructor invokes the actual std::array constructor
     // directly at +8, not a competing wrapper object constructor.
-    std::array<NativeRibbonSegment, 3> segments_08;
-    union { std::uint32_t control_b48; float control_b48_float; };
-    Timer timer_b4c;
+    std::array<NativeRibbonSegment, 3> segments;
+    union { std::uint32_t unread_length_bits; float control_b48_float; };
+    Timer age;
     // Original +0xB5C 4-byte zero-initialized storage is independently
     // attested by group ctor and original 0xB60 deleting-wrapper extent.
     void* resource_token_b5c;
     explicit EffectLineSparkInf(SprtInf* owner);
-    std::int32_t configure_group_45eb10(const NativeRibbonGroupOptions& options,
+    std::int32_t configure(const NativeRibbonGroupOptions& options,
                                           std::int32_t token);
     std::int32_t update() override;
     std::int32_t draw() override;
 };
 static_assert(sizeof(NativeRibbonSegment) == 0x3C0);
 static_assert(sizeof(std::array<NativeRibbonSegment,3>) == 0xB40);
-static_assert(offsetof(EffectLineSparkInf, segments_08) == 8);
-static_assert(offsetof(EffectLineSparkInf, timer_b4c) == 0xB4C);
+static_assert(offsetof(EffectLineSparkInf, segments) == 8);
+static_assert(offsetof(EffectLineSparkInf, age) == 0xB4C);
 static_assert(offsetof(EffectLineSparkInf, resource_token_b5c) == 0xB5C);
 static_assert(sizeof(EffectLineSparkInf) == 0xB60);
 } // namespace th20

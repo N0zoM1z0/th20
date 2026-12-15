@@ -19,11 +19,11 @@ void SprtCtrlInf::detach_file(SprtGroupInf* file,char flag) {
                 IntrusiveIterator<SprtInf>* end=renderer->main.end();
                 for(;iterator.differs(end);iterator.advance()) {
                     IntrusiveLink<SprtInf>* link=iterator.get();
-                    if (link->node_access()->base.field_18==file->id &&
-                        (static_cast<std::uint8_t>(flag)==0 || reinterpret_cast<NativeAnimationFlagByte4b0&>(link->node_access()->base.flags.word_18).bit1 == 0)) {
+                    if (link->node_access()->base.script_file_id==file->id &&
+                        (static_cast<std::uint8_t>(flag)==0 || reinterpret_cast<NativeAnimationFlagByte4b0&>(link->node_access()->base.flags.lifetime_flags).bit1 == 0)) {
                         link->node_access()->retirement_state=1;
-                    } else if(link->node_access()->base.field_1c==file->id &&
-                        (static_cast<std::uint8_t>(flag)==0 || reinterpret_cast<NativeAnimationFlagByte4b0&>(link->node_access()->base.flags.word_18).bit1 == 0)) {
+                    } else if(link->node_access()->base.sprite_file_id==file->id &&
+                        (static_cast<std::uint8_t>(flag)==0 || reinterpret_cast<NativeAnimationFlagByte4b0&>(link->node_access()->base.flags.lifetime_flags).bit1 == 0)) {
                         link->node_access()->retirement_state=1;
                     }
                 }
@@ -34,11 +34,11 @@ void SprtCtrlInf::detach_file(SprtGroupInf* file,char flag) {
                 IntrusiveIterator<SprtInf>* end=secondary->end();
                 for(;iterator.differs(end);iterator.advance()) {
                     IntrusiveLink<SprtInf>* link=iterator.get();
-                    if (link->node_access()->base.field_18==file->id &&
-                        (static_cast<std::uint8_t>(flag)==0 || reinterpret_cast<NativeAnimationFlagByte4b0&>(link->node_access()->base.flags.word_18).bit1 == 0)) {
+                    if (link->node_access()->base.script_file_id==file->id &&
+                        (static_cast<std::uint8_t>(flag)==0 || reinterpret_cast<NativeAnimationFlagByte4b0&>(link->node_access()->base.flags.lifetime_flags).bit1 == 0)) {
                         link->node_access()->retirement_state=1;
-                    } else if(link->node_access()->base.field_1c==file->id &&
-                        (static_cast<std::uint8_t>(flag)==0 || reinterpret_cast<NativeAnimationFlagByte4b0&>(link->node_access()->base.flags.word_18).bit1 == 0)) {
+                    } else if(link->node_access()->base.sprite_file_id==file->id &&
+                        (static_cast<std::uint8_t>(flag)==0 || reinterpret_cast<NativeAnimationFlagByte4b0&>(link->node_access()->base.flags.lifetime_flags).bit1 == 0)) {
                         link->node_access()->retirement_state=1;
                     }
                 }

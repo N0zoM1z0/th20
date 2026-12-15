@@ -5,8 +5,8 @@
 #include "Animation.hpp"
 namespace th20 {
 std::int32_t EffectLineSparkInf::update() {
-    if (timer_b4c.changed()) {
-        auto* const segment_array = &segments_08;
+    if (age.changed()) {
+        auto* const segment_array = &segments;
         auto* current = segment_array->_Unchecked_begin();
         auto* finish = segment_array->_Unchecked_end();
         for (; current != finish; ++current) {
@@ -14,7 +14,7 @@ std::int32_t EffectLineSparkInf::update() {
             active->update_ribbon(animation->scale_x_value());
         }
     }
-    timer_b4c++;
+    age++;
     return 0;
 }
 } // namespace th20

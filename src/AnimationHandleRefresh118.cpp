@@ -9,7 +9,7 @@
 #include <cstdint>
 namespace th20 {
 SprtGroupInf* SprtInf::previous_file() {
-    return current_animation_pool->file_by_index(base.field_18);
+    return current_animation_pool->file_by_index(base.script_file_id);
 }
 void SprtID::rebind_animation(std::int32_t script) {
     SprtInf* previous=current_animation_pool->getSprt(value);
@@ -17,8 +17,8 @@ void SprtID::rebind_animation(std::int32_t script) {
         SprtGroupInf* file=previous->previous_file();
         previous->stop();
         *this=file->spawn(nullptr,script,-1,nullptr);
-        previous->base.field_18=file->file_index();
-        previous->base.field_1c=file->file_index();
+        previous->base.script_file_id=file->file_index();
+        previous->base.sprite_file_id=file->file_index();
     }
 }
 void SprtID::apply_previous_file_sprite(std::int32_t script) {

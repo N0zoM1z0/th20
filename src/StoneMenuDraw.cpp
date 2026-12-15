@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "ItemResourceOwners.hpp"
 
 #include "PlayerRecord.hpp"
@@ -8,7 +9,6 @@
 
 namespace th20 {
 
-extern const float native_two;
 extern const float popup_half_width;
 
 namespace {
@@ -37,16 +37,16 @@ std::int32_t StoneMenuInf::draw() {
     case 3:
         if (category.current_value() == 0) {
             current_ascii->set_alignment(2, 1);
-            current_ascii->set_field_1a1e4(12);
+            current_ascii->set_japanese_font(12);
             const FVector positions[4] = {{420.0f, 100.0f}, {320.0f, 270.0f},
                                           {620.0f, 270.0f}, {470.0f, 400.0f}};
             for (int component = 0; component < 4; ++component) {
-                current_ascii->set_field_1a1c8(draw_style.gauge_colors[
-                    progress_save_manager->configuration_choice_forward(component, player_record(0)->field_08_value())]);
+                current_ascii->set_text_color(draw_style.gauge_colors[
+                    progress_save_manager->configuration_choice_forward(component, player_record(0)->character_value())]);
                 current_ascii->set_shadow_color(0xff000000u);
                 current_ascii->set_color(0xffffffffu);
-                const int row = progress_save_manager->configuration_choice_forward(component, player_record(0)->field_08_value()) * 4
-                    + (player_record(0)->field_08_value() * 9 * 4 + component);
+                const int row = progress_save_manager->configuration_choice_forward(component, player_record(0)->character_value()) * 4
+                    + (player_record(0)->character_value() * 9 * 4 + component);
                 if (component == 3) {
                     current_ascii->set_alignment(1, 1);
                 }
@@ -55,21 +55,21 @@ std::int32_t StoneMenuInf::draw() {
             current_ascii->clear_text_queue();
         } else {
             current_ascii->set_alignment(0, 1);
-            int row = (player_record(0)->field_08_value() * 9 * 4 + category.current_value())
-                + progress_save_manager->configuration_choice_forward(category.current_value() - 1, player_record(0)->field_08_value()) * 4 - 1;
+            int row = (player_record(0)->character_value() * 9 * 4 + category.current_value())
+                + progress_save_manager->configuration_choice_forward(category.current_value() - 1, player_record(0)->character_value()) * 4 - 1;
             if (session.mode() == 4 && category.current_value() == 1) {
-                row = player_record(0)->field_08_value() * 8
-                    + progress_save_manager->configuration_choice_forward(category.current_value() - 1, player_record(0)->field_08_value()) + 72;
+                row = player_record(0)->character_value() * 8
+                    + progress_save_manager->configuration_choice_forward(category.current_value() - 1, player_record(0)->character_value()) + 72;
             }
-            current_ascii->set_field_1a1e4(16);
+            current_ascii->set_japanese_font(16);
             current_ascii->set_color(0xffffffffu);
-            current_ascii->set_field_1a1c8(0xff000000u);
+            current_ascii->set_text_color(0xff000000u);
             current_ascii->set_shadow_color(draw_style.gauge_colors[
-                progress_save_manager->configuration_choice_forward(category.current_value() - 1, player_record(0)->field_08_value())]);
+                progress_save_manager->configuration_choice_forward(category.current_value() - 1, player_record(0)->character_value())]);
             FVector position;
-            handle_d0.world_position(position);
+            description_anchor.world_position(position);
             position /= window_state.scale_value() * 0.5f;
-            handle_d4.set_position_forward(position);
+            description_panel.set_position_forward(position);
             position /= 2.0f;
             int description_length = 0;
             if (category.selected(1)) {
@@ -82,11 +82,11 @@ std::int32_t StoneMenuInf::draw() {
                 position.y += static_cast<float>((5 - nonempty) * 20);
             }
             current_ascii->JPrintf(position, names[row]);
-            current_ascii->set_field_1a1e4(3);
-            current_ascii->set_field_1a1c8(0xffffffffu);
+            current_ascii->set_japanese_font(3);
+            current_ascii->set_text_color(0xffffffffu);
             current_ascii->set_shadow_color(0xff000000u);
             position.y += 40.0f;
-            if (progress_save_manager->configuration_choice(category.current_value() - 1, player_record(0)->field_08_value()) != 8) {
+            if (progress_save_manager->configuration_choice(category.current_value() - 1, player_record(0)->character_value()) != 8) {
                 for (int line = 0; line < 5; ++line) {
                     if (age.greater_than(line)) {
                         if (descriptions[row][line][0]) {
@@ -97,8 +97,8 @@ std::int32_t StoneMenuInf::draw() {
                     }
                 }
             } else {
-                const int primary_row = (player_record(0)->field_08_value() * 9 * 4 + category.current_value())
-                    + progress_save_manager->configuration_choice_forward(0, player_record(0)->field_08_value()) * 4 - 1;
+                const int primary_row = (player_record(0)->character_value() * 9 * 4 + category.current_value())
+                    + progress_save_manager->configuration_choice_forward(0, player_record(0)->character_value()) * 4 - 1;
                 if (descriptions[primary_row][0][0]) {
                     current_ascii->JPrintf(position, descriptions[primary_row][0]);
                 }
@@ -107,7 +107,7 @@ std::int32_t StoneMenuInf::draw() {
                     current_ascii->JPrintf(position, descriptions[primary_row][2]);
                 }
                 position.y += 40.0f;
-                { current_ascii->set_field_1a1c8(0xffc0c0c0u); }
+                { current_ascii->set_text_color(0xffc0c0c0u); }
                 if (category.current_value() != 4) {
                     for (int line = 0; line < 1; ++line) {
                         if (age.greater_than(line)) {
@@ -131,11 +131,11 @@ std::int32_t StoneMenuInf::draw() {
                 }
             }
             {
-                current_ascii->set_field_1a1e4(2);
+                current_ascii->set_japanese_font(2);
                 current_ascii->set_alignment(1, 1);
                 current_ascii->set_color(0xffffffffu);
                 current_ascii->set_shadow_color(0xff000000u);
-                handle_d4.set_scale(popup_half_width / native_two, (description_length * 40.0f + 80.0f) / 2.0f);
+                description_panel.set_scale(popup_half_width / constants::two, (description_length * 40.0f + 80.0f) / 2.0f);
             }
         }
         break;
@@ -145,9 +145,9 @@ std::int32_t StoneMenuInf::draw() {
             if (category != 1) {
                 {
                     current_ascii->set_alignment(2, 1);
-                    current_ascii->set_field_1a1e4(0);
+                    current_ascii->set_japanese_font(0);
                     current_ascii->set_color(0xffa0a0a0u);
-                    current_ascii->set_field_1a1c8(0xffffffffu);
+                    current_ascii->set_text_color(0xffffffffu);
                     position.x += 240.0f;
                     position.y -= 226.0f;
                     position /= 2.0f;
@@ -159,13 +159,13 @@ std::int32_t StoneMenuInf::draw() {
             position.x -= 240.0f;
             position.y -= static_cast<float>(210 - (category.selected(1) ? 20 : 0));
             position /= 2.0f;
-            int row = player_record(0)->field_08_value() * 9 * 4;
+            int row = player_record(0)->character_value() * 9 * 4;
             for (int choice = 0; choice < (category.selected(1) ? 8 : 9); ++choice) {
                 int available = progress_save_manager->continue_statistic(choice)
                     - progress_save_manager->used_stone_count(choice);
                 {
                     current_ascii->set_alignment(1, 1);
-                    current_ascii->set_field_1a1e4(5);
+                    current_ascii->set_japanese_font(5);
                 }
                 if (available > 9) {
                     available = 9;
@@ -178,11 +178,11 @@ std::int32_t StoneMenuInf::draw() {
                     current_ascii->set_color(0xff606060u);
                 }
                 if (session.mode() == 4 && category.selected(1) &&
-                    !progress_save_manager->configuration_available(player_record(0)->field_08_value(), choice)) {
+                    !progress_save_manager->configuration_available(player_record(0)->character_value(), choice)) {
                     current_ascii->set_color(0xff606060u);
                 }
                 {
-                    current_ascii->set_field_1a1c8(0xffffffffu);
+                    current_ascii->set_text_color(0xffffffffu);
                     current_ascii->set_shadow_color(0xc0000000u);
                 }
                 current_ascii->JPrintf(position, names[row]);
@@ -199,7 +199,7 @@ std::int32_t StoneMenuInf::draw() {
                 row += 4;
             }
             {
-                current_ascii->set_field_1a1e4(2);
+                current_ascii->set_japanese_font(2);
                 current_ascii->set_alignment(1, 1);
                 current_ascii->set_color(0xffffffffu);
                 current_ascii->set_shadow_color(0xff000000u);

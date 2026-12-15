@@ -10,8 +10,8 @@ std::int32_t SoundInf::update_levels() {
         return -1;
     if (!direct_sound)
         return 0;
-    music_level = static_cast<std::int8_t>(process_graphics.configuration.value_7e);
-    effect_level = static_cast<std::int8_t>(process_graphics.configuration.value_7f);
+    music_level = static_cast<std::int8_t>(process_graphics.configuration.music_volume);
+    effect_level = static_cast<std::int8_t>(process_graphics.configuration.effect_volume);
     float scale = static_cast<float>(music_level) / 100.0f;
     if (effect_level) {
         scale = 1.0f - scale;

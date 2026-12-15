@@ -6,7 +6,7 @@ namespace th20 {
 // Original SprtInf+0x1C file identity goes through the real Renderer
 // manager interface. The owner layout remains unknown: use its true ABI.
 SprtGroupInf* SprtInf::animation_file() {
-    return current_animation_pool->file_by_index(base.field_1c);
+    return current_animation_pool->file_by_index(base.sprite_file_id);
 }
 
 // Native SprtDataInf storage belongs to the existing 0x70-byte SprtGroupInf;
@@ -19,7 +19,7 @@ SprtDataInf* SprtGroupInf::sprite(std::int32_t index) {
 // selector lives in AnimationBase+0x20 and uses the real file lookup above.
 SprtDataInf* SprtInf::sprite_data() {
     SprtGroupInf* file = animation_file();
-    const std::int32_t index = base.field_20;
+    const std::int32_t index = base.sprite_index;
     return file->sprite(index);
 }
 

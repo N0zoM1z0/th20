@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "NativeBombPulseViews.hpp"
 #include "Animation.hpp"
 #include "Player.hpp"
@@ -8,32 +9,30 @@
 #include "NativeCardFinishViews.hpp"
 
 namespace th20 {
-extern const float native_one, native_half, native_pi, native_zero_56e0e8;
-extern const float native_stage_offset_1200;
 
 std::int32_t BombMarisaAInf::update() {
     SprtInf* animation = pulse_handle.resolve();
     auto* owner = player(0);
-    owner->set_invulnerability_479060(40);
+    owner->set_bomb_invulnerability(40);
     std::int32_t duration = 300;
     if (!animation) {
-        cancel_animation_handle(handle_74);
+        cancel_animation_handle(bomb_animation);
         return -1;
     } else if (age.at_most(duration)) {
         if (age.equals(duration)) {
             cancel_animation_handle(pulse_handle);
-            cancel_animation_handle(handle_74);
+            cancel_animation_handle(bomb_animation);
             Player* target = player(0);
-            target->set_field_20ec(native_one);
+            target->set_movement_scale(constants::one);
             player(0)->clear_entity_flag2();
         }
         animation->set_rotation(static_cast<float>(spawn_heading));
-        if (0.0f > player(0)->vector_20c4_ref().x)
-            spawn_heading -= native_pi / native_stage_offset_1200;
-        else if (player(0)->vector_20c4_ref().x > native_zero_56e0e8)
-            spawn_heading += native_pi / native_stage_offset_1200;
+        if (0.0f > player(0)->frame_velocity_ref().x)
+            spawn_heading -= constants::pi / constants::one_thousand_two_hundred;
+        else if (player(0)->frame_velocity_ref().x > constants::zero)
+            spawn_heading += constants::pi / constants::one_thousand_two_hundred;
         Player* target = player(0);
-        target->set_field_20ec(native_half);
+        target->set_movement_scale(constants::half);
         spawn_position = player(0)->position_ref();
         if (age.every(3)) {
             FVector center;

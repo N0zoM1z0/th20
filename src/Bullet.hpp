@@ -33,9 +33,9 @@ struct BulletFlags {
     union {
         std::uint32_t bits;
         struct {
-            std::uint32_t lower_11 : 11;
+            std::uint32_t bits_below_effect_mode : 11;
             std::uint32_t effect_mode : 2;
-            std::uint32_t upper_19 : 19;
+            std::uint32_t bits_above_effect_mode : 19;
         } fields;
     };
 };
@@ -58,7 +58,7 @@ struct Bullet {
     BulletFlags flags;
     std::int32_t collision_cooldown;
     SprtInf* animation;
-    float speed,field_24;
+    float speed,initial_speed;
     std::uint32_t index;
     // Raw 32-bit value copied by ECL extended-command opcode 15. Its native
     // writer and Bullet lifetime resets are known; no gameplay reader has
@@ -72,7 +72,7 @@ struct Bullet {
     float scale;
     std::int16_t bullet_type,bullet_color_index;
     std::int32_t state;
-    std::uint32_t field_54;
+    std::uint32_t unread_word_after_state;
     BulletStyle* style;
     SprtID animation_handle;
     Bullet* draw_next;
@@ -83,19 +83,19 @@ struct Bullet {
     BulletCommandFlags command_flags;
     std::shared_ptr<ShotMetadata> metadata;
     BulletExtendedCommands commands;
-    VectorInterpolation interpolation_420;
-    FloatInterpolation interpolation_474;
-    Timer timer_4a0,timer_4b0,timer_4c0;
-    std::uint32_t field_4d0,field_4d4;
-    Timer timer_4d8,timer_4e8,timer_4f8,timer_508;
-    std::uint32_t field_518;
+    VectorInterpolation position_interpolation;
+    FloatInterpolation scale_interpolation;
+    Timer graze_timer,graze_contact_timer,graze_absence_timer;
+    std::uint32_t graze_interval,graze_charges;
+    Timer time_scale,secondary_time_scale,state_timer,lifetime_timer;
+    std::uint32_t unread_word_after_timers;
     std::int32_t view_index;
     Context* context;
     std::int32_t type() const;
     std::int32_t color_index() const;
     FVector& position_ref();
     SprtInf* animation_ref();
-    void set_timer_4d8(float value);
+    void set_time_scale(float value);
     // Native callback leaves at 0x0049C760 and 0x0049C260.
     void set_collision_cooldown_to_ten();
     void clear_collision_cooldown();
@@ -133,14 +133,14 @@ public:
     Bullet* draw_heads[6];
     Bullet* draw_tails[6];
     std::int32_t bullet_count;
-    float field_48;
-    Vector2 vector_4c,vector_54;
+    float safe_distance_squared;
+    Vector2 reflection_bounds,unread_bounds_after_reflection;
     BulletPool pool;
     BulletHandles handles;
     IntrusiveList<Bullet> free,active;
-    std::uint32_t age,item_counter,field_286d84,cancel_counter;
+    std::uint32_t age,item_counter,unread_counter_after_items,cancel_counter;
     SprtGroupInf* file;
-    std::uint32_t field_286d90,field_286d94,field_286d98;
+    std::uint32_t unread_stage_word_first,unread_stage_word_second,unread_stage_word_third;
     std::int32_t view_index;
     Context* context;
     BulletInf() noexcept;
@@ -152,8 +152,8 @@ public:
     void reset_for_stage();
     void select_context(std::int32_t index);
     SprtGroupInf* animation_file() const;
-    void set_vector_4c(float x, float y);
-    void set_scalar_48(float value);
+    void set_reflection_bounds(float x, float y);
+    void set_safe_distance_squared(float value);
     std::int32_t count();
     std::int32_t draw_group(std::int32_t group);
     std::int32_t draw_groups();
@@ -162,7 +162,7 @@ public:
     IntrusiveList<Bullet>& active_list();
     void store_cancel_handle(std::int32_t index, std::uint32_t value);
     SprtID get_cancel_handle(std::int32_t index);
-    Vector2& vector_4c_ref();
+    Vector2& reflection_bounds_ref();
     std::int32_t fire(const ShotParameters& parameters, std::shared_ptr<ShotMetadata> metadata);
     std::int32_t emit(const ShotParameters& parameters, std::shared_ptr<ShotMetadata> metadata,
                       int column, int row, float direction);
@@ -208,13 +208,13 @@ static_assert(offsetof(Bullet,velocity)==0x70);
 static_assert(offsetof(Bullet,size)==0x7c);
 static_assert(offsetof(Bullet,angle)==0x84);
 static_assert(offsetof(Bullet,commands)==0xa0);
-static_assert(offsetof(Bullet,interpolation_420)==0x420);
-static_assert(offsetof(Bullet,interpolation_474)==0x474);
-static_assert(offsetof(Bullet,timer_4a0)==0x4a0);
+static_assert(offsetof(Bullet,position_interpolation)==0x420);
+static_assert(offsetof(Bullet,scale_interpolation)==0x474);
+static_assert(offsetof(Bullet,graze_timer)==0x4a0);
 static_assert(offsetof(Bullet,view_index)==0x51c);
 static_assert(offsetof(Bullet,context)==0x520);
 static_assert(sizeof(BulletInf)==0x286da8);
-static_assert(offsetof(BulletInf,vector_4c)==0x4c);
+static_assert(offsetof(BulletInf,reflection_bounds)==0x4c);
 static_assert(offsetof(BulletInf,pool)==0x60);
 static_assert(offsetof(BulletInf,handles)==0x284e08);
 static_assert(offsetof(BulletInf,free)==0x286d4c);

@@ -9,10 +9,10 @@ namespace th20 {
 // spellings remain inferred; names use the C heap. A cursor word advance reads
 // its new position even when the caller discards the result: guard is required.
 struct ArchiveEntry {
-    ArchiveEntry() noexcept:name(nullptr),offset(0),decoded_size(0),field_0c(0) {}
+    ArchiveEntry() noexcept:name(nullptr),offset(0),decoded_size(0),reserved_catalog_word(0) {}
     ~ArchiveEntry() { if (name) TH20_RELEASE_BYTES_AND_RESET(name); }
     char* name;
-    std::int32_t offset,decoded_size,field_0c;
+    std::int32_t offset,decoded_size,reserved_catalog_word;
 };
 struct ArchiveCatalogCursor {
     char* pointer;
@@ -24,9 +24,9 @@ struct ArchiveCatalogCursor {
     }
 };
 struct ArchiveHeader { std::uint32_t magic; std::int32_t decoded_size,stored_size,count; };
-// field_02 holds a distinct byte in each of the eight original entries; no
+// unread_tag holds a distinct byte in each of the eight original entries; no
 // reader of it is known in this build.
-struct ArchiveCipherParameters { std::uint8_t key,step,field_02;std::int32_t block,limit; };
+struct ArchiveCipherParameters { std::uint8_t key,step,unread_tag;std::int32_t block,limit; };
 extern ArchiveCipherParameters archive_member_parameters[8];
 extern const char* archive_read_mode;
 extern std::uint32_t archive_seek_start;

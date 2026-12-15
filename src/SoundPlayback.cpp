@@ -156,9 +156,9 @@ HRESULT CSound::play(DWORD new_priority, DWORD flags, DWORD offset) {
     playing = TRUE;
     priority = new_priority;
     play_flags = flags;
-    field_30 = 0;
+    unread_play_word = 0;
     start_time = window_state.current_seconds();
-    field_50 = 0;
+    unread_play_time = 0;
     accumulated_pause = 0;
     pause_time = 0;
     return buffer->Play(0, new_priority, flags);

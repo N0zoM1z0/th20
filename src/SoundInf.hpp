@@ -32,7 +32,7 @@ struct SoundInf {
     CSoundManager* device_owner = nullptr;
     DWORD notify_thread_id = 0;
     HANDLE notify_thread = nullptr;
-    std::uint32_t field_18 = 0;
+    std::uint32_t unread_word = 0;
     std::array<SoundEffectRequest, 12> requests;
     std::pmr::vector<PreloadedTrack> preloaded;
     std::int32_t preloaded_index = 0;
@@ -46,13 +46,13 @@ struct SoundInf {
     char track_names[16][256]{{}};
     char music_file[256]{};
     CStreamingSound* stream = nullptr;
-    std::uint32_t field_57c8 = 0;
+    std::uint32_t unread_stream_word = 0;
     HANDLE notification = nullptr;
-    std::uint32_t field_57d0 = 0;
+    std::uint32_t unread_notification_word = 0;
     // Base added to every streamed wave file position; cleared at construction
     // and not otherwise written in this build.
     std::uint32_t wave_file_base_offset = 0;
-    std::uint32_t field_57d8 = 0;
+    std::uint32_t trailing_unread_word = 0;
     // Configured music and effect levels (0-100), from Configuration
     // value_7e and value_7f; CSound applies them to music and effect buffers.
     std::int32_t music_level = 0, effect_level = 0;

@@ -8,7 +8,7 @@
 namespace th20 {
 extern InputButtonState process_button_states[4];
 extern InputButtonState* process_input_views[4];
-// The device-clock getter folds with Motion::vector_38_x in the target.
+// The device-clock getter folds with Motion::motion_x in the target.
 } // namespace th20
 
 using namespace th20;
@@ -36,7 +36,7 @@ std::int32_t ReplayInf::play_frame() {
     if (!current_game_controller) return 1;
     if (playback_stopped()) return 1;
     // Native playback checks the slot frame counter before its index guard.
-    if (stages[recording_index].field_14 < 0) {
+    if (stages[recording_index].frame_index < 0) {
         process_button_states[0].replay_current = 0;
         process_button_states[0].replay_pressed = 0;
         process_button_states[0].replay_released = 0;
@@ -44,7 +44,7 @@ std::int32_t ReplayInf::play_frame() {
     }
     if (recording_index >= 0) {
         process_button_states[0].replay_previous = process_button_states[0].replay_current;
-        if (stages[recording_index].field_14 < stages[recording_index].state->button_count) {
+        if (stages[recording_index].frame_index < stages[recording_index].state->button_count) {
             if (stages[recording_index].button_cursor->first == 0xffff &&
                 stages[recording_index].button_cursor->second == 0xffff &&
                 stages[recording_index].button_cursor->third == 0xffff) {
@@ -59,21 +59,21 @@ std::int32_t ReplayInf::play_frame() {
             process_button_states[0].replay_pressed = stages[recording_index].button_cursor->second;
             process_button_states[0].replay_released = stages[recording_index].button_cursor->third;
             process_button_states[0].update_replay();
-            field_24c = *stages[recording_index].auxiliary_cursor;
+            recorded_fps = *stages[recording_index].auxiliary_cursor;
             ++stages[recording_index].button_cursor;
-            if (field_250 % 30 == 0) ++stages[recording_index].auxiliary_cursor;
+            if (frame_count % 30 == 0) ++stages[recording_index].auxiliary_cursor;
         } else {
             process_button_states[0].replay_current = 0;
             process_button_states[0].replay_pressed = 0;
             process_button_states[0].replay_released = 0;
         }
-        ++stages[recording_index].field_14;
+        ++stages[recording_index].frame_index;
     } else {
         process_button_states[0].replay_current = 0;
         process_button_states[0].replay_pressed = 0;
         process_button_states[0].replay_released = 0;
     }
-    ++field_250;
+    ++frame_count;
     return 1;
 }
 
@@ -82,7 +82,7 @@ std::int32_t ReplayInf::record_frame() {
     process_button_states[0].replay_previous = process_button_states[0].replay_current;
     process_button_states[0].replay_current = process_button_states[0].current & 0xffffu;
     process_button_states[0].update_replay();
-    if (process_graphics.configuration.flags.bit8) {
+    if (process_graphics.configuration.flags.hold_shot_to_focus) {
         if ((!(((0 & 1) == 1) || !process_input_views[0]) ?
                 process_input_views[0]->replay_current_bits(1) : 0) &&
             (!(((0 & 1) == 1) || !process_input_views[0]) ?
@@ -90,15 +90,15 @@ std::int32_t ReplayInf::record_frame() {
             process_button_states[0].replay_current |= 8;
         }
     }
-    if (field_250 < 0) return 1;
-    if (field_250 % 30 == 0) {
-        active_input->node_value()->append_auxiliary(native_frame_device_5c4a00->estimated_fps() + 0.5f >= 256.0f
-            ? 0xff : static_cast<std::uint8_t>(static_cast<std::int32_t>(native_frame_device_5c4a00->estimated_fps() + 0.5f)));
+    if (frame_count < 0) return 1;
+    if (frame_count % 30 == 0) {
+        active_input->node_value()->append_auxiliary(current_fps->estimated_fps() + 0.5f >= 256.0f
+            ? 0xff : static_cast<std::uint8_t>(static_cast<std::int32_t>(current_fps->estimated_fps() + 0.5f)));
     }
     if (active_input->node_value()->append_buttons(process_button_states[0].replay_current,
             process_button_states[0].replay_pressed, process_button_states[0].replay_released)) {
-        active_input = append_chunk(session.clamped_field_1f4());
+        active_input = append_chunk(session.clamped_stage());
     }
-    ++field_250;
+    ++frame_count;
     return 1;
 }

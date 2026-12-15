@@ -102,7 +102,7 @@ std::int32_t loading_thread(LoadingInf* loading) {
         Sleep(1);
     ecl_diagnostic_hint("loading finish\n");
     loading->update_node->enable();
-    native_frame_device_5c4a00->sample_time_slot(0);
+    current_fps->sample_time_slot(0);
     return 0;
 failed:
     process_graphics.set_next_scene(3);

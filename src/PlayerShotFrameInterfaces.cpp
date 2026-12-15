@@ -10,9 +10,9 @@ PlayerShotRecord* PlayerInf::shot_record(std::int32_t packed_record) {
 }
 
 namespace th20 {
-Angle& Motion::angle_ref() { return angle_1c; }
-void Motion::advance_angle(float amount) noexcept { angle_1c+=amount; }
-void Motion::accelerate(float amount) { value_18+=amount; }
+Angle& Motion::angle_ref() { return angle; }
+void Motion::advance_angle(float amount) noexcept { angle+=amount; }
+void Motion::accelerate(float amount) { move_speed+=amount; }
 Angle Angle::operator-(float input) const { return Angle(angle_difference(value,input)); }
 void HitInf::set_angle(float value) { angle=value; }
 void HitInf::set_dimensions(const Vector2& value) { dimensions=value; }

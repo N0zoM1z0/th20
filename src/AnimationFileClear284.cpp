@@ -16,9 +16,9 @@ void SprtGroupInf::clear() {
         sprites=nullptr;
         process_allocator->release_array(reinterpret_cast<std::uint8_t*>(scripts));
         scripts=nullptr;
-        if (field_6c!=0) {
-            process_allocator->release_bytes(reinterpret_cast<void*>(field_6c));
-            field_6c=0;
+        if (auxiliary_allocation!=0) {
+            process_allocator->release_bytes(reinterpret_cast<void*>(auxiliary_allocation));
+            auxiliary_allocation=0;
         }
         if (bytes!=nullptr) {
             process_allocator->release_bytes(bytes);

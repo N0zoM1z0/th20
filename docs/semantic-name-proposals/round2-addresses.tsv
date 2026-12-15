@@ -1,0 +1,100 @@
+scope	old	new	rung	evidence
+SprtID	find_child_handle_44c7b0	resolve_child_handle	4	src/AnimationChildHandleLookup108127.cpp:13 resolves the handle, then calls SprtInf::find_child_handle; null handle on failure (PauseInfMenu, TitleInf:2376)
+AsciiInf	enqueue_470180	enqueue_task	4	src/CardAsciiTaskQueue153.cpp:10 pushes a std::function into pending_tasks under lock slot 18; dialogue/ending/card text callers
+NativeGraphicsModeAction	set_mode_44f720	select_screen_viewport	4	src/AnimationGraphicsViewportSwitch280.cpp:12 selects viewports[index], prepare_device + SetViewport(adjusted_viewport), copies offset/points[0] into the pool; second argument is ignored
+NativeGraphicsModeAction	set_mode_44f700	forward_select_screen_viewport	4	src/AnimationGraphicsViewportForward30.cpp:5 separate 30-byte native body that only forwards to set_mode_44f720; called for layers 0x14-0x17 and 0x20/0x21/0x31/0x32 in AnimationRendererClassificationAction806.cpp:46,70
+NativeGraphicsModeAction	select_view_477520	select_camera_viewport	4	src/GraphicsViewportSelect285.cpp:44 selects viewports[index] and calls recompute_view (look-at + perspective transforms) unlike the screen selector; stage background passes index 3
+SprtGroupInf	spawn_45d210	spawn_with_renderer_choice	4	src/AnimationParticleSpawnWrapper83.cpp:8 forwards to spawn with layer -1 and flag 16 when special==1; flag 16 picks choose_renderer(1) at AnimationFileSpawn922.cpp:27
+SprtCtrlInf	register_44c8f0	assign_handle	4	src/AnimationRendererHandleRegister187.cpp:10 bumps the 16-bit generation (skipping slot 0) and stores generation|index into anim->handle
+RendererGroup	spawn_flag2_44b840	spawn_main_front	4	src/AnimationSpawnRendererFourModes.cpp:16 prepends to the main list then assigns a handle; selected by spawn flag 2 (AnimationFileSpawn922.cpp:68); spawn_normal appends to main
+RendererGroup	spawn_flag4_44b8e0	spawn_secondary_back	4	src/AnimationSpawnRendererFourModes.cpp:22 appends to the secondary list then assigns a handle; selected by spawn flag 4 (AnimationFileSpawn922.cpp:65); spawn_flag6 prepends to secondary
+AflDIB	release_surface_416360	release_gdi_surface	4	src/GlyphCanvasRelease182.cpp:9 restores the previous object, DeleteDC/DeleteObject, clears format/size/pixels; returns false when no DC; counterpart of create_gdi_surface
+AflDIB	pixel_format_415640	find_pixel_format	4	src/GlyphCanvasFormatLookup82.cpp:10 linear search of the glyph pixel-format table until code matches or the -1 sentinel
+AflDIB	device_context_415620	canvas_dc	3	src/GlyphCanvasEnsure104.cpp:17 returns the HDC at +0x114; sibling accessors are bitmap_pixels/pixel_stride/canvas_width
+NativeSurfaceFile	texture_4bfb00	loaded_texture	3	src/GraphicsPasses.cpp:354 returns textures[index].texture; Graphics::create_surface_targets takes surface level 0 of textures 0 and 1
+NativeGlyphQueueView	append_4131e0	_Emplace	5	src/NativeGlyphTextQueueView.hpp:17 0x004131E0 is std::pmr::list<std::function<void()>>::_Emplace (config/functions.csv:402, library); submit() inserts before the head node, i.e. emplace_back on glyph_task_queue
+ItemInf	field_49c87c	unread_initial_hundred	1	src/Item.cpp:44 only write is =100 at the end of initialize_pool; no reader in the reconstructed source (offset, not an address)
+ItemInf	field_49c880	unread_initial_zero	1	src/Item.cpp:44 only write is =0 at the end of initialize_pool; no reader in the reconstructed source (offset, not an address)
+NativePolygonSegmentSlot	initialize_palette_45fc90	initialize_palette	4	src/AnimationPolygonPalette120.cpp:9 fills colors with one value, clears colors[0] and sets all radii to 32; only palette initializer of the class
+NativeRibbonSegment	initialize_palette_45ec10	initialize_ribbon_palette	4	src/AnimationRibbonPalette88.cpp:8 uniform color and radius 32 for EffectLineSparkInf (AnimationRibbonGroupConfig252.cpp:18); pairs with update_ribbon/draw_ribbon
+NativeRibbonSegment	initialize_palette_45dbf0	initialize_fan_palette	4	src/AnimationRibbonSoloSegmentPalette123.cpp:8 uniform color with a pale-yellow center cell 0x80FFFF80 for EffectFanSparkInf (AnimationRibbonSoloGroupConfig182.cpp:22)
+NativeRibbonSegment	update_45d780	update_fan	4	src/AnimationRibbonSoloSegmentDynamics697.cpp:15 randomizes red lanes, clamps radii to limit +/- limit/4, center radius 0, 2*pi/58 step; fan counterpart of update_ribbon
+NativeRibbonSegment	draw_45dae0	draw_fan	4	src/AnimationRibbonSoloSegmentFan76.cpp:9 submits 60 vertices through draw_vertex_fan; draw_ribbon uses draw_vertex_line
+NativePolygonSegmentSlot	draw_polygon_outline_45faa0	draw_polygon_outline	4	src/AnimationPolygonMotionCall104.cpp:9 submits perimeter[1..] and colors[1..] through SprtCtrlInf::draw_polygon_outline_43d370 width 16; only outline method of the class
+EffectLineSpark2Inf	configure_group_45fb60	configure	4	src/AnimationPolygonMotionGroup233.cpp:64 stores options, initializes three segment palettes and the owner animation; effect classes already use configure (EffectLineStone.hpp:18)
+EffectLineSparkInf	configure_group_45eb10	configure	4	src/AnimationRibbonGroupConfig252.cpp:11 per-effect configure called by the allocation wrapper AnimationRibbonConfigWrapper47.cpp:19
+EffectFanSparkInf	configure_group_45db30	configure	4	src/AnimationRibbonSoloGroupConfig182.cpp:15 per-effect configure called by AnimationRibbonSoloConfigWrapper47.cpp:15
+EffectChargePointInf	configure_45cfe0	configure	4	src/AnimationParticleGridConfig31.cpp:3 resets emission_timer; called by AnimationParticleGridCreate47.cpp:15
+NativeParticleAnimationAccess	age_45d0a0	age_value	3	src/AnimationParticleAnimationAccess.cpp:3 returns SprtInf::age as int; repository getter style is *_value
+SprtCtrlInf	draw_44b020	draw_right_aligned_text	4	src/AsciiTextRender578.cpp:16 x = sprite width - text width (draw_centered_text uses width/2 - text width/2); card text callback CardTextCallback111.cpp:45
+NativeBombPulseAnimationDelegate	update_478610	follow_spawn_position	4	src/BombPulseAnimationUpdate39.cpp:6 moves the animation to BombMarisaAInf::spawn_position each update and returns 0
+SprtInf	set_position_forward_450320	set_position_through_pool	4	src/BombPulseAnimationPositionRelay33.cpp:6 forwards to SprtCtrlInf::set_animation_position; differs from SprtInf::set_position (ItemLifecycleAccess.cpp:57) which writes directly
+SprtCtrlInf	project_corners_43eb40	project_axis_aligned_corners	4	src/AnimationCornerProjection985.cpp:14 anchor-table corners scaled without rotation; animation modes 0/2/3 (AnimationCornerProjectionDispatch244.cpp:14), mode 1 uses project_rotated_corners
+label:SprtInf::update	LAB_0042b831	fetch_instruction	3	src/AnimationUpdate39470.cpp:88 reloads the instruction at instruction_offset and runs it if due; target of every jump/loop/return opcode
+label:SprtInf::update	LAB_0042de0b	run_interrupt	3	src/AnimationUpdate39470.cpp:784 scans for the label-5 instruction matching pending_interrupt (or the -1 fallback); entered directly when an interrupt is pending
+label:SprtInf::update	LAB_0042df8e	enter_interrupt_label	3	src/AnimationUpdate39470.cpp:816 saves timer/return offset and jumps past the matched label instruction; no goto targets it
+label:SprtInf::update	LAB_00434d6a	take_conditional_jump	3	src/AnimationUpdate39470.cpp:2994 shared by the compare-and-jump opcodes; loads target time and offset from operands 3 and 2
+label:SprtInf::update	LAB_00434dad	advance_instruction	3	src/AnimationUpdate39470.cpp:3000 adds byte_advance to instruction_offset after an ordinary opcode; no goto targets it
+label:SprtInf::update	LAB_00434dce	finish_script_step	3	src/AnimationUpdate39470.cpp:3006 post-script motion, corner UV, interpolation and geometry updates, then script_time++; reached by the wait opcodes
+label:SprtInf::update	LAB_00434fb5	return_alive	3	src/AnimationUpdate39470.cpp:3026 restores default_timer_clock and returns 0
+label:SprtInf::update	LAB_00434fd1	return_finished	3	src/AnimationUpdate39470.cpp:3029 restores default_timer_clock and returns 1 (callbacks requested delete, or opcode -1/1 hid the sprite)
+::	native_animation_opcode_dispatch_435284	anm_opcode_case_index	3	src/AnimationOpcodeDispatchTable.cpp:7 636-byte .rdata map from opcode+1 to switch case for SprtInf::update; only referenced by its size assert
+::	native_animation_zero_tangent	animation_zero_tangent	3	src/NativeGameGlobals.cpp:30 zero FVector for the SprtInf VM tangent resets (AnimationUpdate39470.cpp:899)
+::	native_zero_position	bullet_zero_vector	3	src/NativeGameGlobals.cpp:28 zero FVector for bullet positions and tangents (BulletCollision.cpp:29, BulletRunExtendedCommands.cpp:699)
+::	native_curve_zero_velocity_571068	curve_laser_zero_velocity	3	src/GameDataDefinitions.cpp:114 zero velocity for curve-laser points (LaserCurveInitialize.cpp:94, LaserCurveRebuildSamples.cpp:73)
+::	native_projection_identity	animation_identity_matrix	3	src/GameDataDefinitions.cpp:64 identity for SprtInf size/world matrices (AnimationDrawMesh2425.cpp:43, AnimationDrawMode6Setup.cpp:29)
+::	native_stage_world_identity	stage_world_identity	3	src/StageResourceObjectVisibility.cpp:72 identity world matrix for stage objects (:141)
+::	native_text_identity_56f308	text_atlas_identity_matrix	3	src/TextAtlasRectangle.cpp:7 identity for text-atlas size and texture matrices (:24-25)
+::	native_projection_world_position	corner_projection_origin	3	src/GameDataDefinitions.cpp:278 scratch world position filled and added to each corner in AnimationCornerProjection985.cpp:42
+::	native_anm_err_corrupt_56e428	anm_unreadable_error	5	src/AnimationFileGroupParse336.cpp:15 'アニメが読み込めません。データが失われてるか壊れています' (animation cannot be loaded; data missing or corrupt)
+::	native_anm_err_version_56e464	anm_version_error	5	src/AnimationFileGroupParse336.cpp:16 'アニメのバージョンが違います' (animation version differs)
+::	native_anm_err_texture_56e488	anm_texture_unreadable_error	5	src/AnimationFileGroupParse336.cpp:17 'テクスチャ %s が読み込めません…' (texture %s cannot be loaded)
+::	native_anm_preload_format_56e378	anm_preload_format	5	src/GameDataDefinitions.cpp:68 '::preloadAnim : %s' hint printed by AnimationFilePreload269.cpp:18
+::	native_anm_slots_error_56e38c	anm_texture_slots_full_error	5	src/GameDataDefinitions.cpp:70 'テクスチャ格納先が足りません' (not enough texture storage slots)
+::	native_spawn_bad_name_hint	sprite_group_mismatch_hint	5	src/GameDataDefinitions.cpp:72 '期待しているスプライトとスプライトグループが異なります' (sprite and sprite group differ); AnimationFileSpawn922.cpp:24
+::	native_front_resource_error_56f610	corrupt_data_message	5	src/GameDataDefinitions.cpp:88 'データが壊れています' (data is corrupt); shared by front, title, player, effect, ending, ECL loaders
+::	native_game_controller_diagnostic_570b10	game_task_initialize_message	5	src/GameDataDefinitions.cpp:112 'initialize GameTaskInf'; GameController.cpp:9
+::	native_screen_diagnostic_56d768	screen_allocator_label	5	src/ScreenEffectFactory81.cpp:8 'screen.cpp:580 ScreenInf' allocation label; style of front_dialogue_allocator_label
+::	native_particle_grid_marker_56ec30	charge_point_allocator_label	5	src/GameDataDefinitions.cpp:74 'effchargepoint.cpp:40 EffectChargePointInf' allocation label
+::	native_ribbon_solo_marker_56ecc0	fan_spark_allocator_label	5	src/GameDataDefinitions.cpp:76 'efffanspark.cpp:131 EffectFanSparkInf' allocation label
+::	native_ribbon_trail_pink_marker_56ed38	line_effect_pink_allocator_label	5	src/GameDataDefinitions.cpp:78 'effline.cpp:70 EffectLineEffectInf' used by AnimationRibbonTrailPinkWrapper49.cpp:12
+::	native_ribbon_trail_gray_marker_56ed88	line_effect_gray_allocator_label	5	src/GameDataDefinitions.cpp:80 'effline.cpp:154 EffectLineEffectInf' used by AnimationRibbonTrailGrayWrapper47.cpp:12
+::	native_ribbon_type_marker_56edf8	line_spark_allocator_label	5	src/GameDataDefinitions.cpp:82 'efflinespark.cpp:125 EffectLineSparkInf' allocation label
+::	native_polygon_type_marker_56ee68	line_spark2_allocator_label	5	src/GameDataDefinitions.cpp:86 'efflinespark2.cpp:135 EffectLineSpark2Inf' allocation label
+::	native_snapshot_subdir_56caac	snapshot_directory_name	5	src/GameDataDefinitions.cpp:38 'snapshot' appended to the user data directory in WindowSnapshotScene574.cpp:36
+::	native_snapshot_pattern_56cabc	snapshot_filename_format	5	src/GameDataDefinitions.cpp:40 'th20_%.3d.png' screenshot file name pattern
+::global	native_snapshot_format_41f220	sprintf_s	5	src/WindowSnapshotScene574.cpp:22 0x0041F220 is the UCRT inline sprintf_s (config/function-origins.csv:690, library); call the CRT function
+::	native_colored_vertex_ctor_423470	ColoredVertex::ColoredVertex	5	src/ScreenDrawRectangle1407.cpp:13 0x00423470 is ColoredVertex::ColoredVertex (config/functions.csv:765, src/ColoredVertex.cpp); a local ColoredVertex[4] makes MSVC emit the same iterator call
+::	native_construct_array_40bc20	vector_constructor_iterator	5	src/NativeArrayConstruct.cpp:3 0x0040BC20 is the compiler array_constructor_iterator (config/function-origins.csv:89); disappears if the caller declares a real ColoredVertex array
+::	native_tan_439850	std::tan	5	src/GraphicsCameraTanAdapter35.cpp:5 0x00439850 is the UCRT inline tan(float) overload (config/function-origins.csv:1035); callers GraphicsCameraMatrixBoss846.cpp:16, AnimationUpdate39470.cpp:2666
+::	native_text_core_415830	render_gdi_text	4	src/GlyphTextCore2227.cpp:39 selects the font, rasterizes formatted text into an AflDIB with outline radius/baseline per font and queues the texture upload; grpfont.cpp:920
+::	native_font_extra_padding_5b66ec	meiryo_available	5	src/GlyphTextCore2227.cpp:26 address 0x005B66EC is meiryo_available (config/known-globals.csv:91, GlyphFontInitialization.cpp:8); fold the duplicate bool view
+::	native_font_outline_scale_5ae120	next_glyph_outline_scale	4	src/GameDataDefinitions.cpp:165 multiplies the next text outline radius and is reset to 1 after use (GlyphTextCore2227.cpp:92-93)
+::	native_glyph_fonts_5b66f0	glyph_fonts	3	src/GlyphFontInitialization.cpp:11 22 HFONTs created at startup, indexed by font id in the text core and measurer
+::	native_glyph_pixel_formats_5ae078	glyph_pixel_formats	3	src/GameDataDefinitions.cpp:156 seven bit-depth/mask descriptors ending with code -1; searched by find_pixel_format
+::	native_glyph_task_queue_5b66e0	glyph_task_queue	3	src/GlyphQueueLifetime.cpp:3 PMR list of glyph upload tasks pumped by GlyphTextQueuePump254.cpp:14
+::	native_text_sizes_56c768	font_glyph_advances	3	src/GameDataDefinitions.cpp:35 16 per-font advances used to estimate text width in AsciiTextRender578.cpp:25 and AnimationRendererCenteredText586.cpp:24
+::	native_effect_scripts	effect_script_specs	3	src/EffectScriptTable.cpp:23 16 EffectScriptSpec records indexed by effect kind in EffectQueue.cpp:63,95
+::	native_frame_device_5c4a00	current_fps	3	src/FPSInf.cpp:11 the live FPSInf set by its constructor (:47) and cleared by its destructor (:54); style of current_front/current_pause
+::	native_front_animation_ready_5c4a18	front_animation_loaded	4	src/FrontCreation.cpp:14 set to 1 after load_front_animation loads front.anm (:62); FrontInf::initialize sleeps until it is set (:31)
+::	native_item_progress_thresholds_standard	life_piece_thresholds	4	src/PlayerRecordItemProgress.cpp:87 life pieces needed per extend, indexed by extend_count (:63)
+::	native_item_progress_thresholds_mode4	extra_life_piece_thresholds	4	src/PlayerRecordItemProgress.cpp:91 the same table used when session.mode()==4 (Extra difficulty, :61)
+::	native_progress_script_frames_570780	life_icon_piece_interrupts	3	src/HudGaugeProgressConstants.cpp:4 {0,1,2} interrupt offsets for the partially filled life icon (HudGaugeProgress.cpp:28)
+::	native_progress_script_frames_57078c	bomb_icon_piece_interrupts	3	src/HudGaugeProgressConstants.cpp:5 {0,1,2} interrupt offsets for the partially filled bomb icon (HudGaugeProgress.cpp:50)
+::	native_player_direction_table	player_direction_steps	3	src/PlayerDirectionTable.cpp:9 nine (dx,dy) unit steps indexed by input direction in PlayerMainFrame.cpp:137
+::	native_quad_axis_layout	quad_anchor_offsets	3	src/AnimationCornerAxisTable.cpp:6 per-axis corner multipliers for centered/leading/trailing anchors used by project_corners
+::	native_quad_vertices	screen_quad_vertices	3	src/AnimationRendererConstruction.cpp:13 shared pre-transformed colored quad filled by the quad draw modes and passed to append_quad (AnimationQuadSubmit.cpp:216)
+::	native_world_quad_vertices	uncolored_quad_vertices	3	src/AnimationRendererConstruction.cpp:12 UncoloredTexturedVertex quad whose rhw/uv are set in the SprtCtrlInf constructor; no other user
+::	native_resource_quad_vertices	world_quad_template	3	src/AnimationRendererResources.cpp:10 white world-space quad copied from the +/-128 corner template in load_resources
+::	native_random_5ba4e0	half_seed_random	2	src/GameDataDefinitions.cpp:272 GameRandom stream 2 seeded with startup_seed>>1 (GraphicsPasses.cpp:158); no consumer in the reconstructed source
+::	native_random_5ba4fc	third_seed_random	2	src/GameDataDefinitions.cpp:274 GameRandom stream 3 seeded with startup_seed/3 (GraphicsPasses.cpp:159); no consumer in the reconstructed source
+::	native_renderer_pulse_5ba4c4	progress_random	5	src/AnimationSurfaceEffect581.cpp:17 0x005BA4C4 is progress_random (config/known-globals.csv:61); use the cast EffectLineStone.cpp:72 already uses
+::	native_replay_filename_5c4b20	selected_replay_path	4	src/GameDataDefinitions.cpp:288 receives the chosen replay or demo path (TitleReplayList.cpp:181, TitleInf.cpp:2057) and is passed to create_replay (GameControllerLoading.cpp:190)
+::	native_scene_task_5c06a0	secondary_stage_background	4	src/StageResourceGlobals.cpp:8 the BackGroundInf with index!=0 (StageResourceInitialize.cpp:23); takes over the outgoing background on transition (GameControllerLifetime.cpp:75)
+::	native_scene_task_5c6114	current_stage_clear	3	src/StageClear.cpp:49 the live StageClearInf set by its constructor (:63) and cleared by its destructor (:71)
+::	native_screen_stopped_5ba518	screen_effect_cancel_frames	4	src/GameDataDefinitions.cpp:276 decremented per game frame (GameControllerFrame.cpp:71); screen fade/flash/shake updates return 7 while it is nonzero (ScreenFadeInUpdate239.cpp:9)
+::	native_stage_entry_mode_5c6128	title_return_menu	4	src/GameDataDefinitions.cpp:298 menu the title reopens on: 0 first boot, 1 main, 2 replay list, 3 score entry, 4 stage practice, 5 spell practice, 6 achievements (TitleInf.cpp:2109-2173)
+::	native_starting_mode_5afcfc	achievement_stage_mode	4	src/GameDataDefinitions.cpp:171 -1 normally; TitleAchievements.cpp:172 sets 1 when starting stage 7 from achievements; disables pause and returns to title (PauseInfUpdate.cpp:27, GameControllerConclusion.cpp:78); ECL var -9899
+SprtCtrlInf::create_uploaded_texture	native_format	format_index	3	src/AnimationFileTextureLoad562.cpp:22 parameter rewritten by select_texture_format and used to index texture_api_formats (:38)
+BulletInf::emit	native_radius	radius	3	src/BulletEmitter.cpp:289 local holding bullet_radius(type), copied into size.y and size.x
+::native_text_core_415830	native_rectangle	source_rectangle	3	src/GlyphTextCore2227.cpp:154 local copy of the caller's transform rectangle used to size pixel_rectangle

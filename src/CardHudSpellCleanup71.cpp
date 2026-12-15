@@ -19,7 +19,7 @@ void FrontInf::clear_spell_effects() {
 // This is the immediate VM event path, unlike interrupt(), which also
 // notifies the callback and leaves the event pending until an update.
 void SprtInf::activate_display(std::int32_t event) {
-    base.field_438 = event;
+    base.pending_interrupt = event;
     update();
 }
 }

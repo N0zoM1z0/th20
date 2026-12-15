@@ -1,10 +1,10 @@
 #include "Player.hpp"
 using namespace th20;
 
-float PlayerInf::motion_parameter_00_value() const {return motion_parameters.field_00;}
+float PlayerInf::item_attract_speed_value() const {return motion_parameters.item_attract_speed;}
 
-float PlayerInf::motion_parameter_04_value() const {return motion_parameters.field_04;}
+float PlayerInf::item_collect_radius_value() const {return motion_parameters.item_collect_radius;}
 
-float PlayerInf::motion_parameter_08_value() const {return motion_parameters.field_08;}
+float PlayerInf::item_attract_radius_value() const {return motion_parameters.item_attract_radius;}
 
-float PlayerInf::motion_parameter_10_value() const {return motion_parameters.field_10;}
+float PlayerInf::collection_line_y_value() const {return motion_parameters.collection_line_y;}

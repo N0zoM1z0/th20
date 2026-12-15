@@ -3,12 +3,12 @@
 namespace th20 {
 
 EnemyHealth::EnemyHealth()
-    : health(0), field_04(0), phase_health(0), scaled_health(0),
+    : health(0), initial_health(0), phase_health(0), scaled_health(0),
       threshold(0), damage(0), flags{} {}
 
 void EnemyHealth::reset() {
     health = 0;
-    field_04 = 0;
+    initial_health = 0;
     phase_health = 0;
     flags.bits &= ~2u;
     damage = 0;
@@ -50,7 +50,7 @@ std::uint32_t EnemyHealth::operator=(std::uint32_t value) {
 std::uint32_t EnemyHealth::get_health() const { return health; }
 void EnemyHealth::set_scaled_health(std::uint32_t value) { scaled_health = value * 7u; }
 void EnemyHealth::set_scaled_enabled(std::uint32_t value) { flags.fields.scaled = value; }
-void EnemyHealth::set_initial(std::uint32_t value) { field_04 = value; }
+void EnemyHealth::set_initial(std::uint32_t value) { initial_health = value; }
 void EnemyHealth::set_phase(std::uint32_t value) { phase_health = value; }
 void EnemyHealth::set_threshold(std::uint32_t value) { threshold = value; }
 }

@@ -34,21 +34,21 @@ using namespace th20;
 #undef TIMED_STONE_OWNER
 
 void StoneRedReimuInf::initialize_passive() {
-    if (player_record(0)->field_2f_value()) {
-        player_record(0)->set_field_9c(7);
+    if (player_record(0)->passive_uses_main_stone_value()) {
+        player_record(0)->set_focused_shot_damage_bonus(7);
     } else {
-        player_record(0)->set_field_9c(12);
+        player_record(0)->set_focused_shot_damage_bonus(12);
     }
 }
 void StoneRedMarisaInf::initialize_passive() {
-    if (player_record(0)->field_2f_value()) {
-        player_record(0)->set_field_9c(7);
+    if (player_record(0)->passive_uses_main_stone_value()) {
+        player_record(0)->set_focused_shot_damage_bonus(7);
     } else {
-        player_record(0)->set_field_9c(12);
+        player_record(0)->set_focused_shot_damage_bonus(12);
     }
 }
-void StoneRedReimu2Inf::initialize_passive() { player_record(0)->set_field_a4(1); }
-void StoneRedMarisa2Inf::initialize_passive() { player_record(0)->set_field_a4(1); }
+void StoneRedReimu2Inf::initialize_passive() { player_record(0)->set_item_gauge_bonus_enabled(1); }
+void StoneRedMarisa2Inf::initialize_passive() { player_record(0)->set_item_gauge_bonus_enabled(1); }
 std::uint8_t StoneRedReimuInf::passive_active() { return focused_shooting(); }
 std::uint8_t StoneRedMarisaInf::passive_active() { return focused_shooting(); }
 int StoneRedReimu2Inf::script_variant() { return stone_id; }

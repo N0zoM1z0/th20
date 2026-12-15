@@ -7,7 +7,7 @@ IntPoint& PlayerInf::fixed_position_ref() { return fixed_position; }
 
 void PlayerInf::set_clock_scale(float value) { clock_scale = value; }
 
-void PlayerInf::set_field_20ec(float value) { field_20ec = value; }
+void PlayerInf::set_movement_scale(float value) { movement_scale = value; }
 
 namespace th20 {
 // Original Player+0x223C returns through the native x87 float ABI.

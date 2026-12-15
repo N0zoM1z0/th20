@@ -14,7 +14,7 @@ def cmp(n): return subprocess.run([sys.executable, 'scripts/compare-coff-functio
 def run(item):
     obj, ns = item
     first = cmp(ns[0])
-    if 'included header changed' in first.stdout + first.stderr or 'source changed' in first.stdout + first.stderr:
+    if any(k in first.stdout + first.stderr for k in ('included header changed', 'source changed', 'stale or incompatible')):
         b = subprocess.run(['nice', '-n', '15', sys.executable, 'scripts/build.py', '--unit', ns[0]], capture_output=True, text=True, env=env)
         if b.returncode: return [(n, 'BUILD ' + (b.stdout + b.stderr)[-400:]) for n in ns]
     out = []

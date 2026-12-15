@@ -13,7 +13,7 @@ namespace th20 {
 std::int32_t LaserCurveInf::cancel_rectangle(
     const FVector& rectangle_center, const FVector& rectangle_size,
     float rectangle_direction, std::int32_t, std::int32_t argument) {
-    if (argument!=0 && field_6cc!=0) return 0;
+    if (argument!=0 && cancel_protection_frames!=0) return 0;
 
     std::int32_t hit_count=0;
     std::int32_t point_index=0;

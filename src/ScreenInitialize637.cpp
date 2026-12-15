@@ -21,7 +21,7 @@ std::int32_t __cdecl screen_shutdown(void*);
 
 using namespace th20;
 
-void ScreenInf::initialize_423bf0(
+void ScreenInf::initialize(
     std::int32_t mode, std::uint32_t p1, std::uint32_t p2,
     std::uint32_t p3, std::uint32_t p4, std::int32_t draw_priority) {
     switch (mode) {
@@ -39,7 +39,7 @@ void ScreenInf::initialize_423bf0(
         draw_node=register_draw(draw_priority,screen_draw_fade,this);
         break;
     case 3:
-        alpha_18=255;
+        alpha=255;
         update_node=register_update(24,screen_update_fade_out,this);
         draw_node=register_draw(draw_priority,screen_draw_fade,this);
         break;
@@ -68,10 +68,10 @@ void ScreenInf::initialize_423bf0(
         break;
     }
     update_node->set_shutdown_callback(screen_shutdown);
-    timer_30=0;
-    mode_10=mode;
-    field_1c=p1;
-    field_20=p2;
-    field_24=p3;
-    field_28=p4;
+    timer=0;
+    effect_mode=mode;
+    param1=p1;
+    param2=p2;
+    param3=p3;
+    param4=p4;
 }

@@ -24,9 +24,9 @@ using namespace th20;
 std::int32_t TitleInf::update_replay_save() {
     switch (substate) {
     case 0:
-        cursor_24.set_count(25);
-        cursor_24.set_wrapping(1);
-        cursor_24 = 0;
+        menu_cursor.set_count(25);
+        menu_cursor.set_wrapping(1);
+        menu_cursor = 0;
         session.set_stage(8);
         for (int slot = 1; slot <= 25; ++slot) {
             char filename[64];
@@ -46,17 +46,17 @@ std::int32_t TitleInf::update_replay_save() {
         }
         break;
     case 2:
-        cursor_24.snapshot();
-        if (TITLE_REPLAY_INPUT(repeated_or_pressed, 0x10)) cursor_24.prev();
-        if (TITLE_REPLAY_INPUT(repeated_or_pressed, 0x20)) cursor_24.next();
-        if (cursor_24.changed()) process_sound.request_effect(10, 0);
+        menu_cursor.snapshot();
+        if (TITLE_REPLAY_INPUT(repeated_or_pressed, 0x10)) menu_cursor.prev();
+        if (TITLE_REPLAY_INPUT(repeated_or_pressed, 0x20)) menu_cursor.next();
+        if (menu_cursor.changed()) process_sound.request_effect(10, 0);
         if (TITLE_REPLAY_INPUT(pressed_bits, 0x106)) {
             set_substate(4);
             process_sound.request_effect(9, 0);
             break;
         }
         if (TITLE_REPLAY_INPUT(pressed_bits, 0x80001)) {
-            replay_slot = cursor_24.current_value();
+            replay_slot = menu_cursor.current_value();
             name_cursor = 0;
             name_cursor.set_count(std::strlen(name_entry_characters));
             name_cursor.set_wrapping(1);
@@ -121,10 +121,10 @@ std::int32_t TitleInf::update_replay_save() {
             } else if (name_cursor.selected(alphabet_length - 1)) {
                 process_sound.request_effect(17, 0);
                 char filename[64];
-                sprintf_s(filename, sizeof(filename), "th20_%.2d.rpy", cursor_24.current_value() + 1);
-                release_scene_task(replay_records[cursor_24.current_value()]);
+                sprintf_s(filename, sizeof(filename), "th20_%.2d.rpy", menu_cursor.current_value() + 1);
+                release_scene_task(replay_records[menu_cursor.current_value()]);
                 current_replay_record->save(filename, replay_name, 1, 0);
-                replay_records[cursor_24.current_value()] = load_replay(filename);
+                replay_records[menu_cursor.current_value()] = load_replay(filename);
                 strcpy_s(progress_save_manager->metadata().name, sizeof(replay_name), replay_name);
                 set_substate(2);
             }
@@ -143,10 +143,10 @@ std::int32_t TitleInf::update_replay_save() {
     case 4:
         if (mode_timer.at_least(6)) {
             interrupt_and_clear_handle(42);
-            cancel_animation_handle(handle_390);
-            handle_390 = 0;
+            cancel_animation_handle(submenu_animation);
+            submenu_animation = 0;
             set_mode(1);
-            cursor_24.restore();
+            menu_cursor.restore();
             release_scene_task(current_replay_record);
             process_graphics.preload_stage_music(0, "th20_01");
             process_graphics.play_front_dialogue_voice(0, 0);

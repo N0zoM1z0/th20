@@ -7,18 +7,18 @@ extern const float native_feedback_x_enter = -140.0f;
 extern const float native_feedback_x_exit = -120.0f;
 
 void PlayerFeedback::update() {
-    if (timer_10.greater_than(0)) {
-        timer_10--;
-        if (timer_10.at_most(0))
-            field_34 = 0;
+    if (combo_display_timer.greater_than(0)) {
+        combo_display_timer--;
+        if (combo_display_timer.at_most(0))
+            displayed_combo = 0;
     }
     // The original constructs these two zero vectors before the second timer.
     // No later read of either local has been identified.
     FVector unused_vector_1(0.0f, 0.0f, 0.0f);
     FVector unused_vector_2(0.0f, 0.0f, 0.0f);
-    if (timer_20.equals(0)) {
+    if (unused_countdown.equals(0)) {
     } else {
-        timer_20--;
+        unused_countdown--;
     }
 
     // Hysteresis keeps the HUD from flickering as the Player moves around
@@ -39,11 +39,11 @@ void PlayerFeedback::update() {
     }
     Timer* combo = this;
     if (combo->at_most(0)) {
-        handle_4c.set_scale(0.0f, 0.0f);
-        field_38 = 0;
+        combo_gauge.set_scale(0.0f, 0.0f);
+        combo_count = 0;
         Timer::operator=(0);
     } else {
-        handle_4c.set_scale(Timer::fraction() / 3e+01f, 1.0f);
+        combo_gauge.set_scale(Timer::fraction() / 3e+01f, 1.0f);
     }
 }
 

@@ -25,7 +25,7 @@
 
 namespace th20 {
 
-extern void* native_scene_task_5c06a0;
+extern void* secondary_stage_background;
 TaskInf* front_task();
 TaskInf* pause_task();
 
@@ -37,8 +37,8 @@ std::int32_t GameInf::initialize_first_frame() {
         return 1;
     }
     reinterpret_cast<TaskInf*>(process_stage_resource)->enable();
-    if (native_scene_task_5c06a0) {
-        static_cast<BackGroundInf*>(native_scene_task_5c06a0)->begin_fade_out();
+    if (secondary_stage_background) {
+        static_cast<BackGroundInf*>(secondary_stage_background)->begin_fade_out();
         process_stage_resource->begin_fade_in();
         game_flags.bits |= 0x1000u;
         current_front->clear_stage_handle();
@@ -50,8 +50,8 @@ std::int32_t GameInf::initialize_first_frame() {
             item_controller(0)->initialize_pool();
             enemy_controller(0)->retire_for_transition();
             laser_controller(0)->destroy_lasers();
-            player_table().set_field_1ec(0);
-            player_table().set_field_1f0(0);
+            player_table().set_stage_frames(0);
+            player_table().set_music_frames(0);
         }
         if (current_replay_record)
             static_cast<TaskInf*>(current_replay_record)->enable();
@@ -74,7 +74,7 @@ std::int32_t GameInf::initialize_first_frame() {
             static_cast<TaskInf*>(card(0))->enable();
             particle_effect_info_for_session(0)->enable();
         }
-        if (!session.field_70_is_two() && !(session.flags.bits >> 5 & 1u))
+        if (!session.is_spell_practice() && !(session.flags.bits >> 5 & 1u))
             process_graphics.play_front_dialogue_voice(0,current_stage_definition->voice_ids[0]);
         session.set_flag0(0);
         session.set_flag1(0);
@@ -129,7 +129,7 @@ void BackGroundInf::begin_fade_in() {
     state_flags.fading = 1;
 }
 void FrontInf::clear_stage_handle() {
-    cancel_animation_handle(handles_bc[0]);
+    cancel_animation_handle(result_banner_handles[0]);
 }
 void AsciiInf::clear_loading_animation() {
     cancel_animation_handle(loading_handle);

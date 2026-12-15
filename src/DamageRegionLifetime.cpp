@@ -2,7 +2,7 @@
 
 namespace th20 {
 void HitInf::select_context(std::int32_t index) {
-    value_bc=index;context=&session.context(value_bc);
+    view_index=index;context=&session.context(view_index);
 }
 void HitInf::retire() {
     if (!identifier.get()) return;

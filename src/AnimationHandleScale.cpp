@@ -9,23 +9,23 @@ namespace th20 {
 void SprtCtrlInf::set_handle_scale(std::uint32_t index, float x, float y) {
     SprtInf* animation = getSprt(index);
     if (animation == nullptr) return;
-    animation->base.vector_50.x = x;
-    animation->base.vector_50.y = y;
+    animation->base.scale.x = x;
+    animation->base.scale.y = y;
 }
 
 void SprtID::set_scale(float x, float y) {
     current_animation_pool->set_handle_scale(value, x, y);
 }
 
-void SprtCtrlInf::set_handle_scale_58(std::uint32_t index, float x, float y) {
+void SprtCtrlInf::set_handle_secondary_scale(std::uint32_t index, float x, float y) {
     SprtInf* animation = getSprt(index);
     if (animation == nullptr) return;
-    animation->base.vector_58.x = x;
-    animation->base.vector_58.y = y;
+    animation->base.secondary_scale.x = x;
+    animation->base.secondary_scale.y = y;
 }
 
-void SprtID::set_scale_58(float x, float y) {
-    current_animation_pool->set_handle_scale_58(value, x, y);
+void SprtID::set_secondary_scale(float x, float y) {
+    current_animation_pool->set_handle_secondary_scale(value, x, y);
 }
 
 float SprtID::scale_x() {
