@@ -2,8 +2,8 @@
 // The native method-pointer lookup precedes the format-value assignment:
 // the true format local is assigned during the CreateTexture argument.
 // This preserves original COM call evaluation and all seven physical roles.
-#include "NativeRendererTextureCreate.hpp"
 #include "AnimationFile.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 #include "EclDiagnostic.hpp"
 #include <d3d9.h>
@@ -14,7 +14,7 @@ namespace th20 {
 extern const std::uint32_t texture_byte_sizes[9];
 const std::uint32_t texture_byte_sizes[9] = {4,4,4,4,4,4,4,4,4};
 
-std::int32_t NativeRendererTextureOwner::create_dynamic_texture(
+std::int32_t SprtCtrlInf::create_dynamic_texture(
     SprtGroupTexInf* record, std::int32_t width, std::int32_t height,
     std::int32_t format) {
     record->flags.bits = (record->flags.bits & ~3u) | 2u;

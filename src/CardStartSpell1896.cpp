@@ -31,8 +31,8 @@
 // _Reset each make an out-of-line std::forward<T> call to the shared 8B
 // identity leaf. Preserve the exact callable specialization rather than
 // letting current MSVC inline this constexpr reference cast.
-template __declspec(noinline) th20::NativeCardTextPayload&&
-std::forward<th20::NativeCardTextPayload>(th20::NativeCardTextPayload&) noexcept;
+template __declspec(noinline) th20::CardTextTask&&
+std::forward<th20::CardTextTask>(th20::CardTextTask&) noexcept;
 
 namespace th20 {
 
@@ -42,12 +42,13 @@ namespace th20 {
 
 // Each native descriptor is three indexed int32 words: file id, script,
 // then the group published to CardInf flag 9.
-using NativeCardScriptEntry = std::int32_t[3];
-static_assert(sizeof(NativeCardScriptEntry)==0xC);
+using CardScriptEntry = std::int32_t[3];
+static_assert(sizeof(CardScriptEntry)==0xC);
 
-// Deliberately re-evaluate the native global table pointer at each of
-// its seven actual uses; no artificial cached table snapshot.
-#define CARD_SCRIPT_ENTRY(stage,option) (*reinterpret_cast<const NativeCardScriptEntry*>(reinterpret_cast<const std::uint8_t*>(current_stage_definition)+0x64+(stage)*0x34+(option)*0xC))
+// The original reads the stage's spell background entry (file, script,
+// keep-background flag) through byte offsets from the group table, and
+// re-reads the global definition pointer at each use.
+#define CARD_SCRIPT_ENTRY(stage,option) (*reinterpret_cast<const CardScriptEntry*>(reinterpret_cast<const std::uint8_t*>(current_stage_definition->animation_groups)+(stage)*sizeof(StageAnimationGroup)+(option)*sizeof(StageSpellBackground)))
 
 void CardInf::Start(std::int32_t index, const char* spell_name,
                        std::int32_t duration_frames, std::int32_t group) {
@@ -101,7 +102,7 @@ void CardInf::Start(std::int32_t index, const char* spell_name,
     // after enqueue, before sound and effect operations.
     std::pmr::string display_name(spell_name);
     current_ascii->
-        enqueue_task(std::function<void()>(NativeCardTextPayload(
+        enqueue_task(std::function<void()>(CardTextTask(
             this,display_name,info_handles[1].resolve())));
     process_sound.request_effect(0x21,0);
 

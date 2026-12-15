@@ -9,7 +9,6 @@
 #include "TextLine.hpp"
 #include "NativeCardFinishViews.hpp"
 #include "ProgressSaveManager.hpp"
-#include "NativeParticleAnimationAccess.hpp"
 #include "NativeCardTickViews.hpp"
 #include <cstdint>
 #include <string_view>
@@ -25,7 +24,7 @@ std::int32_t CardInf::draw() {
             current_ascii->set_font(2);
             current_ascii->set_layer(2);
             std::uint8_t alpha=reinterpret_cast<AnimationColorChannels*>(
-                &reinterpret_cast<NativeParticleAnimationAccess*>(animation)->color_ref())->alpha;
+                &animation->color_ref())->alpha;
             current_ascii->set_alpha(alpha);
             if ((this->spell_flags.bits>>1)&1u) {
                 FVector count_position(266.0f,37.0f,0.0f);

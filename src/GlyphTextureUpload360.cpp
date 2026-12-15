@@ -1,7 +1,7 @@
 // Whole original 360B/128-i386 TH20 D3D9 font bitmap upload Boss.
 // This is the native game-specific GDI-to-D3D9 texture transfer, not a
 // stand-in for virtual COM calls or the separately exact font producer.
-// The shared real 0x58-byte NativeGlyphRenderJob now owns this original
+// The shared real 0x58-byte GlyphRenderJob now owns this original
 // operator() const body, plus its independently exact ctor and destructor.
 // The resource/layout owner is not duplicated into a parallel upload view.
 // Original game 360B bitmap-to-D3D texture upload; prototype typed owner.
@@ -16,17 +16,17 @@
 #include <cstring>
 #include <functional>
 namespace th20 {
-void NativeGlyphRenderJob::operator()() const {
+void GlyphRenderJob::operator()() const {
     IDirect3DSurface9* surface;
     reinterpret_cast<IDirect3DTexture9*>(target_texture)->GetSurfaceLevel(0,&surface);
     D3DLOCKED_RECT mapped;
     surface->LockRect(&mapped,reinterpret_cast<const RECT*>(&geometry),0);
     auto* destination=static_cast<std::uint8_t*>(mapped.pBits);
     auto* source=canvas->bitmap_pixels();
-    source+=canvas->pixel_stride()*texture_region.field_b;
-    for (std::int32_t row=0;row<geometry.field_d-geometry.field_b;++row) {
-        std::memcpy(destination,source+texture_region.field_a,
-                    static_cast<std::size_t>((texture_region.field_c-texture_region.field_a)*4));
+    source+=canvas->pixel_stride()*texture_region.top;
+    for (std::int32_t row=0;row<geometry.bottom-geometry.top;++row) {
+        std::memcpy(destination,source+texture_region.left,
+                    static_cast<std::size_t>((texture_region.right-texture_region.left)*4));
         destination+=mapped.Pitch;
         source+=canvas->pixel_stride();
     }

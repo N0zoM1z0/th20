@@ -3,8 +3,8 @@
 #include "SprtCtrlInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "GameRandom.hpp"
-#include "NativeRendererRandomPulse.hpp"
-#include "NativeAnimationFadeConfig86.hpp"
+#include "GameRandom.hpp"
+#include <cstdint>
 #include "Angle.hpp"
 #include "Player.hpp"
 
@@ -63,7 +63,7 @@ std::int32_t EffectLineStone2Inf::configure(const EffectParameters& parameters, 
         const std::int32_t index = 80 - i - 1;
         colors[index].channels.red = 255;
         colors[index].channels.blue = (80 - i) * 3;
-        colors[index].channels.green = reinterpret_cast<NativeRendererRandomPulse*>(&progress_random)->random_byte();
+        colors[index].channels.green = progress_random.random_byte();
         colors[index].channels.alpha = (80 - i) * 3;
         if (index <= 40) {
             colors[index].channels.alpha = 255 - (tail << 5);
@@ -82,7 +82,7 @@ std::int32_t EffectLineStone2Inf::configure(const EffectParameters& parameters, 
     }
     animation->set_position(parameters.position);
     animation->set_layer(5);
-    reinterpret_cast<NativeAnimationFadeConfig86*>(animation)->interpolate_channel(80,0,255,0);
+    animation->fade_alpha(80,0,255,0);
     return 0;
 }
 

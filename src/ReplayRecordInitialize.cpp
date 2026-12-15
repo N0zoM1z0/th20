@@ -87,7 +87,7 @@ std::int32_t ReplayInf::initialize(std::int32_t mode, const char* filename) {
             stage->position.y = 0;
         }
         stage->table = player_table();
-        for (std::int32_t i = 0; i < 20; ++i) stage->samples[i] = i * 0xdeaddeadu;
+        for (std::int32_t i = 0; i < 20; ++i) stage->spell_times[i] = i * 0xdeaddeadu;
         summary->continues = session.clamped_continue_count();
         update_node = register_update_disabled(21, replay_record_frame, this);
         extra_node = register_update_disabled(46, replay_update_overlay, this);

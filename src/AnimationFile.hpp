@@ -108,6 +108,7 @@ public:
     SprtID spawn_with_renderer_choice(const char* expected_stem,
     std::int32_t script, const FVector* position, float rotation,
     std::int32_t special);
+    IDirect3DTexture9* loaded_texture(std::int32_t index);
 };
 #if defined(_M_IX86)
 static_assert(sizeof(SprtGroupTexInf)==0x18);

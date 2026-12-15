@@ -9,14 +9,14 @@ namespace th20 {
 // The core returns its two-word extent in EDX:EAX. Direct aggregate return
 // transfers it into the caller-provided result object.
 #if defined(_M_IX86)
-static_assert(sizeof(NativeTextDrawResult8) == sizeof(std::uint64_t));
+static_assert(sizeof(TextExtent) == sizeof(std::uint64_t));
 #endif
-NativeTextDrawResult8 SprtCtrlInf::submit_text(
+TextExtent SprtCtrlInf::submit_text(
     IDirect3DBaseTexture9* texture, SprtDataInf* sprite,
     std::int32_t horizontal_offset, std::int32_t layer,
     std::uint32_t color, const char* formatted,
     std::int32_t bit10, std::int32_t font,
-    std::int32_t align, const NativeTextTransform4* transform,
+    std::int32_t align, const TextRect* transform,
     std::int32_t mode, std::function<void()> callback)
 {
     if (bit10 == 0) {

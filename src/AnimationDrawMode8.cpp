@@ -17,7 +17,6 @@ std::uint32_t __fastcall animation_draw_enabled(SprtInf*);
 std::int32_t __fastcall graphics_enable_depth_writes(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 std::uint8_t __cdecl multiply_color_128_saturating(std::uint8_t,std::uint8_t);
-struct NativeMode8RotationBits { std::uint8_t low2:2; std::uint8_t mode:3; std::uint8_t high3:3; };
 union Mode8PackedColor { std::uint32_t word; AnimationColorChannels lanes; };
 static_assert(sizeof(Mode8PackedColor)==4);
 #define MODE8_ROTATE(axis, angle) { \
@@ -35,9 +34,7 @@ std::int32_t SprtCtrlInf::draw_simple_mode8(SprtInf* animation) {
     Matrix4 texture;
     if (!animation_draw_enabled(animation)) return -1;
     if ((animation->base.flags.state_flags & 1u)==0) return -1;
-    // Real source byte is the AnimationBase packed alpha at +0x493;
-    // direct field-alias access avoids a false byte-array index multiply.
-    if (*reinterpret_cast<const std::uint8_t*>(reinterpret_cast<const std::uint8_t*>(animation)+0x493)==0) return -1;
+    if (animation->base.color_channels.alpha==0) return -1;
     if (this->quad_count) flush_draws();
     if (((animation->base.flags.state_flags >>4)&1u)!=0)
         graphics_disable_depth_writes(&process_graphics);
@@ -56,7 +53,7 @@ std::int32_t SprtCtrlInf::draw_simple_mode8(SprtInf* animation) {
             animation->transform_matrix.elements[1][1]*=window_state.scale*0.5f;
         }
         FVector angles=animation->rotation_sum();
-        switch (reinterpret_cast<const NativeMode8RotationBits*>(&animation->base.flags.orientation_flags)->mode) {
+        switch (animation->base.flags.orientation_bits.rotation_order) {
         case 0:
             MODE8_ROTATE(X,angles.x);
             MODE8_ROTATE(Y,angles.y);

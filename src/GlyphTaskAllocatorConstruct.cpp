@@ -13,28 +13,28 @@ _NODISCARD constexpr auto uses_allocator_construction_args(const _Alloc&, _Types
 template <>
 _NODISCARD constexpr __declspec(noinline) auto
 uses_allocator_construction_args<
-    th20::NativeGlyphTask,
-    pmr::polymorphic_allocator<th20::NativeGlyphTaskNode>,
-    th20::NativeGlyphTask>(
-    const pmr::polymorphic_allocator<th20::NativeGlyphTaskNode>& allocator,
-    th20::NativeGlyphTask&& source) noexcept {
+    th20::GlyphTask,
+    pmr::polymorphic_allocator<th20::GlyphTaskNode>,
+    th20::GlyphTask>(
+    const pmr::polymorphic_allocator<th20::GlyphTaskNode>& allocator,
+    th20::GlyphTask&& source) noexcept {
     (void)allocator;
-    return std::forward_as_tuple(std::forward<th20::NativeGlyphTask>(source));
+    return std::forward_as_tuple(std::forward<th20::GlyphTask>(source));
 }
 }
 
 namespace std::pmr {
 template <>
 template <>
-void polymorphic_allocator<th20::NativeGlyphTaskNode>::construct<
-    th20::NativeGlyphTask, th20::NativeGlyphTask>(
-    th20::NativeGlyphTask* const destination, th20::NativeGlyphTask&& source) {
+void polymorphic_allocator<th20::GlyphTaskNode>::construct<
+    th20::GlyphTask, th20::GlyphTask>(
+    th20::GlyphTask* const destination, th20::GlyphTask&& source) {
     std::apply(
         [destination](auto&&... values) {
             return ::new (const_cast<void*>(static_cast<const volatile void*>(destination)))
-                th20::NativeGlyphTask(std::forward<decltype(values)>(values)...);
+                th20::GlyphTask(std::forward<decltype(values)>(values)...);
         },
-        std::uses_allocator_construction_args<th20::NativeGlyphTask>(
-            *this, std::forward<th20::NativeGlyphTask>(source)));
+        std::uses_allocator_construction_args<th20::GlyphTask>(
+            *this, std::forward<th20::GlyphTask>(source)));
 }
 }

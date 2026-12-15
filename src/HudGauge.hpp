@@ -31,21 +31,6 @@ struct FrontBossPanel {
     FrontBossPanel() noexcept;
 };
 
-template<class T, std::size_t Count>
-struct NativePointerArray {
-    T* first;
-    std::array<T*, Count-1> remaining;
-    T** slot(std::int32_t index);
-};
-template<class T, std::size_t Count>
-T** NativePointerArray<T,Count>::slot(std::int32_t index) {
-    return reinterpret_cast<T**>(reinterpret_cast<unsigned char*>(this) + index * sizeof(T*));
-}
-using FrontProgressArray = NativePointerArray<SprtInf, 7>;
-#if defined(_M_IX86)
-static_assert(sizeof(FrontProgressArray) == 0x1c);
-static_assert(offsetof(FrontProgressArray, remaining) == 4);
-#endif
 struct FrontFlags {
     union {
         std::uint32_t bits;
@@ -66,9 +51,9 @@ class FrontInf : public TaskInf {
 public:
     std::array<SprtID, 7> life_icon_handles, bomb_icon_handles;
     std::array<SprtID, 2> timer_digit_handles;
-    NativePointerArray<SprtInf, 7> life_icons;
-    NativePointerArray<SprtInf, 7> bomb_icons;
-    NativePointerArray<SprtInf, 2> timer_digits;
+    std::array<SprtInf*, 7> life_icons;
+    std::array<SprtInf*, 7> bomb_icons;
+    std::array<SprtInf*, 2> timer_digits;
     SprtID enemy_marker_handle;
     std::array<SprtID, 10> bonus_digit_handles;
     std::array<SprtID, 3> result_banner_handles;
@@ -150,7 +135,6 @@ static_assert(sizeof(FrontFlags) == 4);
 #if defined(_M_IX86)
 static_assert(sizeof(FrontInf) == 0x2d8);
 static_assert(alignof(FrontInf) == 8);
-static_assert(sizeof(FrontProgressArray) == 0x1c);
 static_assert(offsetof(FrontInf, life_icons) == 0x50);
 static_assert(offsetof(FrontInf, bomb_icons) == 0x6c);
 static_assert(offsetof(FrontInf, timer_digits) == 0x88);

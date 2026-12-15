@@ -11,7 +11,6 @@
 #include "EffectParameters.hpp"
 #include <cstddef>
 #include <cstdint>
-#include "NativeAnimationFadeConfig86.hpp"
 namespace th20 {
 
 // Complete original game 140B/46-x86 polygon dynamic dispatch Boss.
@@ -25,7 +24,7 @@ std::int32_t EffectLineSpark2Inf::update() {
         auto* current = segment_array->_Unchecked_begin();
         auto* finish = segment_array->_Unchecked_end();
         for (; current != finish; ++current) {
-            NativePolygonSegmentSlot* const active=current;
+            PolygonSegment* const active=current;
             active->update_polygon_dynamics(animation->scale_x_value());
         }
     }
@@ -46,7 +45,7 @@ std::int32_t EffectLineSpark2Inf::draw() {
         auto* current = segment_array->_Unchecked_begin();
         auto* finish = segment_array->_Unchecked_end();
         for (; current!=finish; ++current) {
-            NativePolygonSegmentSlot* const active_segment = current;
+            PolygonSegment* const active_segment = current;
             active_segment->draw_polygon_outline(
                 reinterpret_cast<const Vector2*>(&position));
         }
@@ -62,27 +61,27 @@ std::int32_t EffectLineSpark2Inf::draw() {
 // eight extra MSVC /Od NOPs that nested source braces had caused. Native
 // eleven E8/zero HIGHLOW roles and complete 296/296 bytes match the PE.
 std::int32_t EffectLineSpark2Inf::configure(
-        const NativePolygonGroupOptions& config, std::int32_t value) {
+        const PolygonGroupOptions& config, std::int32_t value) {
     unread_effect_token = reinterpret_cast<void*>(static_cast<std::uintptr_t>(value));
     unread_length_bits = config.length_bits;
     fixed_position = config.position;
     follow_animation = config.follow_animation;
     age = 0;
     auto* const array0 = &segments;
-    NativePolygonSegmentSlot* const slot0 = &(*array0)[0];
+    PolygonSegment* const slot0 = &(*array0)[0];
     slot0->initialize_palette(0x8040F010u);
     auto* const array1 = &segments;
-    NativePolygonSegmentSlot* const slot1 = &(*array1)[1];
+    PolygonSegment* const slot1 = &(*array1)[1];
     slot1->initialize_palette(0xFF20F000u);
     auto* const array2 = &segments;
-    NativePolygonSegmentSlot* const slot2 = &(*array2)[2];
+    PolygonSegment* const slot2 = &(*array2)[2];
     slot2->initialize_palette(0x80FF1010u);
     SprtInf* const animation0 = animation;
     animation0->set_position(config.position);
     SprtInf* const animation1 = animation;
     animation1->set_layer(11);
     SprtInf* const animation2 = animation;
-    reinterpret_cast<NativeAnimationFadeConfig86*>(animation2)->interpolate_channel(30,0,255,0);
+    animation2->fade_alpha(30,0,255,0);
     SprtInf* const animation3 = animation;
     animation3->set_blend_mode(1);
     return 0;
@@ -102,6 +101,6 @@ std::int32_t __cdecl configure_polygon_group(
         EffectLineSpark2Inf, SprtInf*>(
             reinterpret_cast<const char*>(line_spark2_allocator_label),
             animation);
-    return group->configure(*reinterpret_cast<const NativePolygonGroupOptions*>(parameters),value);
+    return group->configure(*reinterpret_cast<const PolygonGroupOptions*>(parameters),value);
 }
 } // namespace th20

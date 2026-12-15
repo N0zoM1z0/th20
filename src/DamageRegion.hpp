@@ -61,6 +61,7 @@ public:
     void set_dimensions(const Vector2& value);
     void set_damage(std::int32_t value);
     void set_position(const FVector&);
+    std::int32_t accumulated_damage_value() const;
     void set_length(float value);
     void set_beam_angle(float value);
     std::int32_t damage_value() const;

@@ -14,12 +14,12 @@ std::move<std::pmr::polymorphic_allocator<char>&>(
     std::pmr::polymorphic_allocator<char>&) noexcept;
 
 namespace th20 {
-NativeCardTextPayload::NativeCardTextPayload(
+CardTextTask::CardTextTask(
     CardInf* owner, const std::pmr::string& source, SprtInf* ani)
     : card(owner), text(source), animation(ani) {}
-NativeCardTextPayload::NativeCardTextPayload(const NativeCardTextPayload& source)
+CardTextTask::CardTextTask(const CardTextTask& source)
     : card(source.card), text(source.text), animation(source.animation) {}
-NativeCardTextPayload::NativeCardTextPayload(NativeCardTextPayload&& source)
+CardTextTask::CardTextTask(CardTextTask&& source)
     : card(source.card), text(std::move(source.text)), animation(source.animation) {}
-NativeCardTextPayload::~NativeCardTextPayload() {}
+CardTextTask::~CardTextTask() {}
 }

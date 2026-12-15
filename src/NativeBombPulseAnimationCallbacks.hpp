@@ -3,9 +3,9 @@
 namespace th20 {
 class SprtInf;
 struct FVector;
-// The original entry callback constructs a stateless C++ delegate and
-// invokes its member; no artificial storage or instruction bytes exist.
-class NativeBombPulseAnimationDelegate {
+// Stateless callback object: the original callback (a captureless lambda's
+// invoker) constructs it and calls follow_spawn_position.
+class SpawnPositionFollower {
 public:
     std::int32_t follow_spawn_position(SprtInf* animation);
 };

@@ -9,15 +9,15 @@ template __declspec(noinline) std::function<void()>&&
 std::forward<std::function<void()>>(std::function<void()>&) noexcept;
 
 namespace th20 {
-using NativeGlyphPendingTasks = std::pmr::list<std::function<void()>>;
+using GlyphTaskList = std::pmr::list<std::function<void()>>;
 
 // This natural source instantiates the actual list::insert/_Emplace and node
 // allocation/transfer/cleanup graph. The original 151B body is a separate
 // native template owner; no fake constructor, custom node, or raw iterator
 // reinterpret-cast is introduced to pretend a precise original ABI match.
-NativeGlyphPendingTasks::iterator glyph_task_list_insert(
-    NativeGlyphPendingTasks& queue,
-    NativeGlyphPendingTasks::const_iterator position,
+GlyphTaskList::iterator glyph_task_list_insert(
+    GlyphTaskList& queue,
+    GlyphTaskList::const_iterator position,
     std::function<void()>& task) {
     return queue.emplace(position, std::move(*std::_Unfancy(&task)));
 }
@@ -26,7 +26,7 @@ NativeGlyphPendingTasks::iterator glyph_task_list_insert(
 // pending list. Keeping this meaningful real list call visible also forces
 // all nested MSVC PMR allocator/transfer helper implementations into the
 // same translation unit, enabling independent complete function receipts.
-void glyph_task_list_append(NativeGlyphPendingTasks& queue,
+void glyph_task_list_append(GlyphTaskList& queue,
                             std::function<void()>& task) {
     glyph_task_list_insert(queue, queue.cend(), task);
 }

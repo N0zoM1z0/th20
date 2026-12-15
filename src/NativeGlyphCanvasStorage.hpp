@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <cstdint>
 namespace th20 {
-struct NativeGlyphPixelFormat;
+struct GlyphPixelFormat;
 // Native allocation is proven 0x124 bytes and the first observed resource
 // members start at +0x100. The preceding 0x100 bytes are genuine allocated
 // storage with unresolved glyph/render state, not invented padding or RTTI.
@@ -21,7 +21,7 @@ public:
     ~AflDIB();
     // Original 681B bitmap/DC creator is source-present, but not exact.
     bool release_gdi_surface();
-    const NativeGlyphPixelFormat* find_pixel_format(std::int32_t format);
+    const GlyphPixelFormat* find_pixel_format(std::int32_t format);
     bool create_gdi_surface(std::int32_t width, std::int32_t height,
                                    std::int32_t pixel_format);
     bool ensure_format(std::int32_t width, std::int32_t height,

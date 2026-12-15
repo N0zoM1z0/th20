@@ -73,14 +73,12 @@ SprtInf* SprtCtrlInf::getSprt(std::uint32_t raw_id) {
         // lists. The original uses two distinct four-byte value-capturing lambdas
         // and passes each as a 40-byte std::function object by value.
         for (std::int32_t index = 0; index < 1; ++index) {
-            auto& groups = *reinterpret_cast<std::array<AnimationLookupGroup, 1>*>(
-                reinterpret_cast<unsigned char*>(this) + 0x6c8);
+            auto& groups = reinterpret_cast<std::array<AnimationLookupGroup, 1>&>(renderers);
             if ((selected = groups[index].first.find_if([raw_id](IntrusiveLink<SprtInf>& node) {
                 return reinterpret_cast<const SprtID&>(node.node_value()->handle) ==
                        reinterpret_cast<const SprtID&>(raw_id);
             }))) return selected->node_value();
-            auto& second_groups = *reinterpret_cast<std::array<AnimationLookupGroup, 1>*>(
-                reinterpret_cast<unsigned char*>(this) + 0x6c8);
+            auto& second_groups = reinterpret_cast<std::array<AnimationLookupGroup, 1>&>(renderers);
             if ((selected = second_groups[index].second.find_if([raw_id](IntrusiveLink<SprtInf>& node) {
                 return reinterpret_cast<const SprtID&>(node.node_value()->handle) ==
                        reinterpret_cast<const SprtID&>(raw_id);

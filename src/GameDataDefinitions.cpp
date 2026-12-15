@@ -141,7 +141,7 @@ ArchiveCipherParameters archive_member_parameters[8] = {
 // 0x005AE060
 void* game_file_handle = INVALID_HANDLE_VALUE;
 // 0x005AE078
-extern const NativeGlyphPixelFormat glyph_pixel_formats[7] = {
+extern const GlyphPixelFormat glyph_pixel_formats[7] = {
     {22, 32, 0x00000000, 0x00ff0000, 0x0000ff00, 0x000000ff},
     {21, 32, 0xff000000, 0x00ff0000, 0x0000ff00, 0x000000ff},
     {24, 16, 0x00000000, 0x00007c00, 0x000003e0, 0x0000001f},

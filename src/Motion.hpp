@@ -67,6 +67,7 @@ struct Motion {
     int is_elliptic() const;
     int is_wave() const;
     void set_orbit_radius(float value);
+    void add_orbit_radius(float delta);
     void set_radial_speed(float value);
     void set_frozen(std::uint32_t value);
     void clear();

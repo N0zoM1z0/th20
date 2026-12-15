@@ -1,12 +1,13 @@
 // Complete 139B original Render Target texture creation from the Renderer.
 // This is a genuine thiscall method of the non-owning Renderer ABI view.
-#include "NativeRendererTextureCreate.hpp"
+#include <cstdint>
 #include "AnimationFile.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 #include "EclDiagnostic.hpp"
 #include <d3d9.h>
 namespace th20 {
-std::int32_t NativeRendererTextureOwner::create_render_target(
+std::int32_t SprtCtrlInf::create_render_target(
     SprtGroupTexInf* record, std::int32_t width, std::int32_t height) {
     record->flags.bits = (record->flags.bits & ~3u) | 1u;
     auto* device = process_graphics.get_device();

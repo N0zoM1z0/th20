@@ -11,10 +11,8 @@ void SprtInf::finish_stage() {
     this->activate_display(3);
 }
 void FrontInf::clear_spell_effects() {
-    (*reinterpret_cast<std::array<SprtInf*,2>*>(
-        reinterpret_cast<std::uint8_t*>(this)+0x88))[0]->finish_stage();
-    (*reinterpret_cast<std::array<SprtInf*,2>*>(
-        reinterpret_cast<std::uint8_t*>(this)+0x88))[1]->finish_stage();
+    timer_digits[0]->finish_stage();
+    timer_digits[1]->finish_stage();
 }
 // This is the immediate VM event path, unlike interrupt(), which also
 // notifies the callback and leaves the event pending until an update.

@@ -348,6 +348,12 @@ public:
     void set_position_through_pool(const FVector& position);
     void start_stage();
     void finish_stage();
+    std::int32_t age_value() const;
+    std::int32_t script_id_value() const;
+    std::uint32_t& color_ref();
+    void set_filter_mode(std::uint8_t value);
+    void fade_alpha(std::int32_t frames, std::int32_t mode,
+        std::uint8_t start, std::uint8_t end);
 };
 // Actual pooled storage; its constructor retains the shared child contracts.
 // The whole fixed-capacity owner follows the native array lifetime protocol.

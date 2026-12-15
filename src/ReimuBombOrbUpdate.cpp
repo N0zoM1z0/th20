@@ -1,6 +1,5 @@
 #include "FloatConstants.hpp"
 #include "ReimuBomb.hpp"
-#include "ReimuBombNativeViews.hpp"
 #include "Player.hpp"
 #include "EnemyController.hpp"
 #include "MotionMath.hpp"
@@ -15,7 +14,7 @@ void ReimuBombOrb::update() {
     if (age.changed()) {
         if (age.less_than(90)) {
             motion.set_motion_vector(player(0)->position_ref());
-            reinterpret_cast<ReimuMotionView*>(&motion)->add_orbit_radius(1.5f);
+            motion.add_orbit_radius(1.5f);
             motion.advance_angle(angular_step);
         } else if (age.less_than(90 + ordinal * 10)) {
             motion.set_motion_vector(player(0)->position_ref());

@@ -31,7 +31,7 @@ public:
     std::int32_t advance() override;
     std::int32_t update() override;
     std::int32_t draw() override;
-    void set_parameter_velocity(const FVector& value);
+    void set_velocity(const FVector& value);
     void set_angular_velocity(float value);
     std::int32_t cancel_rectangle(const FVector& rectangle_center,
                                   const FVector& rectangle_size,

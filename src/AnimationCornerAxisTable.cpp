@@ -3,7 +3,7 @@
 // This is original game .rdata, not executable .text credit.
 #include "AnimationCornerProjectionOwner.hpp"
 namespace th20 {
-extern const NativeQuadAxisLayout quad_anchor_offsets[2] = {
+extern const QuadAnchorOffsets quad_anchor_offsets[2] = {
     { { {-0.5f,  0.5f, -0.5f,  0.5f},
         { 0.0f,  1.0f,  0.0f,  1.0f},
         {-1.0f,  0.0f, -1.0f,  0.0f} } },

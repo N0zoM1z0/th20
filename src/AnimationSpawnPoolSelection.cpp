@@ -2,7 +2,7 @@
 
 namespace th20 {
 int SprtCtrlInf::prefer_alternate() {
-    return alternate_view;
+    return spawn_view;
 }
 RendererGroup* SprtCtrlInf::choose_renderer(int view) {
     auto* const views = &renderers;

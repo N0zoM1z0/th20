@@ -3,11 +3,10 @@
 #include "WindowState.hpp"
 #include <cstdint>
 namespace th20 {
-extern void __cdecl screen_draw_rect(const float* rectangle,std::uint32_t color);
 std::int32_t __cdecl screen_draw_fade(void* task) {
-    float rectangle[4]={0.0f,0.0f,static_cast<float>(window_state.scaled_width),
+    FloatRect rectangle={0.0f,0.0f,static_cast<float>(window_state.scaled_width),
         static_cast<float>(window_state.scaled_height)};
-    screen_draw_rect(rectangle,
+    screen_draw_rect(&rectangle,
         (static_cast<ScreenInf*>(task)->alpha<<24)|
         static_cast<ScreenInf*>(task)->param2);
     return 1;

@@ -2,23 +2,22 @@
 // The receiver shares the genuine previously proven 280B mode switch ABI,
 // but its native preparation uses the unadjusted viewport and point index 2.
 #include "Graphics.hpp"
-#include "NativeGraphicsModeAction.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Viewport.hpp"
 #include <cstdint>
 #include <d3d9.h>
 namespace th20 {
-void NativeGraphicsModeAction::set_clip(int index) {
-    static_cast<Graphics*>(this)->current_viewport=&static_cast<Graphics*>(this)->viewports[index];
-    recompute_current(static_cast<Graphics*>(this)->current_viewport,&static_cast<Graphics*>(this)->current_viewport->viewport);
-    prepare_device(static_cast<Graphics*>(this)->current_viewport);
-    static_cast<Graphics*>(this)->device->SetViewport(reinterpret_cast<const D3DVIEWPORT9*>(&static_cast<Graphics*>(this)->current_viewport->adjusted_viewport));
-    *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(current_animation_pool)+0xd0)=static_cast<float>(static_cast<Graphics*>(this)->current_viewport->offset_x);
-    *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(current_animation_pool)+0xd4)=static_cast<float>(static_cast<Graphics*>(this)->current_viewport->offset_y);
-    *reinterpret_cast<std::uint32_t*>(reinterpret_cast<unsigned char*>(current_animation_pool)+0xc8)=
-        *reinterpret_cast<std::uint32_t*>(&static_cast<Graphics*>(this)->current_viewport->points[2].x);
-    *reinterpret_cast<std::uint32_t*>(reinterpret_cast<unsigned char*>(current_animation_pool)+0xcc)=
-        *reinterpret_cast<std::uint32_t*>(&static_cast<Graphics*>(this)->current_viewport->points[2].y);
-    static_cast<Graphics*>(this)->unread_viewport_word=0;
+void Graphics::set_clip(int index) {
+    this->current_viewport=&this->viewports[index];
+    recompute_current(this->current_viewport,&this->current_viewport->viewport);
+    prepare_device(this->current_viewport);
+    this->device->SetViewport(reinterpret_cast<const D3DVIEWPORT9*>(&this->current_viewport->adjusted_viewport));
+    current_animation_pool->viewport_offset_x=static_cast<float>(this->current_viewport->offset_x);
+    current_animation_pool->viewport_offset_y=static_cast<float>(this->current_viewport->offset_y);
+    reinterpret_cast<std::uint32_t&>(current_animation_pool->viewport_origin_x)=
+        *reinterpret_cast<std::uint32_t*>(&this->current_viewport->points[2].x);
+    reinterpret_cast<std::uint32_t&>(current_animation_pool->viewport_origin_y)=
+        *reinterpret_cast<std::uint32_t*>(&this->current_viewport->points[2].y);
+    this->unread_viewport_word=0;
 }
 }

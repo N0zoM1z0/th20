@@ -14,7 +14,7 @@ std::int32_t EffectFanSparkInf::draw() {
         auto* current = segment_array->_Unchecked_begin();
         auto* finish = segment_array->_Unchecked_end();
         for (; current != finish; ++current) {
-            NativeRibbonSegment* const active = current;
+            RibbonSegment* const active = current;
             active->draw_fan(&position);
         }
     }

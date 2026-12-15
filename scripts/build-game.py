@@ -27,11 +27,7 @@ OUT = ROOT / "build" / "game"
 GAME_PROFILE = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2",
                 "/fp:precise", "/sdl", "/EHsc"]
 # Diagnostic variants of sources that already provide the same definitions.
-EXCLUDED_SOURCES = {
-    "src/BulletDrawRotationCxx14.cpp",
-    "src/BulletRunExtendedCommandsCxx14.cpp",
-    "src/StageResourceObjectDraw.for.cpp",
-}
+EXCLUDED_SOURCES: set[str] = set()
 LIBRARIES = [
     "libcmt.lib", "libcpmt.lib", "libvcruntime.lib", "libucrt.lib",
     "kernel32.lib", "user32.lib", "gdi32.lib", "ole32.lib", "oleaut32.lib",

@@ -18,7 +18,7 @@ std::int32_t SprtCtrlInf::draw_strip_mode9(SprtInf* animation,
     if (vertex_count<3) return -1;
     if (!animation_draw_enabled(animation)) return -1;
     if ((animation->base.flags.state_flags&1u)==0) return -1;
-    if (*reinterpret_cast<const std::uint8_t*>(reinterpret_cast<const std::uint8_t*>(animation)+0x493)==0) return -1;
+    if (animation->base.color_channels.alpha==0) return -1;
     if (quad_count)
         flush_draws();
     if (((animation->base.flags.state_flags>>21)&1u)==0) {

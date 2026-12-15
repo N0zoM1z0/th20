@@ -7,14 +7,14 @@
 // No source padding, assembly or fake side effects are needed.
 #include "SprtCtrlInf.hpp"
 #include "AnimationFile.hpp"
-#include "NativeRendererRandomPulse.hpp"
+#include "GameRandom.hpp"
 #include "EffectParameters.hpp"
 #include <d3d9.h>
 #include <d3dx9tex.h>
 #include <array>
 #include <cstdint>
 namespace th20 {
-extern NativeRendererRandomPulse native_renderer_pulse_5ba4c4;
+extern GameRandom progress_random;
 void SprtCtrlInf::blit_surface_effect(
         std::int32_t file_index,std::int32_t texture_index,
         IDirect3DSurface9* source,const RECT* dest_rect,
@@ -52,11 +52,11 @@ void SprtCtrlInf::blit_surface_effect(
                     // Access the same four original packed color lanes twice,
                     // keeping C++ integer promotion signed before division.
                     pixel->channels.green=static_cast<std::uint8_t>(
-                        staging.channels.green-(staging.channels.green*native_renderer_pulse_5ba4c4.random_byte())/0x300);
+                        staging.channels.green-(staging.channels.green*progress_random.random_byte())/0x300);
                     pixel->channels.blue=static_cast<std::uint8_t>(
-                        staging.channels.blue-(staging.channels.blue*native_renderer_pulse_5ba4c4.random_byte())/0x300);
+                        staging.channels.blue-(staging.channels.blue*progress_random.random_byte())/0x300);
                     pixel->channels.red=static_cast<std::uint8_t>(
-                        staging.channels.red-(staging.channels.red*native_renderer_pulse_5ba4c4.random_byte())/0x500);
+                        staging.channels.red-(staging.channels.red*progress_random.random_byte())/0x500);
                     pixel->channels.alpha=0xff;
                     ++pixel;
                 }

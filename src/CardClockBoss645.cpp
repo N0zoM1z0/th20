@@ -39,12 +39,12 @@ void CardInf::process_clock() {
         if (current_game_controller->restart()==0) {
             const std::int32_t encoded=this->encoded_time;
             std::int32_t diff=session.clamped_stage();
-            auto* record=current_replay_record->primary_record(diff)+0x1c;
+            auto* record=reinterpret_cast<std::uint8_t*>(current_replay_record->recorded_stage(diff)->spell_times);
             const std::uint32_t offset=this->capture_index*4;
             *reinterpret_cast<std::int32_t*>(record+offset)=encoded;
         } else {
             std::int32_t diff=session.clamped_stage();
-            auto* record=current_replay_record->alternate_record(diff)+0x1c;
+            auto* record=reinterpret_cast<std::uint8_t*>(current_replay_record->stage(diff)->spell_times);
             const std::uint32_t offset=this->capture_index*4;
             this->encoded_time=*reinterpret_cast<std::int32_t*>(record+offset);
             if(this->invalid_encoded_time()) this->encode_time(999,99);

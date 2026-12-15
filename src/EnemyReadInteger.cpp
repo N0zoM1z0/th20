@@ -15,22 +15,18 @@ namespace th20 {
 extern std::int32_t achievement_stage_mode;
 std::int32_t starting_new_game();
 
-// Borrow the native receivers for methods used only by this reader.
-struct EnemyMarkedCountView : EnemyCtrlInf {
-    std::int32_t marked_enemy_count();
-};
-
-struct EnemyAnimationScriptView : SprtInf {
-    std::int32_t script_index() const;
-};
-static_assert(sizeof(EnemyMarkedCountView) == sizeof(EnemyCtrlInf));
-static_assert(sizeof(EnemyAnimationScriptView) == sizeof(SprtInf));
-
-std::int32_t EnemyAnimationScriptView::script_index() const {
+std::int32_t SprtInf::script_id_value() const {
     return static_cast<std::int16_t>(base.script_id);
 }
 
-std::int32_t EnemyMarkedCountView::marked_enemy_count() {
+// The native casts of conditional x87 results wait for floating-point exceptions.
+#pragma float_control(push)
+#pragma float_control(except, on)
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t EnemyCtrlInf::marked_enemy_count() {
     std::int32_t count = 0;
     {
         auto& list = enemies;
@@ -46,12 +42,6 @@ std::int32_t EnemyMarkedCountView::marked_enemy_count() {
     return count;
 }
 
-// The native casts of conditional x87 results wait for floating-point exceptions.
-#pragma float_control(push)
-#pragma float_control(except, on)
-} // namespace th20
-
-using namespace th20;
 
 std::int32_t EnemyInf::read_integer(std::int32_t index) {
     switch (index) {
@@ -87,7 +77,7 @@ std::int32_t EnemyInf::read_integer(std::int32_t index) {
     case -9963: return static_cast<std::int32_t>(context->enemy_controller()->selected(0)->position_ref().x);
     case -9962: return static_cast<std::int32_t>(context->enemy_controller()->selected(0)->position_ref().y);
     case -9961:
-        return reinterpret_cast<EnemyAnimationScriptView*>(state.animations[0].handle.resolve())->script_index();
+        return state.animations[0].handle.resolve()->script_id_value();
     case -9959: return state.difficulty;
     case -9885: return session.mode();
     case -9954: return state.health.get_health();
@@ -100,7 +90,7 @@ std::int32_t EnemyInf::read_integer(std::int32_t index) {
     case -9947: return context->enemy_controller()->capture_eligible_value();
     case -9946: return context->enemy_controller()->count();
     case -9908: return context->enemy_controller()->visible_enemy_count();
-    case -9889: return static_cast<EnemyMarkedCountView*>(context->enemy_controller())->marked_enemy_count();
+    case -9889: return context->enemy_controller()->marked_enemy_count();
     case -9945: return context->player_record()->profile_kind();
     case -9944: return static_cast<std::int32_t>(geometry::distance_xy(position_ref(), context->player()->position_ref()));
     case -9874:

@@ -517,3 +517,44 @@ copies (`reinterpret_cast<std::uint32_t&>(viewport_origin_x)`).
 Oracles: all objects rebuilt; all 3,815 units exact; game links and runs to
 player select; PI unchanged (the documented `native_quad_vertices` static
 colors).
+
+### Overlay views, library identities and Native types — 2026-12-15
+
+Question: which real owner, library function or record does each remaining
+overlay view, address-named adapter and `Native*` type stand for?
+
+- Views folded into their owners: particle accessors, the five stage-clear
+  and two enemy-reader views, the Reimu bomb views, the surface getters and
+  the fade helper (`SprtInf`, `SprtGroupInf`, `PlayerRecord`, `GameInf`,
+  `EnemyCtrlInf`, `Motion`, `HitInf`), the viewport/clip methods (the empty
+  `NativeGraphicsModeAction` base of `Graphics`), the texture creators
+  (`SprtCtrlInf`), and the random pulse (`GameRandom::random_byte`).
+  Several were duplicates of existing functions at the same address:
+  `mesh_x/mesh_y` are `WindowState::offset_x_value/offset_y_value`,
+  `select_card_table` is `PlayerTable::restore_stage`, the damage-handle
+  setter is `DamageHandle::set_position`.
+- Library and compiler identities: the 35-byte tangent adapter is UCRT
+  `tanf`, the snapshot formatter is `sprintf_s`, the strided construction
+  loop is the compiler's vector constructor iterator (`??_H`, emitted for a
+  real `ColoredVertex vertices[4]`), and `NativePointerArray::slot` is the
+  ICF-folded `std::array<T*,N>::operator[]` (0x00414580). The FrontInf
+  constructor's `{nullptr}` aggregate initialization reproduces the
+  first-element store plus zero fill.
+- Records typed: `FloatRect` for screen rectangles, `TextRect`/`TextExtent`
+  for glyph text, the player shot header's option script and option offset
+  tables, the replay stage spell times, card flag bits (`info_at_bottom`,
+  `keep_stage_background`) and the stage background spell table base.
+- 22 `Native*` record types got plain names (`AnmGroupHeader`,
+  `RibbonSegment`, `GlyphRenderJob`, `HandleGeneration`, ...).
+- Three diagnostic source variants that duplicated linked bodies
+  (`StageResourceObjectDraw.for.cpp`, two `*Cxx14.cpp`) were removed.
+
+Kept on purpose: `GlyphTaskListAccess::push_back` (0x004162F0) is the
+original STL's `list::push_back(T&&)`, which calls `std::move` as a function;
+this compiler's STL treats `std::move` as an intrinsic and emits a 33-byte
+body, so the 56-byte original is written out. The card spell background
+entry keeps its byte-offset form (`CARD_SCRIPT_ENTRY`): natural indexing
+emits 22 more bytes.
+
+Oracles: all objects rebuilt; all 3,815 units exact; game links and runs;
+PI unchanged; link-time aliases 85 to 78.

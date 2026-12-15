@@ -30,7 +30,7 @@ std::int32_t SprtCtrlInf::create_uploaded_texture(
     const std::int32_t clip_w=width>clipped_width?clipped_width:width;
     const std::int32_t clip_h=height>clipped_height?clipped_height:height;
     RECT source_rect{left,top,left+clip_w,top+clip_h};
-    if (reinterpret_cast<const NativeAnmGroupHeader*>(record->header)->high_resolution!=0 && 2.0f>window_state.scale) {
+    if (reinterpret_cast<const AnmGroupHeader*>(record->header)->high_resolution!=0 && 2.0f>window_state.scale) {
         width=static_cast<std::int32_t>(static_cast<float>(width)*window_state.scale*0.5f);
         height=static_cast<std::int32_t>(static_cast<float>(height)*window_state.scale*0.5f);
     }
@@ -42,7 +42,7 @@ std::int32_t SprtCtrlInf::create_uploaded_texture(
     record->texture->GetSurfaceLevel(0,&surface);
 
     if (D3DXLoadSurfaceFromFileInMemory(surface,nullptr,&dest_rect,
-        record->external_bytes,record->external_size,&source_rect,(reinterpret_cast<const NativeAnmGroupHeader*>(record->header)->high_resolution!=0 && 2.0f>window_state.scale) ? 0x30004 : D3DX_FILTER_NONE,0,nullptr)!=D3D_OK) {
+        record->external_bytes,record->external_size,&source_rect,(reinterpret_cast<const AnmGroupHeader*>(record->header)->high_resolution!=0 && 2.0f>window_state.scale) ? 0x30004 : D3DX_FILTER_NONE,0,nullptr)!=D3D_OK) {
         if (surface!=nullptr) {surface->Release();surface=nullptr;}
         return -1;
     }

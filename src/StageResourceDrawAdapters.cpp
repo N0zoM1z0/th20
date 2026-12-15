@@ -2,7 +2,6 @@
 
 #include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
-#include "NativeGraphicsModeAction.hpp"
 
 namespace th20 {
 
@@ -12,12 +11,12 @@ std::int32_t __fastcall graphics_enable_depth_writes(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
 void stage_resource_select_viewport(std::int32_t index) {
-    reinterpret_cast<NativeGraphicsModeAction&>(process_graphics)
+    process_graphics
         .select_camera_viewport(index);
 }
 
 void stage_resource_set_clip(std::int32_t index) {
-    reinterpret_cast<NativeGraphicsModeAction&>(process_graphics)
+    process_graphics
         .set_clip(index);
 }
 

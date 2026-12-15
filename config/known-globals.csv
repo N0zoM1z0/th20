@@ -70,8 +70,8 @@ address,name,module,confidence,evidence
 0x005C06A0,th20::secondary_stage_background,StageResource,high,Secondary background publication and game transition consumers.
 0x0056FA4C,th20::constants::stage_cull_distance,Constants,high,Native read-only 3100.0f squared by background initialization.
 0x0056F7C8,th20::stage_world_identity,StageResource,high,Complete file-backed 4x4 identity matrix copied before D3DXMatrixTranslation.
-0x00573170,th20::native_feedback_x_enter,PlayerFeedback,high,Native PlayerFeedback entry/exit hysteresis boundary; file-backed float.
-0x0057316C,th20::native_feedback_x_exit,PlayerFeedback,high,Native PlayerFeedback entry/exit hysteresis boundary; file-backed float.
+0x00573170,th20::feedback_enter_x,PlayerFeedback,high,Native PlayerFeedback entry/exit hysteresis boundary; file-backed float.
+0x0057316C,th20::feedback_exit_x,PlayerFeedback,high,Native PlayerFeedback entry/exit hysteresis boundary; file-backed float.
 0x0056C8DC,th20::constants::three_and_a_half,Constants,high,Original shared float; independently identified consumers and file-backed value.
 0x00570560,th20::constants::forty,Constants,high,Original shared float; independently identified consumers and file-backed value.
 0x0056ED14,th20::constants::two_hundred_twenty_four,Constants,high,Original shared float; independently identified consumers and file-backed value.

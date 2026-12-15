@@ -5,5 +5,5 @@
 // value-initializing all three would insert nonoriginal early memset calls.
 #include "NativePolygonSegmentSlot.hpp"
 namespace th20 {
-NativePolygonSegmentSlot::NativePolygonSegmentSlot() noexcept : radius{} {}
+PolygonSegment::PolygonSegment() noexcept : radius{} {}
 } // namespace th20

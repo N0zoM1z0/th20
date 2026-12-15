@@ -9,7 +9,6 @@
 #include "IntrusiveLink.hpp"
 #include <cstdint>
 namespace th20 {
-struct NativeAnimationFlagByte4b0 { std::uint8_t bit0 : 1; std::uint8_t bit1 : 1; std::uint8_t other : 6; };
 void SprtCtrlInf::detach_file(SprtGroupInf* file,char flag) {
     if(file == nullptr) { } else {
         for(std::int32_t view=0;view<1;++view) {
@@ -20,10 +19,10 @@ void SprtCtrlInf::detach_file(SprtGroupInf* file,char flag) {
                 for(;iterator.differs(end);iterator.advance()) {
                     IntrusiveLink<SprtInf>* link=iterator.get();
                     if (link->node_access()->base.script_file_id==file->id &&
-                        (static_cast<std::uint8_t>(flag)==0 || reinterpret_cast<NativeAnimationFlagByte4b0&>(link->node_access()->base.flags.lifetime_flags).bit1 == 0)) {
+                        (static_cast<std::uint8_t>(flag)==0 || link->node_access()->base.flags.lifetime_bits.keep_on_file_detach == 0)) {
                         link->node_access()->retirement_state=1;
                     } else if(link->node_access()->base.sprite_file_id==file->id &&
-                        (static_cast<std::uint8_t>(flag)==0 || reinterpret_cast<NativeAnimationFlagByte4b0&>(link->node_access()->base.flags.lifetime_flags).bit1 == 0)) {
+                        (static_cast<std::uint8_t>(flag)==0 || link->node_access()->base.flags.lifetime_bits.keep_on_file_detach == 0)) {
                         link->node_access()->retirement_state=1;
                     }
                 }
@@ -35,10 +34,10 @@ void SprtCtrlInf::detach_file(SprtGroupInf* file,char flag) {
                 for(;iterator.differs(end);iterator.advance()) {
                     IntrusiveLink<SprtInf>* link=iterator.get();
                     if (link->node_access()->base.script_file_id==file->id &&
-                        (static_cast<std::uint8_t>(flag)==0 || reinterpret_cast<NativeAnimationFlagByte4b0&>(link->node_access()->base.flags.lifetime_flags).bit1 == 0)) {
+                        (static_cast<std::uint8_t>(flag)==0 || link->node_access()->base.flags.lifetime_bits.keep_on_file_detach == 0)) {
                         link->node_access()->retirement_state=1;
                     } else if(link->node_access()->base.sprite_file_id==file->id &&
-                        (static_cast<std::uint8_t>(flag)==0 || reinterpret_cast<NativeAnimationFlagByte4b0&>(link->node_access()->base.flags.lifetime_flags).bit1 == 0)) {
+                        (static_cast<std::uint8_t>(flag)==0 || link->node_access()->base.flags.lifetime_bits.keep_on_file_detach == 0)) {
                         link->node_access()->retirement_state=1;
                     }
                 }

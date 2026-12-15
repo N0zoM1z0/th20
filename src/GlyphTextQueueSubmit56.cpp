@@ -1,12 +1,10 @@
-// Whole original 56B GDI glyph text submission bridge at 0x004162F0.
-// The caller-owned std::function arrives by rvalue reference and is moved
-// into the queue. MSVC's real std::_Unfancy pointer forwarding is
-// physically present in the original 56B method at native E8 +0x0D.
+// std::pmr::list<std::function<void()>>::push_back(T&&) as the original STL
+// compiled it (0x004162F0); see GlyphTaskListAccess.
 #include "NativeGlyphTextQueueView.hpp"
 #include <memory>
 #include <utility>
 namespace th20 {
-void NativeGlyphQueueView::submit(std::function<void()>&& task) {
-    append_4131e0(child_04, std::move(*std::_Unfancy(&task)));
+void GlyphTaskListAccess::push_back(std::function<void()>&& task) {
+    emplace_node(head, std::move(*std::_Unfancy(&task)));
 }
 }

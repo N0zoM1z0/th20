@@ -3,7 +3,7 @@
 #include "SprtCtrlInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "GameRandom.hpp"
-#include "NativeAnimationFadeConfig86.hpp"
+#include <cstdint>
 #include "Player.hpp"
 #include "WindowState.hpp"
 #include "ScalarMath.hpp"
@@ -94,7 +94,7 @@ std::int32_t EffectStoneGaugeLineInf::configure(const EffectParameters& paramete
                     parameters.displacement.y * window_state.scale_value() * 0.5f};
     offset = Vector2(0.0f,0.0f);
     animation->set_layer(5);
-    reinterpret_cast<NativeAnimationFadeConfig86*>(animation)->interpolate_channel(30,0,255,0);
+    animation->fade_alpha(30,0,255,0);
     animation->set_layer(34);
     animation->set_scale_mode(2);
     animation->set_blend_mode(1);

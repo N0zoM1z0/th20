@@ -37,6 +37,9 @@ public:
     std::int32_t prepare_stage_frame();
     void set_unread_game_flag(std::uint32_t value);
     void mark_dialogue_complete();
+    // Stage clear: set the clearing flag and restart the finish countdown.
+    void begin_stage_clear();
+    bool hide_clear_status() const;
     std::int32_t conclude_dialogue();
     void request_stage_finish();
     int update_suppressed() const;

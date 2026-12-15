@@ -227,8 +227,6 @@ public:
     void set_angle(float value);
     void set_width(float value);
     void set_speed(float value);
-    void set_infinite_velocity(const FVector& value);
-    void set_infinite_angular_velocity(float value);
     void set_handle(std::uint32_t value);
     virtual std::int32_t advance_command0();
     virtual std::int32_t advance_command1();      // slot 54; base returns 0

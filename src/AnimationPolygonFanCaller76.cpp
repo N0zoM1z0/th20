@@ -3,7 +3,7 @@
 #include "SprtCtrlInf.hpp"
 #include <cstdint>
 namespace th20 {
-void NativePolygonSegmentSlot::draw_polygon_fan(const Vector2* center) {
+void PolygonSegment::draw_polygon_fan(const Vector2* center) {
     auto* const color_array = &colors;
     const PackedColor* const color_data = &(*color_array)[0];
     const Vector2* const points = perimeter.data();

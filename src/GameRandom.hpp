@@ -24,6 +24,8 @@ struct GameRandom {
     // next requires a nonzero modulus; next_word takes raw engine bits.
     void seed(std::uint32_t value);
     std::uint32_t last_value();
+    // Advances the engine and returns its low byte (0x00449D20).
+    std::uint8_t random_byte();
     void clear_unread_counter();
     std::uint32_t next();
     std::uint16_t next_word();

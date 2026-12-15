@@ -30,11 +30,8 @@ void SprtGroupInf::load_script(SprtInf* animation, std::int32_t script_index) {
         animation->update_callback = nullptr;
         current_animation_pool->update_animation(animation);
 
-        // This owner is still opaque; native x86 independently accesses a
-        // real writable counter at pool-owner +0xB8. Byte addressing here
-        // documents only this observed member, not a fabricated full class.
-        *reinterpret_cast<std::uint32_t*>(reinterpret_cast<unsigned char*>(current_animation_pool) + 0xb8) =
-        *reinterpret_cast<std::uint32_t*>(reinterpret_cast<unsigned char*>(current_animation_pool) + 0xb8) + 1;
+        current_animation_pool->script_load_count =
+        current_animation_pool->script_load_count + 1;
         if (animation->base.flags.render_bits.mode == 2)
             animation->base.flags.render_bits.mode = 1;
     }

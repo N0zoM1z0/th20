@@ -15,6 +15,7 @@
 #include "EclRuntime.hpp"
 #include "Bullet.hpp"
 #include "LaserParameters.hpp"
+#include "LaserInfiniteInf.hpp"
 #include "WeaponStoneInfo.hpp"
 #include "PlayerRecord.hpp"
 #include "ClockScalar.hpp"
@@ -1865,7 +1866,7 @@ int EnemyState::execute_opcode() {
         value.y = float_argument(2);
         if (laser != nullptr) {
             value.z = 0.0f;
-            laser->set_infinite_velocity(value);
+            static_cast<LaserInfiniteInf*>(laser)->set_velocity(value);
         }
         break;
     }
@@ -1894,7 +1895,7 @@ int EnemyState::execute_opcode() {
         auto* controller = context->laser_controller();
         const auto handle = integer_argument(0);
         if (auto* laser = controller->find_laser(handle))
-            laser->set_infinite_angular_velocity(float_argument(1));
+            static_cast<LaserInfiniteInf*>(laser)->set_angular_velocity(float_argument(1));
         break;
     }
     case 714: {

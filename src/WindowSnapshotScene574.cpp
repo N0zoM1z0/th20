@@ -19,8 +19,6 @@ bool game_file_exists(const char* filename);
 extern InputButtonState* process_input_views[4];
 extern const char snapshot_directory_name[9];
 extern const char snapshot_filename_format[14];
-int __cdecl native_snapshot_format_41f220(char* out, std::size_t capacity,
-                                           const char* pattern, std::int32_t number);
 
 void WindowState::prepare_present() {
     current_animation_pool->prepare_frame();
@@ -38,7 +36,7 @@ void WindowState::prepare_present() {
         char filename[256];
         std::int32_t index=0;
         for (;index<10000;++index) {
-            native_snapshot_format_41f220(filename,sizeof filename,
+            sprintf_s(filename,sizeof filename,
                     snapshot_filename_format,index);
             target=window_state.user_data_directory;
             target/=snapshot_directory_name;

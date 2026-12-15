@@ -3,7 +3,6 @@
 #include "Vector3.hpp"
 #include "GameRandom.hpp"
 #include <cstdint>
-#include "NativeAnimationFadeConfig86.hpp"
 namespace th20 {
 extern GameRandom progress_random;
 void __fastcall set_animation_flag_byte_01_one(SprtInf* animation);
@@ -28,7 +27,7 @@ std::int32_t EffectLineEffectInf::configure_pink(const FVector& position, std::i
     animation->set_position(position);
     animation->set_layer(15);
     set_animation_flag_byte_01_one(animation);
-    reinterpret_cast<NativeAnimationFadeConfig86*>(animation)->interpolate_channel(64,0,255,0);
+    animation->fade_alpha(64,0,255,0);
     return 0;
 }
 }

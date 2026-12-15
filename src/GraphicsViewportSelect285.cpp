@@ -1,4 +1,4 @@
-#include "NativeGraphicsModeAction.hpp"
+#include "Graphics.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Vector3.hpp"
 
@@ -15,7 +15,7 @@ void cross_vector3(FVector& output, const FVector& left, const FVector& right) {
     output.z = left.x * right.y - left.y * right.x;
 }
 
-void NativeGraphicsModeAction::recompute_view(ViewportState* state) {
+void Graphics::recompute_view(ViewportState* state) {
     if (current_animation_pool)
         current_animation_pool->flush_draws();
 
@@ -41,22 +41,22 @@ void NativeGraphicsModeAction::recompute_view(ViewportState* state) {
     normalize_vector3(state->right, state->right);
 }
 
-void NativeGraphicsModeAction::select_camera_viewport(int index) {
-    static_cast<Graphics*>(this)->current_viewport = &static_cast<Graphics*>(this)->viewports[index];
-    recompute_current(static_cast<Graphics*>(this)->current_viewport, &static_cast<Graphics*>(this)->current_viewport->viewport);
-    recompute_view(static_cast<Graphics*>(this)->current_viewport);
-    static_cast<Graphics*>(this)->device->SetViewport(
-        reinterpret_cast<const D3DVIEWPORT9*>(&static_cast<Graphics*>(this)->current_viewport->adjusted_viewport));
+void Graphics::select_camera_viewport(int index) {
+    this->current_viewport = &this->viewports[index];
+    recompute_current(this->current_viewport, &this->current_viewport->viewport);
+    recompute_view(this->current_viewport);
+    this->device->SetViewport(
+        reinterpret_cast<const D3DVIEWPORT9*>(&this->current_viewport->adjusted_viewport));
 
     current_animation_pool->viewport_offset_x =
-        static_cast<float>(static_cast<Graphics*>(this)->current_viewport->offset_x);
+        static_cast<float>(this->current_viewport->offset_x);
     current_animation_pool->viewport_offset_y =
-        static_cast<float>(static_cast<Graphics*>(this)->current_viewport->offset_y);
-    static_cast<Graphics*>(this)->unread_viewport_word = 0;
+        static_cast<float>(this->current_viewport->offset_y);
+    this->unread_viewport_word = 0;
     reinterpret_cast<std::uint32_t&>(current_animation_pool->viewport_origin_x) =
-        *reinterpret_cast<const std::uint32_t*>(&static_cast<Graphics*>(this)->current_viewport->points[2].x);
+        *reinterpret_cast<const std::uint32_t*>(&this->current_viewport->points[2].x);
     reinterpret_cast<std::uint32_t&>(current_animation_pool->viewport_origin_y) =
-        *reinterpret_cast<const std::uint32_t*>(&static_cast<Graphics*>(this)->current_viewport->points[2].y);
+        *reinterpret_cast<const std::uint32_t*>(&this->current_viewport->points[2].y);
 }
 
 } // namespace th20

@@ -6,8 +6,8 @@
 namespace th20 {
 // Actual physical descriptor table starts at PE VA 0x005AE078. The PE owns
 // the contents, this translation unit only declares the borrowed data.
-extern const NativeGlyphPixelFormat glyph_pixel_formats[];
-const NativeGlyphPixelFormat* AflDIB::find_pixel_format(
+extern const GlyphPixelFormat glyph_pixel_formats[];
+const GlyphPixelFormat* AflDIB::find_pixel_format(
     std::int32_t format) {
     std::int32_t index=0;
     for (; glyph_pixel_formats[index].code!=-1 &&

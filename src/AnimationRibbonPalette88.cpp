@@ -5,7 +5,7 @@
 #include "EffectParameters.hpp"
 #include <cstdint>
 namespace th20 {
-void NativeRibbonSegment::initialize_ribbon_palette(std::uint32_t packed) {
+void RibbonSegment::initialize_ribbon_palette(std::uint32_t packed) {
     {
     auto* color_fields=&vertex_colors;
     PackedColor color(packed);

@@ -7,7 +7,8 @@
 #include "FrontInfDialogueCommand626.hpp"
 #include "Graphics.hpp"
 #include "InputState.hpp"
-#include "NativeParticleAnimationAccess.hpp"
+#include "Animation.hpp"
+#include <cstdint>
 #include "NativeScreenShakeChannels.hpp"
 #include "PlayerRecord.hpp"
 #include "Session.hpp"
@@ -120,28 +121,21 @@ failed:
     return nullptr;
 }
 
+std::int32_t PlayerRecord::clamped_red_stones_summoned() { red_stones_summoned = std::clamp(red_stones_summoned, 0, 999999); return red_stones_summoned; }
+std::int32_t PlayerRecord::clamped_blue_stones_summoned() { blue_stones_summoned = std::clamp(blue_stones_summoned, 0, 999999); return blue_stones_summoned; }
+std::int32_t PlayerRecord::clamped_yellow_stones_summoned() { yellow_stones_summoned = std::clamp(yellow_stones_summoned, 0, 999999); return yellow_stones_summoned; }
+std::int32_t PlayerRecord::clamped_green_stones_summoned() { green_stones_summoned = std::clamp(green_stones_summoned, 0, 999999); return green_stones_summoned; }
+
+void GameInf::begin_stage_clear() {
+    game_flags.bits |= 0x40u;
+    finish_frames = 0;
+}
+
+bool GameInf::hide_clear_status() const {
+    return (game_flags.bits >> 4) & 1u;
+}
+
 namespace {
-struct StageClearRecordView : PlayerRecord {
-    std::int32_t clamped_red_stones_summoned() { red_stones_summoned = std::clamp(red_stones_summoned, 0, 999999); return red_stones_summoned; }
-    std::int32_t clamped_blue_stones_summoned() { blue_stones_summoned = std::clamp(blue_stones_summoned, 0, 999999); return blue_stones_summoned; }
-    std::int32_t clamped_yellow_stones_summoned() { yellow_stones_summoned = std::clamp(yellow_stones_summoned, 0, 999999); return yellow_stones_summoned; }
-    std::int32_t clamped_green_stones_summoned() { green_stones_summoned = std::clamp(green_stones_summoned, 0, 999999); return green_stones_summoned; }
-};
-
-struct StageClearGameView {
-    void begin_stage_clear();
-    bool hide_clear_status() const;
-};
-
-void StageClearGameView::begin_stage_clear() {
-    reinterpret_cast<GameInf*>(this)->game_flags.bits |= 0x40u;
-    reinterpret_cast<GameInf*>(this)->finish_frames = 0;
-}
-
-bool StageClearGameView::hide_clear_status() const {
-    return (reinterpret_cast<const GameInf*>(this)->game_flags.bits >> 4) & 1u;
-}
-
 // Original Shift-JIS clear-status labels, in draw order.
 constexpr char clear_status[] = "\x83\x4e\x83\x8a\x83\x41\x83\x58\x83\x65\x81\x5b\x83\x5e\x83\x58";
 constexpr char red_level[] = "\x90\xd4\x82\xcc\x88\xd9\x95\xcf\x83\x8c\x83\x78\x83\x8b\x81\x40\x81\x40\x81\x40%d";
@@ -155,17 +149,16 @@ constexpr char clear_bonus[] = "\x83\x4e\x83\x8a\x83\x41\x83\x7b\x81\x5b\x83\x69
 #define STAGE_CLEAR_INPUT(index, mask) \
     (!((((index) & 1) == 1) || !process_input_views[index]) \
         ? process_input_views[index]->pressed_bits(mask) : 0u)
-#define STAGE_CLEAR_RECORD(index) reinterpret_cast<StageClearRecordView*>(player_record(index))
 
 std::int32_t StageClearInf::update() {
     switch (state) {
     case 1:
-        reinterpret_cast<StageClearGameView*>(current_game_controller)->begin_stage_clear();
+        current_game_controller->begin_stage_clear();
         panel_handle = file->spawn("front", 111, -1, nullptr);
         bonus = session.clamped_stage() * 100000;
         bonus += player_record(0)->clamped_point_value_bonus() *
-            (STAGE_CLEAR_RECORD(0)->clamped_red_stones_summoned() + STAGE_CLEAR_RECORD(0)->clamped_blue_stones_summoned() +
-             STAGE_CLEAR_RECORD(0)->clamped_green_stones_summoned() + STAGE_CLEAR_RECORD(0)->clamped_yellow_stones_summoned());
+            (player_record(0)->clamped_red_stones_summoned() + player_record(0)->clamped_blue_stones_summoned() +
+             player_record(0)->clamped_green_stones_summoned() + player_record(0)->clamped_yellow_stones_summoned());
         bonus += (player_record(0)->stone_level_red() + player_record(0)->stone_level_blue() +
                   player_record(0)->stone_level_green() + player_record(0)->stone_level_yellow()) * 100000;
         bonus -= bonus % 10;
@@ -205,26 +198,25 @@ std::int32_t StageClearInf::update() {
 
 std::int32_t StageClearInf::draw() {
     if (panel_handle.is_valid() &&
-        !reinterpret_cast<StageClearGameView*>(current_game_controller)->hide_clear_status()) {
+        !current_game_controller->hide_clear_status()) {
         // Native constructs the heading position before resetting the text style.
         // The actual heading render below uses a separate temporary.
         [[maybe_unused]] const FVector header_position{224.0f, 200.0f, 0.0f};
         current_ascii->reset_style();
-        const auto alpha = reinterpret_cast<const AnimationColorChannels*>(&reinterpret_cast<NativeParticleAnimationAccess*>(
-            panel_handle.resolve())->color_ref())->alpha;
+        const auto alpha = reinterpret_cast<const AnimationColorChannels*>(&panel_handle.resolve()->color_ref())->alpha;
         {
             current_ascii->set_alpha(alpha);
             current_ascii->set_japanese_font(4);
             current_ascii->set_alignment(0, 0);
         }
         current_ascii->JPrintf({224.0f, 200.0f, 0.0f}, clear_status);
-        const auto red = STAGE_CLEAR_RECORD(0)->clamped_red_stones_summoned();
+        const auto red = player_record(0)->clamped_red_stones_summoned();
         current_ascii->JPrintf({224.0f, 230.0f, 0.0f}, red_level, red);
-        const auto blue = STAGE_CLEAR_RECORD(0)->clamped_blue_stones_summoned();
+        const auto blue = player_record(0)->clamped_blue_stones_summoned();
         current_ascii->JPrintf({224.0f, 250.0f, 0.0f}, blue_level, blue);
-        const auto yellow = STAGE_CLEAR_RECORD(0)->clamped_yellow_stones_summoned();
+        const auto yellow = player_record(0)->clamped_yellow_stones_summoned();
         current_ascii->JPrintf({224.0f, 270.0f, 0.0f}, yellow_level, yellow);
-        const auto green = STAGE_CLEAR_RECORD(0)->clamped_green_stones_summoned();
+        const auto green = player_record(0)->clamped_green_stones_summoned();
         current_ascii->JPrintf({224.0f, 290.0f, 0.0f}, green_level, green);
         char bonus_text[256];
         format_grouped_score(bonus_text, sizeof(bonus_text), bonus);
@@ -235,7 +227,7 @@ std::int32_t StageClearInf::draw() {
     if (!current_game_controller) {
         return 1;
     }
-    if (reinterpret_cast<StageClearGameView*>(current_game_controller)->hide_clear_status() || state != 4) {
+    if (current_game_controller->hide_clear_status() || state != 4) {
         panel_handle.clear_flag0_recursively();
         return 1;
     } else {
@@ -244,5 +236,4 @@ std::int32_t StageClearInf::draw() {
     return 1;
 }
 
-#undef STAGE_CLEAR_RECORD
 #undef STAGE_CLEAR_INPUT

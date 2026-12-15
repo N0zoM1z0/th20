@@ -15,12 +15,6 @@ std::uint32_t __fastcall animation_draw_enabled(SprtInf*);
 std::int32_t __fastcall graphics_enable_depth_writes(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 extern const Matrix4 animation_identity_matrix;
-// Original native ECX +0x20/+0x24 WindowState integer field getters,
-// folded with existing 17B member getter heads. Source identifiers unknown.
-struct NativeMeshWindowGetter {
-    std::int32_t mesh_x();
-    std::int32_t mesh_y();
-};
 // Genuine 14B ECX-returning-this matrix view method alias. The physical
 // head is folded with the existing constructor; both calls before each
 // D3DX matrix multiply are real original E8, not duplicate code credit.
@@ -71,9 +65,9 @@ std::int32_t SprtCtrlInf::draw_world_strip(
         animation->entity_position.x+animation->base.position_offset.x;
     if (!animation->base.flags.placement_bits.viewport_placement_mode && !animation->parent) {
         world.elements[3][0]+=static_cast<float>(
-            reinterpret_cast<NativeMeshWindowGetter*>(&window_state)->mesh_x());
+            window_state.offset_x_value());
         world.elements[3][1]+=static_cast<float>(
-            reinterpret_cast<NativeMeshWindowGetter*>(&window_state)->mesh_y());
+            window_state.offset_y_value());
     }
     world.elements[3][1]=animation->base.position.y +
         animation->entity_position.y+animation->base.position_offset.y;

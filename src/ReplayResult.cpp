@@ -34,8 +34,8 @@ void FrontInf::clear_replay_front_handle() {
 }
 
 void FrontInf::clear_replay_front_panels() {
-    (*timer_digits.slot(0))->clear_flag0_recursively();
-    (*timer_digits.slot(1))->clear_flag0_recursively();
+    (timer_digits[0])->clear_flag0_recursively();
+    (timer_digits[1])->clear_flag0_recursively();
 }
 
 void MsgInf::clear_replay_dialogue_handles() {

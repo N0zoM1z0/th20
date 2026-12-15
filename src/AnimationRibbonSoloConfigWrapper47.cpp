@@ -12,6 +12,6 @@ std::int32_t __cdecl configure_ribbon_solo_group(
         EffectFanSparkInf,SprtInf*>(
         reinterpret_cast<const char*>(fan_spark_allocator_label),
         animation);
-    return group->configure(*reinterpret_cast<const NativeRibbonSoloGroupOptions*>(parameters),token);
+    return group->configure(*reinterpret_cast<const RibbonSoloGroupOptions*>(parameters),token);
 }
 }

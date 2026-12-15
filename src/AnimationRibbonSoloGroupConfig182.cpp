@@ -3,29 +3,28 @@
 #include "Vector3.hpp"
 #include <cstdint>
 #include <cstddef>
-#include "NativeAnimationFadeConfig86.hpp"
 namespace th20 {
-struct NativeRibbonSoloGroupOptions {
+struct RibbonSoloGroupOptions {
     FVector position;
     std::uint8_t unknown_0c_to_24[0x18];
     std::uint32_t length_bits;
 };
-static_assert(offsetof(NativeRibbonSoloGroupOptions,length_bits)==0x24);
+static_assert(offsetof(RibbonSoloGroupOptions,length_bits)==0x24);
 
 std::int32_t EffectFanSparkInf::configure(
-        const NativeRibbonSoloGroupOptions& config,std::int32_t token) {
+        const RibbonSoloGroupOptions& config,std::int32_t token) {
     resource_token_3dc = reinterpret_cast<void*>(static_cast<std::uintptr_t>(token));
     unread_length_bits = config.length_bits;
     age = 0;
     auto* const array = &segments;
-    NativeRibbonSegment* const slot = &(*array)[0];
+    RibbonSegment* const slot = &(*array)[0];
     slot->initialize_fan_palette(0x00FF0000u);
     SprtInf* const anim0 = animation;
     anim0->set_position(config.position);
     SprtInf* const anim1 = animation;
     anim1->set_layer(11);
     SprtInf* const anim2 = animation;
-    reinterpret_cast<NativeAnimationFadeConfig86*>(anim2)->interpolate_channel(30,0,255,0);
+    anim2->fade_alpha(30,0,255,0);
     SprtInf* const anim3 = animation;
     anim3->set_blend_mode(1);
     return 0;

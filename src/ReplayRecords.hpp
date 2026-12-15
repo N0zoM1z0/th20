@@ -73,7 +73,8 @@ struct ReplayStageDataHeaderInf {
     std::int32_t button_count, stream_size;
     IntPoint position;
     std::uint32_t focus_mode;
-    std::uint32_t samples[20];
+    // Encoded spell card capture times, one per card in the stage.
+    std::uint32_t spell_times[20];
     ReplayPlayerTable table;
     struct Flags {
         std::uint32_t new_game : 1;
@@ -158,8 +159,7 @@ public:
     char source_filename[0x100];
     th20::IntrusiveLink<th20::ReplayRecDataInf>* append_chunk(std::int32_t stage_index);
     th20::ReplayInfo* info() const;
-    // State recorded at the start of stage INDEX, or nullptr. Bound by address:
-    // ReplayInf::alternate_record owns 0x00488770.
+    // State recorded at the start of stage INDEX of a loaded replay, or nullptr.
     th20::ReplayStageDataHeaderInf* stage(std::int32_t index);
     // The four characters at +0x267, as a NUL-terminated shared buffer.
     char* version_text();
@@ -181,8 +181,8 @@ public:
     std::int32_t save(const char* path, const char* name, std::int32_t slot, std::int32_t overwrite);
     std::int32_t is_paused() const;
     std::uint8_t* saved_state_bytes() const;
-    std::uint8_t* primary_record(std::int32_t index);
-    std::uint8_t* alternate_record(std::int32_t index);
+    // Stage state being recorded in this run, or nullptr.
+    th20::ReplayStageDataHeaderInf* recorded_stage(std::int32_t index);
 };
 namespace th20 {
 using ReplayRecord = ::ReplayInf;

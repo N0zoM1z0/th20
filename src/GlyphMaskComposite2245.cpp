@@ -189,22 +189,22 @@ vector<th20::GlyphMaskOffset, pmr::polymorphic_allocator<th20::GlyphMaskOffset>>
 }
 } // namespace std
 namespace th20 {
-struct NativeGlyphAlpha4444 {
+struct GlyphPixel4444 {
     std::uint16_t blue : 4;
     std::uint16_t green : 4;
     std::uint16_t red : 4;
     std::uint16_t alpha : 4;
 };
-static_assert(sizeof(NativeGlyphAlpha4444)==2);
+static_assert(sizeof(GlyphPixel4444)==2);
 
 // Native original 16-bit color word is default-constructed before
 // alpha/RGB nibbles are subsequently assigned on the true ARGB4444 path.
-struct NativeGlyphColor4444 {
+struct GlyphColor4444 {
     union {
         std::uint16_t packed;
-        NativeGlyphAlpha4444 channels;
+        GlyphPixel4444 channels;
     };
-    NativeGlyphColor4444() : packed(0) {}
+    GlyphColor4444() : packed(0) {}
 };
 bool AflDIB::composite_glyph_mask(
     std::int32_t rows,std::int32_t start,std::int32_t end,
@@ -288,7 +288,7 @@ bool AflDIB::composite_glyph_mask(
         }
         const auto* stencil_base=reinterpret_cast<const std::uint16_t*>(original);
         const PackedColor unpacked(color);
-        NativeGlyphColor4444 packed_color;
+        GlyphColor4444 packed_color;
         packed_color.channels.red=static_cast<std::uint16_t>(unpacked.channels.red>>4);
         packed_color.channels.green=static_cast<std::uint16_t>(unpacked.channels.green>>4);
         packed_color.channels.blue=static_cast<std::uint16_t>(unpacked.channels.blue>>4);
@@ -310,34 +310,34 @@ bool AflDIB::composite_glyph_mask(
                     const std::int32_t delta_y=off[1];
                     if (x-delta_x>=0 && y-delta_y>=0 &&
                         ((stencil=&stencil_base[((y-delta_y)*pixel_stride()/2)+(x-delta_x)]),
-                         reinterpret_cast<const NativeGlyphAlpha4444*>(stencil)->alpha!=0xf)) {
+                         reinterpret_cast<const GlyphPixel4444*>(stencil)->alpha!=0xf)) {
                         goto rgba4444_outline;
                     }
                     if (x+delta_x<canvas_width() && y-delta_y>=0 &&
                         ((stencil=&stencil_base[((y-delta_y)*pixel_stride()/2)+(x+delta_x)]),
-                         reinterpret_cast<const NativeGlyphAlpha4444*>(stencil)->alpha!=0xf)) {
+                         reinterpret_cast<const GlyphPixel4444*>(stencil)->alpha!=0xf)) {
                         goto rgba4444_outline;
                     }
                     if (x-delta_x>=0 && y+delta_y<rows &&
                         ((stencil=&stencil_base[((y+delta_y)*pixel_stride()/2)+(x-delta_x)]),
-                         reinterpret_cast<const NativeGlyphAlpha4444*>(stencil)->alpha!=0xf)) {
+                         reinterpret_cast<const GlyphPixel4444*>(stencil)->alpha!=0xf)) {
                         goto rgba4444_outline;
                     }
                     if (x+delta_x<canvas_width() && y+delta_y<rows &&
                         ((stencil=&stencil_base[((y+delta_y)*pixel_stride()/2)+(x+delta_x)]),
-                         reinterpret_cast<const NativeGlyphAlpha4444*>(stencil)->alpha!=0xf)) {
+                         reinterpret_cast<const GlyphPixel4444*>(stencil)->alpha!=0xf)) {
                         goto rgba4444_outline;
                     }
                 }
                 // The native non-outline path updates the packed RGB nibbles
                 // separately, preserving the destination alpha nibble. Keep
                 // the original red/green/blue assignment order.
-                reinterpret_cast<NativeGlyphAlpha4444*>(dest)->red =
-                    reinterpret_cast<const NativeGlyphAlpha4444*>(&packed_color.packed)->red;
-                reinterpret_cast<NativeGlyphAlpha4444*>(dest)->green =
-                    reinterpret_cast<const NativeGlyphAlpha4444*>(&packed_color.packed)->green;
-                reinterpret_cast<NativeGlyphAlpha4444*>(dest)->blue =
-                    reinterpret_cast<const NativeGlyphAlpha4444*>(&packed_color.packed)->blue;
+                reinterpret_cast<GlyphPixel4444*>(dest)->red =
+                    reinterpret_cast<const GlyphPixel4444*>(&packed_color.packed)->red;
+                reinterpret_cast<GlyphPixel4444*>(dest)->green =
+                    reinterpret_cast<const GlyphPixel4444*>(&packed_color.packed)->green;
+                reinterpret_cast<GlyphPixel4444*>(dest)->blue =
+                    reinterpret_cast<const GlyphPixel4444*>(&packed_color.packed)->blue;
                 continue;
                 rgba4444_outline:
                 *dest=packed_color.packed;

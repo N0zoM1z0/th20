@@ -60,60 +60,60 @@ std::int32_t FrontInf::update() {
         enemy_controller(0)->selected(0)!=nullptr &&
         enemy_controller(0)->hud_disabled()==0 && has_dialogue()==0 &&
         current_game_controller->flag16_value()==0) {
-        (*timer_digits.slot(0))->set_flag0_recursively();
-        (*timer_digits.slot(1))->set_flag0_recursively();
+        (timer_digits[0])->set_flag0_recursively();
+        (timer_digits[1])->set_flag0_recursively();
         if (front_flags.fields.timer_digits_state==0) {
             if ((card(0)->info_at_bottom()==0 &&
                  player(0)->position_ref().y<constants::one_hundred_twenty_eight) ||
                 (card(0)->info_at_bottom()!=0 &&
                  player(0)->position_ref().y>constants::four_hundred_forty_eight-constants::one_hundred_twenty_eight)) {
                 front_flags.fields.timer_digits_state=1;
-                interrupt_animation_mode5(*timer_digits.slot(0));
-                interrupt_animation_mode5(*timer_digits.slot(1));
+                interrupt_animation_mode5(timer_digits[0]);
+                interrupt_animation_mode5(timer_digits[1]);
             }
         } else if (front_flags.fields.timer_digits_state==1) {
             if ((card(0)->info_at_bottom()==0 &&
                  player(0)->position_ref().y<front_hide_y) ||
                 (card(0)->info_at_bottom()!=0 &&
                  player(0)->position_ref().y>constants::four_hundred_forty_eight-front_hide_y)) {
-                interrupt_animation_mode4(*timer_digits.slot(0));
-                interrupt_animation_mode4(*timer_digits.slot(1));
+                interrupt_animation_mode4(timer_digits[0]);
+                interrupt_animation_mode4(timer_digits[1]);
                 front_flags.fields.timer_digits_state=0;
             }
         } else {
             if (card(0)->active()) {
-                (*timer_digits.slot(0))->start_stage();
-                (*timer_digits.slot(1))->start_stage();
+                (timer_digits[0])->start_stage();
+                (timer_digits[1])->start_stage();
             } else {
-                (*timer_digits.slot(0))->finish_stage();
-                (*timer_digits.slot(1))->finish_stage();
+                (timer_digits[0])->finish_stage();
+                (timer_digits[1])->finish_stage();
             }
-            restart_hud_animation(*timer_digits.slot(0));
-            restart_hud_animation(*timer_digits.slot(1));
+            restart_hud_animation(timer_digits[0]);
+            restart_hud_animation(timer_digits[1]);
             front_flags.fields.timer_digits_state=0;
         }
         if (timer_seconds<shown_timer_seconds) {
             if (timer_seconds<2) {
-                (*timer_digits.slot(0))->interrupt(9);
-                (*timer_digits.slot(1))->interrupt(9);
+                (timer_digits[0])->interrupt(9);
+                (timer_digits[1])->interrupt(9);
                 process_sound.request_effect(0xc,0);
             } else if (timer_seconds<5) {
-                (*timer_digits.slot(0))->interrupt(8);
-                (*timer_digits.slot(1))->interrupt(8);
+                (timer_digits[0])->interrupt(8);
+                (timer_digits[1])->interrupt(8);
                 process_sound.request_effect(0xb,0);
             }
         } else if (timer_seconds>shown_timer_seconds) {
-            (*timer_digits.slot(0))->interrupt(7);
-            (*timer_digits.slot(1))->interrupt(7);
+            (timer_digits[0])->interrupt(7);
+            (timer_digits[1])->interrupt(7);
         }
         if (timer_seconds!=shown_timer_seconds) {
-            (*timer_digits.slot(0))->set_sprite_from_previous_file(timer_seconds/10+0xef);
-            (*timer_digits.slot(1))->set_sprite_from_previous_file(timer_seconds%10+0xef);
+            (timer_digits[0])->set_sprite_from_previous_file(timer_seconds/10+0xef);
+            (timer_digits[1])->set_sprite_from_previous_file(timer_seconds%10+0xef);
         }
         shown_timer_seconds=timer_seconds;
     } else {
-        (*timer_digits.slot(0))->clear_flag0_recursively();
-        (*timer_digits.slot(1))->clear_flag0_recursively();
+        (timer_digits[0])->clear_flag0_recursively();
+        (timer_digits[1])->clear_flag0_recursively();
         front_flags.fields.timer_digits_state=2;
     }
 

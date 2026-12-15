@@ -16,6 +16,6 @@ std::int32_t __cdecl configure_ribbon_group(
         EffectLineSparkInf, SprtInf*>(
             reinterpret_cast<const char*>(line_spark_allocator_label),
             animation);
-    return group->configure(*reinterpret_cast<const NativeRibbonGroupOptions*>(parameters), token);
+    return group->configure(*reinterpret_cast<const RibbonGroupOptions*>(parameters), token);
 }
 }

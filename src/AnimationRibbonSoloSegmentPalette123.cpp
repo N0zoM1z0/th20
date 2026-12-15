@@ -5,7 +5,7 @@
 #include "Vector3.hpp"
 #include <cstdint>
 namespace th20 {
-void NativeRibbonSegment::initialize_fan_palette(std::uint32_t value) {
+void RibbonSegment::initialize_fan_palette(std::uint32_t value) {
     auto* color_fields = &vertex_colors;
     PackedColor color(value);
     color_fields->fill(color);

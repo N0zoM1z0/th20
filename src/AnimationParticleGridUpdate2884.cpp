@@ -6,7 +6,6 @@
 #include "ItemResourceOwners.hpp"
 #include "ParticleEffectInfoLookup26.hpp"
 #include "NativeAnimationFileLoadView.hpp"
-#include "NativeParticleAnimationAccess.hpp"
 #include "GameRandom.hpp"
 #include "MotionMath.hpp"
 #include <cstdint>
@@ -58,7 +57,7 @@ int EffectChargePointInf::update() {
                 particles[emission_index+3]=file->spawn_with_renderer_choice("effect",0x96,nullptr,0.0f,effect_index);
             }
             union { std::uint32_t word; struct { std::uint8_t blue, green, red, alpha; }; } initial_color;
-            initial_color.word = reinterpret_cast<NativeParticleAnimationAccess*>(animation)->color_ref();
+            initial_color.word = animation->color_ref();
             {
                 child=particles[emission_index+0].resolve();
                 if(child) {
@@ -127,7 +126,7 @@ int EffectChargePointInf::update() {
             leg_end_tangents[index]=velocity;
             particle_stages[index]=1;
         } else {
-            if (reinterpret_cast<NativeParticleAnimationAccess*>(child)->age_value()
+            if (child->age_value()
                 >= animation->variables().particle_grid_count+1 && particle_stages[index]==1) {
                 gradient=animation->entity_position_ref();
                 polar(basis,progress_random.radians(),

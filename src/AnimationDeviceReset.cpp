@@ -1,6 +1,6 @@
 #include "SprtCtrlInf.hpp"
 #include "NativeAnimationFileLoadView.hpp"
-#include "NativeRendererTextureCreate.hpp"
+#include <cstdint>
 #include <array>
 #include <d3d9.h>
 
@@ -28,17 +28,17 @@ void SprtCtrlInf::frame_restored() {
             for (std::int32_t index = 0; index < file->texture_count; ++index) {
                 switch (file->textures[index].flags.bits & 3u) {
                 case 1:
-                    reinterpret_cast<NativeRendererTextureOwner*>(this)->create_render_target(
+                    this->create_render_target(
                         &file->textures[index],
-                        reinterpret_cast<const NativeAnmGroupHeader*>(file->textures[index].header)->texture_width,
-                        reinterpret_cast<const NativeAnmGroupHeader*>(file->textures[index].header)->texture_height);
+                        reinterpret_cast<const AnmGroupHeader*>(file->textures[index].header)->texture_width,
+                        reinterpret_cast<const AnmGroupHeader*>(file->textures[index].header)->texture_height);
                     break;
                 case 2:
-                    reinterpret_cast<NativeRendererTextureOwner*>(this)->create_dynamic_texture(
+                    this->create_dynamic_texture(
                         &file->textures[index],
-                        reinterpret_cast<const NativeAnmGroupHeader*>(file->textures[index].header)->texture_width,
-                        reinterpret_cast<const NativeAnmGroupHeader*>(file->textures[index].header)->texture_height,
-                        reinterpret_cast<const NativeAnmGroupHeader*>(file->textures[index].header)->texture_format);
+                        reinterpret_cast<const AnmGroupHeader*>(file->textures[index].header)->texture_width,
+                        reinterpret_cast<const AnmGroupHeader*>(file->textures[index].header)->texture_height,
+                        reinterpret_cast<const AnmGroupHeader*>(file->textures[index].header)->texture_format);
                     break;
                 }
             }

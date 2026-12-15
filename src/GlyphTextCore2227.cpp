@@ -23,7 +23,7 @@
 namespace th20 {
 // Borrowed native font objects, current resource allocation and task queue.
 // The matching original absolute-address owners are kept external.
-extern bool native_font_extra_padding_5b66ec;
+extern std::uint8_t meiryo_available;
 extern float next_glyph_outline_scale;
 
 // Native original 73B allocator-body owner now has its own canonical
@@ -36,8 +36,8 @@ extern template AflDIB* DiagnosticAllocator::allocate_object<
 // The native 542B canvas alpha processor and 2,245B outline compositor
 // are independently accounted for. This Boss invokes those real methods
 // rather than replacing their internals with approximations.
-NativeTextDrawResult8 __cdecl render_gdi_text(
-    const NativeTextTransform4* transform, std::int32_t horizontal_offset,
+TextExtent __cdecl render_gdi_text(
+    const TextRect* transform, std::int32_t horizontal_offset,
     std::int32_t text_color_word, std::uint32_t outline_color, const char* formatted,
     IDirect3DBaseTexture9* texture, std::int32_t font, std::int32_t align,
     std::int32_t is_special, std::uint8_t* completion_flag,
@@ -95,9 +95,9 @@ NativeTextDrawResult8 __cdecl render_gdi_text(
     wchar_t unicode[258];
     std::memset(unicode,0,0x202);
     MultiByteToWideChar(932,0,formatted,-1,unicode,0x100);
-    const std::int32_t bitmap_width=(transform->field_c-transform->field_a)
+    const std::int32_t bitmap_width=(transform->right-transform->left)
                                   +3+static_cast<std::int32_t>(outline_radius);
-    const std::int32_t bitmap_height=(transform->field_d-transform->field_b)
+    const std::int32_t bitmap_height=(transform->bottom-transform->top)
                                    +3+static_cast<std::int32_t>(outline_radius);
     canvas->ensure_format(bitmap_width,bitmap_height+6,0x15);
     HDC dc=static_cast<HDC>(canvas->canvas_dc());
@@ -151,16 +151,16 @@ NativeTextDrawResult8 __cdecl render_gdi_text(
     SelectObject(dc,previous);
     {
         std::lock_guard<std::recursive_mutex> submit_guard(process_locks.slot(0x13));
-        NativeTextTransform4 native_rectangle=*transform;
-        NativeTextTransform4 pixel_rectangle{
-            0,0,native_rectangle.field_c-native_rectangle.field_a,
-            native_rectangle.field_d-native_rectangle.field_b};
-        if(pixel_rectangle.field_c>0x400)pixel_rectangle.field_c=0x400;
-        if(native_font_extra_padding_5b66ec && font!=0x13 && font!=0x12) {
+        TextRect source_rectangle=*transform;
+        TextRect pixel_rectangle{
+            0,0,source_rectangle.right-source_rectangle.left,
+            source_rectangle.bottom-source_rectangle.top};
+        if(pixel_rectangle.right>0x400)pixel_rectangle.right=0x400;
+        if(meiryo_available && font!=0x13 && font!=0x12) {
             // The native 0x797 edge increments the pre-existing field,
             // rather than assigning a fresh literal six.
-            pixel_rectangle.field_b+=6;
-            pixel_rectangle.field_d+=6;
+            pixel_rectangle.top+=6;
+            pixel_rectangle.bottom+=6;
         }
         // The real 360B D3D9 upload reads this original input word as
         // an optional completion byte pointer. Passing its typed stack
@@ -170,17 +170,17 @@ NativeTextDrawResult8 __cdecl render_gdi_text(
         // address of its canvas pointer before capturing the canvas value.
         // Implicit conversion materializes the function as the queue argument.
         // Both temporaries are destroyed at this full expression's end.
-        reinterpret_cast<NativeGlyphQueueView*>(&glyph_task_queue)
-            ->submit(NativeGlyphRenderJob{
-                *std::addressof(canvas),texture,native_rectangle,pixel_rectangle,
+        reinterpret_cast<GlyphTaskListAccess*>(&glyph_task_queue)
+            ->push_back(GlyphRenderJob{
+                *std::addressof(canvas),texture,source_rectangle,pixel_rectangle,
                 completion_flag,callback});
 
     }
     // The measured SIZE is the original two-word return value. The x86 ABI
     // returns this trivial aggregate in EDX:EAX.
 #if defined(_M_IX86)
-    static_assert(sizeof(SIZE)==sizeof(NativeTextDrawResult8));
+    static_assert(sizeof(SIZE)==sizeof(TextExtent));
 #endif
-    return *reinterpret_cast<const NativeTextDrawResult8*>(&extent);
+    return *reinterpret_cast<const TextExtent*>(&extent);
 }
 } // namespace th20

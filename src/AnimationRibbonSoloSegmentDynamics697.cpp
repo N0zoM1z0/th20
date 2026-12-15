@@ -11,7 +11,7 @@
 namespace th20 {
 void polar2(Vector2& destination, float direction, float length);
 extern GameRandom progress_random;
-void NativeRibbonSegment::update_fan(float limit) {
+void RibbonSegment::update_fan(float limit) {
     auto* const colors = &vertex_colors;
     auto* color = colors->_Unchecked_begin();
     auto* color_end = colors->_Unchecked_end();
@@ -44,7 +44,7 @@ void NativeRibbonSegment::update_fan(float limit) {
         direction += (constants::pi * constants::two) / constants::fifty_eight;
         ++index;
     }
-    static_cast<NativeRibbonSegment&>(*this).perimeter[59] =
-        static_cast<NativeRibbonSegment&>(*this).perimeter[1];
+    static_cast<RibbonSegment&>(*this).perimeter[59] =
+        static_cast<RibbonSegment&>(*this).perimeter[1];
 }
 } // namespace th20

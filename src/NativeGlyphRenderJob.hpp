@@ -11,18 +11,18 @@ namespace th20 {
 // The +0x04 word is a D3D texture COM pointer, NOT the earlier color guess;
 // +0x28 is a pointer to the completion byte, NOT an integer render mode.
 // +0x2C is real storage but is not written by the original constructor.
-struct NativeGlyphRenderJob {
+struct GlyphRenderJob {
     AflDIB* canvas;
     IDirect3DBaseTexture9* target_texture;
-    NativeTextTransform4 geometry;
-    NativeTextTransform4 texture_region;
+    TextRect geometry;
+    TextRect texture_region;
     std::uint8_t* completion_flag;
     std::uint32_t padding_before_callback;
     std::function<void()> callback;
-    NativeGlyphRenderJob(AflDIB* source,
+    GlyphRenderJob(AflDIB* source,
                          IDirect3DBaseTexture9* const& texture_value,
-                         const NativeTextTransform4& geometry_value,
-                         const NativeTextTransform4& texture_value_region,
+                         const TextRect& geometry_value,
+                         const TextRect& texture_value_region,
                          std::uint8_t* const& completion_value,
                          const std::function<void()>& task)
         : canvas(source),target_texture(texture_value),geometry(geometry_value),
@@ -31,11 +31,11 @@ struct NativeGlyphRenderJob {
     void operator()() const;
 };
 #if defined(_M_IX86)
-static_assert(sizeof(NativeGlyphRenderJob)==0x58);
-static_assert(offsetof(NativeGlyphRenderJob,target_texture)==0x04);
-static_assert(offsetof(NativeGlyphRenderJob,geometry)==0x08);
-static_assert(offsetof(NativeGlyphRenderJob,texture_region)==0x18);
-static_assert(offsetof(NativeGlyphRenderJob,completion_flag)==0x28);
-static_assert(offsetof(NativeGlyphRenderJob,callback)==0x30);
+static_assert(sizeof(GlyphRenderJob)==0x58);
+static_assert(offsetof(GlyphRenderJob,target_texture)==0x04);
+static_assert(offsetof(GlyphRenderJob,geometry)==0x08);
+static_assert(offsetof(GlyphRenderJob,texture_region)==0x18);
+static_assert(offsetof(GlyphRenderJob,completion_flag)==0x28);
+static_assert(offsetof(GlyphRenderJob,callback)==0x30);
 #endif
 }

@@ -6,7 +6,7 @@
 #include "Vector2.hpp"
 #include <cstdint>
 namespace th20 {
-void NativeRibbonSegment::draw_ribbon(const FVector* position) {
+void RibbonSegment::draw_ribbon(const FVector* position) {
     auto* const color_array = &vertex_colors;
     const std::uint32_t* const colors = &(*color_array)[0].value;
     const Vector2* const points = perimeter._Unchecked_begin();

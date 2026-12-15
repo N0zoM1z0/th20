@@ -22,7 +22,7 @@ struct SprtDataInf;
 struct SprtGroupTexInf;
 struct Vector2;
 struct EmbeddedTextureHeader;
-struct NativeAnmGroupHeader;
+struct AnmGroupHeader;
 struct SprtGroupInf;
 
 // One of four pending surface copies at +0x18: a rectangle of a loaded
@@ -69,7 +69,7 @@ public:
     float viewport_origin_x = 0, viewport_origin_y = 0, viewport_offset_x = 0, viewport_offset_y = 0;
     std::uint32_t staged_draw_count = 0;
     SprtInf fallback_animation;
-    std::int32_t selected_view = 0, alternate_view = 0;
+    std::int32_t selected_view = 0, spawn_view = 0;
     RendererGroupArray renderers;
     AnimationPool pool;
     std::uint32_t unread_pool_reset_word = 0, unread_device_setup_word = 0;
@@ -97,13 +97,13 @@ public:
     SpriteColoredVertex colored_vertices[0x10000];
     SpriteColoredVertex* colored_current = nullptr;
     SpriteColoredVertex* colored_begin = nullptr;
-    NativeGenerationPool generation;
+    HandleGeneration generation;
     PackedColor draw_color;
     std::uint32_t color_override = 0;
 
     SprtCtrlInf() noexcept;
     void load_resources();
-    std::int32_t postload_group(SprtGroupInf*, std::uint32_t, std::int32_t, std::int32_t, struct NativeAnmGroupHeader*);
+    std::int32_t postload_group(SprtGroupInf*, std::uint32_t, std::int32_t, std::int32_t, struct AnmGroupHeader*);
     SprtGroupInf* postload_file(SprtGroupInf*);
     bool files_ready();
     SprtGroupInf* find_file(std::string_view filename);
@@ -163,7 +163,7 @@ public:
     SprtGroupInf* find_or_load_file(std::int32_t index, const char* filename);
     SprtGroupInf* preload_anm(std::uint32_t index, const char* filename);
     std::int32_t parse_group(SprtGroupInf* file,
-        std::int32_t index, const NativeAnmGroupHeader* header);
+        std::int32_t index, const AnmGroupHeader* header);
     void detach_file(SprtGroupInf* file, char flag);
     void cleanup_texture(SprtGroupTexInf* record);
     void release_file_slot(std::int32_t index);
@@ -193,23 +193,23 @@ public:
         const tagRECT* source_rect, std::int32_t effect);
 
     // Text.
-    NativeTextDrawResult8 submit_text(
+    TextExtent submit_text(
         IDirect3DBaseTexture9* texture, SprtDataInf* sprite,
         std::int32_t horizontal_offset, std::int32_t layer,
         std::uint32_t color, const char* formatted,
         std::int32_t bit10, std::int32_t font, std::int32_t align,
-        const NativeTextTransform4* transform, std::int32_t mode,
+        const TextRect* transform, std::int32_t mode,
         std::function<void()> callback);
-    NativeTextDrawResult8 __cdecl draw_right_aligned_text(
+    TextExtent __cdecl draw_right_aligned_text(
         SprtInf* animation, std::int32_t layer, std::uint32_t color,
         std::int32_t font, std::int32_t align, std::int32_t mode,
         std::function<void()> callback, const char* format, ...);
-    NativeTextDrawResult8 __cdecl draw_formatted_text(
+    TextExtent __cdecl draw_formatted_text(
         SprtInf* animation, std::int32_t layer, std::uint32_t color,
         std::int32_t font, std::int32_t horizontal, std::int32_t align,
         std::int32_t mode, std::function<void()> callback,
         const char* format, ...);
-    NativeTextDrawResult8 __cdecl draw_centered_text(
+    TextExtent __cdecl draw_centered_text(
         SprtInf* animation, std::int32_t layer, std::uint32_t color,
         std::int32_t font, std::int32_t align, std::int32_t mode,
         std::function<void()> callback, const char* format, ...);
@@ -315,6 +315,10 @@ public:
     // Original whole 899B alternating polar TRIANGLESTRIP EAX=0/RET 0x24.
     std::int32_t draw_alternate_strip(float, float, float, float, float, float, int,
                             std::uint32_t, std::uint32_t);
+    std::int32_t create_dynamic_texture(
+        SprtGroupTexInf* record, std::int32_t width, std::int32_t height, std::int32_t format);
+    std::int32_t create_render_target(
+        SprtGroupTexInf* record, std::int32_t width, std::int32_t height);
 };
 
 extern SprtCtrlInf* current_animation_pool;

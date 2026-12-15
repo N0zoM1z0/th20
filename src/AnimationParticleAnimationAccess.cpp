@@ -1,9 +1,10 @@
-#include "NativeParticleAnimationAccess.hpp"
+#include "Animation.hpp"
+#include <cstdint>
 namespace th20 {
-std::int32_t NativeParticleAnimationAccess::age_value() const {
+std::int32_t SprtInf::age_value() const {
     return static_cast<std::int32_t>(age);
 }
-std::uint32_t& NativeParticleAnimationAccess::color_ref() {
+std::uint32_t& SprtInf::color_ref() {
     return base.color;
 }
 }

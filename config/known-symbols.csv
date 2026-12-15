@@ -280,8 +280,8 @@ address,name,module,confidence,evidence
 0x004777F0,th20::SprtInf::set_scale_x,Animation,high,CORE/RECON-1305; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x00474780,th20::StageBackgroundScriptState::draw_inline_animations_for_layer,StageResource,high,GPTWEB/STAGE-INLINE-DRAW; native sprite lookup and submit_draw roles; complete locked compiler replay
 0x00474880,th20::BackGroundInf::draw_objects_for_layer,StageResource,high,CORE/RECON-1306; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
-0x00477520,th20::NativeGraphicsModeAction::select_camera_viewport,Graphics,high,CORE/RECON-1307; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
-0x004D9F60,th20::NativeGraphicsModeAction::recompute_view,Graphics,high,CORE/RECON-1307; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x00477520,th20::Graphics::select_camera_viewport,Graphics,high,CORE/RECON-1307; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
+0x004D9F60,th20::Graphics::recompute_view,Graphics,high,CORE/RECON-1307; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x00477770,th20::SprtCtrlInf::set_draw_mode,Animation,medium,CORE/RECON-1306; docs/STAGE_BACKGROUND_UPDATE_RECONSTRUCTION.md
 0x00473B20,th20::StageResourceObjectRecord::is_outside_viewport,StageResource,high,GPTWEB/STAGE-CULL; original object-layer draw consumer and D3DX import thunks; complete locked compiler replay
 0x00473140,th20::FogInterpolation::stop,Interpolation,high,EXACT-046; docs/EXACT_INTERPOLATION_RECONSTRUCTION.md
@@ -910,9 +910,9 @@ address,name,module,confidence,evidence
 0x00488940,th20::NativeCardAsciiDrawView::set_color_alpha_488940,AsciiInf,high,CORE/RECON-1120; docs/CARD_DRAW_BOSS797_AND_ASCII_SETTERS75_STRICT_EXACT.md
 0x004872D0,th20::CardInf::process_clock,CardSpell,high,CORE/RECON-1121; docs/CARD_CLOCK_BOSS645_CALLBACK37_STRICT_EXACT.md
 0x00487560,th20::card_clock_update,CardSpell,high,CORE/RECON-1121; docs/CARD_CLOCK_BOSS645_CALLBACK37_STRICT_EXACT.md
-0x00488740,th20::ReplayInf::primary_record,CardSpell,high,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md
-0x00488770,th20::ReplayInf::alternate_record,CardSpell,high,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md
-0x00486E30,th20::NativeCardRawRecordArray::at,CardSpell,medium,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md
+0x00488740,ReplayInf::recorded_stage,CardSpell,high,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md
+0x00488770,ReplayInf::stage,CardSpell,high,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md
+0x00486E30,"std::array<th20::ReplayStageSlot,8>::operator[]",CardSpell,medium,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md
 0x0041CB10,th20::WindowState::current_seconds,WindowState,high,CORE/RECON-1123; docs/WINDOW_SECONDS_CLOCK346_STRICT_EXACT.md
 0x004193C0,th20::window_frame_clock_dispatch,WindowState,high,CORE/RECON-1124; docs/WINDOW_FRAME_CLOCK_DISPATCH32_STRICT_EXACT.md
 0x004ABD50,FPSInf::sample_frame_rate,WindowState,high,CORE/RECON-1125; docs/WINDOW_FRAME_DEVICE_CLOCK437_STRICT_EXACT.md
@@ -929,11 +929,11 @@ address,name,module,confidence,evidence
 0x00419C20,th20::WindowState::run_frame_scheduled,WindowState,high,CORE/RECON-1136; docs/WINDOW_FRAME_CONTROLLER_BOSS433_STRICT_EXACT.md
 0x00419DE0,th20::WindowState::run_frame_fixed_step,WindowState,high,CORE/RECON-1137; docs/WINDOW_FRAME_NO_WAIT_BOSS583_STRICT_EXACT.md
 0x0041A030,th20::WindowState::run_frame_vsync,WindowState,high,CORE/RECON-1138; docs/WINDOW_FRAME_PACED_BOSS370_STRICT_EXACT.md
-0x0041DCE0,th20::NativeGraphicsModeAction::set_clip,Graphics,high,CORE/RECON-1139; docs/GRAPHICS_VIEWPORT_CLIP284_STRICT_EXACT.md
+0x0041DCE0,th20::Graphics::set_clip,Graphics,high,CORE/RECON-1139; docs/GRAPHICS_VIEWPORT_CLIP284_STRICT_EXACT.md
 0x004D9E30,th20::NativeTickGraphicsView::bail_out,Graphics,high,CORE/RECON-1140; docs/GRAPHICS_WORKER_CLOSE53_STRICT_EXACT.md
-0x004DA120,th20::NativeGraphicsModeAction::prepare_device,Graphics,high,CORE/RECON-1141; docs/GRAPHICS_PREPARE_DEVICE194_STRICT_EXACT.md
-0x004DA1F0,th20::NativeGraphicsModeAction::recompute_current,Graphics,high,CORE/RECON-1142; docs/GRAPHICS_CAMERA_MATRIX_BOSS846_STRICT_EXACT.md
-0x00439850,th20::native_tan_439850,Math,medium,CORE/RECON-1143; docs/GRAPHICS_CAMERA_TAN_ADAPTER35_SOURCE_EXACT_ORIGIN_REVIEW.md
+0x004DA120,th20::Graphics::prepare_device,Graphics,high,CORE/RECON-1141; docs/GRAPHICS_PREPARE_DEVICE194_STRICT_EXACT.md
+0x004DA1F0,th20::Graphics::recompute_current,Graphics,high,CORE/RECON-1142; docs/GRAPHICS_CAMERA_MATRIX_BOSS846_STRICT_EXACT.md
+0x00439850,tanf,Math,medium,CORE/RECON-1143; docs/GRAPHICS_CAMERA_TAN_ADAPTER35_SOURCE_EXACT_ORIGIN_REVIEW.md
 0x004DD840,th20::Graphics::release_surface_targets,Graphics,high,CORE/RECON-1145; docs/GRAPHICS_D3D_RESOURCE_RELEASE136_STRICT_EXACT.md
 0x0041A2C0,th20::window_frame_initialize,WindowState,high,CORE/RECON-1146; docs/WINDOW_DEVICE_RESET_STATES_BOSS1954_FULL_SOURCE_FRONTIER.md
 0x0041DB40,th20::SprtCtrlInf::invalidate_blend_mode_cache,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
@@ -941,7 +941,7 @@ address,name,module,confidence,evidence
 0x0041DB80,th20::SprtCtrlInf::invalidate_vertex_stream_cache,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
 0x0041DBA0,th20::SprtCtrlInf::invalidate_texture_cache,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
 0x0041DBC0,th20::SprtCtrlInf::invalidate_draw_mode,Animation,high,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md
-0x00438C60,th20::NativeAnimationFadeConfig86::interpolate_channel,Animation,high,CORE/RECON-1148; docs/ANIMATION_FADE_CONFIG86_STRICT_EXACT.md
+0x00438C60,th20::SprtInf::fade_alpha,Animation,high,CORE/RECON-1148; docs/ANIMATION_FADE_CONFIG86_STRICT_EXACT.md
 0x00438DB0,th20::SprtInf::interpolate_secondary_scale,Animation,high,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md
 0x00438DF0,th20::SprtInf::interpolate_primary_scale_438df0,Animation,high,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md
 0x00438E30,th20::SprtInf::interpolate_uv_scale,Animation,high,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md
@@ -975,7 +975,7 @@ address,name,module,confidence,evidence
 0x00477F40,th20::EnemyCtrlInf::add_bomb_count,Enemy,high,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
 0x00478C00,th20::BombMarisaAInf::start,Bomb,high,"GPTWEB/MARISA-BOMB-START; original second virtual slot, two scoped Animation resource callbacks and unique native pl01 literal; complete locked compiler replay"
 0x00478380,th20::bomb_pulse_animation_callback,BombAnimation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
-0x00478610,th20::NativeBombPulseAnimationDelegate::follow_spawn_position,BombAnimation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
+0x00478610,th20::SpawnPositionFollower::follow_spawn_position,BombAnimation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00450320,th20::SprtInf::set_position_through_pool,Animation,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x004502F0,th20::SprtCtrlInf::set_animation_position,AnimationPool,high,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00423BF0,ScreenInf::initialize,Screen,high,CORE/RECON-1124; docs/SCREEN_INITIALIZE_BOSS637_STRICT_EXACT.md
@@ -1003,7 +1003,7 @@ address,name,module,confidence,evidence
 0x0056D7C0,th20::constants::four_hundred_forty_eight,Screen,medium,Original ScreenInf hold draw constants: 640/384/2/16/448 float rectangle geometry
 0x00424FA0,th20::screen_draw_flash,Screen,high,CORE/RECON-1134; docs/SCREEN_DRAW_FLASH_202_STRICT_EXACT.md
 0x005B6758,th20::window_state,Window,medium,Original ScreenInf flash draw uses the process WindowState object as ECX receiver for six physical getter calls; four fields are pinned by native getter bodies and static_assert offsets
-0x0040BC20,th20::native_construct_array_40bc20,Runtime,medium,CORE/RECON-1135; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md
+0x0040BC20,`vector constructor iterator',Runtime,medium,CORE/RECON-1135; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md
 0x00424080,th20::SprtCtrlInf::reset_sprite_cache,Graphics,high,CORE/RECON-1136; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md
 0x004240A0,th20::SprtCtrlInf::reset_color_cache,Graphics,high,CORE/RECON-1137; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md
 0x00423650,th20::screen_draw_rect,Graphics,high,CORE/RECON-1138; docs/SCREEN_DRAW_RECTANGLE_1407_STRICT_EXACT.md
@@ -1256,7 +1256,7 @@ address,name,module,confidence,evidence
 0x004D7D80,th20::LaserInfiniteInf::set_position,LaserInfiniteInf,high,GPTWEB/INFINITE-POSITION; native vtable 0x005712E8 slot 0 and complete locked compiler replay
 0x00498FF0,th20::LaserInf::find_laser,LaserController,high,GPTWEB/LASER-LOOKUP; eight native Enemy ECL calls and complete locked compiler replay
 0x00418AC0,th20::WindowState::WindowState,WindowState,high,GPTWEB/WINDOW-LIFETIME; native CRT initializer 0x00401090 and Win32 performance counter callers; complete locked compiler replay
-0x004D9DB0,th20::NativeGraphicsModeAction::set_render_state,Graphics,high,GPTWEB/RENDER-STATE; original device vtable +0xE4 and independent flush_draws target; complete locked compiler replay
+0x004D9DB0,th20::Graphics::set_render_state,Graphics,high,GPTWEB/RENDER-STATE; original device vtable +0xE4 and independent flush_draws target; complete locked compiler replay
 0x00472A30,th20::BackGroundInf::draw_background_late,StageResource,high,GPTWEB/STAGE-RENDER-LATE; native FunctionChain callback registration and full locked compiler replay
 0x00474860,th20::stage_background_late_callback,StageResource,high,GPTWEB/STAGE-RENDER-LATE; native FunctionChain callback registration and full locked compiler replay
 0x00477640,th20::SprtCtrlInf::set_draw_tint,AnimationPool,high,GPTWEB/STAGE-RENDER-EARLY; native FunctionChain callback and draw-state consumers; locked compiler replay and complete instruction correspondence
@@ -1317,8 +1317,8 @@ address,name,module,confidence,evidence
 0x00479FD0,th20::BombReimuAInf::start,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x0047A090,th20::ReimuBombOrb::initialize,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
 0x00479E10,th20::ReimuBombOrb::retire,Bomb,high,"GPTWEB/REIMU-BOMB-LIFETIME; native RTTI BombReimuAInf, six-slot vtable, 24-element constructor, EH contributions and locked compiler replay"
-0x0047A210,th20::ReimuMotionView::add_orbit_radius,Motion,high,GPTWEB/REIMU-ORB-LEAVES; original orb and Reimu update call sites; real Motion and DamageRegion fields; complete locked compiler replay
-0x004C1FF0,th20::ReimuDamageHandleView::set_position,DamageRegion,high,GPTWEB/REIMU-ORB-LEAVES; original orb and Reimu update call sites; real Motion and DamageRegion fields; complete locked compiler replay
+0x0047A210,th20::Motion::add_orbit_radius,Motion,high,GPTWEB/REIMU-ORB-LEAVES; original orb and Reimu update call sites; real Motion and DamageRegion fields; complete locked compiler replay
+0x004C1FF0,th20::DamageHandle::set_position,DamageRegion,high,GPTWEB/REIMU-ORB-LEAVES; original orb and Reimu update call sites; real Motion and DamageRegion fields; complete locked compiler replay
 0x00479360,th20::ReimuBombOrb::update,Bomb,high,GPTWEB/REIMU-BOMB-UPDATE; native orb and controller virtual call graph; complete locked compiler replay
 0x00479860,th20::BombReimuAInf::update,Bomb,high,GPTWEB/REIMU-BOMB-UPDATE; native orb and controller virtual call graph; complete locked compiler replay
 0x004BE250,th20::Graphics::set_next_scene,Graphics,high,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"

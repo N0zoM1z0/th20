@@ -2,12 +2,12 @@
 // Flush real Renderer, set D3D9 view/projection transforms through the
 // actual process-global Graphics device, and propagate the native
 // first point into Renderer. No fake allocations or padding.
-#include "NativeGraphicsModeAction.hpp"
+#include "Graphics.hpp"
 #include "SprtCtrlInf.hpp"
 #include <d3d9.h>
 #include <cstdint>
 namespace th20 {
-void NativeGraphicsModeAction::prepare_device(ViewportState* state) {
+void Graphics::prepare_device(ViewportState* state) {
     if (current_animation_pool) {
         current_animation_pool->flush_draws();
     }

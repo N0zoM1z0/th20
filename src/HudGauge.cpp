@@ -28,8 +28,8 @@ FrontFlags::FrontFlags() noexcept {
 FrontInf* current_front;
 
 FrontInf::FrontInf()
-    : life_icons{nullptr, {}}, bomb_icons{nullptr, {}},
-      timer_digits{nullptr, {}},
+    : life_icons{nullptr}, bomb_icons{nullptr},
+      timer_digits{nullptr},
       unread_word(0), tally_countdown(0.0f), tally_countdown_end(0.0f), tally_total_end(0), tally_total(0),
       tally_step(0), second_unread_word(0), spell_time_visible(0), secondary_draw_node(nullptr),
       unread_wide_value(0), displayed_score(0), score_roll_step(0), message_file(nullptr),

@@ -1,6 +1,6 @@
 #include "SprtCtrlInf.hpp"
 #include "NativeAnimationFileLoadView.hpp"
-#include "NativeRendererTextureCreate.hpp"
+#include <cstdint>
 #include "DiagnosticLog.hpp"
 #include "EclDiagnostic.hpp"
 #include "WindowState.hpp"
@@ -14,7 +14,7 @@ namespace th20 {
 // Version-eight records have a 64-byte fixed header followed by sprite
 // offsets and pairs of script identifiers/offsets. Preserve unclassified
 // header words until their independent consumers are recovered.
-struct PostloadGroupHeader : NativeAnmGroupHeader {
+struct PostloadGroupHeader : AnmGroupHeader {
     std::uint16_t clipped_width, clipped_height;
     std::uint32_t unread_reserved_first, unread_reserved_second, unread_reserved_third, unread_reserved_fourth, unread_reserved_fifth;
 };
@@ -28,7 +28,7 @@ struct AnmSpriteRecord {
 
 std::int32_t SprtCtrlInf::postload_group(SprtGroupInf* file,
     std::uint32_t group_index, std::int32_t sprite_index, std::int32_t script_index,
-    NativeAnmGroupHeader* group) {
+    AnmGroupHeader* group) {
     [[maybe_unused]] int result = 0;
     if (!group) {
         ecl_diagnostic_hint("\x83""A\x83""j\x83""\x81""\x82""\xaa""\x93""\xc7""\x82""\xdd""\x8d""\x9e""\x82""\xdf""\x82""\xdc""\x82""\xb9""\x82""\xf1""\x81""B\x83""f\x81""[\x83""^\x82""\xaa""\x8e""\xb8""\x82""\xed""\x82""\xea""\x82""\xc4""\x82""\xe9""\x82""\xa9""\x89""\xf3""\x82""\xea""\x82""\xc4""\x82""\xa2""\x82""\xdc""\x82""\xb7"" %s\n", file->filename.c_str());
@@ -46,10 +46,10 @@ std::int32_t SprtCtrlInf::postload_group(SprtGroupInf* file,
             if (texture_name[1] == 'R') {
                 header->texture_width = static_cast<std::uint16_t>(window_state.scaled_width);
                 header->texture_height = static_cast<std::uint16_t>(window_state.scaled_height);
-                reinterpret_cast<NativeRendererTextureOwner*>(this)->create_render_target(
+                this->create_render_target(
                     &file->textures[group_index], window_state.scaled_width, window_state.scaled_height);
             } else {
-                file->texture_bytes += reinterpret_cast<NativeRendererTextureOwner*>(this)->create_dynamic_texture(
+                file->texture_bytes += this->create_dynamic_texture(
                     &file->textures[group_index], header->texture_width, header->texture_height, header->texture_format);
             }
         } else {
@@ -112,7 +112,7 @@ std::int32_t SprtCtrlInf::postload_group(SprtGroupInf* file,
 
 SprtGroupInf* SprtCtrlInf::postload_file(SprtGroupInf* file) {
     ecl_diagnostic_hint("::postloadAnim : %d\n", file->id);
-    auto* first = reinterpret_cast<NativeAnmGroupHeader*>(file->bytes);
+    auto* first = reinterpret_cast<AnmGroupHeader*>(file->bytes);
     int stage_index = 0;
     int script_index = 0;
     int sprite_index = 0;
@@ -134,7 +134,7 @@ SprtGroupInf* SprtCtrlInf::postload_file(SprtGroupInf* file) {
         ++group_index;
         if (!header->next_header_offset)
             break;
-        header = reinterpret_cast<NativeAnmGroupHeader*>(reinterpret_cast<std::uint8_t*>(header) + header->next_header_offset);
+        header = reinterpret_cast<AnmGroupHeader*>(reinterpret_cast<std::uint8_t*>(header) + header->next_header_offset);
         ++stage_index;
         if (stage_index == file->stage || processed) {
             file->stage++;

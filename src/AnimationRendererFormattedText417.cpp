@@ -11,7 +11,7 @@
 #include <cstdint>
 
 namespace th20 {
-NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_formatted_text(
+TextExtent __cdecl SprtCtrlInf::draw_formatted_text(
     SprtInf* animation, std::int32_t layer, std::uint32_t color,
     std::int32_t font, std::int32_t horizontal, std::int32_t align,
     std::int32_t mode, std::function<void()> callback,
@@ -23,7 +23,7 @@ NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_formatted_text(
     format_text(formatted, format, arguments);
     va_end(arguments);
     SprtDataInf* sprite = animation->sprite_data();
-    NativeTextTransform4 transform {
+    TextRect transform {
         animation->base.source_left, animation->base.source_top,
         animation->base.source_right, animation->base.source_bottom
     };

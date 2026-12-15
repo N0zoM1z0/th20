@@ -11,14 +11,14 @@
 namespace th20 {
 class SprtInf;
 
-struct NativePolygonGroupOptions {
+struct PolygonGroupOptions {
     FVector position;
     std::uint8_t unused_parameter_lanes[0x18];
     std::uint32_t length_bits;
     std::uint8_t follow_animation;
 };
-static_assert(offsetof(NativePolygonGroupOptions,length_bits)==0x24);
-static_assert(offsetof(NativePolygonGroupOptions,follow_animation)==0x28);
+static_assert(offsetof(PolygonGroupOptions,length_bits)==0x24);
+static_assert(offsetof(PolygonGroupOptions,follow_animation)==0x28);
 
 // The native 8B SprtFuncBaseInf base owns the vptr and SprtInf* at +4.
 // A further opaque four-byte token at +0xB98 has provisional pointer
@@ -26,7 +26,7 @@ static_assert(offsetof(NativePolygonGroupOptions,follow_animation)==0x28);
 class EffectLineSpark2Inf : public SprtFuncBaseInf {
 public:
     // The actual group ctor constructs std::array directly at offset 0x08.
-    std::array<NativePolygonSegmentSlot,3> segments;
+    std::array<PolygonSegment,3> segments;
     union { std::uint32_t unread_length_bits; float control_b84_float; };
     Timer age;
     // Opaque four-byte resource token, pointer interpretation provisional.
@@ -38,7 +38,7 @@ public:
     ~EffectLineSpark2Inf() override;
     std::int32_t update() override;
     std::int32_t draw() override;
-    std::int32_t configure(const NativePolygonGroupOptions& config,
+    std::int32_t configure(const PolygonGroupOptions& config,
                                        std::int32_t value);
 };
 static_assert(sizeof(EffectLineSpark2Inf)==0xBAC);

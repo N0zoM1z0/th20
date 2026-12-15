@@ -3,17 +3,17 @@
 // 0 / 2^32 double conversion table; all natural D3DX9 and FVector
 // calls/arguments produce the original 7 E8 and 20 PE data sites.
 // The source does not synthesize conversion instructions or temporaries.
-#include "NativeGraphicsModeAction.hpp"
-#include "GraphicsCameraTanAdapter35.hpp"
+#include "Graphics.hpp"
+#include <cmath>
 #include "Vector3.hpp"
 #include <cstdint>
 #include <d3dx9math.h>
 namespace th20 {
-void NativeGraphicsModeAction::recompute_current(ViewportState* state, NativeViewport* viewport) {
+void Graphics::recompute_current(ViewportState* state, ViewportRect* viewport) {
     FVector camera_eye(
         static_cast<float>(viewport->x) + static_cast<float>(viewport->width) / 2.0f,
         static_cast<float>(viewport->y) + static_cast<float>(viewport->height) / 2.0f,
-        static_cast<float>(viewport->height >> 1) / native_tan_439850(state->field_of_view / 2.0f));
+        static_cast<float>(viewport->height >> 1) / tanf(state->field_of_view / 2.0f));
     FVector camera_target(
         static_cast<float>(state->viewport.x) + static_cast<float>(state->viewport.width) / 2.0f,
         static_cast<float>(state->viewport.y) + static_cast<float>(state->viewport.height) / 2.0f,

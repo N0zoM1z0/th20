@@ -25,9 +25,7 @@ void SprtInf::start_stage() {
     this->activate_display(2);
 }
 void FrontInf::start_spell_effects() {
-    (*reinterpret_cast<std::array<SprtInf*,2>*>(
-        reinterpret_cast<std::uint8_t*>(this)+0x88))[0]->start_stage();
-    (*reinterpret_cast<std::array<SprtInf*,2>*>(
-        reinterpret_cast<std::uint8_t*>(this)+0x88))[1]->start_stage();
+    timer_digits[0]->start_stage();
+    timer_digits[1]->start_stage();
 }
 }

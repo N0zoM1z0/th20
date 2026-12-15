@@ -31,10 +31,6 @@ extern GameRandom third_seed_random;
 extern template SprtInf* DiagnosticAllocator::allocate_object<SprtInf>(const char*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics* graphics);
 
-// Graphics-specific mode setter; draw submission belongs to SprtInf.
-struct NativeSurfaceSprite : SprtInf {
-    void set_mode_2_3(std::uint8_t value);
-};
 
 std::uint32_t __fastcall animation_draw_enabled(SprtInf* animation);
 
@@ -345,17 +341,11 @@ std::int32_t __cdecl graphics_draw_world(void*) {
     return 1;
 }
 
-// Non-owning SprtGroupInf view; the 26B native getter at 0x004BFB00 returns
-// one loaded texture.
-struct NativeSurfaceFile : SprtGroupInf {
-    IDirect3DTexture9* loaded_texture(std::int32_t index);
-};
-
-IDirect3DTexture9* NativeSurfaceFile::loaded_texture(std::int32_t index) {
+IDirect3DTexture9* SprtGroupInf::loaded_texture(std::int32_t index) {
     return textures[index].texture;
 }
 
-void NativeSurfaceSprite::set_mode_2_3(std::uint8_t value) {
+void SprtInf::set_filter_mode(std::uint8_t value) {
     base.flags.render_bits.filter_mode = value;
 }
 
@@ -370,9 +360,9 @@ void Graphics::create_surface_targets() {
                 return;
             }
         }
-        static_cast<NativeSurfaceFile*>(text_anm)->loaded_texture(0)->GetSurfaceLevel(
+        text_anm->loaded_texture(0)->GetSurfaceLevel(
             0, reinterpret_cast<IDirect3DSurface9**>(&scene_target));
-        static_cast<NativeSurfaceFile*>(text_anm)->loaded_texture(1)->GetSurfaceLevel(
+        text_anm->loaded_texture(1)->GetSurfaceLevel(
             0, reinterpret_cast<IDirect3DSurface9**>(&overlay_target));
         if (!animation_draw_enabled(surface_sprite_0)) {
             if (window_state.scaled_width == 640) {
@@ -396,7 +386,7 @@ void Graphics::create_surface_targets() {
             }
         }
         if (window_state.scale == 1.5f) {
-            static_cast<NativeSurfaceSprite*>(surface_sprite_2)->set_mode_2_3(0);
+            surface_sprite_2->set_filter_mode(0);
         }
     } else {
         viewports[3] = viewports[0];

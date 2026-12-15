@@ -10,7 +10,7 @@ std::int32_t EffectLineSparkInf::update() {
         auto* current = segment_array->_Unchecked_begin();
         auto* finish = segment_array->_Unchecked_end();
         for (; current != finish; ++current) {
-            NativeRibbonSegment* const active = current;
+            RibbonSegment* const active = current;
             active->update_ribbon(animation->scale_x_value());
         }
     }

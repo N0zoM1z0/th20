@@ -9,7 +9,7 @@ struct TransformMatrix {
     float elements[4][4];
     TransformMatrix();
 };
-struct NativeViewport {
+struct ViewportRect {
     std::uint32_t x, y, width, height;
     float min_z, max_z;
 };
@@ -19,10 +19,10 @@ struct ViewportState {
     float field_of_view;
     std::uint32_t unread_target_width, unread_target_height;
     TransformMatrix view, projection;
-    NativeViewport viewport;
+    ViewportRect viewport;
     std::uint32_t unread_kind;
     std::int32_t offset_x, offset_y;
-    NativeViewport adjusted_viewport;
+    ViewportRect adjusted_viewport;
     Vector2 clip_min, clip_max;
     Vector2 points[3];
     FVector final_vector;

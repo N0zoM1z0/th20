@@ -30,14 +30,14 @@ std::int32_t SprtGroupInf::load_resource(const char* requested) {
     filename=disk_path.filename().string<char>(std::allocator<char>{});
     stem=disk_path.stem().string<char>(std::allocator<char>{});
 
-    const NativeAnmGroupHeader* group=
-        reinterpret_cast<const NativeAnmGroupHeader*>(raw);
+    const AnmGroupHeader* group=
+        reinterpret_cast<const AnmGroupHeader*>(raw);
     for (;;) {
         ++group_count;
         scripts_total+=group->script_count;
         sprites_total+=group->sprite_count;
         if (group->next_header_offset==0) break;
-        group=reinterpret_cast<const NativeAnmGroupHeader*>(
+        group=reinterpret_cast<const AnmGroupHeader*>(
             reinterpret_cast<const std::uint8_t*>(group)+group->next_header_offset);
     }
     texture_count=static_cast<std::int32_t>(group_count);
@@ -53,7 +53,7 @@ std::int32_t SprtGroupInf::load_resource(const char* requested) {
     script_count=scripts_total;
     sprite_count=sprites_total;
 
-    group=reinterpret_cast<const NativeAnmGroupHeader*>(raw);
+    group=reinterpret_cast<const AnmGroupHeader*>(raw);
     for (;;) {
         // The original returns success even when one group decoder fails;
         // the complete generated original has a distinct early-return
@@ -64,7 +64,7 @@ std::int32_t SprtGroupInf::load_resource(const char* requested) {
         if (result<0) return 0;
         ++index;
         if (group->next_header_offset==0) break;
-        group=reinterpret_cast<const NativeAnmGroupHeader*>(
+        group=reinterpret_cast<const AnmGroupHeader*>(
             reinterpret_cast<const std::uint8_t*>(group)+group->next_header_offset);
     }
     // Original final-group fallthrough allocates templates AFTER the loop.

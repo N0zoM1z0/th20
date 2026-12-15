@@ -31,4 +31,11 @@ ScreenInf* screen_effect_priority(std::int32_t mode, std::uint32_t p1,
 // Native 37B default-priority wrapper, selected by BombBaseInf/Screen callers.
 ScreenInf* __cdecl screen_effect_default(std::int32_t mode,std::uint32_t p1,
     std::uint32_t p2,std::uint32_t p3,std::uint32_t p4);
+// Screen-space rectangle in pixels.
+struct FloatRect {
+    float left, top, right, bottom;
+};
+static_assert(sizeof(FloatRect) == 16);
+// Draws a solid colored rectangle over the current viewport (0x00423650).
+void __cdecl screen_draw_rect(const FloatRect* rectangle, std::uint32_t color);
 }

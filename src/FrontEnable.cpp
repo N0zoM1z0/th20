@@ -38,18 +38,18 @@ void FrontInf::enable() {
     if (secondary_draw_node) secondary_draw_node->enable();
     if (base_panel == 0)
         base_panel = front_file->spawn_flag4("front", 0, nullptr);
-    if (*life_icons.slot(0) == nullptr) {
+    if (life_icons[0] == nullptr) {
         for (std::int32_t i = 0; i < 7; ++i)
             life_icon_handles[i] = front_file->spawn_flag4("front", i + 32, -1,
-                                                   life_icons.slot(i));
+                                                   &life_icons[i]);
         for (std::int32_t i = 0; i < 7; ++i)
             bomb_icon_handles[i] = front_file->spawn_flag4("front", i + 40, -1,
-                                                   bomb_icons.slot(i));
+                                                   &bomb_icons[i]);
         for (std::int32_t i = 0; i < 2; ++i) {
             timer_digit_handles[i] = current_ascii->current_animation_file()->spawn(
-                nullptr, i + 2, -1, timer_digits.slot(i));
-            (*timer_digits.slot(i))->clear_flag0_recursively();
-            AnimationFlagByte0B& placement = (*timer_digits.slot(i))->base.flags.placement_bits;
+                nullptr, i + 2, -1, &timer_digits[i]);
+            (timer_digits[i])->clear_flag0_recursively();
+            AnimationFlagByte0B& placement = (timer_digits[i])->base.flags.placement_bits;
             placement.viewport_placement_mode = 0;
         }
     }

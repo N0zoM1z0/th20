@@ -6,7 +6,6 @@
 // remain separate original code, not inferred exact by this match.
 #include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
-#include "NativeGraphicsModeAction.hpp"
 #include <cstdint>
 namespace th20 {
 std::int32_t __fastcall graphics_disable_fog(Graphics*);

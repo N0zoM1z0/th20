@@ -3,8 +3,8 @@
 namespace th20 {
 
 // Original distinct file-backed hysteresis boundaries.
-extern const float native_feedback_x_enter = -140.0f;
-extern const float native_feedback_x_exit = -120.0f;
+extern const float feedback_enter_x = -140.0f;
+extern const float feedback_exit_x = -120.0f;
 
 void PlayerFeedback::update() {
     if (combo_display_timer.greater_than(0)) {
@@ -24,11 +24,11 @@ void PlayerFeedback::update() {
     // Hysteresis keeps the HUD from flickering as the Player moves around
     // the feedback text. The entry and exit rectangles differ.
     if (!enabled) {
-        if (native_feedback_x_enter > player(0)->position_ref().x &&
+        if (feedback_enter_x > player(0)->position_ref().x &&
             8e+01f > player(0)->position_ref().y)
             enabled = 1;
     } else {
-        if (player(0)->position_ref().x > native_feedback_x_exit ||
+        if (player(0)->position_ref().x > feedback_exit_x ||
             player(0)->position_ref().y > 96.0f)
             enabled = 0;
     }

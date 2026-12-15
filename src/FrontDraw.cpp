@@ -6,7 +6,8 @@
 #include "TextLine.hpp"
 #include "EnemyController.hpp"
 #include "FrontInfDialogueCommand626.hpp"
-#include "NativeParticleAnimationAccess.hpp"
+#include "Animation.hpp"
+#include <cstdint>
 
 namespace th20 {
 
@@ -30,7 +31,7 @@ std::int32_t FrontInf::draw_secondary() {
             spell_time_visible=0;
         } else {
             current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-                static_cast<NativeParticleAnimationAccess*>(effect)->color_ref()).alpha);
+                effect->color_ref()).alpha);
             current_ascii->set_layer(2);
             current_ascii->set_font(4);
             std::int32_t seconds=card(0)->last_frames_value()/60;
@@ -44,7 +45,7 @@ std::int32_t FrontInf::draw_secondary() {
             spell_position.y=160.0f;
             current_ascii->set_color(0xff808080);
             current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-                static_cast<NativeParticleAnimationAccess*>(effect)->color_ref()).alpha);
+                effect->color_ref()).alpha);
             current_ascii->set_scale(1.0f,1.0f);
             std::int32_t saved_seconds,saved_hundredths;
             card(0)->decode_time(&saved_seconds,&saved_hundredths);
@@ -69,9 +70,9 @@ std::int32_t FrontInf::draw_secondary() {
     current_ascii->set_color(0xff707070);
     current_ascii->set_shadow_color(0x80ffffff);
     current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*life_icons.slot(0))->color_ref()).alpha);
+        life_icons[0]->color_ref()).alpha);
     current_ascii->set_shadow_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*life_icons.slot(0))->color_ref()).alpha);
+        life_icons[0]->color_ref()).alpha);
     const std::uint64_t saved_score=session.high_score_value();
     const std::int64_t saved_continues=session.high_score_continues_value();
     current_ascii->set_alignment(2,1);
@@ -80,9 +81,9 @@ std::int32_t FrontInf::draw_secondary() {
     current_ascii->set_color(0xff001080);
     current_ascii->set_shadow_color(0xd0ffffff);
     current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*life_icons.slot(0))->color_ref()).alpha);
+        life_icons[0]->color_ref()).alpha);
     current_ascii->set_shadow_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*life_icons.slot(0))->color_ref()).alpha);
+        life_icons[0]->color_ref()).alpha);
     current_ascii->render_score(position,static_cast<std::uint32_t>(displayed_score),session.clamped_continue_count());
     current_ascii->set_alignment(1,1);
     float shift;
@@ -93,9 +94,9 @@ std::int32_t FrontInf::draw_secondary() {
     current_ascii->set_color(0xff000000);
     current_ascii->set_shadow_color(0xffffffff);
     current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*life_icons.slot(0))->color_ref()).alpha);
+        life_icons[0]->color_ref()).alpha);
     current_ascii->set_shadow_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*life_icons.slot(0))->color_ref()).alpha);
+        life_icons[0]->color_ref()).alpha);
     if (current_progress_threshold()<999999) {
         current_ascii->render_number(position,player_record(0)->clamped_life_pieces(),3,' ');
         position.x+=21.0f;
@@ -105,9 +106,9 @@ std::int32_t FrontInf::draw_secondary() {
     }
     position=FVector(576.0f,158.0f,0.0f);
     current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*life_icons.slot(0))->color_ref()).alpha);
+        life_icons[0]->color_ref()).alpha);
     current_ascii->set_shadow_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*life_icons.slot(0))->color_ref()).alpha);
+        life_icons[0]->color_ref()).alpha);
     current_ascii->set_scale(0.6f,0.6f);
     current_ascii->render_number(position,player_record(0)->clamped_bomb_pieces(),3,' ');
     position.x+=21.0f;
@@ -117,9 +118,9 @@ std::int32_t FrontInf::draw_secondary() {
     current_ascii->set_color(0xff800000);
     current_ascii->set_shadow_color(0x80ffd0d0);
     current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*life_icons.slot(0))->color_ref()).alpha);
+        life_icons[0]->color_ref()).alpha);
     current_ascii->set_shadow_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*life_icons.slot(0))->color_ref()).alpha);
+        life_icons[0]->color_ref()).alpha);
     current_ascii->render_number(position,player_record(0)->available_option_count(),".");
     current_ascii->set_scale(0.6f,0.6f);
     position.x+=20.0f;
@@ -139,9 +140,9 @@ std::int32_t FrontInf::draw_secondary() {
     current_ascii->set_color(0xff701070);
     current_ascii->set_shadow_color(0x80f0c0f0);
     current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*life_icons.slot(0))->color_ref()).alpha);
+        life_icons[0]->color_ref()).alpha);
     current_ascii->set_shadow_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*life_icons.slot(0))->color_ref()).alpha);
+        life_icons[0]->color_ref()).alpha);
     position=FVector(608.0f,204.0f,0.0f);
     current_ascii->render_number(position,player_record(0)->clamped_point_value_bonus()/player_record(0)->clamped_point_value_bonus_scale(),".");
     current_ascii->set_scale(0.6f,0.6f);
@@ -164,9 +165,9 @@ std::int32_t FrontInf::draw_secondary() {
         enemy_controller(0)->selected(0)!=nullptr && enemy_controller(0)->hud_disabled()==0 &&
         has_dialogue()==0 && current_pause->hud_hidden_value()==0 &&
         current_game_controller->flag16_value()==0) {
-        FVector timer_position((*timer_digits.slot(0))->position_ref().x+16.0f,
-                               (*timer_digits.slot(0))->position_ref().y-7.0f,0.0f);
-        current_ascii->set_color(animation_draw_color(*timer_digits.slot(0)));
+        FVector timer_position((timer_digits[0])->position_ref().x+16.0f,
+                               (timer_digits[0])->position_ref().y-7.0f,0.0f);
+        current_ascii->set_color(animation_draw_color(timer_digits[0]));
         current_ascii->set_font(4);
         current_ascii->set_layer(2);
         current_ascii->render_format(timer_position,".");

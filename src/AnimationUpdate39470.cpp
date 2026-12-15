@@ -5,12 +5,11 @@
 #include "ItemResourceOwners.hpp"
 #include "Vector2.hpp"
 #include "AnimationVector2CoordinateNormalize95.hpp"
-#include "NativeAnimationFadeConfig86.hpp"
 #include "Color3.hpp"
 #include "AnimationCallback.hpp"
 #include "MotionMath.hpp"
 #include "ScalarMath.hpp"
-#include "GraphicsCameraTanAdapter35.hpp"
+#include <cmath>
 #include "GameController.hpp"
 #include "Graphics.hpp"
 #include "GameRandom.hpp"
@@ -25,8 +24,6 @@
 #include <cstdint>
 
 namespace th20 {
-using NativeVmEntryCallback=AnimationEntryCallback;
-using NativeVmScriptCallback=AnimationScriptCallback;
 
 extern "C" {
 // Original external helpers are declared with their x86 receiver/stack ABI.
@@ -663,7 +660,7 @@ fetch_instruction:
         else {
           linear_fade_duration = (&instruction->first_operand)[1];
         }
-        reinterpret_cast<NativeAnimationFadeConfig86*>(this)->interpolate_channel(linear_fade_duration, 0, linear_fade_start_alpha, linear_fade_target_alpha);
+        this->fade_alpha(linear_fade_duration, 0, linear_fade_start_alpha, linear_fade_target_alpha);
         break;
       }
       case 0x12f: {
@@ -1098,7 +1095,7 @@ enter_interrupt_label:
         else {
           alpha_fade_duration = (&instruction->first_operand)[0];
         }
-        reinterpret_cast<NativeAnimationFadeConfig86*>(this)->interpolate_channel(alpha_fade_duration, alpha_fade_mode, alpha_fade_start, (std::uint8_t)alpha_fade_target);
+        this->fade_alpha(alpha_fade_duration, alpha_fade_mode, alpha_fade_start, (std::uint8_t)alpha_fade_target);
         break;
       }
       case 0x19d: {
@@ -2662,7 +2659,7 @@ enter_interrupt_label:
         else {
           tangent_input = (reinterpret_cast<float*>(&instruction->first_operand)[1]);
         }
-        tangent_result = native_tan_439850(tangent_input);
+        tangent_result = tanf(tangent_input);
         *this->float_argument(&reinterpret_cast<float*>(&instruction->first_operand)[0],static_cast<std::uint16_t>(instruction->operand_flags),0) = tangent_result;
         break;
       }

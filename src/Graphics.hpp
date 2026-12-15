@@ -1,7 +1,6 @@
 #pragma once
 #include "Configuration.hpp"
 #include "Viewport.hpp"
-#include "NativeGraphicsModeActionBase.hpp"
 #include "GraphicsApi.hpp"
 #include "AnimationHandle.hpp"
 #include "TaskInfo.hpp"
@@ -35,7 +34,7 @@ struct GraphicsFlags {
 };
 // Complete native owner: two matrices, three presentation records, six
 // viewports and two actual Workers. Unknown scalar roles retain offsets.
-struct Graphics : NativeGraphicsModeAction {
+struct Graphics {
     void* instance_handle;
     void set_instance_handle(void* instance);
     graphics_api::Direct3D* direct3d;
@@ -44,7 +43,7 @@ struct Graphics : NativeGraphicsModeAction {
     graphics_api::InputDeviceCaps input_device_caps;
     graphics_api::WindowHandle window_handle;
     TransformMatrix view, projection;
-    NativeViewport viewport;
+    ViewportRect viewport;
     graphics_api::Presentation presentation, saved_presentation, alternate_presentation;
     graphics_api::DisplayMode adapter_mode;
     // Render targets: level 0 of text.anm textures 0 and 1, and the device
@@ -144,13 +143,22 @@ struct Graphics : NativeGraphicsModeAction {
     // Release and recreate the three surface targets around a device Reset.
     void release_surface_targets();
     void create_surface_targets();
+    // Viewport selection, clipping and per-pass render state.
+    void select_screen_viewport(int mode, int variant);
+    void forward_select_screen_viewport(int mode, int variant);
+    void set_clip(int value);
+    void reset_stage();
+    void reset_view();
+    int set_render_state(int mode, int value);
+    void recompute_current(ViewportState* state, ViewportRect* adjusted);
+    void prepare_device(ViewportState* state);
+    void recompute_view(ViewportState* state);
+    void select_camera_viewport(int index);
 };
 // Production global definition/startup and destruction remain open.
 extern Graphics process_graphics;
 extern const graphics_api::TextureFormat texture_api_formats[9];
 std::uint32_t select_texture_format(std::uint32_t format);
-static_assert(std::is_empty_v<NativeGraphicsModeAction>);
-static_assert(std::is_base_of_v<NativeGraphicsModeAction, Graphics>);
 #if defined(_M_IX86)
 static_assert(sizeof(Graphics)==0xde8);
 static_assert(offsetof(Graphics,configuration)==0x1c8);

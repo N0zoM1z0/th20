@@ -42,12 +42,6 @@ TaskInf* create_title_scene();
 
 extern InputInf* process_input_inf;
 
-// Non-owning views of per-frame members still under review.
-
-// Non-owning PlayerTable view for the remaining table-selection member.
-struct NativeScenePlayerTable : PlayerTable {
-    void select_card_table();
-};
 
 void Graphics::release_scenes() {
     session.set_flag0(0);
@@ -155,7 +149,7 @@ std::int32_t Graphics::update_scene() {
             next_scene = 7;
             new_game = 1;
             unread_new_game_mode = 0;
-            static_cast<NativeScenePlayerTable&>(player_table()).select_card_table();
+            player_table().restore_stage();
             create_game_controller(0);
             break;
         case 24:
@@ -170,13 +164,13 @@ std::int32_t Graphics::update_scene() {
             }
             new_game = 1;
             unread_new_game_mode = 0;
-            static_cast<NativeScenePlayerTable&>(player_table()).select_card_table();
+            player_table().restore_stage();
             create_game_controller(0);
             break;
         case 22:
             destroy_game_controller(current_game_controller);
             next_scene = 7;
-            static_cast<NativeScenePlayerTable&>(player_table()).select_card_table();
+            player_table().restore_stage();
             create_game_controller(0);
             break;
         case 11:
@@ -184,7 +178,7 @@ std::int32_t Graphics::update_scene() {
             new_game = 1;
             unread_new_game_mode = 0;
             next_scene = 7;
-            static_cast<NativeScenePlayerTable&>(player_table()).select_card_table();
+            player_table().restore_stage();
             create_game_controller(1);
             break;
         case 19:
@@ -192,7 +186,7 @@ std::int32_t Graphics::update_scene() {
             new_game = 1;
             unread_new_game_mode = 1;
             next_scene = 7;
-            static_cast<NativeScenePlayerTable&>(player_table()).select_card_table();
+            player_table().restore_stage();
             create_game_controller(0);
             break;
         case 14:

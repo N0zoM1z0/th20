@@ -3,7 +3,7 @@
 #include "NativeBombPulseAnimationCallbacks.hpp"
 namespace th20 {
 std::int32_t __cdecl bomb_pulse_animation_callback(SprtInf* animation) {
-    NativeBombPulseAnimationDelegate delegate;
+    SpawnPositionFollower delegate;
     return delegate.follow_spawn_position(animation);
 }
 }

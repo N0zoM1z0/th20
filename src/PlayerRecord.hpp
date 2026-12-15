@@ -125,6 +125,10 @@ struct PlayerRecord {
     std::int32_t clamped_option_cap();
     std::int32_t clamped_point_item_value();
     std::int32_t clamped_point_value_bonus();
+    std::int32_t clamped_red_stones_summoned();
+    std::int32_t clamped_blue_stones_summoned();
+    std::int32_t clamped_yellow_stones_summoned();
+    std::int32_t clamped_green_stones_summoned();
     std::int32_t clamped_weapon_gauge();
     std::int32_t clamped_weapon_gauge_max();
     std::int32_t clamped_weapon_phase_length();

@@ -12,5 +12,5 @@ ReplayStageDataHeaderInf::Flags::Flags() : new_game(0) {}
 
 ReplayStageDataHeaderInf::ReplayStageDataHeaderInf()
     : stage_number(0), random_seed(0), button_count(0), stream_size(0),
-      position(0, 0), focus_mode(0), samples{} {}
+      position(0, 0), focus_mode(0), spell_times{} {}
 } // namespace th20

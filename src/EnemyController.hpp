@@ -62,6 +62,7 @@ public:
     bool graze_reward_active();
     std::int32_t count() const;
     std::int32_t visible_enemy_count();
+    std::int32_t marked_enemy_count();
     ::EnemyInf* first_reward_target();
     std::int32_t miss_count_value() const;
     std::int32_t bomb_count_value() const;

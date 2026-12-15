@@ -1,13 +1,12 @@
-// Complete original 92B/30-i386 game-owned Renderer random state update.
-// Original uses guard10 and a real native minstd_rand invocation; original
-// compiler profile has /GS, but NO C++ exception unwind frame (/EHsc off).
-#include "NativeRendererRandomPulse.hpp"
+// Advances the random engine under lock slot 10 and returns the low byte.
+// The original is compiled without a C++ exception unwind frame.
+#include "GameRandom.hpp"
 #include "LockRegistry.hpp"
 #include <mutex>
 namespace th20 {
-std::uint8_t NativeRendererRandomPulse::random_byte() {
+std::uint8_t GameRandom::random_byte() {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(10));
-    last_value=engine();
-    return static_cast<std::uint8_t>(last_value);
+    last=engine();
+    return static_cast<std::uint8_t>(last);
 }
 }
