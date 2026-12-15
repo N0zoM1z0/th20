@@ -411,3 +411,30 @@ Result:
   defined outside namespace th20.
 
 Oracles: all 3815 units exact; PI unchanged; link aliases 120 to 109.
+
+### Library code behind three views — 2026-12-15
+
+Question: what are the sound command indexer, the spawn-stem comparison
+views and the window host view?
+
+Observed:
+- `SoundInf::commands` is `std::array<SoundCommand, 32>`. The 23-byte
+  indexer at 0x004260D0 computes `this + index*0x10C`, which is
+  `std::array::operator[]` as /Ob0 emits it.
+- The spawn-stem chain is MSVC's string equality. 0x00446DE0 forwards to
+  0x0044B400, which calls `char_traits::length`, `_Myptr` and 0x00447200.
+  That function checks the size, returns true for zero length, then
+  compares via 0x0044BE00 (`memcmp`). The 14.44.35207 headers spell exactly
+  this in `operator==`, `basic_string::_Equal`, `_Traits_equal` and
+  `_Narrow_char_traits::compare`.
+- The window host getter 0x0040C300 is `WindowState::window_handle`, called
+  on `window_state`.
+
+Result:
+- The callers now write `commands[index]`, `stem != expected_stem` and
+  `window_state.window_handle()`.
+- The five units for these bodies are the STL instantiations emitted in the
+  calling translation units (SoundInfEnqueue323, AnimationFileSpawn922).
+- The hand-written stand-ins and their headers were removed.
+
+Oracles: all 3815 units exact; link aliases 109 to 105; PI unchanged.

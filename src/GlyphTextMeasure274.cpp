@@ -4,7 +4,7 @@
 // original GDI SelectObject lifetime and packed SIZE EDX:EAX return.
 #include "TextJob.hpp"
 #include "NativeGlyphFontResources.hpp"
-#include "NativeGlyphWindowHostView.hpp"
+#include "WindowState.hpp"
 #include <windows.h>
 #include <cstdint>
 #include <cstring>
@@ -16,7 +16,7 @@ JapaneseStrInf::Extent __cdecl measure_glyph_text_4156e0(const char* encoded,
     wchar_t unicode[257];
     std::memset(unicode,0,0x202);
     MultiByteToWideChar(932,0,encoded,-1,unicode,0x100);
-    HDC dc=GetDC(native_window_host_5b6758.current_window_40c300());
+    HDC dc=GetDC(window_state.window_handle());
     HGDIOBJ previous=SelectObject(dc,selected_font);
     std::uint32_t length=static_cast<std::uint32_t>(std::wcslen(unicode));
     SIZE extent;

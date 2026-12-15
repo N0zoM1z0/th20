@@ -8,7 +8,6 @@
 #include "SprtCtrlInf.hpp"
 #include "LockRegistry.hpp"
 #include "EclDiagnostic.hpp"
-#include "NativeAnimationSpawnStem.hpp"
 #include <mutex>
 #include <cstdint>
 namespace th20 {
@@ -21,7 +20,7 @@ SprtID SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
     ++field_68;
     SprtInf* anim=current_animation_pool->allocate_animation();
     if (output) *output=anim;
-    if (expected_stem && !native_spawn_stem_equals_446de0(&stem,expected_stem))
+    if (expected_stem && stem != expected_stem)
         ecl_diagnostic_hint(native_spawn_bad_name_hint);
     auto* renderer=current_animation_pool->choose_renderer_44c8c0(0);
     int secondary=0;

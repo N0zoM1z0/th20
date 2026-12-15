@@ -1404,10 +1404,10 @@ th20::SprtCtrlInf::register_44c8f0
 th20::NativeGenerationPool::generation_bits_4493e0
 th20::NativeGenerationPool::operator++(postfix)
 th20::NativeGenerationPool::operator&=
-th20::native_spawn_stem_equals_446de0
-th20::NativeStemStringView::equals_44b400
-th20::native_stem_equal_len_447200
-th20::native_stem_compare_bytes_44be00
+"std::operator==<char,std::char_traits<char>,std::pmr::polymorphic_allocator<char>>"
+"std::basic_string<char,std::char_traits<char>,std::pmr::polymorphic_allocator<char>>::_Equal"
+std::_Traits_equal<std::char_traits<char>>
+"std::_Narrow_char_traits<char,int>::compare"
 th20::SprtInf::world_position_for_spawn
 th20::NativeParticleAnimationAccess::age_45d0a0
 th20::NativeParticleAnimationAccess::color_ref_45d0e0

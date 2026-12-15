@@ -9,7 +9,6 @@
 #include "SprtCtrlInf.hpp"
 #include "NativeWindowFrameClockView.hpp"
 #include "NativeCardFinishViews.hpp"
-#include "NativeSoundCommandArrayView.hpp"
 #include "NativeScreenShakeChannels.hpp"
 #include "ClockScalar.hpp"
 #include "SoundInf.hpp"
@@ -218,7 +217,7 @@ std::int32_t GameInf::load() {
     native_frame_device_5c4a00->set_expected_frame_total(0.0);
     native_frame_device_5c4a00->set_presented_frame_total(0.0);
     frame_timer = 0;
-    while (reinterpret_cast<NativeSoundCommandArrayView*>(&process_sound.commands)->operator[](0).type)
+    while (process_sound.commands[0].type)
         Sleep(16);
     particle_effect_info_for_session_437520(0)->wait_until_ready();
     player(0)->rebuild_option_animations(-1);

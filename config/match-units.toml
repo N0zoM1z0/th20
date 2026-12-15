@@ -27218,7 +27218,7 @@ relocations = [
   { offset = 0x03C, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
   { offset = 0x058, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAVSprtCtrlInf@1@A", target = 0x005C0028 },
   { offset = 0x05D, type = "REL32", symbol = "?allocate_animation@SprtCtrlInf@th20@@QAEPAVSprtInf@2@XZ", target = 0x0044C9B0 },
-  { offset = 0x084, type = "REL32", symbol = "?native_spawn_stem_equals_446de0@th20@@YA_NPBV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@PBD@Z", target = 0x00446DE0 },
+  { offset = 0x084, type = "REL32", symbol = "??$?8DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@0@QBD@Z", target = 0x00446DE0 },
   { offset = 0x093, type = "DIR32", symbol = "?native_spawn_bad_name_hint@th20@@3QBDB", target = 0x0056E584 },
   { offset = 0x098, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
   { offset = 0x0A3, type = "DIR32", symbol = "?current_animation_pool@th20@@3PAVSprtCtrlInf@1@A", target = 0x005C0028 },
@@ -27406,51 +27406,51 @@ relocations = []
 # CORE/RECON-963: actual native 77B stem string compare and real 17B
 # free-function PMR string forwarding to original 922B spawn Boss.
 [units.animation_spawn_stem_compare_77]
-source = "src/AnimationSpawnStemCompare77.cpp"
-object = "build/core963-canonical/AnimationSpawnStemCompare77.obj"
+source = "src/AnimationFileSpawn922.cpp"
+object = "build/gpt61-player-state-canonical/AnimationFileSpawn922.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeStemStringView::equals_44b400"]
-symbol = "?equals_44b400@NativeStemStringView@th20@@QBE_NPBD@Z"
+functions = ["std::basic_string<char,std::char_traits<char>,std::pmr::polymorphic_allocator<char>>::_Equal"]
+symbol = "?_Equal@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBE_NQBD@Z"
 target_address = 0x0044B400
 size = 77
 relocations = [
- { offset = 0x0E, type = "REL32", symbol = "?native_stem_strlen_411180@th20@@YAHPBD@Z", target = 0x00411180 },
- { offset = 0x28, type = "REL32", symbol = "?myptr_40f2c0@NativeStemStorageView@th20@@QAEPADXZ", target = 0x0040F2C0 },
- { offset = 0x40, type = "REL32", symbol = "?native_stem_equal_len_447200@th20@@YA_NPBDH0H@Z", target = 0x00447200 },
+ { offset = 0x0E, type = "REL32", symbol = "?length@?$_Narrow_char_traits@DH@std@@SAIQBD@Z", target = 0x00411180 },
+ { offset = 0x28, type = "REL32", symbol = "?_Myptr@?$_String_val@U?$_Simple_types@D@std@@@std@@QBEPBDXZ", target = 0x0040F2C0 },
+ { offset = 0x40, type = "REL32", symbol = "??$_Traits_equal@U?$char_traits@D@std@@@std@@YA_NQBDI0I@Z", target = 0x00447200 },
 ]
 
 [units.animation_spawn_stem_forward_17]
-source = "src/AnimationSpawnStemCompare77.cpp"
-object = "build/core963-canonical/AnimationSpawnStemCompare77.obj"
+source = "src/AnimationFileSpawn922.cpp"
+object = "build/gpt61-player-state-canonical/AnimationFileSpawn922.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::native_spawn_stem_equals_446de0"]
-symbol = "?native_spawn_stem_equals_446de0@th20@@YA_NPBV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@PBD@Z"
+functions = ["std::operator==<char,std::char_traits<char>,std::pmr::polymorphic_allocator<char>>"]
+symbol = "??$?8DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@0@QBD@Z"
 target_address = 0x00446DE0
 size = 17
 relocations = [
- { offset = 0x0B, type = "REL32", symbol = "?equals_44b400@NativeStemStringView@th20@@QBE_NPBD@Z", target = 0x0044B400 },
+ { offset = 0x0B, type = "REL32", symbol = "?_Equal@?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QBE_NQBD@Z", target = 0x0044B400 },
 ]
 
 # CORE/RECON-964: complete native 73B length-aware string equality and
 # 34B memcmp wrapper, original STL/library provenance still unresolved.
 [units.animation_spawn_stem_equal_73]
-source = "src/AnimationSpawnStemByteCompare.cpp"
-object = "build/core964-canonical/AnimationSpawnStemByteCompare.obj"
+source = "src/AnimationFileSpawn922.cpp"
+object = "build/gpt61-player-state-canonical/AnimationFileSpawn922.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::native_stem_equal_len_447200"]
-symbol = "?native_stem_equal_len_447200@th20@@YA_NPBDH0H@Z"
+functions = ["std::_Traits_equal<std::char_traits<char>>"]
+symbol = "??$_Traits_equal@U?$char_traits@D@std@@@std@@YA_NQBDI0I@Z"
 target_address = 0x00447200
 size = 73
 relocations = [
- { offset = 0x27, type = "REL32", symbol = "?native_stem_compare_bytes_44be00@th20@@YAHPBD0H@Z", target = 0x0044BE00 },
+ { offset = 0x27, type = "REL32", symbol = "?compare@?$_Narrow_char_traits@DH@std@@SAHQBD0I@Z", target = 0x0044BE00 },
 ]
 
 [units.animation_spawn_stem_compare_bytes_34]
-source = "src/AnimationSpawnStemByteCompare.cpp"
-object = "build/core964-canonical/AnimationSpawnStemByteCompare.obj"
+source = "src/AnimationFileSpawn922.cpp"
+object = "build/gpt61-player-state-canonical/AnimationFileSpawn922.obj"
 profile = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::native_stem_compare_bytes_44be00"]
-symbol = "?native_stem_compare_bytes_44be00@th20@@YAHPBD0H@Z"
+functions = ["std::_Narrow_char_traits<char,int>::compare"]
+symbol = "?compare@?$_Narrow_char_traits@DH@std@@SAHQBD0I@Z"
 target_address = 0x0044BE00
 size = 34
 relocations = [
@@ -29660,8 +29660,8 @@ relocations = [
   { offset = 0x1D, type = "REL32", symbol = "??A?$array@PAUHFONT__@@$0BG@@std@@QAEAAPAUHFONT__@@I@Z", target = 0x00414580 },
   { offset = 0x38, type = "REL32", symbol = "_memset", target = 0x00544760 },
   { offset = 0x5A, type = "DIR32", symbol = "__imp__MultiByteToWideChar@24", target = 0x0056C124 },
-  { offset = 0x5F, type = "DIR32", symbol = "?native_window_host_5b6758@th20@@3UNativeWindowHostView@1@A", target = 0x005B6758 },
-  { offset = 0x64, type = "REL32", symbol = "?current_window_40c300@NativeWindowHostView@th20@@QBEPAUHWND__@@XZ", target = 0x0040C300 },
+  { offset = 0x5F, type = "DIR32", symbol = "?window_state@th20@@3UWindowState@1@A", target = 0x005B6758 },
+  { offset = 0x64, type = "REL32", symbol = "?window_handle@WindowState@th20@@QBEPAUHWND__@@XZ", target = 0x0040C300 },
   { offset = 0x6B, type = "DIR32", symbol = "__imp__GetDC@4", target = 0x0056C2AC },
   { offset = 0x85, type = "DIR32", symbol = "__imp__SelectObject@8", target = 0x0056C02C },
   { offset = 0x97, type = "REL32", symbol = "_wcslen", target = 0x00548300 },
@@ -34436,12 +34436,12 @@ relocations = [
 ]
 
 # CORE/RECON-1204: native SoundInf command-array indexed view.
-[units.native_sound_command_array_view_index23]
-source = "src/NativeSoundCommandArrayView.cpp"
-object = "build/gpt-web-sound-canonical/NativeSoundCommandArrayView.obj"
-profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:precise", "/sdl", "/EHsc"]
-functions = ["th20::NativeSoundCommandArrayView::operator[]"]
-symbol = "??ANativeSoundCommandArrayView@th20@@QAEAAUSoundCommand@1@I@Z"
+[units.sound_command_array_index23]
+source = "src/SoundInfEnqueue323.cpp"
+object = "build/gpt-web-sound-canonical/SoundInfEnqueue323.obj"
+profile = ["/nologo", "/c", "/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2", "/fp:strict", "/sdl", "/EHsc"]
+functions = ["std::array<th20::SoundCommand,32>::operator[]"]
+symbol = "??A?$array@USoundCommand@th20@@$0CA@@std@@QAEAAUSoundCommand@th20@@I@Z"
 target_address = 0x004260D0
 size = 23
 relocations = []
@@ -34461,12 +34461,12 @@ relocations = [
   { offset = 0x2E, type = "DIR32", symbol = "?process_locks@th20@@3VLockRegistry@1@A", target = 0x005C0240 },
   { offset = 0x33, type = "REL32", symbol = "?slot@LockRegistry@th20@@QAEAAVrecursive_mutex@std@@I@Z", target = 0x0040C310 },
   { offset = 0x3C, type = "REL32", symbol = "??0?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@AAVrecursive_mutex@1@@Z", target = 0x0040B730 },
-  { offset = 0x77, type = "REL32", symbol = "??ANativeSoundCommandArrayView@th20@@QAEAAUSoundCommand@1@I@Z", target = 0x004260D0 },
-  { offset = 0x95, type = "REL32", symbol = "??ANativeSoundCommandArrayView@th20@@QAEAAUSoundCommand@1@I@Z", target = 0x004260D0 },
-  { offset = 0xB1, type = "REL32", symbol = "??ANativeSoundCommandArrayView@th20@@QAEAAUSoundCommand@1@I@Z", target = 0x004260D0 },
-  { offset = 0xD7, type = "REL32", symbol = "??ANativeSoundCommandArrayView@th20@@QAEAAUSoundCommand@1@I@Z", target = 0x004260D0 },
+  { offset = 0x77, type = "REL32", symbol = "??A?$array@USoundCommand@th20@@$0CA@@std@@QAEAAUSoundCommand@th20@@I@Z", target = 0x004260D0 },
+  { offset = 0x95, type = "REL32", symbol = "??A?$array@USoundCommand@th20@@$0CA@@std@@QAEAAUSoundCommand@th20@@I@Z", target = 0x004260D0 },
+  { offset = 0xB1, type = "REL32", symbol = "??A?$array@USoundCommand@th20@@$0CA@@std@@QAEAAUSoundCommand@th20@@I@Z", target = 0x004260D0 },
+  { offset = 0xD7, type = "REL32", symbol = "??A?$array@USoundCommand@th20@@$0CA@@std@@QAEAAUSoundCommand@th20@@I@Z", target = 0x004260D0 },
   { offset = 0xE0, type = "REL32", symbol = "_strcpy_s", target = 0x00548610 },
-  { offset = 0xFA, type = "REL32", symbol = "??ANativeSoundCommandArrayView@th20@@QAEAAUSoundCommand@1@I@Z", target = 0x004260D0 },
+  { offset = 0xFA, type = "REL32", symbol = "??A?$array@USoundCommand@th20@@$0CA@@std@@QAEAAUSoundCommand@th20@@I@Z", target = 0x004260D0 },
   { offset = 0x111, type = "DIR32", symbol = "$SG169540", target = 0x0056E034 },
   { offset = 0x116, type = "REL32", symbol = "?ecl_diagnostic_hint@th20@@YAXPBDZZ", target = 0x0040C6B0 },
   { offset = 0x128, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
@@ -43697,7 +43697,7 @@ relocations = [
   { offset = 0xE36, type = "REL32", symbol = "?set_presented_frame_total@FPSInf@@QAENN@Z", target = 0x004BE200 },
   { offset = 0xE45, type = "REL32", symbol = "??4Timer@th20@@QAEXH@Z", target = 0x00423520 },
   { offset = 0xE4D, type = "DIR32", symbol = "?process_sound@th20@@3USoundInf@1@A", target = 0x005BA830 },
-  { offset = 0xE52, type = "REL32", symbol = "??ANativeSoundCommandArrayView@th20@@QAEAAUSoundCommand@1@I@Z", target = 0x004260D0 },
+  { offset = 0xE52, type = "REL32", symbol = "??A?$array@USoundCommand@th20@@$0CA@@std@@QAEAAUSoundCommand@th20@@I@Z", target = 0x004260D0 },
   { offset = 0xE5F, type = "DIR32", symbol = "__imp__Sleep@4", target = 0x0056C16C },
   { offset = 0xE69, type = "REL32", symbol = "?particle_effect_info_for_session_437520@th20@@YAPAVEffectInf@@H@Z", target = 0x00437520 },
   { offset = 0xE73, type = "REL32", symbol = "?wait_until_ready@EffectInf@@QAEXXZ", target = 0x004BED20 },

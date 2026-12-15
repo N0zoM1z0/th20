@@ -1406,10 +1406,10 @@ th20::SprtCtrlInf::register_44c8f0,0x0044C8F0,function
 th20::NativeGenerationPool::generation_bits_4493e0,0x004493E0,function
 th20::NativeGenerationPool::operator++(postfix),0x00449570,function
 th20::NativeGenerationPool::operator&=,0x00449690,function
-th20::native_spawn_stem_equals_446de0,0x00446DE0,function
-th20::NativeStemStringView::equals_44b400,0x0044B400,function
-th20::native_stem_equal_len_447200,0x00447200,function
-th20::native_stem_compare_bytes_44be00,0x0044BE00,function
+"std::operator==<char,std::char_traits<char>,std::pmr::polymorphic_allocator<char>>",0x00446DE0,function
+"std::basic_string<char,std::char_traits<char>,std::pmr::polymorphic_allocator<char>>::_Equal",0x0044B400,function
+std::_Traits_equal<std::char_traits<char>>,0x00447200,function
+"std::_Narrow_char_traits<char,int>::compare",0x0044BE00,function
 th20::SprtInf::world_position_for_spawn,0x0044CB80,function
 th20::NativeParticleAnimationAccess::age_45d0a0,0x0045D0A0,function
 th20::NativeParticleAnimationAccess::color_ref_45d0e0,0x0045D0E0,function
