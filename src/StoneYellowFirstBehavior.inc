@@ -71,7 +71,7 @@ void YELLOW_FIRST_OWNER::start_phase() {
     });
 }
 
-int YELLOW_FIRST_OWNER::update_phase() {
+int YELLOW_FIRST_OWNER::OnStoneAttack() {
     if (timer_14.at_most(0)) {
         return 1;
     } else {

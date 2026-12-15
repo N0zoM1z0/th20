@@ -152,7 +152,7 @@ public:
     void render_text(const FVector& position, std::string_view text);
     void __cdecl render_format(const FVector& position, const char* format, ...);
     // Formats Shift-JIS text and draws it through a cached JapaneseStrInf (0x0046C210).
-    void __cdecl render_japanese_format(const FVector& position, std::string_view format, ...);
+    void __cdecl JPrintf(const FVector& position, std::string_view format, ...);
 };
 
 extern AsciiInf* current_ascii;

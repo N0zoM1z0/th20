@@ -14,7 +14,7 @@
 #include "ParticleEffectInfoLookup26.hpp"
 using namespace th20;
 
-int TH20_YELLOW_STONE_OWNER::update_phase() {
+int TH20_YELLOW_STONE_OWNER::OnStoneAttack() {
     if (timer_14.at_most(0)) {
         return 1;
     } else {

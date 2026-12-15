@@ -21,11 +21,11 @@ public:
     void initialize_focused_option(th20::PlayerOption*, int) override;
     void initialize_unfocused_option(th20::PlayerOption*, int) override;
     void initialize_passive() override;
-    void update_main() override;
-    void update_passive() override;
+    void CalcMain() override;
+    void CalcSub() override;
     int script_variant() override;
     void start_phase() override;
-    int update_phase() override;
+    int OnStoneAttack() override;
     int end_phase() override;
     void update_unfocused_options(std::int32_t count);
 };

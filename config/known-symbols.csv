@@ -1493,7 +1493,7 @@ address,name,module,confidence,evidence
 0x00470B80,th20::SprtInf::set_texture_rectangle,Ascii,high,"GPTWEB/TEXT-ATLAS-RECTANGLE; native SpriteData extents, vertex order and matrix bytes"
 0x0046A550,th20::format_japanese_text,Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
 0x0046B390,th20::TextJobTask::operator(),Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
-0x0046C210,th20::AsciiInf::render_japanese_format,Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
+0x0046C210,th20::AsciiInf::JPrintf,Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
 0x0046A5E0,th20::TextJobTask::TextJobTask,Ascii,high,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
 0x00470B40,th20::SprtInf::set_base_position_y,Animation,high,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
 0x00470E90,th20::SprtInf::set_sprite_size,Animation,high,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
@@ -1508,7 +1508,7 @@ address,name,module,confidence,evidence
 0x004DFAC0,th20::notice_update_callback,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
 0x004DFAF0,th20::NoticeInf::interrupt_notice,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
 0x004DFB30,th20::NoticeInf::spawn_notice,Notice,high,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
-0x004DECF0,th20::NoticeInf::update,Notice,high,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
+0x004DECF0,th20::NoticeInf::Calc,Notice,high,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
 0x004DEC30,th20::Cursor::minus,Cursor,high,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
 0x004DEC50,th20::Cursor::at_most,Cursor,high,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
 0x004DEC80,th20::Cursor::at_least,Cursor,high,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
@@ -1876,7 +1876,7 @@ address,name,module,confidence,evidence
 0x0052DF00,TrophyInf::enqueue,TrophyInf,high,docs/TROPHY_TASK.md
 0x0052F800,TrophyInf::set_mode,TrophyInf,high,docs/TROPHY_TASK.md
 0x0052E170,TrophyInf::initialize,TrophyInf,high,docs/TROPHY_TASK.md
-0x0052DF30,TrophyInf::update,TrophyInf,high,docs/TROPHY_TASK.md
+0x0052DF30,TrophyInf::Calc,TrophyInf,high,docs/TROPHY_TASK.md
 0x0052F740,th20::TrophyQueue::take,TrophyQueue,high,docs/TROPHY_TASK.md
 0x0052F4A0,th20::TrophyQueue::count,TrophyQueue,high,docs/TROPHY_TASK.md
 0x0052F4C0,th20::TrophyQueue::count_forward,TrophyQueue,high,docs/TROPHY_TASK.md
@@ -1903,19 +1903,19 @@ address,name,module,confidence,evidence
 0x0044F130,th20::AnimationHandle::clear_flag_4b4_recursively,AnimationHandle,high,docs/STONE_GREEN_SECOND_PHASE.md
 0x00531760,StoneGreenReimu2Inf::reset,StoneGreenReimu2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
 0x00531A50,StoneGreenReimu2Inf::start_phase,StoneGreenReimu2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
-0x00531850,StoneGreenReimu2Inf::update_phase,StoneGreenReimu2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
+0x00531850,StoneGreenReimu2Inf::OnStoneAttack,StoneGreenReimu2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
 0x00531BB0,StoneGreenReimu2Inf::phase_position,StoneGreenReimu2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
 0x005316C0,StoneGreenReimu2Inf::start_phase::animation_callback,StoneGreenReimu2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
 0x00531DE0,StoneGreenMarisa2Inf::reset,StoneGreenMarisa2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
 0x00532030,StoneGreenMarisa2Inf::start_phase,StoneGreenMarisa2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
-0x00531E80,StoneGreenMarisa2Inf::update_phase,StoneGreenMarisa2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
+0x00531E80,StoneGreenMarisa2Inf::OnStoneAttack,StoneGreenMarisa2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
 0x005321A0,StoneGreenMarisa2Inf::phase_position,StoneGreenMarisa2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
 0x00531D30,StoneGreenMarisa2Inf::start_phase::animation_callback,StoneGreenMarisa2Inf,high,docs/STONE_GREEN_SECOND_PHASE.md
 0x005342B0,th20::PlayerRecord::clamped_phase_bonus,PlayerRecord,high,docs/WEAPON_BASE_BEHAVIOR.md
 0x00534260,th20::weapon_phase_duration,weapon_phase_duration,high,docs/WEAPON_BASE_BEHAVIOR.md
 0x00530520,th20::weapon_shooting_suppressed,weapon_shooting_suppressed,high,docs/WEAPON_BASE_BEHAVIOR.md
 0x0052FB80,StoneBaseInf::reset,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
-0x0052FB60,StoneBaseInf::update_passive,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
+0x0052FB60,StoneBaseInf::CalcSub,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
 0x00532F20,StoneBaseInf::end_phase,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
 0x00534180,StoneBaseInf::shot_script_index,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
 0x00530500,StoneBaseInf::phase_active,Weapon,high,docs/WEAPON_BASE_BEHAVIOR.md
@@ -1948,7 +1948,7 @@ address,name,module,confidence,evidence
 0x00531200,StoneGreenReimuInf::reset,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
 0x00531260,StoneGreenReimuInf::shoot_main,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
 0x005312B0,StoneGreenReimuInf::initialize_focused_option,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
-0x005312D0,StoneGreenReimuInf::update_phase,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
+0x005312D0,StoneGreenReimuInf::OnStoneAttack,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
 0x00531400,StoneGreenReimuInf::initialize_passive,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
 0x00531460,StoneGreenReimuInf::start_phase,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
 0x00531150,StoneGreenReimuInf::start_phase::animation_callback,StoneGreenReimuInf,high,docs/STONE_GREEN_FIRST_PHASE.md
@@ -1983,7 +1983,7 @@ address,name,module,confidence,evidence
 0x0052FBD0,StoneBlueReimuInf::shoot_main,StoneBlueReimuInf,high,docs/STONE_BLUE_FIRST_PHASE.md
 0x0052FE80,StoneBlueReimuInf::initialize_passive,StoneBlueReimuInf,high,docs/STONE_BLUE_FIRST_PHASE.md
 0x0052FFD0,StoneBlueReimuInf::start_phase,StoneBlueReimuInf,high,docs/STONE_BLUE_FIRST_PHASE.md
-0x0052FD70,StoneBlueReimuInf::update_phase,StoneBlueReimuInf,high,docs/STONE_BLUE_FIRST_PHASE.md
+0x0052FD70,StoneBlueReimuInf::OnStoneAttack,StoneBlueReimuInf,high,docs/STONE_BLUE_FIRST_PHASE.md
 0x00530560,StoneBlueReimuInf::passive_active,StoneBlueReimuInf,high,docs/STONE_BLUE_FIRST_PHASE.md
 0x005323C0,StoneRedReimuInf::StoneRedReimuInf,StoneRedReimuInf,high,docs/STONE_RED_LIFETIME.md
 0x00532330,th20::DiagnosticAllocator::allocate_object<StoneRedReimuInf>,DiagnosticAllocator,high,docs/STONE_RED_LIFETIME.md
@@ -2018,7 +2018,7 @@ address,name,module,confidence,evidence
 0x005351F0,StoneYellowReimuInf::shoot_focused,StoneYellowReimuInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
 0x00535370,StoneYellowReimuInf::shoot_unfocused,StoneYellowReimuInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
 0x00535680,StoneYellowReimuInf::start_phase,StoneYellowReimuInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
-0x00535260,StoneYellowReimuInf::update_phase,StoneYellowReimuInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
+0x00535260,StoneYellowReimuInf::OnStoneAttack,StoneYellowReimuInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
 0x00534FD0,StoneYellowReimuInf::end_phase,StoneYellowReimuInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
 0x00535740,StoneYellowReimuInf::cancel_phase,StoneYellowReimuInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
 0x00535310,StoneYellowReimuInf::initialize_passive,StoneYellowReimuInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
@@ -2028,7 +2028,7 @@ address,name,module,confidence,evidence
 0x00538490,StoneYellowMarisaInf::shoot_focused,StoneYellowMarisaInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
 0x005385B0,StoneYellowMarisaInf::shoot_unfocused,StoneYellowMarisaInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
 0x005388C0,StoneYellowMarisaInf::start_phase,StoneYellowMarisaInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
-0x00538500,StoneYellowMarisaInf::update_phase,StoneYellowMarisaInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
+0x00538500,StoneYellowMarisaInf::OnStoneAttack,StoneYellowMarisaInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
 0x00538290,StoneYellowMarisaInf::end_phase,StoneYellowMarisaInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
 0x00538980,StoneYellowMarisaInf::cancel_phase,StoneYellowMarisaInf,high,docs/STONE_YELLOW_FIRST_LIFETIME.md
 0x00535FF0,StoneYellowReimu2Inf::reset,StoneYellowReimu2Inf,high,docs/STONE_YELLOW_SECOND_BEHAVIOR.md

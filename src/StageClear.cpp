@@ -218,18 +218,18 @@ std::int32_t StageClearInf::draw() {
             current_ascii->set_field_1a1e4(4);
             current_ascii->set_alignment(0, 0);
         }
-        current_ascii->render_japanese_format({224.0f, 200.0f, 0.0f}, clear_status);
+        current_ascii->JPrintf({224.0f, 200.0f, 0.0f}, clear_status);
         const auto red = STAGE_CLEAR_RECORD(0)->level_84();
-        current_ascii->render_japanese_format({224.0f, 230.0f, 0.0f}, red_level, red);
+        current_ascii->JPrintf({224.0f, 230.0f, 0.0f}, red_level, red);
         const auto blue = STAGE_CLEAR_RECORD(0)->level_88();
-        current_ascii->render_japanese_format({224.0f, 250.0f, 0.0f}, blue_level, blue);
+        current_ascii->JPrintf({224.0f, 250.0f, 0.0f}, blue_level, blue);
         const auto yellow = STAGE_CLEAR_RECORD(0)->level_8c();
-        current_ascii->render_japanese_format({224.0f, 270.0f, 0.0f}, yellow_level, yellow);
+        current_ascii->JPrintf({224.0f, 270.0f, 0.0f}, yellow_level, yellow);
         const auto green = STAGE_CLEAR_RECORD(0)->level_90();
-        current_ascii->render_japanese_format({224.0f, 290.0f, 0.0f}, green_level, green);
+        current_ascii->JPrintf({224.0f, 290.0f, 0.0f}, green_level, green);
         char bonus_text[256];
         format_grouped_score(bonus_text, sizeof(bonus_text), bonus);
-        current_ascii->render_japanese_format({224.0f, 320.0f, 0.0f}, clear_bonus, bonus_text);
+        current_ascii->JPrintf({224.0f, 320.0f, 0.0f}, clear_bonus, bonus_text);
         current_ascii->set_font(4);
         current_ascii->reset_style();
     }

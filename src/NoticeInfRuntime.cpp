@@ -9,7 +9,7 @@
 namespace th20 {
 
 std::int32_t notice_update_callback(void* notice) {
-    return static_cast<NoticeInf*>(notice)->update();
+    return static_cast<NoticeInf*>(notice)->Calc();
 }
 
 std::int32_t NoticeInf::draw() {

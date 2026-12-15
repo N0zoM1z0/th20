@@ -47,7 +47,7 @@ void TextJobTask::operator()() const {
         [] {}, text.c_str());
 }
 
-void __cdecl AsciiInf::render_japanese_format(const FVector& position, std::string_view format, ...) {
+void __cdecl AsciiInf::JPrintf(const FVector& position, std::string_view format, ...) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(18));
     char formatted[256];
     std::va_list arguments;

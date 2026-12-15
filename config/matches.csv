@@ -959,7 +959,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004388F0,th20::SprtInf::interrupt,79,matching,100.00,animation_interrupt,docs/ANIMATION_CALLBACK_RECONSTRUCTION.md; original virtual callback +0x10 and AnimationBase+0x438 event publication
 0x00446BF0,th20::SprtInf::set_callback,28,matching,100.00,animation_set_callback,docs/ANIMATION_CALLBACK_RECONSTRUCTION.md; original Animation+0x568 callback publication and pointer return
 0x00416420,th20::NativeGlyphCanvasView::composite_glyph_mask_416420,2245,matching,100.00,glyph_composite_mask_2245,docs/GLYPH_MASK_COMPOSITE2245_STRICT_EXACT.md
-0x00487C30,th20::CardInf::start_spell,1896,matching,100.00,card_start_spell_1896,docs/CARD_START1896_STRICT_EXACT.md
+0x00487C30,th20::CardInf::Start,1896,matching,100.00,card_start_spell_1896,docs/CARD_START1896_STRICT_EXACT.md
 0x00415830,th20::native_text_core_415830,2227,matching,100.00,glyph_text_core_2227,docs/GLYPH_TEXT_CORE2227_STRICT_EXACT.md
 0x004FFA10,PlayerInf::apply_move_delta,555,matching,100.00,player_apply_move_delta_555,docs/PLAYER_MOVEMENT555_STRICT_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x004F9C30,PlayerInf::update_main_frame,3111,matching,100.00,player_update_main_frame_3111,docs/PLAYER_MAIN3111_STRICT_EXACT.md; locked MSVC cold build and complete canonical relocation replay
@@ -1325,18 +1325,18 @@ address,name,size,status,match_percent,unit,evidence
 0x00532970,th20::WeaponStoneInf::~WeaponStoneInfo,274,matching,100.00,weapon_stone_destructor,GPT61/WEAPON-STONE-LIFETIME-01; docs/WEAPON_STONE_CREATION_LIFETIME_EXACT.md; fresh locked MSVC build and complete canonical relocation replay
 0x00534DD0,th20::scene_resources::create_weapon_stone,82,matching,100.00,weapon_stone_create,GPT61/WEAPON-STONE-LIFETIME-01; docs/WEAPON_STONE_CREATION_LIFETIME_EXACT.md; fresh locked MSVC build and complete canonical relocation replay
 0x004C9DB0,th20::LaserInf::cancel_in_rectangle,338,matching,100.00,laser_cancel_rectangle,GPT61/LASER-RECTANGLE-01; docs/LASER_RECTANGLE_CANCELLATION_EXACT.md; fresh locked build and complete canonical replay
-0x005307E0,StoneBlueReimu2Inf::update_phase,493,matching,100.00,stone_blue_reimu2_update_phase,GPT61/BLUE-REIMU2-PHASE-01; docs/STONE_BLUE_REIMU2_PHASE_EXACT.md; fresh locked build and complete canonical replay
-0x00536280,StoneYellowReimu2Inf::update_phase,726,matching,100.00,stone_yellow_reimu2_phase,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x00535C50,StoneYellowReimu2Inf::update_phase::<lambda>::operator(),75,matching,100.00,stone_yellow_reimu2_phase_callback,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x005307E0,StoneBlueReimu2Inf::OnStoneAttack,493,matching,100.00,stone_blue_reimu2_update_phase,GPT61/BLUE-REIMU2-PHASE-01; docs/STONE_BLUE_REIMU2_PHASE_EXACT.md; fresh locked build and complete canonical replay
+0x00536280,StoneYellowReimu2Inf::OnStoneAttack,726,matching,100.00,stone_yellow_reimu2_phase,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x00535C50,StoneYellowReimu2Inf::OnStoneAttack::<lambda>::operator(),75,matching,100.00,stone_yellow_reimu2_phase_callback,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x00536610,StoneYellowReimu2Inf::update_unfocused_options,513,matching,100.00,stone_yellow_reimu2_unfocused_options,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x004C1F00,th20::DamageHandle::retire,39,matching,100.00,damage_handle_retire,GPT61/YELLOW-REIMU2-01; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x00537730,StoneYellowMarisa2Inf::update_phase,726,matching,100.00,stone_yellow_marisa2_phase,GPT61/YELLOW-MARISA2-01; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x00537730,StoneYellowMarisa2Inf::OnStoneAttack,726,matching,100.00,stone_yellow_marisa2_phase,GPT61/YELLOW-MARISA2-01; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x00537AA0,StoneYellowMarisa2Inf::update_unfocused_options,513,matching,100.00,stone_yellow_marisa2_unfocused_options,GPT61/YELLOW-MARISA2-01; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x005371A0,StoneYellowMarisa2Inf::update_main,279,matching,100.00,stone_yellow_marisa2_frame,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x005372C0,StoneYellowMarisa2Inf::update_passive,332,matching,100.00,stone_yellow_marisa2_passive_frame,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x00535CA0,StoneYellowMarisa2Inf::update_passive::<lambda>::operator(),84,matching,100.00,stone_yellow_marisa2_passive_callback,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x00535D00,StoneYellowReimu2Inf::update_main,279,matching,100.00,stone_yellow_reimu2_frame,GPT61/YELLOW-REIMU2-02; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
-0x00535E20,StoneYellowReimu2Inf::update_passive,332,matching,100.00,stone_yellow_reimu2_passive_frame,GPT61/YELLOW-REIMU2-02; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x005371A0,StoneYellowMarisa2Inf::CalcMain,279,matching,100.00,stone_yellow_marisa2_frame,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x005372C0,StoneYellowMarisa2Inf::CalcSub,332,matching,100.00,stone_yellow_marisa2_passive_frame,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x00535CA0,StoneYellowMarisa2Inf::CalcSub::<lambda>::operator(),84,matching,100.00,stone_yellow_marisa2_passive_callback,GPT61/YELLOW-MARISA2-02; docs/STONE_YELLOW_MARISA2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x00535D00,StoneYellowReimu2Inf::CalcMain,279,matching,100.00,stone_yellow_reimu2_frame,GPT61/YELLOW-REIMU2-02; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
+0x00535E20,StoneYellowReimu2Inf::CalcSub,332,matching,100.00,stone_yellow_reimu2_passive_frame,GPT61/YELLOW-REIMU2-02; docs/STONE_YELLOW_REIMU2_RECONSTRUCTION.md; fresh locked build and complete canonical relocation replay
 0x00537EC0,th20::PlayerOption::update_yellow_marisa2_motion,671,matching,100.00,player_option_yellow_marisa2_motion,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md; fresh locked build and complete canonical relocation replay
 0x00537170,th20::Angle::operator=(const Vector2&),33,matching,100.00,angle_assign_vector2,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md; fresh locked build and complete canonical relocation replay
 0x00538160,th20::IntPoint::to_vector2,70,matching,100.00,int_point_to_vector2,GPT61/YELLOW-OPTION-MOTION-01; docs/PLAYER_OPTION_YELLOW_MARISA2_MOTION.md; fresh locked build and complete canonical relocation replay
@@ -2412,7 +2412,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00470B80,th20::SprtInf::set_texture_rectangle,709,matching,100.00,text_atlas_rectangle,"GPTWEB/TEXT-ATLAS-RECTANGLE; native SpriteData extents, vertex order and matrix bytes"
 0x0046A550,th20::format_japanese_text,30,matching,100.00,text_format_japanese,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
 0x0046B390,th20::TextJobTask::operator(),334,matching,100.00,text_job_async_callback,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
-0x0046C210,th20::AsciiInf::render_japanese_format,1823,matching,100.00,text_japanese_cache,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
+0x0046C210,th20::AsciiInf::JPrintf,1823,matching,100.00,text_japanese_cache,"GPTWEB/JAPANESE-TEXT-CACHE; original JPrintf flow, job and atlas identities, RTTI callback chain, typed extent return, PE literal and EH verification"
 0x00470B40,th20::SprtInf::set_base_position_y,26,matching,100.00,ascii_glyph_set_y,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
 0x00470E90,th20::SprtInf::set_sprite_size,60,matching,100.00,ascii_glyph_set_size,GPTWEB/ASCII-GLYPH-GEOMETRY; native draw_text_line caller and established Animation layout
 0x0046D300,th20::AsciiInf::draw_text_line,5639,matching,100.00,ascii_draw_text_line,"GPTWEB/ASCII-GLYPH-RENDER; native font dispatch, actual Animation fields and setters, original switch destinations and float values"
@@ -2427,7 +2427,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004DFAC0,th20::notice_update_callback,13,matching,100.00,notice_update_callback,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
 0x004DFAF0,th20::NoticeInf::interrupt_notice,59,matching,100.00,notice_interrupt,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
 0x004DFB30,th20::NoticeInf::spawn_notice,81,matching,100.00,notice_spawn,"GPTWEB/NOTICE-LIFETIME; original NoticeInf owner, virtual slots, native renderer file slots, background callback and allocator protocol"
-0x004DECF0,th20::NoticeInf::update,2379,matching,100.00,notice_state_update,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
+0x004DECF0,th20::NoticeInf::Calc,2379,matching,100.00,notice_state_update,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
 0x004DEC30,th20::Cursor::minus,21,matching,100.00,cursor_minus,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
 0x004DEC50,th20::Cursor::at_most,44,matching,100.00,cursor_at_most,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
 0x004DEC80,th20::Cursor::at_least,44,matching,100.00,cursor_at_least,"GPTWEB/NOTICE-STATE; native event dispatch, verified data and independent call/table identities"
@@ -2893,7 +2893,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0052DF00,TrophyInf::enqueue,37,matching,100.00,trophy_enqueue,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
 0x0052F800,TrophyInf::set_mode,58,matching,100.00,trophy_set_mode,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
 0x0052E170,TrophyInf::initialize,157,matching,100.00,trophy_initialize,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
-0x0052DF30,TrophyInf::update,564,matching,100.00,trophy_update,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
+0x0052DF30,TrophyInf::Calc,564,matching,100.00,trophy_update,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
 0x0052F740,th20::TrophyQueue::take,129,matching,100.00,trophy_queue_take,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
 0x0052F4A0,th20::TrophyQueue::count,19,matching,100.00,trophy_queue_count,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
 0x0052F4C0,th20::TrophyQueue::count_forward,19,matching,100.00,trophy_queue_count_forward,docs/TROPHY_TASK.md; locked MSVC and complete canonical relocation replay
@@ -2918,19 +2918,19 @@ address,name,size,status,match_percent,unit,evidence
 0x0044F130,th20::AnimationHandle::clear_flag_4b4_recursively,50,matching,100.00,animation_handle_clear_flag_4b4,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
 0x00531760,StoneGreenReimu2Inf::reset,149,matching,100.00,green_reimu2_reset,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
 0x00531A50,StoneGreenReimu2Inf::start_phase,351,matching,100.00,green_reimu2_start_phase,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
-0x00531850,StoneGreenReimu2Inf::update_phase,411,matching,100.00,green_reimu2_update_phase,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00531850,StoneGreenReimu2Inf::OnStoneAttack,411,matching,100.00,green_reimu2_update_phase,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
 0x00531BB0,StoneGreenReimu2Inf::phase_position,17,matching,100.00,green_reimu2_phase_position,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
 0x005316C0,StoneGreenReimu2Inf::start_phase::animation_callback,154,matching,100.00,green_reimu2_start_phase_animation_callback,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
 0x00531DE0,StoneGreenMarisa2Inf::reset,152,matching,100.00,green_marisa2_reset,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
 0x00532030,StoneGreenMarisa2Inf::start_phase,354,matching,100.00,green_marisa2_start_phase,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
-0x00531E80,StoneGreenMarisa2Inf::update_phase,419,matching,100.00,green_marisa2_update_phase,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
+0x00531E80,StoneGreenMarisa2Inf::OnStoneAttack,419,matching,100.00,green_marisa2_update_phase,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
 0x005321A0,StoneGreenMarisa2Inf::phase_position,19,matching,100.00,green_marisa2_phase_position,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
 0x00531D30,StoneGreenMarisa2Inf::start_phase::animation_callback,163,matching,100.00,green_marisa2_start_phase_animation_callback,docs/STONE_GREEN_SECOND_PHASE.md; locked MSVC and complete canonical relocation replay
 0x005342B0,th20::PlayerRecord::clamped_phase_bonus,73,matching,100.00,player_phase_bonus,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
 0x00534260,th20::weapon_phase_duration,74,matching,100.00,weapon_phase_duration,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
 0x00530520,th20::weapon_shooting_suppressed,22,matching,100.00,weapon_shooting_suppressed,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
 0x0052FB80,StoneBaseInf::reset,51,matching,100.00,weapon_reset,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
-0x0052FB60,StoneBaseInf::update_passive,18,matching,100.00,weapon_update_passive,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
+0x0052FB60,StoneBaseInf::CalcSub,18,matching,100.00,weapon_update_passive,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
 0x00532F20,StoneBaseInf::end_phase,20,matching,100.00,weapon_end_phase,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
 0x00534180,StoneBaseInf::shot_script_index,134,matching,100.00,weapon_shot_script_index,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
 0x00530500,StoneBaseInf::phase_active,18,matching,100.00,weapon_phase_active,docs/WEAPON_BASE_BEHAVIOR.md; locked MSVC and complete canonical relocation replay
@@ -2961,7 +2961,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00531200,StoneGreenReimuInf::reset,94,matching,100.00,green_first_reset,docs/STONE_GREEN_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
 0x00531260,StoneGreenReimuInf::shoot_main,69,matching,100.00,green_first_shoot_main,docs/STONE_GREEN_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
 0x005312B0,StoneGreenReimuInf::initialize_focused_option,26,matching,100.00,green_first_initialize_focused_option,docs/STONE_GREEN_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
-0x005312D0,StoneGreenReimuInf::update_phase,297,matching,100.00,green_first_update_phase,docs/STONE_GREEN_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
+0x005312D0,StoneGreenReimuInf::OnStoneAttack,297,matching,100.00,green_first_update_phase,docs/STONE_GREEN_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
 0x00531400,StoneGreenReimuInf::initialize_passive,87,matching,100.00,green_first_initialize_passive,docs/STONE_GREEN_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
 0x00531460,StoneGreenReimuInf::start_phase,236,matching,100.00,green_first_start_phase,docs/STONE_GREEN_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
 0x00531150,StoneGreenReimuInf::start_phase::animation_callback,137,matching,100.00,green_first_animation_callback,docs/STONE_GREEN_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
@@ -2996,7 +2996,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0052FBD0,StoneBlueReimuInf::shoot_main,174,matching,100.00,blue_first_shoot_main,docs/STONE_BLUE_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
 0x0052FE80,StoneBlueReimuInf::initialize_passive,87,matching,100.00,blue_first_initialize_passive,docs/STONE_BLUE_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
 0x0052FFD0,StoneBlueReimuInf::start_phase,49,matching,100.00,blue_first_start_phase,docs/STONE_BLUE_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
-0x0052FD70,StoneBlueReimuInf::update_phase,262,matching,100.00,blue_first_update_phase,docs/STONE_BLUE_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
+0x0052FD70,StoneBlueReimuInf::OnStoneAttack,262,matching,100.00,blue_first_update_phase,docs/STONE_BLUE_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
 0x00530560,StoneBlueReimuInf::passive_active,24,matching,100.00,blue_first_passive_active,docs/STONE_BLUE_FIRST_PHASE.md; locked MSVC and complete canonical relocation replay
 0x005323C0,StoneRedReimuInf::StoneRedReimuInf,31,matching,100.00,red_reimu_construct,docs/STONE_RED_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00532330,th20::DiagnosticAllocator::allocate_object<StoneRedReimuInf>,135,matching,100.00,red_reimu_allocate,docs/STONE_RED_LIFETIME.md; locked MSVC and complete canonical relocation replay
@@ -3031,7 +3031,7 @@ address,name,size,status,match_percent,unit,evidence
 0x005351F0,StoneYellowReimuInf::shoot_focused,98,matching,100.00,yellow_reimu_shoot_focused,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00535370,StoneYellowReimuInf::shoot_unfocused,98,matching,100.00,yellow_reimu_shoot_unfocused,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00535680,StoneYellowReimuInf::start_phase,180,matching,100.00,yellow_reimu_start_phase,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
-0x00535260,StoneYellowReimuInf::update_phase,165,matching,100.00,yellow_reimu_update_phase,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x00535260,StoneYellowReimuInf::OnStoneAttack,165,matching,100.00,yellow_reimu_update_phase,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00534FD0,StoneYellowReimuInf::end_phase,220,matching,100.00,yellow_reimu_end_phase,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00535740,StoneYellowReimuInf::cancel_phase,33,matching,100.00,yellow_reimu_cancel_phase,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00535310,StoneYellowReimuInf::initialize_passive,60,matching,100.00,yellow_first_initialize_passive,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
@@ -3041,7 +3041,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00538490,StoneYellowMarisaInf::shoot_focused,98,matching,100.00,yellow_marisa_shoot_focused,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x005385B0,StoneYellowMarisaInf::shoot_unfocused,98,matching,100.00,yellow_marisa_shoot_unfocused,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x005388C0,StoneYellowMarisaInf::start_phase,180,matching,100.00,yellow_marisa_start_phase,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
-0x00538500,StoneYellowMarisaInf::update_phase,165,matching,100.00,yellow_marisa_update_phase,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
+0x00538500,StoneYellowMarisaInf::OnStoneAttack,165,matching,100.00,yellow_marisa_update_phase,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00538290,StoneYellowMarisaInf::end_phase,220,matching,100.00,yellow_marisa_end_phase,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00538980,StoneYellowMarisaInf::cancel_phase,33,matching,100.00,yellow_marisa_cancel_phase,docs/STONE_YELLOW_FIRST_LIFETIME.md; locked MSVC and complete canonical relocation replay
 0x00535FF0,StoneYellowReimu2Inf::reset,140,matching,100.00,yellow_reimu2_reset,docs/STONE_YELLOW_SECOND_BEHAVIOR.md; locked MSVC and complete canonical relocation replay

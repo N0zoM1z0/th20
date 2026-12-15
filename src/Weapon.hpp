@@ -25,13 +25,13 @@ public:
     virtual void update_focused_option(th20::PlayerOption*,int);
     virtual void update_unfocused_option(th20::PlayerOption*,int);
     virtual void initialize_passive();
-    virtual void update_main();
+    virtual void CalcMain();
     virtual void update_focused();
     virtual void update_unfocused();
-    virtual void update_passive();
+    virtual void CalcSub();
     virtual int script_variant();
     virtual void start_phase();
-    virtual int update_phase();
+    virtual int OnStoneAttack();
     virtual int end_phase();
     virtual int cancel_phase();
     virtual const th20::FVector* phase_position();

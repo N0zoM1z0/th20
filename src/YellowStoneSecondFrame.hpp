@@ -13,7 +13,7 @@
 #include "ItemResourceOwners.hpp"
 
 using namespace th20;
-void TH20_YELLOW_STONE_OWNER::update_main() {
+void TH20_YELLOW_STONE_OWNER::CalcMain() {
     if (cancel_timer.greater_than(0)) {
         auto predicate=[this](FVector& hit_position) {
             player(0)->shot_controller()->fire_at_position(stone_id*20+15,0,0,hit_position);
@@ -26,7 +26,7 @@ void TH20_YELLOW_STONE_OWNER::update_main() {
     }
 }
 
-void TH20_YELLOW_STONE_OWNER::update_passive() {
+void TH20_YELLOW_STONE_OWNER::CalcSub() {
     passive=0;
     if (shot_timer.changed()) {
         for (std::int32_t index=0;index<player_record(0)->available_option_count();++index) {

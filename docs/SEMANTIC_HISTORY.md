@@ -287,3 +287,20 @@ changed with its translation unit and was updated.
 Oracles: whole-graph replay, since `SprtInf` and `FVector` reach every
 translation unit. All objects were rebuilt and all 3815 units compared exact.
 Relink, PI result unchanged, and a headless run reaches gameplay.
+
+### Original method names from lambda scopes — 2026-12-15
+
+Observed: RTTI names lambdas by their enclosing method:
+`CalcMain`, `CalcSub` and `OnStoneAttack` on StoneYellow{Reimu,Marisa}2Inf;
+`Calc` on TrophyInf and NoticeInf; `JPrintf(const FVector&, string_view, ...)`
+on AsciiInf; and `Start(int, char*, int, int)` on CardInf.
+
+The same lambdas sit in our `update_main`, `update_passive`, `update_phase`,
+`update`, `render_japanese_format` and `start_spell`, and the signatures
+agree. The three Stone methods are virtuals of StoneBaseInf, so all
+overrides take the base name.
+
+Names: those methods now use the original names. ItemInf::update_main and
+WeaponStoneInf::update_main keep theirs, since no evidence names them.
+
+Oracles: 137 stale objects rebuilt; all 3815 units exact; PI unchanged.

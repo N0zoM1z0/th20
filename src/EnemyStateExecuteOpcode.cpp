@@ -1683,7 +1683,7 @@ int EnemyState::execute_opcode() {
         auto* receiver = context->card();
         const auto arg_3 = integer_argument(2);
         const auto duration = integer_argument(1);
-        receiver->start_spell(static_cast<std::int32_t>(index), decoded, duration, arg_3);
+        receiver->Start(static_cast<std::int32_t>(index), decoded, duration, arg_3);
         health.set_scaled_enabled(1);
         health.set_scaled_health(health.get_health());
         timer_a8 = 0;

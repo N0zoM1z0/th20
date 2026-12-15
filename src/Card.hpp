@@ -49,7 +49,7 @@ public:
     void request_flag_4();
     void set_flag_8(std::uint32_t value);
     // The full resource-owning start/finish bodies remain undefined.
-    void start_spell(std::int32_t index, const char* spell_name,
+    void Start(std::int32_t index, const char* spell_name,
                      std::int32_t duration, std::int32_t arg_3);
     void finish_spell();
     // Valid index is 0 or 1. Binding does not publish or register callbacks.

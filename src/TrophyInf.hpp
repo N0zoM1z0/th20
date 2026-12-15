@@ -31,7 +31,7 @@ public:
     void enqueue(std::int32_t id);
     void set_mode(std::int32_t next);
     std::int32_t initialize(std::int32_t id);
-    std::int32_t update();
+    std::int32_t Calc();
 };
 
 namespace th20 {

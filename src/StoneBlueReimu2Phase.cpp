@@ -17,7 +17,7 @@ extern const float blue_reimu2_phase_center_offset;
 
 using namespace th20;
 
-int StoneBlueReimu2Inf::update_phase() {
+int StoneBlueReimu2Inf::OnStoneAttack() {
     if (timer_14.at_most(0)) {
         return 1;
     } else {
@@ -40,7 +40,7 @@ int StoneBlueReimu2Inf::update_phase() {
     return 0;
 }
 
-int StoneBlueMarisa2Inf::update_phase() {
+int StoneBlueMarisa2Inf::OnStoneAttack() {
     if (timer_14.at_most(0)) {
         return 1;
     } else {

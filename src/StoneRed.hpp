@@ -10,7 +10,7 @@
     const th20::Vector2* unfocused_offset(int, int) override; \
     void initialize_passive() override; \
     void start_phase() override; \
-    int update_phase() override;
+    int OnStoneAttack() override;
 
 class StoneRedReimuInf : public th20::Weapon {
 public:

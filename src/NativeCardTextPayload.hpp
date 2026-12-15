@@ -5,7 +5,7 @@
 namespace th20 {
 class CardInf;
 class SprtInf;
-// Original 36-byte payload captured by CardInf::start_spell's deferred text
+// Original 36-byte payload captured by CardInf::Start's deferred text
 // pathway. Real standard-library PMR string occupies bytes 4..31; its
 // 167-byte copy constructor is an independent compiler-provided native head.
 struct NativeCardTextPayload {

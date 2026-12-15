@@ -45,13 +45,13 @@ void StoneBaseInf::initialize_unfocused_option(PlayerOption*, int) {}
 void StoneBaseInf::update_focused_option(PlayerOption*, int) {}
 void StoneBaseInf::update_unfocused_option(PlayerOption*, int) {}
 void StoneBaseInf::initialize_passive() {}
-void StoneBaseInf::update_main() {}
+void StoneBaseInf::CalcMain() {}
 void StoneBaseInf::update_focused() {}
 void StoneBaseInf::update_unfocused() {}
-void StoneBaseInf::update_passive() { passive = 0; }
+void StoneBaseInf::CalcSub() { passive = 0; }
 int StoneBaseInf::script_variant() { return 0; }
 void StoneBaseInf::start_phase() {}
-int StoneBaseInf::update_phase() { return 0; }
+int StoneBaseInf::OnStoneAttack() { return 0; }
 int StoneBaseInf::end_phase() { active = 0; return 0; }
 int StoneBaseInf::cancel_phase() { return 0; }
 const FVector* StoneBaseInf::phase_position() { return nullptr; }

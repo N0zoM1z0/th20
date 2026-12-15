@@ -33,7 +33,7 @@ void ScoreInf::unlock_trophy(std::int32_t id) {
 }
 
 std::int32_t __cdecl trophy_update_callback(void* owner) {
-    return static_cast<TrophyInf*>(owner)->update();
+    return static_cast<TrophyInf*>(owner)->Calc();
 }
 
 std::int32_t __cdecl trophy_draw_callback(void* owner) { return static_cast<TrophyInf*>(owner)->draw(); }
@@ -101,7 +101,7 @@ std::int32_t TrophyInf::initialize(std::int32_t id) {
     return 0;
 }
 
-std::int32_t TrophyInf::update() {
+std::int32_t TrophyInf::Calc() {
     switch (mode) {
     case 0:
         if (queue.count_forward()) {

@@ -872,21 +872,21 @@ std::int32_t TitleInf::draw_spell_list(std::int32_t group, std::int32_t row,
                     current_ascii->set_color(0xFF404040);
             }
             current_ascii->set_field_1a1e4(4);
-            current_ascii->render_japanese_format(position, " No.%3d  %s", spell + 1, name);
+            current_ascii->JPrintf(position, " No.%3d  %s", spell + 1, name);
             if (selected == entry &&
                 progress_save_manager_5c6108->primary_profile()->spells[spell].attempts[0] == 0 &&
                 progress_save_manager_5c6108->primary_profile()->spells[spell].attempts[1] == 0) {
                 current_ascii->set_color(0xFFFFFFFF);
                 current_ascii->set_field_1a1e4(4);
                 // "本編でプレイしてないので選択できません": not yet played in the main game.
-                current_ascii->render_japanese_format(FVector(236.0f, 380.0f, 0.0f),
+                current_ascii->JPrintf(FVector(236.0f, 380.0f, 0.0f),
                     "\x96\x7b\x95\xd2\x82\xc5\x83\x76\x83\x8c\x83\x43\x82\xb5\x82\xc4\x82\xc8\x82\xa2\x82\xcc\x82\xc5\x91\x49\x91\xf0\x82\xc5\x82\xab\x82\xdc\x82\xb9\x82\xf1");
             }
         } else {
             entries[kind] = -1;
             current_ascii->set_color(0xFF404040);
             current_ascii->set_field_1a1e4(4);
-            current_ascii->render_japanese_format(position,
+            current_ascii->JPrintf(position,
                 " No.%3d  \x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48",
                 spell + 1);
         }
@@ -996,9 +996,9 @@ std::int32_t TitleInf::draw_music_room() {
             else
                 current_ascii->set_color(0xFFB0B0B0);
             if (progress_save_manager_5c6108->metadata().music_heard[track])
-                current_ascii->render_japanese_format(position, track_titles[track]);
+                current_ascii->JPrintf(position, track_titles[track]);
             else
-                current_ascii->render_japanese_format(position,
+                current_ascii->JPrintf(position,
                     "No.%2d  \x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48",
                     track + 1);
             position.y += 20.0f;
@@ -1011,9 +1011,9 @@ std::int32_t TitleInf::draw_music_room() {
         for (std::int32_t line = 0; line < comment_line_count; line++) {
             if (progress_save_manager_5c6108->metadata().music_heard[selected_track] ||
                 spoiler_warning == 0)
-                current_ascii->render_japanese_format(position, track_comments[selected_track][line]);
+                current_ascii->JPrintf(position, track_comments[selected_track][line]);
             else
-                current_ascii->render_japanese_format(position, title_music_spoiler_warning[line]);
+                current_ascii->JPrintf(position, title_music_spoiler_warning[line]);
             position.y += 18.0f;
         }
         current_ascii->set_field_1a1c8(0xFFFFFFFF);
@@ -1033,11 +1033,11 @@ std::int32_t TitleInf::draw_score_entry() {
         current_ascii->set_field_1a1e4(4);
         current_ascii->set_alignment(0, 1);
         {   // Character name and stone header.
-            current_ascii->render_japanese_format(FVector(320.0f, 80.0f, 0.0f),
+            current_ascii->JPrintf(FVector(320.0f, 80.0f, 0.0f),
                                                   player_full_names[player_record(0)->field_08_value()]);
             StoneMenuInfo* const stones = stone_menu_info();
             const std::int32_t stone = player_record(0)->field_0c_value();
-            current_ascii->render_japanese_format(FVector(320.0f, 96.0f, 0.0f), stones->stone_name(stone));
+            current_ascii->JPrintf(FVector(320.0f, 96.0f, 0.0f), stones->stone_name(stone));
             current_ascii->reset_style();
         }
         FVector position(56.0f, 160.0f, 0.0f);
@@ -1119,11 +1119,11 @@ std::int32_t TitleInf::draw_player_data() {
         current_ascii->set_field_1a1e4(4);
         current_ascii->set_alignment(0, 1);
         {   // Character name and stone header.
-            current_ascii->render_japanese_format(FVector(320.0f, 80.0f, 0.0f),
+            current_ascii->JPrintf(FVector(320.0f, 80.0f, 0.0f),
                                                   player_full_names[cursor_24 / 8]);
             StoneMenuInfo* const stones = stone_menu_info();
             const std::int32_t stone = cursor_24 % 8;
-            current_ascii->render_japanese_format(FVector(320.0f, 96.0f, 0.0f), stones->stone_name(stone));
+            current_ascii->JPrintf(FVector(320.0f, 96.0f, 0.0f), stones->stone_name(stone));
             current_ascii->reset_style();
         }
         FVector position(48.0f, 176.0f, 0.0f);
@@ -1180,19 +1180,19 @@ std::int32_t TitleInf::draw_player_data() {
                     for (count = std::strlen(name); count < 42; count += 2)
                         strcpy_s(&name[count], sizeof(name) - count, "\x81\x40");
                     name[count] = '\0';
-                    current_ascii->render_japanese_format(
+                    current_ascii->JPrintf(
                         position, "No.%s%s%s   %s",
                         (spell + 1) / 100 ? digits[(spell + 1) / 100] : "\x81\x40",
                         (spell + 1) / 10 % 10 == 0 && (spell + 1) / 100 == 0
                             ? "\x81\x40" : digits[(spell + 1) / 10 % 10],
                         digits[(spell + 1) % 10], name);
                     if (mode_timer.at_least(row)) {
-                        current_ascii->render_japanese_format(
+                        current_ascii->JPrintf(
                             FVector(position.x + 300.0f, position.y, 0.0f), "%4d/%4d",
                             profile->spells[spell].captures[0], profile->spells[spell].attempts[0]);
                     }
                 } else {
-                    current_ascii->render_japanese_format(
+                    current_ascii->JPrintf(
                         position,
                         "No.%s%s%s   \x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48",
                         (spell + 1) / 100 ? digits[(spell + 1) / 100] : "\x81\x40",
@@ -1201,7 +1201,7 @@ std::int32_t TitleInf::draw_player_data() {
                         digits[(spell + 1) % 10], profile->spells[spell].captures[0],
                         profile->spells[spell].attempts[0]);
                     if (mode_timer.at_least(row)) {
-                        current_ascii->render_japanese_format(
+                        current_ascii->JPrintf(
                             FVector(position.x + 300.0f, position.y, 0.0f), "%4d/%4d",
                             profile->spells[spell].captures[0], profile->spells[spell].attempts[0]);
                     }
@@ -1293,15 +1293,15 @@ std::int32_t TitleInf::draw_achievements() {
         current_ascii->set_field_1a1e4(5);
         current_ascii->set_alignment(0, 1);
         if (unlocked)
-            current_ascii->render_japanese_format(FVector(320.0f, 340.0f, 0.0f), "%s",
+            current_ascii->JPrintf(FVector(320.0f, 340.0f, 0.0f), "%s",
                                                   trophy_text::title(selected_trophy));
         else
-            current_ascii->render_japanese_format(FVector(320.0f, 340.0f, 0.0f), "\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48");
-        current_ascii->render_japanese_format(FVector(320.0f, 370.0f, 0.0f), "%s",
+            current_ascii->JPrintf(FVector(320.0f, 340.0f, 0.0f), "\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48");
+        current_ascii->JPrintf(FVector(320.0f, 370.0f, 0.0f), "%s",
                                               trophy_text::line(selected_trophy, unlocked, 0));
-        current_ascii->render_japanese_format(FVector(320.0f, 400.0f, 0.0f), "%s",
+        current_ascii->JPrintf(FVector(320.0f, 400.0f, 0.0f), "%s",
                                               trophy_text::line(selected_trophy, unlocked, 1));
-        current_ascii->render_japanese_format(FVector(320.0f, 430.0f, 0.0f), "%s",
+        current_ascii->JPrintf(FVector(320.0f, 430.0f, 0.0f), "%s",
                                               trophy_text::line(selected_trophy, unlocked, 2));
         current_ascii->reset_style();
         break;

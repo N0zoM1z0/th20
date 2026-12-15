@@ -44,7 +44,7 @@ std::int32_t WeaponStoneInf::update_main() {
             }
             handle_20.set_position_forward(player(0)->position_ref());
 
-            if (weapon_28->update_phase()!=0) {
+            if (weapon_28->OnStoneAttack()!=0) {
                 weapon_28->end_phase();
                 if (player_record(0)->field_0c_value()==6)
                     allow_cancellation=false;
@@ -68,10 +68,10 @@ std::int32_t WeaponStoneInf::update_main() {
             timer_64--;
         }
 
-        weapon_28->update_main();
+        weapon_28->CalcMain();
         weapon_2c->update_focused();
         weapon_30->update_unfocused();
-        weapon_34->update_passive();
+        weapon_34->CalcSub();
         timer_10++;
     } else if (current_front!=nullptr && current_front->has_dialogue()!=0) {
         handle_20.retire();

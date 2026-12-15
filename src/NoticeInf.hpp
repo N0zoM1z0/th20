@@ -35,7 +35,7 @@ public:
     void set_event(std::uint32_t event);
     std::int32_t finished();
     std::int32_t initialize();
-    std::int32_t update();
+    std::int32_t Calc();
     std::int32_t draw();
     void spawn_notice(std::int32_t index);
     void interrupt_notice(std::int32_t index);

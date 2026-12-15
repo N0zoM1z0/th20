@@ -21,7 +21,7 @@ public: \
     void initialize_passive() override; \
     int script_variant() override; \
     void start_phase() override; \
-    int update_phase() override; \
+    int OnStoneAttack() override; \
     int end_phase() override; \
     int cancel_phase() override; \
     void update_options(int count); \
@@ -46,7 +46,7 @@ public:
     void initialize_passive() override;
     int script_variant() override;
     void start_phase() override;
-    int update_phase() override;
+    int OnStoneAttack() override;
     int end_phase() override;
     int cancel_phase() override;
     void update_options(int count);

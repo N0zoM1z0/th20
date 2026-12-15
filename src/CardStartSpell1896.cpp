@@ -47,7 +47,7 @@ static_assert(sizeof(NativeCardScriptEntry)==0xC);
 // its seven actual uses; no artificial cached table snapshot.
 #define CARD_SCRIPT_ENTRY(stage,option) (*reinterpret_cast<const NativeCardScriptEntry*>(reinterpret_cast<const std::uint8_t*>(current_stage_definition)+0x64+(stage)*0x34+(option)*0xC))
 
-void CardInf::start_spell(std::int32_t index, const char* spell_name,
+void CardInf::Start(std::int32_t index, const char* spell_name,
                        std::int32_t duration_frames, std::int32_t group) {
     age = 0;
     spell_index = index;

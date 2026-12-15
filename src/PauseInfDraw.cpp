@@ -51,7 +51,7 @@ std::int32_t PauseInf::draw() {
             current_ascii->reset_style();
             current_ascii->set_color(0xffffff80u);
             current_ascii->set_shadow(1);
-            current_ascii->render_japanese_format(position, "終了時、追加の異変石を取得可能です");
+            current_ascii->JPrintf(position, "終了時、追加の異変石を取得可能です");
             current_ascii->reset_style();
         }
         break;

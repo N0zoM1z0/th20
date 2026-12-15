@@ -19,7 +19,7 @@ void __fastcall clear_texture_surface_449d80(IDirect3DTexture9** texture);
 void __fastcall cancel_animation_handle(const AnimationHandle&);
 void format_notice_image(char*, const char*, ...);
 
-std::int32_t NoticeInf::update() {
+std::int32_t NoticeInf::Calc() {
     // The original constructs this position at entry; no later read is
     // observed in the surviving state machine.
     FVector image_position(image_x, 0.0f, 0.0f);

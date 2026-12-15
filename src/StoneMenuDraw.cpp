@@ -50,7 +50,7 @@ std::int32_t StoneMenuInf::draw() {
                 if (component == 3) {
                     current_ascii->set_alignment(1, 1);
                 }
-                current_ascii->render_japanese_format(positions[component], names[row]);
+                current_ascii->JPrintf(positions[component], names[row]);
             }
             current_ascii->clear_text_queue();
         } else {
@@ -81,7 +81,7 @@ std::int32_t StoneMenuInf::draw() {
                 }
                 position.y += static_cast<float>((5 - nonempty) * 20);
             }
-            current_ascii->render_japanese_format(position, names[row]);
+            current_ascii->JPrintf(position, names[row]);
             current_ascii->set_field_1a1e4(3);
             current_ascii->set_field_1a1c8(0xffffffffu);
             current_ascii->set_shadow_color(0xff000000u);
@@ -90,7 +90,7 @@ std::int32_t StoneMenuInf::draw() {
                 for (int line = 0; line < 5; ++line) {
                     if (age.greater_than(line)) {
                         if (descriptions[row][line][0]) {
-                            current_ascii->render_japanese_format(position, descriptions[row][line]);
+                            current_ascii->JPrintf(position, descriptions[row][line]);
                             ++description_length;
                         }
                         position.y += 20.0f;
@@ -100,11 +100,11 @@ std::int32_t StoneMenuInf::draw() {
                 const int primary_row = (player_record(0)->field_08_value() * 9 * 4 + category.current_value())
                     + progress_save_manager_5c6108->configuration_choice_forward(0, player_record(0)->field_08_value()) * 4 - 1;
                 if (descriptions[primary_row][0][0]) {
-                    current_ascii->render_japanese_format(position, descriptions[primary_row][0]);
+                    current_ascii->JPrintf(position, descriptions[primary_row][0]);
                 }
                 position.y += 20.0f;
                 if (descriptions[primary_row][2][0]) {
-                    current_ascii->render_japanese_format(position, descriptions[primary_row][2]);
+                    current_ascii->JPrintf(position, descriptions[primary_row][2]);
                 }
                 position.y += 40.0f;
                 { current_ascii->set_field_1a1c8(0xffc0c0c0u); }
@@ -112,7 +112,7 @@ std::int32_t StoneMenuInf::draw() {
                     for (int line = 0; line < 1; ++line) {
                         if (age.greater_than(line)) {
                             if (descriptions[row][line][0]) {
-                                current_ascii->render_japanese_format(position, descriptions[row][line]);
+                                current_ascii->JPrintf(position, descriptions[row][line]);
                             }
                             position.y += 20.0f;
                         }
@@ -122,7 +122,7 @@ std::int32_t StoneMenuInf::draw() {
                     for (int line = 0; line < 2; ++line) {
                         if (age.greater_than(line)) {
                             if (descriptions[row][line][0]) {
-                                current_ascii->render_japanese_format(position, descriptions[row][line]);
+                                current_ascii->JPrintf(position, descriptions[row][line]);
                             }
                             position.y += 20.0f;
                         }
@@ -153,7 +153,7 @@ std::int32_t StoneMenuInf::draw() {
                     position /= 2.0f;
                     current_ascii->set_shadow_color(0xc0000000u);
                 }
-                current_ascii->render_japanese_format(position, stock_heading);
+                current_ascii->JPrintf(position, stock_heading);
                 position = selection_position;
             }
             position.x -= 240.0f;
@@ -185,14 +185,14 @@ std::int32_t StoneMenuInf::draw() {
                     current_ascii->set_field_1a1c8(0xffffffffu);
                     current_ascii->set_shadow_color(0xc0000000u);
                 }
-                current_ascii->render_japanese_format(position, names[row]);
+                current_ascii->JPrintf(position, names[row]);
                 position.x += 224.0f;
                 if (category.selected(1)) {
-                    current_ascii->render_japanese_format(position, stock_not_applicable);
+                    current_ascii->JPrintf(position, stock_not_applicable);
                 } else if (choice == 8) {
-                    current_ascii->render_japanese_format(position, stock_unlimited);
+                    current_ascii->JPrintf(position, stock_unlimited);
                 } else {
-                    current_ascii->render_japanese_format(position, draw_style.stock_digits[available]);
+                    current_ascii->JPrintf(position, draw_style.stock_digits[available]);
                 }
                 position.x -= 224.0f;
                 position.y += 24.0f;

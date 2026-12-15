@@ -36,7 +36,7 @@ void GREEN_SECOND_OWNER::start_phase() {
     }
 }
 
-int GREEN_SECOND_OWNER::update_phase() {
+int GREEN_SECOND_OWNER::OnStoneAttack() {
     if (timer_14.at_most(0)) {
         phase_animation.retire();
         return 1;

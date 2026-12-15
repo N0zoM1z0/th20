@@ -33,7 +33,7 @@ void GREEN_SECOND_OWNER::start_phase() {
     });
 }
 
-int GREEN_SECOND_OWNER::update_phase() {
+int GREEN_SECOND_OWNER::OnStoneAttack() {
     if (timer_14.at_most(0)) {
         item_controller(0)->spawn(6, FVector(0.0f, 64.0f, 0.0f), 0xffffffffu,
             -3.1415927410125732f / 2.0f, 2.2f, 0, 0, -1);

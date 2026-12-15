@@ -14,7 +14,7 @@ void TIMED_STONE_OWNER::start_phase() {
     active = 1;
     timer_24 = 0;
 }
-int TIMED_STONE_OWNER::update_phase() {
+int TIMED_STONE_OWNER::OnStoneAttack() {
     if (timer_14.at_most(0)) {
         return 1;
     } else {
