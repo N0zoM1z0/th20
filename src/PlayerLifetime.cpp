@@ -27,8 +27,8 @@ PlayerInf::~PlayerInf() {
             carried_shot_data = nullptr;
         }
     } else if (((entity_flags.bits >> 8) & 3) == 0) {
-        current_animation_pool->release_file_slot_44c430(view_index + 9);
-        current_animation_pool->release_file_slot_44c430(view_index + 10);
+        current_animation_pool->release_file_slot(view_index + 9);
+        current_animation_pool->release_file_slot(view_index + 10);
         if (shot_data) TH20_RELEASE_BYTES_AND_RESET(shot_data);
         carried_shot_data = nullptr;
     }

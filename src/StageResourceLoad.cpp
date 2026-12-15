@@ -35,7 +35,7 @@ std::int32_t BackGroundInf::load_background_file(const char* filename) {
         data_size, "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\background.cpp:601 StageFileHeaderInf"));
     std::memmove(file, original_data, data_size);
     SprtGroupInf* loaded = current_animation_pool
-        ->find_or_load_file_44eb30((stage_id & 1) + 3, file->animation_name);
+        ->find_or_load_file((stage_id & 1) + 3, file->animation_name);
     animation_file_value = loaded;
     if (!loaded) {
         report_log_message(&diagnostic_log, "ステージデータが見つかりません。データが壊れています\r\n");

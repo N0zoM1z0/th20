@@ -26,7 +26,7 @@ void FrontInf::advance_frame() {
             session.set_flag3();
         }
         if (session.flag3_value() == 0)
-            current_front->report_spell_result_4b90e0(3,0);
+            current_front->report_spell_result(3,0);
     }
 }
 

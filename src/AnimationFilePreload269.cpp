@@ -13,7 +13,7 @@
 namespace th20 {
 extern const char native_anm_preload_format_56e378[];
 extern const char native_anm_slots_error_56e38c[];
-SprtGroupInf* SprtCtrlInf::preload_anm_44ed40(
+SprtGroupInf* SprtCtrlInf::preload_anm(
         std::uint32_t index,const char* filename) {
     ecl_diagnostic_hint(native_anm_preload_format_56e378,filename);
     if (static_cast<std::int32_t>(index)>=42) {
@@ -30,7 +30,7 @@ SprtGroupInf* SprtCtrlInf::preload_anm_44ed40(
         result=file;
         result->id=index;
     }
-    if (result->load_resource_44a700(filename)!=0) {
+    if (result->load_resource(filename)!=0) {
         process_allocator->release_object(static_cast<SprtGroupInf*>(result));
         result=nullptr;
         return nullptr;

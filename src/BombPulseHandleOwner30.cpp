@@ -2,7 +2,7 @@
 #include "NativeBombPulseViews.hpp"
 #include "Animation.hpp"
 namespace th20 {
-void SprtID::bind_owner_450850(void* owner) {
-    resolve_or_resident_44cf10()->user_data=owner;
+void SprtID::bind_owner(void* owner) {
+    resolve_or_resident()->user_data=owner;
 }
 }

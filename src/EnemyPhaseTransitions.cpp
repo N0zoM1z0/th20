@@ -26,7 +26,7 @@ const char* EnemyInf::check_timed_phase() {
                 state.flags.word_04 |= 0x100u;
                 if (!context->card()->flag_3_value()) {
                     context->card()->request_phase_timeout();
-                    context->card()->refresh_487bb0();
+                    context->card()->refresh();
                     context->enemy_controller()->set_field_50(0);
                 } else if (context->card()->flag_3_value() && context->card()->active()) {
                     state.flags.word_04 &= ~0x100u;

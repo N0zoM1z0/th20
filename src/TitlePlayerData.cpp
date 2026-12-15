@@ -171,7 +171,7 @@ std::int32_t TitleInf::update_player_data() {
                     player_data_pressed_keys[i] = (player_data_current_keys[i] ^ player_data_previous_keys[i]) & player_data_current_keys[i];
                 }
                 if (player_data_key_progress >= 12u) {
-                    progress_save_manager_5c6108->unlock_all();
+                    progress_save_manager->unlock_all();
                     process_sound.request_effect(17, 0);
                     player_data_key_progress = 0;
                 } else if (player_data_pressed_keys[player_data_unlock_keys[player_data_key_progress]] & 0x80) {

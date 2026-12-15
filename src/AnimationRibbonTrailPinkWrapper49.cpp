@@ -6,12 +6,12 @@ namespace th20 {
 extern const std::uint8_t native_ribbon_trail_pink_marker_56ed38[];
 extern template EffectLineEffectInf* DiagnosticAllocator::allocate_object<
     EffectLineEffectInf,SprtInf*>(const char*,SprtInf*);
-std::int32_t __cdecl create_trail_pink_45e550(SprtInf* animation,const EffectParameters* parameters,std::int32_t token) {
+std::int32_t __cdecl create_trail_pink(SprtInf* animation,const EffectParameters* parameters,std::int32_t token) {
     EffectLineEffectInf* const group=process_allocator->allocate_object<
         EffectLineEffectInf,SprtInf*>(
         reinterpret_cast<const char*>(native_ribbon_trail_pink_marker_56ed38),
         animation);
-    group->configure_pink_45e3a0(parameters->vector_00,token);
+    group->configure_pink(parameters->vector_00,token);
     return 0;
 }
 }

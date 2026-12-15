@@ -6,7 +6,7 @@ namespace th20 {
 // callers (875B CardInf tick, 6,073B battle controller) pass actual CardInf*
 // receivers. A borrowed view preserves the real CardInf+0x78 flag ABI;
 // this is not allocated and introduces no extra object storage.
-std::uint32_t CardInf::flag8_value_4888a0() const {
+std::uint32_t CardInf::flag8_value() const {
     return (this->spell_flags.bits>>8)&1u;
 }
 }

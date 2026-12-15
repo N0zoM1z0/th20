@@ -9,7 +9,7 @@
 #include <cstdint>
 namespace th20 {
 extern GameRandom progress_random;
-std::int32_t __cdecl screen_update_shake_4249f0(void* task) {
+std::int32_t __cdecl screen_update_shake(void* task) {
     if (native_screen_stopped_5ba518!=0) return 7;
     static_cast<ScreenInf*>(task)->timer_30++;
     if (static_cast<ScreenInf*>(task)->timer_30.at_least(

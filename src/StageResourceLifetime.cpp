@@ -70,7 +70,7 @@ BackGroundInf::~BackGroundInf() {
         script_state.scalars.meshes[1] = nullptr;
     }
     if (!session.flag0_value())
-        current_animation_pool->release_file_slot_44c430((stage_id & 1) + 3);
+        current_animation_pool->release_file_slot((stage_id & 1) + 3);
     if (process_stage_resource == this)
         process_stage_resource = nullptr;
     if (native_scene_task_5c06a0 == this)

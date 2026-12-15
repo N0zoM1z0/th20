@@ -25,7 +25,7 @@ extern const float native_pi, native_progress_marker_spacing_56fd48, native_font
 extern const float native_cull_screen_height_56cda8;
 extern const float native_radius_margin_minimum;
 extern const float native_frame_origin_y;
-extern const FVector player_zero_motion_572664;
+extern const FVector player_zero_motion;
 
 } // namespace th20
 
@@ -134,7 +134,7 @@ death_state:
                 context->bullet_controller()->cancel_near(position_ref(), 80.0f, 0);
             if (player_record(0)->clamped_field_b8() < 0) {
                 if (timer_644.equals(30)) {
-                    if (!current_replay_record->is_paused_488800())
+                    if (!current_replay_record->is_paused())
                         current_pause->open_stage_result();
                     timer_644++;
                     break;
@@ -202,7 +202,7 @@ death_state:
         }
     }
     field_20ec = native_one;
-    set_extra_motion(player_zero_motion_572664);
+    set_extra_motion(player_zero_motion);
     animation.update();
     if (collision_expansion_enabled() != 0) {
         if (interpolation.duration_value() != 0) collision_expansion = interpolation.sample();

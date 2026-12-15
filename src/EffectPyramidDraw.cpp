@@ -12,7 +12,7 @@ std::uint32_t __fastcall animation_draw_color_490(SprtInf* animation);
 using namespace th20;
 
 #define PYRAMID_DRAW current_animation_pool
-#define PYRAMID_ALPHA(a) a->color_alpha_44c650()
+#define PYRAMID_ALPHA(a) a->color_alpha()
 
 std::int32_t EffectPyramidInf::draw() {
     auto* facing = driver.resolve();
@@ -49,13 +49,13 @@ std::int32_t EffectPyramidInf::draw() {
             facing->scale_x_value() * 112.0f * (window_state.scale_value() * 0.5f),
             0.0f, 8, 0x40u, 0xa0000020u);
     }
-    PYRAMID_DRAW->draw_vertex_fan_43cb70(3, reinterpret_cast<const Vector2*>(&origin),
+    PYRAMID_DRAW->draw_vertex_fan(3, reinterpret_cast<const Vector2*>(&origin),
         &draw_points.data()[0], reinterpret_cast<const std::uint32_t*>(&draw_colors.data()[0]));
-    PYRAMID_DRAW->draw_vertex_fan_43cb70(3, reinterpret_cast<const Vector2*>(&origin),
+    PYRAMID_DRAW->draw_vertex_fan(3, reinterpret_cast<const Vector2*>(&origin),
         &draw_points.data()[3], reinterpret_cast<const std::uint32_t*>(&draw_colors.data()[3]));
-    PYRAMID_DRAW->draw_vertex_fan_43cb70(3, reinterpret_cast<const Vector2*>(&origin),
+    PYRAMID_DRAW->draw_vertex_fan(3, reinterpret_cast<const Vector2*>(&origin),
         &draw_points.data()[6], reinterpret_cast<const std::uint32_t*>(&draw_colors.data()[6]));
-    PYRAMID_DRAW->draw_vertex_fan_43cb70(3, reinterpret_cast<const Vector2*>(&origin),
+    PYRAMID_DRAW->draw_vertex_fan(3, reinterpret_cast<const Vector2*>(&origin),
         &draw_points.data()[9], reinterpret_cast<const std::uint32_t*>(&draw_colors.data()[9]));
 
     float ring = radius * facing->scale_x_value() * animation->scale_x_value() / 3.0f;

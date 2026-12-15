@@ -8,7 +8,7 @@
 #include <array>
 #include <cstdint>
 namespace th20 {
-void SprtCtrlInf::blit_surface_rect_44bb10(const SurfaceCaptureRequest* command) {
+void SprtCtrlInf::blit_surface_rect(const SurfaceCaptureRequest* command) {
     auto& files=this->files;
     if (files[command->file_index]->textures[command->texture_index].texture == nullptr)
         return;

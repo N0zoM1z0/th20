@@ -13,7 +13,7 @@
 namespace th20 {
 void __cdecl animation_shape_xy(FVector&,float,float,float,float,float,float);
 
-void SprtCtrlInf::project_rotated_corners_43ef20(
+void SprtCtrlInf::project_rotated_corners(
         SprtInf* animation, FVector* a, FVector* b, FVector* c, FVector* d) {
     SprtDataInf* const sprite=animation->sprite_data();
     Angle angle(animation->rotation_sum().z+sprite->field_34);

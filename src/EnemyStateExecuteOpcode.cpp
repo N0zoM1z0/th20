@@ -1625,13 +1625,13 @@ int EnemyState::execute_opcode() {
         const auto third = static_cast<std::uint32_t>(integer_argument(2));
         const auto second = static_cast<std::uint32_t>(integer_argument(1));
         const auto first = static_cast<std::uint32_t>(integer_argument(0));
-        screen_factory_4250f0(1, first, second, third, 0, 0, 0);
+        screen_factory(1, first, second, third, 0, 0, 0);
         break;
     }
     case 518: {
         {
             const auto command = integer_argument(0);
-            current_front->set_dialogue_command_4b9740(command);
+            current_front->set_dialogue_command(command);
         }
         auto* bullets = context->bullet_controller();
         bullets->cancel_all(0);

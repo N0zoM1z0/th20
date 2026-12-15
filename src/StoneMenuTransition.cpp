@@ -40,26 +40,26 @@ void StoneMenuInf::transition(std::int32_t mode) {
     case 0: {
         visible = 1;
         if (session.mode() == 4) {
-            while (!progress_save_manager_5c6108->configuration_available(
+            while (!progress_save_manager->configuration_available(
                     player_record(0)->field_08_value(),
-                    progress_save_manager_5c6108->configuration_choice(0, player_record(0)->field_08_value()))) {
-                progress_save_manager_5c6108->set_configuration_choice(0,
+                    progress_save_manager->configuration_choice(0, player_record(0)->field_08_value()))) {
+                progress_save_manager->set_configuration_choice(0,
                     player_record(0)->field_08_value(),
-                    (progress_save_manager_5c6108->configuration_choice_forward(0, player_record(0)->field_08_value()) + 1) % 8);
+                    (progress_save_manager->configuration_choice_forward(0, player_record(0)->field_08_value()) + 1) % 8);
             }
         }
         for (auto component : ProgressComponents::all)
             player_record(0)->set_starting_configuration(component,
-                progress_save_manager_5c6108->configuration_choice(component, player_record(0)->field_08_value()));
+                progress_save_manager->configuration_choice(component, player_record(0)->field_08_value()));
         {
             for (auto choice : ProgressProfiles::all)
-                progress_save_manager_5c6108->set_used_stones(choice, 0);
-            progress_save_manager_5c6108->register_used_stone(
-                progress_save_manager_5c6108->configuration_choice(1, player_record(0)->field_08_value()));
-            progress_save_manager_5c6108->register_used_stone(
-                progress_save_manager_5c6108->configuration_choice(2, player_record(0)->field_08_value()));
-            progress_save_manager_5c6108->register_used_stone(
-                progress_save_manager_5c6108->configuration_choice(3, player_record(0)->field_08_value()));
+                progress_save_manager->set_used_stones(choice, 0);
+            progress_save_manager->register_used_stone(
+                progress_save_manager->configuration_choice(1, player_record(0)->field_08_value()));
+            progress_save_manager->register_used_stone(
+                progress_save_manager->configuration_choice(2, player_record(0)->field_08_value()));
+            progress_save_manager->register_used_stone(
+                progress_save_manager->configuration_choice(3, player_record(0)->field_08_value()));
         }
         EffectParameters parameters;
         parameters.vector_00 = FVector(4.5e+02f, 2.4e+02f, 0);
@@ -67,13 +67,13 @@ void StoneMenuInf::transition(std::int32_t mode) {
         parameters.scalar_1c = 0;
         parameters.color = 0xffff0000;
         parameters.scalar_24 = 192.0f;
-        handle_c4 = particle_effect_info_for_session_437520(0)->spawn_effect(12, parameters, nullptr);
+        handle_c4 = particle_effect_info_for_session(0)->spawn_effect(12, parameters, nullptr);
         age = 0;
         category.set_count(5);
         handle_c4.interrupt(7);
         category = 0;
         handle_c4.set_packed_color(stone_configuration_colors[
-            progress_save_manager_5c6108->configuration_choice_forward(0, player_record(0)->field_08_value())]);
+            progress_save_manager->configuration_choice_forward(0, player_record(0)->field_08_value())]);
         handle_c4.resolve()->interpolate_color(20, 0,
             animation_draw_color_490(handle_c4.resolve()),
             stone_configuration_colors[player_record(0)->starting_configuration(0)]);

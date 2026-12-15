@@ -30,8 +30,8 @@ AsciiInf::~AsciiInf() {
     process_chain->remove(draw_node_1a258);
     process_chain->remove(draw_node_1a25c);
     worker.close_and_join();
-    current_animation_pool->release_file_slot_44c430(2);
-    current_animation_pool->release_file_slot_44c430(0);
+    current_animation_pool->release_file_slot(2);
+    current_animation_pool->release_file_slot(0);
     current_ascii = nullptr;
     {
         auto& list = jobs;
@@ -43,7 +43,7 @@ AsciiInf::~AsciiInf() {
             process_allocator->release_referenced_object(job);
         }
     }
-    release_glyph_fonts_4155b0();
+    release_glyph_fonts();
 }
 
 void AsciiInf::enable() {
@@ -63,7 +63,7 @@ std::int32_t AsciiInf::initialize() {
         filename = "ascii_960.anm";
     else
         filename = "ascii1280.anm";
-    if (!(animation_file = current_animation_pool->find_or_load_file_44eb30(2, filename))) {
+    if (!(animation_file = current_animation_pool->find_or_load_file(2, filename))) {
         report_log_message(&diagnostic_log, "\x83""f\x81""[\x83""^\x82\xaa\x89\xf3\x82\xea\x82\xc4\x82\xa2\x82\xdc\x82\xb7\r\n");
         return -1;
     }

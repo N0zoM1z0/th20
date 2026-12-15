@@ -18,7 +18,7 @@ void polar2(Vector2& destination, float direction, float length);
 extern GameRandom progress_random;
 extern const float native_two, native_four, native_pi, native_fifty_nine;
 
-void NativePolygonSegmentSlot::update_polygon_dynamics_45f670(float limit) {
+void NativePolygonSegmentSlot::update_polygon_dynamics(float limit) {
     radius[0] = 0.0f;
     const float first_radius = radius[0];
     Vector2* const initial_point = &perimeter[0];

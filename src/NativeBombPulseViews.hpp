@@ -7,7 +7,7 @@
 #include <cstdint>
 namespace th20 {
 class SprtInf;
-std::int32_t __cdecl bomb_pulse_animation_callback_478380(SprtInf* animation);
+std::int32_t __cdecl bomb_pulse_animation_callback(SprtInf* animation);
 class BombMarisaAInf : public BombBaseInf {
 public:
     FVector spawn_position;

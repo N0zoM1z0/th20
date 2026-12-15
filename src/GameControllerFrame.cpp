@@ -14,7 +14,7 @@ namespace th20 {
 
 extern InputButtonState* process_input_views[4];
 extern void* native_scene_task_5c06a0;
-void release_scene_task_4217c0(void* task);
+void release_scene_task(void* task);
 
 std::int32_t GameInf::update() {
     ++load_stage;
@@ -38,7 +38,7 @@ std::int32_t GameInf::update() {
         prepare_stage_frame();
     }
     if (native_scene_task_5c06a0 && static_cast<BackGroundInf*>(native_scene_task_5c06a0)->flag_3_value())
-        release_scene_task_4217c0(native_scene_task_5c06a0);
+        release_scene_task(native_scene_task_5c06a0);
     if (frame_timer.equals(5)) window_state.present_sleep_profile = 2;
     if (game_flags.bits >> 2 & 1u) {
         game_flags.bits |= 0x100u;
@@ -75,7 +75,7 @@ std::int32_t GameInf::update() {
 }
 
 std::int32_t GameInf::draw() {
-    current_animation_pool->common_init_475170();
+    current_animation_pool->common_init();
     if (game_flags.bits >> 2 & 1u) return 1;
     return 1;
 }
@@ -115,7 +115,7 @@ void Graphics::request_scene(std::int32_t scene) {
 
 ScreenInf* screen_effect_priority(std::int32_t mode, std::uint32_t p1,
     std::uint32_t p2, std::uint32_t p3, std::uint32_t p4, std::int32_t priority) {
-    return screen_factory_4250f0(mode,p1,p2,p3,p4,priority,0);
+    return screen_factory(mode,p1,p2,p3,p4,priority,0);
 }
 
 } // namespace th20

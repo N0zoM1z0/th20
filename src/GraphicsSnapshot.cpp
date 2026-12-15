@@ -91,7 +91,7 @@ std::int32_t snapshot_worker(void*) {
     return 0;
 }
 
-std::int32_t Graphics::write_snapshot_4de040(const char* filename) {
+std::int32_t Graphics::write_snapshot(const char* filename) {
     worker_1.close_and_join();
     IDirect3DSurface9* back_buffer = nullptr;
     ecl_diagnostic_hint("SnapShot! %s\n", filename);

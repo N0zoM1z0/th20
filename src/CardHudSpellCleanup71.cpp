@@ -7,14 +7,14 @@
 #include <array>
 #include <cstdint>
 namespace th20 {
-void SprtInf::finish_stage_488900() {
+void SprtInf::finish_stage() {
     this->activate_display(3);
 }
-void FrontInf::clear_spell_effects_488ab0() {
+void FrontInf::clear_spell_effects() {
     (*reinterpret_cast<std::array<SprtInf*,2>*>(
-        reinterpret_cast<std::uint8_t*>(this)+0x88))[0]->finish_stage_488900();
+        reinterpret_cast<std::uint8_t*>(this)+0x88))[0]->finish_stage();
     (*reinterpret_cast<std::array<SprtInf*,2>*>(
-        reinterpret_cast<std::uint8_t*>(this)+0x88))[1]->finish_stage_488900();
+        reinterpret_cast<std::uint8_t*>(this)+0x88))[1]->finish_stage();
 }
 // This is the immediate VM event path, unlike interrupt(), which also
 // notifies the callback and leaves the event pending until an update.

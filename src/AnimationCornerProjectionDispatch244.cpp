@@ -19,7 +19,7 @@ void SprtInf::project_corners(FVector* corners) {
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[3]);
         break;
     case 1:
-        current_animation_pool->project_rotated_corners_43ef20(
+        current_animation_pool->project_rotated_corners(
             this,
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[0],
             &(*reinterpret_cast<AnimationCornerArray*>(corners))[1],

@@ -32,7 +32,7 @@ void RenderMeshInf::initialize(float x,float y,float width,float height) {
     update_strips();
 }
 void RenderMeshInf::set_update_callback(std::int32_t (*callback)(SprtInf*)) {
-    root.set_entry_callback_forward_44f100(callback);
+    root.set_entry_callback_forward(callback);
 }
 void RenderMeshInf::update_strips() {
     if (!columns) return;

@@ -7,7 +7,7 @@
 namespace th20 {
 // Borrowed subclass changes no ABI layout and is never instantiated.
 
-void SprtCtrlInf::reset_staging_buffers_445a40() {
+void SprtCtrlInf::reset_staging_buffers() {
  *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x6000e70)=0;
  void* first=reinterpret_cast<std::uint8_t*>(this)+0x6000e74;
  *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(this)+0x7c00e74)=first;

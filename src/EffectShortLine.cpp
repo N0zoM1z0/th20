@@ -43,7 +43,7 @@ std::int32_t EffectShortLineEffectInf::draw() {
     current_animation_pool->bind_native_texture_state(animation);
     FVector position;
     animation->position(position);
-    current_animation_pool->draw_vertex_line_43d1a0(
+    current_animation_pool->draw_vertex_line(
         timer, reinterpret_cast<const Vector2*>(&position), points.data(),
         reinterpret_cast<const std::uint32_t*>(colors.data()));
     return 0;
@@ -107,7 +107,7 @@ std::int32_t EffectShortLineEffect2Inf::draw() {
     current_animation_pool->bind_native_texture_state(animation);
     FVector position;
     animation->position(position);
-    current_animation_pool->draw_vertex_line_43d1a0(
+    current_animation_pool->draw_vertex_line(
         timer, reinterpret_cast<const Vector2*>(&position), points.data(),
         reinterpret_cast<const std::uint32_t*>(colors.data()));
     return 0;

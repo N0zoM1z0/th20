@@ -23,7 +23,7 @@ std::int32_t CardInf::update_486f60() {
     if ((this->spell_flags.bits&1u)!=0) {
     ++this->frames;
     if (this->age.at_least(60) && ((this->spell_flags.bits >> 9)&1u)==0)
-        process_stage_resource->clear_ui_flag0_487b90();
+        process_stage_resource->clear_ui_flag0();
     if (this->age.at_least(300) && ((this->spell_flags.bits>>3)&1u)==0) {
         this->bonus-= (this->initial_bonus-this->initial_bonus/3)/(this->duration-300);
         this->bonus-=this->bonus%10;
@@ -31,9 +31,9 @@ std::int32_t CardInf::update_486f60() {
     this->age++;
     if (this->age.at_least(120)) {
         if (((this->spell_flags.bits>>2)&1u)==0) {
-            if ((this->flag8_value_4888a0()==0 &&
+            if ((this->flag8_value()==0 &&
                  native_card_y_edge_96_56fe7c>this->context->player()->position_ref().y) ||
-                (this->flag8_value_4888a0()!=0 &&
+                (this->flag8_value()!=0 &&
                  this->context->player()->position_ref().y>
                     native_screen_height_448_56d7c0-native_card_y_edge_96_56fe7c)) {
                 for (std::int32_t i=0;i<3;++i) this->info_handles[i].interrupt(3);

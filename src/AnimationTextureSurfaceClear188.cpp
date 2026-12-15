@@ -3,7 +3,7 @@
 #include <d3d9.h>
 #include <cstring>
 namespace th20 {
-void __fastcall clear_texture_surface_449d80(IDirect3DTexture9** texture_slot) {
+void __fastcall clear_texture_surface(IDirect3DTexture9** texture_slot) {
     IDirect3DSurface9* surface;
     (*texture_slot)->GetSurfaceLevel(0, &surface);
     if(surface == nullptr) { } else {

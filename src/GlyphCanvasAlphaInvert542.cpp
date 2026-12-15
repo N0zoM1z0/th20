@@ -14,16 +14,16 @@ static_assert(sizeof(NativeGlyphAlpha1555)==2);
 static_assert(sizeof(NativeGlyphAlpha4444)==2);
 static_assert(sizeof(BGRA32GlyphPixel)==4);
 #endif
-bool AflDIB::invert_alpha_417ab0(
+bool AflDIB::invert_alpha(
     std::int32_t rows,std::int32_t start,
     std::int32_t span,std::int32_t unknown_flag) {
-    const std::int32_t count=pixel_stride_4156c0()*rows;
-    auto* pixels=bitmap_pixels_4156a0();
+    const std::int32_t count=pixel_stride()*rows;
+    auto* pixels=bitmap_pixels();
     switch(*reinterpret_cast<const std::int32_t*>(
         reinterpret_cast<const std::uint8_t*>(this)+0x100)) {
       case 0x15: {
         for (std::int32_t y=0;y<rows;++y) {
-            auto* row=reinterpret_cast<std::uint32_t*>(pixels) + canvas_width_415800()*y;
+            auto* row=reinterpret_cast<std::uint32_t*>(pixels) + canvas_width()*y;
             row += start;
             for(std::int32_t x=0;x<span;++x,++row) {
                 reinterpret_cast<BGRA32GlyphPixel*>(row)->a ^= 0xff;
@@ -50,7 +50,7 @@ bool AflDIB::invert_alpha_417ab0(
       case 0x1a: {
         auto* row=reinterpret_cast<std::uint16_t*>(pixels);
         for (std::int32_t y=0;y<rows;++y) {
-            row=reinterpret_cast<std::uint16_t*>(pixels)+canvas_width_415800()*y;
+            row=reinterpret_cast<std::uint16_t*>(pixels)+canvas_width()*y;
             row += start;
             for (std::int32_t x=0;x<span;++x,++row) {
                 reinterpret_cast<NativeGlyphAlpha4444*>(row)->alpha ^= 0xf;

@@ -7,7 +7,7 @@
 #include <d3d9.h>
 #include <cstdint>
 namespace th20 {
-void NativeGraphicsModeAction::prepare_device_4da120(ViewportState* state) {
+void NativeGraphicsModeAction::prepare_device(ViewportState* state) {
     if (current_animation_pool) {
         current_animation_pool->flush_draws();
     }

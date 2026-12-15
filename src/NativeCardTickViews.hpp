@@ -7,6 +7,6 @@ namespace th20 {
 // The original registration at 0x00487B10 publishes two C callbacks:
 // Update enters the exact 875B CardInf tick; draw enters the now exact
 // 797B CardInf Draw. Both bridges are distinct strict-exact 13B heads.
-std::int32_t __cdecl card_tick_callback_4885d0(void* card);
-std::int32_t __cdecl card_draw_callback_488680(void* card);
+std::int32_t __cdecl card_tick_callback(void* card);
+std::int32_t __cdecl card_draw_callback(void* card);
 }

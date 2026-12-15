@@ -36,7 +36,7 @@ void store_encoded(std::uint8_t* destination, std::pmr::string line) {
 
 namespace th20 {
 extern const char trophy_load_failure[];
-void release_scene_task_4217c0(void* task);
+void release_scene_task(void* task);
 
 int scene_resources::initialize_trophies() {
     using namespace trophy_text;
@@ -85,8 +85,8 @@ int scene_resources::initialize_trophies() {
     return 0;
 }
 int scene_resources::release_trophies() {
-    release_scene_task_4217c0(current_trophy);
-    current_animation_pool->release_file_slot_44c430(20);
+    release_scene_task(current_trophy);
+    current_animation_pool->release_file_slot(20);
     TH20_RELEASE_ARRAY_AND_RESET(trophy_text::messages);
     return 0;
 }

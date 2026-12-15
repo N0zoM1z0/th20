@@ -8,23 +8,23 @@
 #include <cstdint>
 #include <d3d9.h>
 namespace th20 {
-void __cdecl window_frame_initialize_41a2c0();
-void __cdecl window_frame_clock_dispatch_4193c0();
+void __cdecl window_frame_initialize();
+void __cdecl window_frame_clock_dispatch();
 void WindowState::present_immediately() {
     prepare_present();
     {
         IDirect3DDevice9* device=process_graphics.get_device();
         if (device->Present(nullptr,nullptr,nullptr,nullptr)<0) {
             process_graphics.release_surface_targets();
-            current_animation_pool->frame_lost_41dbe0();
+            current_animation_pool->frame_lost();
             IDirect3DDevice9* reset_device=process_graphics.get_device();
             reset_device->Reset(&process_graphics.presentation);
-            current_animation_pool->frame_restored_41d9f0();
+            current_animation_pool->frame_restored();
             process_graphics.create_surface_targets();
-            window_frame_initialize_41a2c0();
+            window_frame_initialize();
             process_graphics.device_reset_status=2;
         }
     }
-    window_frame_clock_dispatch_4193c0();
+    window_frame_clock_dispatch();
 }
 }

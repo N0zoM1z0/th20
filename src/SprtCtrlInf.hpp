@@ -28,7 +28,7 @@ struct SprtGroupInf;
 // One of four pending surface copies at +0x18: a rectangle of a loaded
 // file texture copied into a destination rectangle at the next frame.
 // file_index is -1 for a free slot. The window frame queues requests and
-// SprtCtrlInf::prepare_frame_41bfc0 performs them.
+// SprtCtrlInf::prepare_frame performs them.
 struct SurfaceCaptureRequest {
     std::int32_t file_index = 0, texture_index = 0;
     std::int32_t src_left = 0, src_top = 0, src_width = 0, src_height = 0;
@@ -40,12 +40,12 @@ static_assert(sizeof(SurfaceCaptureRequest) == 0x28);
 struct RendererGroup {
     IntrusiveList<SprtInf> main, secondary, staging;
     RendererGroup();
-    SprtID spawn_normal_44b7f0(SprtInf* anim);
+    SprtID spawn_normal(SprtInf* anim);
     SprtID spawn_flag2_44b840(SprtInf* anim);
     SprtID spawn_flag4_44b8e0(SprtInf* anim);
-    SprtID spawn_flag6_44b890(SprtInf* anim);
-    int classify_primary_44a090(int identifier);
-    int classify_secondary_44a210(int identifier);
+    SprtID spawn_flag6(SprtInf* anim);
+    int classify_primary(int identifier);
+    int classify_secondary(int identifier);
 };
 
 struct RendererGroupArray {
@@ -53,7 +53,7 @@ struct RendererGroupArray {
     RendererGroupArray() noexcept;
     RendererGroup& operator[](std::size_t index);
 };
-void __fastcall apply_renderer_staging_449fa0(RendererGroup* renderer);
+void __fastcall apply_renderer_staging(RendererGroup* renderer);
 
 // The original sprite manager (SprtCtrlInf, core/main.cpp:173 and
 // SprtCtrlInf::getSprt(SprtID) in RTTI). It owns the SprtInf pool, the loaded
@@ -102,20 +102,20 @@ public:
     std::uint32_t color_override = 0;
 
     SprtCtrlInf() noexcept;
-    void load_resources_44d020();
+    void load_resources();
     std::int32_t postload_group(SprtGroupInf*, std::uint32_t, std::int32_t, std::int32_t, struct NativeAnmGroupHeader*);
     SprtGroupInf* postload_file(SprtGroupInf*);
     bool files_ready();
     SprtGroupInf* find_file(std::string_view filename);
     std::int32_t update_44dfb0();
-    void release_vertex_buffer_4dab40();
+    void release_vertex_buffer();
     void set_draw_tint(std::uint32_t color);
-    int prefer_alternate_44c8a0();
-    RendererGroup* choose_renderer_44c8c0(int view);
+    int prefer_alternate();
+    RendererGroup* choose_renderer(int view);
     SprtID register_44c8f0(SprtInf* anim);
-    int select_renderer_group_449e40(int identifier);
-    void clear_view_selection_44ee70();
-    void reset_layer_marker_4dd820();
+    int select_renderer_group(int identifier);
+    void clear_view_selection();
+    void reset_layer_marker();
     ~SprtCtrlInf() noexcept;
 
     // Pool, handle and draw entry points.
@@ -136,44 +136,44 @@ public:
     void set_handle_position(std::uint32_t index, const FVector& position);
     void set_handle_scale(std::uint32_t index, float x, float y);
     void set_handle_scale_58(std::uint32_t index, float x, float y);
-    void update_descendants_44efc0(std::uint32_t handle, std::int32_t event);
-    void queue_retired_animation_44f840(SprtInf* animation, IntrusiveList<SprtInf>* pending);
-    int belongs_to_pool_44d970(SprtInf* animation);
-    void set_animation_position_4502f0(SprtInf* animation, const FVector& position);
-    void reset_staging_buffers_445a40();
+    void update_descendants(std::uint32_t handle, std::int32_t event);
+    void queue_retired_animation(SprtInf* animation, IntrusiveList<SprtInf>* pending);
+    int belongs_to_pool(SprtInf* animation);
+    void set_animation_position(SprtInf* animation, const FVector& position);
+    void reset_staging_buffers();
 
     // Device-loss and per-stage render-state resets.
-    void frame_lost_41dbe0();
-    void frame_restored_41d9f0();
+    void frame_lost();
+    void frame_restored();
     void restart_state_41db40();
     void restart_state_41db60();
     void restart_state_41db80();
     void restart_state_41dba0();
     void restart_state_41dbc0();
-    void reset_sprite_cache_424080();
-    void reset_color_cache_4240a0();
-    void common_init_475170();
-    void reset_draw_cache_475120();
-    void invalidate_draw_owner_475150();
-    void set_draw_mode_477770(std::uint8_t mode);
-    void reset_after_stage_draw_4750a0();
+    void reset_sprite_cache();
+    void reset_color_cache();
+    void common_init();
+    void reset_draw_cache();
+    void invalidate_draw_owner();
+    void set_draw_mode(std::uint8_t mode);
+    void reset_after_stage_draw();
 
     // Files and textures.
     SprtGroupInf* load_file(std::int32_t index, const char* filename);
-    SprtGroupInf* find_or_load_file_44eb30(std::int32_t index, const char* filename);
-    SprtGroupInf* preload_anm_44ed40(std::uint32_t index, const char* filename);
-    std::int32_t parse_group_44ebf0(SprtGroupInf* file,
+    SprtGroupInf* find_or_load_file(std::int32_t index, const char* filename);
+    SprtGroupInf* preload_anm(std::uint32_t index, const char* filename);
+    std::int32_t parse_group(SprtGroupInf* file,
         std::int32_t index, const NativeAnmGroupHeader* header);
-    void detach_file_44fd30(SprtGroupInf* file, char flag);
-    void cleanup_texture_44c510(SprtGroupTexInf* record);
-    void release_file_slot_44c430(std::int32_t index);
+    void detach_file(SprtGroupInf* file, char flag);
+    void cleanup_texture(SprtGroupTexInf* record);
+    void release_file_slot(std::int32_t index);
     void retire_file_animations(std::int32_t index, char preserve_flag1);
-    void finalize_uploaded_texture_451910(IDirect3DTexture9* texture);
+    void finalize_uploaded_texture(IDirect3DTexture9* texture);
     std::int32_t create_embedded_texture(SprtGroupTexInf*, const EmbeddedTextureHeader*,
         std::int32_t, std::int32_t, std::int32_t);
     std::int32_t refresh_texture(SprtGroupTexInf*, const std::uint8_t*, std::uint32_t,
         std::int32_t, std::int32_t, std::int32_t);
-    std::int32_t create_uploaded_texture_44e8f0(
+    std::int32_t create_uploaded_texture(
         SprtGroupTexInf* record, std::int32_t native_format,
         std::int32_t original_parameter_10,
         std::int32_t width, std::int32_t height,
@@ -181,19 +181,19 @@ public:
         std::int32_t clipped_width, std::int32_t clipped_height);
 
     // Surface copies queued by the window frame.
-    void prepare_frame_41bfc0();
+    void prepare_frame();
     std::int32_t queue_sprite_capture(SprtID handle, std::int32_t x, std::int32_t y,
         std::int32_t width, std::int32_t height);
     std::int32_t queue_capture(std::int32_t file, std::int32_t texture,
         std::int32_t x, std::int32_t y, std::int32_t width, std::int32_t height,
         std::int32_t dest_x, std::int32_t dest_y, std::int32_t dest_width, std::int32_t dest_height);
-    void blit_surface_rect_44bb10(const SurfaceCaptureRequest* command);
-    void blit_surface_effect_44be40(std::int32_t file_index, std::int32_t texture_index,
+    void blit_surface_rect(const SurfaceCaptureRequest* command);
+    void blit_surface_effect(std::int32_t file_index, std::int32_t texture_index,
         IDirect3DSurface9* source, const tagRECT* dest_rect,
         const tagRECT* source_rect, std::int32_t effect);
 
     // Text.
-    NativeTextDrawResult8 submit_text_44fff0(
+    NativeTextDrawResult8 submit_text(
         IDirect3DBaseTexture9* texture, SprtDataInf* sprite,
         std::int32_t horizontal_offset, std::int32_t layer,
         std::uint32_t color, const char* formatted,
@@ -204,12 +204,12 @@ public:
         SprtInf* animation, std::int32_t layer, std::uint32_t color,
         std::int32_t font, std::int32_t align, std::int32_t mode,
         std::function<void()> callback, const char* format, ...);
-    NativeTextDrawResult8 __cdecl draw_formatted_text_44ac20(
+    NativeTextDrawResult8 __cdecl draw_formatted_text(
         SprtInf* animation, std::int32_t layer, std::uint32_t color,
         std::int32_t font, std::int32_t horizontal, std::int32_t align,
         std::int32_t mode, std::function<void()> callback,
         const char* format, ...);
-    NativeTextDrawResult8 __cdecl draw_centered_text_44add0(
+    NativeTextDrawResult8 __cdecl draw_centered_text(
         SprtInf* animation, std::int32_t layer, std::uint32_t color,
         std::int32_t font, std::int32_t align, std::int32_t mode,
         std::function<void()> callback, const char* format, ...);
@@ -219,7 +219,7 @@ public:
     void setup_quad_b(SprtInf*, sprtVERTEXC*, sprtVERTEXC*, sprtVERTEXC*, sprtVERTEXC*);
     void project_corners_43eb40(SprtInf* animation,
                                 FVector* a, FVector* b, FVector* c, FVector* d);
-    void project_rotated_corners_43ef20(SprtInf* animation,
+    void project_rotated_corners(SprtInf* animation,
                                         FVector* a, FVector* b, FVector* c, FVector* d);
     std::int32_t render_quad(SprtInf*, std::int32_t mode);
     std::int32_t draw_quad_mode0(SprtInf* animation);
@@ -257,12 +257,12 @@ public:
         float thickness, std::uint8_t closed);
     // Whole original native 455B colored vertex renders: fan >=3, line >=2.
     // Both return EAX zero and RET 0x10, with a 0x20 native frame.
-    std::int32_t draw_vertex_fan_43cb70(std::int32_t count, const Vector2* origin,
+    std::int32_t draw_vertex_fan(std::int32_t count, const Vector2* origin,
                                         const Vector2* points, const std::uint32_t* colors);
-    std::int32_t draw_vertex_line_43d1a0(std::int32_t count, const Vector2* origin,
+    std::int32_t draw_vertex_line(std::int32_t count, const Vector2* origin,
                                          const Vector2* points, const std::uint32_t* colors);
     // Native original 1980B rectangle source is int-returning, RET 0x24.
-    std::int32_t draw_rect_439a00(float, float, float, float, float,
+    std::int32_t draw_rect(float, float, float, float, float,
                            std::uint32_t, std::uint32_t, int, int);
     // Original whole 755B simple triangle fan EAX=0/RET 0x1C.
     std::int32_t draw_shape_43b960(float, float, float, float, int,

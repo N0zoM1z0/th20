@@ -13,7 +13,7 @@ namespace th20 {
 void __cdecl animation_shape_xy(FVector&,float,float,float,float,float,float);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
-std::int32_t SprtCtrlInf::draw_rect_439a00(
+std::int32_t SprtCtrlInf::draw_rect(
         float x,float y,float width,float height,float angle,
         std::uint32_t first_color,std::uint32_t second_color,
         std::int32_t horizontal_anchor,std::int32_t vertical_anchor) {

@@ -14,7 +14,7 @@ SpriteWorldTexturedVertex native_resource_quad_vertices[4] = {
     {FVector::zero(), 0xffffffffu, 0.0f, 0.0f},
 };
 
-void SprtCtrlInf::load_resources_44d020() {
+void SprtCtrlInf::load_resources() {
     corners[2].position.x = -128.0f;
     corners[0].position.x = -128.0f;
     corners[3].position.x = 128.0f;

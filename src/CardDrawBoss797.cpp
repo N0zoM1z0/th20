@@ -14,7 +14,7 @@
 #include <cstdint>
 #include <string_view>
 namespace th20 {
-#define CARD_RECORD() (progress_save_manager_5c6108->primary_profile()->spells[this->spell_index])
+#define CARD_RECORD() (progress_save_manager->primary_profile()->spells[this->spell_index])
 #define CARD_CAPTURE() CARD_RECORD().captures[which]
 #define CARD_ATTEMPT() CARD_RECORD().attempts[which]
 
@@ -25,7 +25,7 @@ std::int32_t CardInf::draw_487590() {
             current_ascii->set_font(2);
             current_ascii->set_layer(2);
             std::uint8_t alpha=reinterpret_cast<AnimationColorChannels*>(
-                &reinterpret_cast<NativeParticleAnimationAccess*>(animation)->color_ref_45d0e0())->alpha;
+                &reinterpret_cast<NativeParticleAnimationAccess*>(animation)->color_ref())->alpha;
             current_ascii->set_alpha(alpha);
             if ((this->spell_flags.bits>>1)&1u) {
                 FVector count_position(266.0f,37.0f,0.0f);

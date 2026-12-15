@@ -104,7 +104,7 @@ struct Graphics : NativeGraphicsModeAction {
     SprtID create_surface_strip(std::int32_t rows,std::int32_t script);
     std::int32_t uses_preloaded_music() const;
     SprtGroupInf* text_anm_file();
-    std::int32_t play_front_dialogue_voice_4d9b50(std::int32_t selector,
+    std::int32_t play_front_dialogue_voice(std::int32_t selector,
                                                    std::int32_t voice_id);
     graphics_api::Device* get_device();
     graphics_api::Direct3D* get_direct3d() const;
@@ -117,7 +117,7 @@ struct Graphics : NativeGraphicsModeAction {
     std::int32_t texture_format_mode();
     std::int32_t load_configuration(const char* filename);
     std::int32_t save_configuration();
-    std::int32_t write_snapshot_4de040(const char* path);
+    std::int32_t write_snapshot(const char* path);
     std::int32_t field_b0c_value() const;
     std::int32_t windowed() const;
     std::uint32_t reference_rasterizer_enabled() const;
@@ -132,15 +132,15 @@ struct Graphics : NativeGraphicsModeAction {
     std::int32_t fade_music(float seconds);
     void finish_load();
     void request_scene(std::int32_t scene);
-    void bail_out_4d9e30();
+    void bail_out();
     void fail_load();
     std::int32_t stop_background_music();
     void initialize_viewports();
     void set_view_offset(std::int32_t x, std::int32_t y);
     void apply_render_offset();
-    void release_scenes_4dd730();
-    std::int32_t update_scene_4da540();
-    void set_next_scene_4be250(std::int32_t scene);
+    void release_scenes();
+    std::int32_t update_scene();
+    void set_next_scene(std::int32_t scene);
     // Release and recreate the three surface targets around a device Reset.
     void release_surface_targets();
     void create_surface_targets();

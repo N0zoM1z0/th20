@@ -75,7 +75,7 @@ void PauseInf::open_stage_result() {
                 process_sound.queued_track_name());
             saved_music_time = process_sound.music_elapsed_seconds();
             process_graphics.preload_stage_music(0, "th128_08");
-            process_graphics.play_front_dialogue_voice_4d9b50(0, 0);
+            process_graphics.play_front_dialogue_voice(0, 0);
         }
         field_e0 = 0;
         saved_game_speed = default_timer_clock;

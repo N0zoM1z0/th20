@@ -67,7 +67,7 @@ std::int32_t EffectStoneGaugeLineInf::draw() {
     current_animation_pool->bind_native_texture_state(animation);
     FVector position;
     animation->position(position);
-    current_animation_pool->draw_vertex_line_43d1a0(
+    current_animation_pool->draw_vertex_line(
         30, reinterpret_cast<const Vector2*>(&position), points.data(), &colors[0].value);
     return 0;
 }
@@ -94,7 +94,7 @@ std::int32_t EffectStoneGaugeLineInf::configure(const EffectParameters& paramete
                     parameters.vector_2c.y * window_state.scale_value() * 0.5f};
     offset = Vector2(0.0f,0.0f);
     animation->set_layer(5);
-    reinterpret_cast<NativeAnimationFadeConfig86*>(animation)->interpolate_channel_438c60(30,0,255,0);
+    reinterpret_cast<NativeAnimationFadeConfig86*>(animation)->interpolate_channel(30,0,255,0);
     animation->set_layer(34);
     animation->set_scale_mode(2);
     animation->set_flag_byte_01(1);

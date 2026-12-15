@@ -11,7 +11,7 @@
 #include <cstdint>
 
 namespace th20 {
-NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_formatted_text_44ac20(
+NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_formatted_text(
     SprtInf* animation, std::int32_t layer, std::uint32_t color,
     std::int32_t font, std::int32_t horizontal, std::int32_t align,
     std::int32_t mode, std::function<void()> callback,
@@ -20,7 +20,7 @@ NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_formatted_text_44ac20(
     char formatted[0x500];
     va_list arguments;
     va_start(arguments, format);
-    format_text_447940(formatted, format, arguments);
+    format_text(formatted, format, arguments);
     va_end(arguments);
     SprtDataInf* sprite = animation->sprite_data();
     NativeTextTransform4 transform {
@@ -30,7 +30,7 @@ NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_formatted_text_44ac20(
     animation->base.flags.bits_02.bit_10 = 1;
     std::uint32_t bit10 = (animation->base.flags.word_04 >> 10) & 1;
     auto* texture = this->texture_for_sprite(sprite->texture_id);
-    return submit_text_44fff0(texture, sprite, horizontal << 1, layer, color,
+    return submit_text(texture, sprite, horizontal << 1, layer, color,
         formatted, bit10, font, align << 1,
         &transform, mode, callback);
 }

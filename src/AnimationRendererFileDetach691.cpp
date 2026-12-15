@@ -10,7 +10,7 @@
 #include <cstdint>
 namespace th20 {
 struct NativeAnimationFlagByte4b0 { std::uint8_t bit0 : 1; std::uint8_t bit1 : 1; std::uint8_t other : 6; };
-void SprtCtrlInf::detach_file_44fd30(SprtGroupInf* file,char flag) {
+void SprtCtrlInf::detach_file(SprtGroupInf* file,char flag) {
     if(file == nullptr) { } else {
         for(std::int32_t view=0;view<1;++view) {
             auto* renderer = &this->renderers[view];

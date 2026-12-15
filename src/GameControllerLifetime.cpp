@@ -24,14 +24,14 @@
 namespace th20 {
 extern void* native_scene_task_5c06a0;
 extern void* native_scene_task_5c6114;
-void release_scene_task_4217c0(void* task);
+void release_scene_task(void* task);
 void destroy_stone_enemy_controller();
-TaskInf* pause_task_4bd590();
+TaskInf* pause_task();
 
 GameInf::~GameInf() {
     ecl_diagnostic_hint("shutdown GameTaskInf\n");
     clear_flag_6();
-    if (progress_save_manager_5c6108) progress_save_manager_5c6108->commit();
+    if (progress_save_manager) progress_save_manager->commit();
     default_timer_clock.set(1.0f);
     graphics_scene_draw_hook = nullptr;
     graphics_overlay_draw_hook = nullptr;
@@ -58,11 +58,11 @@ GameInf::~GameInf() {
     }
     if (!session.flag2_value()) {
         if (process_graphics.field_b0c_value() != 15 && process_graphics.field_b0c_value() != 16)
-            release_scene_task_4217c0(current_replay_record);
-        release_scene_task_4217c0(process_stage_resource);
-        release_scene_task_4217c0(native_scene_task_5c06a0);
-        release_scene_task_4217c0(current_pause);
-        release_scene_task_4217c0(current_front);
+            release_scene_task(current_replay_record);
+        release_scene_task(process_stage_resource);
+        release_scene_task(native_scene_task_5c06a0);
+        release_scene_task(current_pause);
+        release_scene_task(current_front);
         destroy_player(0);
         destroy_bullet_controller(0);
         destroy_item_controller(0);
@@ -71,9 +71,9 @@ GameInf::~GameInf() {
         destroy_stone_enemy_controller();
     } else {
         current_front->release_stage_resources();
-        release_scene_task_4217c0(native_scene_task_5c06a0);
+        release_scene_task(native_scene_task_5c06a0);
         native_scene_task_5c06a0 = process_stage_resource;
-        TaskInf* pause = pause_task_4bd590();
+        TaskInf* pause = pause_task();
         pause->disable();
         TaskInf* bullets = bullet_controller(0);
         bullets->disable();
@@ -85,7 +85,7 @@ GameInf::~GameInf() {
     } else {
         enemy_controller(0)->retire_for_transition();
     }
-    particle_effect_info_for_session_437520(0)->reset_requests();
+    particle_effect_info_for_session(0)->reset_requests();
     destroy_bomb_controller(0);
     destroy_card(0);
     weapon_stone_info(0)->retire_for_transition();
@@ -104,6 +104,6 @@ GameInf::~GameInf() {
     process_sound.clear_effect_requests();
     if (session.flag0_value()) process_graphics.clear_color = 0;
     else process_graphics.clear_color = 0xff000000;
-    release_scene_task_4217c0(native_scene_task_5c6114);
+    release_scene_task(native_scene_task_5c6114);
 }
 } // namespace th20

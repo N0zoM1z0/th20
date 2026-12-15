@@ -22,13 +22,13 @@ void NativeGlyphRenderJob::operator()() const {
     D3DLOCKED_RECT mapped;
     surface->LockRect(&mapped,reinterpret_cast<const RECT*>(&geometry),0);
     auto* destination=static_cast<std::uint8_t*>(mapped.pBits);
-    auto* source=canvas->bitmap_pixels_4156a0();
-    source+=canvas->pixel_stride_4156c0()*texture_region.field_b;
+    auto* source=canvas->bitmap_pixels();
+    source+=canvas->pixel_stride()*texture_region.field_b;
     for (std::int32_t row=0;row<geometry.field_d-geometry.field_b;++row) {
         std::memcpy(destination,source+texture_region.field_a,
                     static_cast<std::size_t>((texture_region.field_c-texture_region.field_a)*4));
         destination+=mapped.Pitch;
-        source+=canvas->pixel_stride_4156c0();
+        source+=canvas->pixel_stride();
     }
     surface->UnlockRect();
     if(surface){surface->Release();surface=nullptr;}

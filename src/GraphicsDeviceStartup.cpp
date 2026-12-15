@@ -7,7 +7,7 @@
 
 namespace th20 {
 
-void window_frame_initialize_41a2c0();
+void window_frame_initialize();
 graphics_api::Direct3D* Graphics::get_direct3d() const { return direct3d; }
 void Graphics::set_direct3d(graphics_api::Direct3D* value) { direct3d = value; }
 graphics_api::Device** Graphics::device_slot() { return &device; }
@@ -225,7 +225,7 @@ std::int32_t WindowState::initialize_graphics_device() {
         }
     }
     window_state.quit_requested = 0;
-    window_frame_initialize_41a2c0();
+    window_frame_initialize();
     process_graphics.render_counter = 0;
     return 0;
 }

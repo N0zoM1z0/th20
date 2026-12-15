@@ -62,7 +62,7 @@ std::int32_t PlayerInf::initialize(std::int32_t view) {
         filename.resize(std::formatted_size("pl00.sht") + 1, '\0');
         std::format_to(filename.begin(), "pl{:02}.anm", context->player_record()->field_08_value())[0] = '\0';
         if (!(animation_file = current_animation_pool->
-            find_or_load_file_44eb30(view + 9, filename.c_str()))) goto failed;
+            find_or_load_file(view + 9, filename.c_str()))) goto failed;
         std::format_to(filename.begin(), "pl{:02}.sht", context->player_record()->field_08_value())[0] = '\0';
         if (load_shot_data(&shot_data, filename.c_str()) != 0) {
         failed:

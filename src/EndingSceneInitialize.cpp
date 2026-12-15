@@ -57,27 +57,27 @@ std::int32_t EndingInf::initialize() {
         ending_override_index = -1;
         ending_flags.bits |= 4u;
     } else {
-        if (progress_save_manager_5c6108->ending_seen(ending_index) == 0) {
+        if (progress_save_manager->ending_seen(ending_index) == 0) {
             ending_flags.bits |= 1u;
         }
-        if (progress_save_manager_5c6108->ending_seen(18) == 0 ||
-            progress_save_manager_5c6108->ending_seen(19) == 0 ||
-            progress_save_manager_5c6108->ending_seen(20) == 0 ||
-            progress_save_manager_5c6108->ending_seen(21) == 0) {
+        if (progress_save_manager->ending_seen(18) == 0 ||
+            progress_save_manager->ending_seen(19) == 0 ||
+            progress_save_manager->ending_seen(20) == 0 ||
+            progress_save_manager->ending_seen(21) == 0) {
             ending_flags.bits |= 2u;
         }
-        progress_save_manager_5c6108->metadata().ending_seen[ending_index] |= 1;
+        progress_save_manager->metadata().ending_seen[ending_index] |= 1;
         if (session.mode() == 1) {
-            progress_save_manager_5c6108->metadata().ending_seen[ending_index] |= 2;
+            progress_save_manager->metadata().ending_seen[ending_index] |= 2;
         } else if (session.mode() == 2) {
-            progress_save_manager_5c6108->metadata().ending_seen[ending_index] |= 4;
+            progress_save_manager->metadata().ending_seen[ending_index] |= 4;
         } else if (session.mode() == 3) {
-            progress_save_manager_5c6108->metadata().ending_seen[ending_index] |= 8;
+            progress_save_manager->metadata().ending_seen[ending_index] |= 8;
         }
-        progress_save_manager_5c6108->metadata().ending_seen[18] = 1;
-        progress_save_manager_5c6108->metadata().ending_seen[19] = 1;
-        progress_save_manager_5c6108->metadata().ending_seen[20] = 1;
-        progress_save_manager_5c6108->metadata().ending_seen[21] = 1;
+        progress_save_manager->metadata().ending_seen[18] = 1;
+        progress_save_manager->metadata().ending_seen[19] = 1;
+        progress_save_manager->metadata().ending_seen[20] = 1;
+        progress_save_manager->metadata().ending_seen[21] = 1;
     }
     script_resource = reinterpret_cast<EndingResource*>(
         read_game_resource(stage_background_path(ending_message_paths[ending_index]), nullptr, 0));

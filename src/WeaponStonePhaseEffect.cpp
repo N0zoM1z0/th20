@@ -50,14 +50,14 @@ void WeaponStoneInf::initialize_phase_effect() {
         parameters.color=0xffffc080u;
         for (std::int32_t index=0;index<24;++index) {
             parameters.scalar_18=angle;
-            particle_effect_info_for_session_437520(0)->spawn_effect(6,parameters,nullptr);
+            particle_effect_info_for_session(0)->spawn_effect(6,parameters,nullptr);
             angle+=(native_pi_56e0f0*native_screen_half_2_56c8d0)/native_twenty_four_56f7b4;
         }
 
         parameters.scalar_1c=native_negative_pi_56e0f8/native_twenty_56ec8c;
         for (std::int32_t index=0;index<24;++index) {
             parameters.scalar_18=angle;
-            particle_effect_info_for_session_437520(0)->spawn_effect(6,parameters,nullptr);
+            particle_effect_info_for_session(0)->spawn_effect(6,parameters,nullptr);
             angle-=(native_pi_56e0f0*native_screen_half_2_56c8d0)/native_twenty_four_56f7b4;
         }
     }

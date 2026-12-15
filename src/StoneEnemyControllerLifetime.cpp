@@ -6,7 +6,7 @@ namespace th20 {
 
 StoneEnemyCtrlInf* process_stone_enemies = nullptr;
 
-void create_task_514240() {
+void create_task() {
     process_stone_enemies = process_allocator->allocate_object<StoneEnemyCtrlInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\stoneenemy.cpp:67 StoneEnemyCtrlInf");
 }

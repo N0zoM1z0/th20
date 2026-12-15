@@ -27,7 +27,7 @@ std::int32_t EffectLineSparkInf::configure_group_45eb10(
     SprtInf* const anim1 = animation;
     anim1->set_layer(11);
     SprtInf* const anim2 = animation;
-    reinterpret_cast<NativeAnimationFadeConfig86*>(anim2)->interpolate_channel_438c60(30, 0, 255, 0);
+    reinterpret_cast<NativeAnimationFadeConfig86*>(anim2)->interpolate_channel(30, 0, 255, 0);
     SprtInf* const anim3 = animation;
     anim3->set_flag_byte_01(1);
     return 0;

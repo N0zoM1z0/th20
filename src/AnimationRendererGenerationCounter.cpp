@@ -8,7 +8,7 @@ std::uint32_t NativeGenerationPool::operator++(int unused) {
 void NativeGenerationPool::operator&=(std::uint32_t mask) {
     value &= mask;
 }
-std::uint32_t NativeGenerationPool::generation_bits_4493e0(int bits) {
+std::uint32_t NativeGenerationPool::generation_bits(int bits) {
     return value << bits;
 }
 }

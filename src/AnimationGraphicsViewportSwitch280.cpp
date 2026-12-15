@@ -12,8 +12,8 @@ namespace th20 {
 void NativeGraphicsModeAction::set_mode_44f720(int index,int unused) {
     static_cast<Graphics*>(this)->current_viewport=&static_cast<Graphics*>(this)->viewports[index];
     unused=0;
-    recompute_current_4da1f0(static_cast<Graphics*>(this)->current_viewport,&static_cast<Graphics*>(this)->current_viewport->adjusted_viewport);
-    prepare_device_4da120(static_cast<Graphics*>(this)->current_viewport);
+    recompute_current(static_cast<Graphics*>(this)->current_viewport,&static_cast<Graphics*>(this)->current_viewport->adjusted_viewport);
+    prepare_device(static_cast<Graphics*>(this)->current_viewport);
     static_cast<Graphics*>(this)->device->SetViewport(reinterpret_cast<const D3DVIEWPORT9*>(&static_cast<Graphics*>(this)->current_viewport->adjusted_viewport));
     *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(current_animation_pool)+0xd0)=static_cast<float>(static_cast<Graphics*>(this)->current_viewport->offset_x);
     *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(current_animation_pool)+0xd4)=static_cast<float>(static_cast<Graphics*>(this)->current_viewport->offset_y);

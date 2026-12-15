@@ -4,10 +4,10 @@
 
 namespace th20 {
 
-void __fastcall retire_all_renderer_44a3a0(RendererGroup* renderer);
+void __fastcall retire_all_renderer(RendererGroup* renderer);
 
 SprtCtrlInf::~SprtCtrlInf() noexcept {
-    retire_all_renderer_44a3a0(&renderers[0]);
+    retire_all_renderer(&renderers[0]);
 }
 
 } // namespace th20

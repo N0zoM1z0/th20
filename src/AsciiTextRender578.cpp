@@ -26,7 +26,7 @@ NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_44b020(
     char formatted[0x500];
     va_list args;
     va_start(args,format);
-    format_text_447940(formatted,format,args);
+    format_text(formatted,format,args);
     va_end(args);
     SprtDataInf* sprite=animation->sprite_data();
     transform.field_a=animation->base.field_3a8;
@@ -40,7 +40,7 @@ NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_44b020(
         ((glyph_width*2.0f-1.0f) *
          static_cast<float>(std::strlen(formatted))) / 2.0f);
     auto* texture=this->texture_for_sprite(sprite->texture_id);
-    return this->submit_text_44fff0(
+    return this->submit_text(
        texture,sprite,x,layer,color,formatted,
        shadow,font,align<<1,&transform,mode,callback);
 }

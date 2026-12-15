@@ -11,7 +11,7 @@ extern std::int32_t native_screen_stopped_5ba518;
 extern GameInf* current_game_controller;
 extern GameRandom progress_random;
 
-std::int32_t __cdecl screen_update_envelope_4244c0(void* task) {
+std::int32_t __cdecl screen_update_envelope(void* task) {
     if (native_screen_stopped_5ba518!=0) return 7;
     if (current_game_controller!=nullptr) {
         if (current_game_controller->update_suppressed()!=0 ||

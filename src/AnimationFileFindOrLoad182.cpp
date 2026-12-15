@@ -9,13 +9,13 @@
 #include <atomic>
 #include <cstdint>
 namespace th20 {
-SprtGroupInf* SprtCtrlInf::find_or_load_file_44eb30(
+SprtGroupInf* SprtCtrlInf::find_or_load_file(
         std::int32_t index, const char* filename) {
     if (file_by_index(index) != nullptr) {
         ecl_diagnostic_hint("::preloadAnim already : %s\n", filename);
         return file_by_index(index);
     }
-    SprtGroupInf* file=preload_anm_44ed40(index,filename);
+    SprtGroupInf* file=preload_anm(index,filename);
     if (file==nullptr) return nullptr;
     file->stage=1;
     // The original uses std::atomic<uint32_t>::operator bool for the

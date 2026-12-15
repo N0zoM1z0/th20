@@ -34,11 +34,11 @@ std::int32_t GameInf::conclude_dialogue() {
             current_pause->open_replay_result();
         } else {
             if (session.field_70_is_two()) {
-                progress_save_manager_5c6108->primary_profile()->spells[session.clamped_field_204()]
+                progress_save_manager->primary_profile()->spells[session.clamped_field_204()]
                     .record_practice_score(session.current_score() / 10);
             }
             if (!current_game_controller->restart() && !session.field_70_is_two()) {
-                progress_save_manager_5c6108->primary_profile()->practice[session.mode()][session.clamped_field_1f4() - 1].field_08 = 1;
+                progress_save_manager->primary_profile()->practice[session.mode()][session.clamped_field_1f4() - 1].field_08 = 1;
             }
             current_pause->open_practice_result();
         }
@@ -51,23 +51,23 @@ std::int32_t GameInf::conclude_dialogue() {
             show_ending_trophy(0x26);
             if (session.mode() == 3) show_ending_trophy(0x27);
         }
-        if (progress_save_manager_5c6108->continue_statistic(player_record(0)->field_0c_value()) < 9) {
-            progress_save_manager_5c6108->mark_continue_flag(player_record(0)->field_0c_value() + 1);
-            progress_save_manager_5c6108->increment_continue_statistic(player_record(0)->field_0c_value());
+        if (progress_save_manager->continue_statistic(player_record(0)->field_0c_value()) < 9) {
+            progress_save_manager->mark_continue_flag(player_record(0)->field_0c_value() + 1);
+            progress_save_manager->increment_continue_statistic(player_record(0)->field_0c_value());
         }
         if (!current_game_controller->restart()) {
-            if (progress_save_manager_5c6108->primary_profile()->statistics.first[session.mode()] < 99999) {
-                ++progress_save_manager_5c6108->primary_profile()->statistics.first[session.mode()];
+            if (progress_save_manager->primary_profile()->statistics.first[session.mode()] < 99999) {
+                ++progress_save_manager->primary_profile()->statistics.first[session.mode()];
             }
             if (!session.clamped_continue_count()) {
-                if (progress_save_manager_5c6108->primary_profile()->statistics.second[session.mode()] < 99999) {
-                    ++progress_save_manager_5c6108->primary_profile()->statistics.second[session.mode()];
+                if (progress_save_manager->primary_profile()->statistics.second[session.mode()] < 99999) {
+                    ++progress_save_manager->primary_profile()->statistics.second[session.mode()];
                 }
                 if (session.mode() >= 1) {
-                    progress_save_manager_5c6108->primary_profile()->statistics.field_40 = 1;
-                    if (!progress_save_manager_5c6108->continue_flag(
+                    progress_save_manager->primary_profile()->statistics.field_40 = 1;
+                    if (!progress_save_manager->continue_flag(
                         player_record(0)->field_08_value() * 8 + player_record(0)->field_0c_value() + 9)) {
-                        progress_save_manager_5c6108->mark_continue_flag(
+                        progress_save_manager->mark_continue_flag(
                             player_record(0)->field_08_value() * 8 + player_record(0)->field_0c_value() + 9);
                     }
                 }
@@ -82,20 +82,20 @@ std::int32_t GameInf::conclude_dialogue() {
         }
         {
             show_ending_trophy(session.primary_profile_kind() * 8 + player_record(0)->field_0c_value() + 18);
-            if (progress_save_manager_5c6108->continue_statistic(player_record(0)->field_0c_value()) < 9) {
-                progress_save_manager_5c6108->mark_continue_flag(player_record(0)->field_0c_value() + 1);
-                progress_save_manager_5c6108->increment_continue_statistic(player_record(0)->field_0c_value());
+            if (progress_save_manager->continue_statistic(player_record(0)->field_0c_value()) < 9) {
+                progress_save_manager->mark_continue_flag(player_record(0)->field_0c_value() + 1);
+                progress_save_manager->increment_continue_statistic(player_record(0)->field_0c_value());
             }
             // Clamp the miss count even for a replay, before deciding whether to record the clear.
             if (player_table().clamped_field_208(), !current_game_controller->restart()) {
-                if (progress_save_manager_5c6108->primary_profile()->statistics.first[session.mode()] < 99999) {
-                    ++progress_save_manager_5c6108->primary_profile()->statistics.first[session.mode()];
+                if (progress_save_manager->primary_profile()->statistics.first[session.mode()] < 99999) {
+                    ++progress_save_manager->primary_profile()->statistics.first[session.mode()];
                 }
                 if (!session.clamped_continue_count()) {
-                    if (progress_save_manager_5c6108->primary_profile()->statistics.second[session.mode()] < 99999) {
-                        ++progress_save_manager_5c6108->primary_profile()->statistics.second[session.mode()];
+                    if (progress_save_manager->primary_profile()->statistics.second[session.mode()] < 99999) {
+                        ++progress_save_manager->primary_profile()->statistics.second[session.mode()];
                     }
-                    progress_save_manager_5c6108->primary_profile()->statistics.field_44 = 1;
+                    progress_save_manager->primary_profile()->statistics.field_44 = 1;
                 }
             }
             session.commit_elapsed_play_time();
@@ -103,9 +103,9 @@ std::int32_t GameInf::conclude_dialogue() {
         }
     } else {
         if (!current_game_controller->restart() && !current_game_controller->restart()) {
-            progress_save_manager_5c6108->primary_profile()->practice[session.mode()][session.clamped_field_1f4() - 1].field_08 = 1;
+            progress_save_manager->primary_profile()->practice[session.mode()][session.clamped_field_1f4() - 1].field_08 = 1;
         }
-        process_graphics.set_next_scene_4be250(12);
+        process_graphics.set_next_scene(12);
         player_table().advance_stage();
         session.set_flag2(1);
     }

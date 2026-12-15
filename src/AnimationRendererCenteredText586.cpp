@@ -15,7 +15,7 @@ namespace th20 {
 extern const float native_text_sizes_56c768[];
 extern const float native_one;
 
-NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_centered_text_44add0(
+NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_centered_text(
     SprtInf* animation, std::int32_t layer, std::uint32_t color,
     std::int32_t font, std::int32_t align, std::int32_t mode,
     std::function<void()> callback, const char* format, ...) {
@@ -25,7 +25,7 @@ NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_centered_text_44add0(
     char formatted[0x500];
     va_list arguments;
     va_start(arguments, format);
-    format_text_447940(formatted, format, arguments);
+    format_text(formatted, format, arguments);
     va_end(arguments);
     SprtDataInf* sprite = animation->sprite_data();
     transform.field_a = animation->base.field_3a8;
@@ -39,7 +39,7 @@ NativeTextDrawResult8 __cdecl SprtCtrlInf::draw_centered_text_44add0(
         ((static_cast<float>(std::strlen(formatted)) *
           (glyph_width * 2.0f - native_one)) / 4.0f));
     auto* texture = this->texture_for_sprite(sprite->texture_id);
-    return submit_text_44fff0(texture, sprite, offset, layer, color,
+    return submit_text(texture, sprite, offset, layer, color,
         formatted, bit10, font, align << 1,
         &transform, mode, callback);
 }

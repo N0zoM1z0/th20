@@ -10,7 +10,7 @@
 #include <cstring>
 #include <mutex>
 namespace th20 {
-std::int32_t open_game_input_cp932_410cf0(const char* filename) {
+std::int32_t open_game_input_cp932(const char* filename) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(2));
     wchar_t converted[261];
     std::memset(converted,0,0x20a);
@@ -28,7 +28,7 @@ std::int32_t open_game_input_cp932_410cf0(const char* filename) {
     ecl_diagnostic_hint("%s open ...\r\n",filename);
     return 0;
 }
-std::int32_t write_game_cp932_file_410e70(const char* filename,
+std::int32_t write_game_cp932_file(const char* filename,
                                           const void* bytes,std::uint32_t size) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(2));
     wchar_t converted[261];

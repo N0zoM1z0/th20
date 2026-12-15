@@ -14,7 +14,7 @@ std::uint32_t current_progress_threshold();
 std::uint32_t __fastcall animation_draw_color_490(SprtInf* animation);
 
 std::int32_t FrontInf::draw() {
-    process_graphics.set_clip_41dce0(4);
+    process_graphics.set_clip(4);
     player(0)->feedback_value()->draw();
     return 1;
 }
@@ -30,7 +30,7 @@ std::int32_t FrontInf::draw_secondary() {
             field_138=0;
         } else {
             current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-                static_cast<NativeParticleAnimationAccess*>(effect)->color_ref_45d0e0()).alpha);
+                static_cast<NativeParticleAnimationAccess*>(effect)->color_ref()).alpha);
             current_ascii->set_layer(2);
             current_ascii->set_font(4);
             std::int32_t seconds=card(0)->last_frames_value()/60;
@@ -44,7 +44,7 @@ std::int32_t FrontInf::draw_secondary() {
             spell_position.y=160.0f;
             current_ascii->set_color(0xff808080);
             current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-                static_cast<NativeParticleAnimationAccess*>(effect)->color_ref_45d0e0()).alpha);
+                static_cast<NativeParticleAnimationAccess*>(effect)->color_ref()).alpha);
             current_ascii->set_scale(1.0f,1.0f);
             std::int32_t saved_seconds,saved_hundredths;
             card(0)->decode_time(&saved_seconds,&saved_hundredths);
@@ -69,9 +69,9 @@ std::int32_t FrontInf::draw_secondary() {
     current_ascii->set_color(0xff707070);
     current_ascii->set_shadow_color(0x80ffffff);
     current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref_45d0e0()).alpha);
+        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref()).alpha);
     current_ascii->set_shadow_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref_45d0e0()).alpha);
+        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref()).alpha);
     const std::uint64_t saved_score=session.field_60_value();
     const std::int64_t saved_continues=session.field_68_value();
     current_ascii->set_alignment(2,1);
@@ -80,9 +80,9 @@ std::int32_t FrontInf::draw_secondary() {
     current_ascii->set_color(0xff001080);
     current_ascii->set_shadow_color(0xd0ffffff);
     current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref_45d0e0()).alpha);
+        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref()).alpha);
     current_ascii->set_shadow_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref_45d0e0()).alpha);
+        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref()).alpha);
     current_ascii->render_score(position,static_cast<std::uint32_t>(field_160),session.clamped_continue_count());
     current_ascii->set_alignment(1,1);
     float shift;
@@ -93,9 +93,9 @@ std::int32_t FrontInf::draw_secondary() {
     current_ascii->set_color(0xff000000);
     current_ascii->set_shadow_color(0xffffffff);
     current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref_45d0e0()).alpha);
+        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref()).alpha);
     current_ascii->set_shadow_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref_45d0e0()).alpha);
+        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref()).alpha);
     if (current_progress_threshold()<999999) {
         current_ascii->render_number(position,player_record(0)->clamped_field_c0(),3,' ');
         position.x+=21.0f;
@@ -105,9 +105,9 @@ std::int32_t FrontInf::draw_secondary() {
     }
     position=FVector(576.0f,158.0f,0.0f);
     current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref_45d0e0()).alpha);
+        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref()).alpha);
     current_ascii->set_shadow_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref_45d0e0()).alpha);
+        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref()).alpha);
     current_ascii->set_scale(0.6f,0.6f);
     current_ascii->render_number(position,player_record(0)->clamped_field_d0(),3,' ');
     position.x+=21.0f;
@@ -117,9 +117,9 @@ std::int32_t FrontInf::draw_secondary() {
     current_ascii->set_color(0xff800000);
     current_ascii->set_shadow_color(0x80ffd0d0);
     current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref_45d0e0()).alpha);
+        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref()).alpha);
     current_ascii->set_shadow_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref_45d0e0()).alpha);
+        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref()).alpha);
     current_ascii->render_number(position,player_record(0)->available_option_count(),".");
     current_ascii->set_scale(0.6f,0.6f);
     position.x+=20.0f;
@@ -139,9 +139,9 @@ std::int32_t FrontInf::draw_secondary() {
     current_ascii->set_color(0xff701070);
     current_ascii->set_shadow_color(0x80f0c0f0);
     current_ascii->set_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref_45d0e0()).alpha);
+        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref()).alpha);
     current_ascii->set_shadow_alpha(reinterpret_cast<AnimationColorChannels&>(
-        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref_45d0e0()).alpha);
+        static_cast<NativeParticleAnimationAccess*>(*progress_handles_50.slot(0))->color_ref()).alpha);
     position=FVector(608.0f,204.0f,0.0f);
     current_ascii->render_number(position,player_record(0)->clamped_field_44()/player_record(0)->clamped_field_48(),".");
     current_ascii->set_scale(0.6f,0.6f);

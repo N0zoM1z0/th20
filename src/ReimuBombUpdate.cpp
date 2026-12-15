@@ -74,7 +74,7 @@ std::int32_t BombReimuAInf::update() {
                 if (reinterpret_cast<ReimuDamageRegionView*>(orb->damage.resolve())->accumulated_damage() >= 300) {
                     orb->retire();
                     process_sound.request_effect_at(0x1b,orb->motion.position_ref().x);
-                    screen_effect_default_425090(1,4,6,6,0);
+                    screen_effect_default(1,4,6,6,0);
                     continue;
                 }
                 reinterpret_cast<ReimuDamageHandleView*>(&orb->damage)->set_position(orb->motion.position_ref());

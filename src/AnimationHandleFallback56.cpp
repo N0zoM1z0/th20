@@ -4,7 +4,7 @@
 #include "Animation.hpp"
 #include <cstdint>
 namespace th20 {
-SprtInf* SprtID::resolve_or_resident_44cf10() {
+SprtInf* SprtID::resolve_or_resident() {
     SprtInf* resolved=resolve();
     SprtInf* out;
     if(resolved) out=resolved;

@@ -4,7 +4,7 @@
 // _Unchecked_begin/_Unchecked_end helpers and actual GDI DeleteObject.
 #include "NativeGlyphFontResources.hpp"
 namespace th20 {
-void release_glyph_fonts_4155b0() {
+void release_glyph_fonts() {
     for (auto& handle : native_glyph_fonts_5b66f0) {
         DeleteObject(handle);
     }

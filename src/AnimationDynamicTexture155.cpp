@@ -14,7 +14,7 @@ namespace th20 {
 extern const std::uint32_t texture_byte_sizes[9];
 const std::uint32_t texture_byte_sizes[9] = {4,4,4,4,4,4,4,4,4};
 
-std::int32_t NativeRendererTextureOwner::create_dynamic_texture_44c0b0(
+std::int32_t NativeRendererTextureOwner::create_dynamic_texture(
     SprtGroupTexInf* record, std::int32_t width, std::int32_t height,
     std::int32_t format) {
     record->flags.bits = (record->flags.bits & ~3u) | 2u;

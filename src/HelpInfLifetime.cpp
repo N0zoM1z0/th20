@@ -13,7 +13,7 @@ HelpInf::~HelpInf() {
     ecl_diagnostic_hint("shutdown HelpInf\n");
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
-    current_animation_pool->release_file_slot_44c430(14);
+    current_animation_pool->release_file_slot(14);
     current_help = nullptr;
 }
 void HelpInf::enable() {

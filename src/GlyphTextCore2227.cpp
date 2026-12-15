@@ -99,7 +99,7 @@ NativeTextDrawResult8 __cdecl native_text_core_415830(
                                   +3+static_cast<std::int32_t>(outline_radius);
     const std::int32_t bitmap_height=(transform->field_d-transform->field_b)
                                    +3+static_cast<std::int32_t>(outline_radius);
-    canvas->ensure_format_4153d0(bitmap_width,bitmap_height+6,0x15);
+    canvas->ensure_format(bitmap_width,bitmap_height+6,0x15);
     HDC dc=static_cast<HDC>(canvas->device_context_415620());
     HGDIOBJ previous=SelectObject(dc,selected_font);
     // Original stack +0x10 supplies the GDI text color. The separate
@@ -120,7 +120,7 @@ NativeTextDrawResult8 __cdecl native_text_core_415830(
         SetTextColor(dc,text_color);
         if (is_special!=0) {
             TextOutW(dc,horizontal_offset,baseline,unicode,char_count);
-            canvas->composite_glyph_mask_416420(bitmap_height+6,0,bitmap_width,
+            canvas->composite_glyph_mask(bitmap_height+6,0,bitmap_width,
                                                 outline_color,outline_radius);
         }
         TextOutW(dc,horizontal_offset,baseline,unicode,char_count);
@@ -135,7 +135,7 @@ NativeTextDrawResult8 __cdecl native_text_core_415830(
                 TextOutW(dc,px,baseline,single_character,1);
                 px+=align;
             }
-            canvas->composite_glyph_mask_416420(bitmap_height+6,0,bitmap_width,
+            canvas->composite_glyph_mask(bitmap_height+6,0,bitmap_width,
                                                 outline_color,outline_radius);
         }
         px=horizontal_offset;
@@ -147,7 +147,7 @@ NativeTextDrawResult8 __cdecl native_text_core_415830(
         }
     }
     SelectObject(dc,previous);
-    canvas->invert_alpha_417ab0(bitmap_height+6,0,bitmap_width,0);
+    canvas->invert_alpha(bitmap_height+6,0,bitmap_width,0);
     SelectObject(dc,previous);
     {
         std::lock_guard<std::recursive_mutex> submit_guard(process_locks.slot(0x13));
@@ -171,7 +171,7 @@ NativeTextDrawResult8 __cdecl native_text_core_415830(
         // Implicit conversion materializes the function as the queue argument.
         // Both temporaries are destroyed at this full expression's end.
         reinterpret_cast<NativeGlyphQueueView*>(&native_glyph_task_queue_5b66e0)
-            ->submit_4162f0(NativeGlyphRenderJob{
+            ->submit(NativeGlyphRenderJob{
                 *std::addressof(canvas),texture,native_rectangle,pixel_rectangle,
                 completion_flag,callback});
 

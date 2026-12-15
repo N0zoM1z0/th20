@@ -29,5 +29,5 @@ extern constinit const FVector native_zero_position = FVector::zero();
 // The SprtInf VM tangent constant is a distinct native read-only object.
 extern constinit const FVector native_animation_zero_tangent = FVector::zero();
 // The Player state update clears extra motion with a separate constant.
-extern constinit const FVector player_zero_motion_572664 = FVector::zero();
+extern constinit const FVector player_zero_motion = FVector::zero();
 } // namespace th20

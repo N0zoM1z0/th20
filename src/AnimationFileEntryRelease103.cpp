@@ -5,7 +5,7 @@
 #include <mutex>
 #include <memory>
 namespace th20 {
-void DiagnosticAllocator::release_file_entry_447330(SprtGroupInf** entry) {
+void DiagnosticAllocator::release_file_entry(SprtGroupInf** entry) {
     // The native /Od branch has an explicit empty null-entry arm.
     if(*entry == nullptr) { } else {
         std::destroy_at(*entry);

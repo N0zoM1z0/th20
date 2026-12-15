@@ -13,7 +13,7 @@ void construct_polygon_segments(std::array<NativePolygonSegmentSlot,3>& segments
     std::construct_at(&segments);
 }
 
-void construct_polygon_color_cells_45f210(std::array<PackedColor,61>& cells) {
+void construct_polygon_color_cells(std::array<PackedColor,61>& cells) {
     std::construct_at(&cells);
 }
 void construct_polygon_points_61(std::array<Vector2,61>& points) {

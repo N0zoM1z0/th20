@@ -63,7 +63,7 @@ public:
     std::int32_t parse(ProgressSnapshot* snapshot);
 };
 
-extern ScoreInf* progress_save_manager_5c6108;
+extern ScoreInf* progress_save_manager;
 
 // The member-task specialization belongs to the Worker TU and its own profile.
 extern template void Worker::start<ScoreInf,

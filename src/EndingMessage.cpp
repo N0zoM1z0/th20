@@ -49,7 +49,7 @@ struct EndingTextReady {
     SprtInf* animation;
     explicit EndingTextReady(SprtInf* const& target) : animation(target) {}
     void operator()() const {
-        animation->start_stage_4888e0();
+        animation->start_stage();
     }
 };
 struct EndingText {
@@ -155,7 +155,7 @@ int EndingMsgInf::execute_frame() {
             goto next_frame;
         case 7:
             current_ascii->create_transition_animation(480.0f, 392.0f);
-            current_animation_pool->release_file_slot_44c430(
+            current_animation_pool->release_file_slot(
                 ENDING_ARGUMENT(std::int32_t, 0) + 15);
             command_flags.bits |= 4u;
             pending_filename = &reinterpret_cast<const char*>(cursor->arguments)[4];
@@ -197,11 +197,11 @@ int EndingMsgInf::execute_frame() {
         case 10:
             process_graphics.preload_stage_music(0, reinterpret_cast<const char*>(cursor->arguments));
             if (std::strcmp(reinterpret_cast<const char*>(cursor->arguments), "bgm/th20_15") == 0) {
-                process_graphics.play_front_dialogue_voice_4d9b50(0, 15);
+                process_graphics.play_front_dialogue_voice(0, 15);
             } else if (std::strcmp(reinterpret_cast<const char*>(cursor->arguments), "bgm/th20_14") == 0) {
-                process_graphics.play_front_dialogue_voice_4d9b50(0, 16);
+                process_graphics.play_front_dialogue_voice(0, 16);
             } else {
-                process_graphics.play_front_dialogue_voice_4d9b50(0, 17);
+                process_graphics.play_front_dialogue_voice(0, 17);
             }
             break;
         case 11:
@@ -284,7 +284,7 @@ void EndingRubyText::operator()() const {
     const int x = horizontal;
     const auto style = owner->text_color;
     SprtInf* const target = animation;
-    current_animation_pool->draw_formatted_text_44ac20(
+    current_animation_pool->draw_formatted_text(
         target, style, 0x20ffffffu, 18, x, align, 0,
         std::function<void()>(EndingTextReady<true>(animation)), contents);
 }
@@ -293,7 +293,7 @@ void EndingText::operator()() const {
     const auto color = owner->text_color;
     const auto style = owner->text_style;
     SprtInf* const target = animation;
-    current_animation_pool->draw_formatted_text_44ac20(
+    current_animation_pool->draw_formatted_text(
         target, style, color, 4, 0, 0, 0,
         std::function<void()>(EndingTextReady<false>(animation)), contents);
 }
@@ -323,7 +323,7 @@ EndingResource* EndingInf::read_script(const char* path) {
 namespace th20 {
 int EndingMsgInf::load_pending_file() {
     files[pending_file_index] = current_animation_pool->
-        find_or_load_file_44eb30(pending_file_index + 15, pending_filename);
+        find_or_load_file(pending_file_index + 15, pending_filename);
     command_flags.bits &= ~4u;
     current_ascii->clear_loading_animation();
     return 0;

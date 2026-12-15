@@ -74,7 +74,7 @@ std::int32_t SprtInf::update() {
     if (base.field_438 != 0) {
       SprtGroupInf* local_774;
       int local_770;
-      local_774 = this->previous_file_437470();
+      local_774 = this->previous_file();
       local_770 = base.field_24;
       instruction = reinterpret_cast<AnmInstruction*>(
           reinterpret_cast<std::uintptr_t>(local_774->script(local_770)) + base.field_28);
@@ -86,7 +86,7 @@ std::int32_t SprtInf::update() {
       SprtGroupInf* local_77c;
       int local_778;
 LAB_0042b831:
-      local_77c = this->previous_file_437470();
+      local_77c = this->previous_file();
       local_778 = base.field_24;
       instruction = reinterpret_cast<AnmInstruction*>(
           reinterpret_cast<std::uintptr_t>(local_77c->script(local_778)) + base.field_28);
@@ -118,7 +118,7 @@ LAB_0042b831:
         SprtGroupInf* local_57c;
         SprtInf* local_780;
         std::uint32_t local_558;
-        local_57c = this->previous_file_437470();
+        local_57c = this->previous_file();
         local_780 = this;
         if ((instruction->operand_flags & 1U) != 0) {
           local_558 = this->integer_value((&instruction->first_operand)[0]);
@@ -131,7 +131,7 @@ LAB_0042b831:
       }
       case 0x1f9: {
         SprtID local_handle =
-            this->previous_file_437470()->spawn_child(
+            this->previous_file()->spawn_child(
                 (instruction->operand_flags & 1U) != 0
                     ? this->integer_value((&instruction->first_operand)[0])
                     : (&instruction->first_operand)[0],
@@ -147,7 +147,7 @@ LAB_0042b831:
       }
       case 0x1fe: {
         SprtID local_handle =
-            this->previous_file_437470()->spawn_child(
+            this->previous_file()->spawn_child(
                 (instruction->operand_flags & 1U) != 0
                     ? this->integer_value((&instruction->first_operand)[0])
                     : (&instruction->first_operand)[0],
@@ -165,7 +165,7 @@ LAB_0042b831:
         SprtGroupInf* local_59c;
         SprtInf* local_598;
         std::uint32_t local_fc;
-        local_59c = this->previous_file_437470();
+        local_59c = this->previous_file();
         local_598 = this;
         if ((instruction->operand_flags & 1U) != 0) {
           local_fc = this->integer_value((&instruction->first_operand)[0]);
@@ -180,7 +180,7 @@ LAB_0042b831:
         SprtGroupInf* local_5a4;
         SprtInf* local_5a0;
         std::uint32_t local_100;
-        local_5a4 = this->previous_file_437470();
+        local_5a4 = this->previous_file();
         local_5a0 = this;
         if ((instruction->operand_flags & 1U) != 0) {
           local_100 = this->integer_value((&instruction->first_operand)[0]);
@@ -195,7 +195,7 @@ LAB_0042b831:
         SprtGroupInf* local_5ac;
         SprtInf* local_5a8;
         std::uint32_t local_104;
-        local_5ac = this->previous_file_437470();
+        local_5ac = this->previous_file();
         local_5a8 = this;
         if ((instruction->operand_flags & 1U) != 0) {
           local_104 = this->integer_value((&instruction->first_operand)[0]);
@@ -215,7 +215,7 @@ LAB_0042b831:
         break;
       }
       case 0x1fa: {
-        SprtID local_handle = this->previous_file_437470()->spawn_child_and_update(
+        SprtID local_handle = this->previous_file()->spawn_child_and_update(
             (instruction->operand_flags & 1U) != 0
                 ? this->integer_value((&instruction->first_operand)[0])
                 : (&instruction->first_operand)[0], this, 0);
@@ -233,7 +233,7 @@ LAB_0042b831:
         SprtGroupInf* local_5c0;
         SprtInf* local_5bc;
         std::uint32_t local_118;
-        local_5c0 = this->previous_file_437470();
+        local_5c0 = this->previous_file();
         local_5bc = this;
         if ((instruction->operand_flags & 1U) != 0) {
           local_118 = this->integer_value((&instruction->first_operand)[0]);
@@ -246,7 +246,7 @@ LAB_0042b831:
       }
       case 0x1fc: {
         std::uint32_t local_11c;
-        EffectInf* const effect_info=particle_effect_info_for_session_437520(0);
+        EffectInf* const effect_info=particle_effect_info_for_session(0);
         SprtInf* const local_5c4 = this;
         if ((instruction->operand_flags & 1U) != 0) {
           local_11c = this->integer_value((&instruction->first_operand)[0]);
@@ -321,7 +321,7 @@ LAB_0042b831:
           reinterpret_cast<SprtGroupInf*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
         }
         else {
-          local_5ec = this->previous_file_437470();
+          local_5ec = this->previous_file();
           local_5ec->apply_sprite(this, local_d8);
         }
         base.field_43c = static_cast<std::int32_t>(timer_4c8);
@@ -345,7 +345,7 @@ LAB_0042b831:
           reinterpret_cast<SprtGroupInf*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
         }
         else {
-          auto* file = this->previous_file_437470();
+          auto* file = this->previous_file();
           file->apply_sprite(this, sprite_index);
         }
         base.field_43c = static_cast<std::int32_t>(timer_4c8);
@@ -375,7 +375,7 @@ LAB_0042b831:
           reinterpret_cast<SprtGroupInf*>(current_ascii->current_animation_file())->apply_sprite(this, 0x120);
         }
         else {
-          auto* file = this->previous_file_437470();
+          auto* file = this->previous_file();
           file->apply_sprite(this, sprite_index);
         }
         base.field_43c = static_cast<std::int32_t>(timer_4c8);
@@ -664,7 +664,7 @@ LAB_0042b831:
         else {
           local_1a8 = (&instruction->first_operand)[1];
         }
-        reinterpret_cast<NativeAnimationFadeConfig86*>(this)->interpolate_channel_438c60(local_1a8, 0, local_cf, local_ce);
+        reinterpret_cast<NativeAnimationFadeConfig86*>(this)->interpolate_channel(local_1a8, 0, local_cf, local_ce);
         break;
       }
       case 0x12f: {
@@ -785,7 +785,7 @@ LAB_0042de0b:
           local_dc = 0;
           local_1e0 = 0;
           local_f0 = nullptr;
-          local_614 = this->previous_file_437470();
+          local_614 = this->previous_file();
           local_610 = base.field_24;
           scan_instruction = local_614->script(local_610);
           while ((scan_instruction->opcode != 5 || (base.field_438 != scan_instruction->first_operand)) &&
@@ -1076,7 +1076,7 @@ LAB_0042df8e:
         else {
           local_23c = (&instruction->first_operand)[0];
         }
-        this->interpolate_primary_rgb_438d50(
+        this->interpolate_primary_rgb(
             local_23c,local_670,current_color,target_color);
         break;
       }
@@ -1099,7 +1099,7 @@ LAB_0042df8e:
         else {
           local_244 = (&instruction->first_operand)[0];
         }
-        reinterpret_cast<NativeAnimationFadeConfig86*>(this)->interpolate_channel_438c60(local_244, local_674, local_d0, (std::uint8_t)local_240);
+        reinterpret_cast<NativeAnimationFadeConfig86*>(this)->interpolate_channel(local_244, local_674, local_d0, (std::uint8_t)local_240);
         break;
       }
       case 0x19d: {
@@ -1123,7 +1123,7 @@ LAB_0042df8e:
         else {
           local_254 = (&instruction->first_operand)[0];
         }
-        this->interpolate_rgb_438cc0(
+        this->interpolate_rgb(
             local_254,local_678,current_color,target_color);
         break;
       }
@@ -1146,7 +1146,7 @@ LAB_0042df8e:
         else {
           local_25c = (&instruction->first_operand)[0];
         }
-        this->interpolate_secondary_alpha_438bd0(local_25c, local_67c, local_d1, (std::uint8_t)local_258);
+        this->interpolate_secondary_alpha(local_25c, local_67c, local_d1, (std::uint8_t)local_258);
         break;
       }
       case 0x19a: {
@@ -1254,7 +1254,7 @@ LAB_0042df8e:
           local_284 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         }
         {
-          this->interpolate_secondary_scale_438db0(
+          this->interpolate_secondary_scale(
               (instruction->operand_flags & 1U) != 0
                   ? this->integer_value((&instruction->first_operand)[0])
                   : (&instruction->first_operand)[0],
@@ -1282,7 +1282,7 @@ LAB_0042df8e:
           local_290 = (reinterpret_cast<float*>(&instruction->first_operand)[3]);
         }
         {
-          this->interpolate_uv_scale_438e30(
+          this->interpolate_uv_scale(
               (instruction->operand_flags & 1U) != 0
                   ? this->integer_value((&instruction->first_operand)[0])
                   : (&instruction->first_operand)[0],
@@ -1458,10 +1458,10 @@ LAB_0042df8e:
       case 0x1a2: {
         FVector corners[4];
         this->project_corners(corners);
-        normalize_coordinates_438eb0(&base.vectors_378[0],&corners[0]);
-        normalize_coordinates_438eb0(&base.vectors_378[1],&corners[1]);
-        normalize_coordinates_438eb0(&base.vectors_378[2],&corners[2]);
-        normalize_coordinates_438eb0(&base.vectors_378[3],&corners[3]);
+        normalize_coordinates(&base.vectors_378[0],&corners[0]);
+        normalize_coordinates(&base.vectors_378[1],&corners[1]);
+        normalize_coordinates(&base.vectors_378[2],&corners[2]);
+        normalize_coordinates(&base.vectors_378[3],&corners[3]);
         base.vector_398.x=base.vectors_378[1].x-base.vectors_378[0].x;
         base.vector_398.y=base.vectors_378[2].y-base.vectors_378[0].y;
         break;
@@ -3013,10 +3013,10 @@ LAB_00434dce:
   if ((base.flags.word_04 >> 0xb & 1) != 0) {
     FVector corners[4];
     this->project_corners(corners);
-    normalize_coordinates_438eb0(&base.vectors_378[0],&corners[0]);
-    normalize_coordinates_438eb0(&base.vectors_378[1],&corners[1]);
-    normalize_coordinates_438eb0(&base.vectors_378[2],&corners[2]);
-    normalize_coordinates_438eb0(&base.vectors_378[3],&corners[3]);
+    normalize_coordinates(&base.vectors_378[0],&corners[0]);
+    normalize_coordinates(&base.vectors_378[1],&corners[1]);
+    normalize_coordinates(&base.vectors_378[2],&corners[2]);
+    normalize_coordinates(&base.vectors_378[3],&corners[3]);
     base.vector_398.x=base.vectors_378[1].x-base.vectors_378[0].x;
     base.vector_398.y=base.vectors_378[2].y-base.vectors_378[0].y;
   }

@@ -2,7 +2,7 @@
 #include "NativeScreenEffect.hpp"
 #include <cstdint>
 namespace th20 {
-std::int32_t __cdecl screen_update_solid_424460(void* task) {
+std::int32_t __cdecl screen_update_solid(void* task) {
     static_cast<ScreenInf*>(task)->alpha_18=0xffu;
     if (static_cast<ScreenInf*>(task)->timer_30.at_least(
             static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->field_1c))) return 7;

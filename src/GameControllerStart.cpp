@@ -27,12 +27,12 @@ namespace th20 {
 
 extern void* native_scene_task_5c06a0;
 TaskInf* front_task();
-TaskInf* pause_task_4bd590();
+TaskInf* pause_task();
 
 std::int32_t GameInf::initialize_first_frame() {
     game_flags.bits |= 0x4000000u;
     if (game_flags.bits >> 3 & 1u) {
-        process_graphics.bail_out_4d9e30();
+        process_graphics.bail_out();
         process_graphics.request_scene(3);
         return 1;
     }
@@ -61,7 +61,7 @@ std::int32_t GameInf::initialize_first_frame() {
             enemy_controller(0)->create(entry_name,spawn,nullptr);
         }
         front_task()->enable();
-        pause_task_4bd590()->enable();
+        pause_task()->enable();
         for (std::int32_t index=0; index<1; ++index) {
             hit_controller(0)->enable();
             player(0)->enable();
@@ -72,10 +72,10 @@ std::int32_t GameInf::initialize_first_frame() {
             bomb_controller(0)->enable();
             item_reward_popup_queue(0)->enable();
             static_cast<TaskInf*>(card(0))->enable();
-            particle_effect_info_for_session_437520(0)->enable();
+            particle_effect_info_for_session(0)->enable();
         }
         if (!session.field_70_is_two() && !(session.flags.bits >> 5 & 1u))
-            process_graphics.play_front_dialogue_voice_4d9b50(0,current_stage_definition->voice_ids[0]);
+            process_graphics.play_front_dialogue_voice(0,current_stage_definition->voice_ids[0]);
         session.set_flag0(0);
         session.set_flag1(0);
         cancel_animation_handle(current_ascii->animation_handle);
@@ -99,20 +99,20 @@ std::int32_t GameInf::prepare_stage_frame() {
         EnemySpawn spawn;
         enemy_controller(0)->create("main",spawn,nullptr);
         front_task()->enable();
-        pause_task_4bd590()->enable();
+        pause_task()->enable();
         player(0)->enable();
         static_cast<TaskInf*>(bullet_controller(0))->enable();
         enemy_controller(0)->enable();
         item_controller(0)->enable();
         laser_controller(0)->enable();
-        particle_effect_info_for_session_437520(0)->enable();
+        particle_effect_info_for_session(0)->enable();
         bomb_controller(0)->enable();
         item_reward_popup_queue(0)->enable();
         static_cast<TaskInf*>(card(0))->enable();
         weapon_stone_info(0)->enable();
         stone_menu_info()->enable();
         process_graphics.stop_background_music();
-        process_graphics.play_front_dialogue_voice_4d9b50(0,current_stage_definition->voice_ids[0]);
+        process_graphics.play_front_dialogue_voice(0,current_stage_definition->voice_ids[0]);
         current_ascii->clear_loading_animation();
         frame_timer=0;
     }
@@ -136,7 +136,7 @@ void AsciiInf::clear_loading_animation() {
     loading_handle=0;
 }
 TaskInf* front_task() { return current_front; }
-TaskInf* pause_task_4bd590() {
+TaskInf* pause_task() {
     return static_cast<TaskInf*>(current_pause);
 }
 

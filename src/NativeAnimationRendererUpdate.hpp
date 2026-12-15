@@ -8,9 +8,9 @@
 namespace th20 {
 class SprtInf;
 struct RendererGroup;
-void __fastcall animation_list_update_449870(IntrusiveList<SprtInf>* list);
-int __fastcall animation_renderer_update_4497d0(SprtCtrlInf* pool);
-int __cdecl animation_renderer_update_if_running_450880(SprtCtrlInf* pool);
-void __fastcall animation_list_update_secondary_449b20(RendererGroup* renderer);
-int __fastcall animation_renderer_update_secondary_449a70(SprtCtrlInf* pool);
+void __fastcall animation_list_update(IntrusiveList<SprtInf>* list);
+int __fastcall animation_renderer_update(SprtCtrlInf* pool);
+int __cdecl animation_renderer_update_if_running(SprtCtrlInf* pool);
+void __fastcall animation_list_update_secondary(RendererGroup* renderer);
+int __fastcall animation_renderer_update_secondary(SprtCtrlInf* pool);
 }

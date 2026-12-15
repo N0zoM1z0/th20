@@ -14,8 +14,8 @@ extern const double native_scheduler_sixty_56c470;
 extern const double native_scheduler_thousand_56cd88;
 extern const double native_window_pacing_minimum_56cd50;
 extern const double native_window_pacing_bias_56cd80;
-void __cdecl window_frame_initialize_41a2c0();
-void __cdecl window_frame_clock_dispatch_4193c0();
+void __cdecl window_frame_initialize();
+void __cdecl window_frame_clock_dispatch();
 void WindowState::present_paced() {
     current_time=current_seconds();
     if (process_graphics.configuration.presentation_mode==1
@@ -34,16 +34,16 @@ void WindowState::present_paced() {
         IDirect3DDevice9* device=process_graphics.get_device();
         if (device->Present(nullptr,nullptr,nullptr,nullptr)<0) {
             process_graphics.release_surface_targets();
-            current_animation_pool->frame_lost_41dbe0();
+            current_animation_pool->frame_lost();
             IDirect3DDevice9* reset_device=process_graphics.get_device();
             reset_device->Reset(&process_graphics.presentation);
-            current_animation_pool->frame_restored_41d9f0();
+            current_animation_pool->frame_restored();
             process_graphics.create_surface_targets();
-            window_frame_initialize_41a2c0();
+            window_frame_initialize();
             process_graphics.device_reset_status=2;
         }
     }
     previous_draw_time=current_seconds();
-    window_frame_clock_dispatch_4193c0();
+    window_frame_clock_dispatch();
 }
 }

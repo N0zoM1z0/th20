@@ -12,7 +12,7 @@
 namespace th20 {
 std::int32_t __fastcall graphics_disable_fog(Graphics*);
 
-extern const float popup_speed_decay_57178c;
+extern const float popup_speed_decay;
 
 void SmallScoreInf::select_context(std::int32_t index) {
     view_index = index;
@@ -25,7 +25,7 @@ std::int32_t SmallScoreInf::tick() {
     for (std::int32_t i = 0; i < 13; ++i, ++entry) {
         if (!entry->active) continue;
         entry->position.y -= entry->speed * float(default_timer_clock);
-        entry->speed *= popup_speed_decay_57178c;
+        entry->speed *= popup_speed_decay;
         entry->age++;
         if (entry->age.greater_than(60)) entry->active = 0;
     }
@@ -61,10 +61,10 @@ failed:
 }
 
 extern const float native_eight_56d7bc;
-extern const float popup_half_width_56e050;
-extern const float popup_origin_x_56cd94;
-extern const float popup_origin_y_56cd90;
-extern const float popup_bonus_line_step_5739f8;
+extern const float popup_half_width;
+extern const float popup_origin_x;
+extern const float popup_origin_y;
+extern const float popup_bonus_line_step;
 extern const float native_two_56c8d0;
 
 std::int32_t SmallScoreInf::draw() {
@@ -113,11 +113,11 @@ std::int32_t SmallScoreInf::draw() {
         current_ascii->set_color(entry->color);
         current_ascii->set_alignment(0, 0);
         position = entry->position;
-        position.x = popup_half_width_56e050 + popup_origin_x_56cd94 + position.x;
-        position.y += popup_origin_y_56cd90;
+        position.x = popup_half_width + popup_origin_x + position.x;
+        position.y += popup_origin_y;
         if (entry->bonus >= 0) {
             current_ascii->render_format(position, "BONUS %.1f", entry->multiplier);
-            position.y += popup_bonus_line_step_5739f8;
+            position.y += popup_bonus_line_step;
             current_ascii->render_format(position, "%d", entry->bonus);
         } else current_ascii->render_format(position, "NO BONUS");
         current_ascii->set_color(0xffffffff);

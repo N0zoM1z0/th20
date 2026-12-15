@@ -3,7 +3,7 @@
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 namespace th20 {
-void SprtCtrlInf::set_animation_position_4502f0(SprtInf* animation,
+void SprtCtrlInf::set_animation_position(SprtInf* animation,
                                                                      const FVector& position) {
     animation->vector_5bc=position;
 }

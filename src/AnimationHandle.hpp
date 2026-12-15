@@ -20,9 +20,9 @@ struct SprtID {
     void operator=(std::uint32_t input);
     SprtInf* resolve();
     // Native alternate 56B resolver: non-null result or resident pool SprtInf.
-    SprtInf* resolve_or_resident_44cf10();
+    SprtInf* resolve_or_resident();
     // Native 39B wrapper publishes a callback to resolved/resident SprtInf.
-    void set_entry_callback_forward_44f100(std::int32_t (*callback)(SprtInf*));
+    void set_entry_callback_forward(std::int32_t (*callback)(SprtInf*));
     // Original whole 45-byte native live-handle validity predicate.
     bool is_valid();
     // Original whole 26-byte positional member forwarding wrapper.
@@ -37,7 +37,7 @@ struct SprtID {
     // Interrupts with EVENT + 7 (0x0051C6B0).
     void interrupt_plus_7(std::int32_t event);
     // Genuine distinct original 35B bridge to the 261B child-event/VM pass.
-    void update_descendants_event_44f0d0(std::int32_t event);
+    void update_descendants_event(std::int32_t event);
     void interrupt_offset_7(std::int32_t event);
     void retire();
     bool operator!=(std::uint32_t input) const;
@@ -64,9 +64,9 @@ struct SprtID {
     void clear_flag0_recursively();
     void clear_flag_4b4_recursively();
     void set_flag_4b4_recursively();
-    void rebind_animation_44bcd0(std::int32_t script);
+    void rebind_animation(std::int32_t script);
     SprtID find_child_handle_44c7b0(int identifier, int ordinal);
-    void bind_owner_450850(void* owner);
+    void bind_owner(void* owner);
 };
 
 static_assert(sizeof(SprtID) == 4);

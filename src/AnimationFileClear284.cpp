@@ -6,9 +6,9 @@
 namespace th20 {
 void SprtGroupInf::clear() {
     if (bytes != nullptr) {
-        current_animation_pool->detach_file_44fd30(this,0);
+        current_animation_pool->detach_file(this,0);
         for (std::int32_t index=0;index<texture_count;++index) {
-            current_animation_pool->cleanup_texture_44c510(&textures[index]);
+            current_animation_pool->cleanup_texture(&textures[index]);
         }
         process_allocator->release_array(reinterpret_cast<std::uint8_t*>(textures));
         textures=nullptr;

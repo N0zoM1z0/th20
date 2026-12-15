@@ -39,7 +39,7 @@ void TextJobTask::operator()() const {
         process_allocator->release_object(job);
         return;
     }
-    current_animation_pool->draw_formatted_text_44ac20(
+    current_animation_pool->draw_formatted_text(
         &job->animation, job->field_650, job->shadow_color, job->font,
         0, job->spacing, reinterpret_cast<std::int32_t>(&job->ready),
         // The upload job publishes ready itself; the native notification is empty.
@@ -94,11 +94,11 @@ void __cdecl AsciiInf::JPrintf(const FVector& position, std::string_view format,
         text_animation_file()->initialize_sprite(&job->animation, 27);
         job->font = field_1a1e4;
         if (!job->spacing) {
-            job->measured = measure_glyph_text_4156e0(text.c_str(), field_1a1e4);
+            job->measured = measure_glyph_text(text.c_str(), field_1a1e4);
             job->atlas.width = job->measured.x;
             job->atlas.height = job->measured.y;
         } else {
-            job->measured = measure_glyph_text_4156e0("\x89\xbc", field_1a1e4);
+            job->measured = measure_glyph_text("\x89\xbc", field_1a1e4);
             job->measured.x += static_cast<int>(text.size()) * job->spacing;
             job->atlas.width = job->measured.x;
             job->atlas.height = job->measured.y;

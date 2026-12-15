@@ -9,7 +9,7 @@ namespace th20 {
 extern const std::uint8_t native_ribbon_type_marker_56edf8[];
 extern template EffectLineSparkInf* DiagnosticAllocator::allocate_object<
     EffectLineSparkInf, SprtInf*>(const char*, SprtInf*);
-std::int32_t __cdecl configure_ribbon_group_45ec70(
+std::int32_t __cdecl configure_ribbon_group(
     SprtInf* animation, const EffectParameters* parameters,
     std::int32_t token) {
     EffectLineSparkInf* const group = process_allocator->allocate_object<

@@ -5,7 +5,7 @@
 #include "Animation.hpp"
 #include "IntrusiveLink.hpp"
 namespace th20 {
-void __fastcall retire_all_renderer_44a3a0(RendererGroup* renderer) {
+void __fastcall retire_all_renderer(RendererGroup* renderer) {
     {
         IntrusiveList<SprtInf>* active=&renderer->main;
         IntrusiveIterator<SprtInf> iter=active->begin();

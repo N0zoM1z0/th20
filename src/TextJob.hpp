@@ -42,7 +42,7 @@ public:
     ~JapaneseStrInf() noexcept;
 };
 
-JapaneseStrInf::Extent measure_glyph_text_4156e0(const char* encoded, std::int32_t font);
+JapaneseStrInf::Extent measure_glyph_text(const char* encoded, std::int32_t font);
 
 #if defined(_M_IX86)
 static_assert(sizeof(JapaneseStrInf::Extent) == 8);

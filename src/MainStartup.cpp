@@ -25,8 +25,8 @@ std::int32_t initialize_legacy_joysticks();
 void clear_keyboard_toggles();
 std::int32_t initialize_direct3d();
 std::int32_t configure_graphics_device(std::int32_t);
-void window_frame_initialize_41a2c0();
-std::int32_t shutdown_graphics_4dd490(Graphics*);
+void window_frame_initialize();
+std::int32_t shutdown_graphics(Graphics*);
 
 // These specializations own the complete native renderer, not the borrowed view.
 extern template SprtCtrlInf* DiagnosticAllocator::allocate_object<SprtCtrlInf>(const char*);
@@ -156,11 +156,11 @@ restart:
                     window_state.compute_layout(0);
                 }
                 process_graphics.release_surface_targets();
-                current_animation_pool->frame_lost_41dbe0();
+                current_animation_pool->frame_lost();
                 if (configure_graphics_device(1))
                     goto retire;
-                window_frame_initialize_41a2c0();
-                current_animation_pool->frame_restored_41d9f0();
+                window_frame_initialize();
+                current_animation_pool->frame_restored();
                 process_graphics.device_reset_status = 3;
                 process_graphics.flags.device_recreated = 1;
                 if (window_state.needs_device_reset()) {
@@ -210,7 +210,7 @@ retire:
         process_graphics.configuration.saved_window_x = process_graphics.window_rectangle.left;
         process_graphics.configuration.saved_window_y = process_graphics.window_rectangle.top;
     }
-    shutdown_graphics_4dd490(&process_graphics);
+    shutdown_graphics(&process_graphics);
     process_allocator->release_object(process_chain);
     process_chain = nullptr;
 cleanup:

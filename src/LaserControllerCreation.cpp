@@ -27,7 +27,7 @@ cleanup:
 
 std::int32_t LaserInf::initialize(std::int32_t index) {
     SprtGroupInf* loaded_file = current_animation_pool->
-        find_or_load_file_44eb30(7, "bullet.anm");
+        find_or_load_file(7, "bullet.anm");
     file = loaded_file;
     if (!loaded_file) {
         report_log_message(&diagnostic_log, "敵弾データが見つかりません。データが壊れています\r\n");

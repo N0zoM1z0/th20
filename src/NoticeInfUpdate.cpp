@@ -13,7 +13,7 @@ namespace th20 {
 extern std::pmr::string notice_text[25][2];
 extern InputButtonState* process_input_views[4];
 
-void __fastcall clear_texture_surface_449d80(IDirect3DTexture9** texture);
+void __fastcall clear_texture_surface(IDirect3DTexture9** texture);
 void __fastcall cancel_animation_handle(const SprtID&);
 void format_notice_image(char*, const char*, ...);
 
@@ -31,7 +31,7 @@ std::int32_t NoticeInf::Calc() {
             cursor.set_count(99);
             cursor = event;
             cursor.set_wrapping(1);
-            clear_texture_surface_449d80(&notice_file->texture_record(1)->texture);
+            clear_texture_surface(&notice_file->texture_record(1)->texture);
             phase = 1;
             process_sound.request_effect(83, 0);
         show_notice:
@@ -41,23 +41,23 @@ std::int32_t NoticeInf::Calc() {
             spawn_notice(5);
             spawn_notice(6);
             if (cursor.at_least(1) && cursor.at_most(8)) {
-                current_animation_pool->draw_centered_text_44add0(
+                current_animation_pool->draw_centered_text(
                     animations[5].resolve(), 0xffd080, 0, 7, 0, 0, [] {},
                     notice_text[cursor.current_value()][0].c_str(), stone_menu_info()->stone_name(cursor.minus(1)));
             } else if (cursor.at_least(9) && cursor.at_most(16)) {
-                current_animation_pool->draw_centered_text_44add0(
+                current_animation_pool->draw_centered_text(
                     animations[5].resolve(), 0xffd080, 0, 7, 0, 0, [] {},
                     notice_text[cursor.current_value()][0].c_str(), stone_menu_info()->stone_name(cursor.minus(9)));
             } else if (cursor.at_least(17) && cursor.at_most(24)) {
-                current_animation_pool->draw_centered_text_44add0(
+                current_animation_pool->draw_centered_text(
                     animations[5].resolve(), 0xffd080, 0, 7, 0, 0, [] {},
                     notice_text[cursor.current_value()][0].c_str(), stone_menu_info()->stone_name(cursor.minus(17)));
             } else {
-                current_animation_pool->draw_centered_text_44add0(
+                current_animation_pool->draw_centered_text(
                     animations[5].resolve(), 0xffd080, 0, 7, 0, 0, [] {},
                     notice_text[cursor.current_value()][0].c_str());
             }
-            current_animation_pool->draw_centered_text_44add0(
+            current_animation_pool->draw_centered_text(
                 animations[6].resolve(), 0xffd080, 0, 8, 0, 0, [] {},
                 notice_text[cursor.current_value()][1].c_str());
             timer = 0;

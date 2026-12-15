@@ -16,7 +16,7 @@ std::int32_t EffectLineSparkInf::draw() {
         auto* finish = segment_array->_Unchecked_end();
         for (; current != finish; ++current) {
             NativeRibbonSegment* const active = current;
-            active->draw_ribbon_45eac0(&position);
+            active->draw_ribbon(&position);
         }
     }
     return 0;

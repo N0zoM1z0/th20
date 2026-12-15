@@ -9,7 +9,7 @@
 #include <cstdint>
 #include <d3dx9math.h>
 namespace th20 {
-void NativeGraphicsModeAction::recompute_current_4da1f0(ViewportState* state, NativeViewport* viewport) {
+void NativeGraphicsModeAction::recompute_current(ViewportState* state, NativeViewport* viewport) {
     FVector camera_eye(
         static_cast<float>(viewport->x) + static_cast<float>(viewport->width) / 2.0f,
         static_cast<float>(viewport->y) + static_cast<float>(viewport->height) / 2.0f,

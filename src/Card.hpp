@@ -54,15 +54,15 @@ public:
     void finish_spell();
     // Valid index is 0 or 1. Binding does not publish or register callbacks.
     void bind_context(std::int32_t index);
-    void refresh_487bb0();
-    std::uint32_t flag8_value_4888a0() const;
-    void clear_capture_effect_flag_4888c0();
-    void set_spell_flag9_488960(std::uint32_t bit);
+    void refresh();
+    std::uint32_t flag8_value() const;
+    void clear_capture_effect_flag();
+    void set_spell_flag9(std::uint32_t bit);
     std::int32_t elapsed_4887d0() const;
-    std::uint32_t requires_extra_sound_488880();
+    std::uint32_t requires_extra_sound();
     std::int32_t update_486f60();
     std::int32_t draw_487590();
-    void process_clock_4872d0();
+    void process_clock();
 };
 CardInf* card(std::int32_t index);
 

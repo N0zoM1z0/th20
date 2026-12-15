@@ -16,7 +16,7 @@ namespace th20 {
 
 AsciiInf* create_ascii();
 void create_progress_save_manager();
-bool game_file_exists_4107a0(const char* path);
+bool game_file_exists(const char* path);
 
 
 std::int32_t LoadingInf::update() {
@@ -25,7 +25,7 @@ std::int32_t LoadingInf::update() {
         window_state.present_sleep_profile = 1;
         current_ascii->enable();
         process_graphics.flags.redirect_scene_requests = 0;
-        process_graphics.set_next_scene_4be250(4);
+        process_graphics.set_next_scene(4);
         flags &= ~2u;
     }
     return 1;
@@ -68,12 +68,12 @@ std::int32_t loading_thread(LoadingInf* loading) {
     Sleep(2000);
     ecl_diagnostic_hint("LoadThread 1\n");
     loading = current_loading;
-    if (!(loading->signal_file = current_animation_pool->find_or_load_file_44eb30(1, "sig.anm")))
+    if (!(loading->signal_file = current_animation_pool->find_or_load_file(1, "sig.anm")))
         goto failed;
     loading->draw_node->enable();
     loading->signal_stage = 1;
     ecl_diagnostic_hint("LoadThread 2\n");
-    process_graphics.text_anm = current_animation_pool->find_or_load_file_44eb30(0, "text.anm");
+    process_graphics.text_anm = current_animation_pool->find_or_load_file(0, "text.anm");
     if (!process_graphics.text_anm)
         goto failed;
     ecl_diagnostic_hint("LoadThread 3\n");
@@ -89,7 +89,7 @@ std::int32_t loading_thread(LoadingInf* loading) {
     process_sound.initialize(window_state.window_handle());
     process_sound.update_levels();
     ecl_diagnostic_hint("LoadThread 6\n");
-    if (game_file_exists_4107a0("thbgm.dat")) {
+    if (game_file_exists("thbgm.dat")) {
         if (!process_graphics.uses_preloaded_music()) {
             process_sound.start_file_stream("thbgm.dat");
         } else {
@@ -105,7 +105,7 @@ std::int32_t loading_thread(LoadingInf* loading) {
     native_frame_device_5c4a00->sample_time_slot(0);
     return 0;
 failed:
-    process_graphics.set_next_scene_4be250(3);
+    process_graphics.set_next_scene(3);
     loading->update_node->enable();
     return 0;
 }

@@ -457,3 +457,20 @@ calls `std::_Unfancy`, which `list::push_back` does not, so the original
 wrapper type is not yet identified.
 
 Oracles: all 3815 units exact; PI unchanged.
+
+### Address suffixes on descriptive names — 2026-12-15
+
+Many recovered functions carried a descriptive name plus the original
+address (`release_scene_task_4217c0`, `select_renderer_group_449e40`,
+`progress_save_manager_5c6108`). The address stays recorded in the ledgers.
+Where the base name was free across src and unique among suffixed names, the
+suffix was dropped: 245 identifiers, applied in the sources and as whole
+words in the manifest and ledgers (decorated names delimit identifiers, so
+the rename is exact there).
+
+Bases that collide are left for individual naming. Examples are the
+`draw_shape_43xxxx` primitives, `restart_state_41db40..41dbc0` and generic
+bases such as `update` or `draw`, along with the `native_*` pooled
+constants.
+
+Oracles: all objects rebuilt; all 3815 units exact; PI unchanged.

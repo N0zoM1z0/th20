@@ -26,7 +26,7 @@ std::int32_t EffectLineSpark2Inf::update() {
         auto* finish = segment_array->_Unchecked_end();
         for (; current != finish; ++current) {
             NativePolygonSegmentSlot* const active=current;
-            active->update_polygon_dynamics_45f670(animation->scale_x_value());
+            active->update_polygon_dynamics(animation->scale_x_value());
         }
     }
     timer_b88++;
@@ -52,7 +52,7 @@ std::int32_t EffectLineSpark2Inf::draw() {
         }
     }
     auto* const first_segment_array = &segments_08;
-    (*first_segment_array)[0].draw_polygon_fan_45fb10(
+    (*first_segment_array)[0].draw_polygon_fan(
         reinterpret_cast<const Vector2*>(&position));
     return 0;
 }
@@ -82,7 +82,7 @@ std::int32_t EffectLineSpark2Inf::configure_group_45fb60(
     SprtInf* const animation1 = animation;
     animation1->set_layer(11);
     SprtInf* const animation2 = animation;
-    reinterpret_cast<NativeAnimationFadeConfig86*>(animation2)->interpolate_channel_438c60(30,0,255,0);
+    reinterpret_cast<NativeAnimationFadeConfig86*>(animation2)->interpolate_channel(30,0,255,0);
     SprtInf* const animation3 = animation;
     animation3->set_flag_byte_01(1);
     return 0;
@@ -95,7 +95,7 @@ extern const std::uint8_t native_polygon_type_marker_56ee68[];
 extern template EffectLineSpark2Inf* DiagnosticAllocator::allocate_object<
     EffectLineSpark2Inf, SprtInf*>(const char*, SprtInf*);
 
-std::int32_t __cdecl configure_polygon_group_45fd10(
+std::int32_t __cdecl configure_polygon_group(
         SprtInf* animation, const EffectParameters* parameters,
         std::int32_t value) {
     EffectLineSpark2Inf* group = process_allocator->allocate_object<

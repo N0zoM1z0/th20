@@ -12,7 +12,7 @@ void TH20_FASTCALL pause_child_event6(SprtID&& handle) {
 }
 
 void TH20_FASTCALL pause_menu_event3(SprtID& handle) {
-    handle.update_descendants_event_44f0d0(3);
+    handle.update_descendants_event(3);
 }
 
 } // namespace th20

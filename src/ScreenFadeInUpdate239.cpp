@@ -5,7 +5,7 @@
 #include <cstdint>
 namespace th20 {
 extern GameInf* current_game_controller;
-std::int32_t __cdecl screen_update_fade_in_424260(void* task) {
+std::int32_t __cdecl screen_update_fade_in(void* task) {
     if (native_screen_stopped_5ba518!=0) return 7;
     if (static_cast<ScreenInf*>(task)->field_1c!=0) {
         if (static_cast<ScreenInf*>(task)->timer_30.less_than(

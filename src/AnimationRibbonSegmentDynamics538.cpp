@@ -12,7 +12,7 @@ namespace th20 {
 void polar2(Vector2& destination, float direction, float length);
 extern GameRandom progress_random;
 extern const float native_two, native_four, native_pi, native_fifty_nine;
-void NativeRibbonSegment::update_ribbon_45e800(float limit) {
+void NativeRibbonSegment::update_ribbon(float limit) {
     auto* const radius = &radius_2d0;
     auto* current = radius->_Unchecked_begin();
     auto* finish = radius->_Unchecked_end();

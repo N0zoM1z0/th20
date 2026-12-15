@@ -6,7 +6,7 @@
 #include "IntrusiveLink.hpp"
 #include <cstdint>
 namespace th20 {
-void __fastcall apply_renderer_staging_449fa0(RendererGroup* renderer) {
+void __fastcall apply_renderer_staging(RendererGroup* renderer) {
     IntrusiveList<SprtInf>* staged=&renderer->staging;
     IntrusiveIterator<SprtInf> iterator=staged->begin();
     IntrusiveIterator<SprtInf>* end=staged->end();

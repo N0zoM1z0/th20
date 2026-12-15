@@ -4,7 +4,7 @@
 #include "Session.hpp"
 
 namespace th20 {
-EffectInf* __cdecl particle_effect_info_for_session_437520(std::int32_t index) {
+EffectInf* __cdecl particle_effect_info_for_session(std::int32_t index) {
     return session.context(index).effect_info();
 }
 }

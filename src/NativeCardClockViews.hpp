@@ -6,5 +6,5 @@ namespace th20 {
 extern const double native_card_tick_seconds_56fe60;
 extern const double native_card_double_two_56fe68;
 extern const double native_card_double_hundred_56fe70;
-void __cdecl card_clock_update_487560();
+void __cdecl card_clock_update();
 }

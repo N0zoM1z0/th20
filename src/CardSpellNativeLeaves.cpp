@@ -3,7 +3,7 @@
 #include "StageResource.hpp"
 #include "ProgressProfile.hpp"
 namespace th20 {
-void BackGroundInf::mark_finished_4883a0() {
+void BackGroundInf::mark_finished() {
     *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x3344) |= 1u;
 }
 void ProgressSpell::increment_capture(std::int32_t kind) {

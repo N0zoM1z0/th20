@@ -69,10 +69,10 @@ EndingInf::~EndingInf() {
     process_chain->remove(draw_node);
     (process_allocator->release_object(message), message = nullptr);
     message = nullptr;
-    current_animation_pool->release_file_slot_44c430(15);
-    current_animation_pool->release_file_slot_44c430(16);
-    current_animation_pool->release_file_slot_44c430(17);
-    current_animation_pool->release_file_slot_44c430(18);
+    current_animation_pool->release_file_slot(15);
+    current_animation_pool->release_file_slot(16);
+    current_animation_pool->release_file_slot(17);
+    current_animation_pool->release_file_slot(18);
     TH20_RELEASE_BYTES_AND_RESET(script_resource);
     script_resource = nullptr;
     current_ending = nullptr;

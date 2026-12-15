@@ -11,7 +11,7 @@
 #include <d3d9.h>
 
 namespace th20 {
-EffectInf* __cdecl particle_effect_info_for_session_437520(std::int32_t index);
+EffectInf* __cdecl particle_effect_info_for_session(std::int32_t index);
 }
 
 using namespace th20;
@@ -149,7 +149,7 @@ std::int32_t EffectScreenSwitchInf::initialize(const EffectParameters&, std::int
     {
         FVector origin(320.0f, 240.0f, 0.0f);
         for (int i = 0; i < 4; ++i) {
-            particle_effect_info_for_session_437520(0)->animation_file(2)->bind_animation(&panels[i], i + 3, nullptr);
+            particle_effect_info_for_session(0)->animation_file(2)->bind_animation(&panels[i], i + 3, nullptr);
             panels[i].set_position(origin);
         }
     }
@@ -161,7 +161,7 @@ std::int32_t EffectScreenSwitchInf::initialize(const EffectParameters&, std::int
             panels[i].set_position(position);
         }
     }
-    particle_effect_info_for_session_437520(0)->animation_file(2)->bind_animation(&cover, 11, nullptr);
+    particle_effect_info_for_session(0)->animation_file(2)->bind_animation(&cover, 11, nullptr);
     return 0;
 }
 
@@ -169,7 +169,7 @@ std::int32_t EffectScreenSwitchInf::interrupt(std::int32_t event) {
     switch (event) {
     case 1:
         for (int i = 0; i < 4; ++i) {
-            particle_effect_info_for_session_437520(0)->animation_file(2)->bind_animation(&panels[i], i + 7, nullptr);
+            particle_effect_info_for_session(0)->animation_file(2)->bind_animation(&panels[i], i + 7, nullptr);
         }
         finishing = 1;
         elapsed = 0;

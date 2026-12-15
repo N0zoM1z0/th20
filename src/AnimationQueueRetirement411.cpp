@@ -7,14 +7,14 @@
 #include "IntrusiveLink.hpp"
 #include <cstdint>
 namespace th20 {
-void SprtCtrlInf::queue_retired_animation_44f840(SprtInf* animation,IntrusiveList<SprtInf>* pending) {
+void SprtCtrlInf::queue_retired_animation(SprtInf* animation,IntrusiveList<SprtInf>* pending) {
     if(animation->child_links[1].next_value()) {
         IntrusiveLink<SprtInf>* first=animation->child_links[1].next_value();
         IntrusiveIterator<SprtInf> iterator=first->begin();
         IntrusiveIterator<SprtInf>* end=first->end();
         for(;iterator.differs(end);iterator.advance()) {
             IntrusiveLink<SprtInf>* link=iterator.get();
-            queue_retired_animation_44f840(link->node_access(),pending);
+            queue_retired_animation(link->node_access(),pending);
         }
     }
     if(animation->retirement_state != 2) {

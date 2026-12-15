@@ -37,12 +37,12 @@ std::int32_t EffectPyramidInf::update() {
         if (!flash.active) {
             if (flash.frames >= 0) {
                 if (flash.frames == 0) {
-                    markers[index].update_descendants_event_44f0d0(28);
+                    markers[index].update_descendants_event(28);
                 }
                 --flash.frames;
             }
         } else if (flash.frames < 0) {
-            markers[index].update_descendants_event_44f0d0(27);
+            markers[index].update_descendants_event(27);
             flash.frames = 10;
         }
         ++index;

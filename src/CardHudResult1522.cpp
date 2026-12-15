@@ -12,7 +12,7 @@
 #include <cstdint>
 namespace th20 {
 
-void FrontInf::report_spell_result_4b90e0(std::int32_t mode,
+void FrontInf::report_spell_result(std::int32_t mode,
                                                     std::int32_t score) {
     // Retain original case sharing and source-order evaluations of the
     // handle arrays instead of caching their bases.

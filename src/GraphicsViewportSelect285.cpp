@@ -7,7 +7,7 @@
 #include <cstring>
 
 namespace th20 {
-void normalize_vector3_45cf10(FVector& output, const FVector& input);
+void normalize_vector3(FVector& output, const FVector& input);
 
 void cross_vector3(FVector& output, const FVector& left, const FVector& right) {
     output.x = left.y * right.z - left.z * right.y;
@@ -15,7 +15,7 @@ void cross_vector3(FVector& output, const FVector& left, const FVector& right) {
     output.z = left.x * right.y - left.y * right.x;
 }
 
-void NativeGraphicsModeAction::recompute_view_4d9f60(ViewportState* state) {
+void NativeGraphicsModeAction::recompute_view(ViewportState* state) {
     if (current_animation_pool)
         current_animation_pool->flush_draws();
 
@@ -38,13 +38,13 @@ void NativeGraphicsModeAction::recompute_view_4d9f60(ViewportState* state) {
         reinterpret_cast<const D3DMATRIX*>(&state->projection));
 
     cross_vector3(state->vector_30, direction, state->vector_18);
-    normalize_vector3_45cf10(state->vector_30, state->vector_30);
+    normalize_vector3(state->vector_30, state->vector_30);
 }
 
 void NativeGraphicsModeAction::select_view_477520(int index) {
     static_cast<Graphics*>(this)->current_viewport = &static_cast<Graphics*>(this)->viewports[index];
-    recompute_current_4da1f0(static_cast<Graphics*>(this)->current_viewport, &static_cast<Graphics*>(this)->current_viewport->viewport);
-    recompute_view_4d9f60(static_cast<Graphics*>(this)->current_viewport);
+    recompute_current(static_cast<Graphics*>(this)->current_viewport, &static_cast<Graphics*>(this)->current_viewport->viewport);
+    recompute_view(static_cast<Graphics*>(this)->current_viewport);
     static_cast<Graphics*>(this)->device->SetViewport(
         reinterpret_cast<const D3DVIEWPORT9*>(&static_cast<Graphics*>(this)->current_viewport->adjusted_viewport));
 

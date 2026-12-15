@@ -3,7 +3,7 @@
 #include "NativeCardCaptureTimeoutView.hpp"
 #include "Bomb.hpp"
 namespace th20 {
-void CardInf::refresh_487bb0() {
+void CardInf::refresh() {
     if (this->active()) {
         if (this->elapsed_4887d0()) {
             this->bonus = 0;

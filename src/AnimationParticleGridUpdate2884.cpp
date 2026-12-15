@@ -12,7 +12,7 @@
 #include <cstdint>
 namespace th20 {
 extern GameRandom progress_random;
-void normalize_vector3_45cf10(FVector&,const FVector&);
+void normalize_vector3(FVector&,const FVector&);
 
 int EffectChargePointInf::update() {
     FVector position, gradient, tangent, velocity, basis;
@@ -35,30 +35,30 @@ int EffectChargePointInf::update() {
             emission_index=timer_1930 * 4;
             // Physical original particle handle creation 1/4.
             {
-                EffectInf* effects = particle_effect_info_for_session_437520(effect_index);
+                EffectInf* effects = particle_effect_info_for_session(effect_index);
                 auto* file = effects->animation_file(0);
                 colors_08[emission_index+0]=file->spawn_45d210("effect",0x95,nullptr,0.0f,effect_index);
             }
             // Physical original particle handle creation 2/4.
             {
-                EffectInf* effects = particle_effect_info_for_session_437520(effect_index);
+                EffectInf* effects = particle_effect_info_for_session(effect_index);
                 auto* file = effects->animation_file(0);
                 colors_08[emission_index+1]=file->spawn_45d210("effect",0x95,nullptr,0.0f,effect_index);
             }
             // Physical original particle handle creation 3/4.
             {
-                EffectInf* effects = particle_effect_info_for_session_437520(effect_index);
+                EffectInf* effects = particle_effect_info_for_session(effect_index);
                 auto* file = effects->animation_file(0);
                 colors_08[emission_index+2]=file->spawn_45d210("effect",0x95,nullptr,0.0f,effect_index);
             }
             // Physical original particle handle creation 4/4.
             {
-                EffectInf* effects = particle_effect_info_for_session_437520(effect_index);
+                EffectInf* effects = particle_effect_info_for_session(effect_index);
                 auto* file = effects->animation_file(0);
                 colors_08[emission_index+3]=file->spawn_45d210("effect",0x96,nullptr,0.0f,effect_index);
             }
             union { std::uint32_t word; struct { std::uint8_t blue, green, red, alpha; }; } initial_color;
-            initial_color.word = reinterpret_cast<NativeParticleAnimationAccess*>(animation)->color_ref_45d0e0();
+            initial_color.word = reinterpret_cast<NativeParticleAnimationAccess*>(animation)->color_ref();
             {
                 child=colors_08[emission_index+0].resolve();
                 if(child) {
@@ -110,9 +110,9 @@ int EffectChargePointInf::update() {
             basis.z=0.0f;
             gradient+=basis;
             basis=gradient-position;
-            normalize_vector3_45cf10(velocity,basis);
+            normalize_vector3(velocity,basis);
             basis=extra_1920-gradient;
-            normalize_vector3_45cf10(tangent,basis);
+            normalize_vector3(tangent,basis);
             velocity+=tangent;
             normalize_to_length(velocity,velocity,
                 progress_random.unit()*200.0f+

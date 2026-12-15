@@ -29,11 +29,11 @@ void SprtID::set_scale_58(float x, float y) {
 }
 
 float SprtID::scale_x() {
-    return resolve_or_resident_44cf10()->scale_x_value();
+    return resolve_or_resident()->scale_x_value();
 }
 
 float SprtID::scale_y() {
-    return resolve_or_resident_44cf10()->scale_y_value();
+    return resolve_or_resident()->scale_y_value();
 }
 
 } // namespace th20

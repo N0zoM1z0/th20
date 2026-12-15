@@ -22,7 +22,7 @@ void PlayerInf::set_field_2204(std::uint32_t value) {
 void PlayerInf::apply_player_hit() {
     {
         enemy_controller(0)->notify_player_death();
-        context->card()->refresh_487bb0();
+        context->card()->refresh();
     }
     if (weapon_stone_info(0)->phase_value() == 1) {
         auto* stone = weapon_stone_info(0);
@@ -35,7 +35,7 @@ void PlayerInf::apply_player_hit() {
         }
         context->effect_info()->animation_file(0)->spawn(
             "effect", 22, position_ref(), 0.0f, -1, nullptr);
-        context->card()->refresh_487bb0();
+        context->card()->refresh();
         timer_644 = 0;
         set_state_value(4);
         timer_2050 = 6;

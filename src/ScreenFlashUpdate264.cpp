@@ -5,7 +5,7 @@
 #include "NativeScreenShakeChannels.hpp"
 #include <cstdint>
 namespace th20 {
-std::int32_t __cdecl screen_update_flash_424350(void* task) {
+std::int32_t __cdecl screen_update_flash(void* task) {
     const std::uint32_t alpha=(static_cast<ScreenInf*>(task)->field_24>>24)&0xffu;
     if (native_screen_stopped_5ba518!=0) return 7;
 

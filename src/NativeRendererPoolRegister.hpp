@@ -10,8 +10,8 @@ struct NativeGenerationPool {
     NativeGenerationPool() noexcept : value(0) {}
     std::uint32_t operator++(int ignored);
     void operator&=(std::uint32_t mask);
-    bool slot_matches_449430(int input);
-    std::uint32_t generation_bits_4493e0(int bits);
+    bool slot_matches(int input);
+    std::uint32_t generation_bits(int bits);
 };
 static_assert(sizeof(NativeGenerationPool)==4);
 } // namespace th20

@@ -47,7 +47,7 @@ static_assert(offsetof(StageClearInf, counters) == 0x50);
 
 namespace th20 {
 void* native_scene_task_5c6114;
-void release_scene_task_4217c0(void* task);
+void release_scene_task(void* task);
 StageClearInf* create_stage_clear(std::int32_t kind);
 void format_grouped_score(char* buffer, std::int32_t capacity, std::int64_t score);
 extern InputButtonState* process_input_views[4];
@@ -86,7 +86,7 @@ std::int32_t stage_clear_draw_callback(void* task) {
 
 std::int32_t StageClearInf::initialize(std::int32_t selected_kind) {
     auto* loaded_file = current_animation_pool
-        ->find_or_load_file_44eb30(5, "fronttr.anm");
+        ->find_or_load_file(5, "fronttr.anm");
     file = loaded_file;
     if (!loaded_file) {
         return -1;
@@ -101,7 +101,7 @@ std::int32_t StageClearInf::initialize(std::int32_t selected_kind) {
 
 StageClearInf* th20::create_stage_clear(std::int32_t index) {
     if (native_scene_task_5c6114) {
-        release_scene_task_4217c0(native_scene_task_5c6114);
+        release_scene_task(native_scene_task_5c6114);
     }
     auto* task = process_allocator->allocate_object<StageClearInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\stageclear.cpp:89 StageClearInf");
@@ -194,7 +194,7 @@ std::int32_t StageClearInf::update() {
             if (current_game_controller) {
                 current_game_controller->conclude_dialogue();
             }
-            release_scene_task_4217c0(this);
+            release_scene_task(this);
             return 1;
         }
         break;
@@ -211,7 +211,7 @@ std::int32_t StageClearInf::draw() {
         [[maybe_unused]] const FVector header_position{224.0f, 200.0f, 0.0f};
         current_ascii->reset_style();
         const auto alpha = reinterpret_cast<const AnimationColorChannels*>(&reinterpret_cast<NativeParticleAnimationAccess*>(
-            panel_handle.resolve())->color_ref_45d0e0())->alpha;
+            panel_handle.resolve())->color_ref())->alpha;
         {
             current_ascii->set_alpha(alpha);
             current_ascii->set_field_1a1e4(4);

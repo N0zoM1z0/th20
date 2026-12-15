@@ -15,7 +15,7 @@
 #include <cstdio>
 #include <cstdint>
 namespace th20 {
-bool game_file_exists_4107a0(const char* filename);
+bool game_file_exists(const char* filename);
 extern InputButtonState* process_input_views[4];
 extern const char native_snapshot_subdir_56caac[9];
 extern const char native_snapshot_pattern_56cabc[14];
@@ -23,7 +23,7 @@ int __cdecl native_snapshot_format_41f220(char* out, std::size_t capacity,
                                            const char* pattern, std::int32_t number);
 
 void WindowState::prepare_present() {
-    current_animation_pool->prepare_frame_41bfc0();
+    current_animation_pool->prepare_frame();
     // The original x86 shifts index 4 left once as a BYTE offset (+8),
     // selecting the third four-byte input pointer, not array entry 8.
     std::uint32_t snapshot_trigger;
@@ -45,12 +45,12 @@ void WindowState::prepare_present() {
             target/=filename;
             const std::string expanded=target.string();
             const char* expanded_name=expanded.c_str();
-            if (!game_file_exists_4107a0(expanded_name)) break;
+            if (!game_file_exists(expanded_name)) break;
         }
         if (index<10000) {
             const std::string expanded=target.string();
             const char* expanded_name=expanded.c_str();
-            process_graphics.write_snapshot_4de040(expanded_name);
+            process_graphics.write_snapshot(expanded_name);
         }
     }
 }

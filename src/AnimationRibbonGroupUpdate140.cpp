@@ -11,7 +11,7 @@ std::int32_t EffectLineSparkInf::update() {
         auto* finish = segment_array->_Unchecked_end();
         for (; current != finish; ++current) {
             NativeRibbonSegment* const active = current;
-            active->update_ribbon_45e800(animation->scale_x_value());
+            active->update_ribbon(animation->scale_x_value());
         }
     }
     timer_b4c++;

@@ -10,10 +10,10 @@ namespace th20 {
 SprtID SprtCtrlInf::register_44c8f0(SprtInf* anim) {
     this->generation.operator++(0);
     this->generation &= 0xFFFFu;
-    if (this->generation.slot_matches_449430(0)) {
+    if (this->generation.slot_matches(0)) {
         this->generation.operator++(0);
     }
-    std::uint32_t generation=this->generation.generation_bits_4493e0(16);
+    std::uint32_t generation=this->generation.generation_bits(16);
     std::uint32_t index=anim->index & 0xFFFFu;
     anim->handle=generation | index;
     return anim->handle;

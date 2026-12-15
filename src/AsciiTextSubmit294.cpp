@@ -11,7 +11,7 @@ namespace th20 {
 #if defined(_M_IX86)
 static_assert(sizeof(NativeTextDrawResult8) == sizeof(std::uint64_t));
 #endif
-NativeTextDrawResult8 SprtCtrlInf::submit_text_44fff0(
+NativeTextDrawResult8 SprtCtrlInf::submit_text(
     IDirect3DBaseTexture9* texture, SprtDataInf* sprite,
     std::int32_t horizontal_offset, std::int32_t layer,
     std::uint32_t color, const char* formatted,

@@ -15,9 +15,9 @@ std::int32_t SprtCtrlInf::draw_shape_43a1c0(
         | (((color_first >> 24) >> 1) << 24);
     const std::uint32_t outline_second=(color_second & 0x00FFFFFFu)
         | (((color_second >> 24) >> 1) << 24);
-    draw_rect_439a00(x,y,width+1.0f,height+1.0f,angle,
+    draw_rect(x,y,width+1.0f,height+1.0f,angle,
                      outline_first,outline_second,horizontal_anchor,vertical_anchor);
-    draw_rect_439a00(x,y,width,height,angle,
+    draw_rect(x,y,width,height,angle,
                      color_first,color_second,horizontal_anchor,vertical_anchor);
     return 0;
 }

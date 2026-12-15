@@ -7,7 +7,7 @@ namespace th20 {
 // Native data label with genuine original source path; not a code/padding shim.
 const char native_screen_diagnostic_56d768[] =
     "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\screen.cpp:580 ScreenInf";
-ScreenInf* __cdecl screen_factory_4250f0(std::int32_t mode,
+ScreenInf* __cdecl screen_factory(std::int32_t mode,
     std::uint32_t p1,std::uint32_t p2,std::uint32_t p3,std::uint32_t p4,
     std::int32_t priority,std::uint32_t view) {
     ScreenInf* effect=

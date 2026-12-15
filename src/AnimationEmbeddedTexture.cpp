@@ -80,7 +80,7 @@ std::int32_t SprtCtrlInf::refresh_texture(
     {
         surface->Release();
     }
-    finalize_uploaded_texture_451910(record->texture);
+    finalize_uploaded_texture(record->texture);
     record->bytes_per_pixel = texture_byte_sizes[format];
     return 0;
 }

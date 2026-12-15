@@ -10,8 +10,8 @@ namespace th20 {
 std::int32_t CardInf::initialize(std::int32_t index) {
     bind_context(index);
     session.context(index).set_card(this);
-    update_node = register_update_disabled(0x28,card_tick_callback_4885d0,this);
-    draw_node = register_draw_disabled(0x0C,card_draw_callback_488680,this);
+    update_node = register_update_disabled(0x28,card_tick_callback,this);
+    draw_node = register_draw_disabled(0x0C,card_draw_callback,this);
     age = 0;
     return 0;
 }

@@ -24,15 +24,15 @@ std::int32_t BackGroundInf::draw_background_late() {
         process_graphics.select_view_477520(3);
         graphics_disable_fog(&process_graphics);
         graphics_disable_depth_writes(&process_graphics);
-        process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_ALWAYS);
-        current_animation_pool->select_renderer_group_449e40(0x27);
-        process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
-        current_animation_pool->select_renderer_group_449e40(0x28);
-        process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
-        process_graphics.set_render_state_4d9db0(D3DRS_FOGCOLOR, script_state.camera.fog.packed);
-        process_graphics.set_render_state_4d9db0(D3DRS_FOGSTART,
+        process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_ALWAYS);
+        current_animation_pool->select_renderer_group(0x27);
+        process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
+        current_animation_pool->select_renderer_group(0x28);
+        process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
+        process_graphics.set_render_state(D3DRS_FOGCOLOR, script_state.camera.fog.packed);
+        process_graphics.set_render_state(D3DRS_FOGSTART,
             *reinterpret_cast<const std::uint32_t*>(&script_state.camera.fog.near_distance));
-        process_graphics.set_render_state_4d9db0(D3DRS_FOGEND,
+        process_graphics.set_render_state(D3DRS_FOGEND,
             *reinterpret_cast<const std::uint32_t*>(&script_state.camera.fog.far_distance));
     }
 
@@ -53,7 +53,7 @@ std::int32_t BackGroundInf::draw_background_late() {
         draw_objects_for_layer(11);
         current_animation_pool->flush_draws();
     }
-    current_animation_pool->reset_draw_cache_475120();
+    current_animation_pool->reset_draw_cache();
     if (static_cast<std::int32_t>(fade_timer) > 0) {
         fade_timer--;
         if (fade_timer.at_most(0)) {
@@ -66,7 +66,7 @@ std::int32_t BackGroundInf::draw_background_late() {
         }
     }
     graphics_disable_depth_writes(&process_graphics);
-    process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_ALWAYS);
+    process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_ALWAYS);
     graphics_disable_fog(&process_graphics);
     return 1;
 }
@@ -91,11 +91,11 @@ std::int32_t BackGroundInf::draw_background_early() {
         process_graphics.viewports[3] = script_state.camera;
         process_graphics.select_view_477520(3);
         graphics_enable_depth_writes(&process_graphics);
-        process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
-        process_graphics.set_render_state_4d9db0(D3DRS_FOGCOLOR, script_state.camera.fog.packed);
-        process_graphics.set_render_state_4d9db0(D3DRS_FOGSTART,
+        process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
+        process_graphics.set_render_state(D3DRS_FOGCOLOR, script_state.camera.fog.packed);
+        process_graphics.set_render_state(D3DRS_FOGSTART,
             *reinterpret_cast<const std::uint32_t*>(&script_state.camera.fog.near_distance));
-        process_graphics.set_render_state_4d9db0(D3DRS_FOGEND,
+        process_graphics.set_render_state(D3DRS_FOGEND,
             *reinterpret_cast<const std::uint32_t*>(&script_state.camera.fog.far_distance));
         D3DRECT fog_rectangle, black_rectangle;
         if (!state_flags.fading || static_cast<std::int32_t>(frame_count) >= 34) {
@@ -147,9 +147,9 @@ std::int32_t BackGroundInf::draw_background_early() {
         draw_objects_for_layer(7);
         current_animation_pool->flush_draws();
     }
-    current_animation_pool->reset_draw_cache_475120();
+    current_animation_pool->reset_draw_cache();
     graphics_disable_depth_writes(&process_graphics);
-    process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_ALWAYS);
+    process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_ALWAYS);
     return 1;
 }
 

@@ -3,7 +3,7 @@
 #include "NativeScreenShakeChannels.hpp"
 #include <cstdint>
 namespace th20 {
-std::int32_t __cdecl screen_update_fade_out_4240c0(void* task) {
+std::int32_t __cdecl screen_update_fade_out(void* task) {
     if (native_screen_stopped_5ba518!=0) return 7;
     if (static_cast<ScreenInf*>(task)->field_1c!=0) {
         const float fraction=static_cast<ScreenInf*>(task)->timer_30.fraction();

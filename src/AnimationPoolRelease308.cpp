@@ -19,12 +19,12 @@ std::int32_t SprtCtrlInf::release_animation(SprtInf* animation) {
         process_allocator->release_object(animation->callback);
         animation->callback=nullptr;
     }
-    animation->release_geometry_44c5f0();
+    animation->release_geometry();
     animation->link_4ec.detach();
     animation->link_53c.detach();
     animation->parent_558=nullptr;
     animation->parent_55c=nullptr;
-    if(this->belongs_to_pool_44d970(animation)) {
+    if(this->belongs_to_pool(animation)) {
         auto& pool=this->pool;
         pool[animation->index].active=0;
         auto* free_list = &this->free_head;

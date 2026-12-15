@@ -54,8 +54,8 @@ std::int32_t SprtGroupInf::apply_sprite_forward(SprtInf* animation,std::int32_t 
     return apply_sprite(animation,script);
 }
 void SprtInf::set_sprite_from_previous_file(std::int32_t script) {
-    if (this->previous_file_437470())
-        this->previous_file_437470()->apply_sprite_forward(this,script);
+    if (this->previous_file())
+        this->previous_file()->apply_sprite_forward(this,script);
 }
 std::int32_t MsgInf::update() {
     if (execute_frame()) return 1;

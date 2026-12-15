@@ -56,7 +56,7 @@ std::int32_t EffectPyramidInf::initialize(const EffectParameters& parameters, st
     int component = 0;
     for (auto& marker : markers) {
         marker = stone_menu_info()->animation_file()->spawn_flag4(stone_stem, 1, FVector(0.0f, 0.0f, 0.0f), nullptr);
-        marker.update_descendants_event_44f0d0(player_record(0)->starting_configuration(component) + 7);
+        marker.update_descendants_event(player_record(0)->starting_configuration(component) + 7);
         ++component;
     }
     center_marker = stone_menu_info()->animation_file()->spawn_flag4(stone_stem, 15, FVector(0.0f, 0.0f, 0.0f), nullptr);
@@ -84,8 +84,8 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         break;
     case 2:
         for (int component : ProgressComponents::all) {
-            markers[component].update_descendants_event_44f0d0(
-                progress_save_manager_5c6108->configuration_choice(component, player_record(0)->field_08_value()) + 7);
+            markers[component].update_descendants_event(
+                progress_save_manager->configuration_choice(component, player_record(0)->field_08_value()) + 7);
         }
         animation->interpolate_alpha(20, 0, 255);
         for (auto& marker : markers) marker.interrupt(event);
@@ -97,8 +97,8 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         highlighted = 0;
         break;
     case 13:
-        markers[0].update_descendants_event_44f0d0(
-            progress_save_manager_5c6108->configuration_choice(0, player_record(0)->field_08_value()) + 7);
+        markers[0].update_descendants_event(
+            progress_save_manager->configuration_choice(0, player_record(0)->field_08_value()) + 7);
         [[fallthrough]];
     case 8:
         markers[0].interrupt(2);
@@ -109,8 +109,8 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         highlighted = 1;
         break;
     case 14:
-        markers[1].update_descendants_event_44f0d0(
-            progress_save_manager_5c6108->configuration_choice(1, player_record(0)->field_08_value()) + 7);
+        markers[1].update_descendants_event(
+            progress_save_manager->configuration_choice(1, player_record(0)->field_08_value()) + 7);
         [[fallthrough]];
     case 9:
         markers[0].interrupt(3);
@@ -121,8 +121,8 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         highlighted = 2;
         break;
     case 15:
-        markers[2].update_descendants_event_44f0d0(
-            progress_save_manager_5c6108->configuration_choice(2, player_record(0)->field_08_value()) + 7);
+        markers[2].update_descendants_event(
+            progress_save_manager->configuration_choice(2, player_record(0)->field_08_value()) + 7);
         [[fallthrough]];
     case 10:
         markers[0].interrupt(3);
@@ -133,8 +133,8 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         highlighted = 3;
         break;
     case 16:
-        markers[3].update_descendants_event_44f0d0(
-            progress_save_manager_5c6108->configuration_choice(3, player_record(0)->field_08_value()) + 7);
+        markers[3].update_descendants_event(
+            progress_save_manager->configuration_choice(3, player_record(0)->field_08_value()) + 7);
         [[fallthrough]];
     case 11:
         markers[0].interrupt(3);

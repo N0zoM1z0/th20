@@ -11,7 +11,7 @@
 namespace th20 {
 extern InputButtonState* process_input_views[4];
 extern const char* name_entry_characters;
-void release_scene_task_4217c0(void* task);
+void release_scene_task(void* task);
 void __fastcall cancel_animation_handle(const SprtID& handle);
 
 #define TITLE_REPLAY_INPUT(query, mask) \
@@ -61,7 +61,7 @@ std::int32_t TitleInf::update_replay_save() {
             name_cursor.set_count(std::strlen(name_entry_characters));
             name_cursor.set_wrapping(1);
             current_replay_record->capture_session(1);
-            strcpy_s(replay_name, sizeof(replay_name), progress_save_manager_5c6108->metadata().name);
+            strcpy_s(replay_name, sizeof(replay_name), progress_save_manager->metadata().name);
             replay_name_length = 0;
             if (std::strcmp(replay_name, "        ") != 0) {
                 name_cursor.prev();
@@ -122,10 +122,10 @@ std::int32_t TitleInf::update_replay_save() {
                 process_sound.request_effect(17, 0);
                 char filename[64];
                 sprintf_s(filename, sizeof(filename), "th20_%.2d.rpy", cursor_24.current_value() + 1);
-                release_scene_task_4217c0(replay_records[cursor_24.current_value()]);
+                release_scene_task(replay_records[cursor_24.current_value()]);
                 current_replay_record->save(filename, replay_name, 1, 0);
                 replay_records[cursor_24.current_value()] = load_replay(filename);
-                strcpy_s(progress_save_manager_5c6108->metadata().name, sizeof(replay_name), replay_name);
+                strcpy_s(progress_save_manager->metadata().name, sizeof(replay_name), replay_name);
                 set_substate(2);
             }
             process_sound.request_effect(7, 0);
@@ -147,11 +147,11 @@ std::int32_t TitleInf::update_replay_save() {
             handle_390 = 0;
             set_mode(1);
             cursor_24.restore();
-            release_scene_task_4217c0(current_replay_record);
+            release_scene_task(current_replay_record);
             process_graphics.preload_stage_music(0, "th20_01");
-            process_graphics.play_front_dialogue_voice_4d9b50(0, 0);
+            process_graphics.play_front_dialogue_voice(0, 0);
             for (int slot = 0; slot < 25; ++slot) {
-                release_scene_task_4217c0(replay_records[slot]);
+                release_scene_task(replay_records[slot]);
             }
             replay_records.fill(nullptr);
         }

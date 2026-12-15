@@ -361,7 +361,7 @@ std::int32_t MsgInf::execute_frame() {
             ready_state = 1;
             break;
         case 19:
-            process_graphics.play_front_dialogue_voice_4d9b50(1, current_stage_definition->voice_ids[1]);
+            process_graphics.play_front_dialogue_voice(1, current_stage_definition->voice_ids[1]);
             current_front->message_animation_file()->spawn(nullptr, 2, -1, nullptr);
             player_table().set_field_1f0(0);
             break;

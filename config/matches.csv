@@ -50,7 +50,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0045FAA0,th20::NativePolygonSegmentSlot::draw_polygon_outline_45faa0,104,matching,100.00,polygon_segment_draw_outline_45faa0,CLAUDE/POLYGON-OUTLINE-104; inline call arguments keep the scaled point index in ESI; full locked compiler replay
 0x0047DB70,th20::BulletInf::draw_group,273,matching,100.00,bullet_controller_draw_group,CLAUDE/BULLET-DRAW-GROUP; literal quarter-turn under /fp:strict keeps native argument staging; full locked compiler replay
 0x004AADB0,EnemyID::position,61,matching,100.00,enemy_id_position,CLAUDE/ENEMY-ID-POSITION; function-local zero vector anchored by content and sole reader; full locked compiler replay
-0x004B9740,th20::FrontInf::set_dialogue_command_4b9740,626,matching,100.00,front_inf_set_dialogue_command_4b9740,CORE/RECON-1207; CLAUDE x87 finit inline reset; full locked compiler replay
+0x004B9740,th20::FrontInf::set_dialogue_command,626,matching,100.00,front_inf_set_dialogue_command_4b9740,CORE/RECON-1207; CLAUDE x87 finit inline reset; full locked compiler replay
 0x004C7FD0,th20::DiagnosticAllocator::allocate_object<LaserRuntimeState>,67,matching,100.00,laser_runtime_state_allocate,CLAUDE/LASER-RUNTIME-PRECLEAR; class key with pointer word triggers native __autoclassinit2; full locked compiler replay
 0x004D82C0,th20::initialize_shared_scene_resources,134,matching,100.00,scene_resources_initialize,REF-012; docs/REFERENCE_FUNCTION_REVIEW.md
 0x004D8560,th20::release_shared_scene_resources,62,matching,100.00,scene_resources_release,REF-012; docs/REFERENCE_FUNCTION_REVIEW.md
@@ -618,7 +618,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00445350,th20::SprtCtrlInf::draw_strip_mode9,612,matching,100.00,animation_strip_mode9_612,"CORE/RECON-852; docs/ANIMATION_DRAW_STRIP_MODE9_612_STRICT_EXACT.md; original whole 612B/182-i386 game strip9 renderer, genuine 11 E8 and 5 PE HIGHLOW physical roles, pinned source original 612/612 strict native relocation bytes zero difference"
 0x0043AB20,th20::SprtCtrlInf::draw_shape_43ab20,1468,matching,100.00,animation_shape_ring_1468,"CORE/RECON-853; docs/ANIMATION_SHAPE_RING_1468_STRICT_EXACT.md; whole native original 1468B/387-x86 shape ring renderer, exact 11 E8+26 PE HIGHLOW game physical roles, real 65536*20B buffer and one reused cursor, native 0x2C stack and RET0x28, full pinned 1468/1468B strict canonical relocated replay"
 0x00445AD0,th20::animation_shape_xy,78,matching,100.00,animation_shape_xy_78,"CORE/RECON-854; docs/ANIMATION_SHAPE_XY78_STRICT_EXACT.md; original native whole 78B/20-x86 cdecl Vector3 XY game geometry helper; zero original relocations, eleven native E8 incoming calls across three source-absent game geometry bosses, complete 78/78 zero-difference pinned raw byte replay"
-0x00439A00,th20::SprtCtrlInf::draw_rect_439a00,1980,matching,100.00,animation_shape_rect_1980,"CORE/RECON-855; docs/ANIMATION_SHAPE_RECT_1980_STRICT_EXACT.md; original full 1980B/486 x86 4-vertex rectangle renderer, true 0x68 stack/RET0x24, real 2x4 float anchors and 65536*20B sprite array, independently locked 12 E8 +16 PE HIGHLOW including 128-bit sign-mask site/targets; pinned whole strict native 1980/1980 bytes"
+0x00439A00,th20::SprtCtrlInf::draw_rect,1980,matching,100.00,animation_shape_rect_1980,"CORE/RECON-855; docs/ANIMATION_SHAPE_RECT_1980_STRICT_EXACT.md; original full 1980B/486 x86 4-vertex rectangle renderer, true 0x68 stack/RET0x24, real 2x4 float anchors and 65536*20B sprite array, independently locked 12 E8 +16 PE HIGHLOW including 128-bit sign-mask site/targets; pinned whole strict native 1980/1980 bytes"
 0x0043B0E0,th20::SprtCtrlInf::draw_shape_43b0e0,2169,matching,100.00,animation_shape_linestrip_2169,"CORE/RECON-856; docs/ANIMATION_SHAPE_LINESTRIP_2169_STRICT_EXACT.md; original whole 2169B/533 i386 real 5-vertex closed LINESTRIP geometry, 12 native E8 and 17 PE HIGHLOW true site/targets, real 128bit signed negation; 2053/2053 nonrelocation and whole pinned 2169/2169 strict relocated original bytes zero differences"
 0x0043E2C0,th20::SprtCtrlInf::draw_shape_43e2c0,1601,matching,100.00,animation_shape_triangle_1601,"CORE/RECON-857; docs/ANIMATION_SHAPE_TRIANGLE_1601_STRICT_EXACT.md; entire game original 1601B/394 native x86 3-vertex triangle draw, original 0x50 stack and RET0x24, native 11 E8 and 19 PE HIGHLOW true site/targets, three 3.0f/2.0f ratio anchor arrays, strict pinned 1601/1601 native relocated exact"
 0x0043A1C0,th20::SprtCtrlInf::draw_shape_43a1c0,240,matching,100.00,animation_shape_outline_240,"CORE/RECON-858; docs/ANIMATION_SHAPE_OUTLINE_240_STRICT_EXACT.md; entire original 240B game strict native exact, genuine physical original E8/HIGHLOW independently source attested, full pinned canonical zero-difference replay"
@@ -636,27 +636,27 @@ address,name,size,status,match_percent,unit,evidence
 0x0043D9B0,th20::SprtCtrlInf::draw_shape_43d9b0,809,matching,100.00,animation_shape_alternatefan_809,"CORE/RECON-870; docs/ANIMATION_SHAPE_FINAL_THREE_375_809_583_STRICT_EXACT.md; independently original-PE attested whole game native 809B E8 and HIGHLOW symbol/site/target roles, pinned MSVC original zero-difference complete canonical native byte replay"
 0x0043DCE0,th20::SprtCtrlInf::draw_shape_43dce0,583,matching,100.00,animation_shape_alternateline_583,"CORE/RECON-871; docs/ANIMATION_SHAPE_FINAL_THREE_375_809_583_STRICT_EXACT.md; independently original-PE attested whole game native 583B E8 and HIGHLOW symbol/site/target roles, pinned MSVC original zero-difference complete canonical native byte replay"
 0x0043EB40,th20::SprtCtrlInf::project_corners_43eb40,985,matching,100.00,animation_corner_projection_985,"CORE/RECON-874; docs/ANIMATION_CORNER_PROJECTION_985_VERTEX_DRAW_455_STRICT_EXACT.md; entire original game 985B native whole function, original-only physical PE attests all E8 and absolute HIGHLOW sites and targets, pinned fresh MSVC COFF canonical strict zero-difference whole relocated-byte replay"
-0x0043CB70,th20::SprtCtrlInf::draw_vertex_fan_43cb70,455,matching,100.00,animation_vertex_fan_455,"CORE/RECON-875; docs/ANIMATION_CORNER_PROJECTION_985_VERTEX_DRAW_455_STRICT_EXACT.md; entire original game 455B native whole function, original-only physical PE attests all E8 and absolute HIGHLOW sites and targets, pinned fresh MSVC COFF canonical strict zero-difference whole relocated-byte replay"
-0x0043D1A0,th20::SprtCtrlInf::draw_vertex_line_43d1a0,455,matching,100.00,animation_vertex_line_455,"CORE/RECON-876; docs/ANIMATION_CORNER_PROJECTION_985_VERTEX_DRAW_455_STRICT_EXACT.md; entire original game 455B native whole function, original-only physical PE attests all E8 and absolute HIGHLOW sites and targets, pinned fresh MSVC COFF canonical strict zero-difference whole relocated-byte replay"
+0x0043CB70,th20::SprtCtrlInf::draw_vertex_fan,455,matching,100.00,animation_vertex_fan_455,"CORE/RECON-875; docs/ANIMATION_CORNER_PROJECTION_985_VERTEX_DRAW_455_STRICT_EXACT.md; entire original game 455B native whole function, original-only physical PE attests all E8 and absolute HIGHLOW sites and targets, pinned fresh MSVC COFF canonical strict zero-difference whole relocated-byte replay"
+0x0043D1A0,th20::SprtCtrlInf::draw_vertex_line,455,matching,100.00,animation_vertex_line_455,"CORE/RECON-876; docs/ANIMATION_CORNER_PROJECTION_985_VERTEX_DRAW_455_STRICT_EXACT.md; entire original game 455B native whole function, original-only physical PE attests all E8 and absolute HIGHLOW sites and targets, pinned fresh MSVC COFF canonical strict zero-difference whole relocated-byte replay"
 0x00439910,th20::Vector2::operator*=,72,matching,100.00,animation_vector2_compound_scale_72,"CORE/RECON-879; docs/ANIMATION_VECTOR2_COMPOUND_VALUE_72_77_STRICT_EXACT.md; original whole 72B native Vector2 compound operator by-VALUE return, original 1204B polygon renderer genuine caller E8, zero PE relocations, pinned original whole strict raw exact"
 0x00439960,th20::Vector2::operator+=,77,matching,100.00,animation_vector2_compound_add_77,"CORE/RECON-879; docs/ANIMATION_VECTOR2_COMPOUND_VALUE_72_77_STRICT_EXACT.md; original whole 77B native Vector2 compound operator by-VALUE return, original 1204B polygon renderer genuine caller E8, zero PE relocations, pinned original whole strict raw exact"
 0x0043D370,th20::SprtCtrlInf::draw_polygon_outline_43d370,1204,matching,100.00,animation_polygon_outline_1204,"CORE/RECON-880; docs/ANIMATION_POLYGON_OUTLINE_1204_STRICT_EXACT.md; original entire 1204B/354-i386 game polygon TRIANGLESTRIP, 20 actual native E8 and 8 PE HIGHLOW site/target pairs, real cursor/capacity behavior preserved, pinned source strict whole relocated 1204/1204 native bytes exact"
-0x0045FB10,th20::NativePolygonSegmentSlot::draw_polygon_fan_45fb10,76,matching,100.00,animation_polygon_motion_fan_caller_76,"CORE/RECON-882; docs/ANIMATION_POLYGON_MOTION_CALLERS_76_104_FRONTIER.md; original complete 76B/27-i386 colored native TRIANGLEFAN wrapper, 3 original E8 plus 1 original HIGHLOW physical roles, original exact 455B callee and 233B game parent, entire pinned 76/76 original relocated bytes strict exact"
+0x0045FB10,th20::NativePolygonSegmentSlot::draw_polygon_fan,76,matching,100.00,animation_polygon_motion_fan_caller_76,"CORE/RECON-882; docs/ANIMATION_POLYGON_MOTION_CALLERS_76_104_FRONTIER.md; original complete 76B/27-i386 colored native TRIANGLEFAN wrapper, 3 original E8 plus 1 original HIGHLOW physical roles, original exact 455B callee and 233B game parent, entire pinned 76/76 original relocated bytes strict exact"
 0x0045F9B0,th20::EffectLineSpark2Inf::draw,233,matching,100.00,animation_polygon_motion_group_233,"CORE/RECON-884; docs/ANIMATION_POLYGON_MOTION_GROUP_233_23_19_STRICT_EXACT.md; full original native 233B/78 i386 polygon group Boss, exact 9 original E8 and 2 PE HIGHLOW site/target roles; 189/189 nonreloc and complete 233/233 strict bytes; its 23/19 raw exact helper origins remain uncredited pending review"
 0x0045FB60,th20::EffectLineSpark2Inf::configure_group_45fb60,296,matching,100.00,animation_polygon_motion_config_296,"CORE/RECON-887; docs/ANIMATION_POLYGON_GROUP_CONFIG_296_STRICT_EXACT.md; original 296B/90-native-x86 authored group configuration Boss entire strictly exact, 11 original E8 physical site/target pairs, zero HIGHLOW, 252/252 nonrelocation and whole 296/296 canonical native bytes"
 0x0045FC90,th20::NativePolygonSegmentSlot::initialize_palette_45fc90,120,matching,100.00,animation_polygon_palette_120,"CORE/RECON-889; docs/ANIMATION_POLYGON_PALETTE_120_TAG_31_STRICT_EXACT.md; original entire 120B/39-i386 palette game initializer, exact 5 E8/1 HIGHLOW original PE physical positions and targets, no original security cookie; 96/96 nonrelocation and entire 120/120 pinned canonical strict bytes. 31B tag wrappers origin uncredited."
-0x0045FD10,th20::configure_polygon_group_45fd10,47,matching,100.00,animation_polygon_registry_wrapper_47,"CORE/RECON-892; docs/ANIMATION_POLYGON_REGISTRY_WRAPPER_47_STRICT_EXACT.md; original entire game 47B/18-i386 cdecl registry wrapper, native return is EAX from exact 296B game Boss, two E8 and two PE HIGHLOW true physical roles, all 47/47 pinned strict relocated bytes exact"
+0x0045FD10,th20::configure_polygon_group,47,matching,100.00,animation_polygon_registry_wrapper_47,"CORE/RECON-892; docs/ANIMATION_POLYGON_REGISTRY_WRAPPER_47_STRICT_EXACT.md; original entire game 47B/18-i386 cdecl registry wrapper, native return is EAX from exact 296B game Boss, two E8 and two PE HIGHLOW true physical roles, all 47/47 pinned strict relocated bytes exact"
 0x0045F5E0,th20::EffectLineSpark2Inf::update,140,matching,100.00,animation_polygon_group_tick_140,"CORE/RECON-894; docs/ANIMATION_POLYGON_DYNAMICS_827_TICK140_ITERATORS_STRICT_FRONTIER.md; native original 140B true x86 through RET at +0x8B, four external INT3 alignment bytes +0x8C..0x8F, all 6 PE original E8 true site/destinations, ZERO HIGHLOW, 116/116 nonrelocation + complete 140/140 strict original bytes; 827B child still NONEXACT"
-0x0045F670,th20::NativePolygonSegmentSlot::update_polygon_dynamics_45f670,827,matching,100.00,animation_polygon_dynamics_827,CORE/RECON-901; docs/ANIMATION_POLYGON_DYNAMICS_827_STRICT_EXACT.md
+0x0045F670,th20::NativePolygonSegmentSlot::update_polygon_dynamics,827,matching,100.00,animation_polygon_dynamics_827,CORE/RECON-901; docs/ANIMATION_POLYGON_DYNAMICS_827_STRICT_EXACT.md
 0x0045F3C0,th20::NativePolygonSegmentSlot::NativePolygonSegmentSlot,60,matching,100.00,animation_polygon_segment_ctor_60,CORE/RECON-905; docs/ANIMATION_POLYGON_SEGMENT_CONSTRUCTION_60_75_NATIVE_EXACT.md
 0x0045F340,th20::EffectLineSpark2Inf::NativePolygonMotionGroup(Animation*),113,matching,100.00,animation_polygon_group_ctor_113,CORE/RECON-907; docs/ANIMATION_POLYGON_GROUP_CTOR_113_DELETE_49_STRICT_EXACT.md
 0x0045E770,th20::EffectLineSparkInf::update,140,matching,100.00,animation_ribbon_group_update_140,CORE/RECON-911; docs/ANIMATION_RIBBON_GROUP_UPDATE_140_STRICT_EXACT.md
 0x0045EA20,th20::EffectLineSparkInf::draw,156,matching,100.00,animation_ribbon_group_draw_156,CORE/RECON-912; docs/ANIMATION_RIBBON_GROUP_DRAW_156_STRICT_EXACT.md
-0x0045EAC0,th20::NativeRibbonSegment::draw_ribbon_45eac0,76,matching,100.00,animation_ribbon_segment_draw_76,CORE/RECON-913; docs/ANIMATION_RIBBON_SEGMENT_DRAW_76_STRICT_EXACT.md
-0x0045E800,th20::NativeRibbonSegment::update_ribbon_45e800,538,matching,100.00,animation_ribbon_segment_dynamics_538,CORE/RECON-915; docs/ANIMATION_RIBBON_SEGMENT_DYNAMICS_538_STRICT_EXACT.md
+0x0045EAC0,th20::NativeRibbonSegment::draw_ribbon,76,matching,100.00,animation_ribbon_segment_draw_76,CORE/RECON-913; docs/ANIMATION_RIBBON_SEGMENT_DRAW_76_STRICT_EXACT.md
+0x0045E800,th20::NativeRibbonSegment::update_ribbon,538,matching,100.00,animation_ribbon_segment_dynamics_538,CORE/RECON-915; docs/ANIMATION_RIBBON_SEGMENT_DYNAMICS_538_STRICT_EXACT.md
 0x0045D610,th20::NativeRibbonSegment::NativeRibbonSegment,60,matching,100.00,animation_ribbon_segment_ctor_60,CORE/RECON-916; docs/ANIMATION_RIBBON_SEGMENT_CTOR_60_STRICT_EXACT.md
 0x0045E6D0,th20::EffectLineSparkInf::NativeRibbonGroup,89,matching,100.00,animation_ribbon_group_ctor_89,CORE/RECON-918; docs/ANIMATION_RIBBON_GROUP_CTOR_89_STRICT_EXACT.md
-0x0045EC70,th20::configure_ribbon_group_45ec70,47,matching,100.00,animation_ribbon_config_wrapper_47,CORE/RECON-920; docs/ANIMATION_RIBBON_CONFIG_WRAPPER_47_STRICT_EXACT.md
+0x0045EC70,th20::configure_ribbon_group,47,matching,100.00,animation_ribbon_config_wrapper_47,CORE/RECON-920; docs/ANIMATION_RIBBON_CONFIG_WRAPPER_47_STRICT_EXACT.md
 0x0045EB10,th20::EffectLineSparkInf::configure_group_45eb10,252,matching,100.00,animation_ribbon_group_config_252,CORE/RECON-922; docs/ANIMATION_RIBBON_GROUP_CONFIG_252_STRICT_EXACT.md
 0x0045EC10,th20::NativeRibbonSegment::initialize_palette_45ec10,88,matching,100.00,animation_ribbon_palette_88,CORE/RECON-923; docs/ANIMATION_RIBBON_PALETTE_88_31_STRICT_EXACT.md
 0x0045D6F0,th20::EffectFanSparkInf::update,140,matching,100.00,animation_ribbon_solo_tick_140,CORE/RECON-926; docs/ANIMATION_RIBBON_SOLO_UPDATE_140_END19_STRICT_EXACT.md
@@ -664,160 +664,160 @@ address,name,size,status,match_percent,unit,evidence
 0x0045DAE0,th20::NativeRibbonSegment::draw_45dae0,76,matching,100.00,animation_ribbon_solo_fan_76,CORE/RECON-928; docs/ANIMATION_RIBBON_SOLO_FAN_76_STRICT_EXACT.md
 0x0045D780,th20::NativeRibbonSegment::update_45d780,697,matching,100.00,animation_ribbon_solo_dynamics_697,CORE/RECON-929; docs/ANIMATION_RIBBON_SOLO_DYNAMICS_697_STRICT_EXACT.md
 0x0045D5B0,th20::EffectFanSparkInf::NativeRibbonSoloGroup,89,matching,100.00,animation_ribbon_solo_group_ctor_89,CORE/RECON-931; docs/ANIMATION_RIBBON_SOLO_GROUP_CTOR_89_DELETE_49_STRICT_EXACT.md
-0x0045DC70,th20::configure_ribbon_solo_group_45dc70,47,matching,100.00,animation_ribbon_solo_config_wrapper_47,CORE/RECON-933; docs/ANIMATION_RIBBON_SOLO_WRAPPER_47_STRICT_EXACT.md
+0x0045DC70,th20::configure_ribbon_solo_group,47,matching,100.00,animation_ribbon_solo_config_wrapper_47,CORE/RECON-933; docs/ANIMATION_RIBBON_SOLO_WRAPPER_47_STRICT_EXACT.md
 0x0045DB30,th20::EffectFanSparkInf::configure_group_45db30,182,matching,100.00,animation_ribbon_solo_group_config_182,CORE/RECON-934; docs/ANIMATION_RIBBON_SOLO_CONFIG_182_STRICT_EXACT.md
 0x0045DBF0,th20::NativeRibbonSegment::initialize_palette_45dbf0,123,matching,100.00,animation_ribbon_solo_segment_palette_123,CORE/RECON-935; docs/ANIMATION_RIBBON_SOLO_PALETTE_123_STRICT_EXACT.md
 0x0045DED0,th20::EffectLineEffectInf::NativeRibbonTrailGroup,103,matching,100.00,animation_ribbon_trail_group_ctor_103,CORE/RECON-936; docs/ANIMATION_RIBBON_TRAIL_GROUP_CTOR103_STRICT_EXACT.md
 0x0045DF80,th20::EffectLineEffectInf::update,520,matching,100.00,animation_ribbon_trail_update_520,CORE/RECON-937; docs/ANIMATION_RIBBON_TRAIL_UPDATE520_STRICT_EXACT.md
 0x0045E190,th20::EffectLineEffectInf::draw,165,matching,100.00,animation_ribbon_trail_draw_165,CORE/RECON-938; docs/ANIMATION_RIBBON_TRAIL_DRAW165_STRICT_EXACT.md
-0x0045E240,th20::EffectLineEffectInf::configure_gray_45e240,340,matching,100.00,animation_ribbon_trail_gray_340,CORE/RECON-940; docs/ANIMATION_RIBBON_TRAIL_GRAY340_STRICT_EXACT.md
-0x0045E3A0,th20::EffectLineEffectInf::configure_pink_45e3a0,382,matching,100.00,animation_ribbon_trail_pink_382,CORE/RECON-941; docs/ANIMATION_RIBBON_TRAIL_PINK382_STRICT_EXACT.md
-0x0045E520,th20::create_trail_gray_45e520,47,matching,100.00,animation_ribbon_trail_gray_wrapper_47,CORE/RECON-942; docs/ANIMATION_RIBBON_TRAIL_WRAPPERS_47_49_STRICT_EXACT.md
-0x0045E550,th20::create_trail_pink_45e550,49,matching,100.00,animation_ribbon_trail_pink_wrapper_49,CORE/RECON-942; docs/ANIMATION_RIBBON_TRAIL_WRAPPERS_47_49_STRICT_EXACT.md
-0x0043EF20,th20::SprtCtrlInf::project_rotated_corners_43ef20,1486,matching,100.00,animation_corner_rotated_1486,CORE/RECON-945; docs/ANIMATION_CORNER_ROTATED_1486_STRICT_EXACT.md
+0x0045E240,th20::EffectLineEffectInf::configure_gray,340,matching,100.00,animation_ribbon_trail_gray_340,CORE/RECON-940; docs/ANIMATION_RIBBON_TRAIL_GRAY340_STRICT_EXACT.md
+0x0045E3A0,th20::EffectLineEffectInf::configure_pink,382,matching,100.00,animation_ribbon_trail_pink_382,CORE/RECON-941; docs/ANIMATION_RIBBON_TRAIL_PINK382_STRICT_EXACT.md
+0x0045E520,th20::create_trail_gray,47,matching,100.00,animation_ribbon_trail_gray_wrapper_47,CORE/RECON-942; docs/ANIMATION_RIBBON_TRAIL_WRAPPERS_47_49_STRICT_EXACT.md
+0x0045E550,th20::create_trail_pink,49,matching,100.00,animation_ribbon_trail_pink_wrapper_49,CORE/RECON-942; docs/ANIMATION_RIBBON_TRAIL_WRAPPERS_47_49_STRICT_EXACT.md
+0x0043EF20,th20::SprtCtrlInf::project_rotated_corners,1486,matching,100.00,animation_corner_rotated_1486,CORE/RECON-945; docs/ANIMATION_CORNER_ROTATED_1486_STRICT_EXACT.md
 0x0045C1F0,th20::EffectChargePointInf::NativeParticleGridGroup,172,matching,100.00,animation_particle_grid_group_ctor_172,CORE/RECON-947; docs/ANIMATION_PARTICLE_GRID_GROUP_CTOR172_STRICT_EXACT.md
-0x0045D000,th20::create_particle_grid_45d000,47,matching,100.00,animation_particle_grid_create_47,CORE/RECON-949; docs/ANIMATION_PARTICLE_GRID_CREATE47_CONFIG31_STRICT_EXACT.md
+0x0045D000,th20::create_particle_grid,47,matching,100.00,animation_particle_grid_create_47,CORE/RECON-949; docs/ANIMATION_PARTICLE_GRID_CREATE47_CONFIG31_STRICT_EXACT.md
 0x0045CFE0,th20::EffectChargePointInf::configure_45cfe0,31,matching,100.00,animation_particle_grid_config_31,CORE/RECON-949; docs/ANIMATION_PARTICLE_GRID_CREATE47_CONFIG31_STRICT_EXACT.md
 0x0045CEB0,th20::EffectChargePointInf::slot_0c,92,matching,100.00,animation_particle_grid_stop_92,CORE/RECON-950; docs/ANIMATION_PARTICLE_GRID_STOP92_STRICT_EXACT.md
-0x0045CF10,th20::normalize_vector3_45cf10,202,matching,100.00,animation_particle_grid_normalize_202,CORE/RECON-951; docs/ANIMATION_PARTICLE_NORMALIZE202_STRICT_EXACT.md
+0x0045CF10,th20::normalize_vector3,202,matching,100.00,animation_particle_grid_normalize_202,CORE/RECON-951; docs/ANIMATION_PARTICLE_NORMALIZE202_STRICT_EXACT.md
 0x0045D190,th20::Interpolation<th20::FVector>::begin_with_tangents,124,matching,100.00,animation_particle_interpolation_config_124,CORE/RECON-955; docs/ANIMATION_PARTICLE_INTERPOLATION_124_STRICT_EXACT.md
 0x0045D150,th20::SprtInf::configure_45d150,57,matching,100.00,animation_particle_interpolation_forward_57,CORE/RECON-956; docs/ANIMATION_PARTICLE_INTERPOLATION_FORWARD_57_STRICT_EXACT.md
 0x0045D210,th20::SprtGroupInf::spawn_45d210,83,matching,100.00,animation_particle_spawn_wrapper_83,CORE/RECON-957; docs/ANIMATION_PARTICLE_SPAWN_WRAPPER_83_STRICT_EXACT.md
 0x00450CB0,th20::SprtGroupInf::spawn(full 7-arg protocol),922,matching,100.00,animation_file_spawn_922,CORE/RECON-958; docs/ANIMATION_FILE_SPAWN_922_STRICT_EXACT.md
-0x0044B7F0,th20::RendererGroup::spawn_normal_44b7f0,72,matching,100.00,animation_spawn_renderer_normal_72,CORE/RECON-959; docs/ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md
+0x0044B7F0,th20::RendererGroup::spawn_normal,72,matching,100.00,animation_spawn_renderer_normal_72,CORE/RECON-959; docs/ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md
 0x0044B840,th20::RendererGroup::spawn_flag2_44b840,72,matching,100.00,animation_spawn_renderer_flag2_72,CORE/RECON-959; docs/ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md
-0x0044B890,th20::RendererGroup::spawn_flag6_44b890,75,matching,100.00,animation_spawn_renderer_flag6_75,CORE/RECON-959; docs/ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md
+0x0044B890,th20::RendererGroup::spawn_flag6,75,matching,100.00,animation_spawn_renderer_flag6_75,CORE/RECON-959; docs/ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md
 0x0044B8E0,th20::RendererGroup::spawn_flag4_44b8e0,75,matching,100.00,animation_spawn_renderer_flag4_75,CORE/RECON-959; docs/ANIMATION_SPAWN_RENDERER_FOUR_MODES_STRICT_EXACT.md
-0x0044C8A0,th20::SprtCtrlInf::prefer_alternate_44c8a0,20,matching,100.00,animation_spawn_pool_preference_20,CORE/RECON-960; docs/ANIMATION_SPAWN_POOL_SELECTION_20_38_STRICT_EXACT.md
-0x0044C8C0,th20::SprtCtrlInf::choose_renderer_44c8c0,38,matching,100.00,animation_spawn_pool_selector_38,CORE/RECON-960; docs/ANIMATION_SPAWN_POOL_SELECTION_20_38_STRICT_EXACT.md
+0x0044C8A0,th20::SprtCtrlInf::prefer_alternate,20,matching,100.00,animation_spawn_pool_preference_20,CORE/RECON-960; docs/ANIMATION_SPAWN_POOL_SELECTION_20_38_STRICT_EXACT.md
+0x0044C8C0,th20::SprtCtrlInf::choose_renderer,38,matching,100.00,animation_spawn_pool_selector_38,CORE/RECON-960; docs/ANIMATION_SPAWN_POOL_SELECTION_20_38_STRICT_EXACT.md
 0x0044C8F0,th20::SprtCtrlInf::register_44c8f0,187,matching,100.00,animation_renderer_handle_register_187,CORE/RECON-961; docs/ANIMATION_RENDERER_HANDLE_REGISTER_187_STRICT_EXACT.md
 0x0044CB80,th20::SprtInf::world_position_for_spawn,236,matching,100.00,animation_raw_world_position_236,"CORE/RECON-965; docs/ANIMATION_RAW_WORLD_POSITION236_STRICT_EXACT.md; whole original 236/236 strict exact using actual Animation member, 200 ordinary bytes + 36 relocation bytes"
 0x0045D0A0,th20::NativeParticleAnimationAccess::age_45d0a0,25,matching,100.00,animation_particle_age_timer_25,CORE/RECON-967; docs/ANIMATION_PARTICLE_ANIMATION_ACCESS_25_19_STRICT_EXACT.md
-0x0045D0E0,th20::NativeParticleAnimationAccess::color_ref_45d0e0,19,matching,100.00,animation_particle_color_ref_19,CORE/RECON-967; docs/ANIMATION_PARTICLE_ANIMATION_ACCESS_25_19_STRICT_EXACT.md
+0x0045D0E0,th20::NativeParticleAnimationAccess::color_ref,19,matching,100.00,animation_particle_color_ref_19,CORE/RECON-967; docs/ANIMATION_PARTICLE_ANIMATION_ACCESS_25_19_STRICT_EXACT.md
 0x0044C7B0,th20::SprtID::find_child_handle_44c7b0,127,matching,100.00,animation_child_handle_forward_127,CORE/RECON-968; docs/ANIMATION_CHILD_HANDLE_LOOKUP108127_STRICT_EXACT.md
 0x0044C830,th20::SprtInf::find_child_handle_44c830,108,matching,100.00,animation_child_handle_lookup_108,CORE/RECON-968; docs/ANIMATION_CHILD_HANDLE_LOOKUP108127_STRICT_EXACT.md
 0x0044AB00,th20::SprtGroupInf::clear,284,matching,100.00,animation_file_clear_284,CORE/RECON-969; docs/ANIMATION_FILE_CLEAR284_STRICT_EXACT.md
-0x0044C510,th20::SprtCtrlInf::cleanup_texture_44c510,94,matching,100.00,animation_texture_record_release_94,CORE/RECON-970; docs/ANIMATION_TEXTURE_RELEASE94_STRICT_EXACT.md
-0x0044C430,th20::SprtCtrlInf::release_file_slot_44c430,209,matching,100.00,animation_file_slot_release_209,CORE/RECON-971; docs/ANIMATION_FILE_SLOT_RELEASE209_STRICT_EXACT.md
-0x0044FD30,th20::SprtCtrlInf::detach_file_44fd30,691,matching,100.00,animation_renderer_file_detach_691,CORE/RECON-972; docs/ANIMATION_RENDERER_FILE_DETACH691_STRICT_EXACT.md
+0x0044C510,th20::SprtCtrlInf::cleanup_texture,94,matching,100.00,animation_texture_record_release_94,CORE/RECON-970; docs/ANIMATION_TEXTURE_RELEASE94_STRICT_EXACT.md
+0x0044C430,th20::SprtCtrlInf::release_file_slot,209,matching,100.00,animation_file_slot_release_209,CORE/RECON-971; docs/ANIMATION_FILE_SLOT_RELEASE209_STRICT_EXACT.md
+0x0044FD30,th20::SprtCtrlInf::detach_file,691,matching,100.00,animation_renderer_file_detach_691,CORE/RECON-972; docs/ANIMATION_RENDERER_FILE_DETACH691_STRICT_EXACT.md
 0x0044C2F0,th20::SprtCtrlInf::release_animation,308,matching,100.00,animation_pool_release_308,CORE/RECON-976; docs/ANIMATION_POOL_RELEASE_308_AND_HELPERS_STRICT_EXACT.md
-0x0044C5F0,th20::SprtInf::release_geometry_44c5f0,82,matching,100.00,animation_geometry_release_82,CORE/RECON-976; docs/ANIMATION_POOL_RELEASE_308_AND_HELPERS_STRICT_EXACT.md
-0x0044D970,th20::SprtCtrlInf::belongs_to_pool_44d970,90,matching,100.00,animation_pool_membership_90,CORE/RECON-976; docs/ANIMATION_POOL_RELEASE_308_AND_HELPERS_STRICT_EXACT.md
-0x004497D0,th20::animation_renderer_update_4497d0,150,matching,100.00,animation_renderer_update_150,CORE/RECON-976; docs/ANIMATION_RENDERER_UPDATE150_STRICT_EXACT.md
-0x0044F840,th20::SprtCtrlInf::queue_retired_animation_44f840,411,matching,100.00,animation_queue_retirement_411,CORE/RECON-977; docs/ANIMATION_QUEUE_RETIREMENT411_STRICT_EXACT.md
-0x00450880,th20::animation_renderer_update_if_running_450880,59,matching,100.00,animation_renderer_update_gate_59,CORE/RECON-978; docs/ANIMATION_RENDERER_UPDATE_GATE59_STRICT_EXACT.md
-0x00449A70,th20::animation_renderer_update_secondary_449a70,164,matching,100.00,animation_renderer_update_secondary_164,CORE/RECON-979; docs/ANIMATION_RENDERER_UPDATE_SECONDARY164_STRICT_EXACT.md
-0x00449D20,th20::NativeRendererRandomPulse::random_byte_449d20,92,matching,100.00,animation_renderer_random_pulse_92,CORE/RECON-980; docs/ANIMATION_RENDERER_RANDOM_PULSE92_STRICT_EXACT.md
-0x00449D80,th20::clear_texture_surface_449d80,188,matching,100.00,animation_texture_surface_clear_188,CORE/RECON-981; docs/ANIMATION_TEXTURE_SURFACE_CLEAR188_STRICT_EXACT.md
-0x0044A090,th20::RendererGroup::classify_primary_44a090,382,matching,100.00,animation_renderer_classify_primary_382,CORE/RECON-982; docs/ANIMATION_RENDERER_CLASSIFY382394_STRICT_EXACT.md
-0x0044A210,th20::RendererGroup::classify_secondary_44a210,394,matching,100.00,animation_renderer_classify_secondary_394,CORE/RECON-982; docs/ANIMATION_RENDERER_CLASSIFY382394_STRICT_EXACT.md
-0x00449E40,th20::SprtCtrlInf::select_renderer_group_449e40,347,matching,100.00,animation_renderer_classification_dispatch_347,CORE/RECON-983; docs/ANIMATION_RENDERER_CLASSIFY_DISPATCH347_STRICT_EXACT.md
-0x00449FA0,th20::apply_renderer_staging_449fa0,230,matching,100.00,animation_renderer_staging_apply_230,CORE/RECON-984; docs/ANIMATION_RENDERER_STAGING_APPLY230_STRICT_EXACT.md
+0x0044C5F0,th20::SprtInf::release_geometry,82,matching,100.00,animation_geometry_release_82,CORE/RECON-976; docs/ANIMATION_POOL_RELEASE_308_AND_HELPERS_STRICT_EXACT.md
+0x0044D970,th20::SprtCtrlInf::belongs_to_pool,90,matching,100.00,animation_pool_membership_90,CORE/RECON-976; docs/ANIMATION_POOL_RELEASE_308_AND_HELPERS_STRICT_EXACT.md
+0x004497D0,th20::animation_renderer_update,150,matching,100.00,animation_renderer_update_150,CORE/RECON-976; docs/ANIMATION_RENDERER_UPDATE150_STRICT_EXACT.md
+0x0044F840,th20::SprtCtrlInf::queue_retired_animation,411,matching,100.00,animation_queue_retirement_411,CORE/RECON-977; docs/ANIMATION_QUEUE_RETIREMENT411_STRICT_EXACT.md
+0x00450880,th20::animation_renderer_update_if_running,59,matching,100.00,animation_renderer_update_gate_59,CORE/RECON-978; docs/ANIMATION_RENDERER_UPDATE_GATE59_STRICT_EXACT.md
+0x00449A70,th20::animation_renderer_update_secondary,164,matching,100.00,animation_renderer_update_secondary_164,CORE/RECON-979; docs/ANIMATION_RENDERER_UPDATE_SECONDARY164_STRICT_EXACT.md
+0x00449D20,th20::NativeRendererRandomPulse::random_byte,92,matching,100.00,animation_renderer_random_pulse_92,CORE/RECON-980; docs/ANIMATION_RENDERER_RANDOM_PULSE92_STRICT_EXACT.md
+0x00449D80,th20::clear_texture_surface,188,matching,100.00,animation_texture_surface_clear_188,CORE/RECON-981; docs/ANIMATION_TEXTURE_SURFACE_CLEAR188_STRICT_EXACT.md
+0x0044A090,th20::RendererGroup::classify_primary,382,matching,100.00,animation_renderer_classify_primary_382,CORE/RECON-982; docs/ANIMATION_RENDERER_CLASSIFY382394_STRICT_EXACT.md
+0x0044A210,th20::RendererGroup::classify_secondary,394,matching,100.00,animation_renderer_classify_secondary_394,CORE/RECON-982; docs/ANIMATION_RENDERER_CLASSIFY382394_STRICT_EXACT.md
+0x00449E40,th20::SprtCtrlInf::select_renderer_group,347,matching,100.00,animation_renderer_classification_dispatch_347,CORE/RECON-983; docs/ANIMATION_RENDERER_CLASSIFY_DISPATCH347_STRICT_EXACT.md
+0x00449FA0,th20::apply_renderer_staging,230,matching,100.00,animation_renderer_staging_apply_230,CORE/RECON-984; docs/ANIMATION_RENDERER_STAGING_APPLY230_STRICT_EXACT.md
 0x0044F3D0,th20::SprtCtrlInf::select_draw_layer,806,matching,100.00,animation_renderer_classification_action_806,CORE/RECON-985; docs/ANIMATION_RENDERER_CLASSIFY_ACTION806_STRICT_EXACT.md
 0x0044F720,th20::NativeGraphicsModeAction::set_mode_44f720,280,matching,100.00,animation_graphics_viewport_switch_280,CORE/RECON-986; docs/ANIMATION_GRAPHICS_VIEWPORT_SWITCH280_STRICT_EXACT.md
 0x0044F700,th20::NativeGraphicsModeAction::set_mode_44f700,30,matching,100.00,animation_graphics_viewport_forward_30,CORE/RECON-987; docs/ANIMATION_GRAPHICS_VIEWPORT_FORWARD30_STRICT_EXACT.md
-0x0044A3A0,th20::retire_all_renderer_44a3a0,339,matching,100.00,animation_renderer_all_retire_339,CORE/RECON-988; docs/ANIMATION_RENDERER_ALL_RETIRE339_STRICT_EXACT.md
-0x0044EFC0,th20::SprtCtrlInf::update_descendants_44efc0,261,matching,100.00,animation_pool_event_descendants_261,CORE/RECON-989; docs/ANIMATION_POOL_EVENT_DESCENDANTS261_STRICT_EXACT.md
-0x0044F0D0,th20::SprtID::update_descendants_event_44f0d0,35,matching,100.00,animation_handle_event_descendants_bridge_35,CORE/RECON-990; docs/ANIMATION_HANDLE_EVENT_DESCENDANTS_BRIDGE35_STRICT_EXACT.md
+0x0044A3A0,th20::retire_all_renderer,339,matching,100.00,animation_renderer_all_retire_339,CORE/RECON-988; docs/ANIMATION_RENDERER_ALL_RETIRE339_STRICT_EXACT.md
+0x0044EFC0,th20::SprtCtrlInf::update_descendants,261,matching,100.00,animation_pool_event_descendants_261,CORE/RECON-989; docs/ANIMATION_POOL_EVENT_DESCENDANTS261_STRICT_EXACT.md
+0x0044F0D0,th20::SprtID::update_descendants_event,35,matching,100.00,animation_handle_event_descendants_bridge_35,CORE/RECON-990; docs/ANIMATION_HANDLE_EVENT_DESCENDANTS_BRIDGE35_STRICT_EXACT.md
 0x00449260,th20::SprtCtrlInf::~SprtCtrlInf,138,matching,100.00,animation_pool_destructor_138,CORE/RECON-991; docs/ANIMATION_POOL_DESTRUCTOR138_STRICT_EXACT.md
-0x0044CF10,th20::SprtID::resolve_or_resident_44cf10,56,matching,100.00,animation_handle_resolve_resident_56,CORE/RECON-992; docs/ANIMATION_HANDLE_RESOLVE_RESIDENT56_CALLBACK39_STRICT_EXACT.md
-0x0044F100,th20::SprtID::set_entry_callback_forward_44f100,39,matching,100.00,animation_handle_entry_callback_forward_39,CORE/RECON-992; docs/ANIMATION_HANDLE_RESOLVE_RESIDENT56_CALLBACK39_STRICT_EXACT.md
-0x0044C150,th20::NativeRendererTextureOwner::create_render_target_44c150,139,matching,100.00,animation_render_target_139,CORE/RECON-997; docs/ANIMATION_RENDER_TARGET_139_STRICT_EXACT.md
-0x004883A0,th20::BackGroundInf::mark_finished_4883a0,32,matching,100.00,card_finished_ui_mark_32,CORE/RECON-999; docs/CARD_SPELL_FINISH_FOUR_LEAVES_STRICT_EXACT.md
+0x0044CF10,th20::SprtID::resolve_or_resident,56,matching,100.00,animation_handle_resolve_resident_56,CORE/RECON-992; docs/ANIMATION_HANDLE_RESOLVE_RESIDENT56_CALLBACK39_STRICT_EXACT.md
+0x0044F100,th20::SprtID::set_entry_callback_forward,39,matching,100.00,animation_handle_entry_callback_forward_39,CORE/RECON-992; docs/ANIMATION_HANDLE_RESOLVE_RESIDENT56_CALLBACK39_STRICT_EXACT.md
+0x0044C150,th20::NativeRendererTextureOwner::create_render_target,139,matching,100.00,animation_render_target_139,CORE/RECON-997; docs/ANIMATION_RENDER_TARGET_139_STRICT_EXACT.md
+0x004883A0,th20::BackGroundInf::mark_finished,32,matching,100.00,card_finished_ui_mark_32,CORE/RECON-999; docs/CARD_SPELL_FINISH_FOUR_LEAVES_STRICT_EXACT.md
 0x00488510,th20::ProgressSpell::increment_capture,61,matching,100.00,card_spell_capture_counter_61,CORE/RECON-999; docs/CARD_SPELL_FINISH_FOUR_LEAVES_STRICT_EXACT.md
-0x00488880,th20::CardInf::requires_extra_sound_488880,23,matching,100.00,card_extra_sound_flag_23,CORE/RECON-1000; docs/CARD_FINISH_602_TYPED_SOURCE_AND_41_23_EXACT.md
+0x00488880,th20::CardInf::requires_extra_sound,23,matching,100.00,card_extra_sound_flag_23,CORE/RECON-1000; docs/CARD_FINISH_602_TYPED_SOURCE_AND_41_23_EXACT.md
 0x00477450,th20::SprtInf::activate_display,34,matching,100.00,card_hud_animation_vm_event_34,CORE/RECON-1001; docs/CARD_HUD_CLEANUP_71_22_34_STRICT_EXACT.md
-0x00488900,th20::SprtInf::finish_stage_488900,22,matching,100.00,card_hud_finish_event_bridge_22,CORE/RECON-1001; docs/CARD_HUD_CLEANUP_71_22_34_STRICT_EXACT.md
-0x00488AB0,th20::FrontInf::clear_spell_effects_488ab0,71,matching,100.00,card_hud_spell_cleanup_71,CORE/RECON-1001; docs/CARD_HUD_CLEANUP_71_22_34_STRICT_EXACT.md
+0x00488900,th20::SprtInf::finish_stage,22,matching,100.00,card_hud_finish_event_bridge_22,CORE/RECON-1001; docs/CARD_HUD_CLEANUP_71_22_34_STRICT_EXACT.md
+0x00488AB0,th20::FrontInf::clear_spell_effects,71,matching,100.00,card_hud_spell_cleanup_71,CORE/RECON-1001; docs/CARD_HUD_CLEANUP_71_22_34_STRICT_EXACT.md
 0x004878B0,th20::CardInf::finish_spell,602,matching,100.00,card_finish_spell_602,CORE/RECON-1002; docs/CARD_FINISH_602_STRICT_EXACT.md
-0x004888C0,th20::CardInf::clear_capture_effect_flag_4888c0,29,matching,100.00,card_start_flags_clear_29,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
-0x00488960,th20::CardInf::set_spell_flag9_488960,42,matching,100.00,card_start_bit9_42,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
+0x004888C0,th20::CardInf::clear_capture_effect_flag,29,matching,100.00,card_start_flags_clear_29,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
+0x00488960,th20::CardInf::set_spell_flag9,42,matching,100.00,card_start_bit9_42,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
 0x00488590,th20::ProgressSpell::increment_attempt,61,matching,100.00,card_start_attempt_counter_61,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
-0x004888E0,th20::SprtInf::start_stage_4888e0,22,matching,100.00,card_start_vm_start_22,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
-0x00488A60,th20::FrontInf::start_spell_effects_488a60,71,matching,100.00,card_start_hud_start_71,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
-0x004B90E0,th20::FrontInf::report_spell_result_4b90e0,1522,matching,100.00,card_hud_spell_result_boss_1522,CORE/RECON-1004; docs/CARD_HUD_RESULT_BOSS_1522_STRICT_EXACT.md
+0x004888E0,th20::SprtInf::start_stage,22,matching,100.00,card_start_vm_start_22,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
+0x00488A60,th20::FrontInf::start_spell_effects,71,matching,100.00,card_start_hud_start_71,CORE/RECON-1003; docs/CARD_START_FIVE_225_STRICT_EXACT.md
+0x004B90E0,th20::FrontInf::report_spell_result,1522,matching,100.00,card_hud_spell_result_boss_1522,CORE/RECON-1004; docs/CARD_HUD_RESULT_BOSS_1522_STRICT_EXACT.md
 0x00478130,th20::BombInf::active,42,matching,100.00,card_start_bomb_active_42,CORE/RECON-1006; docs/CARD_START_BOMB_ACTIVE42_STRICT_EXACT.md
 0x00470180,th20::AsciiInf::enqueue_470180,153,matching,100.00,card_ascii_task_queue_153,CORE/RECON-1027; docs/CARD_ASCII_TASK_QUEUE153_STRICT_EXACT.md
-0x0044C0B0,th20::NativeRendererTextureOwner::create_dynamic_texture_44c0b0,155,matching,100.00,animation_dynamic_texture_155,CORE/RECON-1032; docs/ANIMATION_DYNAMIC_TEXTURE_155_STRICT_EXACT.md
+0x0044C0B0,th20::NativeRendererTextureOwner::create_dynamic_texture,155,matching,100.00,animation_dynamic_texture_155,CORE/RECON-1032; docs/ANIMATION_DYNAMIC_TEXTURE_155_STRICT_EXACT.md
 0x00486E80,th20::NativeCardTextPayload::operator(),111,matching,100.00,card_text_callback_111,CORE/RECON-1037; docs/CARD_TEXT_CALLBACK111_STRICT_EXACT.md
-0x004153D0,th20::AflDIB::ensure_format_4153d0,104,matching,100.00,glyph_canvas_format_fallback_104,CORE/RECON-1042; docs/GLYPH_CANVAS_FORMAT104_STRICT_EXACT.md
+0x004153D0,th20::AflDIB::ensure_format,104,matching,100.00,glyph_canvas_format_fallback_104,CORE/RECON-1042; docs/GLYPH_CANVAS_FORMAT104_STRICT_EXACT.md
 0x00415620,th20::AflDIB::device_context_415620,20,matching,100.00,glyph_canvas_device_context_20,CORE/RECON-1043; docs/GLYPH_CANVAS_ACCESSORS_20_20_20_STRICT_EXACT.md
-0x004156A0,th20::AflDIB::bitmap_pixels_4156a0,20,matching,100.00,glyph_canvas_bitmap_pixels_20,CORE/RECON-1043; docs/GLYPH_CANVAS_ACCESSORS_20_20_20_STRICT_EXACT.md
-0x004156C0,th20::AflDIB::pixel_stride_4156c0,20,matching,100.00,glyph_canvas_pixel_stride_20,CORE/RECON-1043; docs/GLYPH_CANVAS_ACCESSORS_20_20_20_STRICT_EXACT.md
+0x004156A0,th20::AflDIB::bitmap_pixels,20,matching,100.00,glyph_canvas_bitmap_pixels_20,CORE/RECON-1043; docs/GLYPH_CANVAS_ACCESSORS_20_20_20_STRICT_EXACT.md
+0x004156C0,th20::AflDIB::pixel_stride,20,matching,100.00,glyph_canvas_pixel_stride_20,CORE/RECON-1043; docs/GLYPH_CANVAS_ACCESSORS_20_20_20_STRICT_EXACT.md
 0x00415640,th20::AflDIB::pixel_format_415640,82,matching,100.00,glyph_pixel_format_lookup_82,CORE/RECON-1045; docs/GLYPH_PIXEL_FORMAT_LOOKUP82_STRICT_EXACT.md
 0x00416360,th20::AflDIB::release_surface_416360,182,matching,100.00,glyph_canvas_release_182,CORE/RECON-1046; docs/GLYPH_CANVAS_RELEASE182_STRICT_EXACT.md
 0x00414200,th20::AflDIB::NativeGlyphCanvasStorage,124,matching,100.00,glyph_canvas_constructor_124,CORE/RECON-1047; docs/GLYPH_CANVAS_CONSTRUCTOR124_STRICT_EXACT.md
-0x00415120,th20::AflDIB::create_gdi_surface_415120,681,matching,100.00,glyph_canvas_create_681,CORE/RECON-1050; docs/GLYPH_CANVAS_CREATE681_STRICT_EXACT.md
-0x00415800,th20::AflDIB::canvas_width_415800,20,matching,100.00,glyph_canvas_width_20,CORE/RECON-1051; docs/GLYPH_CANVAS_WIDTH20_STRICT_EXACT.md
+0x00415120,th20::AflDIB::create_gdi_surface,681,matching,100.00,glyph_canvas_create_681,CORE/RECON-1050; docs/GLYPH_CANVAS_CREATE681_STRICT_EXACT.md
+0x00415800,th20::AflDIB::canvas_width,20,matching,100.00,glyph_canvas_width_20,CORE/RECON-1051; docs/GLYPH_CANVAS_WIDTH20_STRICT_EXACT.md
 0x00414280,th20::NativeGlyphColor4444::NativeGlyphColor4444,22,matching,100.00,glyph_packed_color4444_ctor_22,CORE/RECON-1053; docs/GLYPH_PACKED_COLOR4444_CTOR22_STRICT_EXACT.md
 0x00413EC0,th20::NativeGlyphRenderJob::NativeGlyphRenderJob,132,matching,100.00,glyph_text_job_capture_132,CORE/RECON-1059; docs/GLYPH_TEXT_JOB_CAPTURE132_STRICT_EXACT.md
-0x004162F0,th20::NativeGlyphQueueView::submit_4162f0,56,matching,100.00,glyph_text_queue_submit_56,CORE/RECON-1060; docs/GLYPH_TEXT_QUEUE_SUBMIT56_STRICT_EXACT.md
+0x004162F0,th20::NativeGlyphQueueView::submit,56,matching,100.00,glyph_text_queue_submit_56,CORE/RECON-1060; docs/GLYPH_TEXT_QUEUE_SUBMIT56_STRICT_EXACT.md
 0x004142C0,th20::NativeGlyphRenderJob::~NativeGlyphRenderJob,23,matching,100.00,glyph_text_job_dtor_23,CORE/RECON-1062; docs/GLYPH_TEXT_JOB_DTOR23_STRICT_EXACT.md
-0x00417AB0,th20::AflDIB::invert_alpha_417ab0,542,matching,100.00,glyph_canvas_alpha_invert_542,CORE/RECON-1065; docs/GLYPH_CANVAS_ALPHA542_STRICT_EXACT.md
-0x004155B0,th20::release_glyph_fonts_4155b0,79,matching,100.00,glyph_font_release_79,CORE/RECON-1066; docs/GLYPH_FONT_ARRAY22_RELEASE79_STRICT_EXACT.md
-0x004156E0,th20::measure_glyph_text_4156e0,274,matching,100.00,glyph_text_measure_274,CORE/RECON-1067; docs/GLYPH_TEXT_MEASURE274_STRICT_EXACT.md
+0x00417AB0,th20::AflDIB::invert_alpha,542,matching,100.00,glyph_canvas_alpha_invert_542,CORE/RECON-1065; docs/GLYPH_CANVAS_ALPHA542_STRICT_EXACT.md
+0x004155B0,th20::release_glyph_fonts,79,matching,100.00,glyph_font_release_79,CORE/RECON-1066; docs/GLYPH_FONT_ARRAY22_RELEASE79_STRICT_EXACT.md
+0x004156E0,th20::measure_glyph_text,274,matching,100.00,glyph_text_measure_274,CORE/RECON-1067; docs/GLYPH_TEXT_MEASURE274_STRICT_EXACT.md
 0x004145D0,th20::NativeGlyphRenderJob::operator() const,360,matching,100.00,glyph_texture_upload_360,CORE/RECON-1068; docs/GLYPH_TEXTURE_UPLOAD360_STRICT_EXACT.md
 0x00413BE0,th20::DiagnosticAllocator::release_object<NativeGlyphCanvasStorage>,97,matching,100.00,glyph_canvas_allocator_release_97,CORE/RECON-1070; docs/GLYPH_CANVAS_ALLOCATOR_LIFETIME_97_16_49_62_STRICT_EXACT.md
 0x004147E0,th20::AflDIB::scalar_deleting_destructor,49,matching,100.00,glyph_canvas_scalar_deleting_dtor_49,CORE/RECON-1070; docs/GLYPH_CANVAS_ALLOCATOR_LIFETIME_97_16_49_62_STRICT_EXACT.md
 0x00414460,th20::AflDIB::~NativeGlyphCanvasStorage,62,matching,100.00,glyph_canvas_destructor_62,CORE/RECON-1070; docs/GLYPH_CANVAS_ALLOCATOR_LIFETIME_97_16_49_62_STRICT_EXACT.md
 0x00413C50,th20::DiagnosticAllocator::allocate_object<NativeGlyphCanvasStorage>,73,matching,100.00,glyph_canvas_allocator_allocate_73,CORE/RECON-1071; docs/GLYPH_CANVAS_ALLOCATE73_CLASS_NOEXCEPT_STRICT_EXACT.md
-0x00416140,th20::glyph_task_pump_416140,254,matching,100.00,glyph_text_queue_pump_254,CORE/RECON-1075; docs/GLYPH_TEXT_QUEUE_PUMP254_STRICT_EXACT.md
-0x00410CF0,th20::open_game_input_cp932_410cf0,368,matching,100.00,game_input_cp932_open_368,CORE/RECON-1083; docs/GAME_FILE_CP932_BOSSES_368_493_STRICT_EXACT.md
-0x00410E70,th20::write_game_cp932_file_410e70,493,matching,100.00,game_cp932_write_once_493,CORE/RECON-1083; docs/GAME_FILE_CP932_BOSSES_368_493_STRICT_EXACT.md
-0x00410990,th20::read_game_input_bytes_410990,266,matching,100.00,game_input_bytes_read_266,CORE/RECON-1084; docs/GAME_FILE_INPUT_READ266_STRICT_EXACT.md
-0x00437470,th20::SprtInf::previous_file_437470,29,matching,100.00,animation_legacy_file_29,CORE/RECON-1089; docs/ANIMATION_HANDLE_REFRESH_118_29_STRICT_EXACT.md
-0x0044BCD0,th20::SprtID::rebind_animation_44bcd0,118,matching,100.00,animation_handle_refresh_boss_118,CORE/RECON-1089; docs/ANIMATION_HANDLE_REFRESH_118_29_STRICT_EXACT.md
+0x00416140,th20::glyph_task_pump,254,matching,100.00,glyph_text_queue_pump_254,CORE/RECON-1075; docs/GLYPH_TEXT_QUEUE_PUMP254_STRICT_EXACT.md
+0x00410CF0,th20::open_game_input_cp932,368,matching,100.00,game_input_cp932_open_368,CORE/RECON-1083; docs/GAME_FILE_CP932_BOSSES_368_493_STRICT_EXACT.md
+0x00410E70,th20::write_game_cp932_file,493,matching,100.00,game_cp932_write_once_493,CORE/RECON-1083; docs/GAME_FILE_CP932_BOSSES_368_493_STRICT_EXACT.md
+0x00410990,th20::read_game_input_bytes,266,matching,100.00,game_input_bytes_read_266,CORE/RECON-1084; docs/GAME_FILE_INPUT_READ266_STRICT_EXACT.md
+0x00437470,th20::SprtInf::previous_file,29,matching,100.00,animation_legacy_file_29,CORE/RECON-1089; docs/ANIMATION_HANDLE_REFRESH_118_29_STRICT_EXACT.md
+0x0044BCD0,th20::SprtID::rebind_animation,118,matching,100.00,animation_handle_refresh_boss_118,CORE/RECON-1089; docs/ANIMATION_HANDLE_REFRESH_118_29_STRICT_EXACT.md
 0x00437970,th20::SprtCtrlInf::file_by_index,40,matching,100.00,animation_pool_file_by_index_40,CORE/RECON-1090; docs/ANIMATION_FILE_BY_INDEX40_STRICT_EXACT.md
-0x0044BB10,th20::SprtCtrlInf::blit_surface_rect_44bb10,439,matching,100.00,animation_renderer_surface_blit_439,CORE/RECON-1091; docs/ANIMATION_SURFACE_BLIT439_STRICT_EXACT.md
-0x0044BE40,th20::SprtCtrlInf::blit_surface_effect_44be40,581,matching,100.00,animation_renderer_surface_effect_581,CORE/RECON-1092; docs/ANIMATION_SURFACE_EFFECT581_STRICT_EXACT.md
-0x0044A700,th20::SprtGroupInf::load_resource_44a700,1022,matching,100.00,animation_file_load_resource_1022,CORE/RECON-1093; docs/ANIMATION_FILE_LOAD1022_STRICT_EXACT.md
-0x0044ED40,th20::SprtCtrlInf::preload_anm_44ed40,269,matching,100.00,animation_file_preload_269,CORE/RECON-1097; docs/ANIMATION_FILE_PRELOAD269_STRICT_EXACT.md
-0x0044EB30,th20::SprtCtrlInf::find_or_load_file_44eb30,182,matching,100.00,animation_file_find_or_load_182,CORE/RECON-1098; docs/ANIMATION_FILE_FIND_OR_LOAD182_STRICT_EXACT.md
-0x0044E8F0,th20::SprtCtrlInf::create_uploaded_texture_44e8f0,562,matching,100.00,animation_texture_upload_from_memory_562,CORE/RECON-1100; docs/ANIMATION_TEXTURE_UPLOAD562_STRICT_EXACT.md
+0x0044BB10,th20::SprtCtrlInf::blit_surface_rect,439,matching,100.00,animation_renderer_surface_blit_439,CORE/RECON-1091; docs/ANIMATION_SURFACE_BLIT439_STRICT_EXACT.md
+0x0044BE40,th20::SprtCtrlInf::blit_surface_effect,581,matching,100.00,animation_renderer_surface_effect_581,CORE/RECON-1092; docs/ANIMATION_SURFACE_EFFECT581_STRICT_EXACT.md
+0x0044A700,th20::SprtGroupInf::load_resource,1022,matching,100.00,animation_file_load_resource_1022,CORE/RECON-1093; docs/ANIMATION_FILE_LOAD1022_STRICT_EXACT.md
+0x0044ED40,th20::SprtCtrlInf::preload_anm,269,matching,100.00,animation_file_preload_269,CORE/RECON-1097; docs/ANIMATION_FILE_PRELOAD269_STRICT_EXACT.md
+0x0044EB30,th20::SprtCtrlInf::find_or_load_file,182,matching,100.00,animation_file_find_or_load_182,CORE/RECON-1098; docs/ANIMATION_FILE_FIND_OR_LOAD182_STRICT_EXACT.md
+0x0044E8F0,th20::SprtCtrlInf::create_uploaded_texture,562,matching,100.00,animation_texture_upload_from_memory_562,CORE/RECON-1100; docs/ANIMATION_TEXTURE_UPLOAD562_STRICT_EXACT.md
 0x00451640,th20::accumulate_texel1555,183,matching,100.00,accumulate_texel1555,CORE/RECON-1102; docs/ANIMATION_TEXEL_FOUR_GAME_ORIGIN_692_STRICT_EXACT.md
 0x00451700,th20::accumulate_texel4444,183,matching,100.00,accumulate_texel4444,CORE/RECON-1102; docs/ANIMATION_TEXEL_FOUR_GAME_ORIGIN_692_STRICT_EXACT.md
 0x004517C0,th20::accumulate_texel8332,187,matching,100.00,accumulate_texel8332,CORE/RECON-1102; docs/ANIMATION_TEXEL_FOUR_GAME_ORIGIN_692_STRICT_EXACT.md
 0x00451880,th20::accumulate_texel8888,139,matching,100.00,accumulate_texel8888,CORE/RECON-1102; docs/ANIMATION_TEXEL_FOUR_GAME_ORIGIN_692_STRICT_EXACT.md
-0x00451910,th20::SprtCtrlInf::finalize_uploaded_texture_451910,2745,matching,100.00,animation_texture_finalize_alpha_2745,CORE/RECON-1103; docs/ANIMATION_TEXTURE_FINALIZER2745_STRICT_EXACT.md
-0x0044AC20,th20::SprtCtrlInf::draw_formatted_text_44ac20,417,matching,100.00,animation_renderer_formatted_text_417,CORE/RECON-1104; docs/ANIMATION_RENDERER_FORMATTED_TEXT_417_STRICT_EXACT.md
-0x00437520,th20::particle_effect_info_for_session_437520,26,matching,100.00,particle_effect_info_lookup_26,CORE/RECON-1106; docs/PARTICLE_EFFECT_INFO_LOOKUP26_STRICT_EXACT.md
+0x00451910,th20::SprtCtrlInf::finalize_uploaded_texture,2745,matching,100.00,animation_texture_finalize_alpha_2745,CORE/RECON-1103; docs/ANIMATION_TEXTURE_FINALIZER2745_STRICT_EXACT.md
+0x0044AC20,th20::SprtCtrlInf::draw_formatted_text,417,matching,100.00,animation_renderer_formatted_text_417,CORE/RECON-1104; docs/ANIMATION_RENDERER_FORMATTED_TEXT_417_STRICT_EXACT.md
+0x00437520,th20::particle_effect_info_for_session,26,matching,100.00,particle_effect_info_lookup_26,CORE/RECON-1106; docs/PARTICLE_EFFECT_INFO_LOOKUP26_STRICT_EXACT.md
 0x0045D060,th20::EffectChargePointInf::interrupt,51,matching,100.00,animation_particle_grid_event_51,CORE/RECON-1108; docs/ANIMATION_PARTICLE_GRID_EVENT51_AGGREGATE_TIMER_STRICT_EXACT.md
-0x00449870,th20::animation_list_update_449870,508,matching,100.00,animation_renderer_list_update_primary_508,CORE/RECON-1110; docs/ANIMATION_RENDERER_LIST_508_511_STRICT_EXACT.md
-0x00449B20,th20::animation_list_update_secondary_449b20,511,matching,100.00,animation_renderer_list_update_secondary_511,CORE/RECON-1110; docs/ANIMATION_RENDERER_LIST_508_511_STRICT_EXACT.md
-0x004107A0,th20::game_file_exists_4107a0,157,matching,100.00,game_file_exists_157,CORE/RECON-1114; docs/GAME_FILE_EXISTS157_NATIVE_FRONTIER.md
-0x00445A40,th20::SprtCtrlInf::reset_staging_buffers_445a40,111,matching,100.00,animation_pool_staging_reset_111,CORE/RECON-1115; docs/ANIMATION_POOL_STAGING_RESET111_STRICT_EXACT.md; complete physical 111/111 original and zero relocations
-0x0044C650,th20::SprtInf::color_alpha_44c650,21,matching,100.00,animation_color_alpha_21,CORE/RECON-1116; docs/ANIMATION_FIELD_READ_LEAVES_21_19_STRICT_EXACT.md; whole original native body exact with zero relocations
+0x00449870,th20::animation_list_update,508,matching,100.00,animation_renderer_list_update_primary_508,CORE/RECON-1110; docs/ANIMATION_RENDERER_LIST_508_511_STRICT_EXACT.md
+0x00449B20,th20::animation_list_update_secondary,511,matching,100.00,animation_renderer_list_update_secondary_511,CORE/RECON-1110; docs/ANIMATION_RENDERER_LIST_508_511_STRICT_EXACT.md
+0x004107A0,th20::game_file_exists,157,matching,100.00,game_file_exists_157,CORE/RECON-1114; docs/GAME_FILE_EXISTS157_NATIVE_FRONTIER.md
+0x00445A40,th20::SprtCtrlInf::reset_staging_buffers,111,matching,100.00,animation_pool_staging_reset_111,CORE/RECON-1115; docs/ANIMATION_POOL_STAGING_RESET111_STRICT_EXACT.md; complete physical 111/111 original and zero relocations
+0x0044C650,th20::SprtInf::color_alpha,21,matching,100.00,animation_color_alpha_21,CORE/RECON-1116; docs/ANIMATION_FIELD_READ_LEAVES_21_19_STRICT_EXACT.md; whole original native body exact with zero relocations
 0x0044CB00,th20::SprtInf::vector_484_44cb00,19,matching,100.00,animation_vector_484_19,CORE/RECON-1116; docs/ANIMATION_FIELD_READ_LEAVES_21_19_STRICT_EXACT.md; whole original native body exact with zero relocations
-0x004888A0,th20::CardInf::flag8_value_4888a0,23,matching,100.00,card_flag8_getter_23,CORE/RECON-1117; docs/CARD_FLAG8_GETTER23_STRICT_EXACT.md; entire native original 23B / 11 i386 and zero PE HIGHLOW or E8 and exact 23/23
+0x004888A0,th20::CardInf::flag8_value,23,matching,100.00,card_flag8_getter_23,CORE/RECON-1117; docs/CARD_FLAG8_GETTER23_STRICT_EXACT.md; entire native original 23B / 11 i386 and zero PE HIGHLOW or E8 and exact 23/23
 0x00486F60,th20::CardInf::update_486f60,875,matching,100.00,card_tick_boss_875,CORE/RECON-1118; docs/CARD_TICK_BOSS875_AND_UI32_STRICT_EXACT.md; entire original matching game source
-0x00487B90,th20::BackGroundInf::clear_ui_flag0_487b90,32,matching,100.00,card_tick_ui_clear_32,CORE/RECON-1118; docs/CARD_TICK_BOSS875_AND_UI32_STRICT_EXACT.md; entire original matching game source
+0x00487B90,th20::BackGroundInf::clear_ui_flag0,32,matching,100.00,card_tick_ui_clear_32,CORE/RECON-1118; docs/CARD_TICK_BOSS875_AND_UI32_STRICT_EXACT.md; entire original matching game source
 0x00487B10,th20::CardInf::initialize,121,matching,100.00,card_registration_121,GPT61/EXACT-CARD-CREATION-01; docs/CARD_CREATION_EXACT.md; locked MSVC cold build and complete canonical relocation replay
-0x004885D0,th20::card_tick_callback_4885d0,13,matching,100.00,card_tick_callback_13,GPT61/EXACT-CARD-CREATION-01; docs/CARD_CREATION_EXACT.md; locked MSVC cold build and complete canonical relocation replay
-0x00488680,th20::card_draw_callback_488680,13,matching,100.00,card_draw_callback_13,GPT61/EXACT-CARD-CREATION-01; docs/CARD_CREATION_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x004885D0,th20::card_tick_callback,13,matching,100.00,card_tick_callback_13,GPT61/EXACT-CARD-CREATION-01; docs/CARD_CREATION_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x00488680,th20::card_draw_callback,13,matching,100.00,card_draw_callback_13,GPT61/EXACT-CARD-CREATION-01; docs/CARD_CREATION_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x00487590,th20::CardInf::draw_487590,797,matching,100.00,card_draw_boss_797,CORE/RECON-1120; docs/CARD_DRAW_BOSS797_AND_ASCII_SETTERS75_STRICT_EXACT.md; full original SHA and whole function native exact
 0x00488B00,th20::AsciiInf::set_font,25,matching,100.00,card_draw_ascii_font_25,CORE/RECON-1120; docs/CARD_DRAW_BOSS797_AND_ASCII_SETTERS75_STRICT_EXACT.md; full original SHA and whole function native exact
 0x00488A00,th20::AsciiInf::set_layer,25,matching,100.00,card_draw_ascii_layer_25,CORE/RECON-1120; docs/CARD_DRAW_BOSS797_AND_ASCII_SETTERS75_STRICT_EXACT.md; full original SHA and whole function native exact
 0x00488940,th20::AsciiInf::set_alpha,25,matching,100.00,card_draw_ascii_alpha_25,CORE/RECON-1120; docs/CARD_DRAW_BOSS797_AND_ASCII_SETTERS75_STRICT_EXACT.md; full original SHA and whole function native exact
-0x004872D0,th20::CardInf::process_clock_4872d0,645,matching,100.00,card_clock_boss_645,CORE/RECON-1121; docs/CARD_CLOCK_BOSS645_CALLBACK37_STRICT_EXACT.md; complete original function with true E8 and data targets and independent exact build receipt
-0x00487560,th20::card_clock_update_487560,37,matching,100.00,card_clock_callback_37,CORE/RECON-1121; docs/CARD_CLOCK_BOSS645_CALLBACK37_STRICT_EXACT.md; complete original function with true E8 and data targets and independent exact build receipt
-0x00488740,th20::ReplayInf::primary_record_488740,38,matching,100.00,card_time_primary_archive_38,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md; whole native original exact; raw stride helper origin held review
-0x00488770,th20::ReplayInf::alternate_record_488770,41,matching,100.00,card_time_alternate_archive_41,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md; whole native original exact; raw stride helper origin held review
+0x004872D0,th20::CardInf::process_clock,645,matching,100.00,card_clock_boss_645,CORE/RECON-1121; docs/CARD_CLOCK_BOSS645_CALLBACK37_STRICT_EXACT.md; complete original function with true E8 and data targets and independent exact build receipt
+0x00487560,th20::card_clock_update,37,matching,100.00,card_clock_callback_37,CORE/RECON-1121; docs/CARD_CLOCK_BOSS645_CALLBACK37_STRICT_EXACT.md; complete original function with true E8 and data targets and independent exact build receipt
+0x00488740,th20::ReplayInf::primary_record,38,matching,100.00,card_time_primary_archive_38,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md; whole native original exact; raw stride helper origin held review
+0x00488770,th20::ReplayInf::alternate_record,41,matching,100.00,card_time_alternate_archive_41,CORE/RECON-1122; docs/CARD_TIME_ARCHIVE_ACCESSORS_38_41_NATIVE_EXACT.md; whole native original exact; raw stride helper origin held review
 0x0041CB10,th20::WindowState::current_seconds,346,matching,100.00,window_seconds_clock_boss_346,CORE/RECON-1123; docs/WINDOW_SECONDS_CLOCK346_STRICT_EXACT.md; true original 8 E8 19 HIGHLOW and all complete original 346 byte code
-0x004193C0,th20::window_frame_clock_dispatch_4193c0,32,matching,100.00,window_frame_clock_dispatch_32,CORE/RECON-1124; docs/WINDOW_FRAME_CLOCK_DISPATCH32_STRICT_EXACT.md; native complete 2 E8 2 HIGHLOW and 16 ordinary bytes exact
+0x004193C0,th20::window_frame_clock_dispatch,32,matching,100.00,window_frame_clock_dispatch_32,CORE/RECON-1124; docs/WINDOW_FRAME_CLOCK_DISPATCH32_STRICT_EXACT.md; native complete 2 E8 2 HIGHLOW and 16 ordinary bytes exact
 0x004ABD50,FPSInf::sample_frame_rate,437,matching,100.00,window_frame_device_clock_boss_437,CORE/RECON-1125; docs/WINDOW_FRAME_DEVICE_CLOCK437_STRICT_EXACT.md; 437B exact original with 2 native E8 and 14 HIGHLOW and 373 ordinary bytes
 0x004AC0E0,FPSInf::capture_wall_clock,113,matching,100.00,window_frame_pipeline_113,CORE/RECON-1126; docs/WINDOW_FRAME_PIPELINE113_STRICT_EXACT.md; entire original 113B 3 E8 101 ordinary byte exact
 0x0041CA50,th20::WindowState::active_present_sleep,31,matching,100.00,window_active_repeat_31,CORE/RECON-1129; docs/WINDOW_ACTIVE_REPEAT31_STRICT_EXACT.md; full 31B original and whole no-relocation source exact
-0x0041BFC0,th20::SprtCtrlInf::prepare_frame_41bfc0,88,matching,100.00,window_capture_pending_88,CORE/RECON-1132; docs/WINDOW_CAPTURE_PENDING88_STRICT_EXACT.md; strict whole original 88B/28-i386 and original unique 439B E8
+0x0041BFC0,th20::SprtCtrlInf::prepare_frame,88,matching,100.00,window_capture_pending_88,CORE/RECON-1132; docs/WINDOW_CAPTURE_PENDING88_STRICT_EXACT.md; strict whole original 88B/28-i386 and original unique 439B E8
 0x004199A0,th20::WindowState::present_immediately,164,matching,100.00,window_present_no_wait_164,CORE/RECON-1133; docs/WINDOW_PRESENT_NO_WAIT164_STRICT_EXACT.md; native whole source 164B 9 E8 8 data physical roles exact
 0x00419A50,th20::WindowState::present_paced,385,matching,100.00,window_paced_present_385,CORE/RECON-1134; docs/WINDOW_PACED_PRESENT385_STRICT_EXACT.md; strict native 385B with 12 E8 and 17 PE data positions
 0x00419760,th20::WindowState::prepare_present,574,matching,100.00,window_snapshot_scene_boss_574,CORE/RECON-1135; docs/WINDOW_SNAPSHOT_SCENE574_STRICT_EXACT.md; whole native 574B original 132i/20 E8/12 HIGHLOW/446 ordinary exact
 0x00419C20,th20::WindowState::run_frame_scheduled,433,matching,100.00,window_frame_controller_boss_433,CORE/RECON-1136; docs/WINDOW_FRAME_CONTROLLER_BOSS433_STRICT_EXACT.md; full native original 433B/110-i386 with all 15 E8/18 DIR32 physical fields exact
 0x00419DE0,th20::WindowState::run_frame_fixed_step,583,matching,100.00,window_frame_no_wait_boss_583,CORE/RECON-1137; docs/WINDOW_FRAME_NO_WAIT_BOSS583_STRICT_EXACT.md; original 583B/138i 16 E8/20 data whole strict exact
 0x0041A030,th20::WindowState::run_frame_vsync,370,matching,100.00,window_frame_paced_boss_370,CORE/RECON-1138; docs/WINDOW_FRAME_PACED_BOSS370_STRICT_EXACT.md; full 370B original 15 E8/15 PE data whole source exact
-0x0041DCE0,th20::NativeGraphicsModeAction::set_clip_41dce0,284,matching,100.00,graphics_viewport_clip_284,CORE/RECON-1139; docs/GRAPHICS_VIEWPORT_CLIP284_STRICT_EXACT.md; full native 284B original 67 i386 2 E8/4 data strict source exact
-0x004D9E30,th20::Graphics::bail_out_4d9e30,53,matching,100.00,graphics_worker_close_53,CORE/RECON-1140; docs/GRAPHICS_WORKER_CLOSE53_STRICT_EXACT.md; original whole native 53B/17i 3 E8/1 data exact
-0x004DA120,th20::NativeGraphicsModeAction::prepare_device_4da120,194,matching,100.00,graphics_prepare_device_194,CORE/RECON-1141; docs/GRAPHICS_PREPARE_DEVICE194_STRICT_EXACT.md; whole 194B original 55 i386 3 E8 7 HIGHLOW exact
-0x004DA1F0,th20::NativeGraphicsModeAction::recompute_current_4da1f0,846,matching,100.00,graphics_camera_matrix_boss_846,CORE/RECON-1142; docs/GRAPHICS_CAMERA_MATRIX_BOSS846_STRICT_EXACT.md; full native 846B/194i 7 E8/20 PE data/738 ordinary exact
+0x0041DCE0,th20::NativeGraphicsModeAction::set_clip,284,matching,100.00,graphics_viewport_clip_284,CORE/RECON-1139; docs/GRAPHICS_VIEWPORT_CLIP284_STRICT_EXACT.md; full native 284B original 67 i386 2 E8/4 data strict source exact
+0x004D9E30,th20::Graphics::bail_out,53,matching,100.00,graphics_worker_close_53,CORE/RECON-1140; docs/GRAPHICS_WORKER_CLOSE53_STRICT_EXACT.md; original whole native 53B/17i 3 E8/1 data exact
+0x004DA120,th20::NativeGraphicsModeAction::prepare_device,194,matching,100.00,graphics_prepare_device_194,CORE/RECON-1141; docs/GRAPHICS_PREPARE_DEVICE194_STRICT_EXACT.md; whole 194B original 55 i386 3 E8 7 HIGHLOW exact
+0x004DA1F0,th20::NativeGraphicsModeAction::recompute_current,846,matching,100.00,graphics_camera_matrix_boss_846,CORE/RECON-1142; docs/GRAPHICS_CAMERA_MATRIX_BOSS846_STRICT_EXACT.md; full native 846B/194i 7 E8/20 PE data/738 ordinary exact
 0x004193E0,th20::WindowState::present_scheduled,884,matching,100.00,window_frame_scheduler_boss_884,CORE/RECON-1144; docs/WINDOW_FRAME_SCHEDULER_BOSS884_STRICT_EXACT.md; native full 884B/239i 32 E8 21 HIGHLOW 672 ordinary whole strict exact
 0x004DD840,th20::Graphics::release_surface_targets,136,matching,100.00,graphics_d3d_resource_release_136,CORE/RECON-1145; docs/GRAPHICS_D3D_RESOURCE_RELEASE136_STRICT_EXACT.md; full original 136B/35 x86 13 HIGHLOW original Graphics global offsets exact
 0x0041DB40,th20::SprtCtrlInf::restart_state_41db40,21,matching,100.00,renderer_device_reset_41db40,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md; original source entire 21B 9i native state setter exact
@@ -825,14 +825,14 @@ address,name,size,status,match_percent,unit,evidence
 0x0041DB80,th20::SprtCtrlInf::restart_state_41db80,21,matching,100.00,renderer_device_reset_41db80,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md; original source entire 21B 9i native state setter exact
 0x0041DBA0,th20::SprtCtrlInf::restart_state_41dba0,24,matching,100.00,renderer_device_reset_41dba0,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md; original source entire 24B 9i native state setter exact
 0x0041DBC0,th20::SprtCtrlInf::restart_state_41dbc0,21,matching,100.00,renderer_device_reset_41dbc0,CORE/RECON-1147; docs/RENDERER_DEVICE_RESET_HOOKS108_STRICT_EXACT.md; original source entire 21B 9i native state setter exact
-0x00438C60,th20::NativeAnimationFadeConfig86::interpolate_channel_438c60,86,matching,100.00,animation_fade_config_86,CORE/RECON-1148; docs/ANIMATION_FADE_CONFIG86_STRICT_EXACT.md; complete 86B native 22? instructions all three physical relocations exact
-0x00438DB0,th20::SprtInf::interpolate_secondary_scale_438db0,51,matching,100.00,animation_vector2_438db0,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md; full 51B physical body and single original interpolation E8 exact
+0x00438C60,th20::NativeAnimationFadeConfig86::interpolate_channel,86,matching,100.00,animation_fade_config_86,CORE/RECON-1148; docs/ANIMATION_FADE_CONFIG86_STRICT_EXACT.md; complete 86B native 22? instructions all three physical relocations exact
+0x00438DB0,th20::SprtInf::interpolate_secondary_scale,51,matching,100.00,animation_vector2_438db0,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md; full 51B physical body and single original interpolation E8 exact
 0x00438DF0,th20::SprtInf::interpolate_scale_range,51,matching,100.00,animation_vector2_438df0,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md; full 51B physical body and single original interpolation E8 exact
-0x00438E30,th20::SprtInf::interpolate_uv_scale_438e30,51,matching,100.00,animation_vector2_438e30,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md; full 51B physical body and single original interpolation E8 exact
-0x00438BD0,th20::SprtInf::interpolate_secondary_alpha_438bd0,132,matching,100.00,animation_color_config_438bd0,CORE/RECON-1150; docs/ANIMATION_COLOR_CONFIG274_STRICT_EXACT.md; complete 132B native body and all relocation sites exact
-0x00438CC0,th20::SprtInf::interpolate_rgb_438cc0,142,matching,100.00,animation_color_config_438cc0,CORE/RECON-1150; docs/ANIMATION_COLOR_CONFIG274_STRICT_EXACT.md; complete 142B native body and all relocation sites exact
-0x00438D50,th20::SprtInf::interpolate_primary_rgb_438d50,96,matching,100.00,animation_primary_rgb_438d50,CORE/RECON-1151; docs/ANIMATION_PRIMARY_RGB96_STRICT_EXACT.md; 96B/76 ordinary bytes 5 original reloc fields exact
-0x00438EB0,th20::normalize_coordinates_438eb0,95,matching,100.00,animation_vector2_coordinate_normalize_95,"CORE/RECON-1153; docs/ANIMATION_VECTOR2_COORDINATE_NORMALIZE95_STRICT_EXACT.md; whole native 95B/28-i386, two exact 640x480 data references"
+0x00438E30,th20::SprtInf::interpolate_uv_scale,51,matching,100.00,animation_vector2_438e30,CORE/RECON-1149; docs/ANIMATION_VECTOR2_CONFIG_LEAVES153_STRICT_EXACT.md; full 51B physical body and single original interpolation E8 exact
+0x00438BD0,th20::SprtInf::interpolate_secondary_alpha,132,matching,100.00,animation_color_config_438bd0,CORE/RECON-1150; docs/ANIMATION_COLOR_CONFIG274_STRICT_EXACT.md; complete 132B native body and all relocation sites exact
+0x00438CC0,th20::SprtInf::interpolate_rgb,142,matching,100.00,animation_color_config_438cc0,CORE/RECON-1150; docs/ANIMATION_COLOR_CONFIG274_STRICT_EXACT.md; complete 142B native body and all relocation sites exact
+0x00438D50,th20::SprtInf::interpolate_primary_rgb,96,matching,100.00,animation_primary_rgb_438d50,CORE/RECON-1151; docs/ANIMATION_PRIMARY_RGB96_STRICT_EXACT.md; 96B/76 ordinary bytes 5 original reloc fields exact
+0x00438EB0,th20::normalize_coordinates,95,matching,100.00,animation_vector2_coordinate_normalize_95,"CORE/RECON-1153; docs/ANIMATION_VECTOR2_COORDINATE_NORMALIZE95_STRICT_EXACT.md; whole native 95B/28-i386, two exact 640x480 data references"
 0x00438620,th20::SprtGroupInf::apply_sprite,716,matching,100.00,animation_file_apply_sprite,"CORE/RECON-1155; docs/ANIMATION_FILE_SPRITE_APPLY716_STRICT_EXACT.md; original 716/716 whole-function replay, 696 ordinary bytes + 20 relocation bytes, zero differences"
 0x00451050,th20::SprtGroupInf::spawn_child,604,matching,100.00,animation_file_spawn_child_604,"CORE/RECON-1156; docs/ANIMATION_FILE_SPAWN_CHILD604_STRICT_EXACT.md; whole 604/604 strict native replay, 528 ordinary bytes + 76 relocation bytes, zero differences"
 0x004512B0,th20::SprtGroupInf::spawn_child_and_update,619,matching,100.00,animation_file_spawn_child_update_619,"CORE/RECON-1158; docs/ANIMATION_FILE_SPAWN_CHILD_UPDATE619_STRICT_EXACT.md; whole 619/619 strict exact, 551 ordinary bytes + 68 relocation bytes"
@@ -845,33 +845,33 @@ address,name,size,status,match_percent,unit,evidence
 0x00439280,th20::SprtInf::set_rotation_speed,76,matching,100.00,animation_vm_set_rotation_speed_39280,CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; complete original native body strict exact
 0x00439390,th20::SprtInf::set_scale_speed,62,matching,100.00,animation_vm_set_scale_speed_39390,CORE/RECON-1160; docs/ANIMATION_VM_OPCODE_LEAVES_EXACT.md; complete original native body strict exact
 0x004887D0,th20::CardInf::elapsed_4887d0,35,matching,100.00,card_capture_timeout_35,CORE/RECON-1120; docs/CARD_CAPTURE_TIMEOUT35_STRICT_EXACT.md
-0x00487BB0,th20::CardInf::refresh_487bb0,123,matching,100.00,card_capture_refresh_123,CORE/RECON-1121; docs/CARD_CAPTURE_REFRESH123_STRICT_EXACT.md
-0x00450850,th20::SprtID::bind_owner_450850,30,matching,100.00,bomb_pulse_handle_owner_30,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
+0x00487BB0,th20::CardInf::refresh,123,matching,100.00,card_capture_refresh_123,CORE/RECON-1121; docs/CARD_CAPTURE_REFRESH123_STRICT_EXACT.md
+0x00450850,th20::SprtID::bind_owner,30,matching,100.00,bomb_pulse_handle_owner_30,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
 0x00479060,th20::PlayerInf::set_invulnerability_479060,32,matching,100.00,bomb_pulse_invulnerability_32,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
-0x004790A0,th20::PlayerInf::mark_bomb_used_4790a0,26,matching,100.00,bomb_pulse_flag2_26,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
+0x004790A0,th20::PlayerInf::mark_bomb_used,26,matching,100.00,bomb_pulse_flag2_26,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
 0x00477F40,th20::EnemyCtrlInf::advance_477f40,28,matching,100.00,bomb_pulse_enemy_counter_28,CORE/RECON-1122; docs/BOMB_PULSE_START500_CLOSURE.md
-0x00478380,th20::bomb_pulse_animation_callback_478380,20,matching,100.00,bomb_pulse_callback_20,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
+0x00478380,th20::bomb_pulse_animation_callback,20,matching,100.00,bomb_pulse_callback_20,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00478610,th20::NativeBombPulseAnimationDelegate::update_478610,39,matching,100.00,bomb_pulse_animation_update_39,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00450320,th20::SprtInf::set_position_forward_450320,33,matching,100.00,bomb_pulse_animation_position_relay_33,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
-0x004502F0,th20::SprtCtrlInf::set_animation_position_4502f0,40,matching,100.00,bomb_pulse_animation_pool_position_40,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
+0x004502F0,th20::SprtCtrlInf::set_animation_position,40,matching,100.00,bomb_pulse_animation_pool_position_40,CORE/RECON-1123; docs/BOMB_PULSE_CALLBACK_CHAIN_STRICT_EXACT.md
 0x00423BF0,ScreenInf::initialize_423bf0,637,matching,100.00,screen_init_boss_637,CORE/RECON-1124; docs/SCREEN_INITIALIZE_BOSS637_STRICT_EXACT.md
-0x00425090,th20::screen_effect_default_425090,37,matching,100.00,screen_effect_default_37,CORE/RECON-1125; docs/SCREEN_EFFECT_FACTORY_37_81_STRICT_EXACT.md
-0x004250F0,th20::screen_factory_4250f0,81,matching,100.00,screen_effect_factory_81,CORE/RECON-1125; docs/SCREEN_EFFECT_FACTORY_37_81_STRICT_EXACT.md
+0x00425090,th20::screen_effect_default,37,matching,100.00,screen_effect_default_37,CORE/RECON-1125; docs/SCREEN_EFFECT_FACTORY_37_81_STRICT_EXACT.md
+0x004250F0,th20::screen_factory,81,matching,100.00,screen_effect_factory_81,CORE/RECON-1125; docs/SCREEN_EFFECT_FACTORY_37_81_STRICT_EXACT.md
 0x004233B0,ScreenInf::ScreenInf,187,matching,100.00,screen_inf_constructor_187,CORE/RECON-1126; docs/SCREEN_INF_LIFECYCLE_67_187_29_STRICT_EXACT.md
 0x00422D40,th20::DiagnosticAllocator::allocate_object<ScreenInf>,67,matching,100.00,screen_inf_allocate_67,CORE/RECON-1126; docs/SCREEN_INF_LIFECYCLE_67_187_29_STRICT_EXACT.md
-0x00425070,th20::screen_shutdown_425070,29,matching,100.00,screen_inf_shutdown_29,CORE/RECON-1126; docs/SCREEN_INF_LIFECYCLE_67_187_29_STRICT_EXACT.md
-0x004240C0,th20::screen_update_fade_out_4240c0,180,matching,100.00,screen_fade_out_180,CORE/RECON-1127; docs/SCREEN_FADE_OUT_UPDATE_180_STRICT_EXACT.md
-0x00424180,th20::screen_update_hold_424180,221,matching,100.00,screen_hold_update_221,CORE/RECON-1128; docs/SCREEN_HOLD_UPDATE_221_STRICT_EXACT.md
-0x00424260,th20::screen_update_fade_in_424260,239,matching,100.00,screen_fade_in_239,CORE/RECON-1129; docs/SCREEN_FADE_IN_UPDATE_239_STRICT_EXACT.md
-0x00424460,th20::screen_update_solid_424460,82,matching,100.00,screen_solid_update_82,CORE/RECON-1130; docs/SCREEN_SOLID_UPDATE_82_STRICT_EXACT.md
-0x00424E00,th20::screen_draw_solid_424e00,128,matching,100.00,screen_draw_solid_128,CORE/RECON-1131; docs/SCREEN_DRAW_SOLID_128_STRICT_EXACT.md
-0x00424F30,th20::screen_draw_fade_424f30,105,matching,100.00,screen_draw_fade_105,CORE/RECON-1132; docs/SCREEN_DRAW_FADE_105_STRICT_EXACT.md
-0x00424E80,th20::screen_draw_hold_424e80,172,matching,100.00,screen_draw_hold_172,CORE/RECON-1133; docs/SCREEN_DRAW_HOLD_172_STRICT_EXACT.md
-0x00424FA0,th20::screen_draw_flash_424fa0,202,matching,100.00,screen_draw_flash_202,CORE/RECON-1134; docs/SCREEN_DRAW_FLASH_202_STRICT_EXACT.md
-0x00424080,th20::SprtCtrlInf::reset_sprite_cache_424080,24,matching,100.00,renderer_reset_sprite_cache_424080,CORE/RECON-1136; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md
-0x004240A0,th20::SprtCtrlInf::reset_color_cache_4240a0,21,matching,100.00,renderer_reset_color_cache_4240a0,CORE/RECON-1137; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md
-0x00423650,th20::screen_draw_rect_423650,1407,matching,100.00,screen_draw_rectangle_1407,CORE/RECON-1138; docs/SCREEN_DRAW_RECTANGLE_1407_STRICT_EXACT.md
-0x004249F0,th20::screen_update_shake_4249f0,1040,matching,100.00,screen_shake_update_1040,CORE/RECON-1139; docs/SCREEN_SHAKE_UPDATE_1040_SOURCE_RECONSTRUCTION.md
+0x00425070,th20::screen_shutdown,29,matching,100.00,screen_inf_shutdown_29,CORE/RECON-1126; docs/SCREEN_INF_LIFECYCLE_67_187_29_STRICT_EXACT.md
+0x004240C0,th20::screen_update_fade_out,180,matching,100.00,screen_fade_out_180,CORE/RECON-1127; docs/SCREEN_FADE_OUT_UPDATE_180_STRICT_EXACT.md
+0x00424180,th20::screen_update_hold,221,matching,100.00,screen_hold_update_221,CORE/RECON-1128; docs/SCREEN_HOLD_UPDATE_221_STRICT_EXACT.md
+0x00424260,th20::screen_update_fade_in,239,matching,100.00,screen_fade_in_239,CORE/RECON-1129; docs/SCREEN_FADE_IN_UPDATE_239_STRICT_EXACT.md
+0x00424460,th20::screen_update_solid,82,matching,100.00,screen_solid_update_82,CORE/RECON-1130; docs/SCREEN_SOLID_UPDATE_82_STRICT_EXACT.md
+0x00424E00,th20::screen_draw_solid,128,matching,100.00,screen_draw_solid_128,CORE/RECON-1131; docs/SCREEN_DRAW_SOLID_128_STRICT_EXACT.md
+0x00424F30,th20::screen_draw_fade,105,matching,100.00,screen_draw_fade_105,CORE/RECON-1132; docs/SCREEN_DRAW_FADE_105_STRICT_EXACT.md
+0x00424E80,th20::screen_draw_hold,172,matching,100.00,screen_draw_hold_172,CORE/RECON-1133; docs/SCREEN_DRAW_HOLD_172_STRICT_EXACT.md
+0x00424FA0,th20::screen_draw_flash,202,matching,100.00,screen_draw_flash_202,CORE/RECON-1134; docs/SCREEN_DRAW_FLASH_202_STRICT_EXACT.md
+0x00424080,th20::SprtCtrlInf::reset_sprite_cache,24,matching,100.00,renderer_reset_sprite_cache_424080,CORE/RECON-1136; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md
+0x004240A0,th20::SprtCtrlInf::reset_color_cache,21,matching,100.00,renderer_reset_color_cache_4240a0,CORE/RECON-1137; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md
+0x00423650,th20::screen_draw_rect,1407,matching,100.00,screen_draw_rectangle_1407,CORE/RECON-1138; docs/SCREEN_DRAW_RECTANGLE_1407_STRICT_EXACT.md
+0x004249F0,th20::screen_update_shake,1040,matching,100.00,screen_shake_update_1040,CORE/RECON-1139; docs/SCREEN_SHAKE_UPDATE_1040_SOURCE_RECONSTRUCTION.md
 0x004C4940,PlayerInf::motion_parameter_00_value,20,matching,100.00,player_motion_parameter_00_value,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
 0x004C4920,PlayerInf::motion_parameter_04_value,20,matching,100.00,player_motion_parameter_04_value,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
 0x004C4900,PlayerInf::motion_parameter_08_value,20,matching,100.00,player_motion_parameter_08_value,docs/ITEM_UPDATE_DEPENDENCY_ACCESSORS_EXACT.md
@@ -958,7 +958,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004371F0,th20::SprtInf::copy_base,34,matching,100.00,animation_copy_base,docs/ANIMATION_BINDING_LEAF_FUNCTIONS_EXACT.md; original 0x4c0-byte AnimationBase memcpy wrapper called by template loader
 0x004388F0,th20::SprtInf::interrupt,79,matching,100.00,animation_interrupt,docs/ANIMATION_CALLBACK_RECONSTRUCTION.md; original virtual callback +0x10 and AnimationBase+0x438 event publication
 0x00446BF0,th20::SprtInf::set_callback,28,matching,100.00,animation_set_callback,docs/ANIMATION_CALLBACK_RECONSTRUCTION.md; original Animation+0x568 callback publication and pointer return
-0x00416420,th20::AflDIB::composite_glyph_mask_416420,2245,matching,100.00,glyph_composite_mask_2245,docs/GLYPH_MASK_COMPOSITE2245_STRICT_EXACT.md
+0x00416420,th20::AflDIB::composite_glyph_mask,2245,matching,100.00,glyph_composite_mask_2245,docs/GLYPH_MASK_COMPOSITE2245_STRICT_EXACT.md
 0x00487C30,th20::CardInf::Start,1896,matching,100.00,card_start_spell_1896,docs/CARD_START1896_STRICT_EXACT.md
 0x00415830,th20::native_text_core_415830,2227,matching,100.00,glyph_text_core_2227,docs/GLYPH_TEXT_CORE2227_STRICT_EXACT.md
 0x004FFA10,PlayerInf::apply_move_delta,555,matching,100.00,player_apply_move_delta_555,docs/PLAYER_MOVEMENT555_STRICT_EXACT.md; locked MSVC cold build and complete canonical relocation replay
@@ -1001,82 +1001,82 @@ address,name,size,status,match_percent,unit,evidence
 0x004DC120,th20::Graphics::text_detection_disabled,26,matching,100.00,graphics_text_detection_disabled,CLAUDE/EXACT-003; docs/GRAPHICS_VIEWPORT_LAYOUT_RECONSTRUCTION.md
 0x004DAB80,th20::WindowState::reset_delay_value,20,matching,100.00,window_reset_delay_value,CLAUDE/EXACT-003; docs/GRAPHICS_VIEWPORT_LAYOUT_RECONSTRUCTION.md
 0x004D9E70,th20::WindowState::add_reset_delay,34,matching,100.00,window_add_reset_delay,CLAUDE/EXACT-003; docs/GRAPHICS_VIEWPORT_LAYOUT_RECONSTRUCTION.md
-0x0044EE70,th20::SprtCtrlInf::clear_view_selection_44ee70,24,matching,100.00,animation_pool_clear_view_selection_44ee70,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x004508C0,th20::update_secondary_renderers_4508c0,13,matching,100.00,animation_pool_update_secondary_renderers_4508c0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x004508D0,th20::draw_renderer_group_0_4508d0,15,matching,100.00,animation_pool_draw_renderer_group_0_4508d0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x004508E0,th20::draw_renderer_group_1_4508e0,15,matching,100.00,animation_pool_draw_renderer_group_1_4508e0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x004508F0,th20::draw_renderer_group_4_4508f0,15,matching,100.00,animation_pool_draw_renderer_group_4_4508f0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450900,th20::draw_renderer_group_15_450900,15,matching,100.00,animation_pool_draw_renderer_group_15_450900,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450910,th20::draw_renderer_group_2_450910,15,matching,100.00,animation_pool_draw_renderer_group_2_450910,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450920,th20::draw_renderer_group_18_450920,15,matching,100.00,animation_pool_draw_renderer_group_18_450920,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450930,th20::draw_renderer_group_7_450930,15,matching,100.00,animation_pool_draw_renderer_group_7_450930,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450940,th20::draw_renderer_group_8_450940,15,matching,100.00,animation_pool_draw_renderer_group_8_450940,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450950,th20::draw_renderer_group_9_450950,15,matching,100.00,animation_pool_draw_renderer_group_9_450950,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450960,th20::draw_renderer_group_10_450960,15,matching,100.00,animation_pool_draw_renderer_group_10_450960,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450970,th20::draw_renderer_group_16_450970,15,matching,100.00,animation_pool_draw_renderer_group_16_450970,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450980,th20::draw_renderer_group_17_450980,15,matching,100.00,animation_pool_draw_renderer_group_17_450980,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450990,th20::draw_renderer_group_32_450990,15,matching,100.00,animation_pool_draw_renderer_group_32_450990,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x004509A0,th20::draw_renderer_group_33_4509a0,15,matching,100.00,animation_pool_draw_renderer_group_33_4509a0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x004509B0,th20::draw_renderer_group_37_4509b0,15,matching,100.00,animation_pool_draw_renderer_group_37_4509b0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x004509C0,th20::draw_renderer_group_38_4509c0,15,matching,100.00,animation_pool_draw_renderer_group_38_4509c0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x004509D0,th20::draw_renderer_group_34_4509d0,15,matching,100.00,animation_pool_draw_renderer_group_34_4509d0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x004509E0,th20::draw_renderer_group_35_4509e0,15,matching,100.00,animation_pool_draw_renderer_group_35_4509e0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x004509F0,th20::draw_renderer_group_36_4509f0,15,matching,100.00,animation_pool_draw_renderer_group_36_4509f0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450A00,th20::draw_renderer_group_29_450a00,15,matching,100.00,animation_pool_draw_renderer_group_29_450a00,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450A10,th20::draw_renderer_group_26_450a10,26,matching,100.00,animation_pool_draw_renderer_group_26_450a10,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450A30,th20::draw_renderer_group_30_450a30,15,matching,100.00,animation_pool_draw_renderer_group_30_450a30,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450A40,th20::draw_renderer_group_31_450a40,15,matching,100.00,animation_pool_draw_renderer_group_31_450a40,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450A50,th20::draw_renderer_group_3_450a50,26,matching,100.00,animation_pool_draw_renderer_group_3_450a50,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450A70,th20::draw_renderer_group_5_450a70,15,matching,100.00,animation_pool_draw_renderer_group_5_450a70,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450A80,th20::draw_renderer_group_11_450a80,15,matching,100.00,animation_pool_draw_renderer_group_11_450a80,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450A90,th20::draw_renderer_group_6_450a90,26,matching,100.00,animation_pool_draw_renderer_group_6_450a90,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450AB0,th20::draw_renderer_group_19_450ab0,15,matching,100.00,animation_pool_draw_renderer_group_19_450ab0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450AC0,th20::draw_renderer_group_12_450ac0,26,matching,100.00,animation_pool_draw_renderer_group_12_450ac0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450AE0,th20::draw_renderer_group_25_450ae0,15,matching,100.00,animation_pool_draw_renderer_group_25_450ae0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450AF0,th20::draw_renderer_group_24_450af0,26,matching,100.00,animation_pool_draw_renderer_group_24_450af0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450B10,th20::draw_renderer_group_22_450b10,15,matching,100.00,animation_pool_draw_renderer_group_22_450b10,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450B20,th20::draw_renderer_group_23_450b20,15,matching,100.00,animation_pool_draw_renderer_group_23_450b20,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450B30,th20::draw_renderer_group_21_450b30,15,matching,100.00,animation_pool_draw_renderer_group_21_450b30,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450B40,th20::draw_renderer_group_20_450b40,26,matching,100.00,animation_pool_draw_renderer_group_20_450b40,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450B60,th20::draw_renderer_group_28_450b60,15,matching,100.00,animation_pool_draw_renderer_group_28_450b60,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450B70,th20::draw_renderer_group_27_450b70,26,matching,100.00,animation_pool_draw_renderer_group_27_450b70,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450B90,th20::draw_renderer_group_49_450b90,15,matching,100.00,animation_pool_draw_renderer_group_49_450b90,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450BA0,th20::draw_renderer_group_50_450ba0,15,matching,100.00,animation_pool_draw_renderer_group_50_450ba0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450BB0,th20::draw_renderer_group_54_450bb0,15,matching,100.00,animation_pool_draw_renderer_group_54_450bb0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450BC0,th20::draw_renderer_group_55_450bc0,15,matching,100.00,animation_pool_draw_renderer_group_55_450bc0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450BD0,th20::draw_renderer_group_51_450bd0,15,matching,100.00,animation_pool_draw_renderer_group_51_450bd0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450BE0,th20::draw_renderer_group_52_450be0,15,matching,100.00,animation_pool_draw_renderer_group_52_450be0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450BF0,th20::draw_renderer_group_53_450bf0,15,matching,100.00,animation_pool_draw_renderer_group_53_450bf0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450C00,th20::draw_renderer_group_46_450c00,15,matching,100.00,animation_pool_draw_renderer_group_46_450c00,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450C10,th20::draw_renderer_group_45_450c10,26,matching,100.00,animation_pool_draw_renderer_group_45_450c10,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450C30,th20::draw_renderer_group_47_450c30,15,matching,100.00,animation_pool_draw_renderer_group_47_450c30,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450C40,th20::draw_renderer_group_48_450c40,15,matching,100.00,animation_pool_draw_renderer_group_48_450c40,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450C50,th20::draw_renderer_group_14_450c50,15,matching,100.00,animation_pool_draw_renderer_group_14_450c50,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x00450C60,th20::draw_renderer_group_13_450c60,15,matching,100.00,animation_pool_draw_renderer_group_13_450c60,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
-0x004DC5F0,th20::graphics_begin_frame_4dc5f0,449,matching,100.00,graphics_begin_frame_4dc5f0,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
-0x004DD1C0,th20::graphics_clear_scene_depth_4dd1c0,275,matching,100.00,graphics_clear_scene_depth_4dd1c0,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
-0x004DD2E0,th20::graphics_clear_overlay_depth_4dd2e0,275,matching,100.00,graphics_clear_overlay_depth_4dd2e0,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
-0x004DD400,th20::graphics_select_backbuffer_4dd400,135,matching,100.00,graphics_select_backbuffer_4dd400,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
-0x004DC7C0,th20::graphics_clear_view_points_4dc7c0,240,matching,100.00,graphics_clear_view_points_4dc7c0,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
+0x0044EE70,th20::SprtCtrlInf::clear_view_selection,24,matching,100.00,animation_pool_clear_view_selection_44ee70,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x004508C0,th20::update_secondary_renderers,13,matching,100.00,animation_pool_update_secondary_renderers_4508c0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x004508D0,th20::draw_renderer_group_0,15,matching,100.00,animation_pool_draw_renderer_group_0_4508d0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x004508E0,th20::draw_renderer_group_1,15,matching,100.00,animation_pool_draw_renderer_group_1_4508e0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x004508F0,th20::draw_renderer_group_4,15,matching,100.00,animation_pool_draw_renderer_group_4_4508f0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450900,th20::draw_renderer_group_15,15,matching,100.00,animation_pool_draw_renderer_group_15_450900,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450910,th20::draw_renderer_group_2,15,matching,100.00,animation_pool_draw_renderer_group_2_450910,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450920,th20::draw_renderer_group_18,15,matching,100.00,animation_pool_draw_renderer_group_18_450920,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450930,th20::draw_renderer_group_7,15,matching,100.00,animation_pool_draw_renderer_group_7_450930,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450940,th20::draw_renderer_group_8,15,matching,100.00,animation_pool_draw_renderer_group_8_450940,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450950,th20::draw_renderer_group_9,15,matching,100.00,animation_pool_draw_renderer_group_9_450950,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450960,th20::draw_renderer_group_10,15,matching,100.00,animation_pool_draw_renderer_group_10_450960,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450970,th20::draw_renderer_group_16,15,matching,100.00,animation_pool_draw_renderer_group_16_450970,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450980,th20::draw_renderer_group_17,15,matching,100.00,animation_pool_draw_renderer_group_17_450980,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450990,th20::draw_renderer_group_32,15,matching,100.00,animation_pool_draw_renderer_group_32_450990,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x004509A0,th20::draw_renderer_group_33,15,matching,100.00,animation_pool_draw_renderer_group_33_4509a0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x004509B0,th20::draw_renderer_group_37,15,matching,100.00,animation_pool_draw_renderer_group_37_4509b0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x004509C0,th20::draw_renderer_group_38,15,matching,100.00,animation_pool_draw_renderer_group_38_4509c0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x004509D0,th20::draw_renderer_group_34,15,matching,100.00,animation_pool_draw_renderer_group_34_4509d0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x004509E0,th20::draw_renderer_group_35,15,matching,100.00,animation_pool_draw_renderer_group_35_4509e0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x004509F0,th20::draw_renderer_group_36,15,matching,100.00,animation_pool_draw_renderer_group_36_4509f0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450A00,th20::draw_renderer_group_29,15,matching,100.00,animation_pool_draw_renderer_group_29_450a00,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450A10,th20::draw_renderer_group_26,26,matching,100.00,animation_pool_draw_renderer_group_26_450a10,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450A30,th20::draw_renderer_group_30,15,matching,100.00,animation_pool_draw_renderer_group_30_450a30,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450A40,th20::draw_renderer_group_31,15,matching,100.00,animation_pool_draw_renderer_group_31_450a40,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450A50,th20::draw_renderer_group_3,26,matching,100.00,animation_pool_draw_renderer_group_3_450a50,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450A70,th20::draw_renderer_group_5,15,matching,100.00,animation_pool_draw_renderer_group_5_450a70,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450A80,th20::draw_renderer_group_11,15,matching,100.00,animation_pool_draw_renderer_group_11_450a80,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450A90,th20::draw_renderer_group_6,26,matching,100.00,animation_pool_draw_renderer_group_6_450a90,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450AB0,th20::draw_renderer_group_19,15,matching,100.00,animation_pool_draw_renderer_group_19_450ab0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450AC0,th20::draw_renderer_group_12,26,matching,100.00,animation_pool_draw_renderer_group_12_450ac0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450AE0,th20::draw_renderer_group_25,15,matching,100.00,animation_pool_draw_renderer_group_25_450ae0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450AF0,th20::draw_renderer_group_24,26,matching,100.00,animation_pool_draw_renderer_group_24_450af0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450B10,th20::draw_renderer_group_22,15,matching,100.00,animation_pool_draw_renderer_group_22_450b10,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450B20,th20::draw_renderer_group_23,15,matching,100.00,animation_pool_draw_renderer_group_23_450b20,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450B30,th20::draw_renderer_group_21,15,matching,100.00,animation_pool_draw_renderer_group_21_450b30,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450B40,th20::draw_renderer_group_20,26,matching,100.00,animation_pool_draw_renderer_group_20_450b40,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450B60,th20::draw_renderer_group_28,15,matching,100.00,animation_pool_draw_renderer_group_28_450b60,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450B70,th20::draw_renderer_group_27,26,matching,100.00,animation_pool_draw_renderer_group_27_450b70,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450B90,th20::draw_renderer_group_49,15,matching,100.00,animation_pool_draw_renderer_group_49_450b90,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450BA0,th20::draw_renderer_group_50,15,matching,100.00,animation_pool_draw_renderer_group_50_450ba0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450BB0,th20::draw_renderer_group_54,15,matching,100.00,animation_pool_draw_renderer_group_54_450bb0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450BC0,th20::draw_renderer_group_55,15,matching,100.00,animation_pool_draw_renderer_group_55_450bc0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450BD0,th20::draw_renderer_group_51,15,matching,100.00,animation_pool_draw_renderer_group_51_450bd0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450BE0,th20::draw_renderer_group_52,15,matching,100.00,animation_pool_draw_renderer_group_52_450be0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450BF0,th20::draw_renderer_group_53,15,matching,100.00,animation_pool_draw_renderer_group_53_450bf0,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450C00,th20::draw_renderer_group_46,15,matching,100.00,animation_pool_draw_renderer_group_46_450c00,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450C10,th20::draw_renderer_group_45,26,matching,100.00,animation_pool_draw_renderer_group_45_450c10,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450C30,th20::draw_renderer_group_47,15,matching,100.00,animation_pool_draw_renderer_group_47_450c30,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450C40,th20::draw_renderer_group_48,15,matching,100.00,animation_pool_draw_renderer_group_48_450c40,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450C50,th20::draw_renderer_group_14,15,matching,100.00,animation_pool_draw_renderer_group_14_450c50,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x00450C60,th20::draw_renderer_group_13,15,matching,100.00,animation_pool_draw_renderer_group_13_450c60,CLAUDE/EXACT-004; docs/ANIMATION_POOL_DRAW_CALLBACKS_RECONSTRUCTION.md
+0x004DC5F0,th20::graphics_begin_frame,449,matching,100.00,graphics_begin_frame,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
+0x004DD1C0,th20::graphics_clear_scene_depth,275,matching,100.00,graphics_clear_scene_depth,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
+0x004DD2E0,th20::graphics_clear_overlay_depth,275,matching,100.00,graphics_clear_overlay_depth,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
+0x004DD400,th20::graphics_select_backbuffer,135,matching,100.00,graphics_select_backbuffer,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
+0x004DC7C0,th20::graphics_clear_view_points,240,matching,100.00,graphics_clear_view_points,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
 0x004DE1F0,th20::register_graphics_chain,359,matching,100.00,graphics_register_chain,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
 0x004D9EA0,th20::load_version_data,187,matching,100.00,graphics_load_version_data,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
 0x004DBCE0,th20::Graphics::apply_render_offset,132,matching,100.00,graphics_apply_render_offset,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
-0x004DD600,th20::graphics_startup_4dd600,300,matching,100.00,graphics_startup_4dd600,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
-0x004DD820,th20::SprtCtrlInf::reset_layer_marker_4dd820,21,matching,100.00,animation_pool_reset_layer_marker_4dd820,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
-0x004DC8B0,th20::graphics_draw_world_4dc8b0,2307,matching,100.00,graphics_draw_world_4dc8b0,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
-0x004D9120,th20::graphics_draw_scene_4d9120,238,matching,100.00,graphics_draw_scene_4d9120,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
-0x004D8E90,th20::graphics_draw_overlay_4d8e90,225,matching,100.00,graphics_draw_overlay_4d8e90,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
-0x004D8F80,th20::graphics_draw_front_4d8f80,191,matching,100.00,graphics_draw_front_4d8f80,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
-0x004D9040,th20::graphics_draw_frame_4d9040,214,matching,100.00,graphics_draw_frame_4d9040,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
+0x004DD600,th20::graphics_startup,300,matching,100.00,graphics_startup,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
+0x004DD820,th20::SprtCtrlInf::reset_layer_marker,21,matching,100.00,animation_pool_reset_layer_marker_4dd820,CLAUDE/EXACT-005; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
+0x004DC8B0,th20::graphics_draw_world,2307,matching,100.00,graphics_draw_world,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
+0x004D9120,th20::graphics_draw_scene,238,matching,100.00,graphics_draw_scene,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
+0x004D8E90,th20::graphics_draw_overlay,225,matching,100.00,graphics_draw_overlay,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
+0x004D8F80,th20::graphics_draw_front,191,matching,100.00,graphics_draw_front,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
+0x004D9040,th20::graphics_draw_frame,214,matching,100.00,graphics_draw_frame,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
 0x0044C570,th20::SprtInf::submit_draw,26,matching,100.00,animation_surface_sprite_submit_draw_44c570,CLAUDE/EXACT-006; docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md
-0x004DD730,th20::Graphics::release_scenes_4dd730,234,matching,100.00,graphics_release_scenes_4dd730,CLAUDE/EXACT-007; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md
-0x004DA540,th20::Graphics::update_scene_4da540,1402,matching,100.00,graphics_update_scene_4da540,CLAUDE/EXACT-007; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md
-0x004DC510,th20::graphics_update_4dc510,218,matching,100.00,graphics_update_4dc510,CLAUDE/EXACT-007; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md
+0x004DD730,th20::Graphics::release_scenes,234,matching,100.00,graphics_release_scenes_4dd730,CLAUDE/EXACT-007; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md
+0x004DA540,th20::Graphics::update_scene,1402,matching,100.00,graphics_update_scene_4da540,CLAUDE/EXACT-007; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md
+0x004DC510,th20::graphics_update,218,matching,100.00,graphics_update,CLAUDE/EXACT-007; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md
 0x004DC180,th20::Worker::joinable,19,matching,100.00,worker_joinable,CLAUDE/EXACT-007; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md
 0x004DBD70,th20::Graphics::create_surface_targets,891,matching,100.00,graphics_create_surface_targets_4dbd70,CLAUDE/EXACT-008; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md
-0x004DD490,th20::shutdown_graphics_4dd490,356,matching,100.00,graphics_shutdown_4dd490,CLAUDE/EXACT-008; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md
+0x004DD490,th20::shutdown_graphics,356,matching,100.00,graphics_shutdown_4dd490,CLAUDE/EXACT-008; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md
 0x004BFB00,th20::NativeSurfaceFile::texture_4bfb00,26,matching,100.00,animation_file_texture_4bfb00,CLAUDE/EXACT-008; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md
-0x004DDA30,th20::NativeSurfaceSprite::set_mode_2_3_4dda30,45,matching,100.00,animation_set_mode_2_3_4dda30,CLAUDE/EXACT-008; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md
+0x004DDA30,th20::NativeSurfaceSprite::set_mode_2_3,45,matching,100.00,animation_set_mode_2_3_4dda30,CLAUDE/EXACT-008; docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md
 0x004C81F0,th20::LaserExtendedCommands::LaserExtendedCommands,75,matching,100.00,laser_extended_commands_ctor,CLAUDE/EXACT-009; docs/LASER_COMMAND_STEPPERS_RECONSTRUCTION.md
 0x004D58D0,th20::LaserLineInf::advance_command1,438,matching,100.00,laser_line_advance_command1,CLAUDE/EXACT-009; docs/LASER_COMMAND_STEPPERS_RECONSTRUCTION.md
 0x004D5710,th20::LaserLineInf::advance_command10,440,matching,100.00,laser_line_advance_command10,CLAUDE/EXACT-009; docs/LASER_COMMAND_STEPPERS_RECONSTRUCTION.md
@@ -1178,7 +1178,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004C47A0,th20::destroy_item_controller,27,matching,100.00,context_destroy_item_controller,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x004D5BE0,th20::destroy_laser_controller,27,matching,100.00,context_destroy_laser_controller,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
 0x00534110,th20::scene_resources::release_weapon_stone,27,matching,100.00,context_destroy_weapon_stone_info,GPT61/EXACT-CONTEXT-RELEASE-01; docs/CONTEXT_CONTROLLER_RELEASE_EXACT.md
-0x004BD3D0,th20::destroy_game_controller_4bd3d0,52,matching,100.00,game_controller_release,GPT61/EXACT-GAME-CONTROLLER-RELEASE-01; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md#game-owner-release
+0x004BD3D0,th20::destroy_game_controller,52,matching,100.00,game_controller_release,GPT61/EXACT-GAME-CONTROLLER-RELEASE-01; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md#game-owner-release
 0x004B9EF0,th20::GameInf::~GameController,1214,matching,100.00,game_controller_destructor,GPT61/EXACT-GAME-LIFETIME-01; docs/GAME_CONTROLLER_LIFETIME_EXACT.md
 0x00428810,th20::SoundEffectChannel::stop,120,matching,100.00,sound_effect_channel_stop,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
 0x004BA440,th20::SoundInf::clear_effect_requests,96,matching,100.00,sound_clear_effect_requests,GPT61/EXACT-SOUND-RETIREMENT-01; docs/SOUND_RETIREMENT_EXACT.md
@@ -1258,9 +1258,9 @@ address,name,size,status,match_percent,unit,evidence
 0x0050FC50,th20::ScoreInf::primary_profile,55,matching,100.00,progress_primary_profile,GPT61/EXACT-PROGRESS-PRIMARY-01; docs/PROGRESS_PRIMARY_PROFILE_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x00488B20,th20::create_card,92,matching,100.00,card_create,GPT61/EXACT-CARD-CREATION-01; docs/CARD_CREATION_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x004BAD40,th20::GameInf::load,4119,matching,100.00,game_controller_load,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; locked MSVC cold build and complete canonical relocation replay
-0x00475120,th20::SprtCtrlInf::reset_draw_cache_475120,37,matching,100.00,renderer_frame_cache,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
-0x00475150,th20::SprtCtrlInf::invalidate_draw_owner_475150,17,matching,100.00,renderer_frame_invalidate,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
-0x004750A0,th20::SprtCtrlInf::reset_after_stage_draw_4750a0,119,matching,100.00,renderer_frame_reset,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x00475120,th20::SprtCtrlInf::reset_draw_cache,37,matching,100.00,renderer_frame_cache,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x00475150,th20::SprtCtrlInf::invalidate_draw_owner,17,matching,100.00,renderer_frame_invalidate,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
+0x004750A0,th20::SprtCtrlInf::reset_after_stage_draw,119,matching,100.00,renderer_frame_reset,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x004A0FB0,th20::Graphics::request_scene,57,matching,100.00,game_frame_request_scene,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x004BA4A0,th20::GameInf::update,972,matching,100.00,game_frame_update,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
 0x004BA870,th20::GameInf::draw,52,matching,100.00,game_frame_draw,GPT61/EXACT-GAME-FRAME-01; docs/GAME_FRAME_EXACT.md; locked MSVC cold build and complete canonical relocation replay
@@ -1580,7 +1580,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004398A0,th20::Vector2::Vector2,35,matching,100.00,vector2_construct,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_MOTION_VALUE_PROTOCOL_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00445680,th20::geometry::absolute,49,matching,100.00,geometry_absolute,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GEOMETRY_ANIMATION_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00446B60,th20::SprtFuncBaseInf::AnimationCallback,57,matching,100.00,animation_callback_ctor,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_SPRITE_EFFECT_CLASS_REVIEW.md; fresh receipt and complete canonical relocation replay
-0x00447330,th20::DiagnosticAllocator::release_file_entry_447330,103,matching,100.00,animation_file_entry_release_103,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; fresh receipt and complete canonical relocation replay
+0x00447330,th20::DiagnosticAllocator::release_file_entry,103,matching,100.00,animation_file_entry_release_103,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00447980,th20::IntegerInterpolation::IntegerInterpolation,94,matching,100.00,integer_interpolation_construct,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004479E0,th20::Interpolation<float>::Interpolation,99,matching,100.00,float_interpolation_construct,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00447A50,th20::IntegerTripleInterpolation::IntegerTripleInterpolation,97,matching,100.00,integer_triple_interpolation_construct,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; fresh receipt and complete canonical relocation replay
@@ -1592,7 +1592,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00449110,th20::SpriteCorner::SpriteCorner,44,matching,100.00,sprite_corner_construct,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GEOMETRY_ANIMATION_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00449140,th20::SpriteColoredVertex::SpriteColoredVertex,43,matching,100.00,sprite_colored_vertex_construct,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GEOMETRY_ANIMATION_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00449170,th20::sprtVERTEXC::SpriteTexturedVertex,65,matching,100.00,sprite_textured_vertex_construct,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GEOMETRY_ANIMATION_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
-0x004493E0,th20::NativeGenerationPool::generation_bits_4493e0,23,matching,100.00,animation_renderer_generation_highbits_23,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GEOMETRY_ANIMATION_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
+0x004493E0,th20::NativeGenerationPool::generation_bits,23,matching,100.00,animation_renderer_generation_highbits_23,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GEOMETRY_ANIMATION_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004494B0,th20::AnimationChildLinks::operator[],20,matching,100.00,animation_child_links_index,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00449570,th20::NativeGenerationPool::operator++(postfix),39,matching,100.00,animation_renderer_generation_postincrement_39,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GEOMETRY_ANIMATION_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x0044A670,th20::IntrusiveLink<DamageRegion>::initialize,61,matching,100.00,link_initialize,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; fresh receipt and complete canonical relocation replay
@@ -1685,12 +1685,12 @@ address,name,size,status,match_percent,unit,evidence
 0x00474D60,th20::Session::clamped_field_1f4,25,matching,100.00,session_clamp_field_1f4,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_SESSION_STATE_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00474D80,th20::PlayerTable::clamped_field_1f4,73,matching,100.00,player_table_clamp_field_1f4,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ENEMY_SCRIPT_LIFETIMES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00474DD0,th20::SprtInf::is_active,42,matching,100.00,animation_is_active,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
-0x00475170,th20::SprtCtrlInf::common_init_475170,63,matching,100.00,renderer_frame_common,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
+0x00475170,th20::SprtCtrlInf::common_init,63,matching,100.00,renderer_frame_common,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004773C0,th20::BackGroundInf::select_record,133,matching,100.00,stage_resource_select_record,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00477670,th20::Interpolation<FogValue>::set_end,33,matching,100.00,fog_interpolation_set_end,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004776C0,th20::StageBackgroundFogOwner::set_fog,130,matching,100.00,stage_background_fog_set_fog,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GEOMETRY_ANIMATION_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00477750,th20::Interpolation<FogValue>::set_duration,25,matching,100.00,fog_interpolation_set_duration,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; fresh receipt and complete canonical relocation replay
-0x00477770,th20::SprtCtrlInf::set_draw_mode_477770,25,matching,100.00,renderer_frame_mode,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
+0x00477770,th20::SprtCtrlInf::set_draw_mode,25,matching,100.00,renderer_frame_mode,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_ANIMATION_EFFECT_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00477820,th20::Interpolation<FogValue>::set_start,30,matching,100.00,fog_interpolation_set_start,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00477840,th20::Interpolation<FogValue>::set_mode,28,matching,100.00,fog_interpolation_set_mode,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00477860,th20::Interpolation<FogValue>::reset_timer,28,matching,100.00,fog_interpolation_reset_timer,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_INTERPOLATION_LIFECYCLE_REVIEW.md; fresh receipt and complete canonical relocation replay
@@ -1754,7 +1754,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00488700,th20::ScoreInf::fallback_profile,19,matching,100.00,progress_fallback_profile,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00488720,th20::PlayerTable::player,23,matching,100.00,player_table_player,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_SESSION_STATE_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004887A0,th20::CardInf::active,44,matching,100.00,card_active,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
-0x00488800,th20::ReplayInf::is_paused_488800,41,matching,100.00,card_play_pause_41,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
+0x00488800,th20::ReplayInf::is_paused,41,matching,100.00,card_play_pause_41,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00488830,th20::GameInf::restart,20,matching,100.00,game_restart,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00488850,th20::Session::field_70_is_two,42,matching,100.00,session_field_70_is_two,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_SESSION_STATE_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x00488990,th20::CardInf::encode_time,105,matching,100.00,card_encode_time,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_FRONT_PROGRESS_VALUES_REVIEW.md; fresh receipt and complete canonical relocation replay
@@ -1976,7 +1976,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004C60B0,th20::Cursor::save,70,matching,100.00,cursor_save,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_INTRUSIVE_WORKER_CURSOR_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004C7F90,th20::DiagnosticAllocator::allocate_object<LaserCurvePathState>,57,matching,100.00,laser_curve_path_allocate,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GAME_ALLOCATOR_TEMPLATE_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004D9940,th20::GameRandom::seed,139,matching,100.00,game_random_seed,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_WINDOWS_IMAGE_AND_INPUT_REVIEW.md; fresh receipt and complete canonical relocation replay
-0x004D9B50,th20::Graphics::play_front_dialogue_voice_4d9b50,104,matching,100.00,front_dialogue_voice_sound104,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; fresh receipt and complete canonical relocation replay
+0x004D9B50,th20::Graphics::play_front_dialogue_voice,104,matching,100.00,front_dialogue_voice_sound104,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_GAME_HUD_GRAPHICS_SAVE_CALLERS_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004E14B0,th20::PlayerRecord::add_score,88,matching,100.00,record_score_add,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_PLAYER_ITEM_COMBAT_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004E1570,th20::PlayerRecord::clamped_field_c4,73,matching,100.00,front_draw_clamped_field_c4,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_PLAYER_RECORD_LOAD_FIELDS_REVIEW.md; fresh receipt and complete canonical relocation replay
 0x004E6230,StoneMenuInf::enable,20,matching,100.00,stone_menu_enable,CLAUDE/LEDGER-01; docs/EXACT_OWNER_LEDGER_PROMOTION.md; docs/ORIGIN_TASK_CLASS_LIFETIME_REVIEW.md; fresh receipt and complete canonical relocation replay
@@ -2182,7 +2182,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004D7D80,th20::LaserInfiniteInf::set_position,68,matching,100.00,laser_infinite_set_position,GPTWEB/INFINITE-POSITION; native vtable 0x005712E8 slot 0 and complete locked compiler replay
 0x00498FF0,th20::LaserInf::find_laser,230,matching,100.00,laser_controller_find_laser,GPTWEB/LASER-LOOKUP; eight native Enemy ECL calls and complete locked compiler replay
 0x00418AC0,th20::WindowState::WindowState,741,matching,100.00,window_state_constructor,GPTWEB/WINDOW-LIFETIME; native CRT initializer 0x00401090 and Win32 performance counter callers; complete locked compiler replay
-0x004D9DB0,th20::NativeGraphicsModeAction::set_render_state_4d9db0,67,matching,100.00,graphics_set_render_state,GPTWEB/RENDER-STATE; original device vtable +0xE4 and independent flush_draws target; complete locked compiler replay
+0x004D9DB0,th20::NativeGraphicsModeAction::set_render_state,67,matching,100.00,graphics_set_render_state,GPTWEB/RENDER-STATE; original device vtable +0xE4 and independent flush_draws target; complete locked compiler replay
 0x00472A30,th20::BackGroundInf::draw_background_late,732,matching,100.00,stage_resource_draw_background_late,GPTWEB/STAGE-RENDER-LATE; native FunctionChain callback registration and full locked compiler replay
 0x00472D10,th20::BackGroundInf::draw_background_early,1063,matching,100.00,stage_resource_draw_background_early,GPTWEB/STAGE-RENDER-EARLY; CLAUDE empty FAILED fog-clear condition; full locked compiler replay
 0x00474860,th20::stage_background_late_callback,13,matching,100.00,stage_background_late_callback,GPTWEB/STAGE-RENDER-LATE; native FunctionChain callback registration and full locked compiler replay
@@ -2206,7 +2206,7 @@ address,name,size,status,match_percent,unit,evidence
 0x00477880,th20::create_stage_resource,96,matching,100.00,stage_resource_create,GPTWEB/STAGE-FACTORY; original RTTI .?AVBackGroundInf@@ and source label; complete locked compiler replay
 0x004751B0,th20::StageBackgroundFogOwner::execute_script,8572,matching,100.00,stage_resource_execute_script,GPTWEB/STAGE-VM-EXACT; native opcode and camera tables; complete locked compiler replay; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md
 0x00474780,th20::StageBackgroundScriptState::draw_inline_animations_for_layer,212,matching,100.00,stage_inline_animation_draw,GPTWEB/STAGE-INLINE-DRAW; native sprite lookup and submit_draw roles; complete locked compiler replay
-0x004244C0,th20::screen_update_envelope_4244c0,1318,matching,100.00,screen_envelope_update_1318,"GPTWEB/SCREEN-ENVELOPE; original ScreenInf mode-0 callback registration at 0x00423DCC and independent Timer, RNG and Graphics owners; complete locked compiler replay"
+0x004244C0,th20::screen_update_envelope,1318,matching,100.00,screen_envelope_update_1318,"GPTWEB/SCREEN-ENVELOPE; original ScreenInf mode-0 callback registration at 0x00423DCC and independent Timer, RNG and Graphics owners; complete locked compiler replay"
 0x00477C20,th20::BombInf::update,130,matching,100.00,bomb_controller_update,"GPTWEB/BOMB-CONTROLLER-UPDATE; original registered update/draw callbacks, complete locked compiler replay"
 0x00477FB0,th20::BombInf::update_callback,13,matching,100.00,bomb_controller_update_callback,"GPTWEB/BOMB-CONTROLLER-UPDATE; original registered update/draw callbacks, complete locked compiler replay"
 0x00477FC0,th20::BombInf::draw_callback,13,matching,100.00,bomb_controller_draw_callback,"GPTWEB/BOMB-CONTROLLER-UPDATE; original registered update/draw callbacks, complete locked compiler replay"
@@ -2241,13 +2241,13 @@ address,name,size,status,match_percent,unit,evidence
 0x00479360,th20::ReimuBombOrb::update,1279,matching,100.00,reimu_bomb_orb_update,GPTWEB/REIMU-BOMB-UPDATE; native orb and controller virtual call graph; complete locked compiler replay
 0x00479860,th20::BombReimuAInf::update,1456,matching,100.00,reimu_bomb_update,GPTWEB/REIMU-BOMB-UPDATE; native orb and controller virtual call graph; complete locked compiler replay
 0x0045C360,th20::EffectChargePointInf::update,2884,matching,100.00,animation_particle_grid_update_2884,"GPTWEB/PARTICLE-GRID-EXACT; native virtual slot, independent 99 call and 25 data roles; complete locked compiler replay"
-0x004BE250,th20::Graphics::set_next_scene_4be250,25,matching,100.00,graphics_set_next_scene,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
+0x004BE250,th20::Graphics::set_next_scene,25,matching,100.00,graphics_set_next_scene,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
 0x004D9A70,th20::Graphics::preload_stage_music,211,matching,100.00,graphics_preload_stage_music,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
-0x004217C0,th20::release_scene_task_4217c0,42,matching,100.00,release_scene_task,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
+0x004217C0,th20::release_scene_task,42,matching,100.00,release_scene_task,"GPTWEB/SCENE-OPERATIONS; native Graphics scene and music consumers, actual TaskInfo release protocol; complete locked compiler replay"
 0x0041FE80,th20::InputInf::poll_frame,762,matching,100.00,input_inf_poll_frame,"GPTWEB/INPUT-FRAME; original Graphics frame caller, native four-element snapshot arrays and complete EH/locked compiler replay"
 0x00421950,th20::InputInf::device_buttons,32,matching,100.00,input_inf_device_buttons,"GPTWEB/INPUT-FRAME; original Graphics frame caller, native four-element snapshot arrays and complete EH/locked compiler replay"
 0x0041F830,th20::DiagnosticAllocator::allocate_object<InputInf>,73,matching,100.00,input_inf_allocate,"GPTWEB/INPUT-FACTORY; native Graphics startup caller, original pad.cpp allocation label and locked compiler replay"
-0x00422B00,th20::create_input_422b00,96,matching,100.00,input_inf_create,"GPTWEB/INPUT-FACTORY; native Graphics startup caller, original pad.cpp allocation label and locked compiler replay"
+0x00422B00,th20::create_input,96,matching,100.00,input_inf_create,"GPTWEB/INPUT-FACTORY; native Graphics startup caller, original pad.cpp allocation label and locked compiler replay"
 0x004204A0,th20::map_input_mask,98,matching,100.00,map_input_mask,"GPTWEB/SYSTEM-INPUT; original startup and system-dialog call chain, WinMM/XInput SDK interfaces, native two-element capabilities storage and complete locked compiler replay"
 0x00420760,th20::poll_legacy_joystick,550,matching,100.00,poll_legacy_joystick,"GPTWEB/SYSTEM-INPUT; original startup and system-dialog call chain, WinMM/XInput SDK interfaces, native two-element capabilities storage and complete locked compiler replay"
 0x00420580,th20::poll_system_input,471,matching,100.00,poll_system_input,"GPTWEB/SYSTEM-INPUT; original startup and system-dialog call chain, WinMM/XInput SDK interfaces, native two-element capabilities storage and complete locked compiler replay"
@@ -2272,8 +2272,8 @@ address,name,size,status,match_percent,unit,evidence
 0x00453220,th20::DiagnosticLog::show_errors,157,matching,100.00,diagnostic_show_errors,"GPTWEB/STARTUP-DIAGNOSTICS; native main callers, PMR string contributions, SDK imports and literal identities"
 0x0041AA70,th20::Configuration::save,184,matching,100.00,configuration_save,"GPTWEB/CONFIGURATION-SAVE; native startup caller, path/string SDK contributions, configuration file name and EH ownership"
 0x004DC1C0,th20::Graphics::load_configuration,836,matching,100.00,graphics_load_configuration,"GPTWEB/CONFIGURATION-LOAD; native main caller, original configuration validation branches, SDK path/string roles, CP932 literals and owned EH"
-0x0041DBE0,th20::SprtCtrlInf::frame_lost_41dbe0,221,matching,100.00,animation_frame_lost,"GPTWEB/DEVICE-RESET-TEXTURES; original reset callers, shared 42-slot file array and independently compared STL begin/end bodies, SDK COM release and known texture creators"
-0x0041D9F0,th20::SprtCtrlInf::frame_restored_41d9f0,322,matching,100.00,animation_frame_restored,"GPTWEB/DEVICE-RESET-TEXTURES; original reset callers, shared 42-slot file array and independently compared STL begin/end bodies, SDK COM release and known texture creators"
+0x0041DBE0,th20::SprtCtrlInf::frame_lost,221,matching,100.00,animation_frame_lost,"GPTWEB/DEVICE-RESET-TEXTURES; original reset callers, shared 42-slot file array and independently compared STL begin/end bodies, SDK COM release and known texture creators"
+0x0041D9F0,th20::SprtCtrlInf::frame_restored,322,matching,100.00,animation_frame_restored,"GPTWEB/DEVICE-RESET-TEXTURES; original reset callers, shared 42-slot file array and independently compared STL begin/end bodies, SDK COM release and known texture creators"
 0x00416D20,th20::initialize_glyph_fonts,3437,matching,100.00,glyph_font_initialize,"GPTWEB/GLYPH-FONT-INIT; native startup caller, 41 GDI CreateFontW calls, exact array index helper, original font face literals and availability storage"
 0x004125B0,th20::FuncCtrlInf::shutdown,349,matching,100.00,function_chain_shutdown,"GPTWEB/FUNCTION-CHAIN-LIFETIME; native main allocation/retirement, typed controller and actual iterator/allocator contributions"
 0x00418E40,th20::FuncCtrlInf::~FunctionChainController,62,matching,100.00,function_chain_destruct,"GPTWEB/FUNCTION-CHAIN-LIFETIME; native main allocation/retirement, typed controller and actual iterator/allocator contributions"
@@ -2335,13 +2335,13 @@ address,name,size,status,match_percent,unit,evidence
 0x0045A0C0,th20::CSound::update_fade_in,102,matching,100.00,sound_update_fade_in,"GPTWEB/SOUND-FADES; attested native fade-state tests, frame countdown, signed attenuation and actual COM stop slot"
 0x0045A130,th20::CSound::update_duck_out,103,matching,100.00,sound_update_duck_out,"GPTWEB/SOUND-FADES; attested native fade-state tests, frame countdown, signed attenuation and actual COM stop slot"
 0x0045A1A0,th20::CSound::update_fade_out,145,matching,100.00,sound_update_fade_out,"GPTWEB/SOUND-FADES; attested native fade-state tests, frame countdown, signed attenuation and actual COM stop slot"
-0x0041A2C0,th20::window_frame_initialize_41a2c0,1954,matching,100.00,window_device_reset_states,"GPTWEB/WINDOW-RESET-STATES; complete native D3D9 state call sequence, true scoped float fog parameters, original MSVC GS frame and all relocation identities"
+0x0041A2C0,th20::window_frame_initialize,1954,matching,100.00,window_device_reset_states,"GPTWEB/WINDOW-RESET-STATES; complete native D3D9 state call sequence, true scoped float fog parameters, original MSVC GS frame and all relocation identities"
 0x004D8740,th20::DiagnosticAllocator::allocate_object<BITMAPINFO>,68,matching,100.00,snapshot_bitmap_info_allocate,"GPTWEB/GRAPHICS-SNAPSHOT; native GDI/Direct3D interfaces, SDK records, original resource labels, pixel conversion and encoder selection"
 0x004D86A0,th20::DiagnosticAllocator::allocate_array<Gdiplus::ImageCodecInfo>,158,matching,100.00,snapshot_codec_array_allocate,"GPTWEB/GRAPHICS-SNAPSHOT; native GDI/Direct3D interfaces, SDK records, original resource labels, pixel conversion and encoder selection"
 0x004D97F0,th20::find_image_encoder,270,matching,100.00,snapshot_find_encoder,"GPTWEB/GRAPHICS-SNAPSHOT; native GDI/Direct3D interfaces, SDK records, original resource labels, pixel conversion and encoder selection"
 0x004D9C40,th20::save_snapshot_bitmap,363,matching,100.00,snapshot_save_bitmap,"GPTWEB/GRAPHICS-SNAPSHOT; native GDI/Direct3D interfaces, SDK records, original resource labels, pixel conversion and encoder selection"
 0x004D9210,th20::snapshot_worker,521,matching,100.00,snapshot_worker,"GPTWEB/GRAPHICS-SNAPSHOT; native GDI/Direct3D interfaces, SDK records, original resource labels, pixel conversion and encoder selection"
-0x004DE040,th20::Graphics::write_snapshot_4de040,425,matching,100.00,snapshot_capture,"GPTWEB/SNAPSHOT-CAPTURE; native D3D surface protocol, real viewport height, scoped switch exits and temporary worker argument"
+0x004DE040,th20::Graphics::write_snapshot,425,matching,100.00,snapshot_capture,"GPTWEB/SNAPSHOT-CAPTURE; native D3D surface protocol, real viewport height, scoped switch exits and temporary worker argument"
 0x004DD910,th20::Graphics::save_configuration,255,matching,100.00,graphics_save_configuration,"GPTWEB/GRAPHICS-SAVE-CONFIG; original CP932 error literal, shared configuration owner, filesystem and EH contributions"
 0x004D9710,th20::SoundInf::update_streams,80,matching,100.00,sound_update_streams,GPTWEB/STREAM-FADE-DISPATCH; native Graphics update caller and four independently established fade routines
 0x00447D40,th20::SurfaceCaptureRequest::RendererRecord,113,matching,100.00,renderer_record_construct,"GPTWEB/RENDERER-OWNER-CONSTRUCTION; original typed arrays, all native member offsets, exact callback registration, real quad templates and EH"
@@ -2357,10 +2357,10 @@ address,name,size,status,match_percent,unit,evidence
 0x0045BAB0,th20::CStreamingSound::change_track,71,matching,100.00,sound_stream_change_track,"GPTWEB/STREAM-CLOSURE; complete natural scope and native local stores, independently anchored relocations and EH"
 0x0041E7D0,WinMain,2537,matching,100.00,main_startup,"GPTWEB/MAIN-STARTUP-CLOSURE; native WinMain lifecycle, independent relocation and helper identities, full code contribution"
 0x004D9680,th20::cross_vector3,132,matching,100.00,graphics_cross_vector3,"GPTWEB/VIEWPORT-CAMERA; actual native eye/target and direction temporaries, global device getter, cross/normalization destination and viewport publication order"
-0x004D9F60,th20::NativeGraphicsModeAction::recompute_view_4d9f60,435,matching,100.00,graphics_recompute_view,"GPTWEB/VIEWPORT-CAMERA; actual native eye/target and direction temporaries, global device getter, cross/normalization destination and viewport publication order"
+0x004D9F60,th20::NativeGraphicsModeAction::recompute_view,435,matching,100.00,graphics_recompute_view,"GPTWEB/VIEWPORT-CAMERA; actual native eye/target and direction temporaries, global device getter, cross/normalization destination and viewport publication order"
 0x00477520,th20::NativeGraphicsModeAction::select_view_477520,285,matching,100.00,graphics_select_view,"GPTWEB/VIEWPORT-CAMERA; actual native eye/target and direction temporaries, global device getter, cross/normalization destination and viewport publication order"
 0x004F7210,th20::PlayerFeedback::update,543,matching,100.00,player_feedback_update,"GPTWEB/PLAYER-FEEDBACK-CLOSURE; native vector constructors and Timer aliases, independent floating constants and call anchors"
-0x0044D020,th20::SprtCtrlInf::load_resources_44d020,2143,matching,100.00,renderer_load_resources,"GPTWEB/RENDERER-RESOURCE-GRID; native corner and world vertex layouts, original nine quad copy destinations, SDK COM slots, initialized template and locked compiler"
+0x0044D020,th20::SprtCtrlInf::load_resources,2143,matching,100.00,renderer_load_resources,"GPTWEB/RENDERER-RESOURCE-GRID; native corner and world vertex layouts, original nine quad copy destinations, SDK COM slots, initialized template and locked compiler"
 0x0044D9D0,th20::SprtCtrlInf::create_embedded_texture,579,matching,100.00,anm_create_embedded_texture,"GPTWEB/ANM-EMBEDDED-TEXTURE; original embedded header fields, D3DX import thunks, renderer texture tables and signed scale conversion"
 0x0044DC20,th20::SprtCtrlInf::refresh_texture,293,matching,100.00,anm_refresh_texture,"GPTWEB/ANM-EMBEDDED-TEXTURE; original embedded header fields, D3DX import thunks, renderer texture tables and signed scale conversion"
 0x00438940,th20::SprtGroupInf::prepare_template,226,matching,100.00,anm_prepare_template,"GPTWEB/ANM-POSTLOAD; native texture selection, script and sprite descriptors, atomic stage lifecycle and original pool file array"
@@ -2370,12 +2370,12 @@ address,name,size,status,match_percent,unit,evidence
 0x004515E0,FPSInf::sample_time_slot,54,matching,100.00,frame_sample_time_slot,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
 0x0044CF50,FPSInf::elapsed_time_slot,95,matching,100.00,frame_elapsed_time_slot,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
 0x0044DFB0,th20::SprtCtrlInf::update_44dfb0,408,matching,100.00,renderer_postload_update,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
-0x004DAB40,th20::SprtCtrlInf::release_vertex_buffer_4dab40,62,matching,100.00,renderer_release_vertex_buffer,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
-0x0044EBF0,th20::SprtCtrlInf::parse_group_44ebf0,336,matching,100.00,anm_preload_group,"GPTWEB/ANM-PRELOAD-GROUP; native entry initialization, actual resource-size output and verified CP932 strings"
+0x004DAB40,th20::SprtCtrlInf::release_vertex_buffer,62,matching,100.00,renderer_release_vertex_buffer,"GPTWEB/ANM-POSTLOAD-SCHEDULER; native lock-17 retirement and staged file work, verified clock storage and chrono SDK contributions"
+0x0044EBF0,th20::SprtCtrlInf::parse_group,336,matching,100.00,anm_preload_group,"GPTWEB/ANM-PRELOAD-GROUP; native entry initialization, actual resource-size output and verified CP932 strings"
 0x004D7EF0,th20::LoadingInf::LoadingInf,207,matching,100.00,loading_construct,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH"
 0x004D7FD0,th20::LoadingInf::~LoadingInf,215,matching,100.00,loading_destruct,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH"
 0x004D7EA0,th20::DiagnosticAllocator::allocate_object<LoadingInf>,73,matching,100.00,loading_allocate,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH"
-0x004D85C0,th20::create_title_scene_4d85c0,88,matching,100.00,loading_create,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH"
+0x004D85C0,th20::create_title_scene,88,matching,100.00,loading_create,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH"
 0x004D80F0,th20::LoadingInf::update,110,matching,100.00,loading_update,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH"
 0x004D8160,th20::LoadingInf::draw,190,matching,100.00,loading_draw,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH"
 0x004D8220,th20::LoadingInf::initialize,152,matching,100.00,loading_initialize,"GPTWEB/LOADING-SCENE; native LoadingInf RTTI and 0x61C-byte layout, worker, ANM/sound resource orchestration, original callbacks and EH"
@@ -2446,7 +2446,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004DFE00,th20::OptionTaskInf::update,2291,matching,100.00,option_state_update,"GPTWEB/OPTION-STATE; native mode mappings, input receiver and independent relocation identities"
 0x0046B590,th20::style_menu_entry,332,matching,100.00,menu_entry_style,"GPTWEB/OPTION-DRAW; native game menu style, original text pointer tables and constants, complete switch destinations"
 0x004E07B0,th20::OptionTaskInf::draw,1670,matching,100.00,option_state_draw,"GPTWEB/OPTION-DRAW; native game menu style, original text pointer tables and constants, complete switch destinations"
-0x0044FFF0,th20::SprtCtrlInf::submit_text_44fff0,294,matching,100.00,ascii_text_submit_294,GPTWEB/TEXT-SUBMIT-AGGREGATE; typed GDI extent return and original complete cleanup
+0x0044FFF0,th20::SprtCtrlInf::submit_text,294,matching,100.00,ascii_text_submit_294,GPTWEB/TEXT-SUBMIT-AGGREGATE; typed GDI extent return and original complete cleanup
 0x004C5530,th20::KeyConfigTaskInf::KeyConfigTaskInf,339,matching,100.00,keyconfig_construct,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
 0x004C56B0,th20::KeyConfigTaskInf::~KeyConfigTaskInf,152,matching,100.00,keyconfig_destruct,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
 0x004C5410,th20::DiagnosticAllocator::allocate_object<KeyConfigTaskInf>,73,matching,100.00,keyconfig_allocate,"GPTWEB/KEYCONFIG-LIFETIME; original 0x114-byte task, RTTI/vtable, actual input scene callers and native EH"
@@ -2528,8 +2528,8 @@ address,name,size,status,match_percent,unit,evidence
 0x0051B1D0,th20::stone_menu_update_callback,13,matching,100.00,stone_menu_update_callback,docs/STONE_MENU_UPDATE_FRONTIER.md; Registered at 0x00519A17 with the unchanged StoneMenuInfo pointer.
 0x00450430,th20::SprtInf::set_rgb,48,matching,100.00,stone_menu_gauge_rgb,docs/STONE_MENU_UPDATE_FRONTIER.md; Updates the RGB lanes at +0x490 without changing alpha; StoneMenu state 7.
 0x0051C6D0,th20::SprtID::interrupt_event4,22,matching,100.00,stone_menu_event4,docs/STONE_MENU_UPDATE_FRONTIER.md; Sends event 4 to the gauge at StoneMenuInfo+0xE0.
-0x0044CAE0,th20::SprtID::render_position,26,matching,100.00,animation_handle_render_position,docs/STONE_MENU_UPDATE_FRONTIER.md; Borrows the +0x484 vector through resolve_or_resident_44cf10.
-0x0044CB40,th20::SprtID::script_position,26,matching,100.00,animation_handle_script_position,docs/STONE_MENU_UPDATE_FRONTIER.md; Borrows the +0x2C vector through resolve_or_resident_44cf10.
+0x0044CAE0,th20::SprtID::render_position,26,matching,100.00,animation_handle_render_position,docs/STONE_MENU_UPDATE_FRONTIER.md; Borrows the +0x484 vector through resolve_or_resident.
+0x0044CB40,th20::SprtID::script_position,26,matching,100.00,animation_handle_script_position,docs/STONE_MENU_UPDATE_FRONTIER.md; Borrows the +0x2C vector through resolve_or_resident.
 0x0051B8E0,th20::PlayerRecord::clamped_field_54,64,matching,100.00,player_record_clamped_field_54,"docs/STONE_MENU_UPDATE_FRONTIER.md; Clamps +0x54 to [1, 100] in place before the gauge computes the crop."
 0x0051B890,th20::PlayerRecord::stone_gauge_limit,16,matching,100.00,player_record_stone_gauge_limit,docs/STONE_MENU_UPDATE_FRONTIER.md; Native member returns the gauge denominator 5000.
 0x005189C0,StoneMenuInf::draw,3704,matching,100.00,stone_menu_draw_3704,docs/STONE_MENU_DRAW_RECONSTRUCTION.md; Complete 3704-byte draw contribution with 232 relocations and a separate 116-byte palette and digit-view array.
@@ -3100,7 +3100,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004E2080,th20::SoundInf::resume_channels,71,matching,100.00,sound_resume_channels,docs/SOUND_CHANNEL_RESUME.md; locked MSVC and complete canonical relocation replay
 0x004AB930,th20::EnemyState::select_context,54,matching,100.00,enemy_state_select_context,docs/ENEMY_CONTEXT_SELECTION.md; locked MSVC and complete canonical relocation replay
 0x004AB970,EnemyInf::select_context,81,matching,100.00,enemy_select_context,docs/ENEMY_CONTEXT_SELECTION.md; locked MSVC and complete canonical relocation replay
-0x00514240,th20::create_task_514240,26,matching,100.00,stone_enemy_controller_create,docs/STONE_CONTROLLER_CREATION.md; locked MSVC and complete canonical relocation replay
+0x00514240,th20::create_task,26,matching,100.00,stone_enemy_controller_create,docs/STONE_CONTROLLER_CREATION.md; locked MSVC and complete canonical relocation replay
 0x004B5920,th20::load_front_animation,64,matching,100.00,front_load_animation,docs/FRONT_ANIMATION_PRELOAD.md; locked MSVC and complete canonical relocation replay
 0x0044BD70,th20::SprtID::apply_previous_file_sprite,69,matching,100.00,animation_handle_apply_previous_file_sprite,docs/ANIMATION_HANDLE_PREVIOUS_FILE_SPRITE.md; locked MSVC and complete canonical relocation replay
 0x004234A0,ScreenInf::~ScreenInf,121,matching,100.00,screen_inf_destructor,docs/SCREEN_DESTRUCTION.md; locked MSVC and complete canonical relocation replay
@@ -3162,7 +3162,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004A3EE0,th20::PlayerFeedback::remaining_after,22,matching,100.00,player_feedback_remaining_after,"docs/ORIGIN_GAMEPLAY_TYPED_LEAF_REVIEW.md; PlayerFeedback timer count plus increment in native hit feedback; native calls: player_feedback_extend_enemy_hit at 0x4aa01f; 22 primary bytes, 22 compared bytes, locked scoped replay."
 0x004AAA80,th20::geometry::beam_circle_intersections,51,matching,100.00,geometry_beam_circle_intersections,"docs/ORIGIN_GAMEPLAY_TYPED_LEAF_REVIEW.md; Beam collision wrapper forwards native game line-circle geometry operation; native calls: player_shot_hit_beam at 0x503589; 51 primary bytes, 51 compared bytes, locked scoped replay."
 0x004AAFA0,th20::PlayerRecord::reward_limit,16,matching,100.00,player_record_reward_limit,"docs/ORIGIN_GAMEPLAY_TYPED_LEAF_REVIEW.md; PlayerRecord fixed 1000-point limit used in native reward channel updates; native calls: player_record_add_field_64 at 0x4a9ed9; player_record_add_field_64 at 0x4a9ee9; player_record_add_field_68 at 0x4a9d99; 16 primary bytes, 16 compared bytes, locked scoped replay."
-0x004BD590,th20::pause_task_4bd590,10,matching,100.00,game_start_pause_task,"docs/ORIGIN_GAMEPLAY_TYPED_LEAF_REVIEW.md; Scheduler-facing original process Pause task global lookup; native calls: game_controller_destructor at 0x4ba1e7; game_start_prepare at 0x4bc07d; game_start_initialize at 0x4bab06; 10 primary bytes, 10 compared bytes, locked scoped replay."
+0x004BD590,th20::pause_task,10,matching,100.00,game_start_pause_task,"docs/ORIGIN_GAMEPLAY_TYPED_LEAF_REVIEW.md; Scheduler-facing original process Pause task global lookup; native calls: game_controller_destructor at 0x4ba1e7; game_start_prepare at 0x4bc07d; game_start_initialize at 0x4bab06; 10 primary bytes, 10 compared bytes, locked scoped replay."
 0x004C0210,th20::Identifier32::equals,46,matching,100.00,identifier_equals,"docs/ORIGIN_GAMEPLAY_TYPED_LEAF_REVIEW.md; Project identifier comparison with native DamageHandle call role; native calls: hit_controller_find at 0x4c0db1; 46 primary bytes, 46 compared bytes, locked scoped replay."
 0x004FF7E0,th20::PlayerFeedback::combo_active,32,matching,100.00,front_draw_combo_active,"docs/ORIGIN_GAMEPLAY_TYPED_LEAF_REVIEW.md; PlayerFeedback timer-base greater-than-zero query for Front combo draw; native calls: front_draw_feedback_draw at 0x4f886d; front_draw_feedback_draw at 0x4f88de; 32 primary bytes, 32 compared bytes, locked scoped replay."
 0x00513DD0,th20::stone_enemy_controller,10,matching,100.00,stone_enemy_controller_access,"docs/ORIGIN_GAMEPLAY_TYPED_LEAF_REVIEW.md; Game process StoneEnemyController singleton lookup; native calls: enemy_state_execute_opcode at 0x49629b; enemy_defeat at 0x4a59c9; enemy_defeat at 0x4a5a43; 10 primary bytes, 10 compared bytes, locked scoped replay."
@@ -3200,7 +3200,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004791D0,th20::ReimuBombOrb::ReimuBombOrb,166,matching,100.00,reimu_bomb_orb_ctor,docs/ORIGIN_GAME_DEFAULT_POLICY_AND_MEMBER_LIFETIME_REVIEW.md; Game orb active/target/ordinal/retired/angular-step initial state in the concrete 24-orb array; actual native reimu_bomb_orbs_ctor reference 0x4792f8; full scoped strict comparison.
 0x0049CE30,th20::EffectRequest::EffectRequest,65,matching,100.00,effect_request_construct,"docs/ORIGIN_GAME_DEFAULT_POLICY_AND_MEMBER_LIFETIME_REVIEW.md; Game effect request has type -1 sentinel, null owner/animation and zero delay before parameter initialization; actual native effect_requests_array_construct reference 0x49cd97; full scoped strict comparison."
 0x00447DC0,th20::Matrix4::Matrix4,30,matching,100.00,matrix4_construct,docs/ORIGIN_GAME_DEFAULT_POLICY_AND_MEMBER_LIFETIME_REVIEW.md; Project matrix zeroing policy invokes memset for the entire 64-byte value rather than SDK identity; actual native animation_base_ctor reference 0x448f87; full scoped strict comparison.
-0x00447940,th20::format_text_447940,30,matching,100.00,animation_text_format_30,docs/ORIGIN_GAME_DEFAULT_POLICY_AND_MEMBER_LIFETIME_REVIEW.md; Game text formatting wrapper chooses a fixed 0x500-byte buffer and calls the secure CRT; actual native animation_renderer_formatted_text_417 reference 0x44ac8a; full scoped strict comparison.
+0x00447940,th20::format_text,30,matching,100.00,animation_text_format_30,docs/ORIGIN_GAME_DEFAULT_POLICY_AND_MEMBER_LIFETIME_REVIEW.md; Game text formatting wrapper chooses a fixed 0x500-byte buffer and calls the secure CRT; actual native animation_renderer_formatted_text_417 reference 0x44ac8a; full scoped strict comparison.
 0x0048BE50,EnemyCtrlInf::graze_reward_active::predicate,41,matching,100.00,enemy_graze_reward_predicate,docs/ORIGIN_CAPTURE_LIFETIME_AND_BULLET_VECTOR_REVIEW.md; locked MSVC and complete canonical relocation replay
 0x004A7700,th20::scene_resources::optional_step,7,matching,100.00,scene_optional_step,docs/ORIGIN_SCENE_DEFAULT_AND_SDK_FORWARDERS.md; locked MSVC and complete canonical relocation replay
 0x0052FBC0,StoneBaseInf::shoot_main,13,matching,100.00,weapon_default_shoot,docs/ORIGIN_SCENE_DEFAULT_AND_SDK_FORWARDERS.md; locked MSVC and complete canonical relocation replay
@@ -3237,7 +3237,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0040E5E0,th20::SprtInf::update_layer,11,matching,100.00,stl_empty_receiver,"docs/ORIGIN_FINAL_GAME_FOLDED_ROLES_REVIEW.md; Game Animation layer hook explicitly has no work; shared with SDK empty receiver and original game virtual defaults; independent original game witness animation_layer at 0x00450363; complete game canonical replay. Folded SDK witness ?_Orphan_all@_Container_base0@std@@QAEXXZ, pmr_string_tidy at 0x0044B755, complete provider build/gpt61-player-state-canonical/Animation.obj."
 0x0040B120,DebugAllocator<EtamaArgInfControlBlock>::DebugAllocator,16,matching,100.00,shot_debug_allocator_rebind_ctor,"docs/ORIGIN_FINAL_SHARED_LIFETIME_ROLES_REVIEW.md; Actual source-declared stateless DebugAllocator converting template, in original allocate_shared and self-delete rebinding; RTTI .?AV?$_Ref_count_obj_alloc3@UEtamaArgInf@@U?$DebugAllocator@UEtamaArgInf@@@@@std@@; original game role at 0x0047B2C6 (shot_allocate_shared); complete SDK alias ??$?0H@?$allocator@U_Container_proxy@std@@@std@@QAE@ABV?$allocator@H@1@@Z at 0x004AEEC4; fresh canonical comparison."
 0x0053B4A0,th20::EclScriptInterpolation::EclScriptInterpolation,44,matching,100.00,ecl_script_interpolation_ctor,docs/ECL_INTERPOLATION_FRAME_DEFAULT_EXACT.md; locked MSVC and complete canonical relocation replay
-0x00424350,th20::screen_update_flash_424350,264,matching,100.00,screen_update_flash_264,docs/SCREEN_FLASH_UPDATE_264_SOURCE_RECONSTRUCTION.md; locked MSVC and complete canonical relocation replay
+0x00424350,th20::screen_update_flash,264,matching,100.00,screen_update_flash_264,docs/SCREEN_FLASH_UPDATE_264_SOURCE_RECONSTRUCTION.md; locked MSVC and complete canonical relocation replay
 0x004283B0,th20::find_wave_chunk,100,matching,100.00,sound_find_wave_chunk,docs/SOUND_WAVE_CHUNK_EXACT.md; locked MSVC and complete canonical relocation replay
 0x004E1C30,th20::Cursor::is_excluded (Pause copy),122,matching,100.00,pause_cursor_selection_excluded_peer,docs/PAUSE_CURSOR_PHYSICAL_COPIES.md; locked MSVC and complete canonical relocation replay
 0x004E1AB0,th20::Cursor::exclude(uint32_t) (Pause copy),122,matching,100.00,pause_cursor_exclude_unsigned_peer,docs/PAUSE_CURSOR_PHYSICAL_COPIES.md; locked MSVC and complete canonical relocation replay

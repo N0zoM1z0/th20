@@ -12,7 +12,7 @@ std::int32_t EffectLineEffectInf::draw() {
     const std::uint32_t* const first_color = &colors_208[0].value;
     const Vector2* const points = vertices_08._Unchecked_begin();
     std::int32_t count = static_cast<std::int32_t>(timer_30c);
-    current_animation_pool->draw_vertex_line_43d1a0(
+    current_animation_pool->draw_vertex_line(
         count, reinterpret_cast<const Vector2*>(&position), points,
         first_color);
     return 0;

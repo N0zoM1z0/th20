@@ -33,14 +33,14 @@ std::int32_t __fastcall graphics_disable_depth_writes(Graphics* graphics);
 
 // Graphics-specific mode setter; draw submission belongs to SprtInf.
 struct NativeSurfaceSprite : SprtInf {
-    void set_mode_2_3_4dda30(std::uint8_t value);
+    void set_mode_2_3(std::uint8_t value);
 };
 
 std::uint32_t __fastcall animation_draw_enabled(SprtInf* animation);
 
 // Startup factories in other subsystems; their results are owned elsewhere.
 class InputInf;
-InputInf* create_input_422b00();
+InputInf* create_input();
 
 // Centres the scaled frame inside the window viewport.
 void Graphics::apply_render_offset() {
@@ -50,13 +50,13 @@ void Graphics::apply_render_offset() {
     process_graphics.set_view_offset(static_cast<std::int32_t>(x), static_cast<std::int32_t>(y));
 }
 
-void SprtCtrlInf::reset_layer_marker_4dd820() {
+void SprtCtrlInf::reset_layer_marker() {
     field_6000e12 = 0xff;
 }
 
 // Clears the offscreen target (when present) and the back buffer, then
 // resets the per-frame AnimationPool render state.
-std::int32_t __cdecl graphics_begin_frame_4dc5f0(void* graphics) {
+std::int32_t __cdecl graphics_begin_frame(void* graphics) {
     if (process_graphics.scene_target != nullptr) {
         process_graphics.get_device()->Clear(0, nullptr, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER,
                                              0xFFFFFFFF, 1.0f, 0);
@@ -70,24 +70,24 @@ std::int32_t __cdecl graphics_begin_frame_4dc5f0(void* graphics) {
         process_graphics.get_device()->Clear(0, nullptr, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER,
                                              process_graphics.clear_color, 1.0f, 0);
     }
-    current_animation_pool->reset_sprite_cache_424080();
+    current_animation_pool->reset_sprite_cache();
     current_animation_pool->restart_state_41dba0();
     current_animation_pool->restart_state_41db60();
     current_animation_pool->restart_state_41db40();
-    current_animation_pool->reset_color_cache_4240a0();
+    current_animation_pool->reset_color_cache();
     current_animation_pool->restart_state_41dbc0();
-    current_animation_pool->reset_draw_cache_475120();
-    current_animation_pool->reset_layer_marker_4dd820();
-    current_animation_pool->invalidate_draw_owner_475150();
+    current_animation_pool->reset_draw_cache();
+    current_animation_pool->reset_layer_marker();
+    current_animation_pool->invalidate_draw_owner();
     *reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(current_animation_pool) + 0xCC) = 0.0f;
     *reinterpret_cast<float*>(reinterpret_cast<std::uint8_t*>(current_animation_pool) + 0xC8) = 0.0f;
     current_animation_pool->restart_state_41db80();
-    static_cast<Graphics*>(graphics)->set_clip_41dce0(2);
+    static_cast<Graphics*>(graphics)->set_clip(2);
     return 1;
 }
 
 // Clears depth inside the 416x480 frame of viewport 3 on the offscreen target.
-std::int32_t __cdecl graphics_clear_scene_depth_4dd1c0(void*) {
+std::int32_t __cdecl graphics_clear_scene_depth(void*) {
     if (process_graphics.scene_target != nullptr) {
         current_animation_pool->flush_draws();
         process_graphics.get_device()->SetRenderTarget(
@@ -104,7 +104,7 @@ std::int32_t __cdecl graphics_clear_scene_depth_4dd1c0(void*) {
 }
 
 // Same as above for the second offscreen target and the playfield viewport.
-std::int32_t __cdecl graphics_clear_overlay_depth_4dd2e0(void*) {
+std::int32_t __cdecl graphics_clear_overlay_depth(void*) {
     if (process_graphics.scene_target != nullptr) {
         current_animation_pool->flush_draws();
         process_graphics.get_device()->SetRenderTarget(
@@ -120,7 +120,7 @@ std::int32_t __cdecl graphics_clear_overlay_depth_4dd2e0(void*) {
     return 1;
 }
 
-std::int32_t __cdecl graphics_select_backbuffer_4dd400(void*) {
+std::int32_t __cdecl graphics_select_backbuffer(void*) {
     current_animation_pool->flush_draws();
     process_graphics.get_device()->SetRenderTarget(
         0, static_cast<IDirect3DSurface9*>(process_graphics.back_buffer));
@@ -129,7 +129,7 @@ std::int32_t __cdecl graphics_select_backbuffer_4dd400(void*) {
     return 1;
 }
 
-std::int32_t __cdecl graphics_clear_view_points_4dc7c0(void*) {
+std::int32_t __cdecl graphics_clear_view_points(void*) {
     current_animation_pool->flush_draws();
     for (std::int32_t i = 0; i < 3; i++) {
         process_graphics.viewports[3].points[i].x = 0.0f;
@@ -146,7 +146,7 @@ std::int32_t __cdecl graphics_clear_view_points_4dc7c0(void*) {
 
 // Chain start-up for the Graphics node: version data, clocks, viewports,
 // random streams seeded from the startup time, and the five surface sprites.
-std::int32_t __cdecl graphics_startup_4dd600(void*) {
+std::int32_t __cdecl graphics_startup(void*) {
     load_version_data();
     default_timer_clock.set(1.0f);
     process_graphics.clear_color = 0xFF000000;
@@ -158,8 +158,8 @@ std::int32_t __cdecl graphics_startup_4dd600(void*) {
     native_random_5ba4e0.seed(process_graphics.startup_seed >> 1);
     native_random_5ba4fc.seed(process_graphics.startup_seed / 3);
     create_fps_task();
-    create_input_422b00();
-    current_animation_pool->load_resources_44d020();
+    create_input();
+    current_animation_pool->load_resources();
     process_graphics.surface_sprite_0 = process_allocator->allocate_object<SprtInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\mother.cpp:233 SprtInf");
     process_graphics.surface_sprite_1 = process_allocator->allocate_object<SprtInf>(
@@ -180,23 +180,23 @@ std::int32_t register_graphics_chain() {
     graphics->reset_view_selection();
     graphics->field_b14 = 0;
     std::int32_t result;
-    funcChainInf* node = process_chain->create(graphics_update_4dc510);
+    funcChainInf* node = process_chain->create(graphics_update);
     node->set_userdata(graphics);
-    node->set_before_insert(graphics_startup_4dd600);
+    node->set_before_insert(graphics_startup);
     node->enable();
     if ((result = process_chain->insert_update(node, 1)) != 0) {
         return result;
     }
-    register_draw(1, graphics_begin_frame_4dc5f0, graphics);
-    register_draw(14, graphics_draw_world_4dc8b0, graphics);
-    register_draw(15, graphics_draw_scene_4d9120, graphics);
-    register_draw(25, graphics_clear_scene_depth_4dd1c0, graphics);
-    register_draw(26, graphics_draw_overlay_4d8e90, graphics);
-    register_draw(47, graphics_clear_overlay_depth_4dd2e0, graphics);
-    register_draw(48, graphics_draw_front_4d8f80, graphics);
-    register_draw(66, graphics_select_backbuffer_4dd400, graphics);
-    register_draw(67, graphics_draw_frame_4d9040, graphics);
-    register_draw(110, graphics_clear_view_points_4dc7c0, graphics);
+    register_draw(1, graphics_begin_frame, graphics);
+    register_draw(14, graphics_draw_world, graphics);
+    register_draw(15, graphics_draw_scene, graphics);
+    register_draw(25, graphics_clear_scene_depth, graphics);
+    register_draw(26, graphics_draw_overlay, graphics);
+    register_draw(47, graphics_clear_overlay_depth, graphics);
+    register_draw(48, graphics_draw_front, graphics);
+    register_draw(66, graphics_select_backbuffer, graphics);
+    register_draw(67, graphics_draw_frame, graphics);
+    register_draw(110, graphics_clear_view_points, graphics);
     process_graphics.get_device()->GetBackBuffer(
         0, 0, D3DBACKBUFFER_TYPE_MONO,
         reinterpret_cast<IDirect3DSurface9**>(&process_graphics.back_buffer));
@@ -211,16 +211,16 @@ std::int32_t SprtInf::submit_draw() {
 // The scene, overlay, front and frame passes each draw one surface sprite
 // with alpha test off and depth writes disabled; scene and overlay can be
 // replaced by a hook.
-std::int32_t __cdecl graphics_draw_scene_4d9120(void*) {
+std::int32_t __cdecl graphics_draw_scene(void*) {
     if (process_graphics.scene_target != nullptr) {
         if (graphics_scene_draw_hook == nullptr) {
             process_graphics.get_device()->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
             process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
             graphics_disable_depth_writes(&process_graphics);
-            process_graphics.set_clip_41dce0(3);
+            process_graphics.set_clip(3);
             process_graphics.surface_sprite_0->submit_draw();
             process_graphics.surface_sprite_0->set_packed_color(0xFFFFFFFF);
-            current_animation_pool->select_renderer_group_449e40(0x29);
+            current_animation_pool->select_renderer_group(0x29);
             current_animation_pool->flush_draws();
             process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, TRUE);
         } else {
@@ -230,13 +230,13 @@ std::int32_t __cdecl graphics_draw_scene_4d9120(void*) {
     return 1;
 }
 
-std::int32_t __cdecl graphics_draw_overlay_4d8e90(void*) {
+std::int32_t __cdecl graphics_draw_overlay(void*) {
     if (process_graphics.scene_target != nullptr) {
         if (graphics_overlay_draw_hook == nullptr) {
             process_graphics.get_device()->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
             process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
             graphics_disable_depth_writes(&process_graphics);
-            process_graphics.set_clip_41dce0(3);
+            process_graphics.set_clip(3);
             process_graphics.surface_sprite_1->submit_draw();
             process_graphics.surface_sprite_1->set_packed_color(0xFFFFFFFF);
             current_animation_pool->flush_draws();
@@ -248,7 +248,7 @@ std::int32_t __cdecl graphics_draw_overlay_4d8e90(void*) {
     return 1;
 }
 
-std::int32_t __cdecl graphics_draw_front_4d8f80(void*) {
+std::int32_t __cdecl graphics_draw_front(void*) {
     if (process_graphics.scene_target != nullptr) {
         process_graphics.get_device()->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
@@ -262,7 +262,7 @@ std::int32_t __cdecl graphics_draw_front_4d8f80(void*) {
 }
 
 // View modes 7 and 12 draw surface sprite 3; the others draw sprite 4.
-std::int32_t __cdecl graphics_draw_frame_4d9040(void*) {
+std::int32_t __cdecl graphics_draw_frame(void*) {
     if (process_graphics.scene_target != nullptr) {
         current_animation_pool->select_draw_layer(0x1F, 0);
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
@@ -282,9 +282,9 @@ std::int32_t __cdecl graphics_draw_frame_4d9040(void*) {
 // Composites the offscreen world target onto the 416x480 frame of viewport 3:
 // an opaque-black quad drawn with alpha-only blending, then the second
 // offscreen target is bound and cleared for the overlay passes.
-std::int32_t __cdecl graphics_draw_world_4dc8b0(void*) {
+std::int32_t __cdecl graphics_draw_world(void*) {
     if (process_graphics.scene_target != nullptr) {
-        process_graphics.set_render_state_4d9db0(0x17, 8);
+        process_graphics.set_render_state(0x17, 8);
         current_animation_pool->flush_draws();
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
         process_graphics.get_device()->SetRenderState(D3DRS_SEPARATEALPHABLENDENABLE, TRUE);
@@ -355,7 +355,7 @@ IDirect3DTexture9* NativeSurfaceFile::texture_4bfb00(std::int32_t index) {
     return textures[index].texture;
 }
 
-void NativeSurfaceSprite::set_mode_2_3_4dda30(std::uint8_t value) {
+void NativeSurfaceSprite::set_mode_2_3(std::uint8_t value) {
     base.flags.bits_08.other_2_3 = value;
 }
 
@@ -396,7 +396,7 @@ void Graphics::create_surface_targets() {
             }
         }
         if (window_state.scale == 1.5f) {
-            static_cast<NativeSurfaceSprite*>(surface_sprite_2)->set_mode_2_3_4dda30(0);
+            static_cast<NativeSurfaceSprite*>(surface_sprite_2)->set_mode_2_3(0);
         }
     } else {
         viewports[3] = viewports[0];

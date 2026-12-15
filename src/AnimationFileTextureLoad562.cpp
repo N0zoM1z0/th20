@@ -18,7 +18,7 @@ extern const std::uint32_t texture_byte_sizes[9];
 // Existing Renderer owner, non-allocating view; actual Renderer layout
 // is not reconstructed by this texture code.
 
-std::int32_t SprtCtrlInf::create_uploaded_texture_44e8f0(
+std::int32_t SprtCtrlInf::create_uploaded_texture(
     SprtGroupTexInf* record, std::int32_t native_format,
     std::int32_t /*original_parameter_10*/,
     std::int32_t width, std::int32_t height,
@@ -47,7 +47,7 @@ std::int32_t SprtCtrlInf::create_uploaded_texture_44e8f0(
         return -1;
     }
     if (surface!=nullptr) {surface->Release();surface=nullptr;}
-    finalize_uploaded_texture_451910(record->texture);
+    finalize_uploaded_texture(record->texture);
     record->bytes_per_pixel=texture_byte_sizes[native_format];
     return width*height*texture_byte_sizes[native_format];
 }

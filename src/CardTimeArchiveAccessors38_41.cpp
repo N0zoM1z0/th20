@@ -26,12 +26,12 @@ static_assert(sizeof(NativeCardRawRecord44)==0x2C);
 } // namespace th20
 using th20::NativeCardPointerSlots50;
 using th20::NativeCardRawRecordArray;
-std::uint8_t* ReplayInf::primary_record_488740(std::int32_t index) {
+std::uint8_t* ReplayInf::primary_record(std::int32_t index) {
     auto& pointers=*reinterpret_cast<NativeCardPointerSlots50*>(
         reinterpret_cast<std::uint8_t*>(this)+0x20);
     return pointers.at(index);
 }
-std::uint8_t* ReplayInf::alternate_record_488770(std::int32_t index) {
+std::uint8_t* ReplayInf::alternate_record(std::int32_t index) {
     auto& records=*reinterpret_cast<NativeCardRawRecordArray*>(
         reinterpret_cast<std::uint8_t*>(this)+0xE8);
     return *reinterpret_cast<std::uint8_t**>(records.at(index).bytes+0x10);

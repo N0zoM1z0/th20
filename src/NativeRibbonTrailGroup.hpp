@@ -19,8 +19,8 @@ public:
     Timer timer_30c;
     void* token_31c;
     explicit EffectLineEffectInf(SprtInf* owner);
-    std::int32_t configure_gray_45e240(const FVector& position, std::int32_t unused_token);
-    std::int32_t configure_pink_45e3a0(const FVector& position, std::int32_t token);
+    std::int32_t configure_gray(const FVector& position, std::int32_t unused_token);
+    std::int32_t configure_pink(const FVector& position, std::int32_t token);
     std::int32_t update() override;
     std::int32_t draw() override;
 };

@@ -17,9 +17,9 @@ EffectInf::~EffectInf() {
     ecl_diagnostic_hint("shutdown EffectInf\n");
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
-    current_animation_pool->release_file_slot_44c430(8);
-    current_animation_pool->release_file_slot_44c430(7);
-    current_animation_pool->release_file_slot_44c430(21);
+    current_animation_pool->release_file_slot(8);
+    current_animation_pool->release_file_slot(7);
+    current_animation_pool->release_file_slot(21);
 }
 
 

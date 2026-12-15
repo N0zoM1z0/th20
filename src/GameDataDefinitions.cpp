@@ -107,21 +107,21 @@ extern const char ecl_cached_file_format[] = "%s was loaded in 1P.\n";
 // 0x00570614
 // 0x00570618
 // 0x005706F8
-extern const char front_dialogue_allocator_label_5706f8[] = "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\front.cpp:1199 MsgInf";
+extern const char front_dialogue_allocator_label[] = "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\front.cpp:1199 MsgInf";
 // 0x00570B10
 extern const char native_game_controller_diagnostic_570b10[] = "initialize GameTaskInf\n";
 // 0x00571068
 extern const FVector native_curve_zero_velocity_571068 = {0.0f, 0.0f, 0.0f};
 // 0x00571B14
-extern const char sound_command_name_571b14[] = "dummy";
+extern const char sound_command_name[] = "dummy";
 // 0x00571E48
-extern const char graphics_worker_close_message_571e48[] = "SyncCloseSubThread\n";
+extern const char graphics_worker_close_message[] = "SyncCloseSubThread\n";
 // 0x00571EA0
 // 0x00571F5C
 extern const char trophy_load_failure[] = "\x89\xe6\x96\xca\x8d\\\x90\xac\x83" "f\x81[\x83^\x82\xaa\x8c\xa9\x82\xc2\x82\xa9\x82\xe8\x82\xdc\x82\xb9\x82\xf1\x81" "B\x83" "f\x81[\x83^\x82\xaa\x89\xf3\x82\xea\x82\xc4\x82\xa2\x82\xdc\x82\xb7\r\n";
 // 0x00573164
 // 0x005739F8
-extern const float popup_bonus_line_step_5739f8 = 11.0f;
+extern const float popup_bonus_line_step = 11.0f;
 // 0x005750A0
 const char* title_menu_labels[10] = {
     "Game Start",

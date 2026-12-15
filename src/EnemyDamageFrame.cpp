@@ -27,7 +27,7 @@ int EnemyState::update_damage() {
             if (field_54 >= 0) {
                 field_28 = field_54;
                 animations[0].handle
-                    .rebind_animation_44bcd0(field_28);
+                    .rebind_animation(field_28);
             }
             flags.word_04 |= 0x2000u;
             flags.fields_00.bit_0 = 1;
@@ -35,7 +35,7 @@ int EnemyState::update_damage() {
             if (field_54 >= 0) {
                 field_28 = field_58;
                 animations[0].handle
-                    .rebind_animation_44bcd0(field_28);
+                    .rebind_animation(field_28);
             }
             flags.word_04 &= ~0x2000u;
             flags.fields_00.bit_0 = 0;
@@ -44,7 +44,7 @@ int EnemyState::update_damage() {
         if (field_54 >= 0) {
             field_28 = field_58;
             animations[0].handle
-                .rebind_animation_44bcd0(field_28);
+                .rebind_animation(field_28);
         }
         flags.word_04 &= ~0x2000u;
         flags.fields_00.bit_0 = 0;

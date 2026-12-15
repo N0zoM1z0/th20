@@ -117,7 +117,7 @@ void PlayerInf::enter_death_state() {
             cancel_animation_handle(option->handle_e0);
         }
     }
-    context->card()->refresh_487bb0();
+    context->card()->refresh();
     context->enemy_controller()->add_field_48(1);
     context->enemy_controller()->set_field_50(0);
     player_table().add_field_208_clamped(1);

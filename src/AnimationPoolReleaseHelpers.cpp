@@ -4,7 +4,7 @@
 #include "SprtCtrlInf.hpp"
 #include "DiagnosticAllocator.hpp"
 namespace th20 {
-void SprtInf::release_geometry_44c5f0() {
+void SprtInf::release_geometry() {
     if (geometry != nullptr) {
         if (geometry != nullptr) {
             process_allocator->release_bytes(geometry);
@@ -13,7 +13,7 @@ void SprtInf::release_geometry_44c5f0() {
         geometry_bytes=0;
     }
 }
-int SprtCtrlInf::belongs_to_pool_44d970(SprtInf* animation) {
+int SprtCtrlInf::belongs_to_pool(SprtInf* animation) {
     return animation >= &this->pool[0].animation &&
            animation <= &this->pool[65535].animation;
 }

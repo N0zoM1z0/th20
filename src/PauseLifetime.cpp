@@ -6,7 +6,7 @@
 
 namespace th20 {
 PauseInf* current_pause;
-void release_scene_task_4217c0(void* task);
+void release_scene_task(void* task);
 
 std::int32_t __cdecl pause_update_callback(void* owner) {
     return static_cast<PauseInf*>(owner)->update();
@@ -30,7 +30,7 @@ PauseInf::~PauseInf() {
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
     for (std::int32_t i = 0; i < 25; ++i)
-        release_scene_task_4217c0(replay_tasks[i]);
+        release_scene_task(replay_tasks[i]);
     current_pause = nullptr;
 }
 

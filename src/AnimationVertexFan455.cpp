@@ -7,7 +7,7 @@
 #include <cstdint>
 namespace th20 {
 
-std::int32_t SprtCtrlInf::draw_vertex_fan_43cb70(
+std::int32_t SprtCtrlInf::draw_vertex_fan(
     std::int32_t count, const Vector2* origin, const Vector2* points,
     const std::uint32_t* colors) {
     if (reinterpret_cast<std::uintptr_t>(

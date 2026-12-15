@@ -7,7 +7,7 @@
 #include "IntrusiveLink.hpp"
 #include <cstdint>
 namespace th20 {
-int RendererGroup::classify_primary_44a090(int identifier) {
+int RendererGroup::classify_primary(int identifier) {
     int found=0;
     staging.reset(nullptr);
     {
@@ -30,7 +30,7 @@ int RendererGroup::classify_primary_44a090(int identifier) {
     }
     return found;
 }
-int RendererGroup::classify_secondary_44a210(int identifier) {
+int RendererGroup::classify_secondary(int identifier) {
     int found=0;
     staging.reset(nullptr);
     {

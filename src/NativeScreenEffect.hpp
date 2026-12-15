@@ -24,11 +24,11 @@ static_assert(sizeof(ScreenInf)==0x44);
 static_assert(offsetof(ScreenInf,timer_30)==0x30);
 static_assert(offsetof(ScreenInf,view_40)==0x40);
 #endif
-ScreenInf* __cdecl screen_factory_4250f0(std::int32_t mode,std::uint32_t p1,
+ScreenInf* __cdecl screen_factory(std::int32_t mode,std::uint32_t p1,
     std::uint32_t p2,std::uint32_t p3,std::uint32_t p4,std::int32_t priority,std::uint32_t view);
 ScreenInf* screen_effect_priority(std::int32_t mode, std::uint32_t p1,
     std::uint32_t p2, std::uint32_t p3, std::uint32_t p4, std::int32_t priority);
 // Native 37B default-priority wrapper, selected by BombBaseInf/Screen callers.
-ScreenInf* __cdecl screen_effect_default_425090(std::int32_t mode,std::uint32_t p1,
+ScreenInf* __cdecl screen_effect_default(std::int32_t mode,std::uint32_t p1,
     std::uint32_t p2,std::uint32_t p3,std::uint32_t p4);
 }

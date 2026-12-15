@@ -41,7 +41,7 @@ std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
     reinterpret_cast<NativeGraphicsModeAction&>(process_graphics)
         .select_view_477520(3);
     current_animation_pool
-        ->set_draw_mode_477770(1);
+        ->set_draw_mode(1);
 
     while (cursor.instance->object_index >= 0) {
         StageResourceObjectRecord& object =
@@ -155,7 +155,7 @@ next_instance:
 
     graphics_disable_depth_writes(&process_graphics);
     current_animation_pool
-        ->reset_after_stage_draw_4750a0();
+        ->reset_after_stage_draw();
     current_animation_pool->flush_draws();
     return 0;
 }

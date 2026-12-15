@@ -2,6 +2,6 @@
 #include "NativeBombPulseViews.hpp"
 #include "Player.hpp"
 using namespace th20;
-void PlayerInf::mark_bomb_used_4790a0() {
+void PlayerInf::mark_bomb_used() {
     reinterpret_cast<Player*>(this)->entity_flags.bits |= 4u;
 }

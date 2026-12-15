@@ -14,7 +14,7 @@ class SprtGroupInf;
 class DiagnosticAllocator {
 public:
     // Releases a loaded file slot (0x00447330).
-    void release_file_entry_447330(SprtGroupInf** entry);
+    void release_file_entry(SprtGroupInf** entry);
     // Four original 92-byte native concrete LaserDataInf factory boundaries.
     // Only the ABI/call targets are established here; their C++ bodies and
     // the four large concrete beam constructors remain open.

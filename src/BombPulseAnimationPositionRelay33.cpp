@@ -4,7 +4,7 @@
 #include "Animation.hpp"
 namespace th20 {
 void SprtInf::set_position_forward_450320(const FVector& position) {
-    current_animation_pool->set_animation_position_4502f0(
+    current_animation_pool->set_animation_position(
         reinterpret_cast<SprtInf*>(this),position);
 }
 }

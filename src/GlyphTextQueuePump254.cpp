@@ -10,7 +10,7 @@
 template __declspec(noinline) std::_Func_class<void>&&
 std::move<std::_Func_class<void>&>(std::_Func_class<void>&) noexcept;
 namespace th20 {
-void glyph_task_pump_416140() {
+void glyph_task_pump() {
     if (native_glyph_task_queue_5b66e0.size()!=0) {
         std::lock_guard<std::recursive_mutex> lock_writer(process_locks.slot(0x12));
         std::lock_guard<std::recursive_mutex> lock_reader(process_locks.slot(0x13));

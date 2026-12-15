@@ -9,6 +9,6 @@
 
 namespace th20 {
 
-extern const char front_dialogue_allocator_label_5706f8[];
+extern const char front_dialogue_allocator_label[];
 
 } // namespace th20

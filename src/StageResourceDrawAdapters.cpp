@@ -18,7 +18,7 @@ void stage_resource_select_viewport(std::int32_t index) {
 
 void stage_resource_set_clip(std::int32_t index) {
     reinterpret_cast<NativeGraphicsModeAction&>(process_graphics)
-        .set_clip_41dce0(index);
+        .set_clip(index);
 }
 
 void stage_resource_enable_fog() {

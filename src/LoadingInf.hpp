@@ -32,7 +32,7 @@ public:
 };
 
 extern LoadingInf* current_loading;
-TaskInf* create_title_scene_4d85c0();
+TaskInf* create_title_scene();
 std::int32_t loading_thread(LoadingInf* loading);
 std::int32_t loading_update(void* loading);
 std::int32_t loading_draw(void* loading);

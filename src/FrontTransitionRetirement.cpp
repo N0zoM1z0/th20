@@ -9,7 +9,7 @@ extern std::uint8_t* prefetched_front_message;
 
 void FrontInf::retire_for_transition() {
     if (!session.flag0_value() && !session.flag4_value()) {
-        current_animation_pool->release_file_slot_44c430(6);
+        current_animation_pool->release_file_slot(6);
     } else {
         current_animation_pool->retire_file_animations(6, 0);
     }

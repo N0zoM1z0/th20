@@ -10,7 +10,7 @@ struct NativeRendererRandomPulse {
     GameRandomEngine random_04;
     std::uint32_t unknown_08,unknown_0c,unknown_10;
     std::uint32_t last_14;
-    std::uint8_t random_byte_449d20();
+    std::uint8_t random_byte();
 };
 static_assert(offsetof(NativeRendererRandomPulse,random_04)==4);
 static_assert(offsetof(NativeRendererRandomPulse,last_14)==0x14);

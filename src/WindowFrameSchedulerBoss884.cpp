@@ -19,8 +19,8 @@ extern const double native_scheduler_thousand_56cd88;
 extern const double native_scheduler_bias_56cd78;
 extern const double native_scheduler_refresh_56cd60;
 extern const double native_scheduler_poll_56cd58;
-void __cdecl window_frame_clock_dispatch_4193c0();
-void __cdecl window_frame_initialize_41a2c0();
+void __cdecl window_frame_clock_dispatch();
+void __cdecl window_frame_initialize();
 
 void WindowState::present_scheduled() {
     current_time=current_seconds();
@@ -74,19 +74,19 @@ void WindowState::present_scheduled() {
         IDirect3DDevice9* device=process_graphics.get_device();
         if (device->Present(nullptr,nullptr,nullptr,nullptr)<0) {
             process_graphics.release_surface_targets();
-            current_animation_pool->frame_lost_41dbe0();
+            current_animation_pool->frame_lost();
             {
                 IDirect3DDevice9* reset_device=process_graphics.get_device();
                 if (reset_device->Reset(&process_graphics.presentation)==D3D_OK) {
-                    current_animation_pool->frame_restored_41d9f0();
+                    current_animation_pool->frame_restored();
                     process_graphics.create_surface_targets();
-                    window_frame_initialize_41a2c0();
+                    window_frame_initialize();
                     process_graphics.device_reset_status=2;
                 }
             }
         }
     }
-    window_frame_clock_dispatch_4193c0();
+    window_frame_clock_dispatch();
     const double clock_sample_after_present=current_seconds();
     if (active_present_sleep()->current_ms>0) {
         timeBeginPeriod(1);

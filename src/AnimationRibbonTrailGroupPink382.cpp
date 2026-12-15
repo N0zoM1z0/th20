@@ -8,7 +8,7 @@ namespace th20 {
 extern GameRandom progress_random;
 void __fastcall set_animation_flag_byte_01_one(SprtInf* animation);
 
-std::int32_t EffectLineEffectInf::configure_pink_45e3a0(const FVector& position, std::int32_t token) {
+std::int32_t EffectLineEffectInf::configure_pink(const FVector& position, std::int32_t token) {
     token_31c = reinterpret_cast<void*>(static_cast<std::uintptr_t>(token));
     vertices_08[0].x=0.0f;
     vertices_08[0].y=0.0f;
@@ -28,7 +28,7 @@ std::int32_t EffectLineEffectInf::configure_pink_45e3a0(const FVector& position,
     animation->set_position(position);
     animation->set_layer(15);
     set_animation_flag_byte_01_one(animation);
-    reinterpret_cast<NativeAnimationFadeConfig86*>(animation)->interpolate_channel_438c60(64,0,255,0);
+    reinterpret_cast<NativeAnimationFadeConfig86*>(animation)->interpolate_channel(64,0,255,0);
     return 0;
 }
 }

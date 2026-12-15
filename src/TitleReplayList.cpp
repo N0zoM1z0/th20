@@ -17,7 +17,7 @@ extern std::int32_t native_stage_entry_mode_5c6128;
 std::int32_t title_saved_replay_slot;
 extern char native_replay_filename_5c4b20[256];
 
-void release_scene_task_4217c0(void* task);
+void release_scene_task(void* task);
 void __fastcall cancel_animation_handle(const SprtID& handle);
 
 } // namespace th20
@@ -164,20 +164,20 @@ std::int32_t TitleInf::update_replay_list() {
         }
         break;
     case 3:
-        if (!particle_effect_info_for_session_437520(0)->ready_value()) {
+        if (!particle_effect_info_for_session(0)->ready_value()) {
             mode_timer--;
             return 1;
         }
         {
             if (mode_timer.equals(2)) {
-                process_graphics.title_transition_effect = particle_effect_info_for_session_437520(0)->spawn_effect_variant(0, nullptr, nullptr);
+                process_graphics.title_transition_effect = particle_effect_info_for_session(0)->spawn_effect_variant(0, nullptr, nullptr);
                 process_graphics.title_transition_effect.interrupt_plus_7(0);
                 current_ascii->create_transition_animation(480.0f, 392.0f);
             }
             if (mode_timer.at_least(32) && title_flags.replay_read_finished) {
                 set_mode(2);
                 session.set_stage(field_573c + 1);
-                process_graphics.set_next_scene_4be250(13);
+                process_graphics.set_next_scene(13);
                 strcpy_s(native_replay_filename_5c4b20, 256, replay_records[replay_slot]->source_path());
                 ReplayInfo* info = replay_records[replay_slot]->info();
                 session.set_player_field_08(info->character);
@@ -200,7 +200,7 @@ std::int32_t TitleInf::update_replay_list() {
         break;
     case 5:
         if (mode_timer.at_least(6) && title_flags.replay_read_finished) {
-            for (int i = 0; i < 100; ++i) release_scene_task_4217c0(replay_records[i]);
+            for (int i = 0; i < 100; ++i) release_scene_task(replay_records[i]);
             replay_records.fill(nullptr);
             interrupt_and_clear_handle(38);
             cancel_animation_handle(handle_390);

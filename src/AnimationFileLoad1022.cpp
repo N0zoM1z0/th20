@@ -12,7 +12,7 @@
 #include <string>
 #include <cstdint>
 namespace th20 {
-std::int32_t SprtGroupInf::load_resource_44a700(const char* requested) {
+std::int32_t SprtGroupInf::load_resource(const char* requested) {
     char file_path[260];
     sprintf_s(file_path,"%s",requested);
     std::uint8_t* raw=read_game_resource(file_path,nullptr,0);
@@ -60,7 +60,7 @@ std::int32_t SprtGroupInf::load_resource_44a700(const char* requested) {
         // destructor path BEFORE the successful-final-group tail.
         const std::int32_t result=
             current_animation_pool
-                ->parse_group_44ebf0(this,index,group);
+                ->parse_group(this,index,group);
         if (result<0) return 0;
         ++index;
         if (group->next_header_offset==0) break;

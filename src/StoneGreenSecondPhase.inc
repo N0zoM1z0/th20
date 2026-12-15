@@ -18,14 +18,14 @@ void GREEN_SECOND_OWNER::start_phase() {
     phase_animation.retire();
     EffectParameters parameters;
     parameters.vector_00 = player(0)->position_ref();
-    phase_animation = particle_effect_info_for_session_437520(0)->spawn_effect(9, parameters, nullptr);
+    phase_animation = particle_effect_info_for_session(0)->spawn_effect(9, parameters, nullptr);
     radius = native_screen_top_16_56cd90;
     phase_animation.set_scale(radius, native_one);
     center = player(0)->position_ref();
     { radius_curve.begin(20, 4, 16.0f, 96.0f); }
     {
-        (&phase_animation)->bind_owner_450850(this);
-        phase_animation.set_entry_callback_forward_44f100([](SprtInf* animation) {
+        (&phase_animation)->bind_owner(this);
+        phase_animation.set_entry_callback_forward([](SprtInf* animation) {
             auto* owner = static_cast<GREEN_SECOND_OWNER*>(animation->user_data);
             owner->radius = owner->radius_curve.sample();
             owner->center.y -= green_phase_travel / static_cast<float>(weapon_phase_duration());

@@ -206,12 +206,12 @@ struct NativeGlyphColor4444 {
     };
     NativeGlyphColor4444() : packed(0) {}
 };
-bool AflDIB::composite_glyph_mask_416420(
+bool AflDIB::composite_glyph_mask(
     std::int32_t rows,std::int32_t start,std::int32_t end,
     std::uint32_t color,float radius) {
     // Snapshot the original DIB extent before changing any live pixel data.
-    const std::int32_t length=pixel_stride_4156c0()*rows;
-    auto* pixels=bitmap_pixels_4156a0();
+    const std::int32_t length=pixel_stride()*rows;
+    auto* pixels=bitmap_pixels();
     auto* original=process_allocator->allocate_array<std::uint8_t>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\grpfont.cpp:615 u_char",length);
     std::memcpy(original,pixels,length);
@@ -232,12 +232,12 @@ bool AflDIB::composite_glyph_mask_416420(
         const auto* stencil=reinterpret_cast<const PackedColorChannels*>(original);
         PackedColor opaque(color);
         const std::int32_t pixel_size=sizeof(PackedColorChannels);
-        const std::int32_t row_words=pixel_stride_4156c0()/pixel_size;
+        const std::int32_t row_words=pixel_stride()/pixel_size;
         // The native outline color flips only the packed alpha byte in place.
         opaque.channels.alpha = static_cast<std::uint8_t>(opaque.channels.alpha ^ 0xffu);
         // Native update edge reads the live stride before the row test.
         for (std::int32_t y=0,row_advance=0;y<rows;
-             ++y,row_advance+=pixel_stride_4156c0()) {
+             ++y,row_advance+=pixel_stride()) {
             auto* dest=reinterpret_cast<std::uint32_t*>(
                 pixels+(row_advance+start*4));
             for (std::int32_t x=start;x<end;++x,++dest) {
@@ -254,7 +254,7 @@ bool AflDIB::composite_glyph_mask_416420(
                         ((neighbor=&stencil[(y-delta_y)*row_words+(x-delta_x)]),neighbor->alpha!=0xff)) {
                         goto bgra32_outline;
                     }
-                    if (x+delta_x<canvas_width_415800() && y-delta_y>=0 &&
+                    if (x+delta_x<canvas_width() && y-delta_y>=0 &&
                         ((neighbor=&stencil[(y-delta_y)*row_words+(x+delta_x)]),neighbor->alpha!=0xff)) {
                         goto bgra32_outline;
                     }
@@ -262,7 +262,7 @@ bool AflDIB::composite_glyph_mask_416420(
                         ((neighbor=&stencil[(y+delta_y)*row_words+(x-delta_x)]),neighbor->alpha!=0xff)) {
                         goto bgra32_outline;
                     }
-                    if (x+delta_x<canvas_width_415800() && y+delta_y<rows &&
+                    if (x+delta_x<canvas_width() && y+delta_y<rows &&
                         ((neighbor=&stencil[(y+delta_y)*row_words+(x+delta_x)]),neighbor->alpha!=0xff)) {
                         goto bgra32_outline;
                     }
@@ -296,36 +296,36 @@ bool AflDIB::composite_glyph_mask_416420(
         packed_color.channels.alpha=static_cast<std::uint16_t>((unpacked.channels.alpha>>4)^0xf);
         for (std::int32_t y=0;y<rows;++y) {
             auto* dest=reinterpret_cast<std::uint16_t*>(
-                pixels+y*pixel_stride_4156c0()+start*2);
+                pixels+y*pixel_stride()+start*2);
             for (std::int32_t x=start;x<end;++x,++dest) {
                 // Native RGBA4444 reads the *live* per-pixel source row
                 // stride here, before enumerating stencil offsets. This
                 // mutable scratch address then holds each real guarded
                 // neighbor's source address for its alpha-nibble test.
                 // Multiplication precedes signed division, as in the PE.
-                const std::uint16_t* stencil=&stencil_base[((y*pixel_stride_4156c0())/2)+x];
+                const std::uint16_t* stencil=&stencil_base[((y*pixel_stride())/2)+x];
                 for (const GlyphMaskOffset& off:offsets) {
                     // The original has two genuine E8 calls per vector
                     // element to the folded 22B array-index helper.
                     const std::int32_t delta_x=off[0];
                     const std::int32_t delta_y=off[1];
                     if (x-delta_x>=0 && y-delta_y>=0 &&
-                        ((stencil=&stencil_base[((y-delta_y)*pixel_stride_4156c0()/2)+(x-delta_x)]),
+                        ((stencil=&stencil_base[((y-delta_y)*pixel_stride()/2)+(x-delta_x)]),
                          reinterpret_cast<const NativeGlyphAlpha4444*>(stencil)->alpha!=0xf)) {
                         goto rgba4444_outline;
                     }
-                    if (x+delta_x<canvas_width_415800() && y-delta_y>=0 &&
-                        ((stencil=&stencil_base[((y-delta_y)*pixel_stride_4156c0()/2)+(x+delta_x)]),
+                    if (x+delta_x<canvas_width() && y-delta_y>=0 &&
+                        ((stencil=&stencil_base[((y-delta_y)*pixel_stride()/2)+(x+delta_x)]),
                          reinterpret_cast<const NativeGlyphAlpha4444*>(stencil)->alpha!=0xf)) {
                         goto rgba4444_outline;
                     }
                     if (x-delta_x>=0 && y+delta_y<rows &&
-                        ((stencil=&stencil_base[((y+delta_y)*pixel_stride_4156c0()/2)+(x-delta_x)]),
+                        ((stencil=&stencil_base[((y+delta_y)*pixel_stride()/2)+(x-delta_x)]),
                          reinterpret_cast<const NativeGlyphAlpha4444*>(stencil)->alpha!=0xf)) {
                         goto rgba4444_outline;
                     }
-                    if (x+delta_x<canvas_width_415800() && y+delta_y<rows &&
-                        ((stencil=&stencil_base[((y+delta_y)*pixel_stride_4156c0()/2)+(x+delta_x)]),
+                    if (x+delta_x<canvas_width() && y+delta_y<rows &&
+                        ((stencil=&stencil_base[((y+delta_y)*pixel_stride()/2)+(x+delta_x)]),
                          reinterpret_cast<const NativeGlyphAlpha4444*>(stencil)->alpha!=0xf)) {
                         goto rgba4444_outline;
                     }

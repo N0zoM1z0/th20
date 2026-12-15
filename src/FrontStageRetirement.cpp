@@ -12,7 +12,7 @@ void FrontInf::release_stage_resources() {
         dialogue = nullptr;
     }
     if (!session.flag0_value() && !session.flag4_value()) {
-        current_animation_pool->release_file_slot_44c430(6);
+        current_animation_pool->release_file_slot(6);
         message_file = nullptr;
         TH20_RELEASE_BYTES_AND_RESET(message_bytes);
         message_bytes = nullptr;

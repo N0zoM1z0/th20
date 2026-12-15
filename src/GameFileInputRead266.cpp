@@ -9,7 +9,7 @@
 #include <cstdint>
 #include <mutex>
 namespace th20 {
-void* read_game_input_bytes_410990(std::uint32_t length) {
+void* read_game_input_bytes(std::uint32_t length) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(2));
     if (game_file_handle==INVALID_HANDLE_VALUE) return nullptr;
     void* memory=process_allocator->allocate_bytes(

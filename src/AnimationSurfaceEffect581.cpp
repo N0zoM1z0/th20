@@ -15,7 +15,7 @@
 #include <cstdint>
 namespace th20 {
 extern NativeRendererRandomPulse native_renderer_pulse_5ba4c4;
-void SprtCtrlInf::blit_surface_effect_44be40(
+void SprtCtrlInf::blit_surface_effect(
         std::int32_t file_index,std::int32_t texture_index,
         IDirect3DSurface9* source,const RECT* dest_rect,
         const RECT* source_rect,std::int32_t effect) {
@@ -52,11 +52,11 @@ void SprtCtrlInf::blit_surface_effect_44be40(
                     // Access the same four original packed color lanes twice,
                     // keeping C++ integer promotion signed before division.
                     pixel->channels.green=static_cast<std::uint8_t>(
-                        staging.channels.green-(staging.channels.green*native_renderer_pulse_5ba4c4.random_byte_449d20())/0x300);
+                        staging.channels.green-(staging.channels.green*native_renderer_pulse_5ba4c4.random_byte())/0x300);
                     pixel->channels.blue=static_cast<std::uint8_t>(
-                        staging.channels.blue-(staging.channels.blue*native_renderer_pulse_5ba4c4.random_byte_449d20())/0x300);
+                        staging.channels.blue-(staging.channels.blue*native_renderer_pulse_5ba4c4.random_byte())/0x300);
                     pixel->channels.red=static_cast<std::uint8_t>(
-                        staging.channels.red-(staging.channels.red*native_renderer_pulse_5ba4c4.random_byte_449d20())/0x500);
+                        staging.channels.red-(staging.channels.red*native_renderer_pulse_5ba4c4.random_byte())/0x500);
                     pixel->channels.alpha=0xff;
                     ++pixel;
                 }

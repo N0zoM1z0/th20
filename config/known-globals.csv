@@ -25,9 +25,9 @@ address,name,module,confidence,evidence
 0x005BA830,th20::process_sound,SoundInf,high,CORE/EXACT-111; docs/SOUND_PROTOCOL_RECONSTRUCTION.md; native SoundInf owner and command queue
 0x005C4D40,th20::process_graphics,Graphics,high,CORE/EXACT-111; docs/SOUND_PROTOCOL_RECONSTRUCTION.md; Graphics owner supplies preloaded-music predicate
 0x005C60BC,th20::current_pause,PauseInf*,high,docs/PAUSE_TASK_LIFETIME.md; native constructor publishes this and destructor clears the slot.
-0x005C6108,th20::progress_save_manager_5c6108,ProgressSaveManager,high,GPT61/EXACT-PROGRESS-PRIMARY-01; docs/PROGRESS_PRIMARY_PROFILE_EXACT.md; actual four-byte zero-filled process pointer shared by Game lifetime and primary/fallback/metadata consumers
+0x005C6108,th20::progress_save_manager,ProgressSaveManager,high,GPT61/EXACT-PROGRESS-PRIMARY-01; docs/PROGRESS_PRIMARY_PROFILE_EXACT.md; actual four-byte zero-filled process pointer shared by Game lifetime and primary/fallback/metadata consumers
 0x005C6110,th20::native_card_script_table_5c6110,const std::uint8_t*,medium,CORE/RECON-1206; docs/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; table supplies FrontInf voice file and voice-id records
-0x005706F8,th20::front_dialogue_allocator_label_5706f8,const char[],medium,CORE/RECON-1206; docs/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; native FrontInf dialogue factory allocation diagnostic label
+0x005706F8,th20::front_dialogue_allocator_label,const char[],medium,CORE/RECON-1206; docs/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; native FrontInf dialogue factory allocation diagnostic label
 0x0056E734,th20::native_ten_56e734,float,high,CORE/RECON-1259; original 10.0f radius used by Enemy opcode 629 Player overlap and WeaponStone progress-mesh updater
 0x0056F00C,th20::native_six_56f00c,float,high,CORE/RECON-1259; original 6.0f Bullet radius used by Enemy opcode 629 animation-rectangle callback
 0x005C069C,th20::process_stage_resource,StageResourceOwner*,high,CORE/RECON-1270; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md; original VM opcode 22 and helper 0x00477790 use this owner; BackGroundInf is a partial view of the same +0x3344 state_flags word.
@@ -76,7 +76,7 @@ address,name,module,confidence,evidence
 0x00570560,th20::native_radius_margin_minimum,Constants,high,Original shared float; independently identified consumers and file-backed value.
 0x0056ED14,th20::native_frame_origin_y,Constants,high,Original shared float; independently identified consumers and file-backed value.
 0x005AEFEC,th20::bomb_factories,Bomb,high,Native writable two-entry factory table; original HIGHLOW slots target 0x0047A610 and 0x00479120; actual candidate COFF has both distinct function relocations.
-0x00572664,th20::player_zero_motion_572664,Player,high,Read-only 12-byte zero Vector3 immediately after the independently referenced 400.0f at 0x00572660 and before the std::bad_cast complete-object locator pointer at 0x00572670. Attested native data xref and complete Vector3 setter identify the role; no candidate-solved destination.
+0x00572664,th20::player_zero_motion,Player,high,Read-only 12-byte zero Vector3 immediately after the independently referenced 400.0f at 0x00572660 and before the std::bad_cast complete-object locator pointer at 0x00572670. Attested native data xref and complete Vector3 setter identify the role; no candidate-solved destination.
 0x005B8898,th20::process_input_inf,Input,high,Native owner pointer published and cleared by InputInf lifetime.
 0x005B889C,th20::process_input_views,Input,high,Four native state pointers initialized by InputInf::start.
 0x005B88B0,th20::process_button_states,Input,high,Four 0x2C0 native button states constructed at 0x004010B0.

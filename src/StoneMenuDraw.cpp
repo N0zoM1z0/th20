@@ -9,7 +9,7 @@
 namespace th20 {
 
 extern const float native_two;
-extern const float popup_half_width_56e050;
+extern const float popup_half_width;
 
 namespace {
 struct StoneDrawStyle {
@@ -42,10 +42,10 @@ std::int32_t StoneMenuInf::draw() {
                                           {620.0f, 270.0f}, {470.0f, 400.0f}};
             for (int component = 0; component < 4; ++component) {
                 current_ascii->set_field_1a1c8(draw_style.gauge_colors[
-                    progress_save_manager_5c6108->configuration_choice_forward(component, player_record(0)->field_08_value())]);
+                    progress_save_manager->configuration_choice_forward(component, player_record(0)->field_08_value())]);
                 current_ascii->set_shadow_color(0xff000000u);
                 current_ascii->set_color(0xffffffffu);
-                const int row = progress_save_manager_5c6108->configuration_choice_forward(component, player_record(0)->field_08_value()) * 4
+                const int row = progress_save_manager->configuration_choice_forward(component, player_record(0)->field_08_value()) * 4
                     + (player_record(0)->field_08_value() * 9 * 4 + component);
                 if (component == 3) {
                     current_ascii->set_alignment(1, 1);
@@ -56,16 +56,16 @@ std::int32_t StoneMenuInf::draw() {
         } else {
             current_ascii->set_alignment(0, 1);
             int row = (player_record(0)->field_08_value() * 9 * 4 + category.current_value())
-                + progress_save_manager_5c6108->configuration_choice_forward(category.current_value() - 1, player_record(0)->field_08_value()) * 4 - 1;
+                + progress_save_manager->configuration_choice_forward(category.current_value() - 1, player_record(0)->field_08_value()) * 4 - 1;
             if (session.mode() == 4 && category.current_value() == 1) {
                 row = player_record(0)->field_08_value() * 8
-                    + progress_save_manager_5c6108->configuration_choice_forward(category.current_value() - 1, player_record(0)->field_08_value()) + 72;
+                    + progress_save_manager->configuration_choice_forward(category.current_value() - 1, player_record(0)->field_08_value()) + 72;
             }
             current_ascii->set_field_1a1e4(16);
             current_ascii->set_color(0xffffffffu);
             current_ascii->set_field_1a1c8(0xff000000u);
             current_ascii->set_shadow_color(draw_style.gauge_colors[
-                progress_save_manager_5c6108->configuration_choice_forward(category.current_value() - 1, player_record(0)->field_08_value())]);
+                progress_save_manager->configuration_choice_forward(category.current_value() - 1, player_record(0)->field_08_value())]);
             FVector position;
             handle_d0.world_position(position);
             position /= window_state.scale_value() * 0.5f;
@@ -86,7 +86,7 @@ std::int32_t StoneMenuInf::draw() {
             current_ascii->set_field_1a1c8(0xffffffffu);
             current_ascii->set_shadow_color(0xff000000u);
             position.y += 40.0f;
-            if (progress_save_manager_5c6108->configuration_choice(category.current_value() - 1, player_record(0)->field_08_value()) != 8) {
+            if (progress_save_manager->configuration_choice(category.current_value() - 1, player_record(0)->field_08_value()) != 8) {
                 for (int line = 0; line < 5; ++line) {
                     if (age.greater_than(line)) {
                         if (descriptions[row][line][0]) {
@@ -98,7 +98,7 @@ std::int32_t StoneMenuInf::draw() {
                 }
             } else {
                 const int primary_row = (player_record(0)->field_08_value() * 9 * 4 + category.current_value())
-                    + progress_save_manager_5c6108->configuration_choice_forward(0, player_record(0)->field_08_value()) * 4 - 1;
+                    + progress_save_manager->configuration_choice_forward(0, player_record(0)->field_08_value()) * 4 - 1;
                 if (descriptions[primary_row][0][0]) {
                     current_ascii->JPrintf(position, descriptions[primary_row][0]);
                 }
@@ -135,7 +135,7 @@ std::int32_t StoneMenuInf::draw() {
                 current_ascii->set_alignment(1, 1);
                 current_ascii->set_color(0xffffffffu);
                 current_ascii->set_shadow_color(0xff000000u);
-                handle_d4.set_scale(popup_half_width_56e050 / native_two, (description_length * 40.0f + 80.0f) / 2.0f);
+                handle_d4.set_scale(popup_half_width / native_two, (description_length * 40.0f + 80.0f) / 2.0f);
             }
         }
         break;
@@ -161,8 +161,8 @@ std::int32_t StoneMenuInf::draw() {
             position /= 2.0f;
             int row = player_record(0)->field_08_value() * 9 * 4;
             for (int choice = 0; choice < (category.selected(1) ? 8 : 9); ++choice) {
-                int available = progress_save_manager_5c6108->continue_statistic(choice)
-                    - progress_save_manager_5c6108->used_stone_count(choice);
+                int available = progress_save_manager->continue_statistic(choice)
+                    - progress_save_manager->used_stone_count(choice);
                 {
                     current_ascii->set_alignment(1, 1);
                     current_ascii->set_field_1a1e4(5);
@@ -178,7 +178,7 @@ std::int32_t StoneMenuInf::draw() {
                     current_ascii->set_color(0xff606060u);
                 }
                 if (session.mode() == 4 && category.selected(1) &&
-                    !progress_save_manager_5c6108->configuration_available(player_record(0)->field_08_value(), choice)) {
+                    !progress_save_manager->configuration_available(player_record(0)->field_08_value(), choice)) {
                     current_ascii->set_color(0xff606060u);
                 }
                 {

@@ -24,7 +24,7 @@ std::int32_t PlayerRecord::add_field_30_and_check(std::int32_t amount) {
     field_30+=amount;
     if (field_30>field_34) {
         field_30=field_34;
-        current_front->report_spell_result_4b90e0(2,0);
+        current_front->report_spell_result(2,0);
     }
     return (field_30-amount)/field_38 != field_30/field_38;
 }

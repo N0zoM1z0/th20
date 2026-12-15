@@ -11,7 +11,7 @@ FuncCtrlInf::~FuncCtrlInf() {
 }
 
 void FuncCtrlInf::shutdown() {
-    process_graphics.bail_out_4d9e30();
+    process_graphics.bail_out();
     shutting_down = 1;
     update();
     {

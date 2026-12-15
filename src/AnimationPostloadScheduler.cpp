@@ -11,7 +11,7 @@ std::int32_t SprtCtrlInf::update_44dfb0() {
     for (auto& file : files) {
         if (file) {
             if (file->field_60) {
-                this->release_file_slot_44c430(file->id);
+                this->release_file_slot(file->id);
                 file->field_60 = 0;
             } else if (file->stage) {
                 if (!postload_file(file))
@@ -25,7 +25,7 @@ std::int32_t SprtCtrlInf::update_44dfb0() {
     return 0;
 }
 
-void SprtCtrlInf::release_vertex_buffer_4dab40() {
+void SprtCtrlInf::release_vertex_buffer() {
     if (corner_vertex_buffer) {
         corner_vertex_buffer->Release();
         corner_vertex_buffer = nullptr;

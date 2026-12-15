@@ -9,7 +9,7 @@
 
 namespace th20 {
 extern InputButtonState* process_input_views[4];
-void __fastcall clear_texture_surface_449d80(IDirect3DTexture9** texture_slot);
+void __fastcall clear_texture_surface(IDirect3DTexture9** texture_slot);
 void format_notice_image(char*, const char*, ...);
 void load_help_image(void*);
 
@@ -35,7 +35,7 @@ std::int32_t HelpInf::update() {
                 else
                     deselect_entry(index);
             }
-            clear_texture_surface_449d80(&file->texture_record(1)->texture);
+            clear_texture_surface(&file->texture_record(1)->texture);
             phase = 1;
             [[fallthrough]];
         case 1:

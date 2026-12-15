@@ -11,8 +11,8 @@ void Session::commit_elapsed_play_time() {
         process_graphics.field_b0c_value() != 3) {
         const double elapsed = window_state.current_seconds() - field_2b0;
         if (elapsed >= 0.0) {
-            progress_save_manager_5c6108->metadata().add_play_time(static_cast<std::uint64_t>(elapsed * 100.0));
-            progress_save_manager_5c6108->primary_profile()->add_play_time(static_cast<std::uint64_t>(elapsed * 100.0));
+            progress_save_manager->metadata().add_play_time(static_cast<std::uint64_t>(elapsed * 100.0));
+            progress_save_manager->primary_profile()->add_play_time(static_cast<std::uint64_t>(elapsed * 100.0));
         }
         field_2b0 = window_state.current_seconds();
     }

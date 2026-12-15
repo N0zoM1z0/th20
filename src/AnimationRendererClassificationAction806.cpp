@@ -18,7 +18,7 @@ void SprtCtrlInf::select_draw_layer(int identifier,int view_index) {
         graphics_disable_fog(&process_graphics);
         this->selected_view=view_index+1;
     } else if(identifier==0x2b || identifier==0x2c) {
-        process_graphics.set_clip_41dce0(3);
+        process_graphics.set_clip(3);
         graphics_disable_fog(&process_graphics);
         this->selected_view=13;
     } else if(identifier<=2 || (identifier>=0x27 && identifier<=0x2a)) {
@@ -45,13 +45,13 @@ void SprtCtrlInf::select_draw_layer(int identifier,int view_index) {
         if(this->selected_view!=view_index+7) {
             process_graphics.set_mode_44f700(1,view_index);
             graphics_disable_depth_writes(&process_graphics);
-            process_graphics.set_render_state_4d9db0(0x17,8);
+            process_graphics.set_render_state(0x17,8);
         }
     } else if(identifier<=0x19) {
         if(this->selected_view!=9) {
-            process_graphics.set_clip_41dce0(4);
+            process_graphics.set_clip(4);
             graphics_disable_depth_writes(&process_graphics);
-            process_graphics.set_render_state_4d9db0(0x17,8);
+            process_graphics.set_render_state(0x17,8);
             current_animation_pool->field_c8=0.0f;
             current_animation_pool->field_cc=0.0f;
             this->selected_view=9;
@@ -59,9 +59,9 @@ void SprtCtrlInf::select_draw_layer(int identifier,int view_index) {
     } else if(identifier<=0x1f || (identifier>=0x22 && identifier<=0x24) ||
               (identifier>=0x2d && identifier<=0x30) || (identifier>=0x33 && identifier<=0x35)) {
         if(this->selected_view!=10) {
-            process_graphics.set_clip_41dce0(2);
+            process_graphics.set_clip(2);
             graphics_disable_depth_writes(&process_graphics);
-            process_graphics.set_render_state_4d9db0(0x17,8);
+            process_graphics.set_render_state(0x17,8);
             current_animation_pool->field_c8=0.0f;
             current_animation_pool->field_cc=0.0f;
             this->selected_view=10;
@@ -69,7 +69,7 @@ void SprtCtrlInf::select_draw_layer(int identifier,int view_index) {
     } else if(((identifier>=0x20 && identifier<=0x21) || (identifier>=0x31 && identifier<=0x32)) && this->selected_view!=view_index+11) {
         process_graphics.set_mode_44f700(5,view_index);
         graphics_disable_depth_writes(&process_graphics);
-        process_graphics.set_render_state_4d9db0(0x17,8);
+        process_graphics.set_render_state(0x17,8);
         current_animation_pool->field_c8=0.0f;
         current_animation_pool->field_cc=0.0f;
         this->selected_view=view_index+11;

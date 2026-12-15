@@ -8,13 +8,13 @@
 #include "SprtCtrlInf.hpp"
 #include <cstdint>
 namespace th20 {
-SprtGroupInf* SprtInf::previous_file_437470() {
+SprtGroupInf* SprtInf::previous_file() {
     return current_animation_pool->file_by_index(base.field_18);
 }
-void SprtID::rebind_animation_44bcd0(std::int32_t script) {
+void SprtID::rebind_animation(std::int32_t script) {
     SprtInf* previous=current_animation_pool->getSprt(value);
     if (previous!=nullptr) {
-        SprtGroupInf* file=previous->previous_file_437470();
+        SprtGroupInf* file=previous->previous_file();
         previous->stop();
         *this=file->spawn(nullptr,script,-1,nullptr);
         previous->base.field_18=file->file_index();
@@ -24,7 +24,7 @@ void SprtID::rebind_animation_44bcd0(std::int32_t script) {
 void SprtID::apply_previous_file_sprite(std::int32_t script) {
     SprtInf* animation = current_animation_pool->getSprt(value);
     if (animation != nullptr) {
-        SprtGroupInf* file = animation->previous_file_437470();
+        SprtGroupInf* file = animation->previous_file();
         file->apply_sprite_forward(animation, script);
     }
 }

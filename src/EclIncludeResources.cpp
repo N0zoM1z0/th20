@@ -41,7 +41,7 @@ std::int32_t EclResourceInf::include_resources(std::uint8_t* block) {
                 ecl_diagnostic_hint("%s is skiped\n", name);
             } else {
                 if (!context->enemy_controller()->set_animation_file(index + 2,
-                    current_animation_pool->find_or_load_file_44eb30(file_index + 25, name))) {
+                    current_animation_pool->find_or_load_file(file_index + 25, name))) {
                     report_log_message(&diagnostic_log, native_front_resource_error_56f610);
                     return -1;
                 }

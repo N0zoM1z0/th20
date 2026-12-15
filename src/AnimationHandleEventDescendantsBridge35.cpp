@@ -4,7 +4,7 @@
 #include "AnimationHandle.hpp"
 #include "SprtCtrlInf.hpp"
 namespace th20 {
-void SprtID::update_descendants_event_44f0d0(std::int32_t event) {
-    current_animation_pool->update_descendants_44efc0(value,event);
+void SprtID::update_descendants_event(std::int32_t event) {
+    current_animation_pool->update_descendants(value,event);
 }
 }

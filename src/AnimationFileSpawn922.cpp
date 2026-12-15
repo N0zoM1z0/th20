@@ -22,11 +22,11 @@ SprtID SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
     if (output) *output=anim;
     if (expected_stem && stem != expected_stem)
         ecl_diagnostic_hint(native_spawn_bad_name_hint);
-    auto* renderer=current_animation_pool->choose_renderer_44c8c0(0);
+    auto* renderer=current_animation_pool->choose_renderer(0);
     int secondary=0;
-    if ((flags&16u) || current_animation_pool->prefer_alternate_44c8a0()) {
+    if ((flags&16u) || current_animation_pool->prefer_alternate()) {
         secondary=1;
-        renderer=current_animation_pool->choose_renderer_44c8c0(1);
+        renderer=current_animation_pool->choose_renderer(1);
     }
     apply_template(anim,script);
     anim->field_4e8=reinterpret_cast<std::uintptr_t>(renderer);
@@ -59,7 +59,7 @@ SprtID SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
     SprtID result;
     anim->field_574=flags;
     if ((flags&4u)!=0 && (flags&2u)!=0) {
-        result=renderer->spawn_flag6_44b890(anim);
+        result=renderer->spawn_flag6(anim);
         anim->base.flags.bits_08.mode = 0;
     } else if ((flags&4u)!=0) {
         result=renderer->spawn_flag4_44b8e0(anim);
@@ -67,7 +67,7 @@ SprtID SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
     } else if ((flags&2u)!=0) {
         result=renderer->spawn_flag2_44b840(anim);
     } else {
-        result=renderer->spawn_normal_44b7f0(anim);
+        result=renderer->spawn_normal(anim);
     }
     return result;
 }

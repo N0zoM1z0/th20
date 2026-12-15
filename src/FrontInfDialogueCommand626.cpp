@@ -12,7 +12,7 @@
 
 namespace th20 {
 
-void FrontInf::set_dialogue_command_4b9740(std::int32_t command) {
+void FrontInf::set_dialogue_command(std::int32_t command) {
 #if defined(_MSC_VER) && defined(_M_IX86)
     // The original resets the x87 unit (WAIT/FNINIT) before handling the
     // command. MSVC has no intrinsic for it and _fpreset is a CRT call.
@@ -34,7 +34,7 @@ void FrontInf::set_dialogue_command_4b9740(std::int32_t command) {
         }
 
         {
-            process_graphics.play_front_dialogue_voice_4d9b50(selector,
+            process_graphics.play_front_dialogue_voice(selector,
                 current_stage_definition->voice_ids[selector]);
         }
         auto* file = current_front->message_animation_file();
@@ -44,7 +44,7 @@ void FrontInf::set_dialogue_command_4b9740(std::int32_t command) {
 
     if (command == -2) {
         if ((th20::card(0))
-                ->requires_extra_sound_488880() != 0) {
+                ->requires_extra_sound() != 0) {
             current_pause->open_stage_result();
         } else {
             current_game_controller->conclude_dialogue();
@@ -57,7 +57,7 @@ void FrontInf::set_dialogue_command_4b9740(std::int32_t command) {
         dialogue = nullptr;
         dialogue = nullptr;
     }
-    dialogue = process_allocator->allocate_object<MsgInf>(front_dialogue_allocator_label_5706f8,
+    dialogue = process_allocator->allocate_object<MsgInf>(front_dialogue_allocator_label,
             reinterpret_cast<std::uint8_t*>(*reinterpret_cast<const std::int32_t*>(
                 message_bytes + command * 8 + 4) + reinterpret_cast<std::uintptr_t>(message_bytes)));
     dialogue->state = command;

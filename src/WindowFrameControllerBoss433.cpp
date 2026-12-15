@@ -19,21 +19,21 @@ std::int32_t WindowState::run_frame_scheduled() {
         }
     }
     current_animation_pool->flush_draws();
-    process_graphics.set_clip_41dce0(2);
+    process_graphics.set_clip(2);
     int status=process_chain->update();
     if (status==0) {
-        process_graphics.bail_out_4d9e30();
+        process_graphics.bail_out();
         return 1;
     } else {
         if (status==-1) {
-            process_graphics.bail_out_4d9e30();
+            process_graphics.bail_out();
             return 2;
         }
     }
     ++draw_counter;
     if (static_cast<int>(process_graphics.configuration.frame_skip)+1 <= draw_counter) {
         process_graphics.get_device()->BeginScene();
-        current_animation_pool->reset_staging_buffers_445a40();
+        current_animation_pool->reset_staging_buffers();
         process_graphics.fog_enable_state=0xff;
         graphics_disable_fog(&process_graphics);
         process_chain->draw();

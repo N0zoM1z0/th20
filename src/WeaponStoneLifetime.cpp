@@ -22,6 +22,6 @@ WeaponStoneInf::~WeaponStoneInf() {
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
     current_animation_pool
-        ->release_file_slot_44c430(23);
+        ->release_file_slot(23);
 }
 }

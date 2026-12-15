@@ -6,7 +6,7 @@
 #include <memory>
 #include <utility>
 namespace th20 {
-void NativeGlyphQueueView::submit_4162f0(std::function<void()>&& task) {
+void NativeGlyphQueueView::submit(std::function<void()>&& task) {
     append_4131e0(child_04, std::move(*std::_Unfancy(&task)));
 }
 }

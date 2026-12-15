@@ -7,7 +7,7 @@
 #include <cstdint>
 #include <d3d9.h>
 namespace th20 {
-void __cdecl window_frame_initialize_41a2c0() {
+void __cdecl window_frame_initialize() {
     process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0x7),1);
     process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0x89),0);
     process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0x16),1);

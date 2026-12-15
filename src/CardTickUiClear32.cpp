@@ -6,7 +6,7 @@
 #include "StageResource.hpp"
 #include <cstdint>
 namespace th20 {
-void BackGroundInf::clear_ui_flag0_487b90() {
+void BackGroundInf::clear_ui_flag0() {
     *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this)+0x3344)&=~1u;
 }
 }

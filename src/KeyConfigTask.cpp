@@ -2,7 +2,7 @@
 #include "FunctionChainController.hpp"
 #include "TextLine.hpp"
 namespace th20 {
-void release_scene_task_4217c0(void*);
+void release_scene_task(void*);
 std::int32_t keyconfig_update_callback(void* task) {
     return static_cast<KeyConfigTaskInf*>(task)->update();
 }
@@ -38,7 +38,7 @@ std::int32_t KeyConfigTaskInf::update() {
     case 2: update_bindings(); break;
     case 3:
         if (timer.at_least(10)) {
-            release_scene_task_4217c0(this);
+            release_scene_task(this);
             return 1;
         }
         break;

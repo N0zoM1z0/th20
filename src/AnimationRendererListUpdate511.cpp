@@ -7,7 +7,7 @@
 #include "IntrusiveLink.hpp"
 
 namespace th20 {
-void __fastcall animation_list_update_secondary_449b20(RendererGroup* renderer) {
+void __fastcall animation_list_update_secondary(RendererGroup* renderer) {
     IntrusiveList<SprtInf> pending{};
     pending.reset(nullptr);
     {
@@ -20,11 +20,11 @@ void __fastcall animation_list_update_secondary_449b20(RendererGroup* renderer) 
             link->node_access()->field_550 = 0;
             if (link->node_access()->retirement_state == 1) {
                 current_animation_pool
-                    ->queue_retired_animation_44f840(link->node_access(), &pending);
+                    ->queue_retired_animation(link->node_access(), &pending);
             } else if (link->node_access()->retirement_state == 0) {
                 if (link->node_access()->update() != 0) {
                     current_animation_pool
-                        ->queue_retired_animation_44f840(link->node_access(), &pending);
+                        ->queue_retired_animation(link->node_access(), &pending);
                 }
             }
         }

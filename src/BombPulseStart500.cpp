@@ -23,21 +23,21 @@ std::int32_t BombMarisaAInf::start(std::int32_t) {
     {
         SprtGroupInf* first_file=player(0)->animation_file_ref();
         pulse_handle=first_file->spawn("pl01",0x33,spawn_position,0.0f,-1,nullptr);
-        (&pulse_handle)->bind_owner_450850(this);
-        pulse_handle.set_entry_callback_forward_44f100(bomb_pulse_animation_callback_478380);
+        (&pulse_handle)->bind_owner(this);
+        pulse_handle.set_entry_callback_forward(bomb_pulse_animation_callback);
     }
 
     SprtGroupInf* second_file=player(0)->animation_file_ref();
     handle_74=second_file->spawn("pl01",0x41,spawn_position,0.0f,-1,nullptr);
-    (&handle_74)->bind_owner_450850(this);
-    handle_74.set_entry_callback_forward_44f100(bomb_pulse_animation_callback_478380);
+    (&handle_74)->bind_owner(this);
+    handle_74.set_entry_callback_forward(bomb_pulse_animation_callback);
 
     current_position=spawn_position;
-    card(0)->refresh_487bb0();
+    card(0)->refresh();
     player(0)->set_invulnerability_479060(120);
     enemy_controller(0)->advance_477f40(1);
-    (void)screen_effect_default_425090(8,3,60,240,30);
-    player(0)->mark_bomb_used_4790a0();
+    (void)screen_effect_default(8,3,60,240,30);
+    player(0)->mark_bomb_used();
     return 0;
 }
 }

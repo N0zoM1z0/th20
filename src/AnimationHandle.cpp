@@ -42,6 +42,6 @@ void SprtID::interrupt_plus_7(std::int32_t event) { interrupt(event + 7); }
 void SprtID::interrupt_offset_7(std::int32_t event) {
     // Native 0x00464510 E8 targets 0x0044F0D0 child-event traversal,
     // not 0x0044EF90 SprtID::interrupt/246B pool interrupt.
-    update_descendants_event_44f0d0(static_cast<std::int32_t>(static_cast<std::uint32_t>(event) + 7u));
+    update_descendants_event(static_cast<std::int32_t>(static_cast<std::uint32_t>(event) + 7u));
 }
 } // namespace th20

@@ -30,7 +30,7 @@ failed:
 std::int32_t FrontInf::initialize() {
     while (native_front_animation_ready_5c4a18 == 0)
         Sleep(10);
-    SprtGroupInf* loaded_file = current_animation_pool->find_or_load_file_44eb30(5, "fronttr.anm");
+    SprtGroupInf* loaded_file = current_animation_pool->find_or_load_file(5, "fronttr.anm");
     front_file = loaded_file;
     if (!loaded_file) {
         report_log_message(&diagnostic_log, native_front_resource_error_56f610);
@@ -70,7 +70,7 @@ int scene_resources::initialize_hud() {
 
 int scene_resources::release_hud() {
     front_resource_worker.close_and_join();
-    current_animation_pool->release_file_slot_44c430(5);
+    current_animation_pool->release_file_slot(5);
     return 0;
 }
 

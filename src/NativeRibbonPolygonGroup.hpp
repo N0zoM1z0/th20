@@ -21,9 +21,9 @@ struct NativeRibbonSegment {
     std::array<PackedColor, 60> color_cells_1e0;
     std::array<float,60> radius_2d0;
     NativeRibbonSegment() noexcept;
-    void update_ribbon_45e800(float scale);
+    void update_ribbon(float scale);
     void update_45d780(float limit);
-    void draw_ribbon_45eac0(const FVector* position);
+    void draw_ribbon(const FVector* position);
     void draw_45dae0(const FVector* position);
     void initialize_palette_45dbf0(std::uint32_t color);
     void initialize_palette_45ec10(std::uint32_t color);

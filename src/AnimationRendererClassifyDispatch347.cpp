@@ -7,20 +7,20 @@
 #include <mutex>
 #include <cstdint>
 namespace th20 {
-int SprtCtrlInf::select_renderer_group_449e40(int identifier) {
+int SprtCtrlInf::select_renderer_group(int identifier) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));
     for(int view=0;view<1;++view) {
         auto* first=&renderers[view];
-        int count=first->classify_primary_44a090(identifier);
+        int count=first->classify_primary(identifier);
         if(count!=0) {
             select_draw_layer(identifier,view);
-            apply_renderer_staging_449fa0(&renderers[view]);
+            apply_renderer_staging(&renderers[view]);
         }
         auto* second=&renderers[view];
-        count=second->classify_secondary_44a210(identifier);
+        count=second->classify_secondary(identifier);
         if(count!=0) {
             select_draw_layer(identifier,view);
-            apply_renderer_staging_449fa0(&renderers[view]);
+            apply_renderer_staging(&renderers[view]);
         }
     }
     return 1;

@@ -5,7 +5,7 @@
 
 namespace th20 {
 
-ScoreInf* progress_save_manager_5c6108;
+ScoreInf* progress_save_manager;
 
 ProgressProfile* ScoreInf::profile(std::int32_t kind, std::int32_t index) {
     if (kind < 0 || kind >= 2 || index < 0 || index >= 9)

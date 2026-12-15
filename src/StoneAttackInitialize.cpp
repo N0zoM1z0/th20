@@ -41,10 +41,10 @@ void StoneEnemyInf::Start(EnemyID origin, std::int32_t color) {
         effect.scalar_24 = 128.0f;
         std::uint32_t colors[4] = {0xffff0000, 0xff0000ff, 0xffffff00, 0xff00ff00};
         effect.color = colors[color];
-        particle_effect_info_for_session_437520(0)->spawn_effect(11, effect, nullptr);
+        particle_effect_info_for_session(0)->spawn_effect(11, effect, nullptr);
     }
-    (&handle_18)->bind_owner_450850(this);
-    handle_18.set_entry_callback_forward_44f100([](SprtInf* animation) {
+    (&handle_18)->bind_owner(this);
+    handle_18.set_entry_callback_forward([](SprtInf* animation) {
         animation->set_position(static_cast<StoneEnemyRecord*>(animation->user_data)->enemy_handle_ref().position());
         return 0;
     });

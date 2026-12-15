@@ -28,7 +28,7 @@ namespace th20 {
 
 extern InputButtonState* process_input_views[4];
 extern const char* name_entry_characters;
-void release_scene_task_4217c0(void* task);
+void release_scene_task(void* task);
 TaskInf* front_task();
 
 #define PAUSE_INPUT(query, mask) \
@@ -402,17 +402,17 @@ void PauseInf::update_menu() {
                     process_sound.request_effect(17, 0);
                     char filename[64];
                     sprintf_s(filename, sizeof(filename), "th20_%.2d.rpy", menu_cursor.current_value() + 1);
-                    release_scene_task_4217c0(replay_tasks[menu_cursor.current_value()]);
+                    release_scene_task(replay_tasks[menu_cursor.current_value()]);
                     current_replay_record->save(filename, replay_name, 0, 1);
                     replay_tasks[menu_cursor.current_value()] = load_replay(filename);
                     change_substate(11);
-                    strcpy_s(progress_save_manager_5c6108->metadata().name, 10, replay_name);
+                    strcpy_s(progress_save_manager->metadata().name, 10, replay_name);
                 } else {
                     process_sound.request_effect(7, 0);
-                    auto& scores = progress_save_manager_5c6108->primary_profile()->scores[session.mode()];
+                    auto& scores = progress_save_manager->primary_profile()->scores[session.mode()];
                     const auto offset = menu_cursor.current_value() * sizeof(ProgressScore);
                     strcpy_s(reinterpret_cast<char*>(&scores) + offset + offsetof(ProgressScore, name), 10, replay_name);
-                    strcpy_s(progress_save_manager_5c6108->metadata().name, 10, replay_name);
+                    strcpy_s(progress_save_manager->metadata().name, 10, replay_name);
                     goto show_result;
                 }
             }
@@ -457,7 +457,7 @@ void PauseInf::update_menu() {
             } else {
                 current_replay_record->capture_session(1);
             }
-            strcpy_s(replay_name, 9, progress_save_manager_5c6108->metadata().name);
+            strcpy_s(replay_name, 9, progress_save_manager->metadata().name);
             name_length = 0;
             if (std::strcmp(replay_name, "        ") != 0) {
                 name_cursor.prev();
@@ -479,7 +479,7 @@ void PauseInf::update_menu() {
             menu_cursor.set_wrapping(1);
             menu_animation.interrupt(static_cast<std::int16_t>(menu_cursor.current_value() + 7));
             for (int slot = 0; slot < 25; ++slot) {
-                release_scene_task_4217c0(replay_tasks[slot]);
+                release_scene_task(replay_tasks[slot]);
                 replay_tasks[slot] = nullptr;
             }
             if (mode == 1) {
@@ -503,7 +503,7 @@ void PauseInf::update_menu() {
             current_help->set_image_x(32.0f);
         }
         if (current_help && current_help->finished()) {
-            release_scene_task_4217c0(current_help);
+            release_scene_task(current_help);
             change_substate(6);
             menu_animation.set_flag0_recursively();
         }
@@ -539,9 +539,9 @@ void PauseInf::update_menu() {
                     process_sound.queue_resume_music();
                 } else if (mode == 2) {
                     if (field_e0) {
-                        process_graphics.set_next_scene_4be250(10);
+                        process_graphics.set_next_scene(10);
                     } else if (session.clamped_field_1f4() == 7) {
-                        process_graphics.set_next_scene_4be250(14);
+                        process_graphics.set_next_scene(14);
                     } else {
                         {
                             player_record(0)->set_field_b8(2);
@@ -585,11 +585,11 @@ void PauseInf::update_menu() {
                 if (session.clamped_field_1f4() >= 4 && session.clamped_field_1f4() <= 6 &&
                     mode == 2 && !session.field_70_nonzero() && !current_game_controller->restart()) {
                     const auto shot = player_record(0)->field_0c_value();
-                    if (progress_save_manager_5c6108->continue_statistic(shot) < 9) {
+                    if (progress_save_manager->continue_statistic(shot) < 9) {
                         const auto flag = player_record(0)->field_0c_value() + 1;
-                        progress_save_manager_5c6108->mark_continue_flag(flag);
+                        progress_save_manager->mark_continue_flag(flag);
                         const auto index = player_record(0)->field_0c_value();
-                        progress_save_manager_5c6108->increment_continue_statistic(index);
+                        progress_save_manager->increment_continue_statistic(index);
                     }
                 }
                 break;
@@ -600,13 +600,13 @@ void PauseInf::update_menu() {
                     menu_animation.retire();
                 }
                 if (current_game_controller->restart()) {
-                    process_graphics.set_next_scene_4be250(11);
+                    process_graphics.set_next_scene(11);
                 } else if (session.field_70_nonzero()) {
-                    process_graphics.set_next_scene_4be250(10);
+                    process_graphics.set_next_scene(10);
                 } else if (session.mode() == 4) {
-                    process_graphics.set_next_scene_4be250(10);
+                    process_graphics.set_next_scene(10);
                 } else {
-                    process_graphics.set_next_scene_4be250(24);
+                    process_graphics.set_next_scene(24);
                 }
                 break;
             }

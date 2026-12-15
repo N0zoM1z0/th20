@@ -13,7 +13,7 @@ namespace th20 {
 TrophyInf* current_trophy;
 extern const char trophy_load_failure[];
 const char* trophy_unlocked_caption = "の実績を手に入れた";
-void release_scene_task_4217c0(void* task);
+void release_scene_task(void* task);
 
 void TrophyQueue::enqueue(std::int32_t value) { values.push_back(value); }
 std::uint32_t TrophyQueue::count() const { return values.size(); }
@@ -38,8 +38,8 @@ std::int32_t __cdecl trophy_update_callback(void* owner) {
 std::int32_t __cdecl trophy_draw_callback(void* owner) { return static_cast<TrophyInf*>(owner)->draw(); }
 
 TrophyInf* show_ending_trophy(std::int32_t id) {
-    if (progress_save_manager_5c6108->trophy_unlocked(id)) return nullptr;
-    progress_save_manager_5c6108->unlock_trophy(id);
+    if (progress_save_manager->trophy_unlocked(id)) return nullptr;
+    progress_save_manager->unlock_trophy(id);
     if (current_trophy) {
         current_trophy->enqueue(id);
         return current_trophy;
@@ -87,7 +87,7 @@ void TrophyInf::set_mode(std::int32_t next) {
 }
 
 std::int32_t TrophyInf::initialize(std::int32_t id) {
-    auto* loaded = current_animation_pool->find_or_load_file_44eb30(20, "trophy.anm");
+    auto* loaded = current_animation_pool->find_or_load_file(20, "trophy.anm");
     file = loaded;
     if (!loaded) {
         report_log_message(&diagnostic_log, trophy_load_failure);
@@ -109,10 +109,10 @@ std::int32_t TrophyInf::Calc() {
             panel = file->spawn_flag4("trophy", 0, nullptr);
             title = file->spawn_flag4("trophy", 7, nullptr);
             caption = file->spawn_flag4("trophy", 8, nullptr);
-            current_animation_pool->draw_centered_text_44add0(
+            current_animation_pool->draw_centered_text(
                 title.resolve(), 0x80c0c0, 0, 2, 0, 0, [] {}, "『%s』",
                 trophy_text::decode(trophy_text::messages[id].title));
-            current_animation_pool->draw_centered_text_44add0(
+            current_animation_pool->draw_centered_text(
                 caption.resolve(), 0x80c0c0, 0, 2, 0, 0, [] {}, trophy_unlocked_caption);
             process_sound.request_effect(79, 0);
         }
@@ -127,7 +127,7 @@ std::int32_t TrophyInf::Calc() {
         panel.retire();
         title.retire();
         caption.retire();
-        release_scene_task_4217c0(this);
+        release_scene_task(this);
         return 1;
     }
     timer++;

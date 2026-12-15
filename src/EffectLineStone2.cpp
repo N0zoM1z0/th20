@@ -44,7 +44,7 @@ std::int32_t EffectLineStone2Inf::draw() {
     current_animation_pool->bind_native_texture_state(animation);
     FVector position;
     animation->position(position);
-    current_animation_pool->draw_vertex_line_43d1a0(
+    current_animation_pool->draw_vertex_line(
         timer, reinterpret_cast<const Vector2*>(&position), points.data(), &colors[0].value);
     return 0;
 }
@@ -63,7 +63,7 @@ std::int32_t EffectLineStone2Inf::configure(const EffectParameters& parameters, 
         const std::int32_t index = 80 - i - 1;
         colors[index].channels.red = 255;
         colors[index].channels.blue = (80 - i) * 3;
-        colors[index].channels.green = reinterpret_cast<NativeRendererRandomPulse*>(&progress_random)->random_byte_449d20();
+        colors[index].channels.green = reinterpret_cast<NativeRendererRandomPulse*>(&progress_random)->random_byte();
         colors[index].channels.alpha = (80 - i) * 3;
         if (index <= 40) {
             colors[index].channels.alpha = 255 - (tail << 5);
@@ -82,7 +82,7 @@ std::int32_t EffectLineStone2Inf::configure(const EffectParameters& parameters, 
     }
     animation->set_position(parameters.vector_00);
     animation->set_layer(5);
-    reinterpret_cast<NativeAnimationFadeConfig86*>(animation)->interpolate_channel_438c60(80,0,255,0);
+    reinterpret_cast<NativeAnimationFadeConfig86*>(animation)->interpolate_channel(80,0,255,0);
     return 0;
 }
 

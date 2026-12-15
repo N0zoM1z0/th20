@@ -6,7 +6,7 @@ namespace th20 {
 extern const std::uint8_t native_ribbon_solo_marker_56ecc0[];
 extern template EffectFanSparkInf* DiagnosticAllocator::allocate_object<
     EffectFanSparkInf, SprtInf*>(const char*,SprtInf*);
-std::int32_t __cdecl configure_ribbon_solo_group_45dc70(
+std::int32_t __cdecl configure_ribbon_solo_group(
     SprtInf* animation,const EffectParameters* parameters,std::int32_t token) {
     EffectFanSparkInf* const group=process_allocator->allocate_object<
         EffectFanSparkInf,SprtInf*>(

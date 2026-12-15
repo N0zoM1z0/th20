@@ -60,23 +60,23 @@ void CardInf::Start(std::int32_t index, const char* spell_name,
     spell_flags.bits &= ~8u;
     spell_flags.bits &= ~16u;
     spell_flags.bits |= 0x200u;
-    this->clear_capture_effect_flag_4888c0();
+    this->clear_capture_effect_flag();
 
-    if (!current_replay_record->is_paused_488800()) {
+    if (!current_replay_record->is_paused()) {
         const std::int32_t attempt_kind = session.field_70_is_two() ? 1 : 0;
-        strcpy_s(progress_save_manager_5c6108->primary_profile()->spells[index].name,
+        strcpy_s(progress_save_manager->primary_profile()->spells[index].name,
                  0xC0,spell_name);
-        auto* main_records = &progress_save_manager_5c6108->primary_profile()->spells;
+        auto* main_records = &progress_save_manager->primary_profile()->spells;
         (*main_records)[index].increment_attempt(attempt_kind);
 
-        strcpy_s(progress_save_manager_5c6108->fallback_profile()->spells[index].name,
+        strcpy_s(progress_save_manager->fallback_profile()->spells[index].name,
                  0xC0,spell_name);
-        auto* alternate = &progress_save_manager_5c6108->fallback_profile()->spells;
+        auto* alternate = &progress_save_manager->fallback_profile()->spells;
         (*alternate)[index].increment_attempt(attempt_kind);
 
     }
 
-    current_front->start_spell_effects_488a60();
+    current_front->start_spell_effects();
     spell_flags.bits &= ~0x20u;
     if (bomb_controller(0)->active())
         spell_flags.bits |= 0x20u;
@@ -150,7 +150,7 @@ void CardInf::Start(std::int32_t index, const char* spell_name,
         background_handle = file->spawn(nullptr, script, -1, nullptr);
     }
 
-    this->set_spell_flag9_488960(
+    this->set_spell_flag9(
         static_cast<std::uint32_t>(CARD_SCRIPT_ENTRY(table_stage, script_variant)[2]));
 
     if (CARD_SCRIPT_ENTRY(group, 2)[0] != -1) {

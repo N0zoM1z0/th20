@@ -5,7 +5,7 @@ void YELLOW_FIRST_OWNER::update_options(int count) {
             EffectParameters parameters;
             parameters.vector_00 = player(0)->position_ref();
             YELLOW_FIRST_ANIMATIONS[index].value =
-                particle_effect_info_for_session_437520(0)->spawn_effect(7, parameters, nullptr).value;
+                particle_effect_info_for_session(0)->spawn_effect(7, parameters, nullptr).value;
             YELLOW_FIRST_ANIMATIONS[index].set_scale(32.0f, 1.0f);
             YELLOW_FIRST_DAMAGE[index].retire();
             YELLOW_FIRST_DAMAGE[index].value =

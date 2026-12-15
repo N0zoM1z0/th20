@@ -51,7 +51,7 @@ std::int32_t SprtCtrlInf::draw_shape_43d9b0(
         current_angle=add_angles(current_angle,start_angle);
     }
     graphics_disable_depth_writes(&process_graphics);
-    process_graphics.set_render_state_4d9db0(0x17,8);
+    process_graphics.set_render_state(0x17,8);
     this->field_6000e0e=1;
     this->select_render_color_mode(2);
     process_graphics.get_device()->SetFVF(0x44);

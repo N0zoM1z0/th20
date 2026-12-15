@@ -305,8 +305,8 @@ public:
     std::int32_t load_background(const char* filename);
     std::int32_t load_background_file(const char* filename);
     std::int32_t draw_background_late();
-    void clear_ui_flag0_487b90();
-    void mark_finished_4883a0();
+    void clear_ui_flag0();
+    void mark_finished();
 };
 
 extern BackGroundInf* process_stage_resource;

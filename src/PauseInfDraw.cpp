@@ -46,7 +46,7 @@ std::int32_t PauseInf::draw() {
         }
         if (session.clamped_field_1f4() >= 4 && session.clamped_field_1f4() <= 6 &&
             !session.field_70_nonzero() && substate == 6 && !current_game_controller->restart() &&
-            progress_save_manager_5c6108->continue_statistic(player_record(0)->field_0c_value()) < 9) {
+            progress_save_manager->continue_statistic(player_record(0)->field_0c_value()) < 9) {
             FVector position(64.0f, 400.0f, 0.0f);
             current_ascii->reset_style();
             current_ascii->set_color(0xffffff80u);
@@ -153,7 +153,7 @@ void PauseInf::draw_score_ranking() {
     for (std::int32_t i = 0; i < 10; ++i) {
         if (i == rank) current_ascii->set_color(0xffffff00u);
         else current_ascii->set_color(0xff808080u);
-        auto* score = &progress_save_manager_5c6108->primary_profile()->scores[session.mode()][i];
+        auto* score = &progress_save_manager->primary_profile()->scores[session.mode()][i];
         if (score->timestamp != 0) {
             localtime_s(&parts, &score->timestamp);
             current_ascii->render_format(position, "%2d %s %9llu%d %.2d/%.2d/%.2d %s", i + 1,

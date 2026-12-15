@@ -3,9 +3,9 @@
 #include "NativeCardClockViews.hpp"
 #include "NativeWindowFrameClockView.hpp"
 namespace th20 {
-void __cdecl window_frame_clock_dispatch_4193c0() {
+void __cdecl window_frame_clock_dispatch() {
     if (native_frame_device_5c4a00)
         native_frame_device_5c4a00->sample_frame_rate();
-    card_clock_update_487560();
+    card_clock_update();
 }
 }

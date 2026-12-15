@@ -20,14 +20,14 @@ void GREEN_SECOND_OWNER::start_phase() {
     phase_animation.retire();
     EffectParameters parameters;
     parameters.vector_00 = player(0)->position_ref();
-    phase_animation = particle_effect_info_for_session_437520(0)->spawn_effect(8, parameters, nullptr);
-    phase_animation.set_scale(front_hide_y_56fb80, native_one);
+    phase_animation = particle_effect_info_for_session(0)->spawn_effect(8, parameters, nullptr);
+    phase_animation.set_scale(front_hide_y, native_one);
     auto* animation = phase_animation.resolve();
     animation->user_data = this;
     animation->set_field_5dc([](SprtInf* animation) {
         auto* owner = static_cast<GREEN_SECOND_OWNER*>(animation->user_data);
         animation->set_position(player(0)->position_ref());
-        animation->set_scale(owner->phase_timer_ref().fraction() * front_hide_y_56fb80 /
+        animation->set_scale(owner->phase_timer_ref().fraction() * front_hide_y /
             static_cast<float>(weapon_phase_duration()), 1.0f);
         return 0;
     });

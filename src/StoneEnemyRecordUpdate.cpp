@@ -30,7 +30,7 @@ std::int32_t StoneEnemyInf::update() {
         effect.color.channels.green -= script_random.next() % 64;
         effect.color.channels.blue -= script_random.next() % 64;
         effect.vector_00 = enemy_14.position();
-        particle_effect_info_for_session_437520(0)->spawn_effect(10, effect, nullptr);
+        particle_effect_info_for_session(0)->spawn_effect(10, effect, nullptr);
     }
     timer_1c++;
     return 0;

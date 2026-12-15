@@ -22,13 +22,13 @@ namespace th20 {
 extern const float native_one, native_two, native_zero_56e0e8, native_pi, native_32;
 extern const float native_card_y_edge_128_56cd98;
 extern const float native_screen_height_448_56d7c0;
-extern const float popup_half_width_56e050;
+extern const float popup_half_width;
 extern const float native_eighty_56fa30;
 extern const float native_card_y_edge_96_56fe7c;
-extern const float front_hide_y_56fb80, front_marker_radius_56fc04;
-extern const float front_alpha_gain_570ae0;
-extern const float front_fade_span_56fa28;
-extern const float front_left_edge_56fa6c;
+extern const float front_hide_y, front_marker_radius;
+extern const float front_alpha_gain;
+extern const float front_fade_span;
+extern const float front_left_edge;
 void __fastcall interrupt_animation_mode5(SprtInf* animation);
 void __fastcall interrupt_animation_mode4(SprtInf* animation);
 void __fastcall restart_hud_animation(SprtInf* animation);
@@ -67,30 +67,30 @@ std::int32_t FrontInf::update() {
         (*animations_88.slot(0))->set_flag0_recursively();
         (*animations_88.slot(1))->set_flag0_recursively();
         if (front_flags.fields.field_9==0) {
-            if ((card(0)->flag8_value_4888a0()==0 &&
+            if ((card(0)->flag8_value()==0 &&
                  player(0)->position_ref().y<native_card_y_edge_128_56cd98) ||
-                (card(0)->flag8_value_4888a0()!=0 &&
+                (card(0)->flag8_value()!=0 &&
                  player(0)->position_ref().y>native_screen_height_448_56d7c0-native_card_y_edge_128_56cd98)) {
                 front_flags.fields.field_9=1;
                 interrupt_animation_mode5(*animations_88.slot(0));
                 interrupt_animation_mode5(*animations_88.slot(1));
             }
         } else if (front_flags.fields.field_9==1) {
-            if ((card(0)->flag8_value_4888a0()==0 &&
-                 player(0)->position_ref().y<front_hide_y_56fb80) ||
-                (card(0)->flag8_value_4888a0()!=0 &&
-                 player(0)->position_ref().y>native_screen_height_448_56d7c0-front_hide_y_56fb80)) {
+            if ((card(0)->flag8_value()==0 &&
+                 player(0)->position_ref().y<front_hide_y) ||
+                (card(0)->flag8_value()!=0 &&
+                 player(0)->position_ref().y>native_screen_height_448_56d7c0-front_hide_y)) {
                 interrupt_animation_mode4(*animations_88.slot(0));
                 interrupt_animation_mode4(*animations_88.slot(1));
                 front_flags.fields.field_9=0;
             }
         } else {
             if (card(0)->active()) {
-                (*animations_88.slot(0))->start_stage_4888e0();
-                (*animations_88.slot(1))->start_stage_4888e0();
+                (*animations_88.slot(0))->start_stage();
+                (*animations_88.slot(1))->start_stage();
             } else {
-                (*animations_88.slot(0))->finish_stage_488900();
-                (*animations_88.slot(1))->finish_stage_488900();
+                (*animations_88.slot(0))->finish_stage();
+                (*animations_88.slot(1))->finish_stage();
             }
             restart_hud_animation(*animations_88.slot(0));
             restart_hud_animation(*animations_88.slot(1));
@@ -175,7 +175,7 @@ std::int32_t FrontInf::update() {
             animation=boss_panels[i].handles[2].resolve();
             animation->set_position(center);
             offset.x=0.0f;
-            offset.y=front_marker_radius_56fc04*native_two;
+            offset.y=front_marker_radius*native_two;
             offset.z=0.0f;
             rotated.z=0.0f;
             for (std::int32_t j=0;j<4;++j) {
@@ -267,12 +267,12 @@ std::int32_t FrontInf::update() {
                     animation->interrupt(10);front_flags.fields.field_1=0;
                 }
             }
-            animation->vector_5bc_ref().x=(enemy->position_ref().x+native_32+popup_half_width_56e050)*native_two;
+            animation->vector_5bc_ref().x=(enemy->position_ref().x+native_32+popup_half_width)*native_two;
             animation->vector_5bc_ref().y=960.0f;
             float distance=scalar_math::absolute(enemy->position_ref().x-player(0)->position_ref().x);
             if (static_cast<double>(distance)>=64.0) animation->set_alpha(255);
-            else animation->set_alpha(static_cast<std::uint8_t>(static_cast<std::int32_t>(front_alpha_gain_570ae0*distance/front_fade_span_56fa28))+64);
-            if (enemy->position_ref().x<front_left_edge_56fa6c || enemy->position_ref().x>popup_half_width_56e050)
+            else animation->set_alpha(static_cast<std::uint8_t>(static_cast<std::int32_t>(front_alpha_gain*distance/front_fade_span))+64);
+            if (enemy->position_ref().x<front_left_edge || enemy->position_ref().x>popup_half_width)
                 animation->set_alpha(0);
         } else {
             handle_90.clear_flag0_recursively();

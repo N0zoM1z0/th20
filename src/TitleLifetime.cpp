@@ -13,7 +13,7 @@
 namespace th20 {
 TitleInf* current_title;
 extern InputInf* process_input_inf;
-void release_scene_task_4217c0(void*);
+void release_scene_task(void*);
 void __fastcall cancel_animation_handle(const SprtID&);
 }
 
@@ -37,10 +37,10 @@ TitleInf::~TitleInf() {
     music_loader.close_and_join();
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
-    current_animation_pool->release_file_slot_44c430(11);
-    current_animation_pool->release_file_slot_44c430(12);
+    current_animation_pool->release_file_slot(11);
+    current_animation_pool->release_file_slot(12);
     for (auto& replay : replay_records) {
-        release_scene_task_4217c0(replay);
+        release_scene_task(replay);
     }
     cancel_animation_handle(handle_390);
     process_allocator->release_object(background_mesh);
@@ -55,7 +55,7 @@ namespace th20 {
 std::int32_t LoadingInf::elapsed_frames() { return frame_count; }
 
 void LoadingInf::release_signal_file() {
-    current_animation_pool->release_file_slot_44c430(1);
+    current_animation_pool->release_file_slot(1);
 }
 
 std::int32_t __stdcall title_load_thread(TitleInf*) {

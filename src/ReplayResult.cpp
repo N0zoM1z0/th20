@@ -108,7 +108,7 @@ void PauseInf::build_replay_result_panel() {
         static_cast<LONG>(view.adjusted_viewport.x + view.adjusted_viewport.width),
         static_cast<LONG>(view.adjusted_viewport.y + view.adjusted_viewport.height),
     };
-    current_animation_pool->blit_surface_effect_44be40(
+    current_animation_pool->blit_surface_effect(
         current_ascii->text_animation_file()->file_index(), animation->sprite_texture_index(),
         static_cast<IDirect3DSurface9*>(process_graphics.overlay_target), &destination, &source, 1);
 }

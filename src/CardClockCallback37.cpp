@@ -5,8 +5,8 @@
 #include "NativeCardClockViews.hpp"
 #include <cstdint>
 namespace th20 {
-void __cdecl card_clock_update_487560() {
+void __cdecl card_clock_update() {
     if (card(0))
-        card(0)->process_clock_4872d0();
+        card(0)->process_clock();
 }
 }

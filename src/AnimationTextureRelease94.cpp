@@ -4,7 +4,7 @@
 #include "DiagnosticAllocator.hpp"
 #include <d3d9.h>
 namespace th20 {
-void SprtCtrlInf::cleanup_texture_44c510(SprtGroupTexInf* record) {
+void SprtCtrlInf::cleanup_texture(SprtGroupTexInf* record) {
     if(record->texture){
         record->texture->Release();
         record->texture=nullptr;

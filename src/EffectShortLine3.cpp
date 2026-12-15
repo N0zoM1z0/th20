@@ -32,7 +32,7 @@ std::int32_t EffectShortLineEffect3Inf::draw() {
 }
 
 void ShortLine3Segment::draw(const FVector* origin, std::int32_t start, std::int32_t count) {
-    current_animation_pool->draw_vertex_line_43d1a0(
+    current_animation_pool->draw_vertex_line(
         count, reinterpret_cast<const Vector2*>(origin), points.data() + start,
         reinterpret_cast<const std::uint32_t*>(colors.data() + start));
 }

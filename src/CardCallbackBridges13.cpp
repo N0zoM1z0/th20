@@ -5,10 +5,10 @@
 #include "NativeCardTickViews.hpp"
 #include "Card.hpp"
 namespace th20 {
-std::int32_t __cdecl card_tick_callback_4885d0(void* card) {
+std::int32_t __cdecl card_tick_callback(void* card) {
     return static_cast<CardInf*>(card)->update_486f60();
 }
-std::int32_t __cdecl card_draw_callback_488680(void* card) {
+std::int32_t __cdecl card_draw_callback(void* card) {
     return static_cast<CardInf*>(card)->draw_487590();
 }
 }

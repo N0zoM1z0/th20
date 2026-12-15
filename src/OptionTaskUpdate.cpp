@@ -8,7 +8,7 @@
 
 namespace th20 {
 extern InputButtonState* process_input_views[4];
-void release_scene_task_4217c0(void* task);
+void release_scene_task(void* task);
 
 #define OPTION_REPEAT(mask) (!(((2 & 1) == 1) || !process_input_views[2]) ? process_input_views[2]->repeated_or_pressed(mask) : 0)
 #define OPTION_PRESS(mask) (!(((2 & 1) == 1) || !process_input_views[2]) ? process_input_views[2]->pressed_bits(mask) : 0)
@@ -55,7 +55,7 @@ std::int32_t OptionTaskInf::update() {
                 apply_volume();
                 break;
             case 0:
-                screen_effect_default_425090(9, 10, 0, 0, 0);
+                screen_effect_default(9, 10, 0, 0, 0);
                 state = 4;
                 timer = 0;
                 switch (window_state.display_mode()) {
@@ -95,7 +95,7 @@ std::int32_t OptionTaskInf::update() {
                 apply_volume();
                 break;
             case 0:
-                screen_effect_default_425090(9, 10, 0, 0, 0);
+                screen_effect_default(9, 10, 0, 0, 0);
                 state = 4;
                 timer = 0;
                 switch (window_state.display_mode()) {
@@ -175,7 +175,7 @@ std::int32_t OptionTaskInf::update() {
     case 5:
         if (timer.at_least(10)) {
             process_graphics.configuration.save();
-            release_scene_task_4217c0(this);
+            release_scene_task(this);
             return 1;
         }
         break;

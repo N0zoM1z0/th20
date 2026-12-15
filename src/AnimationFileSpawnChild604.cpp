@@ -22,7 +22,7 @@ SprtID SprtGroupInf::spawn_child(std::int32_t script,SprtInf* parent,std::uint32
     animation->field_574=flags;
     if(renderer_value!=0) {
         if((flags&4u)!=0 && (flags&2u)!=0) {
-            result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_flag6_44b890(animation);
+            result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_flag6(animation);
             animation->base.flags.bits_08.mode=0;
         } else if((flags&4u)!=0) {
             result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_flag4_44b8e0(animation);
@@ -30,7 +30,7 @@ SprtID SprtGroupInf::spawn_child(std::int32_t script,SprtInf* parent,std::uint32
         } else if((flags&2u)!=0) {
             result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_flag2_44b840(animation);
         } else {
-            result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_normal_44b7f0(animation);
+            result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_normal(animation);
         }
     }
     parent->child_links[1].insert_after(&animation->child_links[0]);

@@ -12,7 +12,7 @@
 namespace th20 {
 extern InputButtonState* process_input_views[4];
 extern const char* name_entry_characters;
-void release_scene_task_4217c0(void* task);
+void release_scene_task(void* task);
 void __fastcall cancel_animation_handle(const SprtID& handle);
 
 std::int32_t ProgressProfile::insert_current_score() {
@@ -47,7 +47,7 @@ std::int32_t TitleInf::update_score_entry() {
     case 0: {
         cursor_24.set_count(30);
         process_graphics.preload_stage_music(0, "th128_08");
-        process_graphics.play_front_dialogue_voice_4d9b50(0, 17);
+        process_graphics.play_front_dialogue_voice(0, 17);
         if (handle_390 == 0) {
             handle_390 = current_ascii->current_animation_file()->spawn(nullptr, 19, -1, nullptr);
         }
@@ -62,7 +62,7 @@ std::int32_t TitleInf::update_score_entry() {
             spawn_handle(0);
             send_event_3(0);
         }
-        auto rank = progress_save_manager_5c6108->profile(session.primary_profile_kind(),
+        auto rank = progress_save_manager->profile(session.primary_profile_kind(),
             session.primary_character_index())->insert_current_score();
         { session.set_stage(0); }
         if (rank >= 0) {
@@ -72,7 +72,7 @@ std::int32_t TitleInf::update_score_entry() {
             name_cursor = 0;
             name_cursor.set_count(std::strlen(name_entry_characters));
             name_cursor.set_wrapping(1);
-            strcpy_s(replay_name, sizeof(replay_name), progress_save_manager_5c6108->metadata().name);
+            strcpy_s(replay_name, sizeof(replay_name), progress_save_manager->metadata().name);
             if (std::strcmp(replay_name, "        ") != 0) name_cursor.prev();
             std::int32_t length = 8;
             for (; length > 0; --length) {
@@ -130,9 +130,9 @@ std::int32_t TitleInf::update_score_entry() {
                     --replay_name_length;
                     replay_name[replay_name_length] = ' ';
                 } else if (name_cursor.selected(length - 1)) {
-                    strcpy_s(progress_save_manager_5c6108->primary_profile()->scores[session.mode()][cursor_24.current_value()].name,
+                    strcpy_s(progress_save_manager->primary_profile()->scores[session.mode()][cursor_24.current_value()].name,
                         sizeof(replay_name), replay_name);
-                    strcpy_s(progress_save_manager_5c6108->metadata().name, sizeof(replay_name), replay_name);
+                    strcpy_s(progress_save_manager->metadata().name, sizeof(replay_name), replay_name);
                     set_substate(3);
                 }
                 process_sound.request_effect(7, 0);
@@ -164,13 +164,13 @@ std::int32_t TitleInf::update_score_entry() {
             if (session.clamped_continue_count() == 0) {
                 set_mode(16);
             } else {
-                release_scene_task_4217c0(current_replay_record);
+                release_scene_task(current_replay_record);
                 cancel_animation_handle(handle_390);
                 handle_390 = 0;
                 cursor_24.restore();
                 set_mode(1);
                 process_graphics.preload_stage_music(0, "th20_01");
-                process_graphics.play_front_dialogue_voice_4d9b50(0, 0);
+                process_graphics.play_front_dialogue_voice(0, 0);
             }
         }
     }

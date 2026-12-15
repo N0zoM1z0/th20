@@ -46,14 +46,14 @@ std::int32_t SprtCtrlInf::postload_group(SprtGroupInf* file,
             if (texture_name[1] == 'R') {
                 header->texture_width = static_cast<std::uint16_t>(window_state.scaled_width);
                 header->texture_height = static_cast<std::uint16_t>(window_state.scaled_height);
-                reinterpret_cast<NativeRendererTextureOwner*>(this)->create_render_target_44c150(
+                reinterpret_cast<NativeRendererTextureOwner*>(this)->create_render_target(
                     &file->textures[group_index], window_state.scaled_width, window_state.scaled_height);
             } else {
-                file->field_64 += reinterpret_cast<NativeRendererTextureOwner*>(this)->create_dynamic_texture_44c0b0(
+                file->field_64 += reinterpret_cast<NativeRendererTextureOwner*>(this)->create_dynamic_texture(
                     &file->textures[group_index], header->texture_width, header->texture_height, header->texture_format);
             }
         } else {
-            int bytes = this->create_uploaded_texture_44e8f0(
+            int bytes = this->create_uploaded_texture(
                 &file->textures[group_index], header->texture_format, 0,
                 header->texture_width, header->texture_height,
                 header->texture_x, header->texture_y,

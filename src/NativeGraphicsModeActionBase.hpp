@@ -12,13 +12,13 @@ struct Graphics;
 struct NativeGraphicsModeAction {
     void set_mode_44f720(int mode, int variant);
     void set_mode_44f700(int mode, int variant);
-    void set_clip_41dce0(int value);
-    void reset_stage_4dda60();
-    void reset_view_4ddf80();
-    int set_render_state_4d9db0(int mode, int value);
-    void recompute_current_4da1f0(ViewportState* state, NativeViewport* adjusted);
-    void prepare_device_4da120(ViewportState* state);
-    void recompute_view_4d9f60(ViewportState* state);
+    void set_clip(int value);
+    void reset_stage();
+    void reset_view();
+    int set_render_state(int mode, int value);
+    void recompute_current(ViewportState* state, NativeViewport* adjusted);
+    void prepare_device(ViewportState* state);
+    void recompute_view(ViewportState* state);
     void select_view_477520(int index);
 };
 

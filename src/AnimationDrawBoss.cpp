@@ -197,14 +197,14 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
         break;
     }
     case 16:
-        this->draw_rect_439a00((position.x),(position.y),width,height,angle,animation_draw_color_490(animation),animation_draw_color_490(animation),(animation->base.flags.horizontal_anchor),(animation->base.flags.vertical_anchor));
+        this->draw_rect((position.x),(position.y),width,height,angle,animation_draw_color_490(animation),animation_draw_color_490(animation),(animation->base.flags.horizontal_anchor),(animation->base.flags.vertical_anchor));
         break;
     case 27: {
         this->draw_shape_43b0e0((position.x),(position.y),width,height,angle,animation_draw_color_490(animation),(animation->base.flags.bits_09.color_mode ? animation_draw_color_494(animation) : animation_draw_color_490(animation)),(animation->base.flags.horizontal_anchor),(animation->base.flags.vertical_anchor));
         break;
     }
     case 20:
-        this->draw_rect_439a00((position.x),(position.y),width,height,angle,animation_draw_color_490(animation),animation_draw_color_494(animation),(animation->base.flags.horizontal_anchor),(animation->base.flags.vertical_anchor));
+        this->draw_rect((position.x),(position.y),width,height,angle,animation_draw_color_490(animation),animation_draw_color_494(animation),(animation->base.flags.horizontal_anchor),(animation->base.flags.vertical_anchor));
         break;
     case 21:
         this->draw_shape_43a1c0((position.x),(position.y),width,height,angle,animation_draw_color_490(animation),animation_draw_color_490(animation),(animation->base.flags.horizontal_anchor),(animation->base.flags.vertical_anchor));

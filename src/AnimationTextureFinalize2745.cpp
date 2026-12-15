@@ -14,7 +14,7 @@ namespace th20 {
 // The 562B exact upload and this large finalizer share ONE non-owning
 // Renderer ABI declaration; there is no second conflicting class body.
 
-void SprtCtrlInf::finalize_uploaded_texture_451910(
+void SprtCtrlInf::finalize_uploaded_texture(
         IDirect3DTexture9* texture) {
     IDirect3DSurface9* surface=nullptr;
     texture->GetSurfaceLevel(0,&surface);

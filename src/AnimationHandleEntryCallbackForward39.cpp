@@ -3,8 +3,8 @@
 #include "AnimationHandle.hpp"
 #include "Animation.hpp"
 namespace th20 {
-void SprtID::set_entry_callback_forward_44f100(AnimationEntryCallback callback) {
-    SprtInf* receiver=resolve_or_resident_44cf10();
+void SprtID::set_entry_callback_forward(AnimationEntryCallback callback) {
+    SprtInf* receiver=resolve_or_resident();
     receiver->set_field_5dc(callback);
 }
 }

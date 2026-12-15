@@ -10,9 +10,9 @@
 #include <filesystem>
 
 namespace th20 {
-bool game_file_exists_4107a0(const char* filename);
-std::int32_t open_game_input_cp932_410cf0(const char* filename);
-void* read_game_input_bytes_410990(std::uint32_t length);
+bool game_file_exists(const char* filename);
+std::int32_t open_game_input_cp932(const char* filename);
+void* read_game_input_bytes(std::uint32_t length);
 
 void ReplayStageSlot::reset_cursors() {
     button_cursor = buttons;
@@ -33,9 +33,9 @@ std::int32_t ReplayInf::read_file(const char* filename) {
     const char* full_path = narrow.c_str();
     std::uint8_t* packed = nullptr;
     if (!session.flag5_value()) {
-        if (!game_file_exists_4107a0(full_path)) goto failed;
-        if (open_game_input_cp932_410cf0(full_path)) goto failed;
-        header = static_cast<ReplayFileHeaderInf*>(read_game_input_bytes_410990(sizeof(ReplayFileHeaderInf)));
+        if (!game_file_exists(full_path)) goto failed;
+        if (open_game_input_cp932(full_path)) goto failed;
+        header = static_cast<ReplayFileHeaderInf*>(read_game_input_bytes(sizeof(ReplayFileHeaderInf)));
         if (header->magic != 0x72303274 || header->version != 1 ||
             header->header_size != sizeof(ReplayFileHeaderInf) || header->summary_size != sizeof(ReplayInfo) ||
             header->stage_size != sizeof(ReplayStageDataHeaderInf)) {
@@ -43,7 +43,7 @@ std::int32_t ReplayInf::read_file(const char* filename) {
             close_game_output();
             goto failed;
         }
-        packed = static_cast<std::uint8_t*>(read_game_input_bytes_410990(header->packed_size));
+        packed = static_cast<std::uint8_t*>(read_game_input_bytes(header->packed_size));
         close_game_output();
     } else {
         std::int32_t resource_size;

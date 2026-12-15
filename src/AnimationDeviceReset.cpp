@@ -8,7 +8,7 @@ namespace th20 {
 
 // Both original reset callbacks visit the same 42 file slots as the
 // native file lookup and retirement methods, without freeing file storage.
-void SprtCtrlInf::frame_lost_41dbe0() {
+void SprtCtrlInf::frame_lost() {
     for (auto& file : this->files) {
         if (file != nullptr) {
             for (std::int32_t index = 0; index < file->texture_count; ++index) {
@@ -22,19 +22,19 @@ void SprtCtrlInf::frame_lost_41dbe0() {
     }
 }
 
-void SprtCtrlInf::frame_restored_41d9f0() {
+void SprtCtrlInf::frame_restored() {
     for (auto& file : this->files) {
         if (file != nullptr) {
             for (std::int32_t index = 0; index < file->texture_count; ++index) {
                 switch (file->textures[index].flags.bits & 3u) {
                 case 1:
-                    reinterpret_cast<NativeRendererTextureOwner*>(this)->create_render_target_44c150(
+                    reinterpret_cast<NativeRendererTextureOwner*>(this)->create_render_target(
                         &file->textures[index],
                         reinterpret_cast<const NativeAnmGroupHeader*>(file->textures[index].header)->texture_width,
                         reinterpret_cast<const NativeAnmGroupHeader*>(file->textures[index].header)->texture_height);
                     break;
                 case 2:
-                    reinterpret_cast<NativeRendererTextureOwner*>(this)->create_dynamic_texture_44c0b0(
+                    reinterpret_cast<NativeRendererTextureOwner*>(this)->create_dynamic_texture(
                         &file->textures[index],
                         reinterpret_cast<const NativeAnmGroupHeader*>(file->textures[index].header)->texture_width,
                         reinterpret_cast<const NativeAnmGroupHeader*>(file->textures[index].header)->texture_height,

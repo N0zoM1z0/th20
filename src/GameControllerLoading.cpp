@@ -42,7 +42,7 @@ class BackGroundInf;
 
 BackGroundInf* create_stage_resource(const char* filename, std::int32_t index);
 BulletInf* create_bullet_controller(std::int32_t index);
-void create_task_514240();
+void create_task();
 EnemyCtrlInf* create_enemy_controller(std::int32_t index, const char* filename);
 std::int32_t __cdecl game_update_callback(void* owner);
 std::int32_t __cdecl game_draw_callback(void* owner);
@@ -79,21 +79,21 @@ std::int32_t GameInf::load() {
     player_table().set_field_1ec(0);
     player_table().set_field_1f0(0);
 
-    player_record(0)->set_field_1c(progress_save_manager_5c6108->configuration_choice(
+    player_record(0)->set_field_1c(progress_save_manager->configuration_choice(
         0, player_record(0)->field_08_value()));
-    player_record(0)->set_field_24(progress_save_manager_5c6108->configuration_choice(
+    player_record(0)->set_field_24(progress_save_manager->configuration_choice(
         1, player_record(0)->field_08_value()));
-    player_record(0)->set_field_20(progress_save_manager_5c6108->configuration_choice(
+    player_record(0)->set_field_20(progress_save_manager->configuration_choice(
         2, player_record(0)->field_08_value()));
-    player_record(0)->set_field_28(progress_save_manager_5c6108->configuration_choice(
+    player_record(0)->set_field_28(progress_save_manager->configuration_choice(
         3, player_record(0)->field_08_value()));
-    player_record(0)->set_field_0c(progress_save_manager_5c6108->configuration_choice(
+    player_record(0)->set_field_0c(progress_save_manager->configuration_choice(
         0, player_record(0)->field_08_value()));
-    player_record(0)->set_field_14(progress_save_manager_5c6108->configuration_choice(
+    player_record(0)->set_field_14(progress_save_manager->configuration_choice(
         1, player_record(0)->field_08_value()));
-    player_record(0)->set_field_10(progress_save_manager_5c6108->configuration_choice(
+    player_record(0)->set_field_10(progress_save_manager->configuration_choice(
         2, player_record(0)->field_08_value()));
-    player_record(0)->set_field_18(progress_save_manager_5c6108->configuration_choice(
+    player_record(0)->set_field_18(progress_save_manager->configuration_choice(
         3, player_record(0)->field_08_value()));
     weapon_stone_info(0)->configure_from_record(player_record(0)->field_08_value());
     session.context(0).set_player_record(&player_table().player(0));
@@ -105,20 +105,20 @@ std::int32_t GameInf::load() {
         if (session.clamped_field_1f4() == 7 && session.mode() < 4)
             session.set_mode(4);
         if (session.field_70_is_two()) {
-            session.set_field_60(progress_save_manager_5c6108->profile(session.primary_profile_kind(),
-                progress_save_manager_5c6108->configuration_choice(0, session.primary_profile_kind()))
+            session.set_field_60(progress_save_manager->profile(session.primary_profile_kind(),
+                progress_save_manager->configuration_choice(0, session.primary_profile_kind()))
                 ->spells[session.clamped_field_204()].field_d8);
             session.set_field_68(0);
         } else if (session.field_70_nonzero()) {
-            session.set_field_60(progress_save_manager_5c6108->profile(session.primary_profile_kind(),
-                progress_save_manager_5c6108->configuration_choice(0, session.primary_profile_kind()))
+            session.set_field_60(progress_save_manager->profile(session.primary_profile_kind(),
+                progress_save_manager->configuration_choice(0, session.primary_profile_kind()))
                 ->practice[session.mode()][session.clamped_field_1f4() - 1].score);
             session.set_field_68(0);
         } else {
-            session.set_field_60(progress_save_manager_5c6108->profile(session.primary_profile_kind(),
-                progress_save_manager_5c6108->configuration_choice(0, session.primary_profile_kind()))
+            session.set_field_60(progress_save_manager->profile(session.primary_profile_kind(),
+                progress_save_manager->configuration_choice(0, session.primary_profile_kind()))
                 ->scores[session.mode()][0].score);
-            session.set_field_68(static_cast<std::int8_t>(progress_save_manager_5c6108
+            session.set_field_68(static_cast<std::int8_t>(progress_save_manager
                 ->primary_profile()->scores[session.mode()][0].continues));
         }
         if (!session.flag4_value()) session.set_continue_count(0);
@@ -162,8 +162,8 @@ std::int32_t GameInf::load() {
             player_record(0)->set_field_30(player_record(0)->starting_power() * 4);
         session.clear_flag3();
         if (!restart() && native_starting_mode_5afcfc < 0 &&
-            static_cast<std::int32_t>(progress_save_manager_5c6108->primary_profile()->field_76a8) < 9999999)
-            ++progress_save_manager_5c6108->primary_profile()->field_76a8;
+            static_cast<std::int32_t>(progress_save_manager->primary_profile()->field_76a8) < 9999999)
+            ++progress_save_manager->primary_profile()->field_76a8;
     } else {
         if (session.current_score() > session.field_60_value())
             session.set_field_60(session.current_score());
@@ -195,7 +195,7 @@ std::int32_t GameInf::load() {
         if (!create_laser_controller(0)) goto failed;
         if (!create_pause()) goto failed;
         if (!create_item_reward_popup_queue(0)) goto failed;
-        create_task_514240();
+        create_task();
     } else {
         current_replay_record->begin_stage();
         current_front->load_stage_resources();
@@ -208,7 +208,7 @@ std::int32_t GameInf::load() {
     }
     if (!create_bomb_controller(0)) goto failed;
     if (!create_card(0)) goto failed;
-    progress_save_manager_5c6108->commit();
+    progress_save_manager->commit();
     if (!(session.flags.bits >> 5 & 1u)) {
         if (!session.field_70_is_two()) process_graphics.stop_background_music();
         process_graphics.preload_stage_music(0, current_stage_definition->music_paths[0]);
@@ -219,7 +219,7 @@ std::int32_t GameInf::load() {
     frame_timer = 0;
     while (process_sound.commands[0].type)
         Sleep(16);
-    particle_effect_info_for_session_437520(0)->wait_until_ready();
+    particle_effect_info_for_session(0)->wait_until_ready();
     player(0)->rebuild_option_animations(-1);
     field_f4 = 60;
     process_graphics.finish_load();
@@ -236,7 +236,7 @@ std::int32_t GameInf::load() {
     interrupt_animation_mode2(process_graphics.surface_sprite_2);
     interrupt_animation_mode2(process_graphics.surface_sprite_3);
     if (!current_game_controller->restart() && !session.field_70_nonzero())
-        progress_save_manager_5c6108->primary_profile()
+        progress_save_manager->primary_profile()
             ->practice[session.mode()][session.clamped_field_1f4() - 1].field_09 = 1;
     session.capture_load_time();
     static_cast<TaskInf*>(this)->enable();

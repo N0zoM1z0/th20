@@ -109,7 +109,7 @@ public:
     SprtGroupInf* message_animation_file();
     void ensure_boss_profile_marker();
     void spawn_dialogue_marker();
-    void report_spell_result_4b90e0(std::int32_t mode, std::int32_t capture_bonus);
+    void report_spell_result(std::int32_t mode, std::int32_t capture_bonus);
     void clear_stage_handle();
     std::int32_t update();
     std::int32_t draw();
@@ -124,7 +124,7 @@ public:
     void release_stage_resources();
     void retire_for_transition();
     std::int32_t dialogue_ready();
-    void set_dialogue_command_4b9740(std::int32_t command);
+    void set_dialogue_command(std::int32_t command);
     void show_stage_title();
     void clear_replay_front_handle();
     void clear_replay_front_panels();
@@ -139,8 +139,8 @@ public:
     void update_progress_handles_6c(std::int32_t active_count,
                                     std::int32_t script_index,
                                     std::int32_t filled_count);
-    void start_spell_effects_488a60();
-    void clear_spell_effects_488ab0();
+    void start_spell_effects();
+    void clear_spell_effects();
 };
 
 extern FrontInf* current_front;

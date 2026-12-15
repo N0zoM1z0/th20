@@ -11,7 +11,7 @@
 #include <cstdint>
 namespace th20 {
 extern void __fastcall native_colored_vertex_ctor_423470(ColoredVertex* vertex);
-void __cdecl screen_draw_rect_423650(const float* rectangle,std::uint32_t color) {
+void __cdecl screen_draw_rect(const float* rectangle,std::uint32_t color) {
     current_animation_pool->flush_draws();
     alignas(ColoredVertex) unsigned char vertex_storage[sizeof(ColoredVertex)*4];
     native_construct_array_40bc20(vertex_storage,sizeof(ColoredVertex),4,
@@ -49,11 +49,11 @@ void __cdecl screen_draw_rect_423650(const float* rectangle,std::uint32_t color)
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,2,vertex_storage,sizeof(ColoredVertex));
 
     current_animation_pool->restart_state_41db80();
-    current_animation_pool->reset_sprite_cache_424080();
+    current_animation_pool->reset_sprite_cache();
     current_animation_pool->restart_state_41dba0();
     current_animation_pool->restart_state_41db60();
     current_animation_pool->restart_state_41db40();
-    current_animation_pool->reset_color_cache_4240a0();
+    current_animation_pool->reset_color_cache();
 
     process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(4),4);
     process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(1),4);
