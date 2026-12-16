@@ -20,12 +20,16 @@ link uses the static CRT (`libcmt`, `libcpmt`, `libvcruntime`, `libucrt`) as
 the original `WinMainCRTStartup` entry does, plus the SDK, D3DX and WMI import
 libraries. The current link has no warnings.
 
-The original's resources (startup dialogs 203 and 204, the icon group
-`IDI_ICON3`, the application manifest and two dialog layout records) are
-written from the locked target into `th20.res` at link time and linked with
-`/MANIFEST:NO`. Without them `DialogBox` fails, the resolution dialog never
-appears and the startup path differs from the original. The resource bytes
-are original data, like `th20.dat`, and are not committed.
+The resources come from [resources/th20.rc](../resources/th20.rc): the
+Japanese and English resolution dialogs 203 and 204, their empty
+`AFX_DIALOG_LAYOUT` records, the icon group `IDI_ICON3` and the application
+manifest ([resources/th20.manifest](../resources/th20.manifest)), compiled by
+the SDK's `rc.exe` and linked with `/MANIFEST:NO`. Without the dialogs
+`DialogBox` fails and the startup path differs from the original. The icon
+image is a generated placeholder (one 32x32, 24-bit image, the target's
+container shape); the original artwork is not copied. When
+`resources/th20.exe` is present the build checks that every other resource
+equals the target's byte for byte; the build itself never reads the target.
 
 `src/GameDataDefinitions.cpp` defines the data that sources declared but no
 source defined: shared `.rdata` constants and strings, initialized `.data`
