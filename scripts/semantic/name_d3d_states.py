@@ -9,11 +9,27 @@ the name of that state's value type (D3DBLEND_, D3DCMP_, D3DTOP_, D3DTA_,
 D3DTEXF_, D3DTADDRESS_, D3DCULL_, D3DFILL_, D3DSHADE_, D3DFOG_, D3DZB_,
 D3DMCS_, TRUE/FALSE). SetFVF(N) becomes its D3DFVF_ flags. The values are
 the same constants, so the generated code does not change. --check lists the
-calls that still use numbers and fails if there are any."""
+calls that still use numbers and fails if there are any. Without the SDK
+(public CI), --check only fails on numeric state arguments and SetFVF
+formats, which needs no header."""
 import re, sys
 from pathlib import Path
 
-HEADER = next(Path('.tools/msvc').rglob('d3d9types.h'))
+HEADER = next(Path('.tools/msvc').rglob('d3d9types.h'), None)
+if HEADER is None:
+    if '--check' not in sys.argv[1:]:
+        sys.exit('error: d3d9types.h not found under .tools/msvc')
+    NUMBER = r'(?:0[xX][0-9A-Fa-f]+|\d+)[uUlL]*'
+    BARE = re.compile(r'\b(?:SetRenderState|D3D_SET_RENDER|D3D_SET_SAMPLER)\s*\(\s*(?:static_cast<[^>]*>\s*\(\s*)?' + NUMBER +
+                      r'|\b(?:SetSamplerState|SetTextureStageState)\s*\(\s*[^,()]+,\s*(?:static_cast<[^>]*>\s*\(\s*)?' + NUMBER +
+                      r'|\bSetFVF\s*\(\s*' + NUMBER)
+    left = 0
+    for path in sorted(Path('src').iterdir()):
+        if path.suffix in ('.cpp', '.hpp', '.inc') and BARE.search(path.read_text()):
+            print(f'{path}: Direct3D states written as numbers')
+            left += 1
+    print(f'Direct3D state check (without SDK values): {left} unnamed')
+    sys.exit(1 if left else 0)
 text = HEADER.read_text(errors='replace')
 text = re.sub(r'/\*.*?\*/|//[^\n]*', '', text, flags=re.S)
 
