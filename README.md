@@ -104,9 +104,11 @@ TH20_COMPILER_SLOTS=6 scripts/repo-python scripts/build-game.py
 
 This compiles every source with its recorded compiler profile and links
 `build/game/th20.exe` and `build/game/th20.map`. `TH20_COMPILER_SLOTS` is the
-number of parallel compiles; the first build takes about half an hour with
-six. Later builds recompile only changed sources. See
-[the whole-game link](docs/GAME_LINK.md) for what the link does.
+number of parallel compiles; a first build of all 1,005 objects takes about
+25 minutes with 13 and roughly twice that with 6. Later builds recompile only
+changed sources. A fresh clone without the original executable was built
+this way and then compared exact on all 3,815 units
+([standalone build](docs/GAME_LINK.md#standalone-build)).
 
 ### 4. Install and start the game
 

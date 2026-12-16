@@ -41,6 +41,24 @@ indexes across (`player_names` is read past its own extent) are pinned in
 ordered `.data$th20names_*` sections; see
 [position independence](POSITION_INDEPENDENCE.md).
 
+## Standalone build
+
+The build needs only this repository, the pinned toolchain and Wine. On
+2026-12-16 a fresh clone at another path, with no `resources/th20.exe` and no
+build products, compiled all 1,005 objects and linked the game (about 18
+minutes with `TH20_COMPILER_SLOTS=13`). With the target then linked in for
+comparison only, all 3,815 units compared exact there; the nine shot
+allocator units, whose object the game link does not use, are built with
+`build.py --unit`.
+
+MSVC derives anonymous-namespace and lambda names (`?A0x193176d0`,
+`<lambda_42f6...>`) from the source file's absolute path. In a checkout at
+another path these names differ from `config/match-units.toml`; the comparator
+accepts them when they differ only in those hashes and the hashes correspond
+one to one within a unit. The link binds such names through same-address
+aliases (20 in the fresh clone, none in the canonical checkout), which does
+not change the code.
+
 ## Binding declared views
 
 Many sources address one native object through differently named and typed
