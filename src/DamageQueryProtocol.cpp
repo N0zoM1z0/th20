@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "Session.hpp"
 #include "Player.hpp"
 #include "DamageRegion.hpp"
@@ -80,12 +81,12 @@ bool EnemyCtrlInf::has_identifier(std::uint32_t identifier) {
 EnemyHealth* EnemyInf::health_value() {return &state.health;}
 
 namespace th20 {
-void EnemyHealth::force_defeat() {flags.bits|=2;}
+void EnemyHealth::force_defeat() {flags.bits|=enemy_health_flag::forced_defeat;}
 } // namespace th20
 
 using namespace th20;
 
-bool EnemyInf::reward_multiplier_enabled() {return (state.flags.state_word>>30)&1;}
+bool EnemyInf::reward_multiplier_enabled() {return (state.flags.state_word>>enemy_state_flag::stone_enemy_bit)&1;}
 
 void EnemyInf::set_damage_marker(std::uint32_t value) {state.flags.extra_state_bits.damage_marked=value;}
 

@@ -1,0 +1,16 @@
+src/Timer.cpp	flags	timer_flag
+src/TimerFloat.cpp	flags	timer_flag
+src/TimerStep.cpp	flags	timer_flag
+src/Motion.cpp	flags.bits	motion_flag
+src/MotionOrbitAccess.cpp	flags.bits	motion_flag
+src/BulletBoundary.cpp	commands.at(4).mode_or_edges	boundary_edge
+src/BulletReflection.cpp	commands.at(4).mode_or_edges	boundary_edge
+src/LaserLineBoundaryReflection.cpp	commands.at(4).counter_or_edges	boundary_edge
+src/BulletWrap.cpp	commands.at(6).counter_or_edges	boundary_edge
+src/PlayerShotInitialize.cpp	record->anchor	shot_anchor
+src/PlayerShotRecordDispatch.cpp	record->anchor	shot_anchor
+src/PlayerShotBeamInterfaces.cpp	record->anchor	shot_anchor
+src/AnimationFileTextureLoad.cpp	record->flags.bits	texture_record_flag
+src/AnimationEmbeddedTexture.cpp	record->flags.bits	texture_record_flag
+src/AnimationDeviceReset.cpp	file->textures[index].flags.bits	texture_record_flag
+src/PlayerLifetime.cpp	entity_flags.bits	player_flag

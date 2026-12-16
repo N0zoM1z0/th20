@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserCurveInf.hpp"
 #include "LaserRuntimeState.hpp"
 #include "MotionMath.hpp"
@@ -8,7 +9,7 @@ namespace th20 {
 std::int32_t LaserCurveInf::build_hit_records(LaserHitDataInf* output) {
     LaserHitDataInf* record = hit_data;
     std::int32_t count = 0;
-    flags |= 0x40;
+    flags |= laser_flag::hit_records_built;
     float distance = 0.0f;
     LaserCurveVtxInf* point = point_data;
     frame_time_scale = 1.0f;
@@ -28,9 +29,9 @@ std::int32_t LaserCurveInf::build_hit_records(LaserHitDataInf* output) {
             record->size.y = half_width * hit_width_scale;
             record->angle = point->direction;
             record->motion_direction = point->direction;
-            record->flags.word &= ~1u;
-            record->flags.word &= ~2u;
-            record->flags.word |= 4u;
+            record->flags.word &= ~laser_hit_flag::first_cleared_on_build;
+            record->flags.word &= ~laser_hit_flag::second_cleared_on_build;
+            record->flags.word |= laser_hit_flag::set_on_build;
             record->speed = point->speed;
             ++count;
             ++record;

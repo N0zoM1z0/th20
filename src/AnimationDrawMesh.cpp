@@ -19,12 +19,12 @@ std::int32_t SprtCtrlInf::draw_world_strip(
     Matrix4 rotation;
     Matrix4 world;
     if (!animation_draw_enabled(animation)) return -1;
-    if ((animation->base.flags.state_flags&1u)==0) return -1;
+    if ((animation->base.flags.state_flags&anm_state_flag::drawing_enabled)==0) return -1;
     if (vertex_count<=2) return -1;
 
     if (this->quad_count)
         flush_draws();
-    if (((animation->base.flags.state_flags>>4)&1u)==0)
+    if (((animation->base.flags.state_flags>>anm_state_flag::depth_write_disabled_bit)&1u)==0)
         graphics_enable_depth_writes(&process_graphics);
     else
         graphics_disable_depth_writes(&process_graphics);
@@ -35,7 +35,7 @@ std::int32_t SprtCtrlInf::draw_world_strip(
         animation->base.scale.x*animation->base.secondary_scale.x;
     animation->transform_matrix.elements[1][1] *=
         animation->base.scale.y*animation->base.secondary_scale.y;
-    animation->base.flags.state_flags &= ~4u;
+    animation->base.flags.state_flags &= ~anm_state_flag::scale_dirty;
     if (static_cast<double>(animation->base.rotation.x)!=0.0) {
         D3DXMatrixRotationX(reinterpret_cast<D3DXMATRIX*>(&rotation),animation->base.rotation.x);
         D3DXMatrixMultiply(animation->transform_matrix.as_d3dx(),
@@ -54,7 +54,7 @@ std::int32_t SprtCtrlInf::draw_world_strip(
             animation->transform_matrix.as_d3dx(),
             reinterpret_cast<const D3DXMATRIX*>(&rotation));
     }
-    animation->base.flags.state_flags &= ~2u;
+    animation->base.flags.state_flags &= ~anm_state_flag::rotation_dirty;
     world=animation->transform_matrix;
     world.elements[3][0]=animation->base.position.x +
         animation->entity_position.x+animation->base.position_offset.x;
@@ -95,12 +95,12 @@ std::int32_t SprtCtrlInf::draw_world_strip(
     this->select_render_color_mode(anm_texture_combine_mode::modulate_texture_factor);
 
     if (this->vertex_stream_cache!=5) {
-        process_graphics.get_device()->SetFVF(0x142);
+        process_graphics.get_device()->SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
         // Clear texture stage states 6 and 3 on stage 0.
         process_graphics.get_device()->SetTextureStageState(
-            0,static_cast<D3DTEXTURESTAGESTATETYPE>(6),0);
+            0,D3DTSS_ALPHAARG2,D3DTA_DIFFUSE);
         process_graphics.get_device()->SetTextureStageState(
-            0,static_cast<D3DTEXTURESTAGESTATETYPE>(3),0);
+            0,D3DTSS_COLORARG2,D3DTA_DIFFUSE);
         this->vertex_stream_cache=5;
     }
     process_graphics.get_device()->DrawPrimitiveUP(

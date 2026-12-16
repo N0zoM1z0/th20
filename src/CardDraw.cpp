@@ -1,5 +1,6 @@
 // Spell card draw (0x00487590): bonus (or "$" once failed) and the
 // capture/attempt history.
+#include "MenuProtocol.hpp"
 #include "Card.hpp"
 #include "Animation.hpp"
 #include "Session.hpp"
@@ -15,7 +16,7 @@ namespace th20 {
 #define CARD_ATTEMPT() CARD_RECORD().attempts[which]
 
 std::int32_t CardInf::draw() {
-    if ((this->spell_flags.bits&1u)!=0) {
+    if ((this->spell_flags.bits&spell_flag::active)!=0) {
         SprtInf* animation=this->info_handles[2].resolve();
         if (animation!=nullptr) {
             current_ascii->set_font(2);
@@ -23,7 +24,7 @@ std::int32_t CardInf::draw() {
             std::uint8_t alpha=reinterpret_cast<AnimationColorChannels*>(
                 &animation->color_ref())->alpha;
             current_ascii->set_alpha(alpha);
-            if ((this->spell_flags.bits>>1)&1u) {
+            if ((this->spell_flags.bits>>spell_flag::bonus_available_bit)&1u) {
                 FVector count_position(266.0f,37.0f,0.0f);
                 current_ascii->render_number(count_position,static_cast<std::uint32_t>(this->bonus),8,' ');
             } else {

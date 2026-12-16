@@ -31,7 +31,7 @@ std::int32_t LaserCurveInf::cancel_segments(std::uint8_t* segment_mask,
         path_time -= cursor;
         parameters.count -= cursor;
         if (static_cast<std::int32_t>(parameters.count) < 4) {
-            flags = (flags & 0xfffffff9u) | 2u;
+            flags = (flags & ~laser_flag::retirement_phase) | 2u;
             return 1;
         }
         cursor = 0;
@@ -64,7 +64,7 @@ std::int32_t LaserCurveInf::cancel_segments(std::uint8_t* segment_mask,
         parameters.count = retained_count;
         unread_split_marker = 9999;
     } else {
-        flags = (flags & 0xfffffff9u) | 2u;
+        flags = (flags & ~laser_flag::retirement_phase) | 2u;
     }
     return 0;
 }
@@ -101,7 +101,7 @@ std::int32_t LaserCurveInf::cancel_ellipse(
     }
 
     if (hit_count >= static_cast<std::int32_t>(parameters.count)) {
-        flags = (flags & 0xfffffff9u) | 2u;
+        flags = (flags & ~laser_flag::retirement_phase) | 2u;
     } else if (hit_count > 0) {
         cancel_segments(segment_mask, point_index);
     }
@@ -141,7 +141,7 @@ std::int32_t LaserCurveInf::cancel_star(
     }
 
     if (hit_count >= static_cast<std::int32_t>(parameters.count)) {
-        flags = (flags & 0xfffffff9u) | 2u;
+        flags = (flags & ~laser_flag::retirement_phase) | 2u;
     } else if (hit_count > 0) {
         cancel_segments(segment_mask, point_index);
     }

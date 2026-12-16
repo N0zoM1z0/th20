@@ -20,7 +20,7 @@ FrontFlags::FrontFlags() noexcept {
     fields.enemy_marker_level = 0;
     fields.second_unread_bit = 0;
     fields.stage_finished = 0;
-    fields.retired_bits = 0;
+    fields.transition_retired = 0;
     fields.tally_timer_running = 0;
     fields.timer_digits_state = hud_timer_digits_state::shown;
     fields.tally_state = hud_tally_state::idle;

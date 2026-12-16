@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "InputInf.hpp"
 #include "LockRegistry.hpp"
 #include <mutex>
@@ -31,13 +32,13 @@ std::int32_t InputInf::poll_frame() {
         if (!process_button_states[index].suppress_previous)
             process_button_states[index].previous = process_button_states[index].current;
         else
-            process_button_states[index].previous = process_button_states[index].current & 0x3ef0300;
+            process_button_states[index].previous = process_button_states[index].current & input_button::system_buttons;
     }
 
     if (!process_button_states[0].suppress_previous)
         process_button_states[0].current = device_buttons(view_devices[0])->current;
     else
-        process_button_states[0].current = device_buttons(view_devices[0])->current & 0x3ef0300;
+        process_button_states[0].current = device_buttons(view_devices[0])->current & input_button::system_buttons;
 
     process_button_states[3].current = 0;
     for (std::int32_t index = 0; index < num_devices; ++index) {

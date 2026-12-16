@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "ItemResourceOwners.hpp"
 #include "Session.hpp"
 #include "SprtCtrlInf.hpp"
@@ -64,8 +65,8 @@ std::int32_t EffectInf::initialize(std::int32_t index) {
     select_context(index);
     session.context(index).set_effect_info(this);
     load_files();
-    update_node = register_update_disabled(41, effect_update_callback, this);
-    draw_node = register_draw_disabled(42, effect_draw_callback, this);
+    update_node = register_update_disabled(update_priority::effect, effect_update_callback, this);
+    draw_node = register_draw_disabled(draw_priority::effect, effect_draw_callback, this);
     enable_callbacks();
     for (int i = 0; i < 1024; ++i) {
         requests[i].type = -1;

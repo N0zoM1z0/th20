@@ -105,7 +105,7 @@ std::int32_t SprtCtrlInf::draw_closed_line_strip(
     graphics_disable_depth_writes(&process_graphics);
     this->vertex_stream_cache=1;
     this->select_render_color_mode(anm_texture_combine_mode::diffuse_only);
-    process_graphics.get_device()->SetFVF(0x44);
+    process_graphics.get_device()->SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_LINESTRIP,4,this->colored_current,sizeof(SpriteColoredVertex));
     this->colored_current+=5;
     ++this->draw_call_count;

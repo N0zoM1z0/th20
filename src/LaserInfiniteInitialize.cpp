@@ -73,7 +73,7 @@ std::int32_t LaserInfiniteInf::initialize_laser(const void* input) {
     hit_data = process_allocator->allocate_object<LaserHitDataInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:1730 LaserHitDataInf");
     hit_capacity = 1;
-    if (bullet_type == 0x26) flags |= 0x80;
+    if (bullet_type == 0x26) flags |= laser_flag::wide_hitbox;
     return 0;
 }
 

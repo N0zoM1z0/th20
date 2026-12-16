@@ -1,6 +1,7 @@
 // LaserDataInf extended-command steppers. They follow the same timer-gated pattern
 // as the Bullet commands: command 1 and 10 accelerate the velocity vector,
 // command 2 turns and accelerates, command 3 performs counted turns.
+#include "GameplayProtocol.hpp"
 #include "Angle.hpp"
 #include "ClockScalar.hpp"
 #include "LaserCurveInf.hpp"
@@ -34,7 +35,7 @@ LaserDataInf* LaserDataInf::clone() { return nullptr; }
 
 std::int32_t LaserLineInf::advance_velocity_delta() {
     if (commands.at(1).timer.at_least(commands.at(1).duration_or_count)) {
-        active_command_words.low &= ~4u;
+        active_command_words.low &= ~bullet_command_flag::velocity_delta;
         return 1;
     } else {
         float delta_speed = commands.at(1).speed * static_cast<float>(default_timer_clock);
@@ -54,7 +55,7 @@ std::int32_t LaserLineInf::advance_velocity_delta() {
 // The Curve body is identical and folds with the Line body at 0x004D58D0.
 std::int32_t LaserCurveInf::advance_velocity_delta() {
     if (commands.at(1).timer.at_least(commands.at(1).duration_or_count)) {
-        active_command_words.low &= ~4u;
+        active_command_words.low &= ~bullet_command_flag::velocity_delta;
         return 1;
     } else {
         float delta_speed = commands.at(1).speed * static_cast<float>(default_timer_clock);
@@ -73,7 +74,7 @@ std::int32_t LaserCurveInf::advance_velocity_delta() {
 
 std::int32_t LaserLineInf::advance_target_speed_delta() {
     if (commands.at(10).timer.at_least(commands.at(10).duration_or_count)) {
-        active_command_words.low &= ~2097152u;
+        active_command_words.low &= ~bullet_command_flag::target_speed_delta;
         return 1;
     } else {
         float delta_speed = commands.at(10).speed * static_cast<float>(default_timer_clock);
@@ -92,7 +93,7 @@ std::int32_t LaserLineInf::advance_target_speed_delta() {
 
 std::int32_t LaserCurveInf::advance_speed_angle_delta() {
     if (commands.at(2).timer.at_least(commands.at(2).duration_or_count)) {
-        active_command_words.low &= ~8u;
+        active_command_words.low &= ~bullet_command_flag::speed_angle_delta;
         return 1;
     } else {
         float a_delta = commands.at(2).angle * static_cast<float>(default_timer_clock);
@@ -121,7 +122,7 @@ std::int32_t LaserLineInf::advance_repeated_speed_angle() {
         if (static_cast<std::int32_t>(commands.at(3).counter_or_edges) >=
             static_cast<std::int32_t>(commands.at(3).limit_or_mode)) {
             polar(velocity, angle, new_speed);
-            active_command_words.low &= ~0x10u;
+            active_command_words.low &= ~bullet_command_flag::repeated_speed_angle;
             return 1;
         }
     } else {
@@ -147,7 +148,7 @@ std::int32_t LaserCurveInf::advance_repeated_speed_angle() {
         if (static_cast<std::int32_t>(commands.at(3).counter_or_edges) >=
             static_cast<std::int32_t>(commands.at(3).limit_or_mode)) {
             polar(velocity, angle, new_speed);
-            active_command_words.low &= ~0x10u;
+            active_command_words.low &= ~bullet_command_flag::repeated_speed_angle;
             return 1;
         }
     } else {
@@ -161,7 +162,7 @@ std::int32_t LaserCurveInf::advance_repeated_speed_angle() {
 
 std::int32_t LaserCurveInf::advance_homing_velocity() {
     if (commands.at(7).timer.at_least(commands.at(7).duration_or_count)) {
-        active_command_words.low &= ~0x80000000u;
+        active_command_words.low &= ~bullet_command_flag::homing_velocity;
         return 1;
     } else {
         position = point_data[0].position;
@@ -182,7 +183,7 @@ std::int32_t LaserCurveInf::advance_homing_velocity() {
 std::int32_t LaserCurveInf::advance_edge_lifetime() {
     commands.at(11).timer--;
     if (commands.at(11).timer.at_most(0)) {
-        active_command_words.low &= ~0x100u;
+        active_command_words.low &= ~bullet_command_flag::edge_lifetime;
         return 1;
     }
     return 0;

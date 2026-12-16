@@ -44,12 +44,12 @@ void LaserLineInf::run_commands() {
 
         switch (opcode) {
         case bullet_command::end:
-            active_command_words.low |= 1;
+            active_command_words.low |= bullet_command_flag::initial_speed_transition;
             commands.at(0).timer = 0;
             commands.at(0).velocity_or_target.z = 0.0f;
             break;
         case bullet_command::add_velocity:
-            active_command_words.low |= 4;
+            active_command_words.low |= bullet_command_flag::velocity_delta;
             commands.at(1).speed = command->float_r;
             commands.at(1).angle = select_bullet_aim(
                 view_index, angle, position, command->float_s, command->float_m);
@@ -61,7 +61,7 @@ void LaserLineInf::run_commands() {
                 process_sound.request_effect(parameters.motion_sound, 0);
             break;
         case bullet_command::approach_target_speed:
-            active_command_words.low |= 0x200000;
+            active_command_words.low |= bullet_command_flag::target_speed_delta;
             commands.at(10).speed = (command->float_r - speed) /
                 static_cast<float>(command->int_a);
             commands.at(10).angle = select_bullet_aim(
@@ -74,7 +74,7 @@ void LaserLineInf::run_commands() {
                 process_sound.request_effect(parameters.motion_sound, 0);
             break;
         case bullet_command::add_speed_and_angle:
-            active_command_words.low |= 8;
+            active_command_words.low |= bullet_command_flag::speed_angle_delta;
             commands.at(2).speed = command->float_r;
             commands.at(2).angle = command->float_s;
             commands.at(2).timer = 0;
@@ -83,7 +83,7 @@ void LaserLineInf::run_commands() {
                 process_sound.request_effect(parameters.motion_sound, 0);
             break;
         case bullet_command::repeat_speed_angle: {
-            active_command_words.low |= 0x10;
+            active_command_words.low |= bullet_command_flag::repeated_speed_angle;
             commands.at(3).angle = command->float_r;
             commands.at(3).speed = command->float_s > (-999.0f)
                 ? command->float_s : speed;
@@ -96,7 +96,7 @@ void LaserLineInf::run_commands() {
         }
         case bullet_command::reflect_boundary: {
             if (command->int_a > 0) {
-                active_command_words.low |= 0x40;
+                active_command_words.low |= bullet_command_flag::boundary_reflection;
                 if (command->float_r >= 0.0f)
                     commands.at(4).speed = command->float_r;
                 else
@@ -109,12 +109,12 @@ void LaserLineInf::run_commands() {
             break;
         }
         case bullet_command::wrap_screen:
-            active_command_words.low |= 0x1000;
+            active_command_words.low |= bullet_command_flag::screen_wrap;
             commands.at(6).timer = command->int_a;
             break;
         case bullet_command::timed_wait:
             if (command->int_a > 0) {
-                active_command_words.low |= 0x40000000;
+                active_command_words.low |= bullet_command_flag::timed_wait;
                 commands.at(5).timer = command->int_a;
             } else {
                 ++command_index;

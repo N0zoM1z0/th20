@@ -1,3 +1,4 @@
+#include "MenuProtocol.hpp"
 #include "Timer.hpp"
 #include "ClockScalar.hpp"
 
@@ -81,10 +82,10 @@ void Timer::operator=(const Timer& source) {
 }
 
 void Timer::set(std::int32_t value) {
-    if (!(flags & 1u)) {
+    if (!(flags & timer_flag::initialized)) {
         reset();
         set_mode(0);
-        flags |= 1u;
+        flags |= timer_flag::initialized;
     }
     current = value;
     current_fraction = static_cast<float>(value);
@@ -93,15 +94,15 @@ void Timer::set(std::int32_t value) {
 }
 
 void Timer::add(float delta) {
-    if (!(flags & 1u)) {
+    if (!(flags & timer_flag::initialized)) {
         reset();
         set_mode(0);
-        flags |= 1u;
+        flags |= timer_flag::initialized;
     }
-    if (((flags >> 1) & 3u) >= 1u) {
-        flags &= ~6u;
+    if (((flags >> timer_flag::clock_source_bit) & 3u) >= 1u) {
+        flags &= ~timer_flag::clock_source;
     }
-    ClockScalar* clock = timer_clock_sources[(flags >> 1) & 3u];
+    ClockScalar* clock = timer_clock_sources[(flags >> timer_flag::clock_source_bit) & 3u];
     previous = current;
     if (clock) {
         if (*clock > 0.99f && *clock < 1.01f) {
@@ -116,15 +117,15 @@ void Timer::add(float delta) {
 }
 
 std::int32_t Timer::tick() {
-    if (!(flags & 1u)) {
+    if (!(flags & timer_flag::initialized)) {
         reset();
         set_mode(0);
-        flags |= 1u;
+        flags |= timer_flag::initialized;
     }
-    if (((flags >> 1) & 3u) >= 1u) {
-        flags &= ~6u;
+    if (((flags >> timer_flag::clock_source_bit) & 3u) >= 1u) {
+        flags &= ~timer_flag::clock_source;
     }
-    ClockScalar* clock = timer_clock_sources[(flags >> 1) & 3u];
+    ClockScalar* clock = timer_clock_sources[(flags >> timer_flag::clock_source_bit) & 3u];
     previous = current;
     if (clock) {
         if (*clock > 0.99f && *clock < 1.01f) {

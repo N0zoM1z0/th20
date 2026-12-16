@@ -1,0 +1,31 @@
+domain	bit	width	name	evidence
+anm_state_flag	0	1	drawing_enabled	set src/Animation.cpp:41, ins enable/disable src/AnimationUpdate.cpp:566,570, src/AnimationChildren.cpp:6,18 (enable/disable_drawing_recursively); draw paths return -1 when clear src/AnimationDraw.cpp:64, src/AnimationDrawMesh.cpp:22
+anm_state_flag	1	1	rotation_dirty	set on rotation writes src/AnimationParameters.cpp:7, src/AnimationUpdate.cpp:604, src/AnimationUpdates.cpp:78; cleared after the rotation matrix rebuild src/AnimationDrawWorldMatrixQuad.cpp:86, src/AnimationRotatedQuadSetup.cpp:41, src/AnimationDrawMesh.cpp:57
+anm_state_flag	2	1	scale_dirty	set on scale/flip writes src/AnimationParameters.cpp:23, src/AnimationUpdate.cpp:541, src/AnimationUpdates.cpp:69; cleared after the scaled transform rebuild src/AnimationDrawWorldMatrixQuad.cpp:44, src/AnimationRotatedQuadSetup.cpp:24, src/AnimationDrawMesh.cpp:38
+anm_state_flag	3	1	uv_scale_dirty	set on uv_scale writes src/AnimationUpdates.cpp:75, src/AnimationUpdate.cpp:436,1288, src/PlayerShotBeamInterfaces.cpp:15; no reader or clear found in source
+anm_state_flag	4	1	depth_write_disabled	bit-field view name; written by src/AnimationUpdate.cpp:865; masked readers src/AnimationDrawWorldMatrixQuad.cpp:36, src/AnimationDrawMesh.cpp:27 disable depth writes
+anm_state_flag	5	1	inherit_root_rotation	bit-field view name; written src/AnimationUpdate.cpp:2245; read src/AnimationGeometry.cpp:20, src/AnimationOperands.cpp:123, src/AnimationWorldPositionForSpawn.cpp:9
+anm_state_flag	6	1	position_writes_offset	bit-field view name; read src/AnimationUpdate.cpp:670 and src/AnimationUpdates.cpp:58 (writes position_offset instead of position); no source setter
+anm_state_flag	7	1	unread_script_toggle	bit-field view name; written src/AnimationUpdate.cpp:2754; no reader (listed for completeness, no mask use)
+anm_state_flag	8	1	ignore_game_speed	bit-field view name; written src/AnimationUpdate.cpp:109; read src/AnimationUpdate.cpp:47 forces the timer clock to 1
+anm_state_flag	9	1	random_mode	bit-field view name; written src/AnimationUpdate.cpp:2771; set by every file spawn src/AnimationFileSpawn.cpp:32, src/AnimationFileSpawnChild.cpp:16, src/AnimationFileSpawnChildUpdate.cpp:19; no reader in source
+anm_state_flag	10	1	text_outline_disabled	bit-field view name; cleared src/DialogueText.cpp:79, src/EndingMessageLifetime.cpp:23; read src/AnimationRendererFormattedText.cpp:31, src/AnimationRendererCenteredText.cpp:37, src/AsciiTextRender.cpp:36
+anm_state_flag	11	1	continuous_screen_uv	bit-field view name; written src/AnimationUpdate.cpp:1472; read src/AnimationUpdate.cpp:3008 projects corners into uv_corners each frame
+anm_state_flag	12	1	detached_from_root	bit-field view name; written src/AnimationUpdate.cpp:2203; read src/AnimationUpdates.cpp:21, src/Animation.cpp:79, src/AnimationGeometry.cpp:19, src/AnimationDrawAccess.cpp:21 (skip root/parent inheritance)
+anm_state_flag	18	1	spawned_in_secondary_list	set/cleared from spawn flag 4 src/AnimationFileSpawn.cpp:53-54, src/AnimationFileSpawnChild.cpp:19-20, src/AnimationFileSpawnChildUpdate.cpp:21-22; read src/AnimationUpdate.cpp:133,149 so script children use the same list
+anm_state_flag	19	1	motion_enabled	bit-field view name; set by speed setters src/AnimationParameters.cpp:13,18, src/AnimationUpdate.cpp:849,861; read src/AnimationUpdate.cpp:3002 runs update_motion
+anm_state_flag	20	1	camera_fade_enabled	bit-field view name; written src/AnimationUpdate.cpp:574; read src/AnimationDrawBillboardFog.cpp:85
+anm_state_flag	21	1	strip_offset_applied	bit-field view name; set src/AnimationDrawScreenStrip.cpp:24, src/AnimationDrawScreenFan.cpp:20, src/LaserDrawParents.cpp:56; cleared on vertex rebuild src/AnimationGeometry.cpp:54; read src/AnimationDrawScreenStrip.cpp:23
+anm_state_flag	22	1	inherit_root_scale	bit-field view name; written src/AnimationUpdate.cpp:2256; read src/AnimationGeometry.cpp:21, src/AnimationOperands.cpp:123
+anm_state_flag	23	1	scale_mode_explicit	bit-field view name; set with scale_mode src/AnimationUpdate.cpp:2234; read src/AnimationParameters.cpp:91 (set_layer keeps an explicit scale_mode)
+anm_state_flag	24	1	inherit_parent_color	bit-field view name; written src/AnimationUpdate.cpp:562; read src/AnimationQuadSubmit.cpp:130 (bit-field only, no mask use)
+anm_state_flag	25	1	script_disabled	read src/AnimationUpdate.cpp:65 skips the script step (callbacks still run); no source setter
+anm_state_flag	26	1	keep_transform_matrix	read src/AnimationDrawWorldMatrixQuad.cpp:40, src/AnimationRotatedQuadSetup.cpp:20 skip rebuilding transform_matrix when set; no source setter
+anm_suspend_flag	0	1	suspended	set/cleared src/AnimationChildren.cpp:42,30 (suspend/resume_recursively); read src/AnimationUpdate.cpp:43 returns before any update work
+anm_flip_flag	0	1	flipped_x	toggled by ins flip_x src/AnimationUpdate.cpp:539 with scale.x negated; read by reset_flip src/AnimationUpdate.cpp:551
+anm_flip_flag	1	1	flipped_y	toggled by ins flip_y src/AnimationUpdate.cpp:545 with scale.y negated; read by reset_flip src/AnimationUpdate.cpp:554
+anm_spawn_flag	0	1	playfield_coordinates	src/AnimationFileSpawn.cpp:38 converts the position from playfield to screen coordinates (x+320, y+16) before storing entity_position
+anm_spawn_flag	1	1	in_front	src/AnimationFileSpawn.cpp:60,66 and src/AnimationFileSpawnChild.cpp:25,31 choose spawn_main_front/spawn_secondary_front (list head); AnimationUpdate.cpp:149 passes 2/6 for front children
+anm_spawn_flag	2	1	secondary_list	src/AnimationFileSpawn.cpp:53,60,63 sets state bit 18 and spawns into the secondary list with update mode ignores_game_freeze; same in src/AnimationFileSpawnChild.cpp:19,25,28 and src/AnimationFileSpawnChildUpdate.cpp:21,32,35
+anm_spawn_flag	3	1	entity_positioned	src/AnimationFileSpawn.cpp:37 stores the position as entity_position (and keeps it when position is null) instead of zeroing entity_position
+anm_spawn_flag	4	1	alternate_renderer	src/AnimationFileSpawn.cpp:26 selects choose_renderer(1) instead of renderer 0

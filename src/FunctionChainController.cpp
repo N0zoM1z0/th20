@@ -45,7 +45,7 @@ void FuncCtrlInf::remove_unlocked(funcChainInf* node) {
     if (current==link) current=link->next_value();
     link->detach();
     node->callback=nullptr;
-    if (node->flags.bits&1u) {
+    if (node->flags.bits&chain_node_flag::owned) {
         process_allocator->release_object(node);
         // The original explicitly invalidates its by-value local node slot
         // only after releasing owned storage; this is a real PE write.
@@ -107,7 +107,7 @@ restart:
             auto* link=iterator.get();
             if (link->node_access()->callback) {
 enabled:
-                if ((link->node_access()->flags.bits>>1)&1u) {
+                if ((link->node_access()->flags.bits>>chain_node_flag::enabled_bit)&1u) {
                     {
                     // Shutdown enters the same case without invoking the update callback.
                     std::int32_t action;
@@ -154,7 +154,7 @@ std::int32_t FuncCtrlInf::draw() {
             auto* link=iterator.get();
             if (link->node_access()->callback) {
 enabled:
-                if ((link->node_access()->flags.bits>>1)&1u) {
+                if ((link->node_access()->flags.bits>>chain_node_flag::enabled_bit)&1u) {
                     process_locks.leave_tracked(0);
                     const auto action=link->node_access()->callback(link->node_access()->userdata_value());
                     process_locks.enter_tracked(0);

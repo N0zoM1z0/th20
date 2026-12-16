@@ -1,4 +1,5 @@
 #include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "Bullet.hpp"
 #include "Session.hpp"
 #include "FunctionChainController.hpp"
@@ -33,8 +34,8 @@ std::int32_t BulletInf::initialize(std::int32_t index) {
     current_animation_pool->select_view(view_index);
     next_bullet = pool.data();
     pool[2000].state = bullet_state::pool_end;
-    update_node = register_update_disabled(38, bullet_update_callback, this);
-    draw_node = register_draw_disabled(41, bullet_draw_callback, this);
+    update_node = register_update_disabled(update_priority::bullet, bullet_update_callback, this);
+    draw_node = register_draw_disabled(draw_priority::bullet, bullet_draw_callback, this);
     free.reset(nullptr);
     active.reset(nullptr);
     std::int32_t bullet_index = 0;

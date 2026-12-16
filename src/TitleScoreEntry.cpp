@@ -94,19 +94,19 @@ std::int32_t TitleInf::update_score_entry() {
     case title_screen_state::active:
         if (!name_entered) {
             name_cursor.snapshot();
-            if (SCORE_INPUT(repeated_or_pressed, 0x10)) name_cursor -= 13;
-            if (SCORE_INPUT(repeated_or_pressed, 0x20)) name_cursor += 13;
-            if (SCORE_INPUT(repeated_or_pressed, 0x40)) {
+            if (SCORE_INPUT(repeated_or_pressed, input_button::up)) name_cursor -= 13;
+            if (SCORE_INPUT(repeated_or_pressed, input_button::down)) name_cursor += 13;
+            if (SCORE_INPUT(repeated_or_pressed, input_button::left)) {
                 if (name_cursor.current_value() % 13 != 0) name_cursor.prev();
                 else name_cursor += 12;
             }
-            if (SCORE_INPUT(repeated_or_pressed, 0x80)) {
+            if (SCORE_INPUT(repeated_or_pressed, input_button::right)) {
                 if (name_cursor.current_value() % 13 != 12) name_cursor.next();
                 else name_cursor -= 12;
             }
             if (name_cursor.changed()) process_sound.request_effect(sound_effect::menu_cursor_move, 0);
         }
-        if (SCORE_INPUT(pressed_bits, 0x80001)) {
+        if (SCORE_INPUT(pressed_bits, input_button::confirm)) {
             if (!name_entered) {
                 const auto length = std::strlen(name_entry_characters);
                 if (name_cursor.less_than(length - 3)) {
@@ -143,7 +143,7 @@ std::int32_t TitleInf::update_score_entry() {
                 process_sound.request_effect(sound_effect::menu_confirm, 0);
             }
         }
-        if (SCORE_INPUT(pressed_bits, 0x106)) {
+        if (SCORE_INPUT(pressed_bits, input_button::cancel)) {
             if (!name_entered) {
                 if (replay_name_length != 0) {
                     process_sound.request_effect(sound_effect::menu_cancel, 0);

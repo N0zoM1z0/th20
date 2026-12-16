@@ -1,4 +1,6 @@
 #include "EclProtocol.hpp"
+#include "StageScriptProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "EndingMessage.hpp"
 
 #include "DiagnosticLog.hpp"
@@ -47,24 +49,24 @@ std::int32_t EndingInf::draw() { return 1; }
 
 std::int32_t EndingInf::initialize() {
     current_ending = this;
-    update_node = register_update(47, ending_update_callback, this);
-    draw_node = register_draw(87, ending_draw_callback, this);
+    update_node = register_update(update_priority::ending, ending_update_callback, this);
+    draw_node = register_draw(draw_priority::ending, ending_draw_callback, this);
     current_ascii->create_transition_animation(480.0f, 392.0f);
     ending_index = session.select_ending();
-    ending_flags.bits &= ~4u;
+    ending_flags.bits &= ~ending_flag::chosen_from_menu;
     if (ending_override_index >= 0) {
         ending_index = ending_override_index;
         ending_override_index = -1;
-        ending_flags.bits |= 4u;
+        ending_flags.bits |= ending_flag::chosen_from_menu;
     } else {
         if (progress_save_manager->ending_seen(ending_index) == 0) {
-            ending_flags.bits |= 1u;
+            ending_flags.bits |= ending_flag::skip_locked;
         }
         if (progress_save_manager->ending_seen(18) == 0 ||
             progress_save_manager->ending_seen(19) == 0 ||
             progress_save_manager->ending_seen(20) == 0 ||
             progress_save_manager->ending_seen(21) == 0) {
-            ending_flags.bits |= 2u;
+            ending_flags.bits |= ending_flag::fast_forward_locked;
         }
         progress_save_manager->metadata().ending_seen[ending_index] |= 1;
         if (session.mode() == difficulty::normal) {

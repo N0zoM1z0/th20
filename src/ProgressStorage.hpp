@@ -5,7 +5,8 @@
 namespace th20 {
 
 // TH20 disk prefix, independently consumed by parsing and the complete writer.
-// Unknown bytes/words retain neutral names; default creation clears all44 bytes.
+// Bytes and words with no known role keep neutral names; default creation
+// clears all 44 bytes.
 struct ProgressFileHeader {
     std::uint32_t magic, file_size, version;
     std::uint32_t spell_size, profile_size, metadata_size, snapshot_size;
@@ -16,7 +17,7 @@ static_assert(sizeof(ProgressFileHeader)==44);
 static_assert(offsetof(ProgressFileHeader, compressed_size)==0x24);
 static_assert(offsetof(ProgressFileHeader, decoded_size)==0x28);
 
-// ST record. Unknown byte-array roles retain neutral offset names. The name is
+// ST record. Byte arrays with no known role keep neutral names. The name is
 // initialized by the separate startup protocol, not by default construction.
 struct ProgressMetadata {
     ProgressRecordHeader header;

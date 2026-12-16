@@ -1,6 +1,7 @@
 // Spell card clock (0x004872D0): track the real time the spell has taken.
 // Compiled with floating-point exceptions enabled, so float-to-int calls
 // __ftol2_sse_excpt and is followed by FWAIT.
+#include "MenuProtocol.hpp"
 #include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Card.hpp"
@@ -16,12 +17,12 @@ extern GameInf* current_game_controller;
 #pragma float_control(push)
 #pragma float_control(except, on)
 void CardInf::process_clock() {
-    if ((this->spell_flags.bits & 1u) != 0) {
-        if (((this->spell_flags.bits>>6)&1u)==0) {
+    if ((this->spell_flags.bits & spell_flag::active) != 0) {
+        if (((this->spell_flags.bits>>spell_flag::clock_running_bit)&1u)==0) {
             this->start_time=window_state.current_seconds();
-            this->spell_flags.bits|=0x40u;
+            this->spell_flags.bits|=spell_flag::clock_running;
         }
-    } else if (((this->spell_flags.bits>>6)&1u)!=0) {
+    } else if (((this->spell_flags.bits>>spell_flag::clock_running_bit)&1u)!=0) {
         this->last_frames=this->frames;
         this->elapsed=window_state.current_seconds()-this->start_time;
         const double fraction=std::fmod(this->elapsed,constants::card_tick_seconds);
@@ -34,7 +35,7 @@ void CardInf::process_clock() {
             (this->elapsed-std::floor(this->elapsed))*constants::one_hundred_double);
         this->encode_time(seconds,hundredths);
         this->elapsed=0.0;
-        this->spell_flags.bits &=~0x40u;
+        this->spell_flags.bits &=~spell_flag::clock_running;
         if (current_game_controller->replay_mode_value()==replay_mode::recording) {
             const std::int32_t encoded=this->encoded_time;
             std::int32_t diff=session.clamped_stage();

@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "SystemProtocol.hpp"
 #include "Player.hpp"
 #include "GameController.hpp"
@@ -8,7 +9,7 @@ namespace th20 {
 extern void* current_stage_clear;
 std::int32_t PlayerShotController::update_frame() {
     {
-        shot_flags.bits &= ~2u;
+        shot_flags.bits &= ~shot_controller_flag::shot_input_this_frame;
         if (!current_front->has_dialogue() &&
             !current_game_controller->primary_enemies_empty() &&
             !current_stage_clear &&

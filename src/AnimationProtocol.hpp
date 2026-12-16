@@ -6,7 +6,9 @@
 // docs/semantic-name-proposals/protocol-*.tsv, where each value cites
 // the handler it is named from. Each domain is an unscoped enum in its
 // own namespace, so a dispatcher switches on the raw value with named
-// labels: `case ecl_opcode::wait_frames:`.
+// labels: `case ecl_opcode::wait_frames:`. A flag domain
+// (docs/semantic-name-proposals/flags-*.tsv) gives each bit a mask and
+// its position: `flags |= enemy_state_flag::bomb_shield`.
 namespace th20 {
 namespace anm_auto_rotate {
 enum : std::int32_t {
@@ -94,12 +96,46 @@ enum : std::int32_t {
     textured_triangle_3d_fog = 48,
 };
 } // namespace anm_draw_mode
+namespace anm_file_slot {
+enum : std::int32_t {
+    text = 0,
+    signal = 1,
+    ascii = 2,
+    background_even = 3,
+    background_odd = 4,
+    front = 5,
+    stage_logo = 6,
+    bullet = 7,
+    effect = 8,
+    player_view_0 = 9,
+    player_view_1 = 10,
+    title = 11,
+    title_v = 12,
+    help_or_notice = 14,
+    ending_0 = 15,
+    ending_1 = 16,
+    ending_2 = 17,
+    ending_3 = 18,
+    trophy = 20,
+    screen_switch = 21,
+    notice_second = 22,
+    aura = 23,
+    stone = 24,
+    enemy_0 = 25,
+};
+} // namespace anm_file_slot
 namespace anm_filter_mode {
 enum : std::int32_t {
     linear = 0,
     point = 1,
 };
 } // namespace anm_filter_mode
+namespace anm_flip_flag {
+constexpr std::uint32_t flipped_x = 0x1u;
+constexpr int flipped_x_bit = 0;
+constexpr std::uint32_t flipped_y = 0x2u;
+constexpr int flipped_y_bit = 1;
+} // namespace anm_flip_flag
 namespace anm_horizontal_anchor {
 enum : std::int32_t {
     center = 0,
@@ -302,6 +338,68 @@ enum : std::int32_t {
     size_half_window = 6,
 };
 } // namespace anm_scale_mode
+namespace anm_spawn_flag {
+constexpr std::uint32_t playfield_coordinates = 0x1u;
+constexpr int playfield_coordinates_bit = 0;
+constexpr std::uint32_t in_front = 0x2u;
+constexpr int in_front_bit = 1;
+constexpr std::uint32_t secondary_list = 0x4u;
+constexpr int secondary_list_bit = 2;
+constexpr std::uint32_t entity_positioned = 0x8u;
+constexpr int entity_positioned_bit = 3;
+constexpr std::uint32_t alternate_renderer = 0x10u;
+constexpr int alternate_renderer_bit = 4;
+} // namespace anm_spawn_flag
+namespace anm_state_flag {
+constexpr std::uint32_t drawing_enabled = 0x1u;
+constexpr int drawing_enabled_bit = 0;
+constexpr std::uint32_t rotation_dirty = 0x2u;
+constexpr int rotation_dirty_bit = 1;
+constexpr std::uint32_t scale_dirty = 0x4u;
+constexpr int scale_dirty_bit = 2;
+constexpr std::uint32_t uv_scale_dirty = 0x8u;
+constexpr int uv_scale_dirty_bit = 3;
+constexpr std::uint32_t depth_write_disabled = 0x10u;
+constexpr int depth_write_disabled_bit = 4;
+constexpr std::uint32_t inherit_root_rotation = 0x20u;
+constexpr int inherit_root_rotation_bit = 5;
+constexpr std::uint32_t position_writes_offset = 0x40u;
+constexpr int position_writes_offset_bit = 6;
+constexpr std::uint32_t unread_script_toggle = 0x80u;
+constexpr int unread_script_toggle_bit = 7;
+constexpr std::uint32_t ignore_game_speed = 0x100u;
+constexpr int ignore_game_speed_bit = 8;
+constexpr std::uint32_t random_mode = 0x200u;
+constexpr int random_mode_bit = 9;
+constexpr std::uint32_t text_outline_disabled = 0x400u;
+constexpr int text_outline_disabled_bit = 10;
+constexpr std::uint32_t continuous_screen_uv = 0x800u;
+constexpr int continuous_screen_uv_bit = 11;
+constexpr std::uint32_t detached_from_root = 0x1000u;
+constexpr int detached_from_root_bit = 12;
+constexpr std::uint32_t spawned_in_secondary_list = 0x40000u;
+constexpr int spawned_in_secondary_list_bit = 18;
+constexpr std::uint32_t motion_enabled = 0x80000u;
+constexpr int motion_enabled_bit = 19;
+constexpr std::uint32_t camera_fade_enabled = 0x100000u;
+constexpr int camera_fade_enabled_bit = 20;
+constexpr std::uint32_t strip_offset_applied = 0x200000u;
+constexpr int strip_offset_applied_bit = 21;
+constexpr std::uint32_t inherit_root_scale = 0x400000u;
+constexpr int inherit_root_scale_bit = 22;
+constexpr std::uint32_t scale_mode_explicit = 0x800000u;
+constexpr int scale_mode_explicit_bit = 23;
+constexpr std::uint32_t inherit_parent_color = 0x1000000u;
+constexpr int inherit_parent_color_bit = 24;
+constexpr std::uint32_t script_disabled = 0x2000000u;
+constexpr int script_disabled_bit = 25;
+constexpr std::uint32_t keep_transform_matrix = 0x4000000u;
+constexpr int keep_transform_matrix_bit = 26;
+} // namespace anm_state_flag
+namespace anm_suspend_flag {
+constexpr std::uint32_t suspended = 0x1u;
+constexpr int suspended_bit = 0;
+} // namespace anm_suspend_flag
 namespace anm_texture_address_mode {
 enum : std::int32_t {
     wrap = 0,
@@ -371,6 +469,28 @@ enum : std::int32_t {
     float_var6 = 10035,
 };
 } // namespace anm_variable
+namespace anm_variable_operand {
+constexpr std::uint32_t first = 0x1u;
+constexpr int first_bit = 0;
+constexpr std::uint32_t second = 0x2u;
+constexpr int second_bit = 1;
+constexpr std::uint32_t third = 0x4u;
+constexpr int third_bit = 2;
+constexpr std::uint32_t fourth = 0x8u;
+constexpr int fourth_bit = 3;
+constexpr std::uint32_t fifth = 0x10u;
+constexpr int fifth_bit = 4;
+constexpr std::uint32_t sixth = 0x20u;
+constexpr int sixth_bit = 5;
+constexpr std::uint32_t seventh = 0x40u;
+constexpr int seventh_bit = 6;
+constexpr std::uint32_t eighth = 0x80u;
+constexpr int eighth_bit = 7;
+constexpr std::uint32_t ninth = 0x100u;
+constexpr int ninth_bit = 8;
+constexpr std::uint32_t tenth = 0x200u;
+constexpr int tenth_bit = 9;
+} // namespace anm_variable_operand
 namespace anm_vertical_anchor {
 enum : std::int32_t {
     center = 0,

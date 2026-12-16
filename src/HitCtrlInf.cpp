@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "HitCtrlInf.hpp"
 #include "FunctionChainController.hpp"
 #include "EclDiagnostic.hpp"
@@ -20,7 +21,7 @@ HitCtrlInf::~HitCtrlInf() {
 }
 std::int32_t HitCtrlInf::initialize(std::int32_t index) {
     select_context(index);
-    update_node=register_update_disabled(28,update_callback,this);
+    update_node=register_update_disabled(update_priority::hit_controller,update_callback,this);
     auto& selected=session.context(index);
     selected.set_hit_controller(this);
     auto& active_list=active;active_list.reset(nullptr);

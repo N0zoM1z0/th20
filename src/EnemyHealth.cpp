@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "EnemyHealth.hpp"
 
 namespace th20 {
@@ -10,13 +11,13 @@ void EnemyHealth::reset() {
     health = 0;
     initial_health = 0;
     phase_health = 0;
-    flags.bits &= ~2u;
+    flags.bits &= ~enemy_health_flag::forced_defeat;
     damage = 0;
 }
 
 std::int32_t EnemyHealth::operator-=(std::int32_t amount) {
     damage += static_cast<std::uint32_t>(amount);
-    if (flags.bits & 1u) {
+    if (flags.bits & enemy_health_flag::scaled) {
         scaled_health -= static_cast<std::uint32_t>(amount);
         health = static_cast<std::uint32_t>(
             static_cast<std::int32_t>(scaled_health - threshold * 7u) / 7)
@@ -36,7 +37,7 @@ int EnemyHealth::positive() const {
 }
 
 std::uint32_t EnemyHealth::forced_end() const {
-    return (flags.bits >> 1) & 1u;
+    return (flags.bits >> enemy_health_flag::forced_defeat_bit) & 1u;
 }
 
 } // namespace th20

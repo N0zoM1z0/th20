@@ -18,7 +18,8 @@ static_assert(sizeof(LaserParameterFlags) == 4);
 // Type-0 flag fields used by the Infinite-to-Line segment transfer.
 struct LineLaserFlagFields {
     std::uint32_t bullet_spawned : 1;
-    std::uint32_t remaining_bits : 31;
+    std::uint32_t full_length_hitbox : 1;
+    std::uint32_t : 30;
 };
 static_assert(sizeof(LineLaserFlagFields) == 4);
 
@@ -83,7 +84,7 @@ struct BeamLaserParameters {
         LaserParameterFlags flag_word;
         struct {
             std::uint32_t parameter_flag : 1;
-            std::uint32_t remaining_bits : 31;
+            std::uint32_t : 31;
         } flag_fields;
     };
     std::pmr::vector<BulletCommand> commands;
@@ -246,15 +247,24 @@ public:
     union {
         std::uint32_t flags;
         struct {
-            std::uint32_t reserved_0 : 4;
+            std::uint32_t updated : 1;
+            std::uint32_t retirement_phase : 2;
+            std::uint32_t collision_only : 1;
             std::uint32_t path_frozen : 1;
-            std::uint32_t reserved_5 : 27;
+            std::uint32_t advanced_this_frame : 1;
+            std::uint32_t hit_records_built : 1;
+            std::uint32_t wide_hitbox : 1;
+            std::uint32_t : 24;
         } flag_fields;
         struct {
             std::uint32_t updated : 1;
             std::uint32_t retirement_phase : 2;
             std::uint32_t collision_only : 1;
-            std::uint32_t upper : 28;
+            std::uint32_t path_frozen : 1;
+            std::uint32_t advanced_this_frame : 1;
+            std::uint32_t hit_records_built : 1;
+            std::uint32_t wide_hitbox : 1;
+            std::uint32_t : 24;
         } frame_flags;
     };
     std::int32_t state;
@@ -275,7 +285,7 @@ public:
             std::uint32_t low;
             std::uint32_t scale_speed_command_bit : 1;
             std::uint32_t graze_tint_suppressed : 1;
-            std::uint32_t remaining_command_bits : 30;
+            std::uint32_t : 30;
         } active_command_fields;
     };
     // The constructor clears both words together.

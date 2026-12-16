@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "LaserLineInf.hpp"
 #include "AnimationFile.hpp"
@@ -62,7 +63,7 @@ std::int32_t LaserLineInf::cancel_rectangle(
 
     if (counters.hit_count!=0) {
         if (counters.hit_count>=counters.segment_count) {
-            flags=(flags&0xfffffff9u)|2u;
+            flags=(flags&~laser_flag::retirement_phase)|2u;
             return counters.hit_count;
         }
         cancel_segments(segment_mask,counters.segment_count);

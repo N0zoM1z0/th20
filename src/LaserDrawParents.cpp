@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "LaserCurveInf.hpp"
 #include "LaserInfiniteInf.hpp"
 #include "LaserLineInf.hpp"
@@ -53,7 +54,7 @@ std::int32_t LaserCurveInf::draw() {
         u = 1.0f /
             static_cast<float>(static_cast<std::int32_t>(parameters.count) - 1) + u;
     }
-    animation_0.base.flags.state_flags |= 0x200000u;
+    animation_0.base.flags.state_flags |= anm_state_flag::strip_offset_applied;
     current_animation_pool->draw_screen_strip(
         &animation_0, vertices, parameters.count * 2);
     if (static_cast<std::int32_t>(parameters.count) >= static_cast<std::int32_t>(path_time)) {

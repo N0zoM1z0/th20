@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "EnemyState.hpp"
 #include "Context.hpp"
 #include "EnemyController.hpp"
@@ -36,7 +37,7 @@ int EnemyState::spawn_animation() {
             main_animation_extent.y = animation->width();
         }
 
-        if ((flags.script_word >> 5) & 1u)
+        if ((flags.script_word >> enemy_script_flag::intangible_bit) & 1u)
             animations[index].handle.disable_drawing_recursively();
     }
     return 0;

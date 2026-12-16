@@ -7,10 +7,10 @@ namespace th20 {
 namespace scalar_math {
 float absolute_forward(float value) { return absolute(value); }
 }
-bool EnemyState::is_hurtbox_disabled() { return flags.script_word & 1u; }
-bool EnemyState::is_intangible() { return (flags.script_word >> 5) & 1u; }
-bool EnemyState::is_untargetable() { return (flags.state_word >> 11) & 1u; }
-bool EnemyState::is_viewport_relative() { return (flags.state_word >> 10) & 1u; }
+bool EnemyState::is_hurtbox_disabled() { return flags.script_word & enemy_script_flag::hurtbox_disabled; }
+bool EnemyState::is_intangible() { return (flags.script_word >> enemy_script_flag::intangible_bit) & 1u; }
+bool EnemyState::is_untargetable() { return (flags.state_word >> enemy_state_flag::untargetable_bit) & 1u; }
+bool EnemyState::is_viewport_relative() { return (flags.state_word >> enemy_state_flag::viewport_relative_bit) & 1u; }
 std::int32_t ShotInf::initialize_horizontal_target(std::int32_t) {
     float closest = 999.0f;
     auto& list = context->enemy_controller()->enemy_list();

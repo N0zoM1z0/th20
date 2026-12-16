@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "FunctionChain.hpp"
 
 namespace th20 {
@@ -22,15 +23,15 @@ void funcChainInf::set_userdata(void* value) {
 }
 
 void funcChainInf::set_owned() {
-    flags.bits |= 1u;
+    flags.bits |= chain_node_flag::owned;
 }
 
 void funcChainInf::enable() {
-    flags.bits |= 2u;
+    flags.bits |= chain_node_flag::enabled;
 }
 
 void funcChainInf::disable() {
-    flags.bits &= ~2u;
+    flags.bits &= ~chain_node_flag::enabled;
 }
 
 void funcChainInf::set_before_insert(FunctionChainCallback value) {

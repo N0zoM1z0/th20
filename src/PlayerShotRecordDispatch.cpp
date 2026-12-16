@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "Player.hpp"
 #include "PlayerShotRecord.hpp"
 #include "ShotData.hpp"
@@ -32,7 +33,7 @@ std::int32_t PlayerShotController::fire(std::int32_t frame, std::int32_t seconda
                 ? (frame % record->interval == record->phase ? 1 : 0)
                 : (secondary_frame % record->secondary_interval == record->secondary_phase ? 1 : 0))) {
             emit_record((group << 8) | index, frame, context->player()->position_ref(),
-                record->anchor == 0 ? nullptr : context->player()->shot_option((record->anchor & 15) - 1));
+                record->anchor == 0 ? nullptr : context->player()->shot_option((record->anchor & shot_anchor::option_slot) - 1));
         }
         ++index;
         ++record;
@@ -50,7 +51,7 @@ std::int32_t PlayerShotController::fire_at_position(std::int32_t script, std::in
                 ? (frame % record->interval == record->phase ? 1 : 0)
                 : (secondary_frame % record->secondary_interval == record->secondary_phase ? 1 : 0))) {
             emit_record((group << 8) | index, frame, position,
-                record->anchor == 0 ? nullptr : context->player()->shot_option((record->anchor & 15) - 1));
+                record->anchor == 0 ? nullptr : context->player()->shot_option((record->anchor & shot_anchor::option_slot) - 1));
         }
         ++index;
         ++record;

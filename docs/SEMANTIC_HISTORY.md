@@ -760,3 +760,60 @@ links 1,005 objects with no view or alias; both debt scanners zero;
 tracking valid; the smoke run reaches Player Select; the Lunatic all-clear
 replay gives the original's state sequence (153,333 runs; 8 load-wait runs
 differ in length).
+
+### Flag bits, priorities and file slots — 2026-12-16
+
+Question: what did the structural scanners miss? TH08's playbook names flags,
+selector bits, scheduler priorities and resource slots as protocol work the
+scans do not see.
+
+Observed: about 700 raw masks on flag words (`state_word |= 0x10u`,
+`(bits >> 10) & 1u`, `game_flags.bits &= ~(1u << 26)`), several bit-field
+views whose used bits sat inside filler groups (`low:3`, `middle:6`,
+`upper:16`), 134 function-chain priorities passed as numbers, the ANM file
+slots, about 150 input masks passed to the `*_INPUT` macros and query
+methods, and 273 tests of the ANM instruction's variable-operand bits. Four
+read-only agent reviews named each bit from its setters and readers.
+
+Names: 246 bits in 43 flag domains (`flags-*.tsv`), each a mask and a `_bit`
+position: `anm_state_flag`, `enemy_state_flag` (`boss`, `damaged_this_frame`,
+`marked_for_release`, ...), `enemy_script_flag`, `bullet_flag`,
+`bullet_command_flag` (one bit per bullet command opcode, also for lasers),
+`laser_flag`, `player_flag`, `game_flag` (`stage_clearing`,
+`stage_in_progress`, ...), `spell_flag`, `session_flag`, `front_flag`,
+`input_button` (with `confirm`, `cancel`, `any_menu_button` and
+`system_buttons` combinations), `boundary_edge`, `timer_flag`,
+`motion_flag`, `shot_anchor`, `texture_record_flag`, and
+`anm_variable_operand::first..tenth`. Value domains `update_priority`,
+`draw_priority` and `anm_file_slot` name the priorities and slots. Bits no
+source sets say so in their evidence; the operand bit that sets the unread
+script flag is `enemy_script_flag::sets_unread_script_flag`.
+
+Layout: the filler groups of the sprite, enemy, bullet, laser, game,
+spell-card, session and HUD flag views are split into the named bits with
+anonymous padding (`std::uint32_t : 25;`); unreferenced filler fields
+elsewhere are anonymous padding too, and the duplicate partial views of the
+session and ANM script byte merged into one. `AnimationWord04Bits` and
+`AnimationFlagByte02/09/0B` are `AnimationStateBits`,
+`AnimationVisibilityBits`, `AnimationScriptBits` and
+`AnimationPlacementBits`. The debt report gained `placeholder-bits` and
+`offset-type`, and `apply_protocols.py --check` covers flag targets and call
+arguments.
+
+Direct3D and Win32 constants: 141 `SetRenderState`, `SetSamplerState`,
+`SetTextureStageState` and `D3D_SET_*` calls passed states as
+`static_cast<D3DRENDERSTATETYPE>(0x13)` and values as numbers, and 29
+`SetFVF` calls passed vertex formats as hex. `scripts/semantic/name_d3d_states.py`
+reads the pinned SDK's d3d9types.h and writes the SDK names
+(`D3DRS_SRCBLEND, D3DBLEND_SRCALPHA`, `D3DTSS_COLOROP, D3DTOP_MODULATE`,
+`D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1`). The key-config table lists
+`VK_*` virtual keys instead of hex. The screen effect's four parameters are
+documented per mode; they stay neutral because their roles change with the
+effect (in the envelope, `param1` is a strength, not a duration). Stale
+comments that still described offset-style names were corrected.
+
+Oracles: all objects rebuilt; all 3,815 units exact; PI unchanged; game
+links 1,005 objects with no view or alias; every guard and TH08's scanner
+at zero; tracking valid; the smoke run reaches Player Select; the Lunatic
+all-clear replay gives the original's state sequence (153,333 runs; 9
+load-wait runs differ in length).

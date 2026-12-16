@@ -21,7 +21,7 @@ PlayerRecord& PlayerTable::player(std::int32_t index) { return players[index]; }
 std::int32_t PlayerTable::mode() { return difficulty; }
 std::int32_t Session::mode() { return table.mode(); }
 bool Session::is_spell_practice() { return practice_mode == practice_kind::spell; }
-std::int32_t Session::demo_playing_value() const { return (flags.bits >> 5) & 1u; }
+std::int32_t Session::demo_playing_value() const { return (flags.bits >> session_flag::demo_playing_bit) & 1u; }
 std::int32_t PlayerTable::clamped_stage() {
     stage = std::clamp(stage,0,999); return stage;
 }
@@ -64,10 +64,10 @@ void Session::increment_continue_count() { table.add_continue_count(1); }
 void Session::set_stage_restart(std::uint32_t value) { flags.fields.stage_restart = value; }
 void Session::set_unused_restart_flag(std::uint32_t value) { flags.fields.unused_restart_flag = value; }
 
-std::uint32_t Session::advancing_stage_value() const { return (flags.bits >> 2) & 1u; }
-std::uint32_t Session::continuing_value() const { return (flags.bits >> 4) & 1u; }
+std::uint32_t Session::advancing_stage_value() const { return (flags.bits >> session_flag::advancing_stage_bit) & 1u; }
+std::uint32_t Session::continuing_value() const { return (flags.bits >> session_flag::continuing_bit) & 1u; }
 void Session::set_continuing(std::uint32_t value) {
-    flags.continuing_fields.continuing = value;
+    flags.fields.continuing = value;
 }
 std::int32_t PlayerTable::clamped_start_stage() {
     start_stage = std::clamp(start_stage, 0, 999); return start_stage;
@@ -82,8 +82,8 @@ void Session::set_demo_replay_index(std::int32_t value) { demo_replay_index = va
 std::int32_t Session::saved_difficulty_value() { return saved_difficulty; }
 void Session::set_saved_difficulty(std::int32_t value) { saved_difficulty = value; }
 void Session::set_practice_lives(std::int32_t value) { practice_lives = value; }
-void Session::set_demo_playing(std::uint32_t value) { flags.demo_fields.demo_playing = value; }
-void Session::set_unused_demo_flag(std::uint32_t value) { flags.demo_fields.unused_demo_flag = value; }
+void Session::set_demo_playing(std::uint32_t value) { flags.fields.demo_playing = value; }
+void Session::set_unused_demo_flag(std::uint32_t value) { flags.fields.unused_demo_flag = value; }
 void Session::set_primary_character(std::int32_t value) {
     contexts[0].player_record()->set_character(value);
 }

@@ -38,7 +38,7 @@ void SprtInf::reset() {
     base.size_matrix = identity_matrix;
     base.flags = {};
     base.flags.visibility_bits.visible = 1;
-    base.flags.state_flags |= 1u;
+    base.flags.state_flags |= anm_state_flag::drawing_enabled;
     base.flags.render_bits.mode = anm_update_mode::freezes_with_game;
     script_time.reset();
     age.reset();
@@ -76,13 +76,13 @@ void SprtInf::reset() {
 FVector& SprtInf::position_ref() { return base.position; }
 float SprtInf::inherited_scale_y() {
     float parent_scale = 1.0f;
-    if (root && !((base.flags.state_flags >> 12) & 1u))
+    if (root && !((base.flags.state_flags >> anm_state_flag::detached_from_root_bit) & 1u))
         parent_scale = root->inherited_scale_y();
     return base.scale.y * parent_scale;
 }
 float SprtInf::inherited_scale_x() {
     float parent_scale = 1.0f;
-    if (root && !((base.flags.state_flags >> 12) & 1u))
+    if (root && !((base.flags.state_flags >> anm_state_flag::detached_from_root_bit) & 1u))
         parent_scale = root->inherited_scale_x();
     return base.scale.x * parent_scale;
 }

@@ -1,4 +1,5 @@
 #include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "NoticeInf.hpp"
 #include "AnimationFile.hpp"
 #include "SprtCtrlInf.hpp"
@@ -31,8 +32,8 @@ void load_notice_resources(void*) {
 }
 
 std::int32_t NoticeInf::initialize() {
-    update_node = register_update_disabled(16, notice_update_callback, this);
-    draw_node = register_draw_disabled(92, notice_draw_callback, this);
+    update_node = register_update_disabled(update_priority::modal_screen, notice_update_callback, this);
+    draw_node = register_draw_disabled(draw_priority::modal_screen, notice_draw_callback, this);
     process_graphics.start_background_task(load_notice_resources, nullptr);
     timer = 0;
     state = popup_state::starting;

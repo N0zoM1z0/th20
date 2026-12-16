@@ -34,27 +34,27 @@ std::uint32_t InputDevice::poll() {
                 process_input_inf->set_last_input_kind(kind);
             switch (kind) {
             case input_device_kind::keyboard: {
-                flags |= (raw[bindings.keyboard.slot4] & 0x80) ? 0x10u : 0;
-                flags |= (raw[bindings.keyboard.slot5] & 0x80) ? 0x20u : 0;
-                flags |= (raw[bindings.keyboard.slot6] & 0x80) ? 0x40u : 0;
-                flags |= (raw[bindings.keyboard.slot7] & 0x80) ? 0x80u : 0;
-                flags |= (raw[bindings.keyboard.slot0] & 0x80) ? 0x1u : 0;
-                flags |= (raw[bindings.keyboard.slot1] & 0x80) ? 0x4u : 0;
-                flags |= (raw[bindings.keyboard.slot2] & 0x80) ? 0x8u : 0;
-                flags |= (raw[bindings.keyboard.slot3] & 0x80) ? 0x100u : 0;
-                flags |= (raw[VK_RETURN] & 0x80) ? 0x80000u : 0;
-                flags |= (raw[VK_HOME] & 0x80) ? 0x40000u : 0;
-                flags |= (raw['P'] & 0x80) ? 0x40000u : 0;
-                flags |= (raw[VK_END] & 0x80) ? 0x200000u : 0;
-                flags |= (raw['R'] & 0x80) ? 0x200000u : 0;
-                flags |= (raw[VK_NUMPAD8] & 0x80) ? 0x10u : 0;
-                flags |= (raw[VK_NUMPAD2] & 0x80) ? 0x20u : 0;
-                flags |= (raw[VK_NUMPAD4] & 0x80) ? 0x40u : 0;
-                flags |= (raw[VK_NUMPAD6] & 0x80) ? 0x80u : 0;
-                flags |= (raw[VK_NUMPAD7] & 0x80) ? 0x50u : 0;
-                flags |= (raw[VK_NUMPAD9] & 0x80) ? 0x90u : 0;
-                flags |= (raw[VK_NUMPAD1] & 0x80) ? 0x60u : 0;
-                flags |= (raw[VK_NUMPAD3] & 0x80) ? 0xA0u : 0;
+                flags |= (raw[bindings.keyboard.slot4] & 0x80) ? input_button::up : 0;
+                flags |= (raw[bindings.keyboard.slot5] & 0x80) ? input_button::down : 0;
+                flags |= (raw[bindings.keyboard.slot6] & 0x80) ? input_button::left : 0;
+                flags |= (raw[bindings.keyboard.slot7] & 0x80) ? input_button::right : 0;
+                flags |= (raw[bindings.keyboard.slot0] & 0x80) ? input_button::shot : 0;
+                flags |= (raw[bindings.keyboard.slot1] & 0x80) ? input_button::bomb : 0;
+                flags |= (raw[bindings.keyboard.slot2] & 0x80) ? input_button::focus : 0;
+                flags |= (raw[bindings.keyboard.slot3] & 0x80) ? input_button::pause : 0;
+                flags |= (raw[VK_RETURN] & 0x80) ? input_button::enter : 0;
+                flags |= (raw[VK_HOME] & 0x80) ? input_button::snapshot : 0;
+                flags |= (raw['P'] & 0x80) ? input_button::snapshot : 0;
+                flags |= (raw[VK_END] & 0x80) ? input_button::retry_shortcut : 0;
+                flags |= (raw['R'] & 0x80) ? input_button::retry_shortcut : 0;
+                flags |= (raw[VK_NUMPAD8] & 0x80) ? input_button::up : 0;
+                flags |= (raw[VK_NUMPAD2] & 0x80) ? input_button::down : 0;
+                flags |= (raw[VK_NUMPAD4] & 0x80) ? input_button::left : 0;
+                flags |= (raw[VK_NUMPAD6] & 0x80) ? input_button::right : 0;
+                flags |= (raw[VK_NUMPAD7] & 0x80) ? (input_button::up | input_button::left) : 0;
+                flags |= (raw[VK_NUMPAD9] & 0x80) ? (input_button::up | input_button::right) : 0;
+                flags |= (raw[VK_NUMPAD1] & 0x80) ? (input_button::down | input_button::left) : 0;
+                flags |= (raw[VK_NUMPAD3] & 0x80) ? (input_button::down | input_button::right) : 0;
             } break;
             }
         }
@@ -65,21 +65,21 @@ std::uint32_t InputDevice::poll() {
         const DWORD xinput_status = XInputGetState(xinput_index, &state);
         if (xinput_status == ERROR_SUCCESS) {
             std::uint32_t pad_bits = state.Gamepad.wButtons;
-            if (state.Gamepad.bLeftTrigger >= 0x1E) pad_bits |= 0x10000;
-            if (state.Gamepad.bRightTrigger >= 0x1E) pad_bits |= 0x20000;
-            if (state.Gamepad.sThumbLY >= 0x1EA9) pad_bits |= 1;
-            if (state.Gamepad.sThumbLY <= -0x1EA9) pad_bits |= 2;
-            if (state.Gamepad.sThumbLX >= 0x1EA9) pad_bits |= 8;
-            if (state.Gamepad.sThumbLX <= -0x1EA9) pad_bits |= 4;
+            if (state.Gamepad.bLeftTrigger >= 0x1E) pad_bits |= xinput_pad::left_trigger;
+            if (state.Gamepad.bRightTrigger >= 0x1E) pad_bits |= xinput_pad::right_trigger;
+            if (state.Gamepad.sThumbLY >= 0x1EA9) pad_bits |= xinput_pad::up;
+            if (state.Gamepad.sThumbLY <= -0x1EA9) pad_bits |= xinput_pad::down;
+            if (state.Gamepad.sThumbLX >= 0x1EA9) pad_bits |= xinput_pad::right;
+            if (state.Gamepad.sThumbLX <= -0x1EA9) pad_bits |= xinput_pad::left;
 
-            if (pad_bits & 1) flags |= 0x10;
-            if (pad_bits & 2) flags |= 0x20;
-            if (pad_bits & 4) flags |= 0x40;
-            if (pad_bits & 8) flags |= 0x80;
-            if (pad_bits & xinput_button_masks[bindings.alternate_pad.slot0]) flags |= 1;
-            if (pad_bits & xinput_button_masks[bindings.alternate_pad.slot1]) flags |= 4;
-            if (pad_bits & xinput_button_masks[bindings.alternate_pad.slot2]) flags |= 8;
-            if (pad_bits & xinput_button_masks[bindings.alternate_pad.slot3]) flags |= 0x100;
+            if (pad_bits & xinput_pad::up) flags |= input_button::up;
+            if (pad_bits & xinput_pad::down) flags |= input_button::down;
+            if (pad_bits & xinput_pad::left) flags |= input_button::left;
+            if (pad_bits & xinput_pad::right) flags |= input_button::right;
+            if (pad_bits & xinput_button_masks[bindings.alternate_pad.slot0]) flags |= input_button::shot;
+            if (pad_bits & xinput_button_masks[bindings.alternate_pad.slot1]) flags |= input_button::bomb;
+            if (pad_bits & xinput_button_masks[bindings.alternate_pad.slot2]) flags |= input_button::focus;
+            if (pad_bits & xinput_button_masks[bindings.alternate_pad.slot3]) flags |= input_button::pause;
 
             if (state.Gamepad.wButtons & XINPUT_GAMEPAD_A) raw[0] = 0x80;
             if (state.Gamepad.wButtons & XINPUT_GAMEPAD_B) raw[1] = 0x80;
@@ -121,15 +121,15 @@ std::uint32_t InputDevice::poll() {
         if (FAILED(status))
             return flags;
 
-        map_input_byte(&flags, bindings.pad.slot0, 1, joystick.rgbButtons);
-        map_input_byte(&flags, bindings.pad.slot1, 4, joystick.rgbButtons);
-        map_input_byte(&flags, bindings.pad.slot3, 0x100, joystick.rgbButtons);
-        map_input_byte(&flags, bindings.pad.slot2, 8, joystick.rgbButtons);
+        map_input_byte(&flags, bindings.pad.slot0, input_button::shot, joystick.rgbButtons);
+        map_input_byte(&flags, bindings.pad.slot1, input_button::bomb, joystick.rgbButtons);
+        map_input_byte(&flags, bindings.pad.slot3, input_button::pause, joystick.rgbButtons);
+        map_input_byte(&flags, bindings.pad.slot2, input_button::focus, joystick.rgbButtons);
 
-        flags |= joystick.lX > static_cast<std::int16_t>(process_graphics.configuration.pad_axis_threshold_x) ? 0x80u : 0;
-        flags |= joystick.lX < -static_cast<std::int16_t>(process_graphics.configuration.pad_axis_threshold_x) ? 0x40u : 0;
-        flags |= joystick.lY > static_cast<std::int16_t>(process_graphics.configuration.pad_axis_threshold_y) ? 0x20u : 0;
-        flags |= joystick.lY < -static_cast<std::int16_t>(process_graphics.configuration.pad_axis_threshold_y) ? 0x10u : 0;
+        flags |= joystick.lX > static_cast<std::int16_t>(process_graphics.configuration.pad_axis_threshold_x) ? input_button::right : 0;
+        flags |= joystick.lX < -static_cast<std::int16_t>(process_graphics.configuration.pad_axis_threshold_x) ? input_button::left : 0;
+        flags |= joystick.lY > static_cast<std::int16_t>(process_graphics.configuration.pad_axis_threshold_y) ? input_button::down : 0;
+        flags |= joystick.lY < -static_cast<std::int16_t>(process_graphics.configuration.pad_axis_threshold_y) ? input_button::up : 0;
         for (std::int32_t i = 0; i < 32; ++i) {
             if (joystick.rgbButtons[i] != 0)
                 raw[i] = 0x80;

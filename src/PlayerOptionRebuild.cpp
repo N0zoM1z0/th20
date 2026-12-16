@@ -88,7 +88,7 @@ void PlayerInf::rebuild_option_animations(std::int32_t requested_count) {
             option->body_animation.resolve()->entity_position_ref().y = -999.0f;
             option->state=player_option_state::active;
             option->unread_cleared_on_rebuild=0;
-            option->focus_state.flags &= ~2u;
+            option->focus_state.flags &= ~player_option_flag::position_held;
             option->unread_cleared_on_spawn=0;
             weapon_stone_info(0)->initialize_option_pair(option,i);
         }
@@ -104,6 +104,6 @@ void PlayerInf::rebuild_option_animations(std::int32_t requested_count) {
     for (i=0;i<12;++i,++option) {
         option->state=player_option_state::inactive;
         option->unread_cleared_on_rebuild=0;
-        option->focus_state.flags &= ~2u;
+        option->focus_state.flags &= ~player_option_flag::position_held;
     }
 }

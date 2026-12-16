@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "DialogueText.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
@@ -76,10 +77,10 @@ MsgInf::MsgInf(std::uint8_t* input)
     first_ruby.resolve()->unread_text_setting_pair = 0x15;
     second_ruby.resolve()->unread_text_setting = 0x15;
     second_ruby.resolve()->unread_text_setting_pair = 0x15;
-    first_line.resolve()->base.flags.state_flags &= ~0x400u;
-    second_line.resolve()->base.flags.state_flags &= ~0x400u;
-    first_ruby.resolve()->base.flags.state_flags &= ~0x400u;
-    second_ruby.resolve()->base.flags.state_flags &= ~0x400u;
+    first_line.resolve()->base.flags.state_flags &= ~anm_state_flag::text_outline_disabled;
+    second_line.resolve()->base.flags.state_flags &= ~anm_state_flag::text_outline_disabled;
+    first_ruby.resolve()->base.flags.state_flags &= ~anm_state_flag::text_outline_disabled;
+    second_ruby.resolve()->base.flags.state_flags &= ~anm_state_flag::text_outline_disabled;
     AnimationEntryCallback follow = [](SprtInf* animation) {
         current_front->dialogue_value()->follow_box(animation);
         return 0;

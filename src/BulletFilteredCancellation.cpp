@@ -19,7 +19,7 @@ std::int32_t BulletInf::cancel_near_if(const FVector& center,float radius,
             if (bullet->collision_cooldown!=0) continue;
             if (bullet_distance_within(bullet->position,center,bullet->size.x/2.0f+radius) &&
                 predicate(bullet->position)) {
-                bullet->flags.bits &= ~0x1800u;
+                bullet->flags.bits &= ~bullet_flag::effect_mode;
                 bullet->cancel(0);
                 ++cancel_counter;
                 ++count;

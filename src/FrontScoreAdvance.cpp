@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "HudGauge.hpp"
 #include "Session.hpp"
 #include "CardFinish.hpp"
@@ -39,8 +40,8 @@ std::int32_t Session::clamped_continue_count() {
     return table.clamped_continue_count();
 }
 std::uint32_t Session::high_score_beaten_value() const {
-    return flags.bits >> 3 & 1u;
+    return flags.bits >> session_flag::high_score_beaten_bit & 1u;
 }
-void Session::mark_high_score_beaten() { flags.bits |= 8u; }
+void Session::mark_high_score_beaten() { flags.bits |= session_flag::high_score_beaten; }
 
 } // namespace th20

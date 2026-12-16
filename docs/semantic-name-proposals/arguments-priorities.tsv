@@ -1,0 +1,6 @@
+# file	call	argument	domain	kind
+*	screen_effect_priority	0	screen_effect	value
+*	screen_effect_priority	last	draw_priority	value
+*	screen_factory	0	screen_effect	value
+*	screen_factory	5	draw_priority	value
+*	insert_update	1	update_priority	value

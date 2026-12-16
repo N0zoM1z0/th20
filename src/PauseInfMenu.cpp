@@ -137,17 +137,17 @@ void PauseInf::update_menu() {
             menu_cursor.exclude(0u);
         }
         menu_cursor.snapshot();
-        if (PAUSE_INPUT(repeated_or_pressed, 0x10)) {
+        if (PAUSE_INPUT(repeated_or_pressed, input_button::up)) {
             menu_cursor.prev();
         }
-        if (PAUSE_INPUT(repeated_or_pressed, 0x20)) {
+        if (PAUSE_INPUT(repeated_or_pressed, input_button::down)) {
             menu_cursor.next();
         }
         if (menu_cursor.changed()) {
             menu_animation.interrupt(static_cast<std::int16_t>(menu_cursor.current_value() + 7));
             process_sound.request_effect(sound_effect::menu_cursor_move, 0);
         }
-        if (PAUSE_INPUT(pressed_bits, 0x80001)) {
+        if (PAUSE_INPUT(pressed_bits, input_button::confirm)) {
             {
                 process_sound.request_effect(sound_effect::menu_confirm, 0);
             }
@@ -207,7 +207,7 @@ void PauseInf::update_menu() {
             substate_timer = 0;
         }
         if (replay_end_menu == 0) {
-            if (PAUSE_INPUT(pressed_bits, 0x200000) && !menu_cursor.is_excluded(5)) {
+            if (PAUSE_INPUT(pressed_bits, input_button::retry_shortcut) && !menu_cursor.is_excluded(5)) {
             select_quit:
                 { process_sound.request_effect(sound_effect::menu_confirm, 0); }
                 pause_child_event6(menu_animation
@@ -221,7 +221,7 @@ void PauseInf::update_menu() {
                 }
                 break;
             }
-            if (PAUSE_INPUT(pressed_bits, 0x100)) {
+            if (PAUSE_INPUT(pressed_bits, input_button::pause)) {
             resume_play:
                 cancel_animation_handle(secondary_animation);
                 cancel_animation_handle(menu_animation);
@@ -230,7 +230,7 @@ void PauseInf::update_menu() {
                 break;
             }
         }
-        if (PAUSE_INPUT(pressed_bits, 0x10000)) {
+        if (PAUSE_INPUT(pressed_bits, input_button::quit_shortcut)) {
             { process_sound.request_effect(sound_effect::menu_confirm, 0); }
             pause_child_event6(menu_animation
                                    .resolve_child_handle(0x78, 0));
@@ -255,17 +255,17 @@ void PauseInf::update_menu() {
             menu_animation.interrupt(static_cast<std::int16_t>(menu_cursor.current_value() + 15));
         }
         menu_cursor.snapshot();
-        if (PAUSE_INPUT(repeated_or_pressed, 0x10)) {
+        if (PAUSE_INPUT(repeated_or_pressed, input_button::up)) {
             menu_cursor.prev();
         }
-        if (PAUSE_INPUT(repeated_or_pressed, 0x20)) {
+        if (PAUSE_INPUT(repeated_or_pressed, input_button::down)) {
             menu_cursor.next();
         }
         if (menu_cursor.changed()) {
             menu_animation.interrupt(static_cast<std::int16_t>(menu_cursor.current_value() + 15));
             process_sound.request_effect(sound_effect::menu_cursor_move, 0);
         }
-        if (PAUSE_INPUT(pressed_bits, 0x80001)) {
+        if (PAUSE_INPUT(pressed_bits, input_button::confirm)) {
             switch (menu_cursor.current_value()) {
             case confirm_choice::yes:
                 pause_child_event6(menu_animation
@@ -285,7 +285,7 @@ void PauseInf::update_menu() {
                 break;
             }
         }
-        if (PAUSE_INPUT(pressed_bits, 0x106)) {
+        if (PAUSE_INPUT(pressed_bits, input_button::cancel)) {
             { process_sound.request_effect(sound_effect::menu_cancel, 0); }
             switch (menu_cursor.current_value()) {
             case confirm_choice::yes:
@@ -299,7 +299,7 @@ void PauseInf::update_menu() {
                 break;
             }
         }
-        if (PAUSE_INPUT(pressed_bits, 0x100) && mode == pause_mode::paused) {
+        if (PAUSE_INPUT(pressed_bits, input_button::pause) && mode == pause_mode::paused) {
             goto resume_play;
         }
         break;
@@ -344,20 +344,20 @@ void PauseInf::update_menu() {
             break;
         }
         name_cursor.snapshot();
-        if (PAUSE_INPUT(repeated_or_pressed, 0x10)) {
+        if (PAUSE_INPUT(repeated_or_pressed, input_button::up)) {
             name_cursor -= 13;
         }
-        if (PAUSE_INPUT(repeated_or_pressed, 0x20)) {
+        if (PAUSE_INPUT(repeated_or_pressed, input_button::down)) {
             name_cursor += 13;
         }
-        if (PAUSE_INPUT(repeated_or_pressed, 0x40)) {
+        if (PAUSE_INPUT(repeated_or_pressed, input_button::left)) {
             if (name_cursor.current_value() % 13 != 0) {
                 name_cursor.prev();
             } else {
                 name_cursor += 12;
             }
         }
-        if (PAUSE_INPUT(repeated_or_pressed, 0x80)) {
+        if (PAUSE_INPUT(repeated_or_pressed, input_button::right)) {
             if (name_cursor.current_value() % 13 != 12) {
                 name_cursor.next();
             } else {
@@ -367,7 +367,7 @@ void PauseInf::update_menu() {
         if (name_cursor.changed()) {
             process_sound.request_effect(sound_effect::menu_cursor_move, 0);
         }
-        if (PAUSE_INPUT(pressed_bits, 0x80001)) {
+        if (PAUSE_INPUT(pressed_bits, input_button::confirm)) {
             const auto alphabet_length = std::strlen(name_entry_characters);
             if (name_cursor.less_than(alphabet_length - 3)) {
                 if (name_length < 8) {
@@ -422,7 +422,7 @@ void PauseInf::update_menu() {
             process_sound.request_effect(sound_effect::menu_confirm, 0);
             break;
         }
-        if (PAUSE_INPUT(pressed_bits, 0x106)) {
+        if (PAUSE_INPUT(pressed_bits, input_button::cancel)) {
             process_sound.request_effect(sound_effect::menu_cancel, 0);
             if (name_length == 0) {
                 if (substate == pause_menu_state::replay_name_entry) {
@@ -440,16 +440,16 @@ void PauseInf::update_menu() {
             break;
         }
         menu_cursor.snapshot();
-        if (PAUSE_INPUT(repeated_or_pressed, 0x10)) {
+        if (PAUSE_INPUT(repeated_or_pressed, input_button::up)) {
             menu_cursor.prev();
         }
-        if (PAUSE_INPUT(repeated_or_pressed, 0x20)) {
+        if (PAUSE_INPUT(repeated_or_pressed, input_button::down)) {
             menu_cursor.next();
         }
         if (menu_cursor.changed()) {
             process_sound.request_effect(sound_effect::menu_cursor_move, 0);
         }
-        if (PAUSE_INPUT(pressed_bits, 0x80001)) {
+        if (PAUSE_INPUT(pressed_bits, input_button::confirm)) {
             pause_flags.mode = pause_replay_view::name_entry;
             change_substate(pause_menu_state::replay_name_entry);
             name_cursor = 0;
@@ -475,7 +475,7 @@ void PauseInf::update_menu() {
             process_sound.request_effect(sound_effect::menu_confirm, 0);
             break;
         }
-        if (PAUSE_INPUT(pressed_bits, 0x106)) {
+        if (PAUSE_INPUT(pressed_bits, input_button::cancel)) {
             pause_flags.mode = pause_replay_view::none;
             menu_cursor.restore();
             menu_cursor.set_count(6);
@@ -564,7 +564,7 @@ void PauseInf::update_menu() {
                             session.set_credits(session.credits_value() - 1);
                             session.set_primary_score(0);
                         }
-                        current_game_controller->game_flags.bits &= ~0x10u;
+                        current_game_controller->game_flags.bits &= ~game_flag::paused;
                         process_sound.resume_channels();
                         process_sound.enqueue(2, -1, saved_music_name);
                         while (process_sound.poll()) {}

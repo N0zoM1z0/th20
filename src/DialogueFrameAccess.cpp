@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "DialogueText.hpp"
 
 #include "Animation.hpp"
@@ -55,7 +56,7 @@ void FrontInf::spawn_dialogue_marker() {
 }
 
 void GameInf::mark_dialogue_complete() {
-    game_flags.bits |= 0x20000u;
+    game_flags.bits |= game_flag::dialogue_complete;
 }
 
 } // namespace th20

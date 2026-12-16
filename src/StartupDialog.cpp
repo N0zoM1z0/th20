@@ -150,7 +150,7 @@ void show_startup_dialog(HINSTANCE) {
                 DispatchMessageW(&message);
             }
             if (!(((2 & 1) == 1) || !process_input_views[2]) ?
-                process_input_views[2]->pressed_bits(0x80001) : 0) {
+                process_input_views[2]->pressed_bits(input_button::confirm) : 0) {
                 read_startup_dialog_choices();
                 window_state.flags.bits.startup_dialog_state = startup_dialog_status::accepted;
                 DestroyWindow(window_state.dialog_handle());
@@ -158,14 +158,14 @@ void show_startup_dialog(HINSTANCE) {
                 return;
             }
             if ((!(((2 & 1) == 1) || !process_input_views[2]) ?
-                process_input_views[2]->repeated_or_pressed(0x20) : 0) && selected < 9) {
+                process_input_views[2]->repeated_or_pressed(input_button::down) : 0) && selected < 9) {
                 ++selected;
                 while (disabled[selected])
                     ++selected;
                 CheckRadioButton(window_state.dialog_handle(),207,216,display_navigation_buttons[selected]);
             }
             if ((!(((2 & 1) == 1) || !process_input_views[2]) ?
-                process_input_views[2]->repeated_or_pressed(0x10) : 0) && selected > 0) {
+                process_input_views[2]->repeated_or_pressed(input_button::up) : 0) && selected > 0) {
                 --selected;
                 while (disabled[selected])
                     --selected;

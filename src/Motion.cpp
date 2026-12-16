@@ -1,3 +1,5 @@
+#include "AnimationProtocol.hpp"
+#include "MenuProtocol.hpp"
 #include "Motion.hpp"
 #include <cstring>
 
@@ -25,8 +27,8 @@ Motion& Motion::operator=(const FVector& input) {
     position = input;
     return *this;
 }
-int Motion::is_orbit() const { return (flags.bits & 0xfu) == 2 ? 1 : 0; }
-int Motion::is_elliptic() const { return (flags.bits & 0xfu) == 3 ? 1 : 0; }
+int Motion::is_orbit() const { return (flags.bits & motion_flag::mode) == motion_mode::orbit ? 1 : 0; }
+int Motion::is_elliptic() const { return (flags.bits & motion_flag::mode) == motion_mode::elliptic ? 1 : 0; }
 void Motion::set_orbit_radius(float value) { radius = value; }
 void Motion::set_radial_speed(float value) { radial_rate = value; }
 } // namespace th20

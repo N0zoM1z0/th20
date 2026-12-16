@@ -1,6 +1,7 @@
 // Centered Renderer text drawing.
 // TODO: the width/offset expression does not yet compile to the original SSE
 // sequence.
+#include "AnimationProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "AnimationTextFormat.hpp"
@@ -34,7 +35,7 @@ TextExtent __cdecl SprtCtrlInf::draw_centered_text(
     transform.right = animation->base.source_right;
     transform.bottom = animation->base.source_bottom;
     animation->base.flags.visibility_bits.visible = 1;
-    std::uint32_t outline_disabled = (animation->base.flags.state_flags >> 10) & 1;
+    std::uint32_t outline_disabled = (animation->base.flags.state_flags >> anm_state_flag::text_outline_disabled_bit) & 1;
     std::int32_t offset = static_cast<std::int32_t>(
         sprite->width / 2.0f -
         ((static_cast<float>(std::strlen(formatted)) *

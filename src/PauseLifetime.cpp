@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "PauseInf.hpp"
 #include "ReplayRecords.hpp"
 #include "DiagnosticObjectFactories.hpp"
@@ -39,8 +40,8 @@ void PauseInf::enable() {
 }
 
 std::int32_t PauseInf::initialize() {
-    update_node = register_update_disabled(15, pause_update_callback, this);
-    draw_node = register_draw_disabled(95, pause_draw_callback, this);
+    update_node = register_update_disabled(update_priority::pause, pause_update_callback, this);
+    draw_node = register_draw_disabled(draw_priority::pause, pause_draw_callback, this);
     substate_timer = 0;
     mode_timer = 0;
     return 0;

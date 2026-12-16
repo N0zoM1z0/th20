@@ -35,8 +35,10 @@ struct FrontFlags {
     union {
         std::uint32_t bits;
         struct {
-            std::uint32_t unread_bit:1, enemy_marker_level:2, second_unread_bit:1, stage_finished:1, retired_bits:3;
-            std::uint32_t tally_timer_running:1, timer_digits_state:2, tally_state:2, show_collection_hint:1, upper:18;
+            std::uint32_t unread_bit:1, enemy_marker_level:2, second_unread_bit:1, stage_finished:1,
+                transition_retired:3;
+            std::uint32_t tally_timer_running:1, timer_digits_state:2, tally_state:2,
+                show_collection_hint:1, :18;
         } fields;
     };
     FrontFlags() noexcept;

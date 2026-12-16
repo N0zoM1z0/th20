@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "Item.hpp"
 #include "Session.hpp"
 #include "FunctionChainController.hpp"
@@ -46,9 +47,9 @@ void ItemInf::initialize_pool() {
 std::int32_t ItemInf::initialize(std::int32_t index) {
     auto& selected=session.context(index);selected.set_item_controller(this);
     select_context(index);
-    update_node=register_update_disabled(39,update_callback,this);
-    draw_node=register_draw_disabled(35,draw_callback,this);
-    second_draw_node=register_draw_disabled(19,second_draw_callback,this);
+    update_node=register_update_disabled(update_priority::item,update_callback,this);
+    draw_node=register_draw_disabled(draw_priority::item,draw_callback,this);
+    second_draw_node=register_draw_disabled(draw_priority::item_layer_select,second_draw_callback,this);
     initialize_pool();return 0;
 }
 ItemInf* Context::item_controller() {return items;}

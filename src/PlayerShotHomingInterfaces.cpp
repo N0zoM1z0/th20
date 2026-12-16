@@ -1,10 +1,11 @@
+#include "GameplayProtocol.hpp"
 #include "Player.hpp"
 #include "EnemyController.hpp"
 namespace th20 {
 float Motion::speed() const { return move_speed; }
 std::int32_t EnemyState::targeting_disabled() {
-    return (flags.script_word&1u) || ((flags.script_word>>5)&1u) ||
-        ((flags.state_word>>11)&1u) || ((flags.state_word>>10)&1u) ? 1 : 0;
+    return (flags.script_word&enemy_script_flag::hurtbox_disabled) || ((flags.script_word>>enemy_script_flag::intangible_bit)&1u) ||
+        ((flags.state_word>>enemy_state_flag::untargetable_bit)&1u) || ((flags.state_word>>enemy_state_flag::viewport_relative_bit)&1u) ? 1 : 0;
 }
 } // namespace th20
 

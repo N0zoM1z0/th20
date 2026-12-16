@@ -44,7 +44,7 @@ std::int32_t LaserInf::update() {
                 continue;
             }
             link->node_access()->age++;
-            link->node_access()->flags |= 1u;
+            link->node_access()->flags |= laser_flag::updated;
         }
     }
     return 1;

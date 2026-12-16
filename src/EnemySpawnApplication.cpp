@@ -1,3 +1,5 @@
+#include "EclProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "Enemy.hpp"
 #include "Session.hpp"
 #include "EnemyController.hpp"
@@ -31,16 +33,16 @@ int EnemyInf::apply_spawn(const EnemySpawn& parameters) {
     state.difficulty = session.mode();
     if (state.difficulty < 4)
         main.rank = static_cast<std::uint8_t>(1u << state.difficulty);
-    else main.rank = 2;
+    else main.rank = ecl_rank_flag::normal;
     state.counters = parameters.script_variables;
     state.invulnerable_timer = 2;
-    state.flags.state_bits.viewport_relative = parameters.flags.bits & 1u;
+    state.flags.state_bits.viewport_relative = parameters.flags.bits & enemy_spawn_flag::viewport_relative;
     state.clear_group = 0;
     state.parent_identifier = parameters.parent_identifier;
-    if (parameters.health >= 1000) state.flags.state_word |= 0x4000u;
+    if (parameters.health >= 1000) state.flags.state_word |= enemy_state_flag::low_health_warning;
     state.section = session.clamped_chapter();
     tick();
-    if ((state.flags.state_word >> 7) & 1u) {
+    if ((state.flags.state_word >> enemy_state_flag::boss_bit) & 1u) {
         auto value = state.pattern.base_kind_value();
         auto& updated_pattern = state.pattern;
         updated_pattern.set_base_kind(value);
@@ -69,7 +71,7 @@ std::int32_t EnemyInf::defeat() {
             auto* link = it.get();
             link->node_value()->defeat();
             auto& child_flags = link->node_value()->state.flags.state_word;
-            child_flags |= 0x200u;
+            child_flags |= enemy_state_flag::marked_for_release;
         }
     }
     parent_link.detach();
@@ -134,7 +136,7 @@ std::int32_t EnemyInf::defeat() {
         select_subroutine_index(state.defeat_subroutine);
         SptInf::tick(0.0f);
         state.defeat_subroutine = -1;
-        if ((state.flags.state_word >> 27) & 1u) return 0;
+        if ((state.flags.state_word >> enemy_state_flag::survives_defeat_subroutine_bit) & 1u) return 0;
     }
     if (callback) {
         auto& invoke = callback;

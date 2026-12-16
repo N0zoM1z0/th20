@@ -206,7 +206,7 @@ finish_normal_movement:
         position_history.at(0) = fixed_position_ref();
     }
 
-    if (((entity_flags.bits >> 1) & 1u) != 0) ++option_suspend_frames;
+    if (((entity_flags.bits >> player_flag::options_suspended_bit) & 1u) != 0) ++option_suspend_frames;
     // begin() and end() are each called once per loop (0x004FA78D,
     // 0x004FA798) and the cached pointers are compared during iteration.
     auto& primary_group = options;

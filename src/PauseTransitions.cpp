@@ -40,7 +40,7 @@ using namespace th20;
 
 void PauseInf::finish_pause() {
     session.capture_load_time();
-    current_game_controller->game_flags.bits &= ~0x10u;
+    current_game_controller->game_flags.bits &= ~game_flag::paused;
     default_timer_clock.set(saved_game_speed);
     if (current_front->has_dialogue()) current_front->dialogue_value()->resume_animation();
     current_front->resume_animation();
@@ -65,7 +65,7 @@ void PauseInf::open_stage_result() {
     } else {
         change_mode(pause_mode::game_over);
         change_substate(pause_menu_state::game_over_opening);
-        current_game_controller->game_flags.bits |= 0x10u;
+        current_game_controller->game_flags.bits |= game_flag::paused;
         process_sound.clear_effect_requests();
         process_sound.request_effect(sound_effect::pause, 0);
         if (!session.is_spell_practice()) process_sound.queue_pause_music();
@@ -91,7 +91,7 @@ void PauseInf::open_stage_result() {
 void PauseInf::open_pause_menu() {
     session.commit_elapsed_play_time();
     change_mode(pause_mode::paused);
-    current_game_controller->game_flags.bits |= 0x10u;
+    current_game_controller->game_flags.bits |= game_flag::paused;
     front_file = current_front->front_animation_file();
     { menu_animation.retire(); }
     if (current_game_controller->replay_mode_value()) {
@@ -120,7 +120,7 @@ void PauseInf::open_practice_result() {
     if (current_game_controller->replay_mode == replay_mode::playback) {
         process_graphics.request_scene(scene::title);
     } else {
-        current_game_controller->game_flags.bits |= 0x10u;
+        current_game_controller->game_flags.bits |= game_flag::paused;
         change_mode(pause_mode::clear_result);
         change_substate(pause_menu_state::clear_result_opening);
         if (session.is_spell_practice()) change_substate(pause_menu_state::spell_practice_result_opening);

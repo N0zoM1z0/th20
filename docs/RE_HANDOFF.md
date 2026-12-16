@@ -30,8 +30,8 @@ replays the Lunatic all-clear with the original's state sequence.
 
 - **Representation.** No overlay view, raw offset, absolute address,
   offset-named member or address-named identifier is left: both this
-  repository's `report-semantic-debt.py` and TH08's scanner run over `src/`
-  report zero. Four places keep the original's representation and say why
+  repository's `report-semantic-debt.py` (including filler bit-fields and
+  offset-named types) and TH08's scanner run over `src/` report zero. Four places keep the original's representation and say why
   ([index](SEMANTIC_INDEX.md#representation-that-stays-as-it-is)).
 - **Consumer.** Names come from cited producers and consumers
   ([proposals](semantic-name-proposals/)). Every `unread_*`/`unused_*` name
@@ -40,11 +40,13 @@ replays the Lunatic all-clear with the original's state sequence.
   evidence. A few names rest on a single consumer (stone menu handles, the
   front tally group, the `ExtendedCommand` operand roles); their rows record
   it.
-- **Protocol.** 1,428 values in 118 domains (script opcodes and
+- **Protocol.** 1,573 values in 121 value domains (script opcodes and
   variables, render modes, scene, sound, display and input ids, game flow,
-  menu, sprite and object states) are enums in seven `*Protocol.hpp`
-  headers. Every dispatcher, the state transitions around and between them,
-  and the value fields with one meaning use them. Seven index or
+  function-chain priorities, ANM file slots, menu, sprite and object states)
+  and 246 bits in 43 flag domains (object, script, input and instruction
+  selector flags) are named in seven `*Protocol.hpp` headers. Dispatchers,
+  state transitions, flag masks and literal call arguments use them; flag
+  views name every used bit and pad the rest anonymously. Seven index or
   random-pick switches and a few boolean, index or unsettled fields stay
   numeric with a recorded reason ([index](SEMANTIC_INDEX.md#protocol-domains)).
 - **Ownership.** Each function has one source owner in
@@ -57,8 +59,9 @@ replays the Lunatic all-clear with the original's state sequence.
 - **Memory.** This page, the index, the history and the proposal tables
   record the result. `scripts/final-check.py` guards it: the debt report
   fails on any finding, `apply_protocols.py --check` fails on a numeric
-  protocol value or an unclassified numeric switch, and the unread-name
-  check fails on a read.
+  protocol value, flag mask or call argument or an unclassified numeric
+  switch, `name_d3d_states.py --check` fails on a numeric Direct3D state,
+  and the unread-name check fails on a read.
 
 ## Next work
 

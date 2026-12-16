@@ -88,11 +88,11 @@ std::int32_t TitleInf::update_player_data() {
             difficulty_cursor.snapshot();
             page_cursor.snapshot();
         }
-        if (PLAYER_DATA_INPUT(repeated_or_pressed, 0x10)) {
+        if (PLAYER_DATA_INPUT(repeated_or_pressed, input_button::up)) {
             difficulty_cursor.prev();
             send_event_2(0x4b);
         }
-        if (PLAYER_DATA_INPUT(repeated_or_pressed, 0x20)) {
+        if (PLAYER_DATA_INPUT(repeated_or_pressed, input_button::down)) {
             difficulty_cursor.next();
             send_event_2(0x4c);
         }
@@ -108,11 +108,11 @@ std::int32_t TitleInf::update_player_data() {
             }
             page_cursor.set_count((count_spells_by_kind(difficulty_cursor.current_value()) + 9) / 10);
         }
-        if (PLAYER_DATA_INPUT(repeated_or_pressed, 0x40)) {
+        if (PLAYER_DATA_INPUT(repeated_or_pressed, input_button::left)) {
             menu_cursor.prev();
             send_event_2(0x49);
         }
-        if (PLAYER_DATA_INPUT(repeated_or_pressed, 0x80)) {
+        if (PLAYER_DATA_INPUT(repeated_or_pressed, input_button::right)) {
             menu_cursor.next();
             send_event_2(0x4a);
         }
@@ -125,13 +125,13 @@ std::int32_t TitleInf::update_player_data() {
             }
             if (show_spells == 1) update_unused();
         }
-        if (show_spells == 1 && PLAYER_DATA_INPUT(pressed_bits, 0x80001)) {
+        if (show_spells == 1 && PLAYER_DATA_INPUT(pressed_bits, input_button::confirm)) {
             page_cursor.next();
             update_unused();
             process_sound.request_effect(sound_effect::menu_confirm, 0);
         }
         if (difficulty_cursor.current_value() == 3 && menu_cursor.current_value() == 7) {
-            if (PLAYER_DATA_INPUT(pressed_bits, 0x8010f)) {
+            if (PLAYER_DATA_INPUT(pressed_bits, input_button::any_menu_button)) {
                 player_data_key_progress = 0;
                 player_data_key_timeout = 0;
             }
@@ -190,7 +190,7 @@ std::int32_t TitleInf::update_player_data() {
                 player_data_key_timeout = 0;
             }
         }
-        if (PLAYER_DATA_INPUT(pressed_bits, 0x106)) {
+        if (PLAYER_DATA_INPUT(pressed_bits, input_button::cancel)) {
             {
                 set_substate(title_screen_state::leaving);
                 process_sound.request_effect(sound_effect::menu_cancel, 0);

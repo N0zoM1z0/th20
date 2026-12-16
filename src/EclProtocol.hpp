@@ -6,7 +6,9 @@
 // docs/semantic-name-proposals/protocol-*.tsv, where each value cites
 // the handler it is named from. Each domain is an unscoped enum in its
 // own namespace, so a dispatcher switches on the raw value with named
-// labels: `case ecl_opcode::wait_frames:`.
+// labels: `case ecl_opcode::wait_frames:`. A flag domain
+// (docs/semantic-name-proposals/flags-*.tsv) gives each bit a mask and
+// its position: `flags |= enemy_state_flag::bomb_shield`.
 namespace th20 {
 namespace difficulty {
 enum : std::int32_t {
@@ -322,6 +324,20 @@ enum : std::int32_t {
     set_defeat_reward = 1003,
 };
 } // namespace ecl_opcode
+namespace ecl_rank_flag {
+constexpr std::uint32_t easy = 0x1u;
+constexpr int easy_bit = 0;
+constexpr std::uint32_t normal = 0x2u;
+constexpr int normal_bit = 1;
+constexpr std::uint32_t hard = 0x4u;
+constexpr int hard_bit = 2;
+constexpr std::uint32_t lunatic = 0x8u;
+constexpr int lunatic_bit = 3;
+} // namespace ecl_rank_flag
+namespace ecl_runtime_flag {
+constexpr std::uint32_t paused = 0x1u;
+constexpr int paused_bit = 0;
+} // namespace ecl_runtime_flag
 namespace ecl_step_result {
 enum : std::int32_t {
     yield_frame = -1,

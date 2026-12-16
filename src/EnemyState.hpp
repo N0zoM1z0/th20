@@ -57,21 +57,26 @@ struct EnemyStateFlags {
             std::uint32_t hurtbox_disabled:1, hitbox_disabled:1, survives_offscreen_x:1,
                 survives_offscreen_y:1, invincible:1, intangible:1, unread_script_flag:1,
                 immortal:1, always_cleared:1, grazeable:1, clear_exempt:1, bomb_defeats:1,
-                rectangular_hitbox:1, no_damage_flash:1, upper:18;
+                rectangular_hitbox:1, no_damage_flash:1, :18;
         } script_bits;
     };
     union {
         std::uint32_t state_word;
         struct {
-            std::uint32_t low:3, spawn_mirrored:1, middle:6, viewport_relative:1,
-                untargetable:1, bomb_shield:1, shield_and_warning_bits:2, periodic_flash:1, upper:16;
+            std::uint32_t entered_screen:1, movement_limited:1, ticked_this_frame:1, spawn_mirrored:1,
+                directional_animation:1, damaged_this_frame:1, exempt_from_clear:1, boss:1,
+                phase_timed_out:1, marked_for_release:1, viewport_relative:1, untargetable:1,
+                bomb_shield:1, bomb_shield_active:1, low_health_warning:1, periodic_flash:1,
+                was_slowed:1, :1, excluded_from_enemy_count:1, :6, cleared_on_bomb_check:1,
+                scripts_advanced_this_frame:1, survives_defeat_subroutine:1,
+                counted_as_marked:1, :1, stone_enemy:1, :1;
         } state_bits;
     };
     union {
         std::uint32_t extra_state_word;
         struct {
             std::uint32_t stone_player_index:2, link_spawned_children:1, follow_parent:1,
-                damage_marked:1, special_drop_forfeited:1, upper:26;
+                damage_marked:1, special_drop_forfeited:1, on_screen:1, :25;
         } extra_state_bits;
     };
 };

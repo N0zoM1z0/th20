@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "EnemyController.hpp"
 #include "Context.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -35,12 +36,12 @@ void EnemyCtrlInf::clear() {
     for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
         auto* link = it.get();
         auto* enemy = link->node_value();
-        if (!(((enemy->state.flags.script_word >> 5) & 1u)
-            || ((enemy->state.flags.script_word >> 7) & 1u)
-            || ((enemy->state.flags.state_word >> 6) & 1u)
-            || ((enemy->state.flags.state_word >> 7) & 1u)
-            || ((enemy->state.flags.script_word >> 10) & 1u))
-            || ((enemy->state.flags.script_word >> 8) & 1u)) {
+        if (!(((enemy->state.flags.script_word >> enemy_script_flag::intangible_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::immortal_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::exempt_from_clear_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::boss_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::clear_exempt_bit) & 1u))
+            || ((enemy->state.flags.script_word >> enemy_script_flag::always_cleared_bit) & 1u)) {
             enemy->state.pattern.reset();
             enemy->state.damage_source.x = 0;
             enemy->state.damage_source.y = 192.0f;
@@ -48,7 +49,7 @@ void EnemyCtrlInf::clear() {
             enemy->defeat();
             for (auto& animation : enemy->state.animations) animation.handle.retire();
             enemy->state.animations.clear();
-            enemy->state.flags.state_word |= 0x200u;
+            enemy->state.flags.state_word |= enemy_state_flag::marked_for_release;
         }
     }
     data.unread_update_clock++;
@@ -59,12 +60,12 @@ void EnemyCtrlInf::clear_matching(std::int32_t group) {
     for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
         auto* link = it.get();
         auto* enemy = link->node_value();
-        if (!(((enemy->state.flags.script_word >> 5) & 1u)
-            || ((enemy->state.flags.script_word >> 7) & 1u)
-            || ((enemy->state.flags.state_word >> 6) & 1u)
-            || ((enemy->state.flags.state_word >> 7) & 1u)
-            || ((enemy->state.flags.script_word >> 10) & 1u))
-            || ((enemy->state.flags.script_word >> 8) & 1u)) {
+        if (!(((enemy->state.flags.script_word >> enemy_script_flag::intangible_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::immortal_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::exempt_from_clear_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::boss_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::clear_exempt_bit) & 1u))
+            || ((enemy->state.flags.script_word >> enemy_script_flag::always_cleared_bit) & 1u)) {
             if (enemy->state.clear_group == group) {
                 enemy->state.pattern.reset();
                 enemy->state.damage_source.x = 0;
@@ -73,7 +74,7 @@ void EnemyCtrlInf::clear_matching(std::int32_t group) {
                 enemy->defeat();
                 for (auto& animation : enemy->state.animations) animation.handle.retire();
                 enemy->state.animations.clear();
-                enemy->state.flags.state_word |= 0x200u;
+                enemy->state.flags.state_word |= enemy_state_flag::marked_for_release;
             }
         }
     }
@@ -85,12 +86,12 @@ void EnemyCtrlInf::clear_without_defeat_scripts() {
     for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
         auto* link = it.get();
         auto* enemy = link->node_value();
-        if (!(((enemy->state.flags.script_word >> 5) & 1u)
-            || ((enemy->state.flags.script_word >> 7) & 1u)
-            || ((enemy->state.flags.state_word >> 6) & 1u)
-            || ((enemy->state.flags.state_word >> 7) & 1u)
-            || ((enemy->state.flags.script_word >> 10) & 1u))
-            || ((enemy->state.flags.script_word >> 8) & 1u)) {
+        if (!(((enemy->state.flags.script_word >> enemy_script_flag::intangible_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::immortal_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::exempt_from_clear_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::boss_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::clear_exempt_bit) & 1u))
+            || ((enemy->state.flags.script_word >> enemy_script_flag::always_cleared_bit) & 1u)) {
             enemy->state.pattern.reset();
             enemy->state.damage_source.x = 0;
             enemy->state.damage_source.y = 192.0f;
@@ -99,7 +100,7 @@ void EnemyCtrlInf::clear_without_defeat_scripts() {
             enemy->defeat();
             for (auto& animation : enemy->state.animations) animation.handle.retire();
             enemy->state.animations.clear();
-            enemy->state.flags.state_word |= 0x200u;
+            enemy->state.flags.state_word |= enemy_state_flag::marked_for_release;
         }
     }
     data.unread_update_clock++;
@@ -110,12 +111,12 @@ void EnemyCtrlInf::clear_non_stone() {
     for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
         auto* link = it.get();
         auto* enemy = link->node_value();
-        if (!(((enemy->state.flags.script_word >> 5) & 1u)
-            || ((enemy->state.flags.script_word >> 7) & 1u)
-            || ((enemy->state.flags.state_word >> 6) & 1u)
-            || ((enemy->state.flags.state_word >> 7) & 1u)
-            || ((enemy->state.flags.script_word >> 10) & 1u))
-            || ((enemy->state.flags.script_word >> 8) & 1u)) {
+        if (!(((enemy->state.flags.script_word >> enemy_script_flag::intangible_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::immortal_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::exempt_from_clear_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::boss_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::clear_exempt_bit) & 1u))
+            || ((enemy->state.flags.script_word >> enemy_script_flag::always_cleared_bit) & 1u)) {
             if (!enemy->state.is_stone_enemy()) {
                 enemy->state.pattern.reset();
                 enemy->state.damage_source.x = 0;
@@ -124,7 +125,7 @@ void EnemyCtrlInf::clear_non_stone() {
                 enemy->defeat();
                 for (auto& animation : enemy->state.animations) animation.handle.retire();
                 enemy->state.animations.clear();
-                enemy->state.flags.state_word |= 0x200u;
+                enemy->state.flags.state_word |= enemy_state_flag::marked_for_release;
             }
         }
     }

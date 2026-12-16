@@ -49,15 +49,15 @@ std::int32_t TitleInf::update_replay_save() {
         break;
     case replay_save_state::selecting_slot:
         menu_cursor.snapshot();
-        if (TITLE_REPLAY_INPUT(repeated_or_pressed, 0x10)) menu_cursor.prev();
-        if (TITLE_REPLAY_INPUT(repeated_or_pressed, 0x20)) menu_cursor.next();
+        if (TITLE_REPLAY_INPUT(repeated_or_pressed, input_button::up)) menu_cursor.prev();
+        if (TITLE_REPLAY_INPUT(repeated_or_pressed, input_button::down)) menu_cursor.next();
         if (menu_cursor.changed()) process_sound.request_effect(sound_effect::menu_cursor_move, 0);
-        if (TITLE_REPLAY_INPUT(pressed_bits, 0x106)) {
+        if (TITLE_REPLAY_INPUT(pressed_bits, input_button::cancel)) {
             set_substate(replay_save_state::leaving);
             process_sound.request_effect(sound_effect::menu_cancel, 0);
             break;
         }
-        if (TITLE_REPLAY_INPUT(pressed_bits, 0x80001)) {
+        if (TITLE_REPLAY_INPUT(pressed_bits, input_button::confirm)) {
             replay_slot = menu_cursor.current_value();
             name_cursor = 0;
             name_cursor.set_count(std::strlen(name_entry_characters));
@@ -79,16 +79,16 @@ std::int32_t TitleInf::update_replay_save() {
         break;
     case replay_save_state::name_entry:
         name_cursor.snapshot();
-        if (TITLE_REPLAY_INPUT(repeated_or_pressed, 0x10)) name_cursor -= 13;
-        if (TITLE_REPLAY_INPUT(repeated_or_pressed, 0x20)) name_cursor += 13;
-        if (TITLE_REPLAY_INPUT(repeated_or_pressed, 0x40)) {
+        if (TITLE_REPLAY_INPUT(repeated_or_pressed, input_button::up)) name_cursor -= 13;
+        if (TITLE_REPLAY_INPUT(repeated_or_pressed, input_button::down)) name_cursor += 13;
+        if (TITLE_REPLAY_INPUT(repeated_or_pressed, input_button::left)) {
             if (name_cursor.current_value() % 13 != 0) {
                 name_cursor.prev();
             } else {
                 name_cursor += 12;
             }
         }
-        if (TITLE_REPLAY_INPUT(repeated_or_pressed, 0x80)) {
+        if (TITLE_REPLAY_INPUT(repeated_or_pressed, input_button::right)) {
             if (name_cursor.current_value() % 13 != 12) {
                 name_cursor.next();
             } else {
@@ -96,7 +96,7 @@ std::int32_t TitleInf::update_replay_save() {
             }
         }
         if (name_cursor.changed()) process_sound.request_effect(sound_effect::menu_cursor_move, 0);
-        if (TITLE_REPLAY_INPUT(pressed_bits, 0x80001)) {
+        if (TITLE_REPLAY_INPUT(pressed_bits, input_button::confirm)) {
             const auto alphabet_length = std::strlen(name_entry_characters);
             if (name_cursor.less_than(alphabet_length - 3)) {
                 if (replay_name_length < 8) {
@@ -132,7 +132,7 @@ std::int32_t TitleInf::update_replay_save() {
             }
             process_sound.request_effect(sound_effect::menu_confirm, 0);
         }
-        if (TITLE_REPLAY_INPUT(pressed_bits, 0x106)) {
+        if (TITLE_REPLAY_INPUT(pressed_bits, input_button::cancel)) {
             if (replay_name_length != 0) {
                 process_sound.request_effect(sound_effect::menu_cancel, 0);
                 --replay_name_length;

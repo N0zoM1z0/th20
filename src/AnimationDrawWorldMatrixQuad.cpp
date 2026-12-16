@@ -30,18 +30,18 @@ std::int32_t SprtCtrlInf::draw_world_matrix_quad(SprtInf* animation) {
     Matrix4 world;
     Matrix4 texture;
     if (!animation_draw_enabled(animation)) return -1;
-    if ((animation->base.flags.state_flags & 1u)==0) return -1;
+    if ((animation->base.flags.state_flags & anm_state_flag::drawing_enabled)==0) return -1;
     if (animation->base.color_channels.alpha==0) return -1;
     if (this->quad_count) flush_draws();
-    if (((animation->base.flags.state_flags >>4)&1u)!=0)
+    if (((animation->base.flags.state_flags >>anm_state_flag::depth_write_disabled_bit)&1u)!=0)
         graphics_disable_depth_writes(&process_graphics);
     else
         graphics_enable_depth_writes(&process_graphics);
-    if (((animation->base.flags.state_flags>>26)&1u)==0) {
+    if (((animation->base.flags.state_flags>>anm_state_flag::keep_transform_matrix_bit)&1u)==0) {
         animation->transform_matrix=animation->base.size_matrix;
         animation->transform_matrix.elements[0][0]*=animation->base.scale.x*animation->base.secondary_scale.x;
         animation->transform_matrix.elements[1][1]*=animation->base.scale.y*animation->base.secondary_scale.y;
-        animation->base.flags.state_flags &= ~4u;
+        animation->base.flags.state_flags &= ~anm_state_flag::scale_dirty;
         if (animation->base.flags.scale_mode==anm_scale_mode::window || animation->base.flags.scale_mode==anm_scale_mode::size_window) {
             animation->transform_matrix.elements[0][0]*=window_state.scale;
             animation->transform_matrix.elements[1][1]*=window_state.scale;
@@ -83,7 +83,7 @@ std::int32_t SprtCtrlInf::draw_world_matrix_quad(SprtInf* animation) {
             break;
         default:break;
         }
-        animation->base.flags.state_flags &= ~2u;
+        animation->base.flags.state_flags &= ~anm_state_flag::rotation_dirty;
     }
     world=*reinterpret_cast<const Matrix4*>(animation->transform_matrix.as_d3dx());
     world.elements[3][0]=animation->base.position.x+animation->entity_position.x+
@@ -135,7 +135,7 @@ std::int32_t SprtCtrlInf::draw_world_matrix_quad(SprtInf* animation) {
     if ((this->vertex_stream_cache)!=2) {
         process_graphics.get_device()->SetStreamSource(0,
             this->corner_vertex_buffer,0,0x14);
-        process_graphics.get_device()->SetFVF(0x102);
+        process_graphics.get_device()->SetFVF(D3DFVF_XYZ | D3DFVF_TEX1);
         (this->vertex_stream_cache)=2;
     }
     this->select_render_color_mode(anm_texture_combine_mode::modulate_texture_factor);

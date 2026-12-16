@@ -1,4 +1,5 @@
 #include "EclProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "SystemProtocol.hpp"
 #include "Animation.hpp"
 #include "Bullet.hpp"
@@ -36,7 +37,7 @@ std::int32_t EnemyCtrlInf::marked_enemy_count() {
         auto* end = list.end();
         for (; current.differs(end); current.advance()) {
             auto* node = current.get();
-            if ((node->node_value()->state.flags.state_word >> 28) & 1u) {
+            if ((node->node_value()->state.flags.state_word >> enemy_state_flag::counted_as_marked_bit) & 1u) {
                 ++count;
             }
         }
@@ -60,7 +61,7 @@ std::int32_t EnemyInf::read_integer(std::int32_t index) {
     case ecl_variable::player_x: return static_cast<std::int32_t>(context->player()->position_ref().x);
     case ecl_variable::player_y: return static_cast<std::int32_t>(context->player()->position_ref().y);
     case ecl_variable::phase_time: return state.phase_timer;
-    case ecl_variable::phase_timed_out: return (state.flags.state_word >> 8) & 1u;
+    case ecl_variable::phase_timed_out: return (state.flags.state_word >> enemy_state_flag::phase_timed_out_bit) & 1u;
     case ecl_variable::frame_delta_x: return static_cast<std::int32_t>(state.combined_motion.position_x() - state.previous_motion.position_x());
     case ecl_variable::frame_delta_y: return static_cast<std::int32_t>(state.combined_motion.position_y() - state.previous_motion.position_y());
     case ecl_variable::absolute_velocity_x: return static_cast<std::int32_t>(state.movements[0].motion.motion_x());
@@ -149,7 +150,7 @@ std::int32_t EnemyInf::read_integer(std::int32_t index) {
     case ecl_variable::enemy_id: return state.identifier.get();
     case ecl_variable::practice_spell: return session.clamped_practice_spell();
     case ecl_variable::constant_one: return 1;
-    case ecl_variable::spawn_mirrored: return (state.flags.state_word >> 3) & 1u;
+    case ecl_variable::spawn_mirrored: return (state.flags.state_word >> enemy_state_flag::spawn_mirrored_bit) & 1u;
     case ecl_variable::chapter: return session.clamped_chapter();
     case ecl_variable::total_miss_count: return player_table().clamped_miss_count();
     case ecl_variable::achievement_mode: return achievement_stage_mode;
@@ -171,7 +172,7 @@ std::int32_t EnemyInf::read_integer(std::int32_t index) {
     case ecl_variable::player_side: return player_index;
     case ecl_variable::stone_gauge: return player_record(0)->clamped_stone_gauge();
     case ecl_variable::main_stone_color: return player_record(0)->main_stone_value() / 2;
-    case ecl_variable::on_screen: return (state.flags.extra_state_word >> 6) & 1u;
+    case ecl_variable::on_screen: return (state.flags.extra_state_word >> enemy_extra_flag::on_screen_bit) & 1u;
     case ecl_variable::side0_bullet_count: return bullet_controller(0)->count();
     case ecl_variable::side0_card_active: return card(0)->active();
     case ecl_variable::side0_boss_present: return enemy_controller(0)->graze_reward_active();

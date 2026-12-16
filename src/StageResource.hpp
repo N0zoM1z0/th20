@@ -255,7 +255,7 @@ struct StageResourceFlags {
     std::uint32_t fading : 1;
     std::uint32_t hidden : 1;
     std::uint32_t primary_rotation : 1;
-    std::uint32_t reserved_flags_high : 27;
+    std::uint32_t : 27;
     StageResourceFlags() noexcept;
 };
 static_assert(sizeof(StageResourceFlags) == sizeof(std::uint32_t));

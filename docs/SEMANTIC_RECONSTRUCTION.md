@@ -146,6 +146,17 @@ the acceptance evidence; a name is supported by its evidence record.
   variable still uses a number, or another switch with numeric labels is
   neither planned nor listed in `keep-*.tsv`.
 - `check_unread_names.py` fails when an `unread_*`/`unused_*` name is read.
+- The same tool names flag bits: `flags-*.tsv` (domain, bit, width, name)
+  becomes a mask and a `_bit` position per name, and `flag-targets-*.tsv`
+  lists the flag words whose masks it rewrites (`|=`, `&= ~`, `&`, `^=`, `=`,
+  `==`, `(w >> N) & K`, and both arms of `w |= c ? M : N`); a `mask` row names
+  a combination (`input_button::system_buttons`). `arguments-*.tsv` names
+  literal call arguments (input masks, priorities, screen effects).
+- `name_d3d_states.py` writes Direct3D render, sampler and texture-stage
+  states, their values and FVF codes with the pinned SDK's names
+  (`D3DRS_SRCBLEND, D3DBLEND_SRCALPHA`); `--check` fails on a number.
+- `split_bit_placeholders.py SPEC` splits a filler bit-field (`middle:6`) into
+  the flag domain's names, with anonymous `: N` padding for the gaps.
 - `member_offsets.py HEADER CLASS` prints compiler member offsets;
   `include_closure.py` and `replay_sources.py` replay a header's closure.
 
@@ -170,6 +181,12 @@ units large enough that MSVC ordered the string literals of
 `StageClear.cpp` differently, which moved a literal the original packs.
 A switch whose values are plain indices or a random pick stays numeric and
 is listed in a `keep-*.tsv` file with the reason.
+
+Flag words are protocol too. A bit that code sets or tests has a name in its
+flag domain and, where the word has a bit-field view, a field of the same
+name; bits nothing uses are anonymous padding (`std::uint32_t : 25;`), never a
+filler name such as `upper` or `reserved`. Masks keep their expression shape
+(`flags &= ~bullet_flag::frozen`), so the generated code does not change.
 
 ## Batch record
 

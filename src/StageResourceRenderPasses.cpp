@@ -1,3 +1,5 @@
+#include "AnimationProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "StageResource.hpp"
 #include "Graphics.hpp"
 #include "SprtCtrlInf.hpp"
@@ -119,7 +121,7 @@ std::int32_t BackGroundInf::draw_background_early() {
 
     if (state_flags.fading) {
         if (static_cast<std::int32_t>(fade_timer) < 30) {
-            screen_effect_priority(3, 30, 0, 0, 0, 10);
+            screen_effect_priority(screen_effect::fade_out, 30, 0, 0, 0, draw_priority::renderer_group_3);
             state_flags.active = 1;
             fade_timer = 1;
         } else {

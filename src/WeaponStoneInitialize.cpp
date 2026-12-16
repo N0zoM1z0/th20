@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "WeaponStoneInfo.hpp"
 #include "Session.hpp"
 #include "FunctionChainController.hpp"
@@ -38,8 +39,8 @@ std::int32_t WeaponStoneInf::initialize(std::int32_t index) {
         report_log_message(&diagnostic_log,corrupt_data_message);
         return -1;
     }
-    update_node=register_update(0x1b,weapon_stone_update_callback,this);
-    draw_node=register_draw(0x37,weapon_stone_draw_callback,this);
+    update_node=register_update(update_priority::weapon_stones,weapon_stone_update_callback,this);
+    draw_node=register_draw(draw_priority::weapon_stones,weapon_stone_draw_callback,this);
     configure_from_record(1);
     configure_from_record(0);
     active_frames=0;

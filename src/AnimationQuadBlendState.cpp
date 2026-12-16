@@ -17,36 +17,36 @@ void SprtCtrlInf::select_render_color_mode(std::uint8_t mode) {
         // shares mode zero's code.
         case anm_texture_combine_mode::modulate:
         default:
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG1, 2);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG2, 0);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG1, 2);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG2, 0);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAOP, 4);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLOROP, 4);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
             break;
         case anm_texture_combine_mode::modulate_texture_factor:
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG1, 2);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG2, 3);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG1, 2);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG2, 3);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAOP, 4);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLOROP, 4);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_TFACTOR);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_TFACTOR);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
             break;
         case anm_texture_combine_mode::diffuse_only:
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG1, 0);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG2, 0);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG1, 0);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG2, 0);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAOP, 2);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLOROP, 2);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
             break;
         case anm_texture_combine_mode::modulate_color_diffuse_alpha:
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG1, 2);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG2, 0);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG1, 2);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG2, 0);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAOP, 3);
-            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLOROP, 4);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG2);
+            process_graphics.get_device()->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
             break;
         }
         *reinterpret_cast<std::uint8_t*>(this) = mode;

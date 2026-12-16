@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "TextLine.hpp"
 #include "WindowState.hpp"
 #include "TextJob.hpp"
@@ -67,12 +68,12 @@ std::int32_t AsciiInf::initialize() {
         report_log_message(&diagnostic_log, "\x83""f\x81""[\x83""^\x82\xaa\x89\xf3\x82\xea\x82\xc4\x82\xa2\x82\xdc\x82\xb7\r\n");
         return -1;
     }
-    update_node = register_update_disabled(8, ascii_update_callback, this);
-    draw_node = register_draw_disabled(102, ascii_draw_main_callback, this);
-    transition_draw_node = register_draw_disabled(61, ascii_draw_transition_callback, this);
-    layer2_draw_node = register_draw_disabled(84, ascii_draw_layer2_callback, this);
-    layer3_draw_node = register_draw_disabled(75, ascii_draw_layer3_callback, this);
-    layer4_draw_node = register_draw_disabled(85, ascii_draw_layer4_callback, this);
+    update_node = register_update_disabled(update_priority::ascii, ascii_update_callback, this);
+    draw_node = register_draw_disabled(draw_priority::ascii, ascii_draw_main_callback, this);
+    transition_draw_node = register_draw_disabled(draw_priority::ascii_transition, ascii_draw_transition_callback, this);
+    layer2_draw_node = register_draw_disabled(draw_priority::ascii_layer2, ascii_draw_layer2_callback, this);
+    layer3_draw_node = register_draw_disabled(draw_priority::ascii_layer3, ascii_draw_layer3_callback, this);
+    layer4_draw_node = register_draw_disabled(draw_priority::ascii_layer4, ascii_draw_layer4_callback, this);
     animation_file->initialize_sprite(&glyph_sprite, 0);
     animation_file->initialize_sprite(&unused_script_sprite, 98);
     texture_size.x = 2048;

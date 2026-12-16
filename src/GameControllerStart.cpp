@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "SystemProtocol.hpp"
 #include "PauseInf.hpp"
 #include "ReplayRecords.hpp"
@@ -31,8 +32,8 @@ TaskInf* front_task();
 TaskInf* pause_task();
 
 std::int32_t GameInf::initialize_first_frame() {
-    game_flags.bits |= 0x4000000u;
-    if (game_flags.bits >> 3 & 1u) {
+    game_flags.bits |= game_flag::stage_in_progress;
+    if (game_flags.bits >> game_flag::load_failed_bit & 1u) {
         process_graphics.bail_out();
         process_graphics.request_scene(scene::quit);
         return 1;
@@ -41,10 +42,10 @@ std::int32_t GameInf::initialize_first_frame() {
     if (secondary_stage_background) {
         static_cast<BackGroundInf*>(secondary_stage_background)->begin_fade_out();
         process_stage_resource->begin_fade_in();
-        game_flags.bits |= 0x1000u;
+        game_flags.bits |= game_flag::stage_reset_deferred;
         current_front->clear_stage_handle();
     } else {
-        game_flags.bits &= ~0x1000u;
+        game_flags.bits &= ~game_flag::stage_reset_deferred;
         {
             bullet_controller(0)->reset_for_stage();
             player(0)->reset_initial_state();
@@ -75,7 +76,7 @@ std::int32_t GameInf::initialize_first_frame() {
             static_cast<TaskInf*>(card(0))->enable();
             particle_effect_info_for_session(0)->enable();
         }
-        if (!session.is_spell_practice() && !(session.flags.bits >> 5 & 1u))
+        if (!session.is_spell_practice() && !(session.flags.bits >> session_flag::demo_playing_bit & 1u))
             process_graphics.play_front_dialogue_voice(0,current_stage_definition->voice_ids[0]);
         session.set_stage_restart(0);
         session.set_unused_restart_flag(0);
@@ -89,8 +90,8 @@ std::int32_t GameInf::initialize_first_frame() {
 }
 
 std::int32_t GameInf::prepare_stage_frame() {
-    if (game_flags.bits >> 12 & 1u) {
-        game_flags.bits &= ~0x1000u;
+    if (game_flags.bits >> game_flag::stage_reset_deferred_bit & 1u) {
+        game_flags.bits &= ~game_flag::stage_reset_deferred;
         bullet_controller(0)->reset_for_stage();
         player(0)->reset_initial_state();
         item_controller(0)->initialize_pool();
@@ -121,7 +122,7 @@ std::int32_t GameInf::prepare_stage_frame() {
 }
 
 void BackGroundInf::begin_fade_out() {
-    screen_effect_priority(2,30,0,0,0,10);
+    screen_effect_priority(screen_effect::fade_in,30,0,0,0,draw_priority::renderer_group_3);
     fade_timer=30;
     state_flags.hide_on_fade = 1;
 }

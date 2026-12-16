@@ -91,9 +91,9 @@ std::int32_t ReplayInf::initialize(std::int32_t mode, const char* filename) {
         stage->table = player_table();
         for (std::int32_t i = 0; i < 20; ++i) stage->spell_times[i] = i * 0xdeaddeadu;
         summary->continues = session.clamped_continue_count();
-        update_node = register_update_disabled(21, replay_record_frame, this);
-        extra_node = register_update_disabled(46, replay_update_overlay, this);
-        draw_node = register_draw_disabled(91, replay_draw_overlay, this);
+        update_node = register_update_disabled(update_priority::replay, replay_record_frame, this);
+        extra_node = register_update_disabled(update_priority::replay_overlay, replay_update_overlay, this);
+        draw_node = register_draw_disabled(draw_priority::replay_overlay, replay_draw_overlay, this);
         recording_index = session.clamped_stage();
         frame_count = -1;
     } else if (replay_mode == replay_mode::playback) {
@@ -117,9 +117,9 @@ std::int32_t ReplayInf::initialize(std::int32_t mode, const char* filename) {
         player_table() = stage->table;
         if (session.clamped_practice_spell() >= 0) session.set_practice_mode(practice_kind::spell);
         else session.set_practice_mode(practice_kind::none);
-        update_node = register_update_disabled(21, replay_play_frame, this);
-        extra_node = register_update_disabled(46, replay_update_overlay, this);
-        draw_node = register_draw_disabled(91, replay_draw_overlay, this);
+        update_node = register_update_disabled(update_priority::replay, replay_play_frame, this);
+        extra_node = register_update_disabled(update_priority::replay_overlay, replay_update_overlay, this);
+        draw_node = register_draw_disabled(draw_priority::replay_overlay, replay_draw_overlay, this);
         recording_index = -1;
     } else if (replay_mode == replay_mode::summary_only && read_file(filename) != 0) {
         return -1;

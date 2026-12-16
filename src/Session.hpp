@@ -6,13 +6,10 @@ namespace th20 {
 struct SessionFlags {
     union {
         std::uint32_t bits;
-        struct { std::uint32_t stage_restart:1, unused_restart_flag:1, advancing_stage:1, upper:29; } fields;
         struct {
-            std::uint32_t lower:4, continuing:1, upper:27;
-        } continuing_fields;
-        struct {
-            std::uint32_t lower:5, demo_playing:1, unused_demo_flag:1, upper:25;
-        } demo_fields;
+            std::uint32_t stage_restart:1, unused_restart_flag:1, advancing_stage:1,
+                high_score_beaten:1, continuing:1, demo_playing:1, unused_demo_flag:1, :25;
+        } fields;
     };
 };
 // Two PlayerRecord values; alignment adds a trailing four-byte gap.

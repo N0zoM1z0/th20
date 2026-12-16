@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
 #include "ClockScalar.hpp"
@@ -18,29 +19,29 @@ void SprtGroupInf::bind_animation(SprtInf* animation, std::int32_t script, SprtI
     animation->update();
 }
 float SprtInf::slowdown() {
-    if (root && !((base.flags.state_flags >> 12) & 1u)) return root->slowdown();
+    if (root && !((base.flags.state_flags >> anm_state_flag::detached_from_root_bit) & 1u)) return root->slowdown();
     else return local_slowdown;
 }
 void SprtInf::update_motion() {
     if (base.rotation_speed.x != 0.0f) {
         base.rotation.x = add_angles(base.rotation.x, base.rotation_speed.x * float(default_timer_clock));
-        base.flags.state_flags |= 2u;
+        base.flags.state_flags |= anm_state_flag::rotation_dirty;
     }
     if (base.rotation_speed.y != 0.0f) {
         base.rotation.y = add_angles(base.rotation.y, base.rotation_speed.y * float(default_timer_clock));
-        base.flags.state_flags |= 2u;
+        base.flags.state_flags |= anm_state_flag::rotation_dirty;
     }
     if (base.rotation_speed.z != 0.0f) {
         base.rotation.z = add_angles(base.rotation.z, base.rotation_speed.z * float(default_timer_clock));
-        base.flags.state_flags |= 2u;
+        base.flags.state_flags |= anm_state_flag::rotation_dirty;
     }
     if (base.scale_speed.y != 0.0f) {
         base.scale.y += base.scale_speed.y * float(default_timer_clock);
-        base.flags.state_flags |= 4u;
+        base.flags.state_flags |= anm_state_flag::scale_dirty;
     }
     if (base.scale_speed.x != 0.0f) {
         base.scale.x += base.scale_speed.x * float(default_timer_clock);
-        base.flags.state_flags |= 4u;
+        base.flags.state_flags |= anm_state_flag::scale_dirty;
     }
     if (base.u_scroll_speed != 0.0f) {
         base.texture_offset_u += base.u_scroll_speed * float(default_timer_clock);
@@ -55,7 +56,7 @@ void SprtInf::update_motion() {
 }
 void SprtInf::update_interpolations() {
     if (base.position_interpolation.duration_value()) {
-        if (!((base.flags.state_flags >> 6) & 1u)) base.position = base.position_interpolation.sample();
+        if (!((base.flags.state_flags >> anm_state_flag::position_writes_offset_bit) & 1u)) base.position = base.position_interpolation.sample();
         else base.position_offset = base.position_interpolation.sample();
     }
     if (base.color_interpolation.duration_value()) {
@@ -66,19 +67,19 @@ void SprtInf::update_interpolations() {
     }
     if (base.alpha_interpolation.duration_value()) base.color_channels.alpha = static_cast<std::uint8_t>(base.alpha_interpolation.sample());
     if (base.scale_interpolation.duration_value()) {
-        base.scale = base.scale_interpolation.sample(); base.flags.state_flags |= 4u;
+        base.scale = base.scale_interpolation.sample(); base.flags.state_flags |= anm_state_flag::scale_dirty;
     }
     if (base.secondary_scale_interpolation.duration_value()) {
-        base.secondary_scale = base.secondary_scale_interpolation.sample(); base.flags.state_flags |= 4u;
+        base.secondary_scale = base.secondary_scale_interpolation.sample(); base.flags.state_flags |= anm_state_flag::scale_dirty;
     }
     if (base.uv_scale_interpolation.duration_value()) {
-        base.uv_scale = base.uv_scale_interpolation.sample(); base.flags.state_flags |= 8u;
+        base.uv_scale = base.uv_scale_interpolation.sample(); base.flags.state_flags |= anm_state_flag::uv_scale_dirty;
     }
     if (base.rotation_interpolation.duration_value()) {
-        base.rotation = base.rotation_interpolation.sample(); base.flags.state_flags |= 2u;
+        base.rotation = base.rotation_interpolation.sample(); base.flags.state_flags |= anm_state_flag::rotation_dirty;
     }
     if (base.rotation_z_interpolation.duration_value()) {
-        base.rotation.z = float(base.rotation_z_interpolation.sample()); base.flags.state_flags |= 2u;
+        base.rotation.z = float(base.rotation_z_interpolation.sample()); base.flags.state_flags |= anm_state_flag::rotation_dirty;
     }
     if (base.secondary_color_interpolation.duration_value()) {
         base.secondary_color_interpolation.sample();

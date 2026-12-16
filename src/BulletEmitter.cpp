@@ -177,7 +177,7 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
     }
     bullet->position.z=constants::one_tenth;
     bullet->state=bullet_state::active;
-    bullet->flags.bits|=1u;
+    bullet->flags.bits|=bullet_flag::in_use;
     bullet->state_timer=0;
     bullet->lifetime_timer=0;
     bullet->collision_cooldown=0;
@@ -187,9 +187,9 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
     bullet->bullet_color_index=static_cast<std::int16_t>(shot.color);
     bullet->bullet_type=static_cast<std::int16_t>(shot.type);
     bullet->unread_word_after_state=0;
-    bullet->flags.bits&=~8u;
-    bullet->flags.bits&=~4u;
-    bullet->flags.bits|=2u;
+    bullet->flags.bits&=~bullet_flag::deactivate_on_update;
+    bullet->flags.bits&=~bullet_flag::cleared_on_spawn;
+    bullet->flags.bits|=bullet_flag::collision_enabled;
     bullet->graze_interval=60;
     bullet->graze_timer=0;
     bullet->graze_contact_timer=0;
@@ -204,7 +204,7 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
     // Load the script directly (not via bind_animation); the script is
     // resolved through type_to_script (0x004856C0).
     file->load_script(bullet->animation,type_to_script(shot.type));
-    bullet->flags.bits|=0x10u;
+    bullet->flags.bits|=bullet_flag::circular_collision;
     bullet->animation->base.flags.placement_bits.viewport_placement_mode=anm_viewport_placement::centered_playfield;
 
     // The style entry (0x158 bytes) is indexed afresh at each use.
@@ -221,7 +221,7 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
         // Map the color through bullet_cancel_scripts_by_color.
         bullet->cancel_script=bullet_cancel_scripts_by_color[shot.color];
         break;
-      case BulletCancelBehavior::no_cancel_script: bullet->cancel_script=-1;bullet->flags.bits|=0x10u;break;
+      case BulletCancelBehavior::no_cancel_script: bullet->cancel_script=-1;bullet->flags.bits|=bullet_flag::circular_collision;break;
       case BulletCancelBehavior::fixed_blue_cancel: bullet->cancel_script=18;break;
       case BulletCancelBehavior::fixed_red_cancel: bullet->cancel_script=8;break;
       case BulletCancelBehavior::color_entry_script:
@@ -229,13 +229,13 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
         // not shot.type.
         bullet->cancel_script=bullet_styles[static_cast<std::int16_t>(bullet->bullet_type)].colors[shot.color].words[BulletColorStyle::cancel_script_index];
         bullet->color=bullet_styles[static_cast<std::int16_t>(bullet->bullet_type)].colors[shot.color].words[BulletColorStyle::graze_color_index];
-        bullet->flags.bits|=0x10u;break;
-      case BulletCancelBehavior::fixed_red_large_cancel: bullet->cancel_script=263;bullet->flags.bits|=0x10u;break;
-      case BulletCancelBehavior::fixed_magenta_large_cancel: bullet->cancel_script=266;bullet->flags.bits|=0x10u;break;
-      case BulletCancelBehavior::fixed_blue_large_cancel: bullet->cancel_script=269;bullet->flags.bits|=0x10u;break;
-      case BulletCancelBehavior::fixed_yellow_large_cancel: bullet->cancel_script=278;bullet->flags.bits|=0x10u;break;
+        bullet->flags.bits|=bullet_flag::circular_collision;break;
+      case BulletCancelBehavior::fixed_red_large_cancel: bullet->cancel_script=263;bullet->flags.bits|=bullet_flag::circular_collision;break;
+      case BulletCancelBehavior::fixed_magenta_large_cancel: bullet->cancel_script=266;bullet->flags.bits|=bullet_flag::circular_collision;break;
+      case BulletCancelBehavior::fixed_blue_large_cancel: bullet->cancel_script=269;bullet->flags.bits|=bullet_flag::circular_collision;break;
+      case BulletCancelBehavior::fixed_yellow_large_cancel: bullet->cancel_script=278;bullet->flags.bits|=bullet_flag::circular_collision;break;
     }
-    bullet->flags.bits &= ~0x1800u;
+    bullet->flags.bits &= ~bullet_flag::effect_mode;
     bullet->draw_group=bullet_styles[shot.type].draw_group;
     // Uses alternate_sound (metadata+0x40), not +0x44.
     bullet->sound_effect_index=metadata_source->alternate_sound;

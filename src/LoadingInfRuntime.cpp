@@ -21,13 +21,13 @@ bool game_file_exists(const char* path);
 
 
 std::int32_t LoadingInf::update() {
-    if ((flags >> 1) & 1u) {
+    if ((flags >> task_flag::first_update_pending_bit) & 1u) {
         process_graphics.create_surface_targets();
         window_state.present_sleep_profile = 1;
         current_ascii->enable();
         process_graphics.flags.redirect_scene_requests = 0;
         process_graphics.set_next_scene(scene::title);
-        flags &= ~2u;
+        flags &= ~task_flag::first_update_pending;
     }
     return 1;
 }
@@ -54,8 +54,8 @@ std::int32_t loading_draw(void* loading) {
 }
 
 std::int32_t LoadingInf::initialize() {
-    update_node = register_update_disabled(7, loading_update, this);
-    draw_node = register_draw_disabled(88, loading_draw, this);
+    update_node = register_update_disabled(update_priority::loading, loading_update, this);
+    draw_node = register_draw_disabled(draw_priority::loading, loading_draw, this);
     { create_progress_save_manager(); }
     {
         auto& owned_worker = worker;

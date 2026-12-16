@@ -36,7 +36,7 @@ std::int32_t Bullet::advance_repeated_speed_angle() {
         if (static_cast<std::int32_t>(commands.at(3).counter_or_edges) >=
             static_cast<std::int32_t>(commands.at(3).limit_or_mode)) {
             polar(velocity,static_cast<float>(angle),new_speed);
-            command_flags.words.low &= ~0x10u;
+            command_flags.words.low &= ~bullet_command_flag::repeated_speed_angle;
             return 1;
         }
     } else {

@@ -61,7 +61,7 @@ static_assert(offsetof(WindowState, scale) == 0x20C0);
 
 
 std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
-    if ((animation->base.flags.state_flags & 1u) == 0) return -1;
+    if ((animation->base.flags.state_flags & anm_state_flag::drawing_enabled) == 0) return -1;
     if (animation->callback) animation->callback->draw();
     if (!animation_draw_enabled(animation)) return -1;
     if (animation->retirement_state != anm_retirement_state::alive) return -1;
@@ -169,7 +169,7 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
     float height = animation->height();
     animation->position(position);
     if (animation->parent &&
-        ((animation->base.flags.state_flags >> 12) & 1u) == 0) {
+        ((animation->base.flags.state_flags >> anm_state_flag::detached_from_root_bit) & 1u) == 0) {
         angle += animation->parent->rotation_z_value();
     }
     this->bind_native_texture_state(animation);

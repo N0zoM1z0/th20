@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "EnemyController.hpp"
 #include "EclFileLoader.hpp"
 #include "Context.hpp"
@@ -44,7 +45,7 @@ std::int32_t __cdecl enemy_controller_draw_callback(void* owner) {
 std::int32_t __cdecl enemy_controller_update_callback(void* owner) {
     if (!current_game_controller) return 1;
     if (current_game_controller->update_suppressed()) return 1;
-    if ((current_game_controller->game_flags.bits >> 11) & 1u) return 1;
+    if ((current_game_controller->game_flags.bits >> game_flag::object_updates_frozen_bit) & 1u) return 1;
     if (current_game_controller->animation_frozen()) return 1;
     if (current_game_controller->stage_finish_requested()) return 1;
     if (current_game_controller->combat_frozen()) return 1;
@@ -62,8 +63,8 @@ std::int32_t EnemyCtrlInf::initialize(std::int32_t index, const char* filename) 
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\enemy.cpp:205 EclResourceInf");
     { static_cast<EclResourceInf*>(loader)->bind_player(index); }
     loader->load(filename);
-    update_node = register_update_disabled(36, enemy_controller_update_callback, this);
-    draw_node = register_draw_disabled(23, enemy_controller_draw_callback, this);
+    update_node = register_update_disabled(update_priority::enemy_controller, enemy_controller_update_callback, this);
+    draw_node = register_draw_disabled(draw_priority::enemy_controller, enemy_controller_draw_callback, this);
     data.unread_update_clock = 0;
     data.spawn_limit = 99999;
     nonboss_collision_disabled = 0;

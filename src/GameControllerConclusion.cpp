@@ -14,7 +14,7 @@ namespace th20 {
 extern std::int32_t achievement_stage_mode;
 
 void GameInf::request_stage_finish() {
-    game_flags.bits |= 0x80;
+    game_flags.bits |= game_flag::stage_finish_requested;
     finish_frames = 0;
 }
 

@@ -6,7 +6,9 @@
 // docs/semantic-name-proposals/protocol-*.tsv, where each value cites
 // the handler it is named from. Each domain is an unscoped enum in its
 // own namespace, so a dispatcher switches on the raw value with named
-// labels: `case ecl_opcode::wait_frames:`.
+// labels: `case ecl_opcode::wait_frames:`. A flag domain
+// (docs/semantic-name-proposals/flags-*.tsv) gives each bit a mask and
+// its position: `flags |= enemy_state_flag::bomb_shield`.
 namespace th20 {
 namespace ascii_font {
 enum : std::int32_t {

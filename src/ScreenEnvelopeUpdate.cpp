@@ -1,5 +1,6 @@
 // ScreenInf mode-0 envelope callback (0x004244C0). Screen values are
 // written into the Graphics viewport points.
+#include "SystemProtocol.hpp"
 #include "ScreenInf.hpp"
 #include "WindowState.hpp"
 #include "Graphics.hpp"
@@ -16,9 +17,9 @@ std::int32_t __cdecl screen_update_envelope(void* task) {
     if (current_game_controller!=nullptr) {
         if (current_game_controller->update_suppressed()!=0 ||
             current_game_controller->animation_frozen()!=0 ||
-            ((current_game_controller->game_flags.bits>>4)&1u)!=0 ||
-            ((current_game_controller->game_flags.bits>>5)&1u)!=0 ||
-            ((current_game_controller->game_flags.bits>>6)&1u)!=0) return 1;
+            ((current_game_controller->game_flags.bits>>game_flag::paused_bit)&1u)!=0 ||
+            ((current_game_controller->game_flags.bits>>game_flag::gameplay_halted_bit)&1u)!=0 ||
+            ((current_game_controller->game_flags.bits>>game_flag::stage_clearing_bit)&1u)!=0) return 1;
     } else {
         return 1;
     }

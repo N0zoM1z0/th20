@@ -9,7 +9,11 @@ namespace th20 {
 struct CardFlags {
     union {
         std::uint32_t bits;
-        struct { std::uint32_t lower:8, info_at_bottom:1, keep_stage_background:1, upper:22; } fields;
+        struct {
+            std::uint32_t active:1, bonus_available:1, info_displaced:1, bonus_frozen:1,
+                effect_removed:1, bomb_active:1, clock_running:1, timed_out:1, info_at_bottom:1,
+                keep_stage_background:1, :22;
+        } fields;
     };
 };
 

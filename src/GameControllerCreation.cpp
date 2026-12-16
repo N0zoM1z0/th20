@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "WindowState.hpp"
 #include "GameControllerCreation.hpp"
 #include "GameController.hpp"
@@ -19,7 +20,7 @@ GameInf* create_game_controller(std::int32_t replay_mode) {
     process_graphics.get_device()->EvictManagedResources();
     current_game_controller = controller;
     controller->replay_mode = replay_mode;
-    controller->game_flags.bits |= 4u;
+    controller->game_flags.bits |= game_flag::loading;
     TaskInf* weapon = weapon_stone_info(0);
     weapon->disable();
     TaskInf* menu = stone_menu_info();

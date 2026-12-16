@@ -1,3 +1,4 @@
+#include "MenuProtocol.hpp"
 #include "Timer.hpp"
 
 namespace th20 {
@@ -5,10 +6,10 @@ namespace th20 {
 // current/previous fields.
 
 void Timer::set(float value) {
-    if (!(flags & 1u)) {
+    if (!(flags & timer_flag::initialized)) {
         reset();
         set_mode(0);
-        flags |= 1u;
+        flags |= timer_flag::initialized;
     }
     current = static_cast<std::int32_t>(value);
     current_fraction = value;

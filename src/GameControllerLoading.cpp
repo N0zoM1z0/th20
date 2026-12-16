@@ -38,7 +38,7 @@ std::int32_t starting_new_game();
 std::int32_t delay_before_loading() { return starting_new_game() == 0 ? 1 : 0; }
 
 void GameInf::set_unread_game_flag(std::uint32_t value) {
-    game_flags.unread_flag_view.unread_flag = value;
+    game_flags.fields.unread_flag = value;
 }
 Player* create_player(std::int32_t index);
 class BackGroundInf;
@@ -64,7 +64,7 @@ std::int32_t GameInf::load() {
     load_stage = 0;
     clear_stage_clearing();
     ++load_stage;
-    game_flags.bits |= 4u;
+    game_flags.bits |= game_flag::loading;
     // Read the signed field at +0x18 of the first 0x28-byte renderer slot.
     // Only the observed byte stride and field are modeled here.
     while (*reinterpret_cast<const std::int32_t*>(
@@ -76,8 +76,8 @@ std::int32_t GameInf::load() {
     process_graphics.surface_sprite_0->interrupt(2);
     process_graphics.surface_sprite_0->update();
     default_timer_clock.set(1.0f);
-    current_game_controller->game_flags.bits &= ~0x80u;
-    current_game_controller->game_flags.bits &= ~0x40u;
+    current_game_controller->game_flags.bits &= ~game_flag::stage_finish_requested;
+    current_game_controller->game_flags.bits &= ~game_flag::stage_clearing;
     set_unread_game_flag(0);
     player_table().set_stage_frames(0);
     player_table().set_music_frames(0);
@@ -172,8 +172,8 @@ std::int32_t GameInf::load() {
             session.set_high_score(session.current_score());
     }
 
-    update_node = register_update_disabled(19, game_update_callback, this);
-    draw_node = register_draw_disabled(2, game_draw_callback, this);
+    update_node = register_update_disabled(update_priority::game_controller, game_update_callback, this);
+    draw_node = register_draw_disabled(draw_priority::game_controller, game_draw_callback, this);
     configuration = process_graphics.configuration;
     session.set_stage(current_stage_definition->stage);
     background_filename = current_stage_definition->background_file;
@@ -212,7 +212,7 @@ std::int32_t GameInf::load() {
     if (!create_bomb_controller(0)) goto failed;
     if (!create_card(0)) goto failed;
     progress_save_manager->commit();
-    if (!(session.flags.bits >> 5 & 1u)) {
+    if (!(session.flags.bits >> session_flag::demo_playing_bit & 1u)) {
         if (!session.is_spell_practice()) process_graphics.stop_background_music();
         process_graphics.preload_stage_music(0, current_stage_definition->music_paths[0]);
         process_graphics.preload_stage_music(1, current_stage_definition->music_paths[1]);
@@ -226,7 +226,7 @@ std::int32_t GameInf::load() {
     player(0)->rebuild_option_animations(-1);
     unread_load_value = 60;
     process_graphics.finish_load();
-    game_flags.bits &= ~4u;
+    game_flags.bits &= ~game_flag::loading;
     session.set_stage_restart(0);
     session.set_advancing_stage(0);
     session.set_continuing(0);
@@ -246,7 +246,7 @@ std::int32_t GameInf::load() {
     return 0;
 
 failed:
-    game_flags.bits |= 8u;
+    game_flags.bits |= game_flag::load_failed;
     process_graphics.fail_load();
     process_graphics.worker_0.close_and_detach();
     static_cast<TaskInf*>(this)->enable();

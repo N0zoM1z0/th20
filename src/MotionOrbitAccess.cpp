@@ -1,3 +1,5 @@
+#include "AnimationProtocol.hpp"
+#include "MenuProtocol.hpp"
 #include "Motion.hpp"
 
 namespace th20 {
@@ -12,7 +14,7 @@ void Motion::set_ellipse_ratio(float value) { ellipse_aspect = value; }
 void Motion::set_motion_x(float value) { mode_vector.x = value; }
 void Motion::set_motion_y(float value) { mode_vector.y = value; }
 
-int Motion::is_wave() const { return (flags.bits & 0xfu) == 4 ? 1 : 0; }
+int Motion::is_wave() const { return (flags.bits & motion_flag::mode) == motion_mode::wave ? 1 : 0; }
 
 void Motion::update_position_from_state() {
     if (is_wave())

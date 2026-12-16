@@ -1,4 +1,5 @@
 #include "AnimationProtocol.hpp"
+#include "MenuProtocol.hpp"
 #include "SystemProtocol.hpp"
 #include "HudGauge.hpp"
 #include "Animation.hpp"
@@ -51,7 +52,7 @@ void FrontInf::enable() {
             timer_digit_handles[i] = current_ascii->current_animation_file()->spawn(
                 nullptr, i + 2, -1, &timer_digits[i]);
             (timer_digits[i])->disable_drawing_recursively();
-            AnimationFlagByte0B& placement = (timer_digits[i])->base.flags.placement_bits;
+            AnimationPlacementBits& placement = (timer_digits[i])->base.flags.placement_bits;
             placement.viewport_placement_mode = anm_viewport_placement::window;
         }
     }
@@ -69,14 +70,14 @@ void FrontInf::enable() {
     if (enemy_marker_handle == 0)
         enemy_marker_handle = front_file->spawn("front", 100, -1, nullptr);
     if ((session.clamped_stage() == 1 && current_game_controller->replay_mode_value() == replay_mode::recording &&
-         session.clamped_continue_count() == 0) || ((front_flags.bits >> 13) & 1) != 0) {
+         session.clamped_continue_count() == 0) || ((front_flags.bits >> front_flag::show_collection_hint_bit) & 1) != 0) {
         SprtID marker = front_file->spawn("front", 57, -1, nullptr);
         FVector position;
         position.x = 0.0f;
         position.y = player(0)->collection_line_y_value() * 2.0f - 80.0f;
         position.z = 0.0f;
         marker.set_position(position);
-        front_flags.bits &= ~0x2000u;
+        front_flags.bits &= ~front_flag::show_collection_hint;
     }
     if (starting_new_game() != 0) {
         start_difficulty_banner = front_file->spawn("front", session.mode() + 69, -1, nullptr);

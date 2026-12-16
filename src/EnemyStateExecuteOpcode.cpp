@@ -1,6 +1,7 @@
 // EnemyState ECL opcode interpreter.
 #include "AnimationProtocol.hpp"
 #include "EclProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "EnemyState.hpp"
@@ -102,10 +103,10 @@ int EnemyState::execute_opcode() {
         spawn_from_opcode();
         break;
     case ecl_opcode::enable_child_parent_link:
-        flags.extra_state_word |= 4u;
+        flags.extra_state_word |= enemy_extra_flag::link_spawned_children;
         break;
     case ecl_opcode::disable_child_parent_link:
-        flags.extra_state_word &= ~4u;
+        flags.extra_state_word &= ~enemy_extra_flag::link_spawned_children;
         break;
     case ecl_opcode::set_follow_parent:
         flags.extra_state_bits.follow_parent = static_cast<std::uint32_t>(integer_argument(0));
@@ -311,7 +312,7 @@ int EnemyState::execute_opcode() {
         if (flags.script_bits.intangible)
             animations[index].handle.disable_drawing_recursively();
         if (index == 0) {
-            flags.state_word |= 0x10u;
+            flags.state_word |= enemy_state_flag::directional_animation;
             base_animation_script = script;
             horizontal_direction = 0;
             main_animation_script = script;
@@ -332,7 +333,7 @@ int EnemyState::execute_opcode() {
         horizontal_direction = 0;
         main_animation_script = base_animation_script;
         main_animation_file = animation_file_index;
-        flags.state_word &= ~0x10u;
+        flags.state_word &= ~enemy_state_flag::directional_animation;
         break;
     }
     case ecl_opcode::set_animation_base_variant_default: {
@@ -971,14 +972,14 @@ int EnemyState::execute_opcode() {
         break;
     }
     case ecl_opcode::set_movement_limit:
-        flags.state_word |= 2u;
+        flags.state_word |= enemy_state_flag::movement_limited;
         movement_limit.x = float_argument(0);
         movement_limit.y = float_argument(1);
         movement_limit.width = float_argument(2);
         movement_limit.height = float_argument(3);
         break;
     case ecl_opcode::clear_movement_limit:
-        flags.state_word &= ~2u;
+        flags.state_word &= ~enemy_state_flag::movement_limited;
         break;
     case ecl_opcode::set_shot_safe_distance:
         shot_safe_distance_squared = float_argument(0);
@@ -1059,20 +1060,20 @@ int EnemyState::execute_opcode() {
         break;
     case ecl_opcode::set_enemy_flags: {
         const auto bits = static_cast<std::uint32_t>(integer_argument(0));
-        flags.script_bits.hurtbox_disabled |= (bits & 1u) ? 1u : 0u;
-        flags.script_bits.hitbox_disabled |= (bits & 2u) ? 1u : 0u;
-        flags.script_bits.survives_offscreen_x |= (bits & 4u) ? 1u : 0u;
-        flags.script_bits.survives_offscreen_y |= (bits & 8u) ? 1u : 0u;
-        flags.script_bits.invincible |= (bits & 0x10u) ? 1u : 0u;
-        flags.script_bits.intangible |= (bits & 0x20u) ? 1u : 0u;
-        flags.script_bits.unread_script_flag |= (bits & 0x40u) ? 1u : 0u;
-        flags.script_bits.immortal |= (bits & 0x80u) ? 1u : 0u;
-        flags.script_bits.always_cleared |= (bits & 0x100u) ? 1u : 0u;
-        flags.script_bits.grazeable |= (bits & 0x200u) ? 1u : 0u;
-        flags.script_bits.clear_exempt |= (bits & 0x400u) ? 1u : 0u;
-        flags.script_bits.bomb_defeats |= (bits & 0x800u) ? 1u : 0u;
-        flags.script_bits.rectangular_hitbox |= (bits & 0x1000u) ? 1u : 0u;
-        flags.script_bits.no_damage_flash |= (bits & 0x2000u) ? 1u : 0u;
+        flags.script_bits.hurtbox_disabled |= (bits & enemy_script_flag::hurtbox_disabled) ? 1u : 0u;
+        flags.script_bits.hitbox_disabled |= (bits & enemy_script_flag::hitbox_disabled) ? 1u : 0u;
+        flags.script_bits.survives_offscreen_x |= (bits & enemy_script_flag::survives_offscreen_x) ? 1u : 0u;
+        flags.script_bits.survives_offscreen_y |= (bits & enemy_script_flag::survives_offscreen_y) ? 1u : 0u;
+        flags.script_bits.invincible |= (bits & enemy_script_flag::invincible) ? 1u : 0u;
+        flags.script_bits.intangible |= (bits & enemy_script_flag::intangible) ? 1u : 0u;
+        flags.script_bits.unread_script_flag |= (bits & enemy_script_flag::sets_unread_script_flag) ? 1u : 0u;
+        flags.script_bits.immortal |= (bits & enemy_script_flag::immortal) ? 1u : 0u;
+        flags.script_bits.always_cleared |= (bits & enemy_script_flag::always_cleared) ? 1u : 0u;
+        flags.script_bits.grazeable |= (bits & enemy_script_flag::grazeable) ? 1u : 0u;
+        flags.script_bits.clear_exempt |= (bits & enemy_script_flag::clear_exempt) ? 1u : 0u;
+        flags.script_bits.bomb_defeats |= (bits & enemy_script_flag::bomb_defeats) ? 1u : 0u;
+        flags.script_bits.rectangular_hitbox |= (bits & enemy_script_flag::rectangular_hitbox) ? 1u : 0u;
+        flags.script_bits.no_damage_flash |= (bits & enemy_script_flag::no_damage_flash) ? 1u : 0u;
         if (flags.script_bits.intangible) {
             for (auto& link : animations)
                 link.handle.disable_drawing_recursively();
@@ -1081,20 +1082,20 @@ int EnemyState::execute_opcode() {
     }
     case ecl_opcode::clear_enemy_flags: {
         const auto bits = static_cast<std::uint32_t>(integer_argument(0));
-        flags.script_bits.hurtbox_disabled &= (bits & 1u) == 0 ? 1u : 0u;
-        flags.script_bits.hitbox_disabled &= (bits & 2u) == 0 ? 1u : 0u;
-        flags.script_bits.survives_offscreen_x &= (bits & 4u) == 0 ? 1u : 0u;
-        flags.script_bits.survives_offscreen_y &= (bits & 8u) == 0 ? 1u : 0u;
-        flags.script_bits.invincible &= (bits & 0x10u) == 0 ? 1u : 0u;
-        flags.script_bits.intangible &= (bits & 0x20u) == 0 ? 1u : 0u;
-        flags.script_bits.unread_script_flag &= (bits & 0x40u) == 0 ? 1u : 0u;
-        flags.script_bits.immortal &= (bits & 0x80u) == 0 ? 1u : 0u;
-        flags.script_bits.always_cleared &= (bits & 0x100u) == 0 ? 1u : 0u;
-        flags.script_bits.grazeable &= (bits & 0x200u) == 0 ? 1u : 0u;
-        flags.script_bits.clear_exempt &= (bits & 0x400u) == 0 ? 1u : 0u;
-        flags.script_bits.bomb_defeats &= (bits & 0x800u) == 0 ? 1u : 0u;
-        flags.script_bits.rectangular_hitbox &= (bits & 0x1000u) == 0 ? 1u : 0u;
-        flags.script_bits.no_damage_flash &= (bits & 0x2000u) == 0 ? 1u : 0u;
+        flags.script_bits.hurtbox_disabled &= (bits & enemy_script_flag::hurtbox_disabled) == 0 ? 1u : 0u;
+        flags.script_bits.hitbox_disabled &= (bits & enemy_script_flag::hitbox_disabled) == 0 ? 1u : 0u;
+        flags.script_bits.survives_offscreen_x &= (bits & enemy_script_flag::survives_offscreen_x) == 0 ? 1u : 0u;
+        flags.script_bits.survives_offscreen_y &= (bits & enemy_script_flag::survives_offscreen_y) == 0 ? 1u : 0u;
+        flags.script_bits.invincible &= (bits & enemy_script_flag::invincible) == 0 ? 1u : 0u;
+        flags.script_bits.intangible &= (bits & enemy_script_flag::intangible) == 0 ? 1u : 0u;
+        flags.script_bits.unread_script_flag &= (bits & enemy_script_flag::sets_unread_script_flag) == 0 ? 1u : 0u;
+        flags.script_bits.immortal &= (bits & enemy_script_flag::immortal) == 0 ? 1u : 0u;
+        flags.script_bits.always_cleared &= (bits & enemy_script_flag::always_cleared) == 0 ? 1u : 0u;
+        flags.script_bits.grazeable &= (bits & enemy_script_flag::grazeable) == 0 ? 1u : 0u;
+        flags.script_bits.clear_exempt &= (bits & enemy_script_flag::clear_exempt) == 0 ? 1u : 0u;
+        flags.script_bits.bomb_defeats &= (bits & enemy_script_flag::bomb_defeats) == 0 ? 1u : 0u;
+        flags.script_bits.rectangular_hitbox &= (bits & enemy_script_flag::rectangular_hitbox) == 0 ? 1u : 0u;
+        flags.script_bits.no_damage_flash &= (bits & enemy_script_flag::no_damage_flash) == 0 ? 1u : 0u;
         if (!flags.script_bits.intangible) {
             for (auto& link : animations)
                 link.handle.enable_drawing_recursively();
@@ -1152,8 +1153,8 @@ int EnemyState::execute_opcode() {
         health = new_health;
         health.set_initial(health.get_health());
         health.set_phase(health.get_health());
-        if ((flags.state_word >> 7) & 1u)
-            flags.state_word |= 0x4000u;
+        if ((flags.state_word >> enemy_state_flag::boss_bit) & 1u)
+            flags.state_word |= enemy_state_flag::low_health_warning;
         health.set_scaled_health(health.get_health());
         break;
     }
@@ -1168,14 +1169,14 @@ int EnemyState::execute_opcode() {
             controller->set_hud_disabled(0);
         }
         if (index < 0) {
-            if ((flags.state_word >> 7) & 1u) {
+            if ((flags.state_word >> enemy_state_flag::boss_bit) & 1u) {
                 auto* controller = context->enemy_controller();
                 const auto previous = boss_index;
                 controller->set_selected(static_cast<std::uint32_t>(previous), nullptr);
             }
-            flags.state_word &= ~0x80u;
+            flags.state_word &= ~enemy_state_flag::boss;
         } else {
-            flags.state_word |= 0x80u;
+            flags.state_word |= enemy_state_flag::boss;
             auto* controller = context->enemy_controller();
             auto* enemy = entity;
             controller->set_selected(static_cast<std::uint32_t>(index), enemy);
@@ -1541,7 +1542,7 @@ int EnemyState::execute_opcode() {
     case ecl_opcode::configure_phase: {
         const char* phase_name = reinterpret_cast<const char*>(
             &reinterpret_cast<const std::int32_t*>(&instruction + 1)[4]);
-        if (session.is_spell_practice() && ((flags.state_word >> 7) & 1u)) {
+        if (session.is_spell_practice() && ((flags.state_word >> enemy_state_flag::boss_bit) & 1u)) {
             if (boss_index == 0) {
                 if (session.clamped_stage() == stage_number::extra &&
                     session.clamped_chapter() < 41) {
@@ -1621,7 +1622,7 @@ int EnemyState::execute_opcode() {
         const auto third = static_cast<std::uint32_t>(integer_argument(2));
         const auto second = static_cast<std::uint32_t>(integer_argument(1));
         const auto first = static_cast<std::uint32_t>(integer_argument(0));
-        screen_factory(1, first, second, third, 0, 0, 0);
+        screen_factory(screen_effect::shake, first, second, third, 0, 0, 0);
         break;
     }
     case ecl_opcode::start_dialogue: {
@@ -1728,7 +1729,7 @@ int EnemyState::execute_opcode() {
         laser.length_limit = record->parameters.position.z;
         laser.width = metadata->laser_width;
         laser.flags = metadata->laser_flags;
-        laser.flags |= 1u;
+        laser.flags |= line_laser_parameter_flag::set_on_creation;
         laser.initial_sound = metadata->sound;
         laser.motion_sound = metadata->alternate_sound;
         laser.radial_offset = metadata->radial_spawn_offset;
@@ -1763,7 +1764,7 @@ int EnemyState::execute_opcode() {
         laser.sustain_time = static_cast<std::int32_t>(metadata->laser_sustain_time);
         laser.shrink_time = static_cast<std::int32_t>(metadata->laser_shrink_time);
         laser.flags = metadata->laser_flags;
-        laser.flags |= 2u;
+        laser.flags |= infinite_laser_parameter_flag::child_segment_marker;
         laser.sound = metadata->sound;
         laser.alternate_sound = metadata->alternate_sound;
         laser.radial_offset = metadata->radial_spawn_offset;
@@ -1821,7 +1822,7 @@ int EnemyState::execute_opcode() {
         laser.speed = record->parameters.speed;
         laser.width = metadata->laser_width;
         laser.count = metadata->laser_delay;
-        laser.flags.word |= 1u;
+        laser.flags.word |= curve_laser_parameter_flag::set_on_creation;
         laser.sound = metadata->sound;
         laser.motion_sound = metadata->alternate_sound;
         laser.radial_offset = metadata->radial_spawn_offset;
@@ -1987,8 +1988,8 @@ int EnemyState::execute_opcode() {
         flags.state_bits.bomb_shield = static_cast<std::uint32_t>(integer_argument(0));
         bomb_animation_script = integer_argument(1);
         saved_animation_script = base_animation_script;
-        flags.state_word &= ~0x2000u;
-        flags.script_word &= ~1u;
+        flags.state_word &= ~enemy_state_flag::bomb_shield_active;
+        flags.script_word &= ~enemy_script_flag::hurtbox_disabled;
         break;
     }
     case ecl_opcode::set_enemy_spawn_limit: {
@@ -2148,7 +2149,7 @@ int EnemyState::execute_opcode() {
             const auto handle = static_cast<std::int32_t>(raw_handle);
             controller->add_record(handle, player_index);
         }
-        flags.state_word |= 0x40000000u;
+        flags.state_word |= enemy_state_flag::stone_enemy;
         flags.extra_state_bits.stone_player_index = static_cast<std::uint32_t>(integer_argument(0));
         break;
     }
@@ -2165,7 +2166,7 @@ int EnemyState::execute_opcode() {
         break;
     }
     case ecl_opcode::wait_until_onscreen:
-        if (((flags.extra_state_word >> 6) & 1u) == 0)
+        if (((flags.extra_state_word >> enemy_extra_flag::on_screen_bit) & 1u) == 0)
             entity->subtract_time(constants::one);
         break;
     // Reserved 569 uses the same exit as an unassigned opcode.

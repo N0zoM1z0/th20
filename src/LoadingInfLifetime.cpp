@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "LoadingInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
@@ -16,7 +17,7 @@ void release_progress_save_manager();
 LoadingInf::LoadingInf() noexcept {
     ecl_diagnostic_hint("initialize LoadingInf\n");
     current_loading = this;
-    flags |= 2u;
+    flags |= task_flag::first_update_pending;
 }
 
 LoadingInf::~LoadingInf() {

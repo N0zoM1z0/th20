@@ -70,12 +70,12 @@ check_time:
             }
             case ecl_opcode::pause_async: {
                 auto* link=manager->find_runtime(integer_argument(0));
-                if(link) link->node_value()->flags.bits |= 1;
+                if(link) link->node_value()->flags.bits |= ecl_runtime_flag::paused;
                 break;
             }
             case ecl_opcode::resume_async: {
                 auto* link=manager->find_runtime(integer_argument(0));
-                if(link) link->node_value()->flags.bits &= ~1u;
+                if(link) link->node_value()->flags.bits &= ~ecl_runtime_flag::paused;
                 break;
             }
             case ecl_opcode::set_async_signal: {

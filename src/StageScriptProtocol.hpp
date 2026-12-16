@@ -6,8 +6,28 @@
 // docs/semantic-name-proposals/protocol-*.tsv, where each value cites
 // the handler it is named from. Each domain is an unscoped enum in its
 // own namespace, so a dispatcher switches on the raw value with named
-// labels: `case ecl_opcode::wait_frames:`.
+// labels: `case ecl_opcode::wait_frames:`. A flag domain
+// (docs/semantic-name-proposals/flags-*.tsv) gives each bit a mask and
+// its position: `flags |= enemy_state_flag::bomb_shield`.
 namespace th20 {
+namespace ending_flag {
+constexpr std::uint32_t skip_locked = 0x1u;
+constexpr int skip_locked_bit = 0;
+constexpr std::uint32_t fast_forward_locked = 0x2u;
+constexpr int fast_forward_locked_bit = 1;
+constexpr std::uint32_t chosen_from_menu = 0x4u;
+constexpr int chosen_from_menu_bit = 2;
+constexpr std::uint32_t finished = 0x8u;
+constexpr int finished_bit = 3;
+} // namespace ending_flag
+namespace ending_message_flag {
+constexpr std::uint32_t music_unfaded = 0x1u;
+constexpr int music_unfaded_bit = 0;
+constexpr std::uint32_t fast_forward_allowed = 0x2u;
+constexpr int fast_forward_allowed_bit = 1;
+constexpr std::uint32_t waiting_for_file = 0x4u;
+constexpr int waiting_for_file_bit = 2;
+} // namespace ending_message_flag
 namespace ending_opcode {
 enum : std::int32_t {
     end_script = 0,

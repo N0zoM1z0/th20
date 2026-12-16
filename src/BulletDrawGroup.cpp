@@ -2,6 +2,7 @@
 // the division is evaluated at run time (/fp:strict) right before the angle
 // call, as in the original.
 #include "AnimationProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "Bullet.hpp"
 #include "Angle.hpp"
 #include "Animation.hpp"
@@ -16,7 +17,7 @@ std::int32_t BulletInf::draw_group(std::int32_t group) {
             float rotation = add_angles(current->angle, 3.14159265f / 2.0f);
             a->set_rotation(rotation);
         }
-        if (((current->flags.bits >> 6) & 1u) != 0)
+        if (((current->flags.bits >> bullet_flag::scaled_collision_bit) & 1u) != 0)
             current->animation->set_secondary_scale(current->scale, current->scale);
         current_animation_pool->draw(current->animation);
         current = current->draw_next;

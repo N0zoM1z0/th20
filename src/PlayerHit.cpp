@@ -32,7 +32,7 @@ void PlayerInf::apply_player_hit() {
         process_sound.request_effect(sound_effect::stone_guard_break, 0);
         set_invulnerability(4);
     } else {
-        if (((entity_flags.bits >> 3) & 1u) == 0) {
+        if (((entity_flags.bits >> player_flag::silent_death_bit) & 1u) == 0) {
             process_sound.request_effect(sound_effect::player_death, 0);
         }
         context->effect_info()->animation_file(0)->spawn(

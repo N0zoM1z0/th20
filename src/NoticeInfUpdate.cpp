@@ -86,7 +86,7 @@ std::int32_t NoticeInf::Calc() {
         case notice_phase::showing:
             if (timer.less_than(20))
                 break;
-            if (!(((2 & 1) == 1) || !process_input_views[2]) ? process_input_views[2]->pressed_bits(0x80001) : 0) {
+            if (!(((2 & 1) == 1) || !process_input_views[2]) ? process_input_views[2]->pressed_bits(input_button::confirm) : 0) {
                 state = popup_state::closing;
                 phase = notice_phase::opening;
                 timer = 0;
@@ -110,7 +110,7 @@ std::int32_t NoticeInf::Calc() {
         case notice_phase::image_showing:
             if (timer.less_than(240))
                 break;
-            if ((!(((2 & 1) == 1) || !process_input_views[2]) ? process_input_views[2]->pressed_bits(0x80001) : 0) &&
+            if ((!(((2 & 1) == 1) || !process_input_views[2]) ? process_input_views[2]->pressed_bits(input_button::confirm) : 0) &&
                 cursor.current_value() > 0) {
                 state = popup_state::closing_image;
                 phase = notice_phase::opening;

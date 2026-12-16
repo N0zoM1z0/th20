@@ -2,6 +2,7 @@
 // screenshot when the snapshot input is pressed. Input binding 4 is even,
 // so the false mode test comes first, then the view pointer is checked;
 // either failure yields zero.
+#include "SystemProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 #include "WindowState.hpp"
@@ -23,10 +24,10 @@ void WindowState::prepare_present() {
     // process_input_views[2].
     std::uint32_t snapshot_trigger;
     if (!(((4 & 1) == 1) || !process_input_views[2]))
-        snapshot_trigger=process_input_views[2]->pressed_bits(0x40000);
+        snapshot_trigger=process_input_views[2]->pressed_bits(input_button::snapshot);
     else
         snapshot_trigger=0;
-    if (snapshot_trigger && ((window_state.flags.word >>6)&1u)==0) {
+    if (snapshot_trigger && ((window_state.flags.word >>window_flag::snapshot_disabled_bit)&1u)==0) {
         std::filesystem::path target(window_state.user_data_directory);
         target/=snapshot_directory_name;
         std::filesystem::create_directories(target);

@@ -66,7 +66,7 @@ std::int32_t MsgInf::execute_frame() {
         --ready_state;
     }
     if (skip_cooldown <= 0) {
-        if (DIALOGUE_INPUT(replay_pressed_bits, 0, 0x200) || DIALOGUE_INPUT(replay_pressed_bits, 0, 1)) {
+        if (DIALOGUE_INPUT(replay_pressed_bits, 0, input_button::skip) || DIALOGUE_INPUT(replay_pressed_bits, 0, input_button::shot)) {
             flags.skip_requested = 1;
         }
     } else {
@@ -74,7 +74,7 @@ std::int32_t MsgInf::execute_frame() {
         flags.skip_requested = 0;
     }
     if (flags.skip_allowed && flags.skip_requested &&
-        (DIALOGUE_INPUT(replay_held_frame_count, 0, 9) >= 20 || DIALOGUE_INPUT(replay_held_frame_count, 0, 0) >= 20)) {
+        (DIALOGUE_INPUT(replay_held_frame_count, 0, input_button::skip_bit) >= 20 || DIALOGUE_INPUT(replay_held_frame_count, 0, input_button::shot_bit) >= 20)) {
         script_time = *reinterpret_cast<const std::uint16_t*>(script);
     }
     while (static_cast<int>(script_time) >= *reinterpret_cast<const std::uint16_t*>(script)) {
@@ -341,7 +341,7 @@ std::int32_t MsgInf::execute_frame() {
                 wait = DIALOGUE_ARGUMENT(std::int32_t, 0);
             }
             { wait--; }
-            if ((DIALOGUE_INPUT(replay_pressed_bits, 0, 0x80001) || static_cast<int>(wait) <= 0) && skip_cooldown <= 0) {
+            if ((DIALOGUE_INPUT(replay_pressed_bits, 0, input_button::confirm) || static_cast<int>(wait) <= 0) && skip_cooldown <= 0) {
                 if (static_cast<int>(wait) <= 0) {
                     skip_cooldown = 40;
                 }
@@ -352,7 +352,7 @@ std::int32_t MsgInf::execute_frame() {
                 break;
             }
             if (flags.skip_allowed && flags.skip_requested &&
-                (DIALOGUE_INPUT(replay_held_frame_count, 0, 9) >= 20 || DIALOGUE_INPUT(replay_held_frame_count, 0, 0) >= 20)) {
+                (DIALOGUE_INPUT(replay_held_frame_count, 0, input_button::skip_bit) >= 20 || DIALOGUE_INPUT(replay_held_frame_count, 0, input_button::shot_bit) >= 20)) {
                 wait = 0;
                 line_index = 0;
                 continue_box = 0;

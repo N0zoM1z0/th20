@@ -1,3 +1,4 @@
+#include "EclProtocol.hpp"
 #include "EclRuntime.hpp"
 #include <cstring>
 
@@ -23,7 +24,7 @@ void SptInf::reset() {
     main.position.subroutine = -1;
     main.async_id = -1;
     main.manager = this;
-    main.flags.bits &= ~1u;
+    main.flags.bits &= ~ecl_runtime_flag::paused;
     main.signal = 0;
     main.interpolators.clear();
     current_runtime = &main;

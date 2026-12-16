@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserCurveInf.hpp"
 
 namespace th20 {
@@ -9,7 +10,7 @@ std::int32_t LaserCurveInf::update() {
     animation_0.update();
     animation_1.update();
     path_time += frame_time_scale * time_scale;
-    flags &= ~0x20u;
+    flags &= ~laser_flag::advanced_this_frame;
     return 0;
 }
 

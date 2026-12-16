@@ -1,3 +1,4 @@
+#include "MenuProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "WindowState.hpp"
 #include "AnmGroupHeader.hpp"
@@ -22,7 +23,7 @@ std::int32_t SprtCtrlInf::create_embedded_texture(
     std::int32_t format, std::int32_t width, std::int32_t height) {
     IDirect3DSurface9* surface = nullptr;
     format = select_texture_format(format);
-    record->flags.bits &= ~3u;
+    record->flags.bits &= ~texture_record_flag::kind;
     const EmbeddedTextureHeader* header = embedded;
     RECT source{0, 0, header->width, header->height};
     RECT destination{0, 0, header->width, header->height};
@@ -63,7 +64,7 @@ std::int32_t SprtCtrlInf::refresh_texture(
     std::int32_t format, std::int32_t, std::int32_t embedded) {
     format = select_texture_format(format);
     record->external_size = size;
-    record->flags.bits &= ~3u;
+    record->flags.bits &= ~texture_record_flag::kind;
     IDirect3DSurface9* surface = nullptr;
     record->texture->GetSurfaceLevel(0, &surface);
     if (!embedded) {

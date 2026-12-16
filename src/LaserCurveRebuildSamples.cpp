@@ -8,22 +8,22 @@ namespace th20 {
 extern const FVector curve_laser_zero_velocity;
 
 std::int32_t LaserCurveInf::advance() {
-    if (((flags >> 5) & 1u) != 0)
+    if (((flags >> laser_flag::advanced_this_frame_bit) & 1u) != 0)
         return 0;
-    flags |= 0x20;
-    flags &= ~0x40u;
+    flags |= laser_flag::advanced_this_frame;
+    flags &= ~laser_flag::hit_records_built;
     std::int32_t transitions;
 retry_commands:
     run_commands();
     if (active_commands != 0) {
         transitions = 0;
-        if ((active_command_words.low & 1u) != 0)
+        if ((active_command_words.low & bullet_command_flag::initial_speed_transition) != 0)
             transitions += advance_initial_speed_transition();
-        if (((active_command_words.low >> 2) & 1u) != 0)
+        if (((active_command_words.low >> bullet_command_flag::velocity_delta_bit) & 1u) != 0)
             transitions += advance_velocity_delta();
-        if (((active_command_words.low >> 3) & 1u) != 0)
+        if (((active_command_words.low >> bullet_command_flag::speed_angle_delta_bit) & 1u) != 0)
             transitions += advance_speed_angle_delta();
-        if (((active_command_words.low >> 4) & 1u) != 0) {
+        if (((active_command_words.low >> bullet_command_flag::repeated_speed_angle_bit) & 1u) != 0) {
             switch (commands.at(3).mode_or_edges) {
             case bullet_aim_mode::relative_to_heading:
                 transitions += advance_repeated_speed_angle();
@@ -36,17 +36,17 @@ retry_commands:
                 break;
             }
         }
-        if (((active_command_words.low >> 6) & 1u) != 0)
+        if (((active_command_words.low >> bullet_command_flag::boundary_reflection_bit) & 1u) != 0)
             transitions += reflect_at_bounds();
-        if (((active_command_words.low >> 12) & 1u) != 0)
+        if (((active_command_words.low >> bullet_command_flag::screen_wrap_bit) & 1u) != 0)
             transitions += wrap_screen();
-        if (((active_command_words.low >> 31) & 1u) != 0)
+        if (((active_command_words.low >> bullet_command_flag::homing_velocity_bit) & 1u) != 0)
             transitions += advance_homing_velocity();
-        if (((active_command_words.low >> 8) & 1u) != 0)
+        if (((active_command_words.low >> bullet_command_flag::edge_lifetime_bit) & 1u) != 0)
             transitions += advance_edge_lifetime();
-        if (((active_command_words.low >> 30) & 1u) != 0) {
+        if (((active_command_words.low >> bullet_command_flag::timed_wait_bit) & 1u) != 0) {
             if (commands.at(5).timer.at_most(0)) {
-                active_command_words.low &= ~0x40000000u;
+                active_command_words.low &= ~bullet_command_flag::timed_wait;
                 ++transitions;
             } else {
                 commands.at(5).timer--;
@@ -60,7 +60,7 @@ retry_commands:
 
     LaserCurveVtxInf* points = point_data;
     if (trail_mode == laser_trail_mode::path_samples) {
-        if (((flags >> 4) & 1u) == 0) {
+        if (((flags >> laser_flag::path_frozen_bit) & 1u) == 0) {
             std::int32_t step = 0;
             for (std::int32_t index = 0; index < static_cast<std::int32_t>(parameters.count); ++index) {
                 if (path_time.fraction() - static_cast<float>(index) >= 0.0f) {
@@ -87,7 +87,7 @@ retry_commands:
     }
 
     points = point_data;
-    if (offscreen_grace_timer.at_most(0) && ((active_command_words.low >> 8) & 1u) == 0) {
+    if (offscreen_grace_timer.at_most(0) && ((active_command_words.low >> bullet_command_flag::edge_lifetime_bit) & 1u) == 0) {
         for (std::int32_t index = 0; index < static_cast<std::int32_t>(parameters.count); ++index) {
             FVector offset;
             polar(offset, angle, length);

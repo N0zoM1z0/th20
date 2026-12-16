@@ -1,4 +1,5 @@
 // Small helpers used when a spell starts: flags, attempt counts and HUD.
+#include "MenuProtocol.hpp"
 #include "Card.hpp"
 #include "HudGauge.hpp"
 #include "ProgressProfile.hpp"
@@ -8,7 +9,7 @@
 #include <cstdint>
 namespace th20 {
 void CardInf::clear_capture_effect_flag() {
-    this->spell_flags.bits &= ~0x80u;
+    this->spell_flags.bits &= ~spell_flag::timed_out;
 }
 void CardInf::set_keep_stage_background(std::uint32_t value) {
     spell_flags.fields.keep_stage_background=value;

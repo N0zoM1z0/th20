@@ -23,19 +23,19 @@ SprtID SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
         ecl_diagnostic_hint(sprite_group_mismatch_hint);
     auto* renderer=current_animation_pool->choose_renderer(0);
     int secondary=0;
-    if ((flags&16u) || current_animation_pool->prefer_alternate()) {
+    if ((flags&anm_spawn_flag::alternate_renderer) || current_animation_pool->prefer_alternate()) {
         secondary=1;
         renderer=current_animation_pool->choose_renderer(1);
     }
     apply_template(anim,script);
     anim->renderer_group=reinterpret_cast<std::uintptr_t>(renderer);
-    anim->base.flags.state_flags |= 0x200u;
+    anim->base.flags.state_flags |= anm_state_flag::random_mode;
     if (layer>=0) {
         anim->base.layer=layer;
         if (layer<=23) anim->base.flags.placement_bits.viewport_placement_mode=anm_viewport_placement::centered_playfield;
     }
-    if (position != nullptr || (flags&8u)!=0) {
-        if ((flags&1u)!=0) {
+    if (position != nullptr || (flags&anm_spawn_flag::entity_positioned)!=0) {
+        if ((flags&anm_spawn_flag::playfield_coordinates)!=0) {
             if (position) {
                 anim->entity_position.x=(6.4e+02f-constants::three_hundred_eighty_four)/2.0f
                                     +constants::three_hundred_eighty_four/2.0f+position->x;
@@ -50,20 +50,20 @@ SprtID SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
         if (position) anim->base.position=*position;
     }
     anim->base.rotation.z=rotation;
-    if ((flags&4u)!=0) anim->base.flags.state_flags |= 0x40000u;
-    else anim->base.flags.state_flags &= ~0x40000u;
+    if ((flags&anm_spawn_flag::secondary_list)!=0) anim->base.flags.state_flags |= anm_state_flag::spawned_in_secondary_list;
+    else anim->base.flags.state_flags &= ~anm_state_flag::spawned_in_secondary_list;
     anim->update();
     FVector world;
     anim->position(world);
     SprtID result;
     anim->spawn_flags=flags;
-    if ((flags&4u)!=0 && (flags&2u)!=0) {
+    if ((flags&anm_spawn_flag::secondary_list)!=0 && (flags&anm_spawn_flag::in_front)!=0) {
         result=renderer->spawn_secondary_front(anim);
         anim->base.flags.render_bits.mode = anm_update_mode::ignores_game_freeze;
-    } else if ((flags&4u)!=0) {
+    } else if ((flags&anm_spawn_flag::secondary_list)!=0) {
         result=renderer->spawn_secondary_back(anim);
         anim->base.flags.render_bits.mode = anm_update_mode::ignores_game_freeze;
-    } else if ((flags&2u)!=0) {
+    } else if ((flags&anm_spawn_flag::in_front)!=0) {
         result=renderer->spawn_main_front(anim);
     } else {
         result=renderer->spawn_normal(anim);

@@ -72,19 +72,19 @@ std::int32_t StoneMenuInf::update() {
     case stone_menu_state::choosing_category:
     category_input:
         { category.snapshot(); }
-        if (STONE_INPUT_BITS(pressed_bits, 0, 0x10)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, input_button::up)) {
             category = category.selected(4) ? 0 : 1;
         }
-        if (STONE_INPUT_BITS(pressed_bits, 0, 0x20)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, input_button::down)) {
             category = category.selected(1) ? 0 : 4;
         }
-        if (STONE_INPUT_BITS(pressed_bits, 0, 0x40)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, input_button::left)) {
             category = category.selected(3) ? 0 : 2;
         }
-        if (STONE_INPUT_BITS(pressed_bits, 0, 0x80)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, input_button::right)) {
             category = category.selected(2) ? 0 : 3;
         }
-        if (STONE_INPUT_BITS(pressed_bits, 0, 0x106)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, input_button::cancel)) {
             if (category.selected(0)) {
                 { close(); }
                 break;
@@ -105,7 +105,7 @@ std::int32_t StoneMenuInf::update() {
             }
             age = 0;
         }
-        if (STONE_INPUT_BITS(pressed_bits, 0, 0x80001)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, input_button::confirm)) {
             if (category.current_value() == 0) {
                 process_sound.request_effect(sound_effect::menu_confirm, 0);
                 state = stone_menu_state::confirmed;
@@ -152,10 +152,10 @@ std::int32_t StoneMenuInf::update() {
         break;
     case stone_menu_state::choosing_stone:
         selection.snapshot();
-        if (STONE_INPUT_BITS(repeated_or_pressed, 0, 0x10)) {
+        if (STONE_INPUT_BITS(repeated_or_pressed, 0, input_button::up)) {
             selection.prev();
         }
-        if (STONE_INPUT_BITS(repeated_or_pressed, 0, 0x20)) {
+        if (STONE_INPUT_BITS(repeated_or_pressed, 0, input_button::down)) {
             selection.next();
         }
         if (selection.changed()) {
@@ -175,7 +175,7 @@ std::int32_t StoneMenuInf::update() {
                     stone_configuration_colors[player_record(0)->main_stone_value()]);
             }
         }
-        if (STONE_INPUT_BITS(pressed_bits, 0, 0x80001)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, input_button::confirm)) {
             int available = progress_save_manager->continue_statistic(selection.current_value()) -
                             progress_save_manager->used_stone_count(selection.current_value());
             if (session.mode() == difficulty::extra && category.selected(1) &&
@@ -189,7 +189,7 @@ std::int32_t StoneMenuInf::update() {
                 process_sound.request_effect(sound_effect::menu_invalid, 0);
             }
         }
-        if (STONE_INPUT_BITS(pressed_bits, 0, 0x106)) {
+        if (STONE_INPUT_BITS(pressed_bits, 0, input_button::cancel)) {
             {
                 process_sound.request_effect(sound_effect::menu_cancel, 0);
                 selection = saved_selection;

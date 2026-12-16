@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "EnemyController.hpp"
@@ -98,7 +99,7 @@ std::int32_t ShotInf::initialize_piercing(std::int32_t) {
 }
 std::int32_t ShotInf::initialize_motion_biased_angle(std::int32_t) {
     piercing = 1;
-    flags.bits &= ~1u;
+    flags.bits &= ~player_shot_flag::syncs_damage_region;
     auto& movement = motion;
     movement.set_angle(context->player()->frame_velocity_ref().x < -0.1f
         ? -(constants::pi / 180.0f) * 6.0f + constants::negative_pi / constants::two

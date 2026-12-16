@@ -17,11 +17,11 @@ std::int32_t SprtCtrlInf::prepare_rotated_3d_quad(SprtInf* animation) {
     // matrix ([ebp-0xC0]).
     TransformMatrix transformed;
     TransformMatrix rotation;
-    if (!((animation->base.flags.state_flags >> 26) & 1u)) {
+    if (!((animation->base.flags.state_flags >> anm_state_flag::keep_transform_matrix_bit) & 1u)) {
         animation->transform_matrix = animation->base.size_matrix;
         animation->transform_matrix.elements[0][0] *= animation->base.scale.x * animation->base.secondary_scale.x;
         animation->transform_matrix.elements[1][1] *= animation->base.scale.y * animation->base.secondary_scale.y;
-        animation->base.flags.state_flags &= ~4u;
+        animation->base.flags.state_flags &= ~anm_state_flag::scale_dirty;
         const FVector angles=animation->rotation_sum();
         if (static_cast<double>(angles.x) != 0.0) {
             D3DXMatrixRotationX(reinterpret_cast<D3DXMATRIX*>(&rotation),angles.x);
@@ -38,7 +38,7 @@ std::int32_t SprtCtrlInf::prepare_rotated_3d_quad(SprtInf* animation) {
             D3DXMatrixMultiply(reinterpret_cast<D3DXMATRIX*>(&animation->transform_matrix),
                 reinterpret_cast<const D3DXMATRIX*>(&animation->transform_matrix),reinterpret_cast<D3DXMATRIX*>(&rotation));
         }
-        animation->base.flags.state_flags &= ~2u;
+        animation->base.flags.state_flags &= ~anm_state_flag::rotation_dirty;
     }
     transformed = *reinterpret_cast<TransformMatrix*>(&animation->transform_matrix);
     transformed.elements[3][0] += animation->entity_position.x + animation->base.position.x + animation->base.position_offset.x;
@@ -48,7 +48,7 @@ std::int32_t SprtCtrlInf::prepare_rotated_3d_quad(SprtInf* animation) {
     }
     transformed.elements[3][1] += animation->entity_position.y + animation->base.position.y + animation->base.position_offset.y;
     transformed.elements[3][2] = animation->base.position.z + animation->entity_position.z + animation->base.position_offset.z;
-    if (animation->parent && !((animation->base.flags.state_flags >> 12) & 1u)) {
+    if (animation->parent && !((animation->base.flags.state_flags >> anm_state_flag::detached_from_root_bit) & 1u)) {
         transformed.elements[3][0] += animation->parent->entity_position.x + animation->parent->base.position.x + animation->parent->base.position_offset.x;
         transformed.elements[3][1] += animation->parent->entity_position.y + animation->parent->base.position.y + animation->parent->base.position_offset.y;
         transformed.elements[3][2] += animation->parent->entity_position.z + animation->parent->base.position.z + animation->parent->base.position_offset.z;

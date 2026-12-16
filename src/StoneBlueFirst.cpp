@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "StoneBlueFirst.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
@@ -14,7 +15,7 @@ std::uint8_t weapon_shooting_suppressed();
 
 void WeaponStoneInf::set_phase_shot_active() { phase_shot_active = 1; }
 std::uint32_t PlayerShotController::emitted_shot_this_frame() const {
-    return (shot_flags.bits >> 1) & 1u;
+    return (shot_flags.bits >> shot_controller_flag::shot_input_this_frame_bit) & 1u;
 }
 }
 

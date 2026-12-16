@@ -2,7 +2,8 @@
 """Regenerate ledger progress, check diffs and guard the semantic source surface.
 
 The semantic guards are text scans of src/: no layout or address names, no
-bare numbers for a named protocol domain, and no reads of unread_* names."""
+bare numbers for a named protocol domain or Direct3D state, and no reads of
+unread_* names."""
 
 from pathlib import Path
 import subprocess
@@ -18,6 +19,7 @@ def main() -> int:
             [sys.executable, "scripts/report-semantic-debt.py", "--fail", "--top", "0"],
             [sys.executable, "scripts/semantic/apply_protocols.py", "--check"],
             [sys.executable, "scripts/semantic/check_unread_names.py"],
+            [sys.executable, "scripts/semantic/name_d3d_states.py", "--check"],
             ["git", "diff", "--check"],
             ["git", "diff", "--cached", "--check"],
         ):

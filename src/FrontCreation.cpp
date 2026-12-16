@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "FrontCreation.hpp"
 #include "HudGauge.hpp"
 #include "SprtCtrlInf.hpp"
@@ -37,9 +38,9 @@ std::int32_t FrontInf::initialize() {
         return -1;
     }
     if (load_stage_resources()) return -1;
-    update_node = register_update_disabled(42, update_callback, this);
-    draw_node = register_draw_disabled(58, draw_callback, this);
-    secondary_draw_node = register_draw_disabled(52, secondary_draw_callback, this);
+    update_node = register_update_disabled(update_priority::front_hud, update_callback, this);
+    draw_node = register_draw_disabled(draw_priority::front_hud, draw_callback, this);
+    secondary_draw_node = register_draw_disabled(draw_priority::front_spell_timer, secondary_draw_callback, this);
     return 0;
 }
 

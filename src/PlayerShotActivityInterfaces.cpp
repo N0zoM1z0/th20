@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "Player.hpp"
 #include "GameController.hpp"
 #include "WeaponStoneInfo.hpp"
@@ -14,7 +15,7 @@ std::int32_t GameInf::primary_enemies_empty() {
 using namespace th20;
 
 std::int32_t PlayerInf::shot_enabled() {
-    return ((entity_flags.bits >> 2) & 1) == 0 ? 1 : 0;
+    return ((entity_flags.bits >> player_flag::bomb_used_bit) & 1) == 0 ? 1 : 0;
 }
 
 namespace th20 {

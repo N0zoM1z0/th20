@@ -109,7 +109,7 @@ float SprtInf::float_value(float value) {
 }
 FVector& SprtInf::rotation_sum() {
     accumulated_rotation=base.rotation;
-    if(root && !((base.flags.state_flags>>12)&1u)) {
+    if(root && !((base.flags.state_flags>>anm_state_flag::detached_from_root_bit)&1u)) {
         accumulated_rotation+=root->rotation_sum();
         base.rotation.x=normalize_angle(base.rotation.x);
         base.rotation.y=normalize_angle(base.rotation.y);
@@ -118,9 +118,9 @@ FVector& SprtInf::rotation_sum() {
     return accumulated_rotation;
 }
 FVector& SprtInf::transform_direction(FVector& value, std::int32_t rotate, std::int32_t scale) {
-    if(root && !((base.flags.state_flags>>12)&1u)) {
+    if(root && !((base.flags.state_flags>>anm_state_flag::detached_from_root_bit)&1u)) {
         SprtInf* parent=root;
-        parent->transform_direction(value,(base.flags.state_flags>>5)&1u,(base.flags.state_flags>>22)&1u);
+        parent->transform_direction(value,(base.flags.state_flags>>anm_state_flag::inherit_root_rotation_bit)&1u,(base.flags.state_flags>>anm_state_flag::inherit_root_scale_bit)&1u);
     }
     if(rotate) rotate_xy(value,value,rotation_z_value());
     if(scale) {value.x*=scale_x_value();value.y*=scale_y_value();}

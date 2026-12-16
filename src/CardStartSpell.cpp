@@ -1,4 +1,5 @@
 // Spell card start (0x00487C30).
+#include "MenuProtocol.hpp"
 #include "SystemProtocol.hpp"
 #include "Card.hpp"
 #include "ReplayRecords.hpp"
@@ -44,11 +45,11 @@ void CardInf::Start(std::int32_t index, const char* spell_name,
     spell_index = index;
     strcpy_s(name, sizeof(name), spell_name);
 
-    spell_flags.bits |= 1u;
-    spell_flags.bits |= 2u;
-    spell_flags.bits &= ~8u;
-    spell_flags.bits &= ~16u;
-    spell_flags.bits |= 0x200u;
+    spell_flags.bits |= spell_flag::active;
+    spell_flags.bits |= spell_flag::bonus_available;
+    spell_flags.bits &= ~spell_flag::bonus_frozen;
+    spell_flags.bits &= ~spell_flag::effect_removed;
+    spell_flags.bits |= spell_flag::keep_stage_background;
     this->clear_capture_effect_flag();
 
     if (!current_replay_record->is_playing_back()) {
@@ -66,11 +67,11 @@ void CardInf::Start(std::int32_t index, const char* spell_name,
     }
 
     current_front->start_spell_effects();
-    spell_flags.bits &= ~0x20u;
+    spell_flags.bits &= ~spell_flag::bomb_active;
     if (bomb_controller(0)->active())
-        spell_flags.bits |= 0x20u;
+        spell_flags.bits |= spell_flag::bomb_active;
     frames = 1;
-    spell_flags.bits &= ~0x40u;
+    spell_flags.bits &= ~spell_flag::clock_running;
 
     // Handles 0 and 2 use the ASCII manager's current file; handle 1 uses
     // its text file.

@@ -1,4 +1,5 @@
 #include "EclProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "EnemyController.hpp"
 #include "Context.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -31,7 +32,7 @@ int EnemyState::spawn_from_opcode() {
     if (instruction->opcode == ecl_opcode::spawn_enemy_relative_mirrored_unless_boss || instruction->opcode == ecl_opcode::spawn_enemy_relative_mirrored ||
         instruction->opcode == ecl_opcode::spawn_enemy_absolute_mirrored_unless_boss || instruction->opcode == ecl_opcode::spawn_enemy_absolute_mirrored)
         parameters.mirrored = 1;
-    if ((flags.state_word >> 3) & 1) {
+    if ((flags.state_word >> enemy_state_flag::spawn_mirrored_bit) & 1) {
         parameters.position.x *= -1.0f;
         parameters.mirrored ^= 1;
     }
@@ -43,7 +44,7 @@ int EnemyState::spawn_from_opcode() {
     parameters.parent_identifier = enemy.identifier_value();
     auto& controller = *context->enemy_controller();
     controller.create(reinterpret_cast<const char*>(&SPAWN_INTEGER(instruction, 1)),
-                      parameters, ((flags.extra_state_word >> 2) & 1) ? entity : nullptr);
+                      parameters, ((flags.extra_state_word >> enemy_extra_flag::link_spawned_children_bit) & 1) ? entity : nullptr);
     return 0;
 }
 

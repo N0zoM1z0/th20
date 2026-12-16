@@ -1,5 +1,6 @@
 // Speed and angle delta (command slot 2): clock-gated speed and angle
 // changes, angle normalization and polar motion until the timer ends.
+#include "GameplayProtocol.hpp"
 #include "Bullet.hpp"
 #include "ClockScalar.hpp"
 #include "Angle.hpp"
@@ -7,7 +8,7 @@
 namespace th20 {
 std::int32_t Bullet::advance_speed_angle_delta() {
     if (commands.at(2).timer.at_least(commands.at(2).duration_or_count)) {
-        command_flags.words.low &= ~8u;
+        command_flags.words.low &= ~bullet_command_flag::speed_angle_delta;
         return 1;
     } else {
         float a_delta = commands.at(2).angle * static_cast<float>(default_timer_clock);

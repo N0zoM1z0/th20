@@ -28,11 +28,11 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
     std::int32_t converted_graze = 0;
     animation->set_collision_color_mode(0);
     animation->set_base_position(bullet_zero_vector);
-    if (((flags.bits >> 1) & 1u) != 0) {
+    if (((flags.bits >> bullet_flag::collision_enabled_bit) & 1u) != 0) {
       if (size.x > 0.0f) {
     time_scale = 1.0f;
-    if (((flags.bits >> 6) & 1u) == 0) {
-        if (((flags.bits >> 4) & 1u) == 0) {
+    if (((flags.bits >> bullet_flag::scaled_collision_bit) & 1u) == 0) {
+        if (((flags.bits >> bullet_flag::circular_collision_bit) & 1u) == 0) {
             Player* target = context->player();
             result = target->collision_rectangle(position,size,mode);
         } else {
@@ -40,7 +40,7 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
             float unscaled_radius = size.x;
             result = target->collision_circle(position,unscaled_radius,mode);
         }
-    } else if (((flags.bits >> 4) & 1u) == 0) {
+    } else if (((flags.bits >> bullet_flag::circular_collision_bit) & 1u) == 0) {
         Vector2 extent = size * scale;
         Player* target = context->player();
         result = target->collision_rectangle(position,extent,mode);
@@ -68,12 +68,12 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
             SprtGroupInf* file = context->bullet_controller()->animation_file();
             const std::int32_t script = cancel_script;
             SprtInf* effect_animation = file->spawn(nullptr,script,position,0.0f,-1,nullptr).resolve();
-            if (((flags.bits >> 11) & 3u) == 1) {
+            if (((flags.bits >> bullet_flag::effect_mode_bit) & 3u) == 1) {
                 interrupt_sprite_label3(effect_animation);
             }
             FVector animation_offset = (velocity * static_cast<float>(default_timer_clock)) * 10.0f;
             effect_animation->interpolate_position(30,6,bullet_zero_vector,animation_offset);
-            if (((flags.bits >> 11) & 3u) == 2) {
+            if (((flags.bits >> bullet_flag::effect_mode_bit) & 3u) == 2) {
                 EffectParameters effect;
                 effect.position = position;
                 effect.color.value = color.value;
@@ -110,7 +110,7 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
         graze_timer++;
         graze_contact_timer++;
         graze_absence_timer = 0;
-        if (((command_flags.words.high >> 1) & 1u) == 0) {
+        if (((command_flags.words.high >> bullet_command_flag_high::graze_visuals_suppressed_bit) & 1u) == 0) {
             if (graze_contact_timer.at_most(1)) interrupt_handle_label2(animation_handle);
             std::int32_t alpha = 208 - (graze_contact_timer * 2);
             if (alpha > 255) alpha = 255;

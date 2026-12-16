@@ -11,7 +11,7 @@
 namespace th20 {
 std::int32_t __fastcall graphics_disable_fog(Graphics* graphics);
 std::int32_t WindowState::run_frame_scheduled() {
-    if ((window_state.flags.word >> 2) & 1) {
+    if ((window_state.flags.word >> window_flag::unlimited_bit) & 1) {
         while (current_time > next_update_time) {
             next_update_time = constants::one_double/constants::sixty_double+next_update_time;
         }

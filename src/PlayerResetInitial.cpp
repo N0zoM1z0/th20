@@ -15,8 +15,8 @@ void PlayerInf::reset_initial_state() {
     state = player_state::normal;
     state_timer = 0;
     age = 0;
-    entity_flags.bits &= ~1u;
-    entity_flags.bits &= ~8u;
+    entity_flags.bits &= ~player_flag::cleared_on_reset;
+    entity_flags.bits &= ~player_flag::silent_death;
     focus_effect.retire();
     focus_effect = 0u;
     never_spawned_handle.retire();

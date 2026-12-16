@@ -1,6 +1,7 @@
 // Per-frame pass over active bullets: update each one and rebuild the six
 // draw-group lists.
 #include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "Bullet.hpp"
 #include "SprtCtrlInf.hpp"
 #include "GameController.hpp"
@@ -20,9 +21,9 @@ std::int32_t BulletInf::rebuild_active_bullets() {
     for (; iterator.differs(end); iterator.advance()) {
         IntrusiveLink<Bullet>* link=iterator.get();
         // While the game is paused, skip physics but still queue drawing.
-        if (current_game_controller && ((current_game_controller->game_flags.bits >> 11) & 1u))
+        if (current_game_controller && ((current_game_controller->game_flags.bits >> game_flag::object_updates_frozen_bit) & 1u))
             goto publish_draw;
-            if (((link->node_access()->flags.bits >> 8) & 1u) &&
+            if (((link->node_access()->flags.bits >> bullet_flag::collision_only_bit) & 1u) &&
                  ((link->node_access()->state == bullet_state::spawning && link->node_access()->state_timer.at_least(8)) ||
                    link->node_access()->state == bullet_state::active)) {
                 link->node_access()->process_collision(1);
@@ -30,7 +31,7 @@ std::int32_t BulletInf::rebuild_active_bullets() {
                 continue;
             }
     publish_draw:
-        if (!((link->node_access()->flags.bits >> 9) & 1u)) {
+        if (!((link->node_access()->flags.bits >> bullet_flag::frozen_bit) & 1u)) {
             if (draw_heads[link->node_access()->draw_group] != nullptr) {
                 if (draw_tails[link->node_access()->draw_group] != nullptr)
                     draw_tails[link->node_access()->draw_group]->draw_next = link->node_value();

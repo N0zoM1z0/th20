@@ -15,7 +15,7 @@ struct MotionFlags {
             std::uint32_t mode : 4;
             std::uint32_t spin : 1;
             std::uint32_t frozen : 1;
-            std::uint32_t reserved : 26;
+            std::uint32_t : 26;
         } fields;
     };
 };

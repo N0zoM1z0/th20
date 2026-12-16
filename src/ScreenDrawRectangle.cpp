@@ -34,12 +34,12 @@ void __cdecl screen_draw_rect(const FloatRect* rectangle,std::uint32_t color) {
     vertices[1].color=color;
     vertices[0].color=color;
 
-    process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(4),2);
-    process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(1),2);
-    process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(5),0);
-    process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(2),0);
-    process_graphics.get_device()->SetRenderState(static_cast<D3DRENDERSTATETYPE>(0x14),6);
-    process_graphics.get_device()->SetFVF(0x44);
+    process_graphics.get_device()->SetTextureStageState(0,D3DTSS_ALPHAOP,D3DTOP_SELECTARG1);
+    process_graphics.get_device()->SetTextureStageState(0,D3DTSS_COLOROP,D3DTOP_SELECTARG1);
+    process_graphics.get_device()->SetTextureStageState(0,D3DTSS_ALPHAARG1,D3DTA_DIFFUSE);
+    process_graphics.get_device()->SetTextureStageState(0,D3DTSS_COLORARG1,D3DTA_DIFFUSE);
+    process_graphics.get_device()->SetRenderState(D3DRS_DESTBLEND,D3DBLEND_INVSRCALPHA);
+    process_graphics.get_device()->SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP,2,vertices,sizeof(ColoredVertex));
 
     current_animation_pool->invalidate_vertex_stream_cache();
@@ -49,9 +49,9 @@ void __cdecl screen_draw_rect(const FloatRect* rectangle,std::uint32_t color) {
     current_animation_pool->invalidate_blend_mode_cache();
     current_animation_pool->reset_color_cache();
 
-    process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(4),4);
-    process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(1),4);
-    process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(5),2);
-    process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(2),2);
+    process_graphics.get_device()->SetTextureStageState(0,D3DTSS_ALPHAOP,D3DTOP_MODULATE);
+    process_graphics.get_device()->SetTextureStageState(0,D3DTSS_COLOROP,D3DTOP_MODULATE);
+    process_graphics.get_device()->SetTextureStageState(0,D3DTSS_ALPHAARG1,D3DTA_TEXTURE);
+    process_graphics.get_device()->SetTextureStageState(0,D3DTSS_COLORARG1,D3DTA_TEXTURE);
 }
 }

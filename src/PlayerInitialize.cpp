@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "Player.hpp"
 #include "Session.hpp"
 #include "ShotData.hpp"
@@ -77,8 +78,8 @@ std::int32_t PlayerInf::initialize(std::int32_t view) {
     } else {
         shots.initialize(view_index);
     }
-    update_node = register_update_disabled(29, player_state_frame_callback, this);
-    draw_node = register_draw_disabled(30, player_draw_callback, this);
+    update_node = register_update_disabled(update_priority::player, player_state_frame_callback, this);
+    draw_node = register_draw_disabled(draw_priority::player, player_draw_callback, this);
     animation_scripts[0] = 0;
     animation_scripts[1] = 1;
     animation_scripts[2] = 2;

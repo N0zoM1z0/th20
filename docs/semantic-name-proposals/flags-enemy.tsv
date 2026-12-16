@@ -1,0 +1,58 @@
+domain	bit	width	name	evidence
+enemy_state_flag	0	1	entered_screen	src/EnemyMovementUpdate.cpp:72 set while inside the play area; src/EnemyMovementUpdate.cpp:66 leaving after entry returns -1 (release)
+enemy_state_flag	1	1	movement_limited	src/EnemyStateExecuteOpcode.cpp:974 set_movement_limit sets, :981 clear_movement_limit clears; src/EnemyState.cpp:71 clamps combined position to movement_limit
+enemy_state_flag	2	1	ticked_this_frame	src/EnemyStateFrame.cpp:14 set on entry, :13 skips a second tick; src/EnemyControllerFrame.cpp:47 cleared after the controller ticks the enemy
+enemy_state_flag	3	1	spawn_mirrored	view name; src/EnemySpawnApplication.cpp:30 and src/EnemyStateExecuteOpcode.cpp:119 write; src/EnemyStateSpawnOpcode.cpp:34 mirrors child spawns, src/EnemyReadInteger.cpp:152
+enemy_state_flag	4	1	directional_animation	src/EnemyStateExecuteOpcode.cpp:314 set_directional_animation sets, :335 reset_directional_animation clears; src/EnemyMovementUpdate.cpp:34 swaps animation by horizontal direction
+enemy_state_flag	5	1	damaged_this_frame	src/EnemyDamageFrame.cpp:79 cleared before the damage query, :146 set when damage was applied; src/EnemyDamageFrame.cpp:184 starts the damage flash and sound
+enemy_state_flag	6	1	exempt_from_clear	no producer in reconstructed source; src/EnemySpawning.cpp:40 EnemyCtrlInf::clear skips the enemy (same test at :64 :90 :115)
+enemy_state_flag	7	1	boss	src/EnemyStateExecuteOpcode.cpp:1178 set_boss sets, :1176 clears; src/EnemyDamageFrame.cpp:152 collision while nonboss collision is disabled, src/EnemyLifetime.cpp:40 deselects boss slot
+enemy_state_flag	8	1	phase_timed_out	src/EnemyPhaseTransitions.cpp:26 set on timed phase end, :32 :65 cleared; src/EnemyReadInteger.cpp:63 ecl_variable::phase_timed_out
+enemy_state_flag	9	1	marked_for_release	src/EnemyReleaseMark.cpp:7 mark_enemy_for_release, src/EnemySpawning.cpp:51, src/EnemySpawnApplication.cpp:72; src/EnemyControllerFrame.cpp:44 releases the enemy
+enemy_state_flag	10	1	viewport_relative	view name; src/EnemySpawnApplication.cpp:37 from spawn flag bit 0; src/EnemyMovementUpdate.cpp:30 adds viewport offset, src/PlayerShotHorizontalInitialization.cpp:13
+enemy_state_flag	11	1	untargetable	view name; src/EnemyStateExecuteOpcode.cpp:1708; src/EnemyNearestTarget.cpp:17, src/PlayerShotHorizontalInitialization.cpp:12
+enemy_state_flag	12	1	bomb_shield	view name; src/EnemyStateExecuteOpcode.cpp:1987 set_bomb_shield; src/EnemyDamageFrame.cpp:28
+enemy_state_flag	13	1	bomb_shield_active	src/EnemyDamageFrame.cpp:35 set while a bomb is active (hurtbox disabled, bomb animation), :43 :52 cleared, src/EnemyStateExecuteOpcode.cpp:1990 cleared; src/EnemyDamageFrame.cpp:29 :37 :46
+enemy_state_flag	14	1	low_health_warning	src/EnemySpawnApplication.cpp:40 set when spawn health >= 1000, src/EnemyStateExecuteOpcode.cpp:1156 set_max_health on a boss; src/EnemyDamageFrame.cpp:189 low-health damage sound, :202 low-health flash
+enemy_state_flag	15	1	periodic_flash	view name; src/EnemyStateExecuteOpcode.cpp:2059; src/EnemyDamageFrame.cpp:176
+enemy_state_flag	16	1	was_slowed	src/EnemyTick.cpp:28 set after a tick with slowdown > 0, never cleared in source; src/EnemyTick.cpp:9 resets animation slowdown to 0 when slowdown ends
+enemy_state_flag	18	1	excluded_from_enemy_count	no producer in reconstructed source; src/EnemyLifetime.cpp:21 skips --enemy_count, src/EnemyLifetime.cpp:39 skips boss deselect and animation retire
+enemy_state_flag	25	1	cleared_on_bomb_check	no producer or reader in reconstructed source; src/EnemyDamageFrame.cpp:58 cleared before the bomb_defeats damage preview
+enemy_state_flag	26	1	scripts_advanced_this_frame	src/EnemyScriptAdvance.cpp:31 set, :30 guards a second advance; src/EnemyStateFrame.cpp:71 cleared at the end of EnemyState::tick
+enemy_state_flag	27	1	survives_defeat_subroutine	no producer in reconstructed source; src/EnemySpawnApplication.cpp:137 defeat returns 0 after the defeat subroutine runs
+enemy_state_flag	28	1	counted_as_marked	no producer in reconstructed source; src/EnemyReadInteger.cpp:39 counted by EnemyCtrlInf::marked_enemy_count (ecl_variable::marked_enemy_count)
+enemy_state_flag	30	1	stone_enemy	src/EnemyStateExecuteOpcode.cpp:2151 set with stone_player_index; src/EnemyState.cpp:28 is_stone_enemy, src/DamageQueryProtocol.cpp:88 reward multiplier
+enemy_script_flag	0	1	hurtbox_disabled	view name; src/EnemyStateExecuteOpcode.cpp:1062 set_enemy_flags operand 1, :1991 cleared; src/FrontFrameSupport.cpp:39, src/EnemyNearestTarget.cpp:15
+enemy_script_flag	1	1	hitbox_disabled	view name; src/EnemyStateExecuteOpcode.cpp:1063 operand 2; src/EnemyDamageFrame.cpp:150
+enemy_script_flag	2	1	survives_offscreen_x	view name; src/EnemyStateExecuteOpcode.cpp:1064 operand 4; src/EnemyMovementUpdate.cpp:66
+enemy_script_flag	3	1	survives_offscreen_y	view name; src/EnemyStateExecuteOpcode.cpp:1065 operand 8; src/EnemyMovementUpdate.cpp:70
+enemy_script_flag	4	1	invincible	view name; src/EnemyStateExecuteOpcode.cpp:1066 operand 0x10; src/FrontFrameSupport.cpp:34, src/EnemyDamageFrame.cpp:126
+enemy_script_flag	5	1	intangible	view name; src/EnemyStateExecuteOpcode.cpp:1067 operand 0x20; src/EnemySpawning.cpp:38, src/PlayerShotHorizontalInitialization.cpp:11, src/EnemyStateAnimationCreateOpcode.cpp:39
+enemy_script_flag	6	1	sets_unread_script_flag	view name; src/EnemyStateExecuteOpcode.cpp:1068 set, :1090 cleared by clear_enemy_flags; no reader of the stored bit
+enemy_script_flag	7	1	immortal	view name; src/EnemyStateExecuteOpcode.cpp:1069 operand 0x80; src/EnemySpawning.cpp:39, src/EnemyDamageFrame.cpp:142
+enemy_script_flag	8	1	always_cleared	view name; src/EnemyStateExecuteOpcode.cpp:1070 operand 0x100; src/EnemySpawning.cpp:43
+enemy_script_flag	9	1	grazeable	view name; src/EnemyStateExecuteOpcode.cpp:1071 operand 0x200; src/EnemyDamageFrame.cpp:169
+enemy_script_flag	10	1	clear_exempt	view name; src/EnemyStateExecuteOpcode.cpp:1072 operand 0x400; src/EnemySpawning.cpp:42
+enemy_script_flag	11	1	bomb_defeats	view name; src/EnemyStateExecuteOpcode.cpp:1073 operand 0x800; src/EnemyDamageFrame.cpp:55
+enemy_script_flag	12	1	rectangular_hitbox	view name; src/EnemyStateExecuteOpcode.cpp:1074 operand 0x1000, :1052; src/EnemyDamageFrame.cpp:59
+enemy_script_flag	13	1	no_damage_flash	view name; src/EnemyStateExecuteOpcode.cpp:1075 operand 0x2000; src/EnemyDamageFrame.cpp:184
+enemy_extra_flag	0	2	stone_player_index	view name; src/EnemyStateExecuteOpcode.cpp:2152 written with bit 30 of state_word; no raw-mask reader
+enemy_extra_flag	2	1	link_spawned_children	view name; src/EnemyStateExecuteOpcode.cpp:105 enable_child_parent_link, :108 disable; src/EnemyStateSpawnOpcode.cpp:46 passes this enemy as parent
+enemy_extra_flag	3	1	follow_parent	view name; src/EnemyStateExecuteOpcode.cpp:111; src/EnemyMovementUpdate.cpp:10 copies parent position
+enemy_extra_flag	4	1	damage_marked	view name; src/DamageQueryProtocol.cpp:90 via src/HitCtrlDamageQuery.cpp:103, src/EnemyDamageFrame.cpp:27 cleared; src/Enemy.cpp:22
+enemy_extra_flag	5	1	special_drop_forfeited	view name; src/PlayerDeathProtocol.cpp:17; src/Enemy.cpp:15 bomb_drop_disabled
+enemy_extra_flag	6	1	on_screen	src/EnemyMovementUpdate.cpp:73 set inside the play area, :65 :69 cleared outside; src/EnemyReadInteger.cpp:174 ecl_variable::on_screen, src/EnemyStateExecuteOpcode.cpp:2168 wait_until_onscreen
+enemy_health_flag	0	1	scaled	view name; src/EnemyHealth.cpp:52 set_scaled_enabled; src/EnemyHealth.cpp:19 damage goes through scaled_health
+enemy_health_flag	1	1	forced_defeat	src/DamageQueryProtocol.cpp:83 force_defeat sets, src/EnemyHealth.cpp:13 reset clears; src/EnemyHealth.cpp:39 forced_end, src/EnemyDamageFrame.cpp:149 defeats the enemy
+enemy_interpolation_flag	0	1	per_axis_modes	src/EnemyPositionInterpolation.cpp:29 set_axis_mode sets, :25 set_mode clears; src/EnemyMovement.cpp:30 shared mode when clear
+enemy_spawn_flag	0	1	viewport_relative	no writer in reconstructed source; src/EnemySpawnApplication.cpp:37 copied to enemy_state_flag viewport_relative
+ecl_runtime_flag	0	1	paused	src/EclRuntimeTick.cpp:73 pause_async sets, :78 resume_async clears, src/EclSelection.cpp:26 SptInf::reset clears; no reader in reconstructed source
+ecl_rank_flag	0	1	easy	src/EnemySpawnApplication.cpp:33 rank = 1 << difficulty; src/EclRuntimeTick.cpp:39 instruction rank & runtime rank
+ecl_rank_flag	1	1	normal	src/EnemySpawnApplication.cpp:34 rank = 2 for difficulty >= 4; src/EclRuntimeTick.cpp:39
+ecl_rank_flag	2	1	hard	src/EnemySpawnApplication.cpp:33; src/EclRuntimeTick.cpp:39
+ecl_rank_flag	3	1	lunatic	src/EnemySpawnApplication.cpp:33; src/EclRuntimeTick.cpp:39
+damage_region_flag	0	1	active	view name; src/DamageRegion.cpp:64 set, src/DamageRegionLifetime.cpp:12 cleared
+damage_region_flag	1	3	kind	view name (hit_shape); src/DamageRegion.cpp:65; src/DamageRegion.cpp:13
+damage_region_flag	4	1	bomb_damage	view name; src/DamageHandleBombDamage.cpp:6 enable_bomb_damage; src/HitCtrlDamageQuery.cpp:76
+damage_region_flag	5	1	forces_defeat	view name; src/HitCtrlDamageQuery.cpp:71
+damage_region_flag	6	1	marks_enemy	view name; src/DamageRegion.cpp:67; src/HitCtrlDamageQuery.cpp:103

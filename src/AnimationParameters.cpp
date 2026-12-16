@@ -4,28 +4,28 @@ namespace th20 {
 void SprtInf::set_rotation(float angle) { set_rotation_z(angle); }
 void SprtInf::set_rotation_z(float angle) {
     base.rotation.z = angle;
-    base.flags.state_flags |= 2u;
+    base.flags.state_flags |= anm_state_flag::rotation_dirty;
 }
 void SprtInf::set_rotation_speed(float x,float y,float z) {
     base.rotation_speed.x=x;
     base.rotation_speed.y=y;
     base.rotation_speed.z=z;
-    base.flags.state_flags|=0x80000u;
+    base.flags.state_flags|=anm_state_flag::motion_enabled;
 }
 void SprtInf::set_scale_speed(float x,float y) {
     base.scale_speed.x=x;
     base.scale_speed.y=y;
-    base.flags.state_flags|=0x80000u;
+    base.flags.state_flags|=anm_state_flag::motion_enabled;
 }
 void SprtInf::set_scale(float x, float y) {
     base.scale.x = x;
     base.scale.y = y;
-    base.flags.state_flags |= 4u;
+    base.flags.state_flags |= anm_state_flag::scale_dirty;
 }
 void SprtInf::set_secondary_scale(float x, float y) {
     base.secondary_scale.x = x;
     base.secondary_scale.y = y;
-    base.flags.state_flags |= 4u;
+    base.flags.state_flags |= anm_state_flag::scale_dirty;
 }
 void SprtInf::interpolate_scale(std::int32_t duration, std::int32_t mode, float x, float y) {
     Vector2 target;
@@ -88,7 +88,7 @@ void SprtInf::set_layer(std::int32_t layer) {
     else base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::window;
     if (((base.layer >= 20 && base.layer <= 36) ||
          (base.layer >= 45 && base.layer <= 53)) &&
-        !((base.flags.state_flags >> 23) & 1u)) base.flags.scale_mode = anm_scale_mode::window;
+        !((base.flags.state_flags >> anm_state_flag::scale_mode_explicit_bit) & 1u)) base.flags.scale_mode = anm_scale_mode::window;
 }
 }
 

@@ -98,7 +98,7 @@ GameInf::~GameInf() {
     process_chain->remove(draw_node);
     current_game_controller = nullptr;
     if (!(session.is_spell_practice() && session.stage_restart_value()) && !session.advancing_stage_value()
-            && !((session.flags.bits >> 5) & 1u)) {
+            && !((session.flags.bits >> session_flag::demo_playing_bit) & 1u)) {
         process_graphics.stop_background_music();
         process_sound.clear_queued_track();
     }

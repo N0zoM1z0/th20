@@ -19,7 +19,7 @@ void SprtCtrlInf::project_axis_aligned_corners(
     const float offset_y=sprite->pivot_y-animation->base.anchor_offset.y;
     float scale_x=animation->base.scale.x*animation->base.secondary_scale.x;
     float scale_y=animation->base.scale.y*animation->base.secondary_scale.y;
-    if (animation->parent && ((animation->base.flags.state_flags>>12)&1)==0) {
+    if (animation->parent && ((animation->base.flags.state_flags>>anm_state_flag::detached_from_root_bit)&1)==0) {
         scale_x=animation->parent->base.scale.x*animation->parent->base.secondary_scale.x*scale_x;
         scale_y=animation->parent->base.scale.y*animation->parent->base.secondary_scale.y*scale_y;
     }

@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserCurveInf.hpp"
 #include "AnimationFile.hpp"
 #include "Bullet.hpp"
@@ -62,7 +63,7 @@ curve_rectangle_iteration_tail:
     }
 
     if (hit_count>=static_cast<std::int32_t>(parameters.count)) {
-        flags=(flags&0xfffffff9u)|2u;
+        flags=(flags&~laser_flag::retirement_phase)|2u;
     } else if (hit_count>0) {
         cancel_segments(segment_mask,point_index);
     }

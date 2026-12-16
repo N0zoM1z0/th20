@@ -12,14 +12,16 @@ extern InputBindings default_input_bindings;
 void copy_binding_to_edit(std::int16_t*, const InputBindingSlots*);
 void copy_edit_to_binding(const std::int16_t*, InputBindingSlots*);
 
-// Selectable virtual-key codes.
+// Selectable virtual keys, in the order the key-config screen lists them.
 std::uint8_t keyconfig_virtual_keys[72] = {
-    0x01,0x02,0x04,0x05,0x06,0x08,0x09,0x10,0x11,0x12,0x1b,0x20,
-    0x21,0x22,0x23,0x24,0x2d,0x2e,0x30,0x31,0x32,0x33,0x34,0x35,
-    0x36,0x37,0x38,0x39,0x41,0x42,0x43,0x44,0x45,0x46,0x47,0x48,
-    0x49,0x4a,0x4b,0x4c,0x4d,0x4e,0x4f,0x50,0x51,0x52,0x53,0x54,
-    0x55,0x56,0x57,0x58,0x59,0x5a,0xba,0xbb,0xbc,0xbd,0xbe,0xbf,
-    0xc0,0xdb,0xdc,0xdd,0xde,0xdf,0xe2,0xe2,0x26,0x28,0x25,0x27
+    VK_LBUTTON, VK_RBUTTON, VK_MBUTTON, VK_XBUTTON1, VK_XBUTTON2, VK_BACK, VK_TAB,
+    VK_SHIFT, VK_CONTROL, VK_MENU, VK_ESCAPE, VK_SPACE, VK_PRIOR, VK_NEXT, VK_END,
+    VK_HOME, VK_INSERT, VK_DELETE, '0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
+    'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P',
+    'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', VK_OEM_1, VK_OEM_PLUS,
+    VK_OEM_COMMA, VK_OEM_MINUS, VK_OEM_PERIOD, VK_OEM_2, VK_OEM_3, VK_OEM_4,
+    VK_OEM_5, VK_OEM_6, VK_OEM_7, VK_OEM_8, VK_OEM_102, VK_OEM_102, VK_UP, VK_DOWN,
+    VK_LEFT, VK_RIGHT
 };
 
 #define KEYCONFIG_FIXED_REPEAT(view, mask) (!(((view & 0x80000000u) != 0) || !process_input_views[view]) ? process_input_views[view]->repeated_or_pressed(mask) : 0)

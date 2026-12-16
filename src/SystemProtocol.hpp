@@ -6,7 +6,9 @@
 // docs/semantic-name-proposals/protocol-*.tsv, where each value cites
 // the handler it is named from. Each domain is an unscoped enum in its
 // own namespace, so a dispatcher switches on the raw value with named
-// labels: `case ecl_opcode::wait_frames:`.
+// labels: `case ecl_opcode::wait_frames:`. A flag domain
+// (docs/semantic-name-proposals/flags-*.tsv) gives each bit a mask and
+// its position: `flags |= enemy_state_flag::bomb_shield`.
 namespace th20 {
 namespace achievement_challenge {
 enum : std::int32_t {
@@ -34,6 +36,12 @@ enum : std::int32_t {
     exit_game_alternate = 8,
 };
 } // namespace chain_action
+namespace chain_node_flag {
+constexpr std::uint32_t owned = 0x1u;
+constexpr int owned_bit = 0;
+constexpr std::uint32_t enabled = 0x2u;
+constexpr int enabled_bit = 1;
+} // namespace chain_node_flag
 namespace display_mode {
 enum : std::int32_t {
     fullscreen_small = 0,
@@ -49,6 +57,102 @@ enum : std::int32_t {
     count = 10,
 };
 } // namespace display_mode
+namespace draw_priority {
+enum : std::int32_t {
+    graphics_begin_frame = 1,
+    game_controller = 2,
+    stage_background = 3,
+    renderer_group_0 = 5,
+    stage_background_late = 6,
+    renderer_group_1 = 7,
+    renderer_group_2 = 9,
+    renderer_group_3 = 10,
+    renderer_group_4 = 11,
+    card = 12,
+    renderer_group_5 = 13,
+    graphics_draw_world = 14,
+    graphics_draw_scene = 15,
+    renderer_group_6 = 16,
+    renderer_group_7 = 18,
+    item_layer_select = 19,
+    renderer_group_8 = 20,
+    renderer_group_9 = 21,
+    renderer_group_10 = 22,
+    enemy_controller = 23,
+    renderer_group_11 = 24,
+    graphics_clear_scene_depth = 25,
+    graphics_draw_overlay = 26,
+    renderer_group_12 = 27,
+    renderer_group_13 = 28,
+    player = 30,
+    renderer_group_14 = 33,
+    renderer_group_15 = 34,
+    item = 35,
+    renderer_group_16 = 37,
+    laser = 39,
+    renderer_group_17 = 40,
+    bullet = 41,
+    effect = 42,
+    renderer_group_18 = 43,
+    bomb = 44,
+    renderer_group_19 = 46,
+    graphics_clear_overlay_depth = 47,
+    graphics_draw_front = 48,
+    renderer_group_20 = 49,
+    renderer_group_21 = 50,
+    item_reward_popup = 51,
+    front_spell_timer = 52,
+    weapon_stones = 55,
+    front_hud = 58,
+    renderer_group_22 = 60,
+    ascii_transition = 61,
+    renderer_group_23 = 62,
+    renderer_group_45 = 63,
+    renderer_group_24 = 64,
+    renderer_group_25 = 65,
+    graphics_select_backbuffer = 66,
+    graphics_draw_frame = 67,
+    renderer_group_27 = 68,
+    renderer_group_28 = 69,
+    renderer_group_26 = 72,
+    renderer_group_29 = 73,
+    renderer_group_46 = 74,
+    ascii_layer3 = 75,
+    renderer_group_30 = 76,
+    renderer_group_47 = 77,
+    renderer_group_31 = 78,
+    renderer_group_48 = 79,
+    renderer_group_49 = 80,
+    renderer_group_32 = 81,
+    renderer_group_50 = 82,
+    renderer_group_33 = 83,
+    ascii_layer2 = 84,
+    ascii_layer4 = 85,
+    stage_clear = 86,
+    ending = 87,
+    loading = 88,
+    title = 89,
+    replay_overlay = 91,
+    modal_screen = 92,
+    trophy = 93,
+    option_menu = 94,
+    pause = 95,
+    fps = 96,
+    renderer_group_34 = 98,
+    renderer_group_51 = 99,
+    renderer_group_35 = 100,
+    renderer_group_52 = 101,
+    ascii = 102,
+    renderer_group_36 = 103,
+    renderer_group_53 = 104,
+    renderer_group_37 = 105,
+    renderer_group_54 = 106,
+    renderer_group_38 = 107,
+    renderer_group_55 = 108,
+    screen_effect = 109,
+    graphics_clear_view_points = 110,
+};
+} // namespace draw_priority
 namespace frame_pacing {
 enum : std::int32_t {
     sleep_timer = 1,
@@ -56,6 +160,40 @@ enum : std::int32_t {
     immediate = 3,
 };
 } // namespace frame_pacing
+namespace game_flag {
+constexpr std::uint32_t updates_suppressed = 0x1u;
+constexpr int updates_suppressed_bit = 0;
+constexpr std::uint32_t animation_frozen = 0x2u;
+constexpr int animation_frozen_bit = 1;
+constexpr std::uint32_t loading = 0x4u;
+constexpr int loading_bit = 2;
+constexpr std::uint32_t load_failed = 0x8u;
+constexpr int load_failed_bit = 3;
+constexpr std::uint32_t paused = 0x10u;
+constexpr int paused_bit = 4;
+constexpr std::uint32_t gameplay_halted = 0x20u;
+constexpr int gameplay_halted_bit = 5;
+constexpr std::uint32_t stage_clearing = 0x40u;
+constexpr int stage_clearing_bit = 6;
+constexpr std::uint32_t stage_finish_requested = 0x80u;
+constexpr int stage_finish_requested_bit = 7;
+constexpr std::uint32_t updated_while_loading = 0x100u;
+constexpr int updated_while_loading_bit = 8;
+constexpr std::uint32_t object_updates_frozen = 0x800u;
+constexpr int object_updates_frozen_bit = 11;
+constexpr std::uint32_t stage_reset_deferred = 0x1000u;
+constexpr int stage_reset_deferred_bit = 12;
+constexpr std::uint32_t pause_blocked = 0x10000u;
+constexpr int pause_blocked_bit = 16;
+constexpr std::uint32_t dialogue_complete = 0x20000u;
+constexpr int dialogue_complete_bit = 17;
+constexpr std::uint32_t combat_frozen = 0x80000u;
+constexpr int combat_frozen_bit = 19;
+constexpr std::uint32_t unread_flag = 0x800000u;
+constexpr int unread_flag_bit = 23;
+constexpr std::uint32_t stage_in_progress = 0x4000000u;
+constexpr int stage_in_progress_bit = 26;
+} // namespace game_flag
 namespace graphics_state_cache {
 enum : std::int32_t {
     disabled = 0,
@@ -63,6 +201,42 @@ enum : std::int32_t {
     unknown = 255,
 };
 } // namespace graphics_state_cache
+namespace input_button {
+constexpr std::uint32_t shot = 0x1u;
+constexpr int shot_bit = 0;
+constexpr std::uint32_t recorded_buttons = 0xffffu;
+constexpr int recorded_buttons_bit = 0;
+constexpr std::uint32_t unbound_cancel = 0x2u;
+constexpr int unbound_cancel_bit = 1;
+constexpr std::uint32_t bomb = 0x4u;
+constexpr int bomb_bit = 2;
+constexpr std::uint32_t focus = 0x8u;
+constexpr int focus_bit = 3;
+constexpr std::uint32_t up = 0x10u;
+constexpr int up_bit = 4;
+constexpr std::uint32_t down = 0x20u;
+constexpr int down_bit = 5;
+constexpr std::uint32_t left = 0x40u;
+constexpr int left_bit = 6;
+constexpr std::uint32_t right = 0x80u;
+constexpr int right_bit = 7;
+constexpr std::uint32_t pause = 0x100u;
+constexpr int pause_bit = 8;
+constexpr std::uint32_t skip = 0x200u;
+constexpr int skip_bit = 9;
+constexpr std::uint32_t quit_shortcut = 0x10000u;
+constexpr int quit_shortcut_bit = 16;
+constexpr std::uint32_t snapshot = 0x40000u;
+constexpr int snapshot_bit = 18;
+constexpr std::uint32_t enter = 0x80000u;
+constexpr int enter_bit = 19;
+constexpr std::uint32_t retry_shortcut = 0x200000u;
+constexpr int retry_shortcut_bit = 21;
+constexpr std::uint32_t cancel = 0x106u;
+constexpr std::uint32_t confirm = 0x80001u;
+constexpr std::uint32_t any_menu_button = 0x8010fu;
+constexpr std::uint32_t system_buttons = 0x3ef0300u;
+} // namespace input_button
 namespace input_device_kind {
 enum : std::int32_t {
     keyboard = 0,
@@ -98,6 +272,12 @@ enum : std::int32_t {
     spell = 2,
 };
 } // namespace practice_kind
+namespace replay_flag {
+constexpr std::uint32_t finalized = 0x1u;
+constexpr int finalized_bit = 0;
+constexpr std::uint32_t stopped = 0x2u;
+constexpr int stopped_bit = 1;
+} // namespace replay_flag
 namespace replay_mode {
 enum : std::int32_t {
     recording = 0,
@@ -144,6 +324,22 @@ enum : std::int32_t {
     retry_from_start = 24,
 };
 } // namespace scene
+namespace session_flag {
+constexpr std::uint32_t stage_restart = 0x1u;
+constexpr int stage_restart_bit = 0;
+constexpr std::uint32_t unused_restart_flag = 0x2u;
+constexpr int unused_restart_flag_bit = 1;
+constexpr std::uint32_t advancing_stage = 0x4u;
+constexpr int advancing_stage_bit = 2;
+constexpr std::uint32_t high_score_beaten = 0x8u;
+constexpr int high_score_beaten_bit = 3;
+constexpr std::uint32_t continuing = 0x10u;
+constexpr int continuing_bit = 4;
+constexpr std::uint32_t demo_playing = 0x20u;
+constexpr int demo_playing_bit = 5;
+constexpr std::uint32_t unused_demo_flag = 0x40u;
+constexpr int unused_demo_flag_bit = 6;
+} // namespace session_flag
 namespace sound_command {
 enum : std::int32_t {
     none = 0,
@@ -245,4 +441,69 @@ enum : std::int32_t {
     open = 2,
 };
 } // namespace startup_dialog_status
+namespace task_flag {
+constexpr std::uint32_t first_update_pending = 0x2u;
+constexpr int first_update_pending_bit = 1;
+} // namespace task_flag
+namespace update_priority {
+enum : std::int32_t {
+    graphics = 1,
+    loading = 7,
+    ascii = 8,
+    option_menu = 10,
+    title = 11,
+    secondary_renderers = 14,
+    pause = 15,
+    modal_screen = 16,
+    trophy = 17,
+    game_controller = 19,
+    replay = 21,
+    stage_background = 22,
+    screen_effect = 24,
+    item_reward_popup = 25,
+    weapon_stones = 27,
+    hit_controller = 28,
+    player = 29,
+    bomb = 33,
+    enemy_controller = 36,
+    laser = 37,
+    bullet = 38,
+    item = 39,
+    card = 40,
+    effect = 41,
+    front_hud = 42,
+    animation_renderer = 44,
+    stage_clear = 45,
+    replay_overlay = 46,
+    ending = 47,
+};
+} // namespace update_priority
+namespace window_flag {
+constexpr std::uint32_t started = 0x1u;
+constexpr int started_bit = 0;
+constexpr std::uint32_t device_reset = 0x2u;
+constexpr int device_reset_bit = 1;
+constexpr std::uint32_t unlimited = 0x4u;
+constexpr int unlimited_bit = 2;
+constexpr std::uint32_t startup_dialog_state = 0x18u;
+constexpr int startup_dialog_state_bit = 3;
+constexpr std::uint32_t snapshot_disabled = 0x40u;
+constexpr int snapshot_disabled_bit = 6;
+constexpr std::uint32_t background_painted = 0x80u;
+constexpr int background_painted_bit = 7;
+} // namespace window_flag
+namespace xinput_pad {
+constexpr std::uint32_t up = 0x1u;
+constexpr int up_bit = 0;
+constexpr std::uint32_t down = 0x2u;
+constexpr int down_bit = 1;
+constexpr std::uint32_t left = 0x4u;
+constexpr int left_bit = 2;
+constexpr std::uint32_t right = 0x8u;
+constexpr int right_bit = 3;
+constexpr std::uint32_t left_trigger = 0x10000u;
+constexpr int left_trigger_bit = 16;
+constexpr std::uint32_t right_trigger = 0x20000u;
+constexpr int right_trigger_bit = 17;
+} // namespace xinput_pad
 } // namespace th20

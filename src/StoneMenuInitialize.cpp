@@ -1,4 +1,5 @@
 #include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "ItemResourceOwners.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "DiagnosticLog.hpp"
@@ -133,8 +134,8 @@ std::int32_t StoneMenuInf::initialize(std::int32_t view) {
         report_log_message(&diagnostic_log, corrupt_data_message);
         return -1;
     }
-    update_node = register_update(27, stone_menu_update_callback, this);
-    draw_node = register_draw(55, stone_menu_draw_callback, this);
+    update_node = register_update(update_priority::weapon_stones, stone_menu_update_callback, this);
+    draw_node = register_draw(draw_priority::weapon_stones, stone_menu_draw_callback, this);
     auto* bytes = read_game_resource(stone_menu_text_asset, nullptr, 0);
     {
         std::pmr::string text(reinterpret_cast<const char*>(bytes));

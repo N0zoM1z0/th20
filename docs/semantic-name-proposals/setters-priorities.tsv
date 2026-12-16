@@ -1,0 +1,4 @@
+*	register_update	update_priority
+*	register_update_disabled	update_priority
+*	register_draw	draw_priority
+*	register_draw_disabled	draw_priority

@@ -16,7 +16,7 @@ std::int32_t LaserInf::cancel_in_rectangle(
         for (; it.differs(last); it.advance()) {
             auto* link = it.get();
             if (link->node_access()->state != laser_state::erasing) {
-                if ((link->node_access()->flags & 1) != 0) {
+                if ((link->node_access()->flags & laser_flag::updated) != 0) {
                     cancelled += link->node_access()->cancel_rectangle(
                         center, dimensions, angle, mode, argument);
                 }

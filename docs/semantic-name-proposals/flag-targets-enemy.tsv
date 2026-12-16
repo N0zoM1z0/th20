@@ -1,0 +1,14 @@
+*	flags.state_word	enemy_state_flag
+*	flags.script_word	enemy_script_flag
+*	flags.extra_state_word	enemy_extra_flag
+src/EnemySpawnApplication.cpp	child_flags	enemy_state_flag
+src/EnemyStateExecuteOpcode.cpp	bits	enemy_script_flag
+src/EnemySpawnApplication.cpp	parameters.flags.bits	enemy_spawn_flag
+src/EnemyHealth.cpp	flags.bits	enemy_health_flag
+src/DamageQueryProtocol.cpp	flags.bits	enemy_health_flag
+src/EnemyMovement.cpp	flags.bits	enemy_interpolation_flag
+src/EnemyPositionInterpolation.cpp	flags.bits	enemy_interpolation_flag
+src/EclRuntimeTick.cpp	flags.bits	ecl_runtime_flag
+src/EclSelection.cpp	flags.bits	ecl_runtime_flag
+src/EnemySpawnApplication.cpp	main.rank	ecl_rank_flag
+src/DamageHandleBombDamage.cpp	flags.bits	damage_region_flag

@@ -1,4 +1,5 @@
 #include "AnimationProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "ItemRewardPopupQueue.hpp"
 #include "SprtCtrlInf.hpp"
@@ -130,8 +131,8 @@ std::int32_t __cdecl draw_item_reward_popup_queue(void* owner) {
 
 std::int32_t SmallScoreInf::initialize(std::int32_t index) {
     animation_file = current_ascii->animation_file;
-    update_node = register_update_disabled(25, update_item_reward_popup_queue, this);
-    draw_node = register_draw_disabled(51, draw_item_reward_popup_queue, this);
+    update_node = register_update_disabled(update_priority::item_reward_popup, update_item_reward_popup_queue, this);
+    draw_node = register_draw_disabled(draw_priority::item_reward_popup, draw_item_reward_popup_queue, this);
     animation_file->initialize_sprite(&digit_animation, 289);
     digit_animation.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::scaled_playfield;
     digit_animation.base.flags.scale_mode = anm_scale_mode::position_window;

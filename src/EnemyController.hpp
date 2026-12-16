@@ -13,7 +13,7 @@ using EnemyHandles = std::array<EnemyHandle,16>;
 struct EnemyDataWord {
     union {
         std::uint32_t value;
-        struct { std::uint32_t hud_disabled:1, upper:31; } bits;
+        struct { std::uint32_t hud_disabled:1, :31; } bits;
     };
 };
 struct EnemyData {

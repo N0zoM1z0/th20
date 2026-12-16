@@ -1,6 +1,7 @@
 // Player state frame and its seven-state switch (0x004F7430).
 #include "AnimationProtocol.hpp"
 #include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "SprtCtrlInf.hpp"
 #include "ReplayRecords.hpp"
@@ -79,7 +80,7 @@ active_state:
         if (current_game_controller->combat_frozen() == 0 &&
             context->bomb_controller() != nullptr && context->bomb_controller()->can_start()) {
             if (((input_view < 0 || process_input_views[input_view] == nullptr)
-                 ? 0 : process_input_views[input_view]->replay_pressed_bits(4)) != 0)
+                 ? 0 : process_input_views[input_view]->replay_pressed_bits(input_button::bomb)) != 0)
                 context->bomb_controller()->start_bomb();
         }
         update_main_frame();
@@ -91,7 +92,7 @@ active_state:
         } else {
             if (context->bomb_controller() != nullptr) {
                 if (((input_view < 0 || process_input_views[input_view] == nullptr)
-                     ? 0 : process_input_views[input_view]->replay_pressed_bits(4)) != 0) {
+                     ? 0 : process_input_views[input_view]->replay_pressed_bits(input_button::bomb)) != 0) {
                     if (context->bomb_controller()->can_start()) {
                         context->bomb_controller()->start_bomb();
                         revive_after_bomb();
@@ -125,7 +126,7 @@ death_state:
             rebuild_option_animations(-1);
         }
         if (state_timer.at_least(30)) {
-            if (((entity_flags.bits >> 10) & 1u) != 0)
+            if (((entity_flags.bits >> player_flag::respawn_cancels_bullets_bit) & 1u) != 0)
                 context->bullet_controller()->cancel_near(position_ref(), 80.0f, 0);
             if (player_record(0)->clamped_lives() < 0) {
                 if (state_timer.equals(30)) {

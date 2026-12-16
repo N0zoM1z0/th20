@@ -1,5 +1,6 @@
 // Original Renderer formatted sprite-text call. Format under lock slot nine,
 // then submit using the live animation transform and a by-value callback.
+#include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "AnimationTextFormat.hpp"
 #include "Animation.hpp"
@@ -28,7 +29,7 @@ TextExtent __cdecl SprtCtrlInf::draw_formatted_text(
         animation->base.source_right, animation->base.source_bottom
     };
     animation->base.flags.visibility_bits.visible = 1;
-    std::uint32_t outline_disabled = (animation->base.flags.state_flags >> 10) & 1;
+    std::uint32_t outline_disabled = (animation->base.flags.state_flags >> anm_state_flag::text_outline_disabled_bit) & 1;
     auto* texture = this->texture_for_sprite(sprite->texture_id);
     return submit_text(texture, sprite, horizontal << 1, layer, color,
         formatted, outline_disabled, font, align << 1,

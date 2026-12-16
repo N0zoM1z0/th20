@@ -107,19 +107,19 @@ std::int32_t TitleInf::update_replay_list() {
     case replay_list_state::selecting_replay:
         menu_cursor.snapshot();
         page_cursor.snapshot();
-        if (REPLAY_INPUT(repeated_or_pressed, 0x10)) menu_cursor.prev();
-        if (REPLAY_INPUT(repeated_or_pressed, 0x20)) menu_cursor.next();
-        if (REPLAY_INPUT(repeated_or_pressed, 0x40)) page_cursor.prev();
-        if (REPLAY_INPUT(repeated_or_pressed, 0x80)) page_cursor.next();
+        if (REPLAY_INPUT(repeated_or_pressed, input_button::up)) menu_cursor.prev();
+        if (REPLAY_INPUT(repeated_or_pressed, input_button::down)) menu_cursor.next();
+        if (REPLAY_INPUT(repeated_or_pressed, input_button::left)) page_cursor.prev();
+        if (REPLAY_INPUT(repeated_or_pressed, input_button::right)) page_cursor.next();
         if (page_cursor.changed()) process_sound.request_effect(sound_effect::menu_cursor_move, 0);
         if (menu_cursor.changed()) process_sound.request_effect(sound_effect::menu_cursor_move, 0);
-        if (REPLAY_INPUT(pressed_bits, 0x106)) {
+        if (REPLAY_INPUT(pressed_bits, input_button::cancel)) {
             set_substate(replay_list_state::leaving);
             process_sound.request_effect(sound_effect::menu_cancel, 0);
             title_flags.replay_read_cancelled = 1;
             break;
         }
-        if (REPLAY_INPUT(pressed_bits, 0x80001)) {
+        if (REPLAY_INPUT(pressed_bits, input_button::confirm)) {
             if (replay_records[menu_cursor.current_value() + page_cursor.current_value() * 25]) {
                 set_substate(replay_list_state::selecting_stage);
                 replay_slot = menu_cursor.current_value() + page_cursor.current_value() * 25;
@@ -145,10 +145,10 @@ std::int32_t TitleInf::update_replay_list() {
     case replay_list_state::selecting_stage:
         if (mode_timer.less_than(15)) break;
         menu_cursor.snapshot();
-        if (REPLAY_INPUT(repeated_or_pressed, 0x10)) menu_cursor.prev();
-        if (REPLAY_INPUT(repeated_or_pressed, 0x20)) menu_cursor.next();
+        if (REPLAY_INPUT(repeated_or_pressed, input_button::up)) menu_cursor.prev();
+        if (REPLAY_INPUT(repeated_or_pressed, input_button::down)) menu_cursor.next();
         if (menu_cursor.changed()) process_sound.request_effect(sound_effect::menu_cursor_move, 0);
-        if (REPLAY_INPUT(pressed_bits, 0x106)) {
+        if (REPLAY_INPUT(pressed_bits, input_button::cancel)) {
             menu_cursor.restore();
             menu_cursor.set_count(25);
             menu_cursor.clear_exclusions();
@@ -156,7 +156,7 @@ std::int32_t TitleInf::update_replay_list() {
             process_sound.request_effect(sound_effect::menu_cancel, 0);
             break;
         }
-        if (REPLAY_INPUT(pressed_bits, 0x80001)) {
+        if (REPLAY_INPUT(pressed_bits, input_button::confirm)) {
         confirm_stage:
             replay_start_stage = menu_cursor.current_value();
             set_substate(replay_list_state::starting_replay);

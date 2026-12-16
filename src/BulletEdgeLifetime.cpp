@@ -1,5 +1,6 @@
 // Edge lifetime (command slot 11): when the bullet leaves the screen, cast a ray to find
 // the edge it crossed.
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Bullet.hpp"
 #include "Animation.hpp"
@@ -71,13 +72,13 @@ std::int32_t Bullet::advance_edge_lifetime() {
                 }
             }
             if (last_negative < constants::negative_nine_hundred_ninety_eight || last_positive < constants::negative_nine_hundred_ninety_eight) {
-                command_flags.words.low &= ~0x100u;
+                command_flags.words.low &= ~bullet_command_flag::edge_lifetime;
                 return 1;
             }
         }
     }
     if (commands.at(11).timer.at_most(0)) {
-        command_flags.words.low &= ~0x100u;
+        command_flags.words.low &= ~bullet_command_flag::edge_lifetime;
         return 1;
     }
     return 0;

@@ -182,19 +182,19 @@ std::int32_t register_graphics_chain() {
     node->set_userdata(graphics);
     node->set_before_insert(graphics_startup);
     node->enable();
-    if ((result = process_chain->insert_update(node, 1)) != 0) {
+    if ((result = process_chain->insert_update(node, update_priority::graphics)) != 0) {
         return result;
     }
-    register_draw(1, graphics_begin_frame, graphics);
-    register_draw(14, graphics_draw_world, graphics);
-    register_draw(15, graphics_draw_scene, graphics);
-    register_draw(25, graphics_clear_scene_depth, graphics);
-    register_draw(26, graphics_draw_overlay, graphics);
-    register_draw(47, graphics_clear_overlay_depth, graphics);
-    register_draw(48, graphics_draw_front, graphics);
-    register_draw(66, graphics_select_backbuffer, graphics);
-    register_draw(67, graphics_draw_frame, graphics);
-    register_draw(110, graphics_clear_view_points, graphics);
+    register_draw(draw_priority::graphics_begin_frame, graphics_begin_frame, graphics);
+    register_draw(draw_priority::graphics_draw_world, graphics_draw_world, graphics);
+    register_draw(draw_priority::graphics_draw_scene, graphics_draw_scene, graphics);
+    register_draw(draw_priority::graphics_clear_scene_depth, graphics_clear_scene_depth, graphics);
+    register_draw(draw_priority::graphics_draw_overlay, graphics_draw_overlay, graphics);
+    register_draw(draw_priority::graphics_clear_overlay_depth, graphics_clear_overlay_depth, graphics);
+    register_draw(draw_priority::graphics_draw_front, graphics_draw_front, graphics);
+    register_draw(draw_priority::graphics_select_backbuffer, graphics_select_backbuffer, graphics);
+    register_draw(draw_priority::graphics_draw_frame, graphics_draw_frame, graphics);
+    register_draw(draw_priority::graphics_clear_view_points, graphics_clear_view_points, graphics);
     process_graphics.get_device()->GetBackBuffer(
         0, 0, D3DBACKBUFFER_TYPE_MONO,
         reinterpret_cast<IDirect3DSurface9**>(&process_graphics.back_buffer));

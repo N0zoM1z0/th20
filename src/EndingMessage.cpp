@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "EclProtocol.hpp"
 #include "StageScriptProtocol.hpp"
 #include "SystemProtocol.hpp"
@@ -78,7 +79,7 @@ struct EndingRubyText {
 #define ENDING_TEXT_QUEUE current_ascii
 
 int EndingMsgInf::execute_frame() {
-    if ((command_flags.bits >> 2) & 1u) return 0;
+    if ((command_flags.bits >> ending_message_flag::waiting_for_file_bit) & 1u) return 0;
     while (static_cast<int>(script_time) >= cursor->time) {
         switch (cursor->opcode) {
         default:
@@ -122,13 +123,13 @@ int EndingMsgInf::execute_frame() {
             if (static_cast<int>(wait) <= 0) wait = ENDING_ARGUMENT(std::int32_t, 0);
             wait--;
             if (ENDING_ARGUMENT(std::int32_t, 0) < 0) wait = 999;
-            if (ENDING_INPUT(pressed_bits, 0, 0x80001) || static_cast<int>(wait) <= 0) {
+            if (ENDING_INPUT(pressed_bits, 0, input_button::confirm) || static_cast<int>(wait) <= 0) {
                 process_sound.request_effect(sound_effect::player_shot, 0);
                 wait = 0;
                 break;
             }
             if (!ENDING_TASK->skip_locked() &&
-                (ENDING_INPUT(current_bits, 0, 0x200) || ENDING_INPUT(held_frame_count, 0, 0) >= 20) &&
+                (ENDING_INPUT(current_bits, 0, input_button::skip) || ENDING_INPUT(held_frame_count, 0, input_button::shot_bit) >= 20) &&
                 wait % 6 == 0) {
                 wait = 0;
                 break;
@@ -137,7 +138,7 @@ int EndingMsgInf::execute_frame() {
         case ending_opcode::wait_new_page:
             if (static_cast<int>(wait) <= 0) wait = ENDING_ARGUMENT(std::int32_t, 0);
             wait--;
-            if (ENDING_INPUT(pressed_bits, 0, 0x80001) || static_cast<int>(wait) <= 0) {
+            if (ENDING_INPUT(pressed_bits, 0, input_button::confirm) || static_cast<int>(wait) <= 0) {
                 process_sound.request_effect(sound_effect::player_shot, 0);
                 wait = 0;
                 line_index = 0;
@@ -145,7 +146,7 @@ int EndingMsgInf::execute_frame() {
                 break;
             }
             if (!ENDING_TASK->skip_locked() &&
-                (ENDING_INPUT(current_bits, 0, 0x200) || ENDING_INPUT(held_frame_count, 0, 0) >= 20) &&
+                (ENDING_INPUT(current_bits, 0, input_button::skip) || ENDING_INPUT(held_frame_count, 0, input_button::shot_bit) >= 20) &&
                 wait % 6 == 0) {
                 wait = 0;
                 line_index = 0;
@@ -157,7 +158,7 @@ int EndingMsgInf::execute_frame() {
             current_ascii->create_transition_animation(480.0f, 392.0f);
             current_animation_pool->release_file_slot(
                 ENDING_ARGUMENT(std::int32_t, 0) + 15);
-            command_flags.bits |= 4u;
+            command_flags.bits |= ending_message_flag::waiting_for_file;
             pending_filename = &reinterpret_cast<const char*>(cursor->arguments)[4];
             pending_file_index = ENDING_ARGUMENT(std::int32_t, 0);
             worker.start(ending_load_worker, static_cast<void*>(this));
@@ -206,7 +207,7 @@ int EndingMsgInf::execute_frame() {
             break;
         case ending_opcode::fade_music:
             process_graphics.fade_music(3.0f);
-            command_flags.bits &= ~1u;
+            command_flags.bits &= ~ending_message_flag::music_unfaded;
             break;
         case ending_opcode::start_staff_roll: {
             if (!ENDING_TASK->loading()) {
@@ -246,17 +247,17 @@ int EndingMsgInf::execute_frame() {
                 script_time = 0;
                 wait = 0;
                 text_style = 0xffffff;
-                command_flags.bits |= 2u;
+                command_flags.bits |= ending_message_flag::fast_forward_allowed;
             } else {
                 return -1;
             }
             continue;
         }
         case ending_opcode::fade_in:
-            screen_effect_priority(0, ENDING_ARGUMENT(std::uint32_t, 0), 0, 0, 0, 109);
+            screen_effect_priority(screen_effect::fade_out_clipped, ENDING_ARGUMENT(std::uint32_t, 0), 0, 0, 0, draw_priority::screen_effect);
             break;
         case ending_opcode::fade_out:
-            screen_effect_priority(5, ENDING_ARGUMENT(std::uint32_t, 0), 0, 0, 0, 109);
+            screen_effect_priority(screen_effect::fade_in_clipped, ENDING_ARGUMENT(std::uint32_t, 0), 0, 0, 0, draw_priority::screen_effect);
             break;
         }
         cursor = reinterpret_cast<const EndingInstruction*>(
@@ -303,11 +304,11 @@ void EndingText::operator()() const {
 using namespace th20;
 
 std::uint32_t EndingInf::skip_locked() {
-    return ending_flags.bits & 1u;
+    return ending_flags.bits & ending_flag::skip_locked;
 }
 
 std::uint32_t EndingInf::loading() {
-    return (ending_flags.bits >> 2) & 1u;
+    return (ending_flags.bits >> ending_flag::chosen_from_menu_bit) & 1u;
 }
 
 EndingResource* EndingInf::read_script(const char* path) {
@@ -324,7 +325,7 @@ namespace th20 {
 int EndingMsgInf::load_pending_file() {
     files[pending_file_index] = current_animation_pool->
         find_or_load_file(pending_file_index + 15, pending_filename);
-    command_flags.bits &= ~4u;
+    command_flags.bits &= ~ending_message_flag::waiting_for_file;
     current_ascii->clear_loading_animation();
     return 0;
 }

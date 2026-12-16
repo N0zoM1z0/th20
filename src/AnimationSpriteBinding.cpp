@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
 
@@ -23,7 +24,7 @@ void SprtInf::select_sprite(std::int32_t index) {
 
 void SprtInf::set_width(float value) {
     base.sprite_size.x = value;
-    base.flags.state_flags |= 4u;
+    base.flags.state_flags |= anm_state_flag::scale_dirty;
 }
 
 void SprtInf::set_position_x(float x) { entity_position.x = x; }

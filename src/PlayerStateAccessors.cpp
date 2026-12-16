@@ -1,5 +1,6 @@
 // Accessors used by the Player state frame.
 #include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "GameController.hpp"
@@ -38,14 +39,14 @@ void PlayerInf::set_position_xy(float x, float y) {
     set_option_snap_frames(1);
 }
 
-std::uint32_t PlayerInf::clock_accelerated() const { return (entity_flags.bits >> 5) & 1u; }
+std::uint32_t PlayerInf::clock_accelerated() const { return (entity_flags.bits >> player_flag::clock_accelerated_bit) & 1u; }
 
 float PlayerInf::motion_scale_value() const { return movement_scale; }
 
 void PlayerInf::set_extra_motion(const FVector& value) { extra_motion = value; }
 
 namespace th20 {
-std::uint32_t GameInf::combat_frozen() const { return (game_flags.bits >> 19) & 1u; }
+std::uint32_t GameInf::combat_frozen() const { return (game_flags.bits >> game_flag::combat_frozen_bit) & 1u; }
 std::uint32_t InputButtonState::replay_pressed_bits(std::uint32_t mask) const {
     return replay_pressed & mask;
 }

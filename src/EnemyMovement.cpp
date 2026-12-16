@@ -1,4 +1,5 @@
 #include "AnimationProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "EnemyMovement.hpp"
 #include "Easing.hpp"
 
@@ -27,7 +28,7 @@ FVector EnemyMotionInterpolation::sample() {
         if (mode != easing_mode::constant_velocity && mode != easing_mode::constant_acceleration) return end;
         else return start;
     }
-    if ((flags.bits & 1) == 0) {
+    if ((flags.bits & enemy_interpolation_flag::per_axis_modes) == 0) {
         if (mode == easing_mode::constant_velocity) {
             start = FVector(start) + end;
             current = start;

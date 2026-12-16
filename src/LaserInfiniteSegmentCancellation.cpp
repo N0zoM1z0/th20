@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "LaserInfiniteInf.hpp"
 #include "Context.hpp"
@@ -47,7 +48,7 @@ split_remaining:
             child.type = parameters.type;
             child.color = parameters.color;
             child.length_limit = parameters.length_limit - static_cast<float>(start) * constants::sixteen;
-            child.flag_fields.bullet_spawned = (parameters.flags >> 1) & 1u;
+            child.flag_fields.bullet_spawned = (parameters.flags >> infinite_laser_parameter_flag::child_segment_marker_bit) & 1u;
             child.radial_offset = 0.0f;
             child.initial_sound = -1;
             child.motion_sound = -1;

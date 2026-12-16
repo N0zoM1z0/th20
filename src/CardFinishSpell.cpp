@@ -1,5 +1,6 @@
 // End the active spell: award the bonus, record the capture and count
 // completed records. Each record access performs its own lookup.
+#include "MenuProtocol.hpp"
 #include "SystemProtocol.hpp"
 #include "TrophyInf.hpp"
 #include "StageResource.hpp"
@@ -14,17 +15,17 @@
 #include <cstdint>
 namespace th20 {
 void CardInf::finish_spell() {
-    if ((spell_flags.bits&1u)==0) return;
+    if ((spell_flags.bits&spell_flag::active)==0) return;
     process_stage_resource->activate();
     cancel_animation_handle(info_handles[0]);
     cancel_animation_handle(info_handles[1]);
     cancel_animation_handle(info_handles[2]);
-    spell_flags.bits &= ~1u;
+    spell_flags.bits &= ~spell_flag::active;
     background_handle.retire();
-    spell_flags.bits &= ~0x20u;
+    spell_flags.bits &= ~spell_flag::bomb_active;
     current_front->clear_spell_effects();
     effect_handle.retire();
-    if (((spell_flags.bits>>1)&1u)!=0) {
+    if (((spell_flags.bits>>spell_flag::bonus_available_bit)&1u)!=0) {
         session.add_score(static_cast<std::uint32_t>(bonus));
         current_front->report_spell_result(0,bonus);
         if (!current_replay_record->is_playing_back()) {

@@ -41,8 +41,11 @@ struct AnimationModeBits {
     std::uint8_t texture_combine_mode : 2;
     std::uint8_t flip_bits : 2;
 };
-struct AnimationWord04Bits {
-    std::uint32_t enabled_and_dirty_bits : 4;
+struct AnimationStateBits {
+    std::uint32_t drawing_enabled : 1;
+    std::uint32_t rotation_dirty : 1;
+    std::uint32_t scale_dirty : 1;
+    std::uint32_t uv_scale_dirty : 1;
     std::uint32_t depth_write_disabled : 1;
     std::uint32_t inherit_root_rotation : 1;
     std::uint32_t position_writes_offset : 1;
@@ -52,17 +55,20 @@ struct AnimationWord04Bits {
     std::uint32_t text_outline_disabled : 1;
     std::uint32_t continuous_screen_uv : 1;
     std::uint32_t detached_from_root : 1;
-    std::uint32_t unused_and_secondary_list_bits : 6;
+    std::uint32_t : 5;
+    std::uint32_t spawned_in_secondary_list : 1;
     std::uint32_t motion_enabled : 1;
     std::uint32_t camera_fade_enabled : 1;
     std::uint32_t strip_offset_applied : 1;
     std::uint32_t inherit_root_scale : 1;
     std::uint32_t scale_mode_explicit : 1;
     std::uint32_t inherit_parent_color : 1;
-    std::uint32_t update_lock_bits : 7;
+    std::uint32_t script_disabled : 1;
+    std::uint32_t keep_transform_matrix : 1;
+    std::uint32_t : 5;
 };
-static_assert(sizeof(AnimationWord04Bits) == 4);
-struct AnimationFlagByte02 {
+static_assert(sizeof(AnimationStateBits) == 4);
+struct AnimationVisibilityBits {
     // The raw byte is used for whole-byte flag operations; the bit names
     // serve the other readers.
     union {
@@ -70,24 +76,19 @@ struct AnimationFlagByte02 {
         struct { std::uint8_t visible : 1; std::uint8_t unused_bits : 7; };
     };
 };
-struct AnimationFlagByte09 {
+struct AnimationScriptBits {
     union {
         std::uint8_t raw;
         struct {
-            std::uint8_t wait_and_camera_bits : 2;
+            std::uint8_t waiting_for_interrupt : 1;
+            std::uint8_t follow_stage_camera : 1;
             std::uint8_t color_mode : 3;
             std::uint8_t address_mode_v : 2;
             std::uint8_t unused_top_bit : 1;
         };
-        struct {
-            std::uint8_t waiting_for_interrupt : 1;
-            std::uint8_t follow_stage_camera : 1;
-            std::uint8_t color_mode_bits : 3;
-            std::uint8_t address_v_and_top_bits : 3;
-        };
     };
 };
-struct AnimationFlagByte0B {
+struct AnimationPlacementBits {
     union {
         std::uint8_t raw;
         struct {
@@ -96,19 +97,19 @@ struct AnimationFlagByte0B {
         };
     };
 };
-static_assert(sizeof(AnimationFlagByte02) == 1);
-static_assert(sizeof(AnimationFlagByte09) == 1);
-static_assert(sizeof(AnimationFlagByte0B) == 1);
+static_assert(sizeof(AnimationVisibilityBits) == 1);
+static_assert(sizeof(AnimationScriptBits) == 1);
+static_assert(sizeof(AnimationPlacementBits) == 1);
 struct AnimationFlags {
     union { std::uint16_t mode_word; AnimationFlagBytes modes; };
-    union { std::uint8_t visibility_flags; AnimationFlagByte02 visibility_bits; };
+    union { std::uint8_t visibility_flags; AnimationVisibilityBits visibility_bits; };
     std::uint8_t unused_byte_after_visibility;
-    union { std::uint32_t state_flags; AnimationWord04Bits state_bits; };
+    union { std::uint32_t state_flags; AnimationStateBits state_bits; };
     union {
         std::uint8_t render_flags;
         AnimationModeBits render_bits;
     };
-    union { std::uint8_t script_flags; AnimationFlagByte09 script_bits; };
+    union { std::uint8_t script_flags; AnimationScriptBits script_bits; };
     // The BulletInf single draw-group loop reads the top three bits of
     // SprtInf+0x4A2 as a byte bitfield; other readers use the raw byte.
     union {
@@ -117,7 +118,7 @@ struct AnimationFlags {
     };
     // Selects the screen/viewport placement path; values 1 and 2 choose
     // distinct WindowState origin pairs, while zero stays mesh-relative.
-    union { std::uint8_t placement_flags; AnimationFlagByte0B placement_bits; };
+    union { std::uint8_t placement_flags; AnimationPlacementBits placement_bits; };
     // The byte selects how animation geometry is scaled against the window.
     std::uint8_t scale_mode : 8;
     std::uint8_t unused_byte_after_scale_mode, unused_second_byte_after_scale_mode, unused_third_byte_after_scale_mode;

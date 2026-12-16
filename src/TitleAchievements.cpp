@@ -52,13 +52,13 @@ std::int32_t TitleInf::update_achievements() {
         break;
     case achievements_state::selecting:
         menu_cursor.snapshot();
-        if (ACHIEVEMENT_INPUT(repeated_or_pressed, 0x10)) menu_cursor -= 10;
-        if (ACHIEVEMENT_INPUT(repeated_or_pressed, 0x20)) menu_cursor += 10;
-        if (ACHIEVEMENT_INPUT(repeated_or_pressed, 0x40)) {
+        if (ACHIEVEMENT_INPUT(repeated_or_pressed, input_button::up)) menu_cursor -= 10;
+        if (ACHIEVEMENT_INPUT(repeated_or_pressed, input_button::down)) menu_cursor += 10;
+        if (ACHIEVEMENT_INPUT(repeated_or_pressed, input_button::left)) {
             if (menu_cursor.current_value() % 10 == 0) menu_cursor += 9;
             else menu_cursor.prev();
         }
-        if (ACHIEVEMENT_INPUT(repeated_or_pressed, 0x80)) {
+        if (ACHIEVEMENT_INPUT(repeated_or_pressed, input_button::right)) {
             if (menu_cursor.current_value() % 10 == 9) menu_cursor -= 9;
             else menu_cursor.next();
         }
@@ -69,7 +69,7 @@ std::int32_t TitleInf::update_achievements() {
                 selected_trophy = menu_cursor.current_value();
             }
         }
-        if (ACHIEVEMENT_INPUT(pressed_bits, 0x80001)) {
+        if (ACHIEVEMENT_INPUT(pressed_bits, input_button::confirm)) {
             if (menu_cursor.at_most(17)) {
                 if (progress_save_manager->trophy_unlocked(menu_cursor.current_value())) {
                     ending_override_index = menu_cursor.current_value();
@@ -87,13 +87,13 @@ std::int32_t TitleInf::update_achievements() {
                 }
             }
         }
-        if (ACHIEVEMENT_INPUT(pressed_bits, 0x106)) {
+        if (ACHIEVEMENT_INPUT(pressed_bits, input_button::cancel)) {
             set_substate(achievements_state::leaving);
             process_sound.request_effect(sound_effect::menu_cancel, 0);
             interrupt_and_clear_handle(0x2f);
         }
         if (menu_cursor.current_value() == 13) {
-            if (ACHIEVEMENT_INPUT(pressed_bits, 0x8010f)) {
+            if (ACHIEVEMENT_INPUT(pressed_bits, input_button::any_menu_button)) {
                 achievement_key_progress = 0;
                 achievement_key_timeout = 0;
             }

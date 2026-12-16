@@ -19,7 +19,7 @@ struct DamageRegionFlags {
             std::uint32_t bomb_damage:1;
             std::uint32_t forces_defeat:1;
             std::uint32_t marks_enemy:1;
-            std::uint32_t reserved:25;
+            std::uint32_t :25;
         } fields;
     };
 };

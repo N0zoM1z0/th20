@@ -1,0 +1,6 @@
+*	find_or_load_file	anm_file_slot
+*	load_file	anm_file_slot
+*	preload_anm	anm_file_slot
+*	release_file_slot	anm_file_slot
+*	retire_file_animations	anm_file_slot
+*	file_by_index	anm_file_slot

@@ -18,65 +18,65 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
     if (blend_mode_cache != animation->base.flags.modes.blend_mode) {
         flush_draws();
         blend_mode_cache = animation->base.flags.modes.blend_mode;
-        D3D_SET_RENDER(0x0F, 1);
-        D3D_SET_RENDER(0xCE, 1);
-        D3D_SET_RENDER(0xCF, 2);
-        D3D_SET_RENDER(0xD0, 1);
-        D3D_SET_RENDER(0xD1, 1);
+        D3D_SET_RENDER(D3DRS_ALPHATESTENABLE, TRUE);
+        D3D_SET_RENDER(D3DRS_SEPARATEALPHABLENDENABLE, TRUE);
+        D3D_SET_RENDER(D3DRS_SRCBLENDALPHA, D3DBLEND_ONE);
+        D3D_SET_RENDER(D3DRS_DESTBLENDALPHA, D3DBLEND_ZERO);
+        D3D_SET_RENDER(D3DRS_BLENDOPALPHA, D3DBLENDOP_ADD);
         switch (blend_mode_cache) {
         case anm_blend_mode::normal:
         default:
-            D3D_SET_RENDER(0x13, 5);
-            D3D_SET_RENDER(0x14, 6);
-            D3D_SET_RENDER(0xAB, 1);
+            D3D_SET_RENDER(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
+            D3D_SET_RENDER(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+            D3D_SET_RENDER(D3DRS_BLENDOP, D3DBLENDOP_ADD);
             break;
         case anm_blend_mode::additive:
-            D3D_SET_RENDER(0x13, 5);
-            D3D_SET_RENDER(0x14, 2);
-            D3D_SET_RENDER(0xAB, 1);
+            D3D_SET_RENDER(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
+            D3D_SET_RENDER(D3DRS_DESTBLEND, D3DBLEND_ONE);
+            D3D_SET_RENDER(D3DRS_BLENDOP, D3DBLENDOP_ADD);
             break;
         case anm_blend_mode::subtractive:
-            D3D_SET_RENDER(0x13, 5);
-            D3D_SET_RENDER(0x14, 2);
-            D3D_SET_RENDER(0xAB, 3);
+            D3D_SET_RENDER(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
+            D3D_SET_RENDER(D3DRS_DESTBLEND, D3DBLEND_ONE);
+            D3D_SET_RENDER(D3DRS_BLENDOP, D3DBLENDOP_REVSUBTRACT);
             break;
         case anm_blend_mode::replace:
-            D3D_SET_RENDER(0xF, 0);
-            D3D_SET_RENDER(0x13, 2);
-            D3D_SET_RENDER(0x14, 1);
-            D3D_SET_RENDER(0xAB, 1);
+            D3D_SET_RENDER(D3DRS_ALPHATESTENABLE, FALSE);
+            D3D_SET_RENDER(D3DRS_SRCBLEND, D3DBLEND_ONE);
+            D3D_SET_RENDER(D3DRS_DESTBLEND, D3DBLEND_ZERO);
+            D3D_SET_RENDER(D3DRS_BLENDOP, D3DBLENDOP_ADD);
             break;
         case anm_blend_mode::screen:
-            D3D_SET_RENDER(0x13, 10);
-            D3D_SET_RENDER(0x14, 4);
-            D3D_SET_RENDER(0xAB, 1);
+            D3D_SET_RENDER(D3DRS_SRCBLEND, D3DBLEND_INVDESTCOLOR);
+            D3D_SET_RENDER(D3DRS_DESTBLEND, D3DBLEND_INVSRCCOLOR);
+            D3D_SET_RENDER(D3DRS_BLENDOP, D3DBLENDOP_ADD);
             break;
         // Case 6 comes before case 5 to keep the original code order of the
         // case bodies.
         case anm_blend_mode::inverse_source:
-            D3D_SET_RENDER(0x13, 4);
-            D3D_SET_RENDER(0x14, 6);
-            D3D_SET_RENDER(0xAB, 1);
+            D3D_SET_RENDER(D3DRS_SRCBLEND, D3DBLEND_INVSRCCOLOR);
+            D3D_SET_RENDER(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+            D3D_SET_RENDER(D3DRS_BLENDOP, D3DBLENDOP_ADD);
             break;
         case anm_blend_mode::multiply:
-            D3D_SET_RENDER(0x13, 9);
-            D3D_SET_RENDER(0x14, 1);
-            D3D_SET_RENDER(0xAB, 1);
+            D3D_SET_RENDER(D3DRS_SRCBLEND, D3DBLEND_DESTCOLOR);
+            D3D_SET_RENDER(D3DRS_DESTBLEND, D3DBLEND_ZERO);
+            D3D_SET_RENDER(D3DRS_BLENDOP, D3DBLENDOP_ADD);
             break;
         case anm_blend_mode::destination_alpha:
-            D3D_SET_RENDER(0x13, 7);
-            D3D_SET_RENDER(0x14, 8);
-            D3D_SET_RENDER(0xAB, 1);
+            D3D_SET_RENDER(D3DRS_SRCBLEND, D3DBLEND_DESTALPHA);
+            D3D_SET_RENDER(D3DRS_DESTBLEND, D3DBLEND_INVDESTALPHA);
+            D3D_SET_RENDER(D3DRS_BLENDOP, D3DBLENDOP_ADD);
             break;
         case anm_blend_mode::darken_min:
-            D3D_SET_RENDER(0x13, 5);
-            D3D_SET_RENDER(0x14, 2);
-            D3D_SET_RENDER(0xAB, 4);
+            D3D_SET_RENDER(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
+            D3D_SET_RENDER(D3DRS_DESTBLEND, D3DBLEND_ONE);
+            D3D_SET_RENDER(D3DRS_BLENDOP, D3DBLENDOP_MIN);
             break;
         case anm_blend_mode::lighten_max:
-            D3D_SET_RENDER(0x13, 5);
-            D3D_SET_RENDER(0x14, 2);
-            D3D_SET_RENDER(0xAB, 5);
+            D3D_SET_RENDER(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
+            D3D_SET_RENDER(D3DRS_DESTBLEND, D3DBLEND_ONE);
+            D3D_SET_RENDER(D3DRS_BLENDOP, D3DBLENDOP_MAX);
             break;
         }
     }
@@ -85,11 +85,11 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
         flush_draws();
         filter_mode_cache = animation->base.flags.render_bits.filter_mode;
         if (filter_mode_cache == 0) {
-            D3D_SET_SAMPLER(5, 2);
-            D3D_SET_SAMPLER(6, 2);
+            D3D_SET_SAMPLER(D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
+            D3D_SET_SAMPLER(D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
         } else {
-            D3D_SET_SAMPLER(5, 1);
-            D3D_SET_SAMPLER(6, 1);
+            D3D_SET_SAMPLER(D3DSAMP_MAGFILTER, D3DTEXF_POINT);
+            D3D_SET_SAMPLER(D3DSAMP_MINFILTER, D3DTEXF_POINT);
         }
     }
     // Sampler state 1 from +0x4A2 bits 0..1.
@@ -98,13 +98,13 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
         address_u_cache = animation->base.flags.orientation_bits.address_mode_u;
         switch (address_u_cache) {
         case anm_texture_address_mode::wrap:
-            D3D_SET_SAMPLER(1, 1);
+            D3D_SET_SAMPLER(D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
             break;
         case anm_texture_address_mode::clamp:
-            D3D_SET_SAMPLER(1, 3);
+            D3D_SET_SAMPLER(D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
             break;
         case anm_texture_address_mode::mirror:
-            D3D_SET_SAMPLER(1, 2);
+            D3D_SET_SAMPLER(D3DSAMP_ADDRESSU, D3DTADDRESS_MIRROR);
             break;
         default: break;
         }
@@ -115,13 +115,13 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
         address_v_cache = animation->base.flags.script_bits.address_mode_v;
         switch (address_v_cache) {
         case anm_texture_address_mode::wrap:
-            D3D_SET_SAMPLER(2, 1);
+            D3D_SET_SAMPLER(D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
             break;
         case anm_texture_address_mode::clamp:
-            D3D_SET_SAMPLER(2, 3);
+            D3D_SET_SAMPLER(D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
             break;
         case anm_texture_address_mode::mirror:
-            D3D_SET_SAMPLER(2, 2);
+            D3D_SET_SAMPLER(D3DSAMP_ADDRESSV, D3DTADDRESS_MIRROR);
             break;
         default: break;
         }

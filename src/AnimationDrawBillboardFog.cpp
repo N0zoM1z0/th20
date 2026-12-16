@@ -82,7 +82,7 @@ std::int32_t SprtCtrlInf::draw_billboard_fog(SprtInf* animation) {
         } else {
             screen_quad_vertices[0].color=main_color.word;
         }
-        if ((animation->base.flags.state_flags >> 20) & 1u) {
+        if ((animation->base.flags.state_flags >> anm_state_flag::camera_fade_enabled_bit) & 1u) {
             // Test the lower bound first so unordered (NaN) depths take the
             // pass path.
             if (animation->base.camera_fade_end >= depth) return -1;

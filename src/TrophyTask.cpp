@@ -95,8 +95,8 @@ std::int32_t TrophyInf::initialize(std::int32_t id) {
         report_log_message(&diagnostic_log, trophy_load_failure);
         return -1;
     }
-    update_node = register_update(17, trophy_update_callback, this);
-    draw_node = register_draw(93, trophy_draw_callback, this);
+    update_node = register_update(update_priority::trophy, trophy_update_callback, this);
+    draw_node = register_draw(draw_priority::trophy, trophy_draw_callback, this);
     queue.enqueue(id);
     set_mode(trophy_mode::dequeue);
     return 0;

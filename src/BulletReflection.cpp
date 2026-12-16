@@ -1,5 +1,6 @@
 // Bullet reflection at the playfield edges. The bounds come from the bullet
 // controller, or from command slot 4 when the controller's are unset.
+#include "MenuProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Bullet.hpp"
 #include "MotionMath.hpp"
@@ -9,7 +10,7 @@ std::int32_t Bullet::reflect_at_y_limit() {
         ? commands.at(4).bounds_or_position.y
         : context->bullet_controller()->reflection_bounds_ref().y;
     if (position.y >= constants::four_hundred_forty_eight/constants::two + upper/constants::two) {
-        if (!(commands.at(4).mode_or_edges & 0x10)) {
+        if (!(commands.at(4).mode_or_edges & boundary_edge::detect_only)) {
             angle = -static_cast<float>(angle);
             position.y = (constants::four_hundred_forty_eight + upper) - position.y;
         }
@@ -31,7 +32,7 @@ int Bullet::reflect_at_right_x() {
         ? commands.at(4).bounds_or_position.x
         : context->bullet_controller()->reflection_bounds_ref().x;
     if (position.x >= limit / constants::two) {
-        if (!(commands.at(4).mode_or_edges & 0x10)) {
+        if (!(commands.at(4).mode_or_edges & boundary_edge::detect_only)) {
             angle = -static_cast<float>(angle) - constants::pi;
             angle = add_angles(static_cast<float>(angle), 0.0f);
             position.x = limit - position.x;
@@ -45,7 +46,7 @@ int Bullet::reflect_at_left_x() {
         ? commands.at(4).bounds_or_position.x
         : context->bullet_controller()->reflection_bounds_ref().x;
     if (position.x < -limit / constants::two) {
-        if (!(commands.at(4).mode_or_edges & 0x10)) {
+        if (!(commands.at(4).mode_or_edges & boundary_edge::detect_only)) {
             angle = -static_cast<float>(angle) - constants::pi;
             angle = add_angles(static_cast<float>(angle), 0.0f);
             position.x = -limit - position.x;
@@ -63,7 +64,7 @@ int Bullet::reflect_at_upper_y() {
         ? commands.at(4).bounds_or_position.y
         : context->bullet_controller()->reflection_bounds_ref().y;
     if (position.y < constants::four_hundred_forty_eight/constants::two - upper/constants::two) {
-        if (!(commands.at(4).mode_or_edges & 0x10)) {
+        if (!(commands.at(4).mode_or_edges & boundary_edge::detect_only)) {
             angle = -static_cast<float>(angle);
             position.y = (constants::four_hundred_forty_eight - upper) - position.y;
         }

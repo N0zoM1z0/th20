@@ -9,7 +9,7 @@ namespace th20 {
 struct EnemyHealthFlags {
     union {
         std::uint32_t bits;
-        struct { std::uint32_t scaled:1, upper:31; } fields;
+        struct { std::uint32_t scaled:1, forced_defeat:1, :30; } fields;
     };
 };
 

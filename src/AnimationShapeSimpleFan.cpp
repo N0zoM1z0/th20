@@ -50,7 +50,7 @@ std::int32_t SprtCtrlInf::draw_simple_fan(
     process_graphics.set_render_state(0x17,8);
     this->vertex_stream_cache=1;
     this->select_render_color_mode(anm_texture_combine_mode::diffuse_only);
-    process_graphics.get_device()->SetFVF(0x44);
+    process_graphics.get_device()->SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE);
     process_graphics.get_device()->DrawPrimitiveUP(D3DPT_TRIANGLEFAN,segment_count,
         this->colored_current,sizeof(SpriteColoredVertex));
     this->colored_current+=segment_count+2;

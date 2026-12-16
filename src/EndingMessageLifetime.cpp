@@ -1,3 +1,5 @@
+#include "AnimationProtocol.hpp"
+#include "StageScriptProtocol.hpp"
 #include "SystemProtocol.hpp"
 #include "EndingMessage.hpp"
 
@@ -20,7 +22,7 @@ EndingMsgInf::EndingMsgInf(const EndingInstruction* first_command, std::int32_t 
         line = current_ascii->text_animation_file()->spawn("text", plain_index + 76, -1, nullptr);
         line.resolve()->unread_text_setting = 16;
         line.resolve()->unread_text_setting_pair = 16;
-        line.resolve()->base.flags.state_flags &= ~0x400u;
+        line.resolve()->base.flags.state_flags &= ~anm_state_flag::text_outline_disabled;
         ++plain_index;
     }
     int ruby_index = 0;
@@ -28,12 +30,12 @@ EndingMsgInf::EndingMsgInf(const EndingInstruction* first_command, std::int32_t 
         line = current_ascii->text_animation_file()->spawn("text", ruby_index + 81, -1, nullptr);
         line.resolve()->unread_text_setting = 16;
         line.resolve()->unread_text_setting_pair = 16;
-        line.resolve()->base.flags.state_flags &= ~0x400u;
+        line.resolve()->base.flags.state_flags &= ~anm_state_flag::text_outline_disabled;
         ++ruby_index;
     }
     ending_index = index;
     cursor = first_command;
-    command_flags.bits |= 1u;
+    command_flags.bits |= ending_message_flag::music_unfaded;
 }
 
 EndingMsgInf::~EndingMsgInf() {
@@ -42,9 +44,9 @@ EndingMsgInf::~EndingMsgInf() {
     for (auto& line : ruby_lines) line.retire();
 }
 
-void EndingMsgInf::allow_fast_forward() { command_flags.bits |= 2u; }
-std::uint32_t EndingMsgInf::waiting_for_file() { return (command_flags.bits >> 2) & 1u; }
-std::uint32_t EndingMsgInf::fast_forward_allowed() { return (command_flags.bits >> 1) & 1u; }
+void EndingMsgInf::allow_fast_forward() { command_flags.bits |= ending_message_flag::fast_forward_allowed; }
+std::uint32_t EndingMsgInf::waiting_for_file() { return (command_flags.bits >> ending_message_flag::waiting_for_file_bit) & 1u; }
+std::uint32_t EndingMsgInf::fast_forward_allowed() { return (command_flags.bits >> ending_message_flag::fast_forward_allowed_bit) & 1u; }
 
 extern std::int32_t screen_effect_cancel_frames;
 extern SprtCtrlInf* current_animation_pool;
@@ -54,9 +56,9 @@ extern InputButtonState* process_input_views[4];
 
 using namespace th20;
 
-std::uint32_t EndingInf::finished() { return (ending_flags.bits >> 3) & 1u; }
+std::uint32_t EndingInf::finished() { return (ending_flags.bits >> ending_flag::finished_bit) & 1u; }
 
-std::uint32_t EndingInf::fast_forward_locked() { return (ending_flags.bits >> 1) & 1u; }
+std::uint32_t EndingInf::fast_forward_locked() { return (ending_flags.bits >> ending_flag::fast_forward_locked_bit) & 1u; }
 
 EndingInf::EndingInf() noexcept
     : unread_task_word(0), script_resource(nullptr), message(nullptr), ending_index(0),
@@ -108,19 +110,19 @@ failed:
 
 std::int32_t EndingInf::update() {
     if (message->tick() != 0) {
-        if (((ending_flags.bits >> 2) & 1u) == 0) {
-            ending_flags.bits |= 8u;
+        if (((ending_flags.bits >> ending_flag::chosen_from_menu_bit) & 1u) == 0) {
+            ending_flags.bits |= ending_flag::finished;
             process_graphics.request_scene(scene::title_score_entry);
             return 1;
         } else {
-            ending_flags.bits |= 8u;
+            ending_flags.bits |= ending_flag::finished;
         }
     }
     ++elapsed_frames;
     if (message->waiting_for_file() == 0 && fast_forward_locked() == 0 &&
         message->fast_forward_allowed() != 0) {
-        if (ENDING_INPUT(current_bits, 2, 0x200) ||
-            ENDING_INPUT(held_frame_count, 2, 0) >= 20) {
+        if (ENDING_INPUT(current_bits, 2, input_button::skip) ||
+            ENDING_INPUT(held_frame_count, 2, input_button::shot_bit) >= 20) {
             if (elapsed_frames % 12 != 0) return 6;
         }
     }

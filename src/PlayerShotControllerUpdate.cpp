@@ -12,12 +12,12 @@ std::int32_t PlayerShotController::update() {
     const std::int32_t input_view=process_input_inf->for_view(player_index);
     if (((input_view<0 || process_input_views[input_view]==nullptr) ?
         0 : process_input_views[input_view]->replay_current_bits(1))!=0)
-        shot_flags.bits|=2;
+        shot_flags.bits|=shot_controller_flag::shot_input_this_frame;
     if (context->player()->state_value()==player_state::normal) {
         if (shot_frame()<0) {
             if (((input_view<0 || process_input_views[input_view]==nullptr) ?
                 0 : process_input_views[input_view]->replay_current_bits(1))!=0 &&
-                ((shot_flags.bits>>2)&1)==0) {
+                ((shot_flags.bits>>shot_controller_flag::fire_repeat_blocked_bit)&1)==0) {
                 if (secondary_shot_timer.less_than(0)) secondary_shot_timer=0;
                 set_shot_frame(0);
                 goto advance_primary;
@@ -31,7 +31,7 @@ advance_primary:
             if (main_shot_timer.at_least(14)) {
                 if (((input_view<0 || process_input_views[input_view]==nullptr) ?
                     0 : process_input_views[input_view]->replay_current_bits(1))!=0 &&
-                    ((shot_flags.bits>>2)&1)==0)
+                    ((shot_flags.bits>>shot_controller_flag::fire_repeat_blocked_bit)&1)==0)
                     main_shot_timer-=14;
                 else
                     main_shot_timer=-1;
@@ -43,7 +43,7 @@ advance_primary:
             if (secondary_shot_timer.at_least(119)) {
                 if (((input_view<0 || process_input_views[input_view]==nullptr) ?
                     0 : process_input_views[input_view]->replay_current_bits(1))!=0 &&
-                    ((shot_flags.bits>>2)&1)==0)
+                    ((shot_flags.bits>>shot_controller_flag::fire_repeat_blocked_bit)&1)==0)
                     secondary_shot_timer-=119;
                 else
                     secondary_shot_timer=-1;

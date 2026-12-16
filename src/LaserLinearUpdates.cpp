@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserInfiniteInf.hpp"
 #include "LaserLineInf.hpp"
 #include "AnimationFile.hpp"
@@ -13,7 +14,7 @@ std::int32_t LaserInfiniteInf::update() {
     animation_0.update();
     if (start_offset == 0.0f)
         animation_1.update();
-    flags &= ~0x20u;
+    flags &= ~laser_flag::advanced_this_frame;
     return 0;
 }
 
@@ -28,7 +29,7 @@ std::int32_t LaserLineInf::update() {
         animation_1.update();
     animation_2.update();
     path_time++;
-    flags &= ~0x20u;
+    flags &= ~laser_flag::advanced_this_frame;
     return 0;
 }
 } // namespace th20

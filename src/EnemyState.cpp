@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "EnemyState.hpp"
 
 namespace th20 {
@@ -25,7 +26,7 @@ EnemyState::EnemyState() : identifier(), parent_identifier(), entity(nullptr),
 
 EnemyState::~EnemyState() = default;
 
-bool EnemyState::is_stone_enemy() { return (flags.state_word >> 30) & 1u; }
+bool EnemyState::is_stone_enemy() { return (flags.state_word >> enemy_state_flag::stone_enemy_bit) & 1u; }
 
 int EnemyState::initialize() {
     movements.clear();
@@ -68,7 +69,7 @@ void EnemyState::combine_movements() {
     auto& combined = combined_motion;
     combined.set_motion_vector(total);
     combined_motion.update_position();
-    if ((flags.state_word >> 1) & 1u) {
+    if ((flags.state_word >> enemy_state_flag::movement_limited_bit) & 1u) {
         if (combined_motion.position_x() < movement_limit.x - movement_limit.width / 2.0f) {
             auto& motion = combined_motion;
             motion.set_position_x(movement_limit.x - movement_limit.width / 2.0f);

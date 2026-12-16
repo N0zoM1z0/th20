@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "LaserLineInf.hpp"
 #include "Context.hpp"
@@ -21,7 +22,7 @@ std::int32_t LaserLineInf::cancel_segments(std::uint8_t* mask, std::int32_t coun
             parameters.length = length;
             start_offset = static_cast<float>(cursor) * constants::sixteen;
         } else {
-            flags = (flags & 0xfffffff9u) | 2u;
+            flags = (flags & ~laser_flag::retirement_phase) | 2u;
             return 1;
         }
     }
@@ -34,7 +35,7 @@ std::int32_t LaserLineInf::cancel_segments(std::uint8_t* mask, std::int32_t coun
         parameters.length -= length - static_cast<float>(span) * constants::sixteen;
         length = static_cast<float>(span) * constants::sixteen;
         if (length < constants::sixteen * 1.5f)
-            flags = (flags & 0xfffffff9u) | 2u;
+            flags = (flags & ~laser_flag::retirement_phase) | 2u;
         while (cursor < count) {
             while (cursor < count && mask[cursor] != 0)
                 ++cursor;

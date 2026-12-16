@@ -1,5 +1,6 @@
 // Renderer D3D9 texture upload. The texture format argument is remapped in
 // place and the D3DX filter expression is passed directly to the API.
+#include "MenuProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "WindowState.hpp"
 #include "AnimationFile.hpp"
@@ -19,7 +20,7 @@ std::int32_t SprtCtrlInf::create_uploaded_texture(
     std::int32_t clipped_width,std::int32_t clipped_height) {
     format_index=static_cast<std::int32_t>(
         select_texture_format(static_cast<std::uint32_t>(format_index)));
-    record->flags.bits&=~3u;
+    record->flags.bits&=~texture_record_flag::kind;
     const std::int32_t clip_w=width>clipped_width?clipped_width:width;
     const std::int32_t clip_h=height>clipped_height?clipped_height:height;
     RECT source_rect{left,top,left+clip_w,top+clip_h};

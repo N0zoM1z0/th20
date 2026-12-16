@@ -11,6 +11,9 @@ Categories:
   view-overlay       Native*View overlay types that reinterpret another object
   raw-offset         byte-pointer arithmetic with a constant offset
   absolute-address   casts of a numeric address to a pointer
+  placeholder-bits   bit-fields named as filler (lower, upper, middle, reserved,
+                     remaining_bits, a_and_b_bits); unnamed padding is `: N`
+  offset-type        type names that carry a byte offset (AnimationFlagByte0B)
   protocol-literal   bare numbers for a named protocol domain (src/*Protocol.hpp):
                      sound-effect and scene ids, opcode and display-mode tests
   link-binding       names the game link still binds by address (bindings.json)
@@ -34,7 +37,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATEGORIES = ("anonymous-member", "offset-suffix", "address-name", "view-overlay", "native-name",
-              "raw-offset", "absolute-address", "protocol-literal", "link-binding")
+              "raw-offset", "absolute-address", "placeholder-bits", "offset-type", "protocol-literal",
+              "link-binding")
 WORDS = ("field|unk|unknown|value|object|point|vector|timer|word|byte|dword|flag|flags|pointer|local|"
          "scalar|handle|resource|counter|bits|state|data|float|int|matrix|callback|node|list|array")
 PATTERNS = {
@@ -49,6 +53,9 @@ PATTERNS = {
     "raw-offset": re.compile(r"reinterpret_cast\s*<\s*(?:const\s+)?(?:(?:std::)?u?int8_t|unsigned\s+char|char|std::byte|BYTE)"
                              r"\s*\*\s*>[^;]*?\+\s*0x[0-9a-f]+",
                              re.IGNORECASE),
+    "placeholder-bits": re.compile(r"\b(?:lower|upper|low|middle|high|rest|remaining\w*|reserved\w*|other|spare|padding"
+                                   r"|\w+_and_\w+_bits|bits_(?:below|above)\w*)\s*:\s*\d+\s*[,;]"),
+    "offset-type": re.compile(r"\b[A-Z]\w*(?:Byte|Word|Dword)[0-9A-F]{2}\w*\b"),
     "protocol-literal": re.compile(r"\b(?:request_effect|request_effect_at|cancel_effect|set_effect_pan_at|request_scene)"
                                    r"\(\s*-?(?:0x[0-9a-f]+|\d+)\b"
                                    r"|\b(?:opcode|next_scene_value\(\)|display_mode\(\)|saved_display_mode|next_scene|current_scene)"
@@ -86,7 +93,8 @@ def main() -> int:
             if pattern is None:
                 continue
             for match in pattern.finditer(text):
-                if category == "offset-suffix" and PROTOCOL_INDEX.search(match.group(0)):
+                if category == "offset-suffix" and (PROTOCOL_INDEX.search(match.group(0))
+                                                    or match.group(0).isupper()):  # SDK constants (VK_OEM_102)
                     continue
                 findings.append({"category": category, "path": str(path.relative_to(ROOT)),
                                  "line": text.count("\n", 0, match.start()) + 1, "match": match.group(0)[:80]})

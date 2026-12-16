@@ -38,7 +38,7 @@ void ReplayStageSlot::begin_playback() {
 using namespace th20;
 
 void ReplayInf::clear_playback_stopped() {
-    replay_flags.bits &= ~2u;
+    replay_flags.bits &= ~replay_flag::stopped;
 }
 
 void ReplayInf::enable() {

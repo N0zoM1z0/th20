@@ -1,4 +1,5 @@
 #include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "AnimationHandle.hpp"
 #include "AnimationHandleEnableDrawing.hpp"
 #include "SprtCtrlInf.hpp"
@@ -93,8 +94,8 @@ std::int32_t StageClearInf::initialize(std::int32_t selected_kind) {
     if (!loaded_file) {
         return -1;
     }
-    update_node = register_update(45, stage_clear_update_callback, this);
-    draw_node = register_draw(86, stage_clear_draw_callback, this);
+    update_node = register_update(update_priority::stage_clear, stage_clear_update_callback, this);
+    draw_node = register_draw(draw_priority::stage_clear, stage_clear_draw_callback, this);
     state = stage_clear_state::starting;
     age = 0;
     kind = selected_kind;
@@ -128,12 +129,12 @@ std::int32_t PlayerRecord::clamped_yellow_stones_summoned() { yellow_stones_summ
 std::int32_t PlayerRecord::clamped_green_stones_summoned() { green_stones_summoned = std::clamp(green_stones_summoned, 0, 999999); return green_stones_summoned; }
 
 void GameInf::begin_stage_clear() {
-    game_flags.bits |= 0x40u;
+    game_flags.bits |= game_flag::stage_clearing;
     finish_frames = 0;
 }
 
 bool GameInf::hide_clear_status() const {
-    return (game_flags.bits >> 4) & 1u;
+    return (game_flags.bits >> game_flag::paused_bit) & 1u;
 }
 
 namespace {
@@ -172,9 +173,9 @@ std::int32_t StageClearInf::update() {
         state = stage_clear_state::showing;
         [[fallthrough]];
     case stage_clear_state::showing:
-        if (age.at_least(120) && (STAGE_CLEAR_INPUT(0, 0x80001) || age.at_least(300))) {
+        if (age.at_least(120) && (STAGE_CLEAR_INPUT(0, input_button::confirm) || age.at_least(300))) {
             if (current_game_controller) {
-                current_game_controller->game_flags.bits &= ~(1u << 26);
+                current_game_controller->game_flags.bits &= ~game_flag::stage_in_progress;
             }
             { panel_handle.retire(); }
             state = stage_clear_state::closing;

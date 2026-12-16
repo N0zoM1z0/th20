@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "ReplayRecords.hpp"
 #include "GameController.hpp"
 #include "Graphics.hpp"
@@ -17,7 +18,7 @@ float FPSInf::estimated_fps() const {
 }
 
 
-std::uint32_t ReplayInf::playback_stopped() { return (replay_flags.bits >> 1) & 1u; }
+std::uint32_t ReplayInf::playback_stopped() { return (replay_flags.bits >> replay_flag::stopped_bit) & 1u; }
 
 namespace th20 {
 
@@ -79,14 +80,14 @@ std::int32_t ReplayInf::play_frame() {
 std::int32_t ReplayInf::record_frame() {
     if (!current_game_controller) return 1;
     process_button_states[0].replay_previous = process_button_states[0].replay_current;
-    process_button_states[0].replay_current = process_button_states[0].current & 0xffffu;
+    process_button_states[0].replay_current = process_button_states[0].current & input_button::recorded_buttons;
     process_button_states[0].update_replay();
     if (process_graphics.configuration.flags.hold_shot_to_focus) {
         if ((!(((0 & 1) == 1) || !process_input_views[0]) ?
                 process_input_views[0]->replay_current_bits(1) : 0) &&
             (!(((0 & 1) == 1) || !process_input_views[0]) ?
-                process_input_views[0]->replay_held_frame_count(0) : 0) >= 10) {
-            process_button_states[0].replay_current |= 8;
+                process_input_views[0]->replay_held_frame_count(input_button::shot_bit) : 0) >= 10) {
+            process_button_states[0].replay_current |= input_button::focus;
         }
     }
     if (frame_count < 0) return 1;

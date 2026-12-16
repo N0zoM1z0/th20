@@ -10,7 +10,7 @@ namespace th20 {
 struct TimerFlagBits {
     std::uint32_t initialized : 1;
     std::uint32_t mode : 2;
-    std::uint32_t other : 29;
+    std::uint32_t : 29;
 };
 static_assert(sizeof(TimerFlagBits) == 4);
 

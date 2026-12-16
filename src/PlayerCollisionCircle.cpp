@@ -21,7 +21,7 @@ std::int32_t PlayerRecord::collision_radius_multiplier() {
 using namespace th20;
 
 std::uint32_t PlayerInf::collision_expansion_enabled() const {
-    return (entity_flags.bits >> 4) & 1u;
+    return (entity_flags.bits >> player_flag::collision_expansion_enabled_bit) & 1u;
 }
 
 std::int32_t PlayerInf::collision_circle(const FVector& bullet_position,

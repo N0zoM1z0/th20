@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "EnemyController.hpp"
 #include "SprtCtrlInf.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -41,10 +42,10 @@ std::int32_t EnemyCtrlInf::update() {
         auto& list = enemies;
         for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
             auto* link = it.get();
-            if (((link->node_access()->state.flags.state_word >> 9) & 1u) || link->node_access()->tick()) {
+            if (((link->node_access()->state.flags.state_word >> enemy_state_flag::marked_for_release_bit) & 1u) || link->node_access()->tick()) {
                 process_allocator->release_referenced_object(link->node_access());
             } else {
-                link->node_access()->state.flags.state_word &= ~4u;
+                link->node_access()->state.flags.state_word &= ~enemy_state_flag::ticked_this_frame;
             }
             ++processed_enemies;
         }

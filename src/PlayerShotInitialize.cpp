@@ -36,7 +36,7 @@ std::int32_t ShotInf::initialize(std::int32_t packed_record, std::int32_t frame,
     piercing = 0;
     const auto focused = context->player()->focused_mode();
     flags.focus_view.focused = focused;
-    if ((record->anchor & 15) != 0) {
+    if ((record->anchor & shot_anchor::option_slot) != 0) {
         if (flags.focus_view.focused) {
             damage_amount += player_record(0)->clamped_focused_shot_damage_bonus() * damage_amount / 100;
         } else {
@@ -48,13 +48,13 @@ std::int32_t ShotInf::initialize(std::int32_t packed_record, std::int32_t frame,
     auxiliary_callback = shot_auxiliary_callbacks[record->auxiliary_callback];
     hit_callback = shot_hit_callbacks[record->hit_callback];
     motion.clear();
-    if ((record->anchor & 15) == 0) {
+    if ((record->anchor & shot_anchor::option_slot) == 0) {
         motion.set_position(position);
-    } else if ((record->anchor & 15) == 6) {
+    } else if ((record->anchor & shot_anchor::option_slot) == 6) {
         motion.set_position(shot_origin);
     } else {
         FVector from_option;
-        context->player()->option_previous_fixed((record->anchor & 15) - 1).to_vector3(from_option);
+        context->player()->option_previous_fixed((record->anchor & shot_anchor::option_slot) - 1).to_vector3(from_option);
         motion.set_position(from_option);
     }
     if (record->kind == 2) {
@@ -64,18 +64,18 @@ std::int32_t ShotInf::initialize(std::int32_t packed_record, std::int32_t frame,
     }
     motion.set_speed(record->speed);
     if (record->angle >= 1000.0f) {
-        if ((record->anchor & 15) == 0) {
+        if ((record->anchor & shot_anchor::option_slot) == 0) {
             motion.set_angle(record->angle);
         } else {
-            motion.set_angle(context->player()->option_angle((record->anchor & 15) - 1) +
+            motion.set_angle(context->player()->option_angle((record->anchor & shot_anchor::option_slot) - 1) +
                 script_random.signed_unit() * constants::pi / 12.0f);
             motion.set_speed(record->speed + script_random.signed_unit() * 2.0f);
         }
     } else if (record->angle >= 995.0f) {
-        if ((record->anchor & 15) == 0) {
+        if ((record->anchor & shot_anchor::option_slot) == 0) {
             motion.set_angle(record->angle);
         } else {
-            motion.set_angle(context->player()->option_angle((record->anchor & 15) - 1));
+            motion.set_angle(context->player()->option_angle((record->anchor & shot_anchor::option_slot) - 1));
         }
     } else {
         motion.set_angle(record->angle);

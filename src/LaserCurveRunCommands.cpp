@@ -38,7 +38,7 @@ void LaserCurveInf::run_commands() {
 
         switch (opcode) {
         case bullet_command::end:
-            active_command_words.low |= 1;
+            active_command_words.low |= bullet_command_flag::initial_speed_transition;
             commands.at(0).timer = 0;
             commands.at(0).velocity_or_target.z = 0.0f;
             break;
@@ -103,7 +103,7 @@ void LaserCurveInf::run_commands() {
         }
 
         case bullet_command::repeat_speed_angle:
-            active_command_words.low |= 0x10;
+            active_command_words.low |= bullet_command_flag::repeated_speed_angle;
             commands.at(3).angle = command->float_r;
             commands.at(3).speed =
                 command->float_s > (-999.0f) ? command->float_s : speed;
@@ -116,7 +116,7 @@ void LaserCurveInf::run_commands() {
 
         case bullet_command::reflect_boundary:
             if (command->int_a > 0) {
-                active_command_words.low |= 0x40;
+                active_command_words.low |= bullet_command_flag::boundary_reflection;
                 if (command->float_r >= 0.0f)
                     commands.at(4).speed = command->float_r;
                 else
@@ -130,13 +130,13 @@ void LaserCurveInf::run_commands() {
             break;
 
         case bullet_command::wrap_screen:
-            active_command_words.low |= 0x1000;
+            active_command_words.low |= bullet_command_flag::screen_wrap;
             commands.at(6).timer = command->int_a;
             break;
 
         case bullet_command::timed_wait:
             if (command->int_a > 0) {
-                active_command_words.low |= 0x40000000;
+                active_command_words.low |= bullet_command_flag::timed_wait;
                 commands.at(5).timer = command->int_a;
             } else {
                 ++command_index;
@@ -145,7 +145,7 @@ void LaserCurveInf::run_commands() {
             break;
 
         case bullet_command::set_edge_lifetime:
-            active_command_words.low |= 0x100;
+            active_command_words.low |= bullet_command_flag::edge_lifetime;
             commands.at(11).timer = command->int_a;
             commands.at(11).duration_or_count = command->int_b_word;
             ++command_index;
@@ -221,7 +221,7 @@ void LaserCurveInf::run_commands() {
 
         case bullet_command::home_velocity:
             trail_mode = laser_trail_mode::recorded_points;
-            active_command_words.low |= 0x80000000;
+            active_command_words.low |= bullet_command_flag::homing_velocity;
             commands.at(7).speed = command->float_r;
             commands.at(7).angle = command->float_s;
             commands.at(7).velocity_or_target.x = command->float_m;

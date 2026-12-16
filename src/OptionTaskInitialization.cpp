@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "OptionTaskInf.hpp"
 #include "FunctionChainController.hpp"
 #include "Graphics.hpp"
@@ -14,8 +15,8 @@ std::int32_t option_draw_callback(void* option) {
 }
 
 std::int32_t OptionTaskInf::initialize(const FVector* origin) {
-    update_node = register_update(10, option_update_callback, this);
-    draw_node = register_draw(94, option_draw_callback, this);
+    update_node = register_update(update_priority::option_menu, option_update_callback, this);
+    draw_node = register_draw(draw_priority::option_menu, option_draw_callback, this);
     enable();
     cursor = 0;
     cursor.set_wrapping(1);

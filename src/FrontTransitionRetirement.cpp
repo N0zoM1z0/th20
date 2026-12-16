@@ -1,3 +1,4 @@
+#include "MenuProtocol.hpp"
 #include "HudGauge.hpp"
 #include "Session.hpp"
 #include "DialogueText.hpp"
@@ -42,6 +43,6 @@ void FrontInf::retire_for_transition() {
     boss_panels[0].handles_spawned = 0;
     boss_panels[1].handles_spawned = 0;
     boss_panels[2].handles_spawned = 0;
-    front_flags.bits |= 0xe0u;
+    front_flags.bits |= front_flag::transition_retired;
 }
 }

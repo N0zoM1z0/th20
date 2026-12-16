@@ -1,4 +1,5 @@
 // Formatted ASCII text draw (right-aligned entry point).
+#include "AnimationProtocol.hpp"
 #include "TextTypes.hpp"
 #include "AnimationTextFormat.hpp"
 #include "Animation.hpp"
@@ -33,7 +34,7 @@ TextExtent __cdecl SprtCtrlInf::draw_right_aligned_text(
     transform.right=animation->base.source_right;
     transform.bottom=animation->base.source_bottom;
     animation->base.flags.visibility_bits.visible = 1;
-    auto shadow=static_cast<std::int32_t>((animation->base.flags.state_flags>>10)&1);
+    auto shadow=static_cast<std::int32_t>((animation->base.flags.state_flags>>anm_state_flag::text_outline_disabled_bit)&1);
     std::int32_t x=static_cast<std::int32_t>(
         sprite->width -
         ((glyph_width*2.0f-1.0f) *

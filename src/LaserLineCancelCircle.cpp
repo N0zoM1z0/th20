@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "LaserLineInf.hpp"
 #include "AnimationFile.hpp"
@@ -67,7 +68,7 @@ line_iteration_tail:
 
     if (hit_count!=0) {
         if (hit_count>=segment_count) {
-            flags=(flags&0xfffffff9u)|2u;
+            flags=(flags&~laser_flag::retirement_phase)|2u;
             return hit_count;
         }
         cancel_segments(segment_mask,segment_count);

@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserCurveInf.hpp"
 #include "LaserRuntimeState.hpp"
 #include "CollisionGeometry.hpp"
@@ -14,7 +15,7 @@ std::int32_t LaserCurveInf::check_player_collision(std::int32_t mode) {
         std::int32_t collision;
     } selection;
     selection.grazed_record = record;
-    if (((flags >> 6) & 1u) == 0)
+    if (((flags >> laser_flag::hit_records_built_bit) & 1u) == 0)
         build_hit_records(nullptr);
     if (hit_count == 0)
         return 0;

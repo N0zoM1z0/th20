@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "Bomb.hpp"
 #include "EclDiagnostic.hpp"
 #include "FunctionChainController.hpp"
@@ -30,8 +31,8 @@ void BombInf::select_context(std::int32_t index) {
     view_index=index;context=&session.context(view_index);
 }
 std::int32_t BombInf::initialize(std::int32_t index) {
-    update_node=register_update(33,update_callback,this);
-    draw_node=register_draw(44,draw_callback,this);
+    update_node=register_update(update_priority::bomb,update_callback,this);
+    draw_node=register_draw(draw_priority::bomb,draw_callback,this);
     age=0;active_bomb=nullptr;select_context(index);return 0;
 }
 std::int32_t BombInf::draw() {

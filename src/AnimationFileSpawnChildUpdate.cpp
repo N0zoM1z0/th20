@@ -16,10 +16,10 @@ SprtID SprtGroupInf::spawn_child_and_update(
     apply_template(animation,script);
     animation->renderer_group=renderer_value;
     animation->base.layer=parent->base.layer;
-    animation->base.flags.state_flags|=0x200u;
+    animation->base.flags.state_flags|=anm_state_flag::random_mode;
     animation->base.flags.state_bits.inherit_parent_color=parent->base.flags.state_bits.inherit_parent_color;
-    if((flags&4u)!=0) animation->base.flags.state_flags|=0x40000u;
-    else animation->base.flags.state_flags&=~0x40000u;
+    if((flags&anm_spawn_flag::secondary_list)!=0) animation->base.flags.state_flags|=anm_state_flag::spawned_in_secondary_list;
+    else animation->base.flags.state_flags&=~anm_state_flag::spawned_in_secondary_list;
     parent->world_position_for_spawn(animation->entity_position);
     animation->base.rotation.x=parent->base.rotation.x;
     animation->base.rotation.y=parent->base.rotation.y;
@@ -29,13 +29,13 @@ SprtID SprtGroupInf::spawn_child_and_update(
     SprtID result;
     animation->spawn_flags=flags;
     if(renderer_value!=0) {
-        if((flags&4u)!=0 && (flags&2u)!=0) {
+        if((flags&anm_spawn_flag::secondary_list)!=0 && (flags&anm_spawn_flag::in_front)!=0) {
             result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_secondary_front(animation);
             animation->base.flags.render_bits.mode=anm_update_mode::ignores_game_freeze;
-        } else if((flags&4u)!=0) {
+        } else if((flags&anm_spawn_flag::secondary_list)!=0) {
             result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_secondary_back(animation);
             animation->base.flags.render_bits.mode=anm_update_mode::ignores_game_freeze;
-        } else if((flags&2u)!=0) {
+        } else if((flags&anm_spawn_flag::in_front)!=0) {
             result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_main_front(animation);
         } else {
             result=reinterpret_cast<RendererGroup*>(renderer_value)->spawn_normal(animation);

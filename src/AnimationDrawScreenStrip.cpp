@@ -16,12 +16,12 @@ std::int32_t SprtCtrlInf::draw_screen_strip(SprtInf* animation,
         void* stream, std::int32_t vertex_count) {
     if (vertex_count<3) return -1;
     if (!animation_draw_enabled(animation)) return -1;
-    if ((animation->base.flags.state_flags&1u)==0) return -1;
+    if ((animation->base.flags.state_flags&anm_state_flag::drawing_enabled)==0) return -1;
     if (animation->base.color_channels.alpha==0) return -1;
     if (quad_count)
         flush_draws();
-    if (((animation->base.flags.state_flags>>21)&1u)==0) {
-        animation->base.flags.state_flags |= 0x200000u;
+    if (((animation->base.flags.state_flags>>anm_state_flag::strip_offset_applied_bit)&1u)==0) {
+        animation->base.flags.state_flags |= anm_state_flag::strip_offset_applied;
         auto* vertex=reinterpret_cast<sprtVERTEXC*>(stream);
         for (std::int32_t i=0;i<vertex_count;++i) {
             vertex->position.x+=viewport_offset_x;
@@ -37,9 +37,9 @@ std::int32_t SprtCtrlInf::draw_screen_strip(SprtInf* animation,
                 texture_id));
     }
     if (vertex_stream_cache!=3) {
-        process_graphics.get_device()->SetFVF(0x144);
-        process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(6),0);
-        process_graphics.get_device()->SetTextureStageState(0,static_cast<D3DTEXTURESTAGESTATETYPE>(3),0);
+        process_graphics.get_device()->SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+        process_graphics.get_device()->SetTextureStageState(0,D3DTSS_ALPHAARG2,D3DTA_DIFFUSE);
+        process_graphics.get_device()->SetTextureStageState(0,D3DTSS_COLORARG2,D3DTA_DIFFUSE);
         vertex_stream_cache=3;
     }
 

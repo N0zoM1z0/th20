@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "Animation.hpp"
 #include "MotionMath.hpp"
 
@@ -10,8 +11,8 @@ FVector& SprtInf::raw_world_position(FVector& output) {
 }
 
 FVector& SprtInf::transform_raw_position(FVector& value) {
-    if (root && !((base.flags.state_flags >> 12) & 1u)) {
-        if ((base.flags.state_flags >> 5) & 1u)
+    if (root && !((base.flags.state_flags >> anm_state_flag::detached_from_root_bit) & 1u)) {
+        if ((base.flags.state_flags >> anm_state_flag::inherit_root_rotation_bit) & 1u)
             rotate_xy(value, value, root->rotation_z_value());
         FVector parent_position;
         root->raw_world_position(parent_position);

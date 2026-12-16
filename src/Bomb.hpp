@@ -7,7 +7,7 @@
 
 namespace th20 {
 // Bomb base class (six virtual slots) and the bomb controller (three slots).
-// Offset-style names mark fields whose role is still unknown.
+// Fields no code reads are named unread_*.
 class BombBaseInf {
 public:
     virtual ~BombBaseInf();

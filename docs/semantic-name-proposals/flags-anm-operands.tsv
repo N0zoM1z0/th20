@@ -1,0 +1,11 @@
+domain	bit	width	name	evidence
+anm_variable_operand	0	1	first	src/AnimationUpdate.cpp: bit 0 of AnmInstruction::operand_flags selects int_value/float_value for operand 0 instead of the literal
+anm_variable_operand	1	1	second	src/AnimationUpdate.cpp: bit 1 of AnmInstruction::operand_flags selects int_value/float_value for operand 1 instead of the literal
+anm_variable_operand	2	1	third	src/AnimationUpdate.cpp: bit 2 of AnmInstruction::operand_flags selects int_value/float_value for operand 2 instead of the literal
+anm_variable_operand	3	1	fourth	src/AnimationUpdate.cpp: bit 3 of AnmInstruction::operand_flags selects int_value/float_value for operand 3 instead of the literal
+anm_variable_operand	4	1	fifth	src/AnimationUpdate.cpp: bit 4 of AnmInstruction::operand_flags selects int_value/float_value for operand 4 instead of the literal
+anm_variable_operand	5	1	sixth	src/AnimationUpdate.cpp: bit 5 of AnmInstruction::operand_flags selects int_value/float_value for operand 5 instead of the literal
+anm_variable_operand	6	1	seventh	src/AnimationUpdate.cpp: bit 6 of AnmInstruction::operand_flags selects int_value/float_value for operand 6 instead of the literal
+anm_variable_operand	7	1	eighth	src/AnimationUpdate.cpp: bit 7 of AnmInstruction::operand_flags selects int_value/float_value for operand 7 instead of the literal
+anm_variable_operand	8	1	ninth	src/AnimationUpdate.cpp: bit 8 of AnmInstruction::operand_flags selects int_value/float_value for operand 8 instead of the literal
+anm_variable_operand	9	1	tenth	src/AnimationUpdate.cpp: bit 9 of AnmInstruction::operand_flags selects int_value/float_value for operand 9 instead of the literal

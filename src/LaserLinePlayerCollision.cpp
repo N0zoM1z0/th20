@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserLineInf.hpp"
 #include "LaserRuntimeState.hpp"
 #include "CollisionGeometry.hpp"
@@ -9,11 +10,11 @@ namespace th20 {
 std::int32_t LaserLineInf::check_player_collision(std::int32_t mode) {
     LaserHitDataInf* record = hit_data;
     animation_0.set_collision_color_mode(0);
-    if (((flags >> 6) & 1u) == 0) {
+    if (((flags >> laser_flag::hit_records_built_bit) & 1u) == 0) {
         if (build_hit_records(nullptr) == 0)
             return 0;
     } else {
-        if (((record->flags.word >> 3) & 1u) == 0)
+        if (((record->flags.word >> laser_hit_flag::has_hit_geometry_bit) & 1u) == 0)
             return 0;
     }
     frame_time_scale = 1.0f;
@@ -39,7 +40,7 @@ std::int32_t LaserLineInf::check_player_collision(std::int32_t mode) {
                 record->angle, player_position, nearest);
             context->player()->record_bullet_graze(nearest, graze_color);
         }
-        if (((active_command_words.high >> 1) & 1u) == 0) {
+        if (((active_command_words.high >> bullet_command_flag_high::graze_visuals_suppressed_bit) & 1u) == 0) {
             std::int32_t tint = static_cast<std::int32_t>(0xd0u - graze_frames * 2u);
             if (tint > 0xf0)
                 tint = 0xf0;

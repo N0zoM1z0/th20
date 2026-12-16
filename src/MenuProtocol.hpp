@@ -6,7 +6,9 @@
 // docs/semantic-name-proposals/protocol-*.tsv, where each value cites
 // the handler it is named from. Each domain is an unscoped enum in its
 // own namespace, so a dispatcher switches on the raw value with named
-// labels: `case ecl_opcode::wait_frames:`.
+// labels: `case ecl_opcode::wait_frames:`. A flag domain
+// (docs/semantic-name-proposals/flags-*.tsv) gives each bit a mask and
+// its position: `flags |= enemy_state_flag::bomb_shield`.
 namespace th20 {
 namespace achievements_state {
 enum : std::int32_t {
@@ -16,12 +18,40 @@ enum : std::int32_t {
     leaving = 3,
 };
 } // namespace achievements_state
+namespace boundary_edge {
+constexpr std::uint32_t top = 0x1u;
+constexpr int top_bit = 0;
+constexpr std::uint32_t bottom = 0x2u;
+constexpr int bottom_bit = 1;
+constexpr std::uint32_t left = 0x4u;
+constexpr int left_bit = 2;
+constexpr std::uint32_t right = 0x8u;
+constexpr int right_bit = 3;
+constexpr std::uint32_t detect_only = 0x10u;
+constexpr int detect_only_bit = 4;
+} // namespace boundary_edge
 namespace confirm_choice {
 enum : std::int32_t {
     yes = 0,
     no = 1,
 };
 } // namespace confirm_choice
+namespace front_flag {
+constexpr std::uint32_t enemy_marker_level = 0x6u;
+constexpr int enemy_marker_level_bit = 1;
+constexpr std::uint32_t stage_finished = 0x10u;
+constexpr int stage_finished_bit = 4;
+constexpr std::uint32_t transition_retired = 0xe0u;
+constexpr int transition_retired_bit = 5;
+constexpr std::uint32_t tally_timer_running = 0x100u;
+constexpr int tally_timer_running_bit = 8;
+constexpr std::uint32_t timer_digits_state = 0x600u;
+constexpr int timer_digits_state_bit = 9;
+constexpr std::uint32_t tally_state = 0x1800u;
+constexpr int tally_state_bit = 11;
+constexpr std::uint32_t show_collection_hint = 0x2000u;
+constexpr int show_collection_hint_bit = 13;
+} // namespace front_flag
 namespace help_phase {
 enum : std::int32_t {
     opening_index = 0,
@@ -92,6 +122,14 @@ enum : std::int32_t {
     quit = 8,
 };
 } // namespace keyboard_binding_entry
+namespace motion_flag {
+constexpr std::uint32_t mode = 0xfu;
+constexpr int mode_bit = 0;
+constexpr std::uint32_t spin = 0x10u;
+constexpr int spin_bit = 4;
+constexpr std::uint32_t frozen = 0x20u;
+constexpr int frozen_bit = 5;
+} // namespace motion_flag
 namespace music_room_state {
 enum : std::int32_t {
     opening = 0,
@@ -229,6 +267,28 @@ enum : std::int32_t {
     spell_banner_other = 6,
 };
 } // namespace result_banner
+namespace spell_flag {
+constexpr std::uint32_t active = 0x1u;
+constexpr int active_bit = 0;
+constexpr std::uint32_t bonus_available = 0x2u;
+constexpr int bonus_available_bit = 1;
+constexpr std::uint32_t info_displaced = 0x4u;
+constexpr int info_displaced_bit = 2;
+constexpr std::uint32_t bonus_frozen = 0x8u;
+constexpr int bonus_frozen_bit = 3;
+constexpr std::uint32_t effect_removed = 0x10u;
+constexpr int effect_removed_bit = 4;
+constexpr std::uint32_t bomb_active = 0x20u;
+constexpr int bomb_active_bit = 5;
+constexpr std::uint32_t clock_running = 0x40u;
+constexpr int clock_running_bit = 6;
+constexpr std::uint32_t timed_out = 0x80u;
+constexpr int timed_out_bit = 7;
+constexpr std::uint32_t info_at_bottom = 0x100u;
+constexpr int info_at_bottom_bit = 8;
+constexpr std::uint32_t keep_stage_background = 0x200u;
+constexpr int keep_stage_background_bit = 9;
+} // namespace spell_flag
 namespace stage_clear_state {
 enum : std::int32_t {
     starting = 1,
@@ -237,6 +297,16 @@ enum : std::int32_t {
     closing = 6,
 };
 } // namespace stage_clear_state
+namespace texture_record_flag {
+constexpr std::uint32_t kind = 0x3u;
+constexpr int kind_bit = 0;
+} // namespace texture_record_flag
+namespace timer_flag {
+constexpr std::uint32_t initialized = 0x1u;
+constexpr int initialized_bit = 0;
+constexpr std::uint32_t clock_source = 0x6u;
+constexpr int clock_source_bit = 1;
+} // namespace timer_flag
 namespace title_menu_entry {
 enum : std::int32_t {
     game_start = 0,

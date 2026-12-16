@@ -12,8 +12,8 @@
 #include <array>
 #include <functional>
 namespace th20 {
-// BulletInf and its 2001-entry bullet pool. Offset-style names mark fields
-// whose role is still unknown.
+// BulletInf and its 2001-entry bullet pool. Fields no code reads are named
+// unread_*.
 class SprtGroupInf;
 struct BulletStyle;
 // Packed color at +88, consumed by effect parameters (not an ANM id).
@@ -31,9 +31,19 @@ struct BulletFlags {
     union {
         std::uint32_t bits;
         struct {
-            std::uint32_t bits_below_effect_mode : 11;
+            std::uint32_t in_use : 1;
+            std::uint32_t collision_enabled : 1;
+            std::uint32_t cleared_on_spawn : 1;
+            std::uint32_t deactivate_on_update : 1;
+            std::uint32_t circular_collision : 1;
+            std::uint32_t : 1;
+            std::uint32_t scaled_collision : 1;
+            std::uint32_t : 1;
+            std::uint32_t collision_only : 1;
+            std::uint32_t frozen : 1;
+            std::uint32_t physics_updated : 1;
             std::uint32_t effect_mode : 2;
-            std::uint32_t bits_above_effect_mode : 19;
+            std::uint32_t : 19;
         } fields;
     };
 };

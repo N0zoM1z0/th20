@@ -11,6 +11,12 @@ public:
     std::int32_t effect_mode;
     std::uint32_t unread_word;
     std::uint32_t alpha;
+    // The four effect parameters change role with effect_mode (screen_effect):
+    //   fades, solid and hold: param1 frames, param2 ARGB colour;
+    //   flash:                 param1 frames, param3 ARGB colour (alpha on top);
+    //   shake:                 param1 frames, param2 start and param3 end amplitude;
+    //   envelope:              param1 strength, param2 rise, param3 hold and
+    //                          param4 fall frames.
     std::uint32_t param1,param2,param3,param4,release_requested;
     th20::Timer timer;
     std::uint32_t point_index;

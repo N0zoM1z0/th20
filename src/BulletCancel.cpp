@@ -20,7 +20,7 @@ std::int32_t Bullet::cancel(std::int32_t mode) {
     current_animation_pool->select_view(view_index);
     animation->activate_display(1);
     cancel_animation_handle(animation_handle);
-    if (((flags.bits >> 9)&1u)==0) {
+    if (((flags.bits >> bullet_flag::frozen_bit)&1u)==0) {
         if (cancel_script>=0) {
             BulletInf* owner=context->bullet_controller();
             SprtGroupInf* file=context->bullet_controller()->animation_file();
@@ -29,10 +29,10 @@ std::int32_t Bullet::cancel(std::int32_t mode) {
             const std::uint32_t handle_copy=value;
             const std::int32_t index_copy=index;
             owner->store_cancel_handle(index_copy,handle_copy);
-            if (((flags.bits >> 11)&3u)==1) {
+            if (((flags.bits >> bullet_flag::effect_mode_bit)&3u)==1) {
                 interrupt_handle_label3(context->bullet_controller()->get_cancel_handle(index));
             }
-            if (((flags.bits >> 11)&3u)==2) {
+            if (((flags.bits >> bullet_flag::effect_mode_bit)&3u)==2) {
                 EffectParameters parameters;
                 parameters.position=position;
                 parameters.position.z=0.0f;

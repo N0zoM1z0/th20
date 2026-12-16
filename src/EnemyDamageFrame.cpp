@@ -24,38 +24,38 @@ void EnemyPattern::on_secondary_damage() {}
 
 int EnemyState::update_damage() {
     if (!animations[0].handle.resolve()) return 0;
-    flags.extra_state_word &= ~0x10u;
+    flags.extra_state_word &= ~enemy_extra_flag::damage_marked;
     if (flags.state_bits.bomb_shield) {
-        if (context->bomb_controller()->active() && !((flags.state_word >> 13) & 1u)) {
+        if (context->bomb_controller()->active() && !((flags.state_word >> enemy_state_flag::bomb_shield_active_bit) & 1u)) {
             if (bomb_animation_script >= 0) {
                 base_animation_script = bomb_animation_script;
                 animations[0].handle
                     .rebind_animation(base_animation_script);
             }
-            flags.state_word |= 0x2000u;
+            flags.state_word |= enemy_state_flag::bomb_shield_active;
             flags.script_bits.hurtbox_disabled = 1;
-        } else if (!context->bomb_controller()->active() && ((flags.state_word >> 13) & 1u)) {
+        } else if (!context->bomb_controller()->active() && ((flags.state_word >> enemy_state_flag::bomb_shield_active_bit) & 1u)) {
             if (bomb_animation_script >= 0) {
                 base_animation_script = saved_animation_script;
                 animations[0].handle
                     .rebind_animation(base_animation_script);
             }
-            flags.state_word &= ~0x2000u;
+            flags.state_word &= ~enemy_state_flag::bomb_shield_active;
             flags.script_bits.hurtbox_disabled = 0;
         }
-    } else if (!context->bomb_controller()->active() && ((flags.state_word >> 13) & 1u)) {
+    } else if (!context->bomb_controller()->active() && ((flags.state_word >> enemy_state_flag::bomb_shield_active_bit) & 1u)) {
         if (bomb_animation_script >= 0) {
             base_animation_script = saved_animation_script;
             animations[0].handle
                 .rebind_animation(base_animation_script);
         }
-        flags.state_word &= ~0x2000u;
+        flags.state_word &= ~enemy_state_flag::bomb_shield_active;
         flags.script_bits.hurtbox_disabled = 0;
     }
     if (flags.script_bits.bomb_defeats) {
         int preview_damage = 0;
         int preview_secondary = 0;
-        flags.state_word &= ~0x02000000u;
+        flags.state_word &= ~enemy_state_flag::cleared_on_bomb_check;
         if (!flags.script_bits.rectangular_hitbox) {
             preview_damage = context->hit_controller()->query_damage(
                 combined_motion.position_ref(), nullptr, 0.0f, hurtbox_size.x / constants::two,
@@ -76,7 +76,7 @@ int EnemyState::update_damage() {
         if (entity->SptInf::tick(phase_timer.step())) return -1;
     }
     int secondary_damage = 0;
-    flags.state_word &= ~0x20u;
+    flags.state_word &= ~enemy_state_flag::damaged_this_frame;
     if (!flags.script_bits.hurtbox_disabled && !flags.script_bits.intangible) {
         int damage = 0;
         if (hurtbox_size.x > 0.0f) {
@@ -143,13 +143,13 @@ int EnemyState::update_damage() {
                 if (secondary_damage) pattern.on_secondary_damage();
                 if (entity->defeat()) return 1;
             }
-            flags.state_word |= 0x20u;
+            flags.state_word |= enemy_state_flag::damaged_this_frame;
         }
     }
     if (health.forced_end() && entity->defeat()) return 1;
     if (!flags.script_bits.hitbox_disabled && !flags.script_bits.intangible && hitbox_disabled_timer.at_most(0) &&
         !flags.state_bits.viewport_relative &&
-        (context->enemy_controller()->nonboss_collision_disabled == 0 || ((flags.state_word >> 7) & 1u))) {
+        (context->enemy_controller()->nonboss_collision_disabled == 0 || ((flags.state_word >> enemy_state_flag::boss_bit) & 1u))) {
         if (collision_callback) {
             (this->*collision_callback)();
         } else {
@@ -181,12 +181,12 @@ int EnemyState::update_damage() {
                     animation->base.flags.script_bits.color_mode = anm_color_mode::primary;
                 }
             }
-            if (((flags.state_word >> 5) & 1u) && !flags.script_bits.no_damage_flash) {
+            if (((flags.state_word >> enemy_state_flag::damaged_this_frame_bit) & 1u) && !flags.script_bits.no_damage_flash) {
                 animation->set_secondary_color(0xff0000ffu);
                 animation->base.flags.script_bits.color_mode = anm_color_mode::secondary;
                 damage_flash_timer = 4;
                 if (damage_sound < 0) {
-                    if ((((flags.state_word >> 14) & 1u) || ((flags.state_word >> 7) & 1u)) &&
+                    if ((((flags.state_word >> enemy_state_flag::low_health_warning_bit) & 1u) || ((flags.state_word >> enemy_state_flag::boss_bit) & 1u)) &&
                         (!context->card()->active() || !context->card()->bonus_frozen()) &&
                         ((context->card()->active() && entity->health_value()->phase_health_value() < 200) ||
                          (!context->card()->active() && entity->health_value()->phase_health_value() < 900))) {
@@ -199,7 +199,7 @@ int EnemyState::update_damage() {
                 }
             } else {
                 if (phase_timer % 4 == 0) {
-                    if ((((flags.state_word >> 14) & 1u) || ((flags.state_word >> 7) & 1u)) &&
+                    if ((((flags.state_word >> enemy_state_flag::low_health_warning_bit) & 1u) || ((flags.state_word >> enemy_state_flag::boss_bit) & 1u)) &&
                         (!context->card()->active() || !context->card()->bonus_frozen()) &&
                         ((context->card()->active() && entity->health_value()->phase_health_value() < 100) ||
                          (!context->card()->active() && entity->health_value()->phase_health_value() < 500))) {

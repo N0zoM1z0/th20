@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "InputState.hpp"
 #include "Graphics.hpp"
 #include <Windows.h>
@@ -35,16 +36,16 @@ std::uint32_t poll_legacy_joystick(std::int32_t index) {
     if (joyGetPosEx(index == 0 ? JOYSTICKID1 : JOYSTICKID2, &state) != JOYERR_NOERROR)
         return flags;
 
-    map_input_mask(&flags, 0, 1, state.dwButtons);
-    map_input_mask(&flags, 1, 1, state.dwButtons);
-    map_input_mask(&flags, 2, 1, state.dwButtons);
-    map_input_mask(&flags, 3, 1, state.dwButtons);
+    map_input_mask(&flags, 0, input_button::shot, state.dwButtons);
+    map_input_mask(&flags, 1, input_button::shot, state.dwButtons);
+    map_input_mask(&flags, 2, input_button::shot, state.dwButtons);
+    map_input_mask(&flags, 3, input_button::shot, state.dwButtons);
     DWORD deadzone = (joystick_caps[index].wXmax - joystick_caps[index].wXmin) / 2 / 2;
-    flags |= (state.dwXpos > (joystick_caps[index].wXmin + joystick_caps[index].wXmax) / 2 + deadzone) ? 0x80u : 0u;
-    flags |= (state.dwXpos < (joystick_caps[index].wXmin + joystick_caps[index].wXmax) / 2 - deadzone) ? 0x40u : 0u;
+    flags |= (state.dwXpos > (joystick_caps[index].wXmin + joystick_caps[index].wXmax) / 2 + deadzone) ? input_button::right : 0u;
+    flags |= (state.dwXpos < (joystick_caps[index].wXmin + joystick_caps[index].wXmax) / 2 - deadzone) ? input_button::left : 0u;
     deadzone = (joystick_caps[index].wYmax - joystick_caps[index].wYmin) / 2 / 2;
-    flags |= (state.dwYpos > (joystick_caps[index].wYmin + joystick_caps[index].wYmax) / 2 + deadzone) ? 0x20u : 0u;
-    flags |= (state.dwYpos < (joystick_caps[index].wYmin + joystick_caps[index].wYmax) / 2 - deadzone) ? 0x10u : 0u;
+    flags |= (state.dwYpos > (joystick_caps[index].wYmin + joystick_caps[index].wYmax) / 2 + deadzone) ? input_button::down : 0u;
+    flags |= (state.dwYpos < (joystick_caps[index].wYmin + joystick_caps[index].wYmax) / 2 - deadzone) ? input_button::up : 0u;
     buttons->previous = buttons->current;
     buttons->current = flags;
     buttons->update();
@@ -61,20 +62,20 @@ std::uint32_t poll_system_input() {
         const DWORD status = XInputGetState(index, &state);
         if (status == ERROR_SUCCESS) {
             std::uint32_t pad_bits = state.Gamepad.wButtons;
-            if (state.Gamepad.bLeftTrigger >= XINPUT_GAMEPAD_TRIGGER_THRESHOLD) pad_bits |= 0x10000;
-            if (state.Gamepad.bRightTrigger >= XINPUT_GAMEPAD_TRIGGER_THRESHOLD) pad_bits |= 0x20000;
-            if (state.Gamepad.sThumbLY >= XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE) pad_bits |= 1;
-            if (state.Gamepad.sThumbLY <= -XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE) pad_bits |= 2;
-            if (state.Gamepad.sThumbLX >= XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE) pad_bits |= 8;
-            if (state.Gamepad.sThumbLX <= -XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE) pad_bits |= 4;
+            if (state.Gamepad.bLeftTrigger >= XINPUT_GAMEPAD_TRIGGER_THRESHOLD) pad_bits |= xinput_pad::left_trigger;
+            if (state.Gamepad.bRightTrigger >= XINPUT_GAMEPAD_TRIGGER_THRESHOLD) pad_bits |= xinput_pad::right_trigger;
+            if (state.Gamepad.sThumbLY >= XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE) pad_bits |= xinput_pad::up;
+            if (state.Gamepad.sThumbLY <= -XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE) pad_bits |= xinput_pad::down;
+            if (state.Gamepad.sThumbLX >= XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE) pad_bits |= xinput_pad::right;
+            if (state.Gamepad.sThumbLX <= -XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE) pad_bits |= xinput_pad::left;
 
-            if (pad_bits & 1) flags |= 0x10;
-            if (pad_bits & 2) flags |= 0x20;
-            if (pad_bits & 4) flags |= 0x40;
-            if (pad_bits & 8) flags |= 0x80;
+            if (pad_bits & xinput_pad::up) flags |= input_button::up;
+            if (pad_bits & xinput_pad::down) flags |= input_button::down;
+            if (pad_bits & xinput_pad::left) flags |= input_button::left;
+            if (pad_bits & xinput_pad::right) flags |= input_button::right;
             if ((pad_bits & XINPUT_GAMEPAD_A) || (pad_bits & XINPUT_GAMEPAD_B) ||
                 (pad_bits & XINPUT_GAMEPAD_X) || (pad_bits & XINPUT_GAMEPAD_Y))
-                flags |= 1;
+                flags |= input_button::shot;
         }
     }
     process_button_states[2].current =

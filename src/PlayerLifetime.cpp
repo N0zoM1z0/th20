@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "Player.hpp"
 #include "Session.hpp"
 #include "DiagnosticObjectFactories.hpp"
@@ -20,13 +21,13 @@ PlayerInf::~PlayerInf() {
     process_chain->remove(draw_node);
     shots.reset_all();
     if (session.stage_restart_value()) {
-        if (((entity_flags.bits >> 8) & 3) == 0) {
+        if (((entity_flags.bits >> player_flag::shot_resource_mode_bit) & 3) == 0) {
             current_animation_pool->retire_file_animations(view_index + 9, 0);
             current_animation_pool->retire_file_animations(view_index + 10, 0);
             if (shot_data) TH20_RELEASE_BYTES_AND_RESET(shot_data);
             carried_shot_data = nullptr;
         }
-    } else if (((entity_flags.bits >> 8) & 3) == 0) {
+    } else if (((entity_flags.bits >> player_flag::shot_resource_mode_bit) & 3) == 0) {
         current_animation_pool->release_file_slot(view_index + 9);
         current_animation_pool->release_file_slot(view_index + 10);
         if (shot_data) TH20_RELEASE_BYTES_AND_RESET(shot_data);

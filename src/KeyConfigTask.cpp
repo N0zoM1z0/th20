@@ -1,4 +1,5 @@
 #include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "KeyConfigTaskInf.hpp"
 #include "FunctionChainController.hpp"
 #include "TextLine.hpp"
@@ -11,8 +12,8 @@ std::int32_t keyconfig_draw_callback(void* task) {
     return static_cast<KeyConfigTaskInf*>(task)->draw();
 }
 std::int32_t KeyConfigTaskInf::initialize(const FVector* origin) {
-    update_node = register_update(10,keyconfig_update_callback,this);
-    draw_node = register_draw(94,keyconfig_draw_callback,this);
+    update_node = register_update(update_priority::option_menu,keyconfig_update_callback,this);
+    draw_node = register_draw(draw_priority::option_menu,keyconfig_draw_callback,this);
     enable();
     cursor = 0;
     cursor.set_wrapping(1);

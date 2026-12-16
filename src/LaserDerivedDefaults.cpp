@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserLineInf.hpp"
 #include "LaserInfiniteInf.hpp"
 #include "LaserBeamInf.hpp"
@@ -42,7 +43,7 @@ LaserDataInf* LaserLineInf::clone() {
 
 std::int32_t LaserBeamInf::erase(std::int32_t, std::int32_t argument) {
     if (argument == 0)
-        flags = (flags & 0xfffffff9u) | 2u;
+        flags = (flags & ~laser_flag::retirement_phase) | 2u;
     return 0;
 }
 

@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "Enemy.hpp"
 #include "EnemyController.hpp"
 #include "Context.hpp"
@@ -12,11 +13,11 @@ EnemyInf* EnemyInf::parent() { return parent_link.owner_value()->node_value(); }
 
 FVector& EnemyInf::position_ref() { return state.combined_motion.position_ref(); }
 
-bool EnemyInf::bomb_drop_disabled() { return (state.flags.extra_state_word >> 5) & 1u; }
+bool EnemyInf::bomb_drop_disabled() { return (state.flags.extra_state_word >> enemy_extra_flag::special_drop_forfeited_bit) & 1u; }
 
 SprtGroupInf* EnemyInf::animation_file(std::int32_t index) {
     auto* controller = context->enemy_controller();
     return controller->animation_file(index);
 }
 
-bool EnemyInf::damage_marked() { return (state.flags.extra_state_word >> 4) & 1u; }
+bool EnemyInf::damage_marked() { return (state.flags.extra_state_word >> enemy_extra_flag::damage_marked_bit) & 1u; }

@@ -10,17 +10,17 @@ namespace th20 {
 
 
 std::int32_t LaserInfiniteInf::advance() {
-    if (((flags >> 5) & 1u) != 0)
+    if (((flags >> laser_flag::advanced_this_frame_bit) & 1u) != 0)
         return 0;
     if (hit_data == nullptr)
         return 0;
-    flags |= 0x20;
-    flags &= ~0x40u;
+    flags |= laser_flag::advanced_this_frame;
+    flags &= ~laser_flag::hit_records_built;
     run_commands();
     if (active_commands != 0) {
-        if (((active_command_words.low >> 30) & 1u) != 0) {
+        if (((active_command_words.low >> bullet_command_flag::timed_wait_bit) & 1u) != 0) {
             if (commands.at(5).timer.at_most(0)) {
-                active_command_words.low &= ~0x40000000u;
+                active_command_words.low &= ~bullet_command_flag::timed_wait;
             } else {
                 commands.at(5).timer--;
             }
@@ -35,7 +35,7 @@ std::int32_t LaserInfiniteInf::advance() {
     }
     angle = add_angles(angle, parameters.angular_velocity * static_cast<float>(default_timer_clock));
     position = parameters.position;
-    if ((parameters.flags & 1u) != 0 && context->enemy_controller()->selected(0) != nullptr)
+    if ((parameters.flags & infinite_laser_parameter_flag::follow_selected_enemy) != 0 && context->enemy_controller()->selected(0) != nullptr)
         position = context->enemy_controller()->selected(0)->position_ref();
     position += parameters.velocity * static_cast<float>(default_timer_clock);
     if (parameters.radial_offset != 0.0f) {

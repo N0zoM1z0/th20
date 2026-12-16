@@ -5,7 +5,7 @@
 #include "Bullet.hpp"
 namespace th20 {
 std::int32_t Bullet::step_update() {
-    if ((((flags.bits >> 10) & 1u) == 0) && update_physics() != 0) return -1;
+    if ((((flags.bits >> bullet_flag::physics_updated_bit) & 1u) == 0) && update_physics() != 0) return -1;
     if (animation_handle != 0u) animation_handle.set_position(position);
     switch (state) {
         case bullet_state::spawning:
@@ -14,9 +14,9 @@ std::int32_t Bullet::step_update() {
         case bullet_state::active:
             // The original short-circuit expression uses the return value
             // only in boolean evaluation; the expression's result is unused.
-            (((flags.bits >> 9) & 1u) == 0) && process_collision(0);
+            (((flags.bits >> bullet_flag::frozen_bit) & 1u) == 0) && process_collision(0);
     }
-    flags.bits &= ~0x400u;
+    flags.bits &= ~bullet_flag::physics_updated;
     return 0;
 }
 }

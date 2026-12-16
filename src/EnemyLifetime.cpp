@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "Enemy.hpp"
 #include "EnemyController.hpp"
 #include "Context.hpp"
@@ -18,7 +19,7 @@ void EnemyCtrlInf::forget(EnemyInf* enemy) {
         iteration_cursor = reinterpret_cast<std::uintptr_t>(enemy->controller_link.next_value());
     }
     enemy->controller_link.detach();
-    if (((enemy->state.flags.state_word >> 18) & 1) == 0) {
+    if (((enemy->state.flags.state_word >> enemy_state_flag::excluded_from_enemy_count_bit) & 1) == 0) {
         --enemy_count;
     }
 }
@@ -36,8 +37,8 @@ EnemyInf::~EnemyInf() {
     }
     parent_link.detach();
     context->enemy_controller()->forget(this);
-    if (((state.flags.state_word >> 18) & 1) == 0) {
-        if ((state.flags.state_word >> 7) & 1) {
+    if (((state.flags.state_word >> enemy_state_flag::excluded_from_enemy_count_bit) & 1) == 0) {
+        if ((state.flags.state_word >> enemy_state_flag::boss_bit) & 1) {
             context->enemy_controller()->set_selected(state.boss_index, nullptr);
         }
         for (auto& animation : state.animations) {

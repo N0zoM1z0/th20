@@ -1,4 +1,5 @@
 #include "AnimationProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "EnemyState.hpp"
 #include "Animation.hpp"
@@ -10,8 +11,8 @@ namespace th20 {
 void EnemyPattern::advance() { timer++; }
 
 int EnemyState::tick() {
-    if ((flags.state_word >> 2) & 1u) return 0;
-    flags.state_word |= 4u;
+    if ((flags.state_word >> enemy_state_flag::ticked_this_frame_bit) & 1u) return 0;
+    flags.state_word |= enemy_state_flag::ticked_this_frame;
     if (advance_scripts()) return -1;
     if (update_damage()) return -1;
     update_mesh();
@@ -68,7 +69,7 @@ int EnemyState::tick() {
     if (hitbox_disabled_timer.greater_than(0)) hitbox_disabled_timer--;
     lifetime_timer++;
     phase_timer++;
-    flags.state_word &= ~0x04000000u;
+    flags.state_word &= ~enemy_state_flag::scripts_advanced_this_frame;
     return 0;
 }
 }

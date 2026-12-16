@@ -39,7 +39,7 @@ std::int32_t ShotInf::update() {
             return -1;
         }
     }
-    if (damage.get()!=0 && (flags.bits&1)!=0) {
+    if (damage.get()!=0 && (flags.bits&player_shot_flag::syncs_damage_region)!=0) {
         auto* region=damage.resolve();
         if (region) {
             region->set_position(motion.position_ref());

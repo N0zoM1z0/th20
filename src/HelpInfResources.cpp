@@ -1,4 +1,5 @@
 #include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "HelpInf.hpp"
 #include "AnimationFile.hpp"
 #include "SprtCtrlInf.hpp"
@@ -30,8 +31,8 @@ void load_help_resources(void*) {
     }
 }
 std::int32_t HelpInf::initialize() {
-    update_node = register_update_disabled(16,help_update_callback,this);
-    draw_node = register_draw_disabled(92,help_draw_callback,this);
+    update_node = register_update_disabled(update_priority::modal_screen,help_update_callback,this);
+    draw_node = register_draw_disabled(draw_priority::modal_screen,help_draw_callback,this);
     process_graphics.start_background_task(load_help_resources,nullptr);
     timer = 0;
     state = popup_state::starting;

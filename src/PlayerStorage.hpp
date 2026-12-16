@@ -19,14 +19,14 @@ namespace th20 {
 struct PlayerWordFlags {
     union {
         std::uint32_t bits;
-        struct { std::uint32_t lower:10, respawn_cancels_bullets:1, upper:21; } fields;
-        struct { std::uint32_t lower:5, clock_accelerated:1, upper:26; } clock_accelerated_view;
-        struct { std::uint32_t marker:1, upper:31; } marker_view;
-        struct { std::uint32_t lower:3, reduced_scale:1, upper:28; } shot_scale_view;
-        struct { std::uint32_t lower:1, focused:1, upper:30; } focus_view;
+        struct { std::uint32_t :10, respawn_cancels_bullets:1, :21; } fields;
+        struct { std::uint32_t :5, clock_accelerated:1, :26; } clock_accelerated_view;
+        struct { std::uint32_t marker:1, :31; } marker_view;
+        struct { std::uint32_t :3, reduced_scale:1, :28; } shot_scale_view;
+        struct { std::uint32_t :1, focused:1, :30; } focus_view;
         // Bits 6..7 store the two-bit Player movement mode.
-        struct { std::uint32_t lower:6, mode:2, upper:24; } movement_mode_view;
-        struct { std::uint32_t lower:2, mode:4, upper:26; } shot_target_view;
+        struct { std::uint32_t :6, mode:2, :24; } movement_mode_view;
+        struct { std::uint32_t :2, mode:4, :26; } shot_target_view;
     };
 };
 static_assert(sizeof(PlayerWordFlags) == 4);

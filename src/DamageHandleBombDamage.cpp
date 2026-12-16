@@ -1,9 +1,10 @@
+#include "GameplayProtocol.hpp"
 #include "DamageRegion.hpp"
 
 namespace th20 {
 
 void HitInf::enable_bomb_damage() {
-    flags.bits |= 0x10u;
+    flags.bits |= damage_region_flag::bomb_damage;
 }
 
 DamageHandle DamageHandle::enable_bomb_damage() {

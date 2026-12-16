@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "EnemyMovement.hpp"
 
 namespace th20 {
@@ -22,11 +23,11 @@ void EnemyMotionInterpolation::set_tangent_end(const FVector& value) {
 }
 
 std::int32_t EnemyMotionInterpolation::set_mode(std::int32_t value) {
-    flags.bits &= ~1u;
+    flags.bits &= ~enemy_interpolation_flag::per_axis_modes;
     return mode = value;
 }
 std::int32_t EnemyMotionInterpolation::set_axis_mode(std::int32_t axis, std::int32_t value) {
-    flags.bits |= 1u;
+    flags.bits |= enemy_interpolation_flag::per_axis_modes;
     return axis_modes.values[axis] = value;
 }
 

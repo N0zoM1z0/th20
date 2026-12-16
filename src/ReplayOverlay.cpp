@@ -23,9 +23,9 @@ std::int32_t ReplayInf::update_overlay() {
     if (!current_game_controller) return 1;
     if (replay_mode == replay_mode::playback) {
         if ((!(((0 & 1) == 1) || !process_input_views[0]) ?
-                process_input_views[0]->current_bits(0x200) : 0) ||
+                process_input_views[0]->current_bits(input_button::skip) : 0) ||
             (!(((0 & 1) == 1) || !process_input_views[0]) ?
-                process_input_views[0]->current_bits(1) : 0)) {
+                process_input_views[0]->current_bits(input_button::shot) : 0)) {
             fast_forwarding = 1;
             if (frame_count % 8 != 0) return 6;
         } else {

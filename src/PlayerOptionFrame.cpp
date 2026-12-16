@@ -47,8 +47,8 @@ std::int32_t PlayerInf::update_option_frame(PlayerOption* option) {
         option->focus_state.focused = player(0)->focused_mode();
     }
 
-    if (((entity_flags.bits >> 1) & 1u) == 0) {
-        if (((option->focus_state.flags >> 1) & 1u) == 0) {
+    if (((entity_flags.bits >> player_flag::options_suspended_bit) & 1u) == 0) {
+        if (((option->focus_state.flags >> player_option_flag::position_held_bit) & 1u) == 0) {
             // The unfocused branch falls through into the focused
             // (offsets[1]) branch.
             if (!focused_mode()) {

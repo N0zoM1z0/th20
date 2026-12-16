@@ -29,7 +29,7 @@ producer or consumer per row are in
 
 ## Protocol domains
 
-The protocol headers name 1,428 values in 118 domains, one
+The protocol headers name 1,573 values in 121 domains, one
 namespace each: [EclProtocol.hpp](../src/EclProtocol.hpp),
 [AnimationProtocol.hpp](../src/AnimationProtocol.hpp),
 [StageScriptProtocol.hpp](../src/StageScriptProtocol.hpp),
@@ -53,6 +53,17 @@ the sources in step with them:
 - `keep-*.tsv`: 7 switches whose labels are indices or random picks and
   stay numeric, with the reason.
 
+Flag words have the same treatment: 246 bits in 43 flag domains
+(`flags-*.tsv`), among them the sprite state word (`anm_state_flag`), the
+enemy state, script and extra words, bullet, laser, player and shot flags,
+the bullet command activity bits (`bullet_command_flag`, one bit per
+opcode), game, spell-card, session, HUD and ending flags, the input buttons
+(`input_button`, with `confirm`, `cancel` and `system_buttons`), and the ANM
+instruction's variable-operand bits (`anm_variable_operand::first`). Each
+name gives a mask and a `_bit` position; `flag-targets-*.tsv` lists the flag
+words whose masks use them. Function-chain priorities (`update_priority`,
+`draw_priority`) and ANM file slots (`anm_file_slot`) are value domains.
+
 Fields left numeric on purpose are booleans stored as integers
 (`loop_mode`, `active_state`), sprite indices (`bullet_type`), counters,
 fields only ever cleared, and values whose meaning the sources do not
@@ -67,7 +78,8 @@ Values no code sets say so in their evidence column
 | `anm_auto_rotate` | 6 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | BulletDrawGroup.cpp, EnemyStateFrame.cpp, PlayerShotFrame.cpp and 1 more |
 | `anm_blend_mode` | 10 | Animation | [protocol-anm.tsv](semantic-name-proposals/protocol-anm.tsv) | AnimationQuadTextureStates.cpp, BulletCommandAnimationHelpers.cpp, RenderMeshLifecycle.cpp |
 | `anm_color_mode` | 5 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | AnimationColorConfig.cpp, AnimationDrawBillboardFog.cpp, AnimationDrawRotatedQuadFog.cpp and 5 more |
-| `anm_draw_mode` | 49 | Animation | [protocol-anm.tsv](semantic-name-proposals/protocol-anm.tsv) | AnimationCornerProjectionDispatch.cpp, AnimationDraw.cpp, AnimationGeometry.cpp and 6 more |
+| `anm_draw_mode` | 49 | Animation | [protocol-anm.tsv](semantic-name-proposals/protocol-anm.tsv) | AnimationCornerProjectionDispatch.cpp, AnimationDraw.cpp, AnimationDrawBillboardFog.cpp and 10 more |
+| `anm_file_slot` | 24 | Animation | [protocol-anm-file-slots.tsv](semantic-name-proposals/protocol-anm-file-slots.tsv) | LaserControllerCreation.cpp |
 | `anm_filter_mode` | 2 | Animation | [protocol-render-fields.tsv](semantic-name-proposals/protocol-render-fields.tsv) | AsciiGlyphRender.cpp, GraphicsPasses.cpp |
 | `anm_horizontal_anchor` | 3 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | AnimationRotatedQuadSetup.cpp, AnimationShapeLineStrip.cpp, AnimationShapeRect.cpp and 6 more |
 | `anm_opcode` | 163 | Animation | [protocol-anm.tsv](semantic-name-proposals/protocol-anm.tsv) | AnimationUpdate.cpp |
@@ -75,7 +87,7 @@ Values no code sets say so in their evidence column
 | `anm_rotation_order` | 6 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | AnimationDrawWorldMatrixQuad.cpp |
 | `anm_scale_mode` | 7 | Animation | [protocol-render-fields.tsv](semantic-name-proposals/protocol-render-fields.tsv) | AnimationCornerProjection.cpp, AnimationCornerRotated.cpp, AnimationDraw.cpp and 8 more |
 | `anm_texture_address_mode` | 3 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | AnimationQuadTextureStates.cpp |
-| `anm_texture_combine_mode` | 4 | Animation | [protocol-anm.tsv](semantic-name-proposals/protocol-anm.tsv) | AnimationDrawMesh.cpp, AnimationDrawWorldMatrixQuad.cpp, AnimationDrawScreenStrip.cpp and 24 more |
+| `anm_texture_combine_mode` | 4 | Animation | [protocol-anm.tsv](semantic-name-proposals/protocol-anm.tsv) | AnimationDrawMesh.cpp, AnimationDrawScreenStrip.cpp, AnimationDrawWorldMatrixQuad.cpp and 24 more |
 | `anm_texture_kind` | 3 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | AnimationDeviceReset.cpp |
 | `anm_update_mode` | 3 | Animation | [protocol-states.tsv](semantic-name-proposals/protocol-states.tsv) | Animation.cpp, AnimationFilePostload.cpp, AnimationFileScriptLoad.cpp and 4 more |
 | `anm_variable` | 36 | Animation | [protocol-variables.tsv](semantic-name-proposals/protocol-variables.tsv) | AnimationOperands.cpp |
@@ -92,6 +104,7 @@ Values no code sets say so in their evidence column
 | `curve_equation` | 3 | Gameplay | [protocol-gameplay.tsv](semantic-name-proposals/protocol-gameplay.tsv) | LaserCurvePathEvaluate.cpp, LaserCurvePathStep.cpp |
 | `difficulty` | 6 | Ecl | [protocol-gameplay.tsv](semantic-name-proposals/protocol-gameplay.tsv) | EndingMessage.cpp, EndingSceneInitialize.cpp, EnemyReadFloat.cpp and 13 more |
 | `display_mode` | 11 | System | [protocol-display.tsv](semantic-name-proposals/protocol-display.tsv) | GraphicsConfiguration.cpp, GraphicsConfigurationFile.cpp, GraphicsDeviceStartup.cpp and 5 more |
+| `draw_priority` | 92 | System | [protocol-priorities.tsv](semantic-name-proposals/protocol-priorities.tsv) | AnimationRendererConstruction.cpp, AsciiStartup.cpp, Bomb.cpp and 30 more |
 | `easing_mode` | 32 | Animation | [protocol-anm.tsv](semantic-name-proposals/protocol-anm.tsv) | AnimationUpdate.cpp, Easing.cpp, EnemyMovement.cpp and 3 more |
 | `ecl_opcode` | 300 | Ecl | [protocol-ecl-opcodes.tsv](semantic-name-proposals/protocol-ecl-opcodes.tsv) | EclRuntimeTick.cpp, EnemyAnimation.cpp, EnemyStateExecuteOpcode.cpp and 1 more |
 | `ecl_step_result` | 3 | Ecl | [protocol-gameplay.tsv](semantic-name-proposals/protocol-gameplay.tsv) | EclRuntimeTick.cpp |
@@ -125,7 +138,7 @@ Values no code sets say so in their evidence column
 | `loading_asset_stage` | 3 | System | [protocol-render-fields.tsv](semantic-name-proposals/protocol-render-fields.tsv) | LoadingInfRuntime.cpp |
 | `loading_transition` | 3 | System | [protocol-flow-fields.tsv](semantic-name-proposals/protocol-flow-fields.tsv) | GraphicsLoadTransitions.cpp |
 | `menu_window_event` | 1 | Animation | [protocol-ui.tsv](semantic-name-proposals/protocol-ui.tsv) | EffectMenuWindow.cpp |
-| `motion_mode` | 5 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | MotionConfiguration.cpp, MotionUpdates.cpp |
+| `motion_mode` | 5 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | Motion.cpp, MotionConfiguration.cpp, MotionOrbitAccess.cpp and 1 more |
 | `msg_opcode` | 35 | StageScript | [protocol-stage-msg-scene-sound.tsv](semantic-name-proposals/protocol-stage-msg-scene-sound.tsv) | DialogueExecuteFrame.cpp |
 | `msg_speaker` | 3 | StageScript | [protocol-stage-msg-scene-sound.tsv](semantic-name-proposals/protocol-stage-msg-scene-sound.tsv) | DialogueExecuteFrame.cpp |
 | `music_room_state` | 4 | Menu | [protocol-ui.tsv](semantic-name-proposals/protocol-ui.tsv) | TitleInf.cpp |
@@ -151,7 +164,7 @@ Values no code sets say so in their evidence column
 | `result_banner` | 6 | Menu | [protocol-ui.tsv](semantic-name-proposals/protocol-ui.tsv) | CardHudResult.cpp |
 | `scale_choice` | 6 | System | [protocol-ui.tsv](semantic-name-proposals/protocol-ui.tsv) | OptionTaskUpdate.cpp, WindowCreation.cpp |
 | `scene` | 19 | System | [protocol-stage-msg-scene-sound.tsv](semantic-name-proposals/protocol-stage-msg-scene-sound.tsv) | EndingMessageLifetime.cpp, FPSInf.cpp, FrontEnable.cpp and 16 more |
-| `screen_effect` | 10 | Animation | [protocol-ui.tsv](semantic-name-proposals/protocol-ui.tsv) | ScreenInitialize.cpp |
+| `screen_effect` | 10 | Animation | [protocol-ui.tsv](semantic-name-proposals/protocol-ui.tsv) | EndingMessage.cpp, EnemyStateExecuteOpcode.cpp, GameControllerFrame.cpp and 3 more |
 | `shot_sweep_mode` | 3 | Gameplay | [protocol-states.tsv](semantic-name-proposals/protocol-states.tsv) | PlayerShotHorizontalInitialization.cpp, PlayerShotTargetedSweep.cpp |
 | `sound_command` | 10 | System | [protocol-ui.tsv](semantic-name-proposals/protocol-ui.tsv) | SoundEffects.cpp, SoundInfEnqueue.cpp, SoundPoll.cpp |
 | `sound_effect` | 42 | System | [protocol-stage-msg-scene-sound.tsv](semantic-name-proposals/protocol-stage-msg-scene-sound.tsv) | BombPulseStart.cpp, BulletCancel.cpp, CardFinishSpell.cpp and 38 more |
@@ -180,6 +193,7 @@ Values no code sets say so in their evidence column
 | `title_screen_state` | 4 | Menu | [protocol-ui.tsv](semantic-name-proposals/protocol-ui.tsv) | TitleInf.cpp, TitlePlayerData.cpp, TitleScoreEntry.cpp |
 | `title_task_state` | 2 | Menu | [protocol-ui.tsv](semantic-name-proposals/protocol-ui.tsv) | TitleInf.cpp |
 | `trophy_mode` | 3 | Menu | [protocol-ui.tsv](semantic-name-proposals/protocol-ui.tsv) | TrophyTask.cpp |
+| `update_priority` | 29 | System | [protocol-priorities.tsv](semantic-name-proposals/protocol-priorities.tsv) | AnimationRendererConstruction.cpp, AsciiStartup.cpp, Bomb.cpp and 26 more |
 
 ## Representation that stays as it is
 
@@ -195,6 +209,12 @@ original's representation or the only form this compiler emits identically:
   `reinterpret_cast<std::uint32_t&>` (viewport origin).
 - Serialized formats (ECL, ANM, replay, archive) are read through their
   record structs or byte streams.
+- `anm_opcode_case_index` in
+  [AnimationOpcodeDispatchTable.cpp](../src/AnimationOpcodeDispatchTable.cpp)
+  is the original's 636-byte opcode-to-case byte table; its entries are
+  compiler case indices, so they stay numbers.
+- Colours are ARGB words (`0xFFDFDFDF`); Direct3D and Win32 constants use
+  their SDK names (`D3DRS_SRCBLEND`, `D3DBLEND_SRCALPHA`, `VK_ESCAPE`).
 
 ## Symbol lookup
 

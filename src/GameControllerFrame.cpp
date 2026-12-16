@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "EclProtocol.hpp"
 #include "SystemProtocol.hpp"
 #include "WindowState.hpp"
@@ -23,12 +24,12 @@ std::int32_t GameInf::update() {
     player_table().add_music_frames(1);
     if (process_graphics.flags.shutdown_request != 0) return 0;
     if (stage_finish_requested()) {
-        if (game_flags.bits >> 4 & 1u) return 3;
+        if (game_flags.bits >> game_flag::paused_bit & 1u) return 3;
         ++finish_frames;
         if (replay_mode_value() != replay_mode::recording && finish_frames == 120)
             current_pause->open_replay_result();
         if (replay_mode_value() == replay_mode::recording && finish_frames == 180)
-            screen_effect_priority(5,60,0,0,0,0x67);
+            screen_effect_priority(screen_effect::fade_in_clipped,60,0,0,0,draw_priority::renderer_group_36);
         if (replay_mode_value() == replay_mode::recording && static_cast<std::int32_t>(finish_frames) >= 240) {
             if (session.mode() != difficulty::extra) process_graphics.request_scene(scene::ending);
             else process_graphics.request_scene(scene::title_score_entry);
@@ -42,27 +43,27 @@ std::int32_t GameInf::update() {
     if (secondary_stage_background && static_cast<BackGroundInf*>(secondary_stage_background)->hidden_value())
         release_scene_task(secondary_stage_background);
     if (frame_timer.equals(5)) window_state.present_sleep_profile = 2;
-    if (game_flags.bits >> 2 & 1u) {
-        game_flags.bits |= 0x100u;
+    if (game_flags.bits >> game_flag::loading_bit & 1u) {
+        game_flags.bits |= game_flag::updated_while_loading;
         return 1;
     }
-    if (session.flags.bits >> 5 & 1u) {
+    if (session.flags.bits >> session_flag::demo_playing_bit & 1u) {
         // Channel zero keeps the even/odd input-mode guard.
         std::uint32_t input;
         if (!(((0 & 1) == 1) || !process_input_views[0]))
-            input = process_input_views[0]->current_bits(0x8010f);
+            input = process_input_views[0]->current_bits(input_button::any_menu_button);
         else input = 0;
-        if (input || (game_flags.bits >> 4 & 1u) ||
-            (game_flags.bits >> 5 & 1u) || (game_flags.bits >> 6 & 1u))
+        if (input || (game_flags.bits >> game_flag::paused_bit & 1u) ||
+            (game_flags.bits >> game_flag::gameplay_halted_bit & 1u) || (game_flags.bits >> game_flag::stage_clearing_bit & 1u))
             process_graphics.request_scene(scene::title);
         if (frame_timer.equals(3540))
-            screen_effect_priority(5,60,0,0,0,0x6d);
+            screen_effect_priority(screen_effect::fade_in_clipped,60,0,0,0,draw_priority::screen_effect);
         else if (frame_timer.equals(3600))
             process_graphics.request_scene(scene::title);
     }
     current_front->advance_frame();
-    if (game_flags.bits >> 4 & 1u) return 3;
-    if (game_flags.bits >> 5 & 1u) return 3;
+    if (game_flags.bits >> game_flag::paused_bit & 1u) return 3;
+    if (game_flags.bits >> game_flag::gameplay_halted_bit & 1u) return 3;
     process_graphics.surface_sprite_0->update();
     process_graphics.surface_sprite_1->update();
     process_graphics.surface_sprite_2->update();
@@ -78,7 +79,7 @@ std::int32_t GameInf::update() {
 
 std::int32_t GameInf::draw() {
     current_animation_pool->common_init();
-    if (game_flags.bits >> 2 & 1u) return 1;
+    if (game_flags.bits >> game_flag::loading_bit & 1u) return 1;
     return 1;
 }
 
@@ -90,7 +91,7 @@ std::int32_t __cdecl game_draw_callback(void* owner) {
 }
 
 std::uint8_t GameInf::stage_finish_requested() const {
-    return game_flags.bits >> 7 & 1u;
+    return game_flags.bits >> game_flag::stage_finish_requested_bit & 1u;
 }
 std::uint32_t BackGroundInf::hidden_value() const {
     return state_flags.hidden;

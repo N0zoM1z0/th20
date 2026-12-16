@@ -1,5 +1,6 @@
 // Device-frame accumulator (0x004ABD50), called by the frame clock dispatch.
 // Elapsed time comes from WindowState::current_seconds.
+#include "SystemProtocol.hpp"
 #include "FPSInf.hpp"
 #include "GameController.hpp"
 #include "Graphics.hpp"
@@ -27,14 +28,14 @@ std::int32_t FPSInf::sample_frame_rate() {
             ++slow_frame_count;
         else slow_frame_count=0;
         if (current_game_controller &&
-            ((current_game_controller->game_flags.bits>>4)&1u)==0 &&
-            ((current_game_controller->game_flags.bits>>2)&1u)==0) {
+            ((current_game_controller->game_flags.bits>>game_flag::paused_bit)&1u)==0 &&
+            ((current_game_controller->game_flags.bits>>game_flag::loading_bit)&1u)==0) {
             expected_frame_total+=60.0;
             if (estimated_fps_value > 57.0f)
                 presented_frame_total+=60.0;
             else presented_frame_total+=static_cast<double>(estimated_fps_value);
         }
-        if (current_game_controller) current_game_controller->game_flags.bits&=~0x100u;
+        if (current_game_controller) current_game_controller->game_flags.bits&=~game_flag::updated_while_loading;
         sample_count=0;
     }
     sample_count+=static_cast<std::uint32_t>(process_graphics.configuration.frame_skip)+1u;

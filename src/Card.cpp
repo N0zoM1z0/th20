@@ -1,3 +1,4 @@
+#include "MenuProtocol.hpp"
 #include "Card.hpp"
 #include "EclDiagnostic.hpp"
 #include "Session.hpp"
@@ -26,12 +27,12 @@ std::int32_t CardInf::invalid_encoded_time() {
     return checksum-22 != (seconds+934)%1000+(hundredths+67)%100 ? 1 : 0;
 }
 
-bool CardInf::active() { return (spell_flags.bits&1u) != 0; }
+bool CardInf::active() { return (spell_flags.bits&spell_flag::active) != 0; }
 
-void CardInf::freeze_bonus() { spell_flags.bits |= 8u; }
+void CardInf::freeze_bonus() { spell_flags.bits |= spell_flag::bonus_frozen; }
 
 void CardInf::remove_spell_effect() {
-    spell_flags.bits |= 16u;
+    spell_flags.bits |= spell_flag::effect_removed;
     effect_handle.retire();
 }
 

@@ -61,7 +61,7 @@ void FPSInf::enable() {
 }
 
 std::int32_t FPSInf::initialize() {
-    draw_node = register_draw(96, fps_draw_callback, this);
+    draw_node = register_draw(draw_priority::fps, fps_draw_callback, this);
     return 0;
 }
 

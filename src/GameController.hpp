@@ -9,10 +9,29 @@ namespace th20 {
 union GameFlagWord {
     std::uint32_t bits;
     struct {
-        std::uint32_t lower : 23;
+        std::uint32_t updates_suppressed : 1;
+        std::uint32_t animation_frozen : 1;
+        std::uint32_t loading : 1;
+        std::uint32_t load_failed : 1;
+        std::uint32_t paused : 1;
+        std::uint32_t gameplay_halted : 1;
+        std::uint32_t stage_clearing : 1;
+        std::uint32_t stage_finish_requested : 1;
+        std::uint32_t updated_while_loading : 1;
+        std::uint32_t : 2;
+        std::uint32_t object_updates_frozen : 1;
+        std::uint32_t stage_reset_deferred : 1;
+        std::uint32_t : 3;
+        std::uint32_t pause_blocked : 1;
+        std::uint32_t dialogue_complete : 1;
+        std::uint32_t : 1;
+        std::uint32_t combat_frozen : 1;
+        std::uint32_t : 3;
         std::uint32_t unread_flag : 1;
-        std::uint32_t upper : 8;
-    } unread_flag_view;
+        std::uint32_t : 2;
+        std::uint32_t stage_in_progress : 1;
+        std::uint32_t : 5;
+    } fields;
 };
 class GameInf final : public TaskInf {
 public:

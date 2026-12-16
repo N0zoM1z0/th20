@@ -46,6 +46,22 @@ for path in sorted(PROPOSALS.glob('protocol-*.tsv')):
         domain, value, name = cols[0].strip(), cols[1].strip(), cols[2].strip()
         tables.setdefault(domain, {})[number(value)] = name
 
+# Flag domains (flags-*.tsv: domain, bit, width, name, evidence) name the bits
+# of a flag word; each name gets a mask and a bit position. A row with `mask`
+# in the bit column names a combination (`input_button  mask  0x80001  confirm`).
+flags, flag_masks = {}, {}
+for path in sorted(PROPOSALS.glob('flags-*.tsv')):
+    for line in path.read_text().splitlines()[1:]:
+        cols = line.split('\t')
+        if len(cols) < 4 or not cols[3].strip():
+            continue
+        domain, label = cols[0].strip(), cols[3].strip()
+        if cols[1].strip() == 'mask':   # a named combination: `domain  mask  0x...  name`
+            flag_masks.setdefault(domain, []).append((int(cols[2], 0), label))
+            flags.setdefault(domain, [])
+            continue
+        flags.setdefault(domain, []).append((int(cols[1]), int(cols[2] or 1), label))
+
 # Each domain lives in the header of its subsystem; a source includes only
 # the headers of the domains it names. (One header for every domain made the
 # dispatcher translation units large enough that MSVC laid out a string
@@ -56,15 +72,17 @@ HEADERS = [
     ('AnimationProtocol.hpp', 'ANM script opcodes, variables and render modes, easing and effect events',
      r'anm_\w+|easing_mode|motion_mode|effect_\w+|screen_effect|menu_window_event'),
     ('StageScriptProtocol.hpp', 'stage background (STD), dialogue (MSG) and ending scripts',
-     r'std_\w+|msg_\w+|ending_opcode'),
+     r'std_\w+|msg_\w+|ending_\w+'),
     ('GameplayProtocol.hpp', 'bullet, laser, item, enemy, player and stone selectors',
-     r'bullet_\w+|laser_\w+|curve_equation|item_\w+|enemy_\w+|player_\w+|shot_\w+|stone_\w+|hit_shape'),
+     r'bullet_\w+|laser_\w+|curve_\w+|line_laser_\w+|infinite_laser_\w+|item_\w+|enemy_\w+|player_\w+'
+     r'|shot_\w+|stone_\w+|hit_shape|damage_region_flag'),
     ('TextProtocol.hpp', 'text fonts, alignment and glyph canvas formats',
      r'glyph_\w+|ascii_font|text_align_\w+'),
     ('SystemProtocol.hpp', 'game flow, scenes, replays, display modes, sound, input and the function chain',
      r'scene|display_mode|scale_choice|sound_\w+|chain_action|input_device_kind|startup_dialog_\w+|keyboard_sample'
      r'|replay_mode|replay_user_block|practice_kind|stage_number|achievement_challenge|loading_\w+'
-     r'|graphics_state_cache|back_buffer_format|frame_pacing'),
+     r'|graphics_state_cache|back_buffer_format|frame_pacing|update_priority|draw_priority|game_flag'
+     r'|session_flag|replay_flag|task_flag|chain_node_flag|window_flag|input_button|xinput_pad'),
     ('MenuProtocol.hpp', 'menu, title, pause, HUD and result screen states and entries', r'\w+'),
 ]
 
@@ -81,14 +99,23 @@ for name, purpose, _ in HEADERS:
            '// docs/semantic-name-proposals/protocol-*.tsv, where each value cites',
            '// the handler it is named from. Each domain is an unscoped enum in its',
            '// own namespace, so a dispatcher switches on the raw value with named',
-           '// labels: `case ecl_opcode::wait_frames:`.',
+           '// labels: `case ecl_opcode::wait_frames:`. A flag domain',
+           '// (docs/semantic-name-proposals/flags-*.tsv) gives each bit a mask and',
+           '// its position: `flags |= enemy_state_flag::bomb_shield`.',
            'namespace th20 {']
-    for domain in sorted(d for d in tables if header_of(d) == name):
+    for domain in sorted(d for d in set(tables) | set(flags) if header_of(d) == name):
         out.append(f'namespace {domain} {{')
-        out.append('enum : std::int32_t {')
-        for value, label in sorted(tables[domain].items()):
-            out.append(f'    {label} = {value},')
-        out.append('};')
+        if domain in tables:
+            out.append('enum : std::int32_t {')
+            for value, label in sorted(tables[domain].items()):
+                out.append(f'    {label} = {value},')
+            out.append('};')
+        for bit, width, label in sorted(flags.get(domain, [])):
+            mask = ((1 << width) - 1) << bit
+            out.append(f'constexpr std::uint32_t {label} = {mask:#x}u;')
+            out.append(f'constexpr int {label}_bit = {bit};')
+        for mask, label in sorted(flag_masks.get(domain, [])):
+            out.append(f'constexpr std::uint32_t {label} = {mask:#x}u;')
         out.append(f'}} // namespace {domain}')
     out.append('} // namespace th20\n')
     headers[name] = '\n'.join(out)
@@ -252,7 +279,7 @@ for row in (l.split('\t') for path in sorted(PROPOSALS.glob('setters*.tsv'))
         pattern = re.compile(lead + r'(%s\s*(?:=(?!=)|==|!=)\s*)' % re.escape(target) + VALUE
                              + r'(?=\s*[;)&|?,:])')
     else:
-        pattern = re.compile(r'((?<![\w.>])%s\(\s*)' % re.escape(call) + VALUE + r'(?=\s*\))')
+        pattern = re.compile(r'((?<![\w.>])%s\(\s*)' % re.escape(call) + VALUE + r'(?=\s*[,)])')
     for path in (SOURCES if file == '*' else [Path(file)]):
         if path.name in headers:
             continue
@@ -261,7 +288,7 @@ for row in (l.split('\t') for path in sorted(PROPOSALS.glob('setters*.tsv'))
 
         def setter_value(m, table=table, domain=domain, hits=hits):
             value = number(m.group(2))
-            if value not in table:
+            if value not in table:   # a value the domain leaves numeric
                 return m.group(0)
             hits[0] += 1
             return f'{m.group(1)}{domain}::{table[value]}'
@@ -273,7 +300,173 @@ for row in (l.split('\t') for path in sorted(PROPOSALS.glob('setters*.tsv'))
         elif new != text:
             path.write_text(new)
 
-DOMAIN_USE = re.compile(r'\b(%s)::' % '|'.join(sorted(tables, key=len, reverse=True)))
+# Masks applied to the flag words in flag-targets-*.tsv (file or `*`, word
+# expression, flag domain): `w |= M`, `w &= ~M`, `w ^= M`, `w & M`, `w | M`,
+# `w = M`, `w == M`, `w &= M` (M a complement) and `(w >> N) & K` (a field of
+# width K at N) use the
+# domain's names. Zero (no bits) stays a number.
+MASK = r'(?:0[xX][0-9A-Fa-f]+|\d+)[uUlL]*|\(\s*1[uU]?\s*<<\s*\d+\s*\)|1[uU]?\s*<<\s*\d+'
+
+
+def mask_value(text):
+    text = re.sub(r'\s|[uUlL]', '', text).strip('()')
+    if '<<' in text:
+        return 1 << int(text.split('<<')[1])
+    return int(text, 0)
+
+
+def mask_names(domain, value):
+    """Spell a mask with the domain's names, or None if a bit is unnamed."""
+    fields = [(((1 << w) - 1) << b, label) for b, w, label in flags[domain]]
+    exact = [label for mask, label in fields + flag_masks.get(domain, []) if mask == value]
+    if exact:
+        return f'{domain}::{exact[0]}'
+    used = [(mask, label) for mask, label in fields if mask & value == mask]
+    if not used or sum(mask for mask, _ in used) != value:
+        return None
+    return '(' + ' | '.join(f'{domain}::{label}' for _, label in sorted(used)) + ')'
+
+
+def ternary_value(m, domain, left):
+    """Name both arms of `w |= cond ? M : N`; zero stays."""
+    arms = []
+    for text in (m.group(2), m.group(4)):
+        value = mask_value(text)
+        spelled = mask_names(domain, value) if value else text
+        if spelled is None:
+            left[0] += 1
+            return m.group(0)
+        arms.append(spelled)
+    return m.group(1) + arms[0] + m.group(3) + arms[1]
+
+
+def split_arguments(text, open_paren):
+    """Spans of the top-level arguments of the call whose `(` is at open_paren."""
+    depth, start, spans = 0, open_paren + 1, []
+    for i in range(open_paren, len(text)):
+        c = text[i]
+        if c in '([{':
+            depth += 1
+        elif c in ')]}':
+            depth -= 1
+            if depth == 0:
+                spans.append((start, i))
+                return spans, i
+        elif c == ',' and depth == 1:
+            spans.append((start, i))
+            start = i + 1
+    return spans, len(text)
+
+
+for row in (l.split('\t') for path in sorted(PROPOSALS.glob('flag-targets*.tsv'))
+            for l in path.read_text().splitlines() if l.strip() and not l.startswith('#')):
+    file, target, domain = row[0], row[1].strip(), row[2].strip()
+    if re.fullmatch(r'\w+', target):
+        lead = r'(?<![\w.>])'
+    elif target[0].isalnum() or target[0] == '_':
+        lead = r'(?<![\w])'
+    else:
+        lead = ''
+    word = lead + re.escape(target) + r'(?![\w.\[(]|->)'
+    operation = re.compile('(' + word + r'\s*(?:\|=|&=|\^=|&(?![&=])|\|(?![|=])|==|!=|=(?!=))\s*)(~\s*)?('
+                           + MASK + r')(?![\w.])')
+    shift = re.compile('(' + word + r'\s*>>\s*)(0[xX][0-9A-Fa-f]+|\d+)(\s*\)?\s*&\s*)(0[xX][0-9A-Fa-f]+|\d+)([uU]?\b)')
+    positions = {(b, (1 << w) - 1): label for b, w, label in flags[domain]}
+    ternary = re.compile('(' + word + r'\s*(?:\|=|=(?!=))\s*[^;?]+\?\s*)(' + MASK + r')(\s*:\s*)(' + MASK + r')(?![\w.])')
+    for path in (SOURCES if file == '*' else [Path(file)]):
+        if path.name in headers:
+            continue
+        text = path.read_text()
+        left = [0]
+
+        def operation_value(m, domain=domain, left=left):
+            value = mask_value(m.group(3))
+            if value == 0:          # no bits: clearing or testing the whole word
+                return m.group(0)
+            complement = bool(m.group(2))
+            spelled = mask_names(domain, value)
+            if spelled is None and not complement and '&' in m.group(1):
+                inverse = mask_names(domain, ~value & 0xFFFFFFFF)
+                if inverse:
+                    return m.group(1) + '~' + inverse
+            if spelled is None:
+                left[0] += 1
+                return m.group(0)
+            return m.group(1) + (m.group(2) or '') + spelled
+
+        def shift_value(m, domain=domain, left=left):
+            key = (int(m.group(2), 0), int(m.group(4), 0))
+            if key not in positions:
+                left[0] += 1
+                return m.group(0)
+            return f'{m.group(1)}{domain}::{positions[key]}_bit{m.group(3)}{m.group(4)}{m.group(5)}'
+        new = shift.sub(shift_value, operation.sub(operation_value, text))
+        new = ternary.sub(lambda m, domain=domain, left=left: ternary_value(m, domain, left), new)
+        if CHECK:
+            numeric = (sum(1 for m in operation.finditer(new) if mask_value(m.group(3))) + len(shift.findall(new))
+                       + sum(1 for m in ternary.finditer(new) if mask_value(m.group(2)) or mask_value(m.group(4))))
+            if numeric:
+                print(f'{path}: {numeric} numeric masks on {target} ({domain})')
+                failures += 1
+        elif new != text:
+            path.write_text(new)
+        if left[0] and not CHECK:
+            print(f'{path}: {left[0]} masks on {target} have unnamed bits ({domain})')
+
+# Literal masks passed to calls (arguments-*.tsv: file or `*`, call, argument
+# index or `last`, domain, kind). Kind `value` names a value of an ordinary
+# domain, `mask` a flag mask, `bit` a bit position, and `query` a mask unless the call's first argument is a
+# frame-count query, which takes a bit position (`DIALOGUE_INPUT(
+# replay_held_frame_count, 0, 9)`).
+LITERAL = re.compile(r'\s*(0[xX][0-9A-Fa-f]+|\d+)([uU]?)\s*')
+for row in (l.split('\t') for path in sorted(PROPOSALS.glob('arguments-*.tsv'))
+            for l in path.read_text().splitlines() if l.strip() and not l.startswith('#')):
+    file, call, index, domain, kind = (c.strip() for c in row[:5])
+    head = re.compile(r'(?<![\w])%s\s*\(' % re.escape(call))
+    positions = {b: label for b, w, label in flags.get(domain, []) if w == 1}
+    for path in (SOURCES if file == '*' else [Path(file)]):
+        if path.name in headers:
+            continue
+        text = path.read_text()
+        edits, numeric = [], 0
+        for m in head.finditer(text):
+            spans, _ = split_arguments(text, m.end() - 1)
+            if not spans or (index != 'last' and int(index) >= len(spans)):
+                continue
+            a, b = spans[-1] if index == 'last' else spans[int(index)]
+            literal = LITERAL.fullmatch(text[a:b])
+            if not literal:
+                continue
+            value = int(literal.group(1), 0)
+            first = text[spans[0][0]:spans[0][1]]
+            as_bit = kind == 'bit' or (kind == 'query' and 'frame_count' in first)
+            if kind == 'value':
+                if value not in tables[domain]:
+                    continue
+                spelled = f'{domain}::{tables[domain][value]}'
+            elif as_bit:
+                spelled = f'{domain}::{positions[value]}_bit' if value in positions else None
+            else:
+                spelled = mask_names(domain, value) if value else None
+                if not value:
+                    continue
+            numeric += 1
+            if spelled:
+                lead = text[a:b][:len(text[a:b]) - len(text[a:b].lstrip())]
+                edits.append((a, b, lead + spelled))
+        if CHECK:
+            if numeric:
+                print(f'{path}: {numeric} numeric {call} arguments ({domain})')
+                failures += 1
+            continue
+        for a, b, new_text in sorted(edits, reverse=True):
+            text = text[:a] + new_text + text[b:]
+        if edits:
+            path.write_text(text)
+        if numeric > len(edits):
+            print(f'{path}: {numeric - len(edits)} {call} arguments have unnamed bits ({domain})')
+
+DOMAIN_USE = re.compile(r'\b(%s)::' % '|'.join(sorted(set(tables) | set(flags), key=len, reverse=True)))
 PROTOCOL_INCLUDE = re.compile(r'^#include "(?:Protocols\.hpp|%s)"\n' % '|'.join(re.escape(n) for n, _, _ in HEADERS), re.M)
 for path in sorted(Path('src').iterdir()):
     # A .inc template is included several times; its includer gets the headers.
