@@ -29,7 +29,7 @@ producer or consumer per row are in
 
 ## Protocol domains
 
-The protocol headers name 1,573 values in 121 domains, one
+The protocol headers name 1,572 values in 120 domains, one
 namespace each: [EclProtocol.hpp](../src/EclProtocol.hpp),
 [AnimationProtocol.hpp](../src/AnimationProtocol.hpp),
 [StageScriptProtocol.hpp](../src/StageScriptProtocol.hpp),
@@ -198,7 +198,6 @@ domain:
 | `sound_wave_source` | 2 | System | [protocol-render-fields.tsv](semantic-name-proposals/protocol-render-fields.tsv) | SoundStreamIO.cpp, SoundStreamLifetime.cpp |
 | `stage_clear_state` | 4 | Menu | [protocol-ui.tsv](semantic-name-proposals/protocol-ui.tsv) | StageClear.cpp |
 | `stage_number` | 4 | System | [protocol-flow-fields.tsv](semantic-name-proposals/protocol-flow-fields.tsv) | DialogueExecuteFrame.cpp, EnemyStateExecuteOpcode.cpp, GameControllerConclusion.cpp and 7 more |
-| `startup_dialog_control` | 1 | System | [protocol-ui.tsv](semantic-name-proposals/protocol-ui.tsv) | StartupDialog.cpp |
 | `startup_dialog_status` | 3 | System | [protocol-flow-fields.tsv](semantic-name-proposals/protocol-flow-fields.tsv) | StartupDialog.cpp |
 | `std_camera_motion` | 13 | StageScript | [protocol-stage-msg-scene-sound.tsv](semantic-name-proposals/protocol-stage-msg-scene-sound.tsv) | StageResourceScript.cpp |
 | `std_distortion_mesh` | 3 | StageScript | [protocol-render-fields.tsv](semantic-name-proposals/protocol-render-fields.tsv) | StageResourceMeshUpdate.cpp, StageResourceScript.cpp, StageResourceScriptAdapters.cpp |
@@ -238,6 +237,10 @@ original's representation or the only form this compiler emits identically:
   [AnimationOpcodeDispatchTable.cpp](../src/AnimationOpcodeDispatchTable.cpp)
   is the original's 636-byte opcode-to-case byte table; its entries are
   compiler case indices, so they stay numbers.
+- Resource ids of the resolution dialog (`IDD_STARTUP_JAPANESE`,
+  `IDC_START_GAME`, ...) are macros in
+  [StartupDialogResources.hpp](../src/StartupDialogResources.hpp), because
+  [resources/th20.rc](../resources/th20.rc) reads them too.
 - Colours are ARGB words (`0xFFDFDFDF`); Direct3D and Win32 constants use
   their SDK names (`D3DRS_SRCBLEND`, `D3DBLEND_SRCALPHA`, `VK_ESCAPE`).
 
