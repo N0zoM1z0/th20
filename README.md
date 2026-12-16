@@ -73,16 +73,16 @@ Use the [current handoff](docs/RE_HANDOFF.md) for the next action, the
 
 | Area | Current state |
 | --- | --- |
-| Player | The [main frame](docs/PLAYER_MAIN3111_STRICT_EXACT.md), [movement](docs/PLAYER_MOVEMENT555_STRICT_EXACT.md), [death transition](docs/PLAYER_DEATH_STATE_RECONSTRUCTION.md) and [4,072-byte state-frame contribution](docs/PLAYER_STATE4043_NATIVE_FRONTIER.md#complete-ordinary-coff-resolution) are canonical exact. The [1,620-byte initializer](docs/PLAYER_RESOURCE_INITIALIZE.md) and its filename unwind are exact; the [native Player task lifetime](docs/PLAYER_TASK_LIFETIME.md) is also integrated. |
-| PlayerShot | The [frame and bounds](docs/PLAYER_SHOT_FRAME_RECONSTRUCTION.md), [1,652B beam hit](docs/PLAYER_SHOT_BEAM_HIT_FRONTIER.md), [853B firing update](docs/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md#the-853-byte-controller-update), [617B outer frame](docs/PLAYER_SHOT_CONTROLLER_FRAME.md), [record dispatch](docs/PLAYER_SHOT_RECORD_DISPATCH.md) and [acquisition](docs/PLAYER_SHOT_ACQUISITION.md) are canonical exact. The [2,949B initializer / 2,972B complete contribution](docs/PLAYER_SHOT_INITIALIZATION_FRONTIER.md) is exact. |
-| Animation rendering | Many backends, geometry routines and the 3,180B quad-submit contribution are exact. The [5,993B Draw dispatcher](docs/ANIMATION_DRAW_BOSS_5993_COMPILER_CONTEXT.md) is exact, including the 6,316-byte contribution and 235 relocations. |
-| Glyph and text | The [2,245B compositor](docs/GLYPH_MASK_COMPOSITE2245_STRICT_EXACT.md), [2,316B GDI contribution](docs/GLYPH_TEXT_CORE2227_STRICT_EXACT.md) and glyph queue support are exact. The [294-byte text submit](docs/ASCII_TEXT_SUBMIT294_CLEANUP_CONTROLS.md) is exact; the 578-byte ASCII renderer and 586-byte centered caller remain open. The [417B formatter uses narrow characters](docs/RENDERER_TEXT_NARROW_CRT_ABI.md). |
-| Card | The [1,896-byte spell start](docs/CARD_START1896_STRICT_EXACT.md) and [602-byte finish](docs/CARD_FINISH_602_STRICT_EXACT.md) are exact. |
-| Window and Graphics owner | WindowState [layout](docs/WINDOW_LAYOUT_RECONSTRUCTION.md), [window creation and procedure](docs/WINDOW_CREATION_PROCEDURE_RECONSTRUCTION.md), the Graphics (`game/mother.cpp`) [viewports](docs/GRAPHICS_VIEWPORT_LAYOUT_RECONSTRUCTION.md), [frame chain and passes](docs/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md) and [scene transitions/shutdown](docs/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md) are exact. The 2,537B startup body and 836B configuration loader are exact (`main_startup` and `graphics_load_configuration`). |
-| Laser | The four family vtables, typed creation/lifetimes and many command/collision paths have exact proofs. The [Line and Infinite rectangle counters](docs/LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md#ordinary-coff-probes) match in ordinary canonical COFF. |
-| Game, Front and score popups | [Game loading](docs/GAME_LOADING_EXACT.md), [frame entry points](docs/GAME_FRAME_EXACT.md), [stage startup](docs/GAME_STAGE_START_EXACT.md), Front [frame](docs/FRONT_FRAME_EXACT.md), [drawing](docs/FRONT_DRAW_EXACT.md), [enable](docs/FRONT_ENABLE_EXACT.md), and [popup initialization/drawing](docs/ITEM_REWARD_POPUP_DRAW_EXACT.md) have complete exact proofs. The [Ascii queue and grouped-score roots](docs/ASCII_SCORE_QUEUE_EXACT.md) are accepted; the [deeper SDK copy chain](docs/ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md) remains open. |
-| WeaponStone | [Creation and destruction](docs/WEAPON_STONE_CREATION_LIFETIME_EXACT.md), [initialization](docs/WEAPON_STONE_INITIALIZATION_EXACT.md), [frame](docs/WEAPON_STONE_FRAME_EXACT.md), [mesh update](docs/WEAPON_STONE_PROGRESS_MESH_RECONSTRUCTION.md), configuration and both effect initializers have complete exact units. The [concrete factories and constructors](docs/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md) have reviewed origins and boundaries; that review did not add exact-match credit. |
-| Large dispatchers | [Enemy ECL](docs/ENEMY_41967_DISPATCH_STRICT_EXACT.md), [Bullet extended commands](docs/BULLET_12140_STRICT_EXACT.md), [Animation VM update](docs/ANIMATION_UPDATE_VM_RECONSTRUCTION.md) and the [Item frame update](docs/ITEM_INF_UPDATE_MAIN_RECONSTRUCTION.md) are exact. The [Enemy damage frame](docs/ENEMY_DAMAGE_FRAME_FRONTIER.md) and [dialogue stage conclusion](docs/DIALOGUE_STAGE_CONCLUSION.md) are also exact. The [Dialogue VM root](docs/DIALOGUE_EXECUTE_FRAME_FRONTIER.md) is also canonical local exact. |
+| Player | The [main frame](docs/evidence/PLAYER_MAIN3111_STRICT_EXACT.md), [movement](docs/evidence/PLAYER_MOVEMENT555_STRICT_EXACT.md), [death transition](docs/evidence/PLAYER_DEATH_STATE_RECONSTRUCTION.md) and [4,072-byte state-frame contribution](docs/evidence/PLAYER_STATE4043_NATIVE_FRONTIER.md#complete-ordinary-coff-resolution) are canonical exact. The [1,620-byte initializer](docs/evidence/PLAYER_RESOURCE_INITIALIZE.md) and its filename unwind are exact; the [native Player task lifetime](docs/evidence/PLAYER_TASK_LIFETIME.md) is also integrated. |
+| PlayerShot | The [frame and bounds](docs/evidence/PLAYER_SHOT_FRAME_RECONSTRUCTION.md), [1,652B beam hit](docs/evidence/PLAYER_SHOT_BEAM_HIT_FRONTIER.md), [853B firing update](docs/evidence/PLAYER_SHOT_CONTROLLER_RECONSTRUCTION.md#the-853-byte-controller-update), [617B outer frame](docs/evidence/PLAYER_SHOT_CONTROLLER_FRAME.md), [record dispatch](docs/evidence/PLAYER_SHOT_RECORD_DISPATCH.md) and [acquisition](docs/evidence/PLAYER_SHOT_ACQUISITION.md) are canonical exact. The [2,949B initializer / 2,972B complete contribution](docs/evidence/PLAYER_SHOT_INITIALIZATION_FRONTIER.md) is exact. |
+| Animation rendering | Many backends, geometry routines and the 3,180B quad-submit contribution are exact. The [5,993B Draw dispatcher](docs/evidence/ANIMATION_DRAW_BOSS_5993_COMPILER_CONTEXT.md) is exact, including the 6,316-byte contribution and 235 relocations. |
+| Glyph and text | The [2,245B compositor](docs/evidence/GLYPH_MASK_COMPOSITE2245_STRICT_EXACT.md), [2,316B GDI contribution](docs/evidence/GLYPH_TEXT_CORE2227_STRICT_EXACT.md) and glyph queue support are exact. The [294-byte text submit](docs/evidence/ASCII_TEXT_SUBMIT294_CLEANUP_CONTROLS.md) is exact; the 578-byte ASCII renderer and 586-byte centered caller remain open. The [417B formatter uses narrow characters](docs/evidence/RENDERER_TEXT_NARROW_CRT_ABI.md). |
+| Card | The [1,896-byte spell start](docs/evidence/CARD_START1896_STRICT_EXACT.md) and [602-byte finish](docs/evidence/CARD_FINISH_602_STRICT_EXACT.md) are exact. |
+| Window and Graphics owner | WindowState [layout](docs/evidence/WINDOW_LAYOUT_RECONSTRUCTION.md), [window creation and procedure](docs/evidence/WINDOW_CREATION_PROCEDURE_RECONSTRUCTION.md), the Graphics (`game/mother.cpp`) [viewports](docs/evidence/GRAPHICS_VIEWPORT_LAYOUT_RECONSTRUCTION.md), [frame chain and passes](docs/evidence/GRAPHICS_FRAME_CHAIN_RECONSTRUCTION.md) and [scene transitions/shutdown](docs/evidence/GRAPHICS_SCENE_TRANSITIONS_RECONSTRUCTION.md) are exact. The 2,537B startup body and 836B configuration loader are exact (`main_startup` and `graphics_load_configuration`). |
+| Laser | The four family vtables, typed creation/lifetimes and many command/collision paths have exact proofs. The [Line and Infinite rectangle counters](docs/evidence/LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md#ordinary-coff-probes) match in ordinary canonical COFF. |
+| Game, Front and score popups | [Game loading](docs/evidence/GAME_LOADING_EXACT.md), [frame entry points](docs/evidence/GAME_FRAME_EXACT.md), [stage startup](docs/evidence/GAME_STAGE_START_EXACT.md), Front [frame](docs/evidence/FRONT_FRAME_EXACT.md), [drawing](docs/evidence/FRONT_DRAW_EXACT.md), [enable](docs/evidence/FRONT_ENABLE_EXACT.md), and [popup initialization/drawing](docs/evidence/ITEM_REWARD_POPUP_DRAW_EXACT.md) have complete exact proofs. The [Ascii queue and grouped-score roots](docs/evidence/ASCII_SCORE_QUEUE_EXACT.md) are accepted; the [deeper SDK copy chain](docs/evidence/ASCII_SCORE_QUEUE_PRIVATE_FRONTIER.md) remains open. |
+| WeaponStone | [Creation and destruction](docs/evidence/WEAPON_STONE_CREATION_LIFETIME_EXACT.md), [initialization](docs/evidence/WEAPON_STONE_INITIALIZATION_EXACT.md), [frame](docs/evidence/WEAPON_STONE_FRAME_EXACT.md), [mesh update](docs/evidence/WEAPON_STONE_PROGRESS_MESH_RECONSTRUCTION.md), configuration and both effect initializers have complete exact units. The [concrete factories and constructors](docs/evidence/ORIGIN_STONE_ALLOCATION_LIFETIME_REVIEW.md) have reviewed origins and boundaries; that review did not add exact-match credit. |
+| Large dispatchers | [Enemy ECL](docs/evidence/ENEMY_41967_DISPATCH_STRICT_EXACT.md), [Bullet extended commands](docs/evidence/BULLET_12140_STRICT_EXACT.md), [Animation VM update](docs/evidence/ANIMATION_UPDATE_VM_RECONSTRUCTION.md) and the [Item frame update](docs/evidence/ITEM_INF_UPDATE_MAIN_RECONSTRUCTION.md) are exact. The [Enemy damage frame](docs/evidence/ENEMY_DAMAGE_FRAME_FRONTIER.md) and [dialogue stage conclusion](docs/evidence/DIALOGUE_STAGE_CONCLUSION.md) are also exact. The [Dialogue VM root](docs/evidence/DIALOGUE_EXECUTE_FRAME_FRONTIER.md) is also canonical local exact. |
 
 Mapping, source presence, compilation, linkage, runtime behavior and exactness
 are separate facts. Exact game-function credit is recorded in
@@ -148,27 +148,19 @@ limits; nonexact implementations remain documented for further reconstruction.
 
 ## Documentation
 
+Start with the [documentation index](docs/README.md). The main pages:
+
 - [Current handoff](docs/RE_HANDOFF.md)
-- [Focused evidence index](docs/EVIDENCE_INDEX.md)
-- [Architecture and target inventory](docs/ARCHITECTURE.md)
-- [Reconstruction workflow](docs/RE_WORKFLOW.md)
-- [Independent oracles](docs/ORACLES.md)
-- [Build and strict matching](docs/BUILD_MATCHING.md)
-- [Ghidra setup and attestation](docs/GHIDRA.md)
-- [Tool routing](docs/TOOLS.md)
-- [Source ownership](docs/SOURCE_MAP.md)
-- [Semantic reconstruction policy](docs/SEMANTIC_RECONSTRUCTION.md)
-- [Semantic batch history](docs/SEMANTIC_HISTORY.md)
+- [Project and engine guide](docs/PROJECT_GUIDE.md)
+- [Source map](docs/SOURCE_MAP.md) and [original source files](docs/ORIGINAL_SOURCE_FILES.md)
+- [Semantic index](docs/SEMANTIC_INDEX.md), [policy](docs/SEMANTIC_RECONSTRUCTION.md) and [history](docs/SEMANTIC_HISTORY.md)
 - [Original class and file names](docs/ORIGINAL_NAMES.md)
+- [Architecture and target inventory](docs/ARCHITECTURE.md)
+- [Reconstruction workflow](docs/RE_WORKFLOW.md), [oracles](docs/ORACLES.md) and [build and strict matching](docs/BUILD_MATCHING.md)
 - [Whole-game link](docs/GAME_LINK.md), [position independence](docs/POSITION_INDEPENDENCE.md) and [replay testing](docs/REPLAY_TESTING.md)
-- [Reference review](docs/REFERENCE_REVIEW.md)
-- [Function-by-function reference review](docs/REFERENCE_FUNCTION_REVIEW.md)
-- [Complete reference review and final tooling batch](docs/REFERENCE_SUPPORT_REVIEW.md)
-- [Enemy movement, spawn and variable review](docs/REFERENCE_ENEMY_MOVEMENT_REVIEW.md)
-- [Runtime invincibility launcher](docs/RUNTIME_PATCH.md)
+- [Focused evidence index](docs/EVIDENCE_INDEX.md) for the per-function notes in [docs/evidence/](docs/evidence)
 - [Verified knowledge base](docs/KNOWLEDGE_BASE.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Progress commands](docs/PROGRESS.md)
+- [Reference review](docs/REFERENCE_REVIEW.md)
 - [Agent rules](AGENTS.md)
 
 ## Credits

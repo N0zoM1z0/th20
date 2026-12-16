@@ -7,7 +7,7 @@ in `config/match-units.toml` and [SOURCE_MAP.md](SOURCE_MAP.md). Accepted
 naming batches and their evidence are in
 [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md); the name proposals with a cited
 producer or consumer per row are in
-[semantic-name-proposals/](semantic-name-proposals/).
+[semantic-name-proposals/](semantic-name-proposals).
 
 ## Subsystems
 
@@ -25,7 +25,7 @@ producer or consumer per row are in
 | Stage background | [StageResource.hpp](../src/StageResource.hpp): `BackGroundInf`, [StageDefinition.hpp](../src/StageDefinition.hpp) | [StageResourceScript.cpp](../src/StageResourceScript.cpp), [StageResourceObjectDraw.cpp](../src/StageResourceObjectDraw.cpp) | Stage definitions list each stage's files and spell backgrounds. |
 | Game flow, session and replays | [GameController.hpp](../src/GameController.hpp): `GameInf`, [Session.hpp](../src/Session.hpp), [ReplayRecords.hpp](../src/ReplayRecords.hpp): `ReplayInf` | `GameController*.cpp`, `Replay*.cpp`, [TitleInf.cpp](../src/TitleInf.cpp) | Replay stage headers store the spell card capture times (`spell_times`). |
 | Sound, input and files | [SoundInf.hpp](../src/SoundInf.hpp), [InputInf.hpp](../src/InputInf.hpp), [PbgFile.hpp](../src/PbgFile.hpp), [GameResourceIo.hpp](../src/GameResourceIo.hpp) | `Sound*.cpp`, `Input*.cpp`, `Archive*.cpp` | `resource_path` builds every resource path in one shared buffer. |
-| Constants and randomness | [FloatConstants.hpp](../src/FloatConstants.hpp), [GameRandom.hpp](../src/GameRandom.hpp), [PlayfieldExtents.hpp](../src/PlayfieldExtents.hpp) | [FloatConstants.cpp](../src/FloatConstants.cpp) | `th20::constants` holds the float/double values the original loads from `.rdata`; the compiler would fold a literal into the expression. |
+| Constants and randomness | [FloatConstants.hpp](../src/FloatConstants.hpp), [GameRandom.hpp](../src/GameRandom.hpp), [PlayfieldExtents.hpp](../src/PlayfieldExtents.hpp), [FourCC.hpp](../src/FourCC.hpp) | [FloatConstants.cpp](../src/FloatConstants.cpp) | `th20::constants` holds the float/double values the original loads from `.rdata`; the compiler would fold a literal into the expression. A constant is named for its meaning when all its uses share one (`playfield_width`, `screen_height`, `unset_value` for the -999 marker) and for its value otherwise (`two`, `sixteen`). File tags are `four_cc` constants (`archive_magic`, `replay_file_magic`). |
 
 ## Protocol domains
 
@@ -41,7 +41,7 @@ variables, render modes, service ids, game flow, and the states and
 selectors of menus, sprites, items, shots, lasers and stones. Every table
 row cites the handler it was named from.
 
-Three lists in [semantic-name-proposals/](semantic-name-proposals/) say where
+Three lists in [semantic-name-proposals/](semantic-name-proposals) say where
 the names are used, and `scripts/semantic/apply_protocols.py --check` keeps
 the sources in step with them:
 - `dispatchers*.tsv`: the switches over a domain. In the function around a
@@ -64,12 +64,37 @@ name gives a mask and a `_bit` position; `flag-targets-*.tsv` lists the flag
 words whose masks use them. Function-chain priorities (`update_priority`,
 `draw_priority`) and ANM file slots (`anm_file_slot`) are value domains.
 
-Fields left numeric on purpose are booleans stored as integers
-(`loop_mode`, `active_state`), sprite indices (`bullet_type`), counters,
-fields only ever cleared, and values whose meaning the sources do not
-settle (`BulletDrops` modes 2 and 3, laser `state = 3` from `cancel_self`).
-Values no code sets say so in their evidence column
-(`scene::never_requested_scene`, `player_state::clearing_lasers`).
+Function-chain callbacks, and the task methods whose result they return,
+return `chain_action` values (`continue_chain`, `break_chain` while paused,
+`restart_chain` to run the update list again for replay fast-forward,
+`shutdown` when a screen effect ends).
+
+### Values that stay numeric
+
+These are numbers in the original's own namespace, not members of a closed
+domain:
+
+- ANM interrupt numbers (`interrupt(N)`, `update_descendants(handle, N)` and
+  the wrappers `send_event_2/3`, `pause_menu_event3`, `pause_child_event5/6`,
+  `interrupt_handle_label2/3`, `interrupt_sprite_label2..5`,
+  `interrupt_from_label7`, `interrupt_plus_7`). The script that receives an
+  interrupt decides what it means, and the same number means different
+  things in different `.anm` files; the wrapper names keep the number
+  because the original has one wrapper per number.
+- Renderer groups and ANM layers (`renderer_group_N` priorities,
+  `draw_renderer_group_N`, `select_renderer_group(N)`, `set_layer(N)`). A
+  group is a layer index chosen by the sprite scripts; groups whose use is
+  known have names (`ascii_layer2`, `stage_clear`).
+- Script and sprite numbers inside an ANM file (`bind_animation(&sprite,
+  parameters.color + 0x3A)`), bullet sprite types (`bullet_type`) and the
+  type ranges that choose a cancel spark (`bullet_type <= 0x11 || == 0x22 ||
+  == 0x26` in the laser cancel functions). The ranges follow the order of
+  sprites in `bullet.anm`; naming them would need that file's sprite table.
+- Booleans stored as integers (`loop_mode`, `active_state`), counters,
+  fields only ever cleared, and values whose meaning the sources do not
+  settle (`BulletDrops` modes 2 and 3, laser `state = 3` from
+  `cancel_self`). Values no code sets say so in their evidence column
+  (`scene::never_requested_scene`, `player_state::clearing_lasers`).
 
 | Domain | Values | Header | Table | Used in |
 | --- | ---: | --- | --- | --- |

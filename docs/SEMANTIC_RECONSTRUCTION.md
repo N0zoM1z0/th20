@@ -29,15 +29,15 @@ explain emission, record the disagreement as an open hypothesis.
 Byte identity alone does not prove a proposed name or meaning, and runtime
 behavior alone does not prove exactness. Record observed facts, compiler
 observations, corroboration, inferences and unknowns separately. Earlier
-focused semantic evidence: [child traversal](ANIMATION_CHILDREN_RECONSTRUCTION.md),
-[binding](ANIMATION_BINDING_RECONSTRUCTION.md),
-[frame updates](ANIMATION_UPDATE_RECONSTRUCTION.md),
-[geometry](ANIMATION_GEOMETRY_RECONSTRUCTION.md),
-[operands](ANIMATION_OPERAND_RECONSTRUCTION.md) and the Animation
-[mode byte](ANIMATION_MODE_BYTE_498_SEMANTICS.md),
-[retirement state](ANIMATION_RETIREMENT_STATE_570_SEMANTICS.md),
-[scale mode](ANIMATION_SCALE_MODE_4A4_SEMANTICS.md) and
-[viewport placement](ANIMATION_VIEWPORT_PLACEMENT_MODE_4A3_SEMANTICS.md) notes.
+focused semantic evidence: [child traversal](evidence/ANIMATION_CHILDREN_RECONSTRUCTION.md),
+[binding](evidence/ANIMATION_BINDING_RECONSTRUCTION.md),
+[frame updates](evidence/ANIMATION_UPDATE_RECONSTRUCTION.md),
+[geometry](evidence/ANIMATION_GEOMETRY_RECONSTRUCTION.md),
+[operands](evidence/ANIMATION_OPERAND_RECONSTRUCTION.md) and the Animation
+[mode byte](evidence/ANIMATION_MODE_BYTE_498_SEMANTICS.md),
+[retirement state](evidence/ANIMATION_RETIREMENT_STATE_570_SEMANTICS.md),
+[scale mode](evidence/ANIMATION_SCALE_MODE_4A4_SEMANTICS.md) and
+[viewport placement](evidence/ANIMATION_VIEWPORT_PLACEMENT_MODE_4A3_SEMANTICS.md) notes.
 ## Select work
 
     scripts/repo-python scripts/report-semantic-debt.py

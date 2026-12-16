@@ -35231,7 +35231,7 @@ relocations = [
   { offset = 0x26, type = "REL32", symbol = "___CxxFrameHandler3", target = 0x00544722 },
 ]
 
-# Complete Card-start contribution; docs/CARD_START1896_STRICT_EXACT.md.
+# Complete Card-start contribution; docs/evidence/CARD_START1896_STRICT_EXACT.md.
 [units.card_start_spell_1896]
 source = "src/CardStartSpell.cpp"
 object = "build/gpt61-player-state-canonical/CardStartSpell1896.obj"
@@ -35331,7 +35331,7 @@ relocations = [
   { offset = 0x75E, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
 
-# Complete Card-start contribution; docs/CARD_START1896_STRICT_EXACT.md.
+# Complete Card-start contribution; docs/evidence/CARD_START1896_STRICT_EXACT.md.
 [units.card_start_eh_name_cleanup_8]
 source = "src/CardStartSpell.cpp"
 object = "build/gpt61-player-state-canonical/CardStartSpell1896.obj"
@@ -35344,7 +35344,7 @@ relocations = [
   { offset = 0x4, type = "REL32", symbol = "??1?$basic_string@DU?$char_traits@D@std@@V?$polymorphic_allocator@D@pmr@2@@std@@QAE@XZ", target = 0x00449240 },
 ]
 
-# Complete Card-start contribution; docs/CARD_START1896_STRICT_EXACT.md.
+# Complete Card-start contribution; docs/evidence/CARD_START1896_STRICT_EXACT.md.
 [units.card_start_eh_payload_cleanup_16]
 source = "src/CardStartSpell.cpp"
 object = "build/gpt61-player-state-canonical/CardStartSpell1896.obj"
@@ -35357,7 +35357,7 @@ relocations = [
   { offset = 0x7, type = "REL32", symbol = "??1CardTextTask@th20@@QAE@XZ", target = 0x0046ADE0 },
 ]
 
-# Complete Card-start contribution; docs/CARD_START1896_STRICT_EXACT.md.
+# Complete Card-start contribution; docs/evidence/CARD_START1896_STRICT_EXACT.md.
 [units.card_start_eh_handler_42]
 source = "src/CardStartSpell.cpp"
 object = "build/gpt61-player-state-canonical/CardStartSpell1896.obj"
@@ -35373,7 +35373,7 @@ relocations = [
   { offset = 0x26, type = "REL32", symbol = "___CxxFrameHandler3", target = 0x00544722 },
 ]
 
-# Complete GDI text core and owned extents; docs/GLYPH_TEXT_CORE2227_STRICT_EXACT.md.
+# Complete GDI text core and owned extents; docs/evidence/GLYPH_TEXT_CORE2227_STRICT_EXACT.md.
 [units.glyph_text_core_2227]
 source = "src/GlyphTextCore.cpp"
 object = "build/gpt61-glyph-text-canonical/GlyphTextCore2227.obj"
@@ -35476,7 +35476,7 @@ relocations = [
   { offset = 0x908, type = "DIR32", symbol = "$LN32", target = 0x00415AC7 },
 ]
 
-# Complete GDI text core and owned extents; docs/GLYPH_TEXT_CORE2227_STRICT_EXACT.md.
+# Complete GDI text core and owned extents; docs/evidence/GLYPH_TEXT_CORE2227_STRICT_EXACT.md.
 [units.glyph_text_core_eh_cleanup_0]
 source = "src/GlyphTextCore.cpp"
 object = "build/gpt61-glyph-text-canonical/GlyphTextCore2227.obj"
@@ -35489,7 +35489,7 @@ relocations = [
   { offset = 0x4, type = "REL32", symbol = "??1?$function@$$A6AXXZ@std@@QAE@XZ", target = 0x00414400 },
 ]
 
-# Complete GDI text core and owned extents; docs/GLYPH_TEXT_CORE2227_STRICT_EXACT.md.
+# Complete GDI text core and owned extents; docs/evidence/GLYPH_TEXT_CORE2227_STRICT_EXACT.md.
 [units.glyph_text_core_eh_cleanup_1]
 source = "src/GlyphTextCore.cpp"
 object = "build/gpt61-glyph-text-canonical/GlyphTextCore2227.obj"
@@ -35502,7 +35502,7 @@ relocations = [
   { offset = 0x7, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
 ]
 
-# Complete GDI text core and owned extents; docs/GLYPH_TEXT_CORE2227_STRICT_EXACT.md.
+# Complete GDI text core and owned extents; docs/evidence/GLYPH_TEXT_CORE2227_STRICT_EXACT.md.
 [units.glyph_text_core_eh_cleanup_2]
 source = "src/GlyphTextCore.cpp"
 object = "build/gpt61-glyph-text-canonical/GlyphTextCore2227.obj"
@@ -35515,7 +35515,7 @@ relocations = [
   { offset = 0x7, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
 ]
 
-# Complete GDI text core and owned extents; docs/GLYPH_TEXT_CORE2227_STRICT_EXACT.md.
+# Complete GDI text core and owned extents; docs/evidence/GLYPH_TEXT_CORE2227_STRICT_EXACT.md.
 [units.glyph_text_core_eh_cleanup_3]
 source = "src/GlyphTextCore.cpp"
 object = "build/gpt61-glyph-text-canonical/GlyphTextCore2227.obj"
@@ -35528,7 +35528,7 @@ relocations = [
   { offset = 0x7, type = "REL32", symbol = "??1GlyphRenderJob@th20@@QAE@XZ", target = 0x004142C0 },
 ]
 
-# Complete GDI text core and owned extents; docs/GLYPH_TEXT_CORE2227_STRICT_EXACT.md.
+# Complete GDI text core and owned extents; docs/evidence/GLYPH_TEXT_CORE2227_STRICT_EXACT.md.
 [units.glyph_text_core_eh_cleanup_4]
 source = "src/GlyphTextCore.cpp"
 object = "build/gpt61-glyph-text-canonical/GlyphTextCore2227.obj"
@@ -35541,7 +35541,7 @@ relocations = [
   { offset = 0x7, type = "REL32", symbol = "??1?$function@$$A6AXXZ@std@@QAE@XZ", target = 0x00414400 },
 ]
 
-# Complete GDI text core and owned extents; docs/GLYPH_TEXT_CORE2227_STRICT_EXACT.md.
+# Complete GDI text core and owned extents; docs/evidence/GLYPH_TEXT_CORE2227_STRICT_EXACT.md.
 [units.glyph_text_core_eh_handler_42]
 source = "src/GlyphTextCore.cpp"
 object = "build/gpt61-glyph-text-canonical/GlyphTextCore2227.obj"
@@ -35557,7 +35557,7 @@ relocations = [
   { offset = 0x26, type = "REL32", symbol = "___CxxFrameHandler3", target = 0x00544722 },
 ]
 
-# Complete glyph queue forwarding protocol; docs/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md.
+# Complete glyph queue forwarding protocol; docs/evidence/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md.
 [units.glyph_queue_list_emplace_151]
 source = "src/GlyphTextQueueList.cpp"
 object = "build/gpt61-glyph-apply-canonical/GlyphTextQueueList151.obj"
@@ -35579,7 +35579,7 @@ relocations = [
   { offset = 0x8D, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
 
-# Complete glyph queue forwarding protocol; docs/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md.
+# Complete glyph queue forwarding protocol; docs/evidence/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md.
 [units.glyph_queue_node_ctor_158]
 source = "src/GlyphTextQueueList.cpp"
 object = "build/gpt61-glyph-apply-canonical/GlyphTextQueueList151.obj"
@@ -35598,7 +35598,7 @@ relocations = [
   { offset = 0x7C, type = "REL32", symbol = "??$construct@V?$function@$$A6AXXZ@std@@V12@@?$_Normal_allocator_traits@V?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@std@@@std@@SAXAAV?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@1@PAV?$function@$$A6AXXZ@1@$$QAV41@@Z", target = 0x00413B00 },
 ]
 
-# Complete glyph queue forwarding protocol; docs/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md.
+# Complete glyph queue forwarding protocol; docs/evidence/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md.
 [units.glyph_queue_traits_construct_31]
 source = "src/GlyphTextQueueList.cpp"
 object = "build/gpt61-glyph-apply-canonical/GlyphTextQueueList151.obj"
@@ -35612,7 +35612,7 @@ relocations = [
   { offset = 0x18, type = "REL32", symbol = "??$construct@V?$function@$$A6AXXZ@std@@V12@@?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@std@@QAEXQAV?$function@$$A6AXXZ@2@$$QAV32@@Z", target = 0x00413B20 },
 ]
 
-# Complete glyph queue forwarding protocol; docs/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md.
+# Complete glyph queue forwarding protocol; docs/evidence/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md.
 [units.glyph_queue_pmr_construct_78]
 source = "src/GlyphTaskAllocatorConstruct.cpp"
 object = "build/gpt61-glyph-apply-canonical/GlyphTaskAllocatorConstruct.obj"
@@ -35628,7 +35628,7 @@ relocations = [
   { offset = 0x41, type = "REL32", symbol = "??$apply@V<lambda_c1eb968d7ade74b4fd8447cf2566f012>@@V?$tuple@$$QAV?$function@$$A6AXXZ@std@@@std@@@std@@YA?A_T$$QAV<lambda_c1eb968d7ade74b4fd8447cf2566f012>@@$$QAV?$tuple@$$QAV?$function@$$A6AXXZ@std@@@0@@Z", target = 0x00413A40 },
 ]
 
-# Complete glyph queue forwarding protocol; docs/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md.
+# Complete glyph queue forwarding protocol; docs/evidence/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md.
 [units.glyph_queue_node_ctor_cleanup_8]
 source = "src/GlyphTextQueueList.cpp"
 object = "build/gpt61-glyph-apply-canonical/GlyphTextQueueList151.obj"
@@ -35642,7 +35642,7 @@ relocations = [
   { offset = 0x4, type = "REL32", symbol = "??1?$_Alloc_construct_ptr@V?$polymorphic_allocator@U?$_List_node@V?$function@$$A6AXXZ@std@@PAX@std@@@pmr@std@@@std@@QAE@XZ", target = 0x004142E0 },
 ]
 
-# Complete glyph queue forwarding protocol; docs/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md.
+# Complete glyph queue forwarding protocol; docs/evidence/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md.
 [units.glyph_queue_node_ctor_handler_29]
 source = "src/GlyphTextQueueList.cpp"
 object = "build/gpt61-glyph-apply-canonical/GlyphTextQueueList151.obj"
@@ -35657,7 +35657,7 @@ relocations = [
   { offset = 0x19, type = "REL32", symbol = "___CxxFrameHandler3", target = 0x00544722 },
 ]
 
-# Complete glyph queue forwarding protocol; docs/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md.
+# Complete glyph queue forwarding protocol; docs/evidence/GLYPH_QUEUE_FORWARDING_STRICT_EXACT.md.
 [units.glyph_queue_node_guard_handler_29]
 source = "src/GlyphTextQueueList.cpp"
 object = "build/gpt61-glyph-apply-canonical/GlyphTextQueueList151.obj"
@@ -35672,7 +35672,7 @@ relocations = [
   { offset = 0x19, type = "REL32", symbol = "___CxxFrameHandler3", target = 0x00544722 },
 ]
 
-# Glyph task allocator C++17 apply protocol; docs/GLYPH_QUEUE_APPLY_STRICT_EXACT.md.
+# Glyph task allocator C++17 apply protocol; docs/evidence/GLYPH_QUEUE_APPLY_STRICT_EXACT.md.
 [units.glyph_queue_apply_78]
 source = "src/GlyphTaskAllocatorConstruct.cpp"
 object = "build/gpt61-glyph-apply-canonical/GlyphTaskAllocatorConstruct.obj"
@@ -35687,7 +35687,7 @@ relocations = [
   { offset = 0x43, type = "REL32", symbol = "??$_Apply_impl@V<lambda_c1eb968d7ade74b4fd8447cf2566f012>@@V?$tuple@$$QAV?$function@$$A6AXXZ@std@@@std@@$0A@@std@@YA?A_T$$QAV<lambda_c1eb968d7ade74b4fd8447cf2566f012>@@$$QAV?$tuple@$$QAV?$function@$$A6AXXZ@std@@@0@U?$integer_sequence@I$0A@@0@@Z", target = 0x00413190 },
 ]
 
-# Glyph task allocator C++17 apply protocol; docs/GLYPH_QUEUE_APPLY_STRICT_EXACT.md.
+# Glyph task allocator C++17 apply protocol; docs/evidence/GLYPH_QUEUE_APPLY_STRICT_EXACT.md.
 [units.glyph_queue_apply_impl_65]
 source = "src/GlyphTaskAllocatorConstruct.cpp"
 object = "build/gpt61-glyph-apply-canonical/GlyphTaskAllocatorConstruct.obj"
@@ -35703,7 +35703,7 @@ relocations = [
   { offset = 0x36, type = "REL32", symbol = "??$invoke@V<lambda_c1eb968d7ade74b4fd8447cf2566f012>@@V?$function@$$A6AXXZ@std@@$$V@std@@YAPAV?$function@$$A6AXXZ@0@$$QAV<lambda_c1eb968d7ade74b4fd8447cf2566f012>@@$$QAV10@@Z", target = 0x00413D30 },
 ]
 
-# Glyph task allocator C++17 apply protocol; docs/GLYPH_QUEUE_APPLY_STRICT_EXACT.md.
+# Glyph task allocator C++17 apply protocol; docs/evidence/GLYPH_QUEUE_APPLY_STRICT_EXACT.md.
 [units.glyph_queue_invoke_17]
 source = "src/GlyphTaskAllocatorConstruct.cpp"
 object = "build/gpt61-glyph-apply-canonical/GlyphTaskAllocatorConstruct.obj"
@@ -35716,7 +35716,7 @@ relocations = [
   { offset = 0xB, type = "REL32", symbol = "??$?RV?$function@$$A6AXXZ@std@@@<lambda_c1eb968d7ade74b4fd8447cf2566f012>@@QBE?A_P$$QAV?$function@$$A6AXXZ@std@@@Z", target = 0x004130E0 },
 ]
 
-# Glyph task allocator C++17 apply protocol; docs/GLYPH_QUEUE_APPLY_STRICT_EXACT.md.
+# Glyph task allocator C++17 apply protocol; docs/evidence/GLYPH_QUEUE_APPLY_STRICT_EXACT.md.
 [units.glyph_queue_construct_lambda_61]
 source = "src/GlyphTaskAllocatorConstruct.cpp"
 object = "build/gpt61-glyph-apply-canonical/GlyphTaskAllocatorConstruct.obj"
@@ -35731,7 +35731,7 @@ relocations = [
   { offset = 0x33, type = "REL32", symbol = "??0?$function@$$A6AXXZ@std@@QAE@$$QAV01@@Z", target = 0x004140C0 },
 ]
 
-# Complete function movement/swap protocol; docs/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md.
+# Complete function movement/swap protocol; docs/evidence/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md.
 [units.glyph_queue_func_class_swap_188]
 source = "src/GlyphTextQueuePump.cpp"
 object = "build/gpt61-function-move-canonical/GlyphTextQueuePump254.obj"
@@ -35759,7 +35759,7 @@ relocations = [
   { offset = 0xB2, type = "REL32", symbol = "@__security_check_cookie@4", target = 0x005429EE },
 ]
 
-# Complete function movement/swap protocol; docs/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md.
+# Complete function movement/swap protocol; docs/evidence/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md.
 [units.glyph_queue_func_move_ctor_46]
 source = "src/GlyphTaskAllocatorConstruct.cpp"
 object = "build/gpt61-glyph-apply-canonical/GlyphTaskAllocatorConstruct.obj"
@@ -35774,7 +35774,7 @@ relocations = [
   { offset = 0x20, type = "REL32", symbol = "?_Reset_move@?$_Func_class@X$$V@std@@IAEX$$QAV12@@Z", target = 0x00414BE0 },
 ]
 
-# Complete function movement/swap protocol; docs/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md.
+# Complete function movement/swap protocol; docs/evidence/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md.
 [units.glyph_queue_func_reset_move_125]
 source = "src/GlyphTaskAllocatorConstruct.cpp"
 object = "build/gpt61-glyph-apply-canonical/GlyphTaskAllocatorConstruct.obj"
@@ -35794,7 +35794,7 @@ relocations = [
   { offset = 0x72, type = "REL32", symbol = "?_Set@?$_Func_class@X$$V@std@@AAEXPAV?$_Func_base@X$$V@2@@Z", target = 0x00414C60 },
 ]
 
-# Complete function movement/swap protocol; docs/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md.
+# Complete function movement/swap protocol; docs/evidence/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md.
 [units.glyph_queue_pump_unwind_0]
 source = "src/GlyphTextQueuePump.cpp"
 object = "build/gpt61-function-move-canonical/GlyphTextQueuePump254.obj"
@@ -35807,7 +35807,7 @@ relocations = [
   { offset = 0x4, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
 ]
 
-# Complete function movement/swap protocol; docs/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md.
+# Complete function movement/swap protocol; docs/evidence/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md.
 [units.glyph_queue_pump_unwind_1]
 source = "src/GlyphTextQueuePump.cpp"
 object = "build/gpt61-function-move-canonical/GlyphTextQueuePump254.obj"
@@ -35820,7 +35820,7 @@ relocations = [
   { offset = 0x4, type = "REL32", symbol = "??1?$lock_guard@Vrecursive_mutex@std@@@std@@QAE@XZ", target = 0x0040B900 },
 ]
 
-# Complete function movement/swap protocol; docs/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md.
+# Complete function movement/swap protocol; docs/evidence/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md.
 [units.glyph_queue_pump_unwind_2]
 source = "src/GlyphTextQueuePump.cpp"
 object = "build/gpt61-function-move-canonical/GlyphTextQueuePump254.obj"
@@ -35834,7 +35834,7 @@ relocations = [
   { offset = 0x4, type = "REL32", symbol = "??1?$function@$$A6AXXZ@std@@QAE@XZ", target = 0x00414400 },
 ]
 
-# Complete function movement/swap protocol; docs/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md.
+# Complete function movement/swap protocol; docs/evidence/GLYPH_FUNCTION_SWAP188_NATIVE_FRONTIER.md.
 [units.glyph_queue_pump_eh_handler_39]
 source = "src/GlyphTextQueuePump.cpp"
 object = "build/gpt61-function-move-canonical/GlyphTextQueuePump254.obj"
@@ -35850,7 +35850,7 @@ relocations = [
   { offset = 0x23, type = "REL32", symbol = "___CxxFrameHandler3", target = 0x00544722 },
 ]
 
-# Text-submit parameter cleanup; docs/ASCII_TEXT_SUBMIT294_CLEANUP_CONTROLS.md.
+# Text-submit parameter cleanup; docs/evidence/ASCII_TEXT_SUBMIT294_CLEANUP_CONTROLS.md.
 [units.ascii_text_submit_unwind_8]
 source = "src/AsciiTextSubmit.cpp"
 object = "build/gpt61-submit294-canonical/AsciiTextSubmit294.obj"
@@ -35864,7 +35864,7 @@ relocations = [
   { offset = 0x4, type = "REL32", symbol = "??1?$function@$$A6AXXZ@std@@QAE@XZ", target = 0x00414400 },
 ]
 
-# Text-submit parameter cleanup; docs/ASCII_TEXT_SUBMIT294_CLEANUP_CONTROLS.md.
+# Text-submit parameter cleanup; docs/evidence/ASCII_TEXT_SUBMIT294_CLEANUP_CONTROLS.md.
 [units.ascii_text_submit_eh_handler_29]
 source = "src/AsciiTextSubmit.cpp"
 object = "build/gpt61-submit294-canonical/AsciiTextSubmit294.obj"
@@ -44715,7 +44715,7 @@ relocations = [
 ]
 
 # Complete Front drawing and the signed Ascii numeric queue protocol.
-# GPT61/EXACT-FRONT-DRAW-01; docs/FRONT_DRAW_EXACT.md.
+# GPT61/EXACT-FRONT-DRAW-01; docs/evidence/FRONT_DRAW_EXACT.md.
 
 [units.front_draw_primary]
 source = "src/FrontDraw.cpp"
@@ -45441,7 +45441,7 @@ relocations = [
 ]
 
 # Complete Front callback/resource enable protocol.
-# GPT61/EXACT-FRONT-ENABLE-01; docs/FRONT_ENABLE_EXACT.md.
+# GPT61/EXACT-FRONT-ENABLE-01; docs/evidence/FRONT_ENABLE_EXACT.md.
 
 [units.front_enable_enable]
 source = "src/FrontEnable.cpp"
@@ -51372,7 +51372,7 @@ relocations = [
   { offset = 0x28E, type = "REL32", symbol = "?add_miss_count@PlayerTable@th20@@QAEXH@Z", target = 0x004FEB00 },
 ]
 
-# CLAUDE/EFFECT-MENU-01: EffectMenuWindowInf (effmenuwindow.cpp), docs/EFFECT_MENU_WINDOW_RECONSTRUCTION.md.
+# CLAUDE/EFFECT-MENU-01: EffectMenuWindowInf (effmenuwindow.cpp), docs/evidence/EFFECT_MENU_WINDOW_RECONSTRUCTION.md.
 [units.effect_menu_window_ctor]
 source = "src/EffectMenuWindow.cpp"
 object = "build/claude-menuwindow-canonical/EffectMenuWindow.obj"
@@ -51494,7 +51494,7 @@ relocations = [
 ]
 
 
-# CLAUDE/TITLE-01: TitleInf mode, handle-slot and callback members, docs/TITLE_INF_RECONSTRUCTION.md.
+# CLAUDE/TITLE-01: TitleInf mode, handle-slot and callback members, docs/evidence/TITLE_INF_RECONSTRUCTION.md.
 [units.title_enable]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
@@ -51700,7 +51700,7 @@ relocations = [
 ]
 
 
-# CLAUDE/TITLE-02: shared Cursor/Session/AsciiInf/InputInf/ProgressSave/StoneMenu accessors, docs/TITLE_INF_RECONSTRUCTION.md.
+# CLAUDE/TITLE-02: shared Cursor/Session/AsciiInf/InputInf/ProgressSave/StoneMenu accessors, docs/evidence/TITLE_INF_RECONSTRUCTION.md.
 [units.cursor_move]
 source = "src/Cursor.cpp"
 object = "build/core141-canonical/Cursor.obj"
@@ -51972,7 +51972,7 @@ size = 25
 relocations = []
 
 
-# CLAUDE/TITLE-03: TitleInf load/entry/keyboard members and title progress queries, docs/TITLE_INF_RECONSTRUCTION.md.
+# CLAUDE/TITLE-03: TitleInf load/entry/keyboard members and title progress queries, docs/evidence/TITLE_INF_RECONSTRUCTION.md.
 [units.title_load]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
@@ -52128,7 +52128,7 @@ relocations = [
 ]
 
 
-# CLAUDE/TITLE-04: TitleInf practice, spell-practice and replay-save draws, docs/TITLE_INF_RECONSTRUCTION.md.
+# CLAUDE/TITLE-04: TitleInf practice, spell-practice and replay-save draws, docs/evidence/TITLE_INF_RECONSTRUCTION.md.
 [units.title_draw_practice_select]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
@@ -52420,7 +52420,7 @@ relocations = [
 ]
 
 
-# CLAUDE/TITLE-05: three-option title menu, Cursor arithmetic and title progress completeness queries, docs/TITLE_INF_RECONSTRUCTION.md.
+# CLAUDE/TITLE-05: three-option title menu, Cursor arithmetic and title progress completeness queries, docs/evidence/TITLE_INF_RECONSTRUCTION.md.
 [units.title_update_three_option_menu]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
@@ -52609,7 +52609,7 @@ relocations = [
 ]
 
 
-# CLAUDE/TITLE-06: resumable seven-entry title menu and Cursor exclusion reset, docs/TITLE_INF_RECONSTRUCTION.md.
+# CLAUDE/TITLE-06: resumable seven-entry title menu and Cursor exclusion reset, docs/evidence/TITLE_INF_RECONSTRUCTION.md.
 [units.title_update_resume_menu]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
@@ -52711,7 +52711,7 @@ relocations = [
 ]
 
 
-# CLAUDE/BIG-01: shared AnimationHandle/Timer/Animation/AnimationCallback additions and their first consumers, docs/TITLE_INF_RECONSTRUCTION.md.
+# CLAUDE/BIG-01: shared AnimationHandle/Timer/Animation/AnimationCallback additions and their first consumers, docs/evidence/TITLE_INF_RECONSTRUCTION.md.
 [units.timer_minus]
 source = "src/Timer.cpp"
 object = "build/core141-canonical/Timer.obj"
@@ -53018,7 +53018,7 @@ relocations = [
 ]
 
 
-# CLAUDE/TITLE-07: title substates, AsciiInf style reset and progress unlock, docs/TITLE_INF_RECONSTRUCTION.md.
+# CLAUDE/TITLE-07: title substates, AsciiInf style reset and progress unlock, docs/evidence/TITLE_INF_RECONSTRUCTION.md.
 [units.title_update_character_menu]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
@@ -53992,7 +53992,7 @@ relocations = [
 ]
 
 
-# CLAUDE/TITLE-08: title main-menu and achievement draws with the trophy lookups, docs/TITLE_INF_RECONSTRUCTION.md.
+# CLAUDE/TITLE-08: title main-menu and achievement draws with the trophy lookups, docs/evidence/TITLE_INF_RECONSTRUCTION.md.
 [units.title_draw_main_menu]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
@@ -54176,7 +54176,7 @@ relocations = [
 ]
 
 
-# CLAUDE/TITLE-09: title replay-list draw and its ReplayRecord/PlayerTable accessors, docs/TITLE_INF_RECONSTRUCTION.md.
+# CLAUDE/TITLE-09: title replay-list draw and its ReplayRecord/PlayerTable accessors, docs/evidence/TITLE_INF_RECONSTRUCTION.md.
 [units.title_draw_replay_list]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
@@ -54336,7 +54336,7 @@ relocations = [
 ]
 
 
-# CLAUDE/TITLE-10: title update dispatcher, docs/TITLE_INF_RECONSTRUCTION.md.
+# CLAUDE/TITLE-10: title update dispatcher, docs/evidence/TITLE_INF_RECONSTRUCTION.md.
 [units.title_update_frame]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
@@ -54575,7 +54575,7 @@ relocations = [
 ]
 
 
-# CLAUDE/TITLE-11: title main-menu update, docs/TITLE_INF_RECONSTRUCTION.md.
+# CLAUDE/TITLE-11: title main-menu update, docs/evidence/TITLE_INF_RECONSTRUCTION.md.
 [units.title_update_main_menu]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
@@ -54775,7 +54775,7 @@ relocations = [
 ]
 
 
-# CLAUDE/TITLE-12: title option and help updates, docs/TITLE_INF_RECONSTRUCTION.md.
+# CLAUDE/TITLE-12: title option and help updates, docs/evidence/TITLE_INF_RECONSTRUCTION.md.
 [units.title_update_options]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
@@ -54827,7 +54827,7 @@ relocations = [
 ]
 
 
-# CLAUDE/TITLE-13: title music-room and practice-select updates with the shared Worker/AnimationHandle/EffectInfo/Graphics additions, docs/TITLE_INF_RECONSTRUCTION.md.
+# CLAUDE/TITLE-13: title music-room and practice-select updates with the shared Worker/AnimationHandle/EffectInfo/Graphics additions, docs/evidence/TITLE_INF_RECONSTRUCTION.md.
 [units.title_update_music_room]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"
@@ -55056,7 +55056,7 @@ relocations = [
 ]
 
 
-# CLAUDE/TITLE-14: title spell-practice and stone-select updates, docs/TITLE_INF_RECONSTRUCTION.md.
+# CLAUDE/TITLE-14: title spell-practice and stone-select updates, docs/evidence/TITLE_INF_RECONSTRUCTION.md.
 [units.title_update_spell_practice]
 source = "src/TitleInf.cpp"
 object = "build/claude-title-canonical/TitleInf.obj"

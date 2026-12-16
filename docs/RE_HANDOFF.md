@@ -34,7 +34,7 @@ replays the Lunatic all-clear with the original's state sequence.
   offset-named types) and TH08's scanner run over `src/` report zero. Four places keep the original's representation and say why
   ([index](SEMANTIC_INDEX.md#representation-that-stays-as-it-is)).
 - **Consumer.** Names come from cited producers and consumers
-  ([proposals](semantic-name-proposals/)). Every `unread_*`/`unused_*` name
+  ([proposals](semantic-name-proposals)). Every `unread_*`/`unused_*` name
   is checked against the sources by `scripts/semantic/check_unread_names.py`;
   four contradicted names were renamed. Values no code sets say so in their
   evidence. A few names rest on a single consumer (stone menu handles, the

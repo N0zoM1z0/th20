@@ -481,7 +481,7 @@ Question: what does each offset-named member, address-named function and
 pooled constant hold or do?
 
 Proposals with a producer or consumer citation for every row are in
-[semantic-name-proposals/](semantic-name-proposals/) (`names-*.tsv` round 1,
+[semantic-name-proposals/](semantic-name-proposals) (`names-*.tsv` round 1,
 `round2-*.tsv`, `round3-*.tsv`). Applied:
 - about 1,400 member renames across the player, enemy/ECL, animation,
   laser/bullet, HUD, dialogue, system and text classes, including the bit

@@ -20,9 +20,10 @@ dated investigations are indexed in [evidence](EVIDENCE_INDEX.md).
 Imports establish Win32, DirectInput, DirectSound, Direct3D9/D3DX, XInput, WinMM,
 COM and GDI+ dependencies. A CodeView path ends in `bin/Release/th20.pdb`. Debug
 allocator labels name the original files under `src/core`, `src/game`,
-`src/effect` and `src/pack`, and RTTI names 100 classes; both are collected in
-[ORIGINAL_NAMES.md](ORIGINAL_NAMES.md). They are discovery evidence, not proof
-of optimization flags or translation-unit ownership.
+`src/effect`, `src/pack` and `src/script`, and RTTI names 100 classes; both are
+collected in [ORIGINAL_NAMES.md](ORIGINAL_NAMES.md). The labels also place
+functions in their original files: each file's code is one contiguous block,
+linked in path order ([ORIGINAL_SOURCE_FILES.md](ORIGINAL_SOURCE_FILES.md)).
 
 ## Maintained owner graph
 
@@ -33,19 +34,19 @@ GameInf, CardInf, SptInf for the ECL manager; see
 [ORIGINAL_NAMES.md](ORIGINAL_NAMES.md)). Storage, construction, destruction,
 resource interfaces and emitted code have independent acceptance boundaries.
 
-| Area | Established structure | Open semantic work |
+| Area | Established structure | Open questions |
 | --- | --- | --- |
-| Animation (SprtInf, SprtCtrlInf, SprtGroupInf, SprtID) | AnimationBase 0x4C0, SprtInf 0x5E4, pooled record 0x600; the 65,536-record pool, files, textures, vertex staging and all draw modes; one SprtCtrlInf class owns every pool method | Offset-named AnimationBase/flag members, `draw_shape_43xxxx` primitive names |
+| Animation (SprtInf, SprtCtrlInf, SprtGroupInf, SprtID) | AnimationBase 0x4C0, SprtInf 0x5E4, pooled record 0x600; the 65,536-record pool, files, textures, vertex staging and all draw modes; one SprtCtrlInf class owns every pool method | SprtCtrlInf+0x6000DFC..0x6000DFF; renderer-group and interrupt numbers stay numeric (script-local) |
 | Animation callbacks (SprtFuncBaseInf) | Eight-byte base, five virtual slots; cdecl entry/script callbacks | Concrete owner names of lambda adapters |
-| ECL (SptInf, SptResourceInf, EclResourceInf) | Runtime, manager and loader; stack/frame/async, indexed selection and instruction resolution | Opcode and variable-id enums |
-| Enemy (EnemyInf, EnemyCtrlInf, StoneEnemyCtrlInf) | EnemyState, movement, parameters, handles, defeat and the stone enemies | Offset-named EnemyState/EnemyData members |
-| Scheduler (FuncCtrlInf, funcChainInf) | Controller, nodes, sorted registration and dispatch | None known |
-| Player/Bomb/Bullet/Item/Hit | Typed ownership, pools, Context publication, damage and spawning | Offset-named PlayerRecord/ShotInf members |
-| Archive/File/Progress (ScoreInf) | PMR/heap ownership, cipher/LZSS, file I/O, typed records and serialization | Score and replay header field names |
-| Graphics/mesh (Graphics, RenderMeshInf) | Device, render targets, viewports, scene switch, meshes and render-state caches | Scene id enum, `field_b08..b10` scene fields |
-| Sound (SoundInf, CSoundManager, CStreamingSound) | Command ring, preload, streaming and levels | Remaining command field names |
-| Game and Front (GameInf, FrontInf, MsgInf) | Game loading/frame/stage, HUD, dialogue | Offset-named Front/MsgInf members |
-| Platform/UI | Window frame loop, input, menus, AsciiInf text | Remaining menu cursor names |
+| ECL (SptInf, SptResourceInf, EclResourceInf) | Runtime, manager and loader; stack/frame/async, indexed selection and instruction resolution; `ecl_opcode` and `ecl_variable` enums | None known |
+| Enemy (EnemyInf, EnemyCtrlInf, StoneEnemyCtrlInf) | EnemyState, movement, parameters, handles, defeat and the stone enemies | `BulletDrops` modes 2 and 3 |
+| Scheduler (FuncCtrlInf, funcChainInf) | Controller, nodes, sorted registration and dispatch; `chain_action` results | None known |
+| Player/Bomb/Bullet/Laser/Item/Hit | Typed ownership, pools, Context publication, damage and spawning | Laser `state = 3` from `cancel_self`; whether `player_state::clearing_lasers` is reachable |
+| Archive/File/Progress (ScoreInf) | PMR/heap ownership, cipher/LZSS, file I/O, typed records and serialization | Reserved header words keep neutral names |
+| Graphics/mesh (Graphics, RenderMeshInf) | Device, render targets, viewports, scene switch, meshes and render-state caches | None known |
+| Sound (SoundInf, CSoundManager, CStreamingSound) | Command ring, preload, streaming and levels | None known |
+| Game and Front (GameInf, FrontInf, MsgInf) | Game loading/frame/stage, HUD, dialogue | None known |
+| Platform/UI | Window frame loop, input, menus, AsciiInf text | None known |
 
 SprtInf +568 points to the actual virtual callback base. +5DC is an
 `AnimationEntryCallback`; +5E0 is an `AnimationScriptCallback`. +5C8 is generic
@@ -70,7 +71,7 @@ functions. Exact callees do not establish whole-program linkage.
 
 The SprtCtrlInf allocation and still-unresolved original
 SprtCtrlInf+0x6000DFC..0x6000DFF field are documented in the focused
-[Animation pool lifetime proof](ANIMATION_POOL_LIFETIME_RECONSTRUCTION.md)
+[Animation pool lifetime proof](evidence/ANIMATION_POOL_LIFETIME_RECONSTRUCTION.md)
 and [native knowledge base](KNOWLEDGE_BASE.md), not necessarily repeated in
 the short current handoff. Do not invent an owner field or padding from
 negative searches. Ghidra function bodies can omit valid listing

@@ -3,14 +3,14 @@ address,name,module,confidence,evidence
 0x005AEFE4,th20::default_timer_clock,ClockScalar,high,REF-002; file-backed initial float 1.0 and independent producer/consumer references
 0x0056C920,th20::debug_memory_resource::vtable,DebugMemoryResource,high,REF-003; independent four-slot file-backed table and debug_memory_resource RTTI; emitted data not claimed exact
 0x0056D4C0,th20::TaskInf::vtable,TaskInfo,high,REF-003; independent three-slot file-backed table and TaskInf RTTI; emitted data not claimed exact
-0x005B8894,th20::process_allocator,DiagnosticAllocator,high,EXACT-054; Native eight-byte allocation/constructor/published pointer at41E821..41E869 and real resource destructor; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
-0x005C6B38,th20::archive_dictionary,ArchiveLzss,high,EXACT-054; Complete decoder/compressor/reset consumers establish8192-byte shared persistent ring; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
-0x005C8B38,th20::archive_lzss_nodes,ArchiveLzss,high,EXACT-054; Seven complete operations/reset establish8193 real12-byte parent/left/right nodes; docs/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
-0x00576A20,th20::ecl_missing_subroutine_format,EclDiagnostic,high,EXACT-056; native caller and COFF data symbol whole28-byte CP932/NUL comparison; docs/EXACT_ECL_CALL_RECONSTRUCTION.md
-0x005BA4A8,th20::script_random,GameRandom,high,EXACT-057; startup00401120 passes streamID0 to real00422C50/28-byte owner and independent game consumers; single source storage defined in NativeGameGlobals.cpp; Bullet and ECL consumers share stream zero (former process_bullet_random alias); docs/EXACT_ECL_TICK_RECONSTRUCTION.md
-0x005BA568,th20::session,Session,high,EXACT-073; original initializer401180/CRT56C3CC/ctor422E40/704-byte BSS; docs/EXACT_SESSION_RECONSTRUCTION.md
+0x005B8894,th20::process_allocator,DiagnosticAllocator,high,EXACT-054; Native eight-byte allocation/constructor/published pointer at41E821..41E869 and real resource destructor; docs/evidence/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
+0x005C6B38,th20::archive_dictionary,ArchiveLzss,high,EXACT-054; Complete decoder/compressor/reset consumers establish8192-byte shared persistent ring; docs/evidence/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
+0x005C8B38,th20::archive_lzss_nodes,ArchiveLzss,high,EXACT-054; Seven complete operations/reset establish8193 real12-byte parent/left/right nodes; docs/evidence/EXACT_ARCHIVE_CODEC_RECONSTRUCTION.md
+0x00576A20,th20::ecl_missing_subroutine_format,EclDiagnostic,high,EXACT-056; native caller and COFF data symbol whole28-byte CP932/NUL comparison; docs/evidence/EXACT_ECL_CALL_RECONSTRUCTION.md
+0x005BA4A8,th20::script_random,GameRandom,high,EXACT-057; startup00401120 passes streamID0 to real00422C50/28-byte owner and independent game consumers; single source storage defined in NativeGameGlobals.cpp; Bullet and ECL consumers share stream zero (former process_bullet_random alias); docs/evidence/EXACT_ECL_TICK_RECONSTRUCTION.md
+0x005BA568,th20::session,Session,high,EXACT-073; original initializer401180/CRT56C3CC/ctor422E40/704-byte BSS; docs/evidence/EXACT_SESSION_RECONSTRUCTION.md
 0x005B66D8,th20::process_chain,FunctionChainController,high,CORE/EXACT-097; four registration helpers and HitCtrlInf destruction independently read controller pointer; startup open
-0x005C06A4,th20::current_front,FrontInf,high,"CORE159; FrontInf constructor4AF2E5 publication, destructor4AFBCE clearing and independent HUD/ECL consumers; docs/FRONT_OWNER_RECONSTRUCTION.md"
+0x005C06A4,th20::current_front,FrontInf,high,"CORE159; FrontInf constructor4AF2E5 publication, destructor4AFBCE clearing and independent HUD/ECL consumers; docs/evidence/FRONT_OWNER_RECONSTRUCTION.md"
 0x0056C8CC,th20::constants::one,float,high,CORE/RECON-1143; original reward popup clock value 1.0 and PE relocation at 0x005107F1
 0x005C0028,th20::current_animation_pool,SprtCtrlInf*,high,Shared writable null pointer; original main publishes at 0x0041E99A and clears at 0x0041EF7A; renderer and view-index consumers share one storage owner
 0x0056FD48,th20::constants::twenty_eight,FrontInf,high,CORE/RECON-1151; original PE float at 0x0056FD48 is exactly 28.0f and is used by both 412B progress update functions.
@@ -21,23 +21,23 @@ address,name,module,confidence,evidence
 0x0056E0E8,th20::constants::zero,Constants,high,CORE/RECON-1240; file-backed .rdata float 0.0 shared by Infinite Laser comparisons and Bullet/Player/Animation consumers (former native_zero alias)
 0x0056E1A0,th20::constants::one_hundredth,Constants,high,CORE/RECON-1240; file-backed .rdata float 0.01 used by Infinite Laser length-threshold initialization
 0x0056CDD0,th20::native_unsigned_length_correction_56cdd0,,high,"CORE/RECON-1173; locked TH20 1.00a PE data is {0.0, 4294967296.0}; original AsciiTextRender578 adds indexed qword at native +0x14E to convert unsigned 32-bit strlen result to double."
-0x005BA828,th20::current_game_controller,GameController*,high,CORE/EXACT-077; docs/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md; native current-controller pointer consumed by FrontInf dialogue commands
-0x005BA830,th20::process_sound,SoundInf,high,CORE/EXACT-111; docs/SOUND_PROTOCOL_RECONSTRUCTION.md; native SoundInf owner and command queue
-0x005C4D40,th20::process_graphics,Graphics,high,CORE/EXACT-111; docs/SOUND_PROTOCOL_RECONSTRUCTION.md; Graphics owner supplies preloaded-music predicate
-0x005C60BC,th20::current_pause,PauseInf*,high,docs/PAUSE_TASK_LIFETIME.md; native constructor publishes this and destructor clears the slot.
-0x005C6108,th20::progress_save_manager,ProgressSaveManager,high,GPT61/EXACT-PROGRESS-PRIMARY-01; docs/PROGRESS_PRIMARY_PROFILE_EXACT.md; actual four-byte zero-filled process pointer shared by Game lifetime and primary/fallback/metadata consumers
-0x005C6110,th20::native_card_script_table_5c6110,const std::uint8_t*,medium,CORE/RECON-1206; docs/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; table supplies FrontInf voice file and voice-id records
-0x005706F8,th20::front_dialogue_allocator_label,const char[],medium,CORE/RECON-1206; docs/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; native FrontInf dialogue factory allocation diagnostic label
+0x005BA828,th20::current_game_controller,GameController*,high,CORE/EXACT-077; docs/evidence/EXACT_GAME_CONTROLLER_RECONSTRUCTION.md; native current-controller pointer consumed by FrontInf dialogue commands
+0x005BA830,th20::process_sound,SoundInf,high,CORE/EXACT-111; docs/evidence/SOUND_PROTOCOL_RECONSTRUCTION.md; native SoundInf owner and command queue
+0x005C4D40,th20::process_graphics,Graphics,high,CORE/EXACT-111; docs/evidence/SOUND_PROTOCOL_RECONSTRUCTION.md; Graphics owner supplies preloaded-music predicate
+0x005C60BC,th20::current_pause,PauseInf*,high,docs/evidence/PAUSE_TASK_LIFETIME.md; native constructor publishes this and destructor clears the slot.
+0x005C6108,th20::progress_save_manager,ProgressSaveManager,high,GPT61/EXACT-PROGRESS-PRIMARY-01; docs/evidence/PROGRESS_PRIMARY_PROFILE_EXACT.md; actual four-byte zero-filled process pointer shared by Game lifetime and primary/fallback/metadata consumers
+0x005C6110,th20::native_card_script_table_5c6110,const std::uint8_t*,medium,CORE/RECON-1206; docs/evidence/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; table supplies FrontInf voice file and voice-id records
+0x005706F8,th20::front_dialogue_allocator_label,const char[],medium,CORE/RECON-1206; docs/evidence/FRONT_INF_DIALOGUE_COMMAND626_SOURCE_FRONTIER.md; native FrontInf dialogue factory allocation diagnostic label
 0x0056E734,th20::constants::ten,float,high,CORE/RECON-1259; original 10.0f radius used by Enemy opcode 629 Player overlap and WeaponStone progress-mesh updater
 0x0056F00C,th20::constants::six,float,high,CORE/RECON-1259; original 6.0f Bullet radius used by Enemy opcode 629 animation-rectangle callback
-0x005C069C,th20::process_stage_resource,StageResourceOwner*,high,CORE/RECON-1270; docs/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md; original VM opcode 22 and helper 0x00477790 use this owner; BackGroundInf is a partial view of the same +0x3344 state_flags word.
-0x00435284,th20::anm_opcode_case_index,Animation,high,CORE/RECON-1161; docs/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; original 636-byte signed-opcode sentinel map in .rdata; SHA-256 a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d; scripts/probe-animation-opcode-dispatch-table.py verifies all bytes and ABI symbol.
-0x00571790,th20::native_curve_path_end_time_571790,float,high,GPT61/EXACT-LASER-CURVE-01; original path interval sentinel is 999999.0f; docs/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md
-0x00571068,th20::curve_laser_zero_velocity,Vector3,high,GPT61/EXACT-LASER-CURVE-04; docs/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md; full 12-byte zero seed and independent sample consumer at 0x004D7050
-0x005AFD08,th20::starting_credits,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
-0x005AFD20,th20::bounded_minimum_by_mode,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
-0x005AFD38,th20::bounded_maximum_by_mode,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
-0x0056E058,th20::animation_zero_tangent,Vector3,high,CORE/RECON-1161; docs/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; distinct file-backed 12-byte zero Vector3 passed by six PE-relocated Animation::update tangent setter reads
+0x005C069C,th20::process_stage_resource,StageResourceOwner*,high,CORE/RECON-1270; docs/evidence/STAGE_RESOURCE_SCRIPT_VM_8572_SOURCE_FRONTIER.md; original VM opcode 22 and helper 0x00477790 use this owner; BackGroundInf is a partial view of the same +0x3344 state_flags word.
+0x00435284,th20::anm_opcode_case_index,Animation,high,CORE/RECON-1161; docs/evidence/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; original 636-byte signed-opcode sentinel map in .rdata; SHA-256 a030f37522ea5b860c9a06ab56c02978832b477fd4e7c6f94957fbadc7cab34d; scripts/probe-animation-opcode-dispatch-table.py verifies all bytes and ABI symbol.
+0x00571790,th20::native_curve_path_end_time_571790,float,high,GPT61/EXACT-LASER-CURVE-01; original path interval sentinel is 999999.0f; docs/evidence/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md
+0x00571068,th20::curve_laser_zero_velocity,Vector3,high,GPT61/EXACT-LASER-CURVE-04; docs/evidence/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md; full 12-byte zero seed and independent sample consumer at 0x004D7050
+0x005AFD08,th20::starting_credits,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/evidence/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
+0x005AFD20,th20::bounded_minimum_by_mode,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/evidence/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
+0x005AFD38,th20::bounded_maximum_by_mode,GameController,high,GPT61/EXACT-GAME-LOAD-01; docs/evidence/GAME_LOADING_EXACT.md; complete six-int writable array within the independently located 72-byte loading-default contribution
+0x0056E058,th20::animation_zero_tangent,Vector3,high,CORE/RECON-1161; docs/evidence/ANIMATION_UPDATE_VM_RECONSTRUCTION.md; distinct file-backed 12-byte zero Vector3 passed by six PE-relocated Animation::update tangent setter reads
 0x0056E0F0,th20::constants::pi,float,high,Same file-backed 3.141592741f value as native_pi_56e0f0; original BulletAimSelector threshold/fallback xrefs.
 0x0056FC08,th20::bullet_zero_vector,Vector3,high,Original 12-byte read-only all-zero vector passed by Bullet opcode 17 to native interpolation setters at 0x004803DC and 0x004803FD.
 0x0056FD4C,th20::native_990,float,high,Original PE .rdata float 990.0f; native Bullet::run_extended_commands references at 0x0047EB6E and 0x00480481.
@@ -128,14 +128,14 @@ address,name,module,confidence,evidence
 0x005AFE4C,th20::keyconfig_pad_help,KeyConfig,high,GPTWEB/KEYCONFIG-DRAW; 6 pad help strings
 0x005AFE64,th20::keyconfig_keyboard_help,KeyConfig,high,GPTWEB/KEYCONFIG-DRAW; 9 keyboard help strings
 0x005C4D24,th20::current_help,Help,high,GPTWEB/HELP-LIFETIME; native publication and retirement
-0x0056FEA0,th20::enemy_position_zero_tangent,EnemyMovement,high,docs/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; immutable three-float zero used by both Enemy ECL position tangent setters
-0x005C6124,th20::current_title,TitleInf,high,docs/TITLE_TASK_LIFETIME.md; original constructor publication and destructor reset
-0x005C6858,th20::current_trophy,TrophyInf,high,docs/TROPHY_TASK.md; native constructor publication and destructor clearing
-0x005B0AA8,th20::trophy_unlocked_caption,TrophyInf,high,docs/TROPHY_TASK.md; exact CP932 payload pointer at 0x005757B0
-0x00573178,th20::shot_init_callbacks,PlayerShot,high,docs/PLAYER_SHOT_INITIALIZATION_SOURCE.md; independently unique typed prefix and native HIGHLOW sites.
+0x0056FEA0,th20::enemy_position_zero_tangent,EnemyMovement,high,docs/evidence/ENEMY_41967_DISPATCH_TABLE_FRONTIER.md; immutable three-float zero used by both Enemy ECL position tangent setters
+0x005C6124,th20::current_title,TitleInf,high,docs/evidence/TITLE_TASK_LIFETIME.md; original constructor publication and destructor reset
+0x005C6858,th20::current_trophy,TrophyInf,high,docs/evidence/TROPHY_TASK.md; native constructor publication and destructor clearing
+0x005B0AA8,th20::trophy_unlocked_caption,TrophyInf,high,docs/evidence/TROPHY_TASK.md; exact CP932 payload pointer at 0x005757B0
+0x00573178,th20::shot_init_callbacks,PlayerShot,high,docs/evidence/PLAYER_SHOT_INITIALIZATION_SOURCE.md; independently unique typed prefix and native HIGHLOW sites.
 0x005731FC,th20::shot_auxiliary_callbacks,PlayerShot,medium,"CLAUDE/SHOT-AUX-TABLE; PlayerShot rdata keeps one zero word after each callback table (init 0x573178+33*4, update 0x573200+18*4, hit 0x573248+12*4 end exactly at the next object), placing the one-entry auxiliary table at 0x005731FC between the init trailer and the update table; content zero"
-0x00573200,th20::shot_update_callbacks,PlayerShot,high,docs/PLAYER_SHOT_INITIALIZATION_SOURCE.md; independently unique typed prefix and native HIGHLOW sites.
-0x00573248,th20::shot_hit_callbacks,PlayerShot,high,docs/PLAYER_SHOT_INITIALIZATION_SOURCE.md; independently unique typed prefix and native HIGHLOW sites.
-0x005AFAA0,th20::effect_script_specs,EffectInf,high,docs/EFFECT_SCRIPT_TABLE.md; complete 512-byte writable array and 15 independently compared callbacks.
+0x00573200,th20::shot_update_callbacks,PlayerShot,high,docs/evidence/PLAYER_SHOT_INITIALIZATION_SOURCE.md; independently unique typed prefix and native HIGHLOW sites.
+0x00573248,th20::shot_hit_callbacks,PlayerShot,high,docs/evidence/PLAYER_SHOT_INITIALIZATION_SOURCE.md; independently unique typed prefix and native HIGHLOW sites.
+0x005AFAA0,th20::effect_script_specs,EffectInf,high,docs/evidence/EFFECT_SCRIPT_TABLE.md; complete 512-byte writable array and 15 independently compared callbacks.
 0x0057038C,EnemyID::position::absent_enemy_position,Enemy,high,CLAUDE/ENEMY-ID-POSITION; 12 zero bytes in Enemy .rdata between Enemy vtables; Ghidra xrefs_to lists only EnemyID::position (0x004AADD9) as the reader; function-local static Vector3 zero fallback
 0x00574240,th20::stone_enemy_record_diagnostic_label,StoneEnemyRecord,high,CLAUDE/STONE-ADD-RECORD; file bytes are the stoneenemy.cpp:76 StoneEnemyInf allocation label maintained in src/StoneEnemyRecord.cpp

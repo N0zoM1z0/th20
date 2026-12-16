@@ -69,7 +69,7 @@ two fresh attested queries, scanning 10,453 and 23,733 decoded instructions.
 Use matches to select full producer/consumer bodies for further review. Immediate
 values and displacements can be numerically equal without sharing a field role;
 listing omissions and indirect access make absence an invalid ownership or padding
-proof. See [Animation binding evidence](ANIMATION_BINDING_RECONSTRUCTION.md).
+proof. See [Animation binding evidence](evidence/ANIMATION_BINDING_RECONSTRUCTION.md).
 
 ## Parallel builds
 

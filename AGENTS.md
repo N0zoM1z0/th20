@@ -137,9 +137,10 @@ attested Ghidra workflow directly.
 
 Keep RE_HANDOFF.md limited to current status, protected products and next work.
 Architecture, oracles and source navigation each have their own documentation
-role. Put unique native findings in focused evidence documents and link them
-through EVIDENCE_INDEX.md; do not duplicate cumulative checkpoint logs across
-core documents. Historical batch totals must not masquerade as current status.
+role (see `docs/README.md`). Put unique native findings in focused evidence
+documents under `docs/evidence/` and link them through EVIDENCE_INDEX.md; do
+not duplicate cumulative checkpoint logs across core documents. Historical
+batch totals must not masquerade as current status.
 
 At the beginning of each continuation, inspect the entire live Git status
 (staged, unstaged and untracked). Do not assume dirty work belongs to another
