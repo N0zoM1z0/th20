@@ -12,7 +12,7 @@ std::int32_t __cdecl screen_draw_solid(void* task) {
     (&process_graphics)->set_clip(2);
     screen_draw_rect(&rectangle,
         (static_cast<ScreenInf*>(task)->alpha<<24)|
-        static_cast<ScreenInf*>(task)->param2);
+        static_cast<ScreenInf*>(task)->color);
     return 1;
 }
 }

@@ -996,11 +996,11 @@ address,name,module,confidence,evidence
 0x005B87FC,th20::native_screen_draw_extent_y_5b87fc,Screen,medium,Original 128B ScreenInf solid draw uses signed integer-to-float conversion for rectangle extent Y
 0x00424F30,th20::screen_draw_fade,Screen,high,CORE/RECON-1132; docs/SCREEN_DRAW_FADE_105_STRICT_EXACT.md
 0x00424E80,th20::screen_draw_hold,Screen,high,CORE/RECON-1133; docs/SCREEN_DRAW_HOLD_172_STRICT_EXACT.md
-0x0056CDAC,th20::constants::six_hundred_forty,Screen,medium,Original ScreenInf hold draw constants: 640/384/2/16/448 float rectangle geometry
-0x0056CDA4,th20::constants::three_hundred_eighty_four,Screen,medium,Original ScreenInf hold draw constants: 640/384/2/16/448 float rectangle geometry
+0x0056CDAC,th20::constants::screen_width,Screen,medium,Original ScreenInf hold draw constants: 640/384/2/16/448 float rectangle geometry
+0x0056CDA4,th20::constants::playfield_width,Screen,medium,Original ScreenInf hold draw constants: 640/384/2/16/448 float rectangle geometry
 0x0056C8D0,th20::constants::two,Screen,medium,Original ScreenInf hold draw constants: 640/384/2/16/448 float rectangle geometry
 0x0056CD90,th20::constants::sixteen,Screen,medium,Original ScreenInf hold draw constants: 640/384/2/16/448 float rectangle geometry
-0x0056D7C0,th20::constants::four_hundred_forty_eight,Screen,medium,Original ScreenInf hold draw constants: 640/384/2/16/448 float rectangle geometry
+0x0056D7C0,th20::constants::playfield_height,Screen,medium,Original ScreenInf hold draw constants: 640/384/2/16/448 float rectangle geometry
 0x00424FA0,th20::screen_draw_flash,Screen,high,CORE/RECON-1134; docs/SCREEN_DRAW_FLASH_202_STRICT_EXACT.md
 0x005B6758,th20::window_state,Window,medium,Original ScreenInf flash draw uses the process WindowState object as ECX receiver for six physical getter calls; four fields are pinned by native getter bodies and static_assert offsets
 0x0040BC20,`vector constructor iterator',Runtime,medium,CORE/RECON-1135; docs/SCREEN_DRAW_SUPPORT_40BC20_424080_4240A0.md

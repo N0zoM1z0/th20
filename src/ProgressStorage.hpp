@@ -1,8 +1,11 @@
 #pragma once
 
 #include "ProgressProfile.hpp"
+#include "FourCC.hpp"
 
 namespace th20 {
+
+constexpr std::uint32_t progress_file_magic = four_cc('T', 'H', '0', '2');
 
 // TH20 disk prefix, independently consumed by parsing and the complete writer.
 // Bytes and words with no known role keep neutral names; default creation

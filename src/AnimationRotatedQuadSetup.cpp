@@ -44,7 +44,7 @@ std::int32_t SprtCtrlInf::prepare_rotated_3d_quad(SprtInf* animation) {
     transformed.elements[3][0] += animation->entity_position.x + animation->base.position.x + animation->base.position_offset.x;
     if (animation->base.flags.placement_bits.viewport_placement_mode && !animation->parent) {
         transformed.elements[3][0] += static_cast<float>(window_state.scaled_width)/2.0f;
-        transformed.elements[3][1] += (static_cast<float>(window_state.scaled_height)-constants::four_hundred_forty_eight)/2.0f;
+        transformed.elements[3][1] += (static_cast<float>(window_state.scaled_height)-constants::playfield_height)/2.0f;
     }
     transformed.elements[3][1] += animation->entity_position.y + animation->base.position.y + animation->base.position_offset.y;
     transformed.elements[3][2] = animation->base.position.z + animation->entity_position.z + animation->base.position_offset.z;

@@ -28,7 +28,7 @@ std::int32_t CardInf::update() {
                  constants::ninety_six>this->context->player()->position_ref().y) ||
                 (this->info_at_bottom()!=0 &&
                  this->context->player()->position_ref().y>
-                    constants::four_hundred_forty_eight-constants::ninety_six)) {
+                    constants::playfield_height-constants::ninety_six)) {
                 for (std::int32_t i=0;i<3;++i) this->info_handles[i].interrupt(3);
                 this->spell_flags.bits|=spell_flag::info_displaced;
             }
@@ -37,7 +37,7 @@ std::int32_t CardInf::update() {
                     this->context->player()->position_ref().y>constants::one_hundred_twenty_eight ||
                 ((this->spell_flags.bits>>spell_flag::info_at_bottom_bit)&1u)!=0 &&
                     this->context->player()->position_ref().y<
-                    constants::four_hundred_forty_eight-constants::one_hundred_twenty_eight) {
+                    constants::playfield_height-constants::one_hundred_twenty_eight) {
                 for (std::int32_t i=0;i<3;++i) this->info_handles[i].interrupt(2);
                 this->spell_flags.bits&=~spell_flag::info_displaced;
             }

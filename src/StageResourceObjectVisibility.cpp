@@ -143,8 +143,8 @@ std::int32_t StageResourceObjectRecord::is_outside_viewport(
         reinterpret_cast<const D3DXMATRIX*>(&viewport.view),
         reinterpret_cast<const D3DXMATRIX*>(&world), 16);
 
-    float minimum_x = 0.0f + constants::six_hundred_forty + constants::eight + static_cast<float>(viewport.viewport.x);
-    float minimum_y = 0.0f + constants::four_hundred_eighty + constants::eight + static_cast<float>(viewport.viewport.y);
+    float minimum_x = 0.0f + constants::screen_width + constants::eight + static_cast<float>(viewport.viewport.x);
+    float minimum_y = 0.0f + constants::screen_height + constants::eight + static_cast<float>(viewport.viewport.y);
     float maximum_x = 0.0f - constants::eight + static_cast<float>(viewport.viewport.x);
     float maximum_y = 0.0f - constants::eight + static_cast<float>(viewport.viewport.y);
 
@@ -162,9 +162,9 @@ std::int32_t StageResourceObjectRecord::is_outside_viewport(
     }
 
     if (maximum_x >= static_cast<float>(viewport.viewport.x) + constants::zero &&
-        0.0f + constants::six_hundred_forty + static_cast<float>(viewport.viewport.x) >= minimum_x &&
+        0.0f + constants::screen_width + static_cast<float>(viewport.viewport.x) >= minimum_x &&
         maximum_y >= static_cast<float>(viewport.viewport.y) + constants::zero &&
-        0.0f + constants::four_hundred_eighty + static_cast<float>(viewport.viewport.y) >= minimum_y)
+        0.0f + constants::screen_height + static_cast<float>(viewport.viewport.y) >= minimum_y)
         return 0;
     return 1;
 }

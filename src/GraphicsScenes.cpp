@@ -225,7 +225,7 @@ bool Worker::joinable() const {
 // 4 to stop the frame loop.
 std::int32_t __cdecl graphics_update(void* graphics) {
     if (static_cast<Graphics*>(graphics)->flags.shutdown_request == 1 &&
-        !static_cast<Graphics*>(graphics)->worker_0.joinable()) {
+        !static_cast<Graphics*>(graphics)->sub_thread.joinable()) {
         process_graphics.set_next_scene(scene::quit);
     }
     process_sound.poll();
@@ -258,7 +258,7 @@ std::int32_t shutdown_graphics(Graphics*) {
     ecl_diagnostic_hint("shutdown MotherInf\n");
     while (process_sound.poll() != 0) {
     }
-    process_graphics.worker_1.close_and_join();
+    process_graphics.snapshot_thread.close_and_join();
     process_graphics.bail_out();
     if (process_graphics.dynamic_buffer != nullptr) {
         TH20_RELEASE_BYTES_AND_RESET(process_graphics.dynamic_buffer);
@@ -272,16 +272,16 @@ std::int32_t shutdown_graphics(Graphics*) {
     ecl_diagnostic_hint("Sound Stop\n");
     process_sound.enqueue(4, 0, "dummy");
     archive_owner.close();
-    process_allocator->release_object(process_graphics.surface_sprite_0);
-    process_graphics.surface_sprite_0 = nullptr;
-    process_allocator->release_object(process_graphics.surface_sprite_1);
-    process_graphics.surface_sprite_1 = nullptr;
-    process_allocator->release_object(process_graphics.surface_sprite_2);
-    process_graphics.surface_sprite_2 = nullptr;
-    process_allocator->release_object(process_graphics.surface_sprite_3);
-    process_graphics.surface_sprite_3 = nullptr;
-    process_allocator->release_object(process_graphics.surface_sprite_4);
-    process_graphics.surface_sprite_4 = nullptr;
+    process_allocator->release_object(process_graphics.scene_surface_sprite);
+    process_graphics.scene_surface_sprite = nullptr;
+    process_allocator->release_object(process_graphics.overlay_surface_sprite);
+    process_graphics.overlay_surface_sprite = nullptr;
+    process_allocator->release_object(process_graphics.front_surface_sprite);
+    process_graphics.front_surface_sprite = nullptr;
+    process_allocator->release_object(process_graphics.game_frame_sprite);
+    process_graphics.game_frame_sprite = nullptr;
+    process_allocator->release_object(process_graphics.menu_frame_sprite);
+    process_graphics.menu_frame_sprite = nullptr;
     return 0;
 }
 

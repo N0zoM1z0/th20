@@ -1,10 +1,12 @@
 #include "EclRuntime.hpp"
 #include "EclDiagnostic.hpp"
+#include "FourCC.hpp"
 #include <algorithm>
 #include <cstring>
 
 namespace th20 {
 namespace {
+constexpr std::uint32_t ecl_file_magic = four_cc('S', 'C', 'P', 'T');
 // Only consumed fields are typed; the remaining fixed file header is opaque.
 struct EclFilePrefix {
     std::uint32_t magic;
@@ -22,7 +24,7 @@ static_assert(sizeof(EclSubroutinePrefix) == 16);
 
 int SptResourceInf::append(std::uint8_t* buffer) {
     files[file_count] = buffer;
-    if (reinterpret_cast<EclFilePrefix*>(files[file_count])->magic != 0x54504353) {
+    if (reinterpret_cast<EclFilePrefix*>(files[file_count])->magic != ecl_file_magic) {
         ecl_diagnostic_hint(ecl_invalid_magic_format);
         files[file_count] = nullptr;
         return -1;

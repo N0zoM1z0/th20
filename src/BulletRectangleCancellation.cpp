@@ -26,8 +26,8 @@ std::int32_t BulletInf::cancel_in_rectangle(const FVector& center,
                                                dimensions.y, direction,
                                                bullet->position.x, bullet->position.y,
                                                bullet->size.x * bullet->scale) &&
-                  geometry::rectangle_circle(0.0f, constants::four_hundred_forty_eight / constants::two,
-                                               constants::three_hundred_eighty_four, constants::four_hundred_forty_eight,
+                  geometry::rectangle_circle(0.0f, constants::playfield_height / constants::two,
+                                               constants::playfield_width, constants::playfield_height,
                                                0.0f, bullet->position.x,
                                                bullet->position.y,
                                                bullet->size.x * bullet->scale))) continue;

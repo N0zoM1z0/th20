@@ -9,7 +9,7 @@ public:
     std::array<RibbonSegment,1> segments;
     union { std::uint32_t unread_length_bits; float length_float; };
     Timer age;
-    void* resource_token_3dc;
+    void* unread_effect_token;
     explicit EffectFanSparkInf(SprtInf* owner);
     std::int32_t configure(const RibbonSoloGroupOptions& config, std::int32_t token);
     std::int32_t update() override;
@@ -18,6 +18,6 @@ public:
 static_assert(sizeof(std::array<RibbonSegment,1>)==0x3C0);
 static_assert(offsetof(EffectFanSparkInf,segments)==8);
 static_assert(offsetof(EffectFanSparkInf,age)==0x3CC);
-static_assert(offsetof(EffectFanSparkInf,resource_token_3dc)==0x3DC);
+static_assert(offsetof(EffectFanSparkInf,unread_effect_token)==0x3DC);
 static_assert(sizeof(EffectFanSparkInf)==0x3E0);
 } // namespace th20

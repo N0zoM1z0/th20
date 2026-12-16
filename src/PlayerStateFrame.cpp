@@ -33,7 +33,7 @@ std::int32_t PlayerInf::update_state_frame() {
     switch (state_value()) {
     case player_state::absent:
         state_timer = 0;
-        position = {0.0f, constants::four_hundred_eighty, 0.0f};
+        position = {0.0f, constants::screen_height, 0.0f};
         fixed_position = {0, 480};
         break;
     case player_state::respawning: {
@@ -112,7 +112,7 @@ death_state:
                 player_record(0)->consume_power((player_record(0)->starting_power() * 50) / 100);
             else
                 player_record(0)->consume_power((player_record(0)->starting_power() * 40) / 100);
-            FVector target(0.0f, position_ref().y - constants::two_hundred_twenty_four, 0.0f);
+            FVector target(0.0f, position_ref().y - constants::half_playfield_height, 0.0f);
             const float drop_direction = direction_from(target);
             const std::int32_t item_types[7] = {1, 1, 1, 1, 1, 1, 1};
             for (std::int32_t index = 0; index < 7; ++index) {
@@ -147,7 +147,7 @@ death_state:
                 bombs += player_record(0)->clamped_bombs();
             player_record(0)->set_bombs(bombs);
             death_position = position_ref();
-            set_position_xy(0.0f, constants::four_hundred_eighty);
+            set_position_xy(0.0f, constants::screen_height);
             invulnerability_timer = 280;
             state_timer = 0;
         }

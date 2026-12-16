@@ -127,7 +127,7 @@ void LaserLineInf::run_commands() {
             continue;
         case bullet_command::replace_style_or_script:
             context->bullet_controller()->file->bind_animation(
-                &animation_0, type_to_script(command->int_a) + command->int_b);
+                &body_animation, type_to_script(command->int_a) + command->int_b);
             ++command_index;
             continue;
         case bullet_command::cancel_self:
@@ -196,9 +196,9 @@ void LaserLineInf::run_commands() {
             break;
         case bullet_command::set_blend_mode:
             if (command->int_a != 0) {
-                set_animation_blend_additive(&animation_0);
+                set_animation_blend_additive(&body_animation);
             } else {
-                set_animation_blend_normal(&animation_0);
+                set_animation_blend_normal(&body_animation);
             }
             ++command_index;
             continue;

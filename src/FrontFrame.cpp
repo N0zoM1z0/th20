@@ -63,7 +63,7 @@ std::int32_t FrontInf::update() {
             if ((card(0)->info_at_bottom()==0 &&
                  player(0)->position_ref().y<constants::one_hundred_twenty_eight) ||
                 (card(0)->info_at_bottom()!=0 &&
-                 player(0)->position_ref().y>constants::four_hundred_forty_eight-constants::one_hundred_twenty_eight)) {
+                 player(0)->position_ref().y>constants::playfield_height-constants::one_hundred_twenty_eight)) {
                 front_flags.fields.timer_digits_state=hud_timer_digits_state::near_player;
                 interrupt_sprite_label5(timer_digits[0]);
                 interrupt_sprite_label5(timer_digits[1]);
@@ -72,7 +72,7 @@ std::int32_t FrontInf::update() {
             if ((card(0)->info_at_bottom()==0 &&
                  player(0)->position_ref().y<constants::one_hundred_sixty) ||
                 (card(0)->info_at_bottom()!=0 &&
-                 player(0)->position_ref().y>constants::four_hundred_forty_eight-constants::one_hundred_sixty)) {
+                 player(0)->position_ref().y>constants::playfield_height-constants::one_hundred_sixty)) {
                 interrupt_sprite_label4(timer_digits[0]);
                 interrupt_sprite_label4(timer_digits[1]);
                 front_flags.fields.timer_digits_state=hud_timer_digits_state::shown;

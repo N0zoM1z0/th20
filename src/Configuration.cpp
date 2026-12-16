@@ -1,33 +1,35 @@
 #include "Configuration.hpp"
 
+#include <windows.h>
+
 namespace th20 {
 
 InputBindingSlots::InputBindingSlots() = default;
 InputBindings::InputBindings() {
-    pad.slot0 = 0x0;
-    pad.slot1 = 0x1;
-    pad.slot2 = 0x2;
-    pad.slot3 = 0x3;
-    pad.slot4 = -1;
-    pad.slot5 = -1;
-    pad.slot6 = -1;
-    pad.slot7 = -1;
-    alternate_pad.slot0 = 0x0;
-    alternate_pad.slot1 = 0x1;
-    alternate_pad.slot2 = 0x5;
-    alternate_pad.slot3 = 0xa;
-    alternate_pad.slot4 = -1;
-    alternate_pad.slot5 = -1;
-    alternate_pad.slot6 = -1;
-    alternate_pad.slot7 = -1;
-    keyboard.slot0 = 0x5a;
-    keyboard.slot1 = 0x58;
-    keyboard.slot2 = 0x10;
-    keyboard.slot3 = 0x1b;
-    keyboard.slot4 = 0x26;
-    keyboard.slot5 = 0x28;
-    keyboard.slot6 = 0x25;
-    keyboard.slot7 = 0x27;
+    pad.shot = 0;
+    pad.bomb = 1;
+    pad.focus = 2;
+    pad.pause = 3;
+    pad.up = -1;
+    pad.down = -1;
+    pad.left = -1;
+    pad.right = -1;
+    alternate_pad.shot = 0;
+    alternate_pad.bomb = 1;
+    alternate_pad.focus = 5;
+    alternate_pad.pause = 10;
+    alternate_pad.up = -1;
+    alternate_pad.down = -1;
+    alternate_pad.left = -1;
+    alternate_pad.right = -1;
+    keyboard.shot = 'Z';
+    keyboard.bomb = 'X';
+    keyboard.focus = VK_SHIFT;
+    keyboard.pause = VK_ESCAPE;
+    keyboard.up = VK_UP;
+    keyboard.down = VK_DOWN;
+    keyboard.left = VK_LEFT;
+    keyboard.right = VK_RIGHT;
 }
 
 ConfigurationFlags::ConfigurationFlags()

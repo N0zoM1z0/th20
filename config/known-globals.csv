@@ -56,8 +56,8 @@ address,name,module,confidence,evidence
 0x0056EF28,th20::constants::one_tenth,Constants,high,Native file-backed 0.1f assigned to the emitted Bullet position z lane; original BulletEmitter relocation anchors.
 0x005AF018,th20::bullet_palette,BulletStyle,high,Original 16 packed color DWORDs in writable .data; 479 independently decoded native style initializer loads.
 0x005C06A8,th20::bullet_styles,BulletStyle,high,Original 50 writable 344-byte records; CRT initializer at 0x00401280 assigns 17200 bytes; real C++ BSS and typed startup records in BulletStyleData.cpp.
-0x0056D7C0,th20::constants::four_hundred_forty_eight,Constants,high,Native read-only 448.0f shared by Bullet reflection and wrapping and card and animation consumers; one source definition in NativeFloatGlobals.cpp.
-0x0056CDA4,th20::constants::three_hundred_eighty_four,Constants,high,Native read-only 384.0f shared by Bullet reflection and wrapping and spawn bounds; one source definition in NativeFloatGlobals.cpp.
+0x0056D7C0,th20::constants::playfield_height,Constants,high,Native read-only 448.0f shared by Bullet reflection and wrapping and card and animation consumers; one source definition in NativeFloatGlobals.cpp.
+0x0056CDA4,th20::constants::playfield_width,Constants,high,Native read-only 384.0f shared by Bullet reflection and wrapping and spawn bounds; one source definition in NativeFloatGlobals.cpp.
 0x005BA4C4,th20::progress_random,GameRandom,high,Native CRT slot 0x0056C3C0 calls stream-one initializer 0x00401100; shared Animation and progress consumers
 0x0056C8E0,th20::constants::four,Constants,high,Native read-only 4.0f shared by Animation and glyph outline consumers.
 0x0056D7BC,th20::constants::eight,Constants,high,8.0f shared by laser sampling and stage bounds; file-backed native float and independent consumer relocation anchors.
@@ -74,7 +74,7 @@ address,name,module,confidence,evidence
 0x0057316C,th20::feedback_exit_x,PlayerFeedback,high,Native PlayerFeedback entry/exit hysteresis boundary; file-backed float.
 0x0056C8DC,th20::constants::three_and_a_half,Constants,high,Original shared float; independently identified consumers and file-backed value.
 0x00570560,th20::constants::forty,Constants,high,Original shared float; independently identified consumers and file-backed value.
-0x0056ED14,th20::constants::two_hundred_twenty_four,Constants,high,Original shared float; independently identified consumers and file-backed value.
+0x0056ED14,th20::constants::half_playfield_height,Constants,high,Original shared float; independently identified consumers and file-backed value.
 0x005AEFEC,th20::bomb_factories,Bomb,high,Native writable two-entry factory table; original HIGHLOW slots target 0x0047A610 and 0x00479120; actual candidate COFF has both distinct function relocations.
 0x00572664,th20::player_zero_motion,Player,high,Read-only 12-byte zero Vector3 immediately after the independently referenced 400.0f at 0x00572660 and before the std::bad_cast complete-object locator pointer at 0x00572670. Attested native data xref and complete Vector3 setter identify the role; no candidate-solved destination.
 0x005B8898,th20::process_input_inf,Input,high,Native owner pointer published and cleared by InputInf lifetime.

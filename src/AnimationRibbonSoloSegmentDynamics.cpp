@@ -18,7 +18,7 @@ void RibbonSegment::update_fan(float limit) {
     for (; color != color_end; ++color) {
         PackedColor* const active = color;
         active->channels.red = static_cast<std::uint8_t>(
-            progress_random.signed_unit() * constants::sixteen + constants::two_hundred_twenty_four);
+            progress_random.signed_unit() * constants::sixteen + constants::half_playfield_height);
     }
     auto* const radius = &radii;
     auto* current = radius->_Unchecked_begin();

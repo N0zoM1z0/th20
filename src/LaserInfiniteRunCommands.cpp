@@ -26,9 +26,9 @@ void LaserInfiniteInf::run_commands() {
             break;
         case bullet_command::set_blend_mode:
             if (command->int_a != 0)
-                set_animation_blend_additive(&animation_0);
+                set_animation_blend_additive(&body_animation);
             else
-                set_animation_blend_normal(&animation_0);
+                set_animation_blend_normal(&body_animation);
             ++command_index;
             continue;
         case bullet_command::set_graze_visual_suppression:

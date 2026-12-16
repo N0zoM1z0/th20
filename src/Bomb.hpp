@@ -23,7 +23,7 @@ public:
     SprtID never_spawned_animation,bomb_animation;
     std::uint32_t unread_word_after_animations,unread_word_before_interpolation;
     IntegerInterpolation interpolation;
-    SprtID unread_ac;
+    SprtID unread_cleared_animation;
     std::int32_t view_index;
     Context* context;
     BombBaseInf();

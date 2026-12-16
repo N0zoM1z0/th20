@@ -73,8 +73,8 @@ std::int32_t GameInf::load() {
         Sleep(1);
     }
     if (delay_before_loading()) Sleep(60);
-    process_graphics.surface_sprite_0->interrupt(2);
-    process_graphics.surface_sprite_0->update();
+    process_graphics.scene_surface_sprite->interrupt(2);
+    process_graphics.scene_surface_sprite->update();
     default_timer_clock.set(1.0f);
     current_game_controller->game_flags.bits &= ~game_flag::stage_finish_requested;
     current_game_controller->game_flags.bits &= ~game_flag::stage_clearing;
@@ -230,14 +230,14 @@ std::int32_t GameInf::load() {
     session.set_stage_restart(0);
     session.set_advancing_stage(0);
     session.set_continuing(0);
-    process_graphics.worker_0.close_and_detach();
+    process_graphics.sub_thread.close_and_detach();
     screen_effect_cancel_frames = 0;
     graphics_scene_draw_hook = nullptr;
     graphics_overlay_draw_hook = nullptr;
-    interrupt_sprite_label2(process_graphics.surface_sprite_0);
-    interrupt_sprite_label2(process_graphics.surface_sprite_1);
-    interrupt_sprite_label2(process_graphics.surface_sprite_2);
-    interrupt_sprite_label2(process_graphics.surface_sprite_3);
+    interrupt_sprite_label2(process_graphics.scene_surface_sprite);
+    interrupt_sprite_label2(process_graphics.overlay_surface_sprite);
+    interrupt_sprite_label2(process_graphics.front_surface_sprite);
+    interrupt_sprite_label2(process_graphics.game_frame_sprite);
     if (!current_game_controller->replay_mode_value() && !session.is_practice())
         progress_save_manager->primary_profile()
             ->practice[session.mode()][session.clamped_stage() - 1].reached = 1;
@@ -248,7 +248,7 @@ std::int32_t GameInf::load() {
 failed:
     game_flags.bits |= game_flag::load_failed;
     process_graphics.fail_load();
-    process_graphics.worker_0.close_and_detach();
+    process_graphics.sub_thread.close_and_detach();
     static_cast<TaskInf*>(this)->enable();
     return -1;
 }

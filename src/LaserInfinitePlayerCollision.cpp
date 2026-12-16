@@ -9,7 +9,7 @@ namespace th20 {
 
 std::int32_t LaserInfiniteInf::check_player_collision(std::int32_t mode) {
     LaserHitDataInf* record = hit_data;
-    animation_0.set_collision_color_mode(0);
+    body_animation.set_collision_color_mode(0);
     if (((flags >> laser_flag::hit_records_built_bit) & 1u) == 0) {
         if (build_hit_records(nullptr) == 0)
             return 0;
@@ -47,8 +47,8 @@ std::int32_t LaserInfiniteInf::check_player_collision(std::int32_t mode) {
                 tint = 0xf0;
             if (tint < 0x60)
                 tint = 0x60;
-            animation_0.set_collision_color_mode(1);
-            animation_0.set_tint_channels(0xff, static_cast<std::uint8_t>(tint), 0x80, 0xff);
+            body_animation.set_collision_color_mode(1);
+            body_animation.set_tint_channels(0xff, static_cast<std::uint8_t>(tint), 0x80, 0xff);
         }
         graze_timer++;
     } else {

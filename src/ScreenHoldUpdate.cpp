@@ -4,13 +4,13 @@
 namespace th20 {
 std::int32_t __cdecl screen_update_hold(void* task) {
     if (static_cast<ScreenInf*>(task)->release_requested==0) {
-        if (static_cast<ScreenInf*>(task)->param1!=0 &&
+        if (static_cast<ScreenInf*>(task)->duration!=0 &&
             static_cast<ScreenInf*>(task)->timer.at_most(
-                static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->param1))) {
+                static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->duration))) {
             static_cast<ScreenInf*>(task)->alpha=static_cast<std::uint32_t>(
                 static_cast<std::int32_t>((static_cast<ScreenInf*>(task)->timer.fraction()*
                     128.0f)/static_cast<float>(static_cast<std::int32_t>(
-                        static_cast<ScreenInf*>(task)->param1))));
+                        static_cast<ScreenInf*>(task)->duration))));
         }
     } else {
         if (static_cast<ScreenInf*>(task)->timer.at_most(8)) {

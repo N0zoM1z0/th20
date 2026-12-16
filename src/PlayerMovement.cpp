@@ -38,9 +38,9 @@ void PlayerInf::apply_move_delta(std::int32_t x, std::int32_t y) {
         if (fixed_position_ref().y < 0x1000)
             fixed_position_ref().y = 0x1000;
         else if (fixed_position_ref().y >
-                 static_cast<std::int32_t>((constants::four_hundred_forty_eight - constants::sixteen) * constants::one_hundred_twenty_eight)) {
+                 static_cast<std::int32_t>((constants::playfield_height - constants::sixteen) * constants::one_hundred_twenty_eight)) {
             // The original recomputes the bound after the comparison.
-            fixed_position_ref().y = static_cast<std::int32_t>((constants::four_hundred_forty_eight - constants::sixteen) * constants::one_hundred_twenty_eight);
+            fixed_position_ref().y = static_cast<std::int32_t>((constants::playfield_height - constants::sixteen) * constants::one_hundred_twenty_eight);
         }
     }
     const float world_x = static_cast<float>(fixed_position_ref().x) / constants::one_hundred_twenty_eight;

@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "MenuProtocol.hpp"
 #include "SystemProtocol.hpp"
 #include "OptionTaskInf.hpp"
@@ -57,25 +58,25 @@ std::int32_t OptionTaskInf::update() {
                 apply_volume();
                 break;
             case option_entry::display_mode:
-                screen_effect_default(9, 10, 0, 0, 0);
+                screen_effect_default(screen_effect::blackout, 10, 0, 0, 0);
                 state = option_state::resetting_device;
                 timer = 0;
                 switch (window_state.display_mode()) {
-                case display_mode::windowed_small: window_state.set_display_mode(0); break;
-                case display_mode::windowed_medium: window_state.set_display_mode(1); break;
-                case display_mode::windowed_large: window_state.set_display_mode(2); break;
-                case display_mode::windowed_extra_large: window_state.set_display_mode(2); break;
-                case display_mode::windowed_huge: window_state.set_display_mode(2); break;
-                case display_mode::fullscreen_small: case display_mode::fullscreen_medium: case display_mode::fullscreen_large: window_state.set_display_mode(9); break;
-                case display_mode::desktop_stretched: window_state.set_display_mode(8); break;
+                case display_mode::windowed_small: window_state.set_display_mode(display_mode::fullscreen_small); break;
+                case display_mode::windowed_medium: window_state.set_display_mode(display_mode::fullscreen_medium); break;
+                case display_mode::windowed_large: window_state.set_display_mode(display_mode::fullscreen_large); break;
+                case display_mode::windowed_extra_large: window_state.set_display_mode(display_mode::fullscreen_large); break;
+                case display_mode::windowed_huge: window_state.set_display_mode(display_mode::fullscreen_large); break;
+                case display_mode::fullscreen_small: case display_mode::fullscreen_medium: case display_mode::fullscreen_large: window_state.set_display_mode(display_mode::desktop_stretched); break;
+                case display_mode::desktop_stretched: window_state.set_display_mode(display_mode::desktop_snapped); break;
                 case display_mode::desktop_snapped:
                     switch (process_graphics.configuration.scale_choice) {
-                    case scale_choice::standard: window_state.set_display_mode(3); break;
-                    case scale_choice::medium: window_state.set_display_mode(4); break;
-                    case scale_choice::large: window_state.set_display_mode(5); break;
-                    case scale_choice::extra_large: window_state.set_display_mode(6); break;
-                    case scale_choice::huge: window_state.set_display_mode(7); break;
-                    case scale_choice::desktop: window_state.set_display_mode(5); break;
+                    case scale_choice::standard: window_state.set_display_mode(display_mode::windowed_small); break;
+                    case scale_choice::medium: window_state.set_display_mode(display_mode::windowed_medium); break;
+                    case scale_choice::large: window_state.set_display_mode(display_mode::windowed_large); break;
+                    case scale_choice::extra_large: window_state.set_display_mode(display_mode::windowed_extra_large); break;
+                    case scale_choice::huge: window_state.set_display_mode(display_mode::windowed_huge); break;
+                    case scale_choice::desktop: window_state.set_display_mode(display_mode::windowed_large); break;
                     }
                     break;
                 }
@@ -97,30 +98,30 @@ std::int32_t OptionTaskInf::update() {
                 apply_volume();
                 break;
             case option_entry::display_mode:
-                screen_effect_default(9, 10, 0, 0, 0);
+                screen_effect_default(screen_effect::blackout, 10, 0, 0, 0);
                 state = option_state::resetting_device;
                 timer = 0;
                 switch (window_state.display_mode()) {
                 case display_mode::windowed_small: case display_mode::windowed_medium: case display_mode::windowed_large: case display_mode::windowed_extra_large: case display_mode::windowed_huge:
-                    window_state.set_display_mode(8); break;
-                case display_mode::desktop_snapped: window_state.set_display_mode(9); break;
+                    window_state.set_display_mode(display_mode::desktop_snapped); break;
+                case display_mode::desktop_snapped: window_state.set_display_mode(display_mode::desktop_stretched); break;
                 case display_mode::desktop_stretched:
                     switch (process_graphics.configuration.scale_choice) {
-                    case scale_choice::standard: window_state.set_display_mode(0); break;
-                    case scale_choice::medium: window_state.set_display_mode(1); break;
-                    case scale_choice::large: case scale_choice::extra_large: case scale_choice::huge: case scale_choice::desktop: window_state.set_display_mode(2); break;
+                    case scale_choice::standard: window_state.set_display_mode(display_mode::fullscreen_small); break;
+                    case scale_choice::medium: window_state.set_display_mode(display_mode::fullscreen_medium); break;
+                    case scale_choice::large: case scale_choice::extra_large: case scale_choice::huge: case scale_choice::desktop: window_state.set_display_mode(display_mode::fullscreen_large); break;
                     }
                     break;
-                case display_mode::fullscreen_small: window_state.set_display_mode(3); break;
-                case display_mode::fullscreen_medium: window_state.set_display_mode(4); break;
+                case display_mode::fullscreen_small: window_state.set_display_mode(display_mode::windowed_small); break;
+                case display_mode::fullscreen_medium: window_state.set_display_mode(display_mode::windowed_medium); break;
                 case display_mode::fullscreen_large:
                     switch (process_graphics.configuration.scale_choice) {
-                    case scale_choice::standard: window_state.set_display_mode(3); break;
-                    case scale_choice::medium: window_state.set_display_mode(4); break;
-                    case scale_choice::large: window_state.set_display_mode(5); break;
-                    case scale_choice::extra_large: window_state.set_display_mode(6); break;
-                    case scale_choice::huge: window_state.set_display_mode(7); break;
-                    case scale_choice::desktop: window_state.set_display_mode(5); break;
+                    case scale_choice::standard: window_state.set_display_mode(display_mode::windowed_small); break;
+                    case scale_choice::medium: window_state.set_display_mode(display_mode::windowed_medium); break;
+                    case scale_choice::large: window_state.set_display_mode(display_mode::windowed_large); break;
+                    case scale_choice::extra_large: window_state.set_display_mode(display_mode::windowed_extra_large); break;
+                    case scale_choice::huge: window_state.set_display_mode(display_mode::windowed_huge); break;
+                    case scale_choice::desktop: window_state.set_display_mode(display_mode::windowed_large); break;
                     }
                     break;
                 }

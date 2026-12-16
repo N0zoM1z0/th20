@@ -1,4 +1,5 @@
 // Bomb start: second slot of the BombBaseInf vtable at 0x0056FB0C.
+#include "AnimationProtocol.hpp"
 #include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Bomb.hpp"
@@ -36,7 +37,7 @@ std::int32_t BombMarisaAInf::start(std::int32_t) {
     card(0)->refresh();
     player(0)->set_bomb_invulnerability(120);
     enemy_controller(0)->add_bomb_count(1);
-    (void)screen_effect_default(8,3,60,240,30);
+    (void)screen_effect_default(screen_effect::envelope,3,60,240,30);
     player(0)->mark_bomb_used();
     return 0;
 }

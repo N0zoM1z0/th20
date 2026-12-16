@@ -21,7 +21,7 @@ struct ReplayUserBlock {
     void initialize();
 };
 
-void ReplayUserBlock::initialize() { magic = 0x52455355; }
+void ReplayUserBlock::initialize() { magic = replay_user_block_magic; }
 
 } // namespace th20
 

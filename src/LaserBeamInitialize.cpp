@@ -19,8 +19,8 @@ std::int32_t LaserBeamInf::initialize_laser(const void* input) {
         unread_length_samples[index]=length;
     width=1.0f;
     unread_scalar=0.0f;
-    animation_0.reset();
-    set_animation_blend_additive(&animation_0);
+    body_animation.reset();
+    set_animation_blend_additive(&body_animation);
     return 0;
 }
 

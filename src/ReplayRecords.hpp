@@ -8,8 +8,12 @@
 #include "TaskInfo.hpp"
 #include "Configuration.hpp"
 #include "Rectangle.hpp"
+#include "FourCC.hpp"
 
 namespace th20 {
+
+constexpr std::uint32_t replay_file_magic = four_cc('t', '2', '0', 'r');
+constexpr std::uint32_t replay_user_block_magic = four_cc('U', 'S', 'E', 'R');
 // 48-byte replay file header. Unknown fields keep their observed widths.
 struct ReplayFileHeaderInf {
     std::uint32_t magic;

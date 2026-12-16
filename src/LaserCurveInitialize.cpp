@@ -24,20 +24,20 @@ std::int32_t LaserCurveInf::initialize_laser(const void* input) {
     bullet_type = parameters.type;
     color_index = parameters.color;
     select_context(parameters.view_index);
-    animation_0.reset();
+    body_animation.reset();
     switch (bullet_type) {
     default:
-        animation_0.set_sprite_remap_callback(animation_script_callback);
-        animation_0.user_data = this;
-        context->laser_controller()->file->load_script(&animation_0, bullet_type + 0x91);
+        body_animation.set_sprite_remap_callback(animation_script_callback);
+        body_animation.user_data = this;
+        context->laser_controller()->file->load_script(&body_animation, bullet_type + 0x91);
         hit_width_scale = 1.1f;
         break;
     case 1:
-        context->laser_controller()->file->load_script(&animation_0, 0x147);
+        context->laser_controller()->file->load_script(&body_animation, 0x147);
         hit_width_scale = 1.1f;
         break;
     case 2:
-        context->enemy_controller()->animation_file(3)->load_script(&animation_0, 0xb);
+        context->enemy_controller()->animation_file(3)->load_script(&body_animation, 0xb);
         hit_width_scale = 0.55f;
         break;
     }
@@ -51,20 +51,20 @@ std::int32_t LaserCurveInf::initialize_laser(const void* input) {
         break;
     }
     }
-    animation_0.interrupt(2);
-    animation_0.update();
-    set_animation_blend_additive(&animation_0);
-    animation_0.base.flags.modes.animation_mode = anm_draw_mode::quad_rotated;
-    animation_0.base.flags.horizontal_anchor = anm_horizontal_anchor::center;
-    animation_0.base.flags.vertical_anchor = anm_vertical_anchor::bottom;
-    animation_0.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
+    body_animation.interrupt(2);
+    body_animation.update();
+    set_animation_blend_additive(&body_animation);
+    body_animation.base.flags.modes.animation_mode = anm_draw_mode::quad_rotated;
+    body_animation.base.flags.horizontal_anchor = anm_horizontal_anchor::center;
+    body_animation.base.flags.vertical_anchor = anm_vertical_anchor::bottom;
+    body_animation.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
     trail_mode = parameters.trail_mode;
-    context->laser_controller()->file->bind_animation(&animation_1, parameters.color + 0x3a);
-    animation_1.interrupt(2);
-    animation_1.update();
-    set_animation_blend_additive(&animation_1);
-    animation_1.base.flags.modes.animation_mode = anm_draw_mode::quad_rotated;
-    animation_1.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
+    context->laser_controller()->file->bind_animation(&origin_animation, parameters.color + 0x3a);
+    origin_animation.interrupt(2);
+    origin_animation.update();
+    set_animation_blend_additive(&origin_animation);
+    origin_animation.base.flags.modes.animation_mode = anm_draw_mode::quad_rotated;
+    origin_animation.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
     vertices = static_cast<sprtVERTEXC*>(process_allocator->allocate_bytes(
         parameters.count * sizeof(sprtVERTEXC) * 2,
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:2597 sprtVERTEXC"));

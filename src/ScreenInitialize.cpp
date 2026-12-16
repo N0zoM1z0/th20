@@ -71,8 +71,8 @@ void ScreenInf::initialize(
     update_node->set_shutdown_callback(screen_shutdown);
     timer=0;
     effect_mode=mode;
-    param1=p1;
-    param2=p2;
-    param3=p3;
-    param4=p4;
+    duration=p1;
+    color=p2;
+    flash_color=p3;
+    envelope_fall=p4;
 }

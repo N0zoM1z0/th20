@@ -1,4 +1,5 @@
 // TitleInf mode, handle-slot and callback members (original game/title.cpp).
+#include "AnimationProtocol.hpp"
 #include "EclProtocol.hpp"
 #include "GameplayProtocol.hpp"
 #include "MenuProtocol.hpp"
@@ -2161,7 +2162,7 @@ std::int32_t TitleInf::update_frame() {
             session.set_primary_main_stone(title_saved_shot);
             progress_save_manager->set_configuration_choice(
                 0, player_record(0)->character_value(), session.primary_character_index());
-            screen_effect_default(9, 30, 0, 0, 0);
+            screen_effect_default(screen_effect::blackout, 30, 0, 0, 0);
             spawn_handle(0);
             send_event_3(0);
             set_mode(title_mode::achievements);
@@ -2169,14 +2170,14 @@ std::int32_t TitleInf::update_frame() {
             draw_node->enable();
             goto achievements;
         } else if (title_return_menu == 5) {
-            screen_effect_default(9, 30, 0, 0, 0);
+            screen_effect_default(screen_effect::blackout, 30, 0, 0, 0);
             spawn_handle(0);
             send_event_3(0);
             set_mode(title_mode::character_select);
             draw_node->enable();
             goto character_menu;
         } else if (title_return_menu == 4) {
-            screen_effect_default(9, 30, 0, 0, 0);
+            screen_effect_default(screen_effect::blackout, 30, 0, 0, 0);
             spawn_handle(0);
             send_event_3(0);
             set_mode(title_mode::difficulty_select);

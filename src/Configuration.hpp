@@ -5,17 +5,18 @@
 
 namespace th20 {
 
-// Eight signed input bindings (three such records). A negative value
-// disables the pad action.
+// One device's bindings for the eight game actions (three such records).
+// Keyboard entries are virtual-key codes, pad entries button indices; a
+// negative value leaves the action unbound.
 struct InputBindingSlots {
-    std::int16_t slot0 = 0;
-    std::int16_t slot1 = 0;
-    std::int16_t slot2 = 0;
-    std::int16_t slot3 = 0;
-    std::int16_t slot4 = 0;
-    std::int16_t slot5 = 0;
-    std::int16_t slot6 = 0;
-    std::int16_t slot7 = 0;
+    std::int16_t shot = 0;
+    std::int16_t bomb = 0;
+    std::int16_t focus = 0;
+    std::int16_t pause = 0;
+    std::int16_t up = 0;
+    std::int16_t down = 0;
+    std::int16_t left = 0;
+    std::int16_t right = 0;
     InputBindingSlots();
 };
 struct InputBindings {
@@ -29,7 +30,6 @@ static_assert(offsetof(InputBindings, alternate_pad) == 16);
 static_assert(offsetof(InputBindings, keyboard) == 32);
 
 // Option bits. The low nine are set individually; bits 9..31 are kept.
-// Bits whose purpose is unknown keep numbered names.
 struct ConfigurationFlags {
     std::uint32_t force_16bit_textures : 1;
     std::uint32_t reference_rasterizer : 1;

@@ -19,13 +19,13 @@ std::int32_t help_draw_callback(void* task) {
 void load_help_image(void*) {
     current_help->image_bytes = read_game_resource(current_help->image_name, &current_help->image_size, 0);
     current_help->phase = help_phase::page_loaded;
-    process_graphics.worker_0.close_and_detach();
+    process_graphics.sub_thread.close_and_detach();
 }
 void load_help_resources(void*) {
     if (!(current_help->file = current_animation_pool->find_or_load_file(14, "help.anm")))
         return;
     {
-        process_graphics.worker_0.close_and_detach();
+        process_graphics.sub_thread.close_and_detach();
         current_help->update_node->enable();
         current_help->draw_node->enable();
     }

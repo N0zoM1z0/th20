@@ -20,7 +20,7 @@ void __fastcall StageBackgroundFogOwner::update_meshes() {
 
             if (mesh_mode == std_distortion_mesh::wave_band) {
                 scalars.meshes[mesh_index]->initialize(constants::negative_half_playfield_width, 0.0f,
-                                 constants::three_hundred_eighty_four,
+                                 constants::playfield_width,
                                  constants::one_hundred_twenty_eight);
                 vertex = scalars.meshes[mesh_index]->vertices;
                 for (std::int32_t column = 0; column < scalars.meshes[mesh_index]->columns; ++column) {
@@ -47,8 +47,8 @@ void __fastcall StageBackgroundFogOwner::update_meshes() {
                 mesh_phase_y[mesh_index] += constants::pi / constants::eighty;
             } else if (mesh_mode == std_distortion_mesh::wave_playfield) {
                 scalars.meshes[mesh_index]->initialize(constants::negative_half_playfield_width, 0.0f,
-                                 constants::three_hundred_eighty_four,
-                                 constants::four_hundred_forty_eight);
+                                 constants::playfield_width,
+                                 constants::playfield_height);
                 vertex = scalars.meshes[mesh_index]->vertices;
                 for (std::int32_t column = 0; column < scalars.meshes[mesh_index]->columns; ++column) {
                     for (std::int32_t row = 0; row < scalars.meshes[mesh_index]->rows; ++row) {

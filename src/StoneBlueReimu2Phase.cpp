@@ -23,12 +23,12 @@ int StoneBlueReimu2Inf::OnStoneAttack() {
             (player_record(0)->clamped_weapon_gauge_max() * static_cast<std::int32_t>(phase_timer)) /
             weapon_phase_duration());
         float target_y = player(0)->position_ref().y + constants::eight;
-        if (target_y < constants::two_hundred_twenty_four)
-            target_y = constants::two_hundred_twenty_four;
+        if (target_y < constants::half_playfield_height)
+            target_y = constants::half_playfield_height;
         phase_y -= (phase_y - target_y) * blue_reimu2_phase_follow_rate;
         FVector center(0.0f, phase_y, 0.0f);
         phase_animation.set_position_forward(center);
-        FVector dimensions(constants::three_hundred_eighty_four, constants::two_hundred_twenty_four, 0.0f);
+        FVector dimensions(constants::playfield_width, constants::half_playfield_height, 0.0f);
         center.y += constants::one_hundred_twelve;
         bullet_controller(0)->cancel_in_rectangle(center, dimensions, 0.0f, 0, 0);
         laser_controller(0)->cancel_in_rectangle(center, dimensions, 0.0f, 0, 0);
@@ -46,12 +46,12 @@ int StoneBlueMarisa2Inf::OnStoneAttack() {
             (player_record(0)->clamped_weapon_gauge_max() * static_cast<std::int32_t>(phase_timer)) /
             weapon_phase_duration());
         float target_y = player(0)->position_ref().y + constants::eight;
-        if (target_y < constants::two_hundred_twenty_four)
-            target_y = constants::two_hundred_twenty_four;
+        if (target_y < constants::half_playfield_height)
+            target_y = constants::half_playfield_height;
         phase_y -= (phase_y - target_y) * blue_reimu2_phase_follow_rate;
         FVector center(0.0f, phase_y, 0.0f);
         phase_animation.set_position_forward(center);
-        FVector dimensions(constants::three_hundred_eighty_four, constants::two_hundred_twenty_four, 0.0f);
+        FVector dimensions(constants::playfield_width, constants::half_playfield_height, 0.0f);
         center.y += constants::one_hundred_twelve;
         bullet_controller(0)->cancel_in_rectangle(center, dimensions, 0.0f, 0, 0);
         laser_controller(0)->cancel_in_rectangle(center, dimensions, 0.0f, 0, 0);

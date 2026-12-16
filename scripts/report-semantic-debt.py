@@ -16,6 +16,7 @@ Categories:
   offset-type        type names that carry a byte offset (AnimationFlagByte0B)
   protocol-literal   bare numbers for a named protocol domain (src/*Protocol.hpp):
                      sound-effect and scene ids, opcode and display-mode tests
+  numbered-member    generic storage nouns distinguished only by an index
   link-binding       names the game link still binds by address (bindings.json)
 
 Numeric case labels of the protocol dispatchers are checked separately by
@@ -38,15 +39,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATEGORIES = ("anonymous-member", "offset-suffix", "address-name", "view-overlay", "native-name",
               "raw-offset", "absolute-address", "placeholder-bits", "offset-type", "protocol-literal",
-              "link-binding")
+              "link-binding", "numbered-member")
 WORDS = ("field|unk|unknown|value|object|point|vector|timer|word|byte|dword|flag|flags|pointer|local|"
          "scalar|handle|resource|counter|bits|state|data|float|int|matrix|callback|node|list|array")
 PATTERNS = {
-    "anonymous-member": re.compile(rf"\b(?:{WORDS})_[0-9a-f]{{2,7}}\b"),
+    "anonymous-member": re.compile(rf"\b(?:{WORDS})_[0-9a-f]{{2,7}}\b"
+                                   r"|\b(?:unread|unused|unwritten|reserved)_[0-9a-f]{2,4}\b"),
+    # Generic storage nouns told apart only by an index (`surface_sprite_0`,
+    # `slot3`, `worker_1`): name each by its role once the users show it.
+    "numbered-member": re.compile(r"\b(?:\w+_)?(?:slot|animation|sprite|worker|thread|param|field|value|word|entry"
+                                  r"|handle|object|data|item|array|buffer|pointer|unknown|unk)_?\d\b"),
     "address-name": re.compile(r"\b[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)*_(?:00)?[45][0-9a-f]{5}\b"),
     # Any other identifier whose last component is a hex offset or size
     # (`operand_10`, `timer_12400`, `draw_mesh_2425`); the suffix has a digit.
-    "offset-suffix": re.compile(r"\b(?!(?:%s)_)[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)*?_(?:0x)?"
+    "offset-suffix": re.compile(r"\b(?!(?:%s)_[0-9a-f]{2,7}\b)[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)*?_(?:0x)?"
                                 r"(?=[0-9a-f]*[0-9])[0-9a-f]{2,7}(?:_to_[0-9a-f]+)?\b(?<!_00[45][0-9a-f]{5})" % WORDS),
     "view-overlay": re.compile(r"\bNative[A-Za-z0-9]*View\b"),
     "native-name": re.compile(r"\b(?:Native[A-Z][A-Za-z0-9]*|native_[A-Za-z0-9_]+)\b(?<!View)"),

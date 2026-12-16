@@ -4,8 +4,11 @@
 #include "EclDiagnostic.hpp"
 #include "SecureCrt.hpp"
 #include "CaseInsensitiveCrt.hpp"
+#include "FourCC.hpp"
 
 namespace th20 {
+constexpr std::uint32_t archive_magic = four_cc('T', 'H', 'A', '1');
+
 ArchiveOwner::~ArchiveOwner() { close(); }
 
 char* ArchiveOwner::duplicate_name(const char* name) {
@@ -24,7 +27,7 @@ bool ArchiveOwner::load_catalog(const char* name) {
     if (!stream->open(name,archive_read_mode)) goto fail;
     if (!stream->read(&header,sizeof(header))) goto fail;
     archive_decrypt(reinterpret_cast<std::uint8_t*>(&header),sizeof(header),0x1b,0x37,16,16);
-    if (header.magic!=0x31414854) goto fail;
+    if (header.magic!=archive_magic) goto fail;
     header.decoded_size-=123456789;
     header.stored_size-=987654321;
     count=header.count-135792468;

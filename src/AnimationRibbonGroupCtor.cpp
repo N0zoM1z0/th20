@@ -5,5 +5,5 @@
 namespace th20 {
 EffectLineSparkInf::EffectLineSparkInf(SprtInf* owner)
     : SprtFuncBaseInf(owner), length_float(0.0f), age(),
-      resource_token_b5c(nullptr) {}
+      unread_effect_token(nullptr) {}
 } // namespace th20

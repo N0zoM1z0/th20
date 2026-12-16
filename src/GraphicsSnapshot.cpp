@@ -92,7 +92,7 @@ std::int32_t snapshot_worker(void*) {
 }
 
 std::int32_t Graphics::write_snapshot(const char* filename) {
-    worker_1.close_and_join();
+    snapshot_thread.close_and_join();
     IDirect3DSurface9* back_buffer = nullptr;
     ecl_diagnostic_hint("SnapShot! %s\n", filename);
     device->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &back_buffer);
@@ -117,7 +117,7 @@ std::int32_t Graphics::write_snapshot(const char* filename) {
         {
             back_buffer->UnlockRect();
         }
-        process_graphics.worker_1.start(snapshot_worker, static_cast<void*>(nullptr));
+        process_graphics.snapshot_thread.start(snapshot_worker, static_cast<void*>(nullptr));
         break;
     }
     default:

@@ -34,24 +34,24 @@ std::int32_t LaserInfiniteInf::initialize_laser(const void* input) {
     }
     }
 
-    animation_0.reset();
-    animation_0.set_sprite_remap_callback(&laser_infinite_animation_script_callback);
-    animation_0.user_data = this;
-    context->laser_controller()->file->load_script(&animation_0, type_to_script(bullet_type));
-    animation_0.interrupt(2);
-    animation_0.update();
-    set_animation_blend_additive(&animation_0);
-    animation_0.base.flags.modes.animation_mode = anm_draw_mode::quad_rotated;
-    animation_0.base.flags.horizontal_anchor = anm_horizontal_anchor::center;
-    animation_0.base.flags.vertical_anchor = anm_vertical_anchor::bottom;
-    animation_0.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
+    body_animation.reset();
+    body_animation.set_sprite_remap_callback(&laser_infinite_animation_script_callback);
+    body_animation.user_data = this;
+    context->laser_controller()->file->load_script(&body_animation, type_to_script(bullet_type));
+    body_animation.interrupt(2);
+    body_animation.update();
+    set_animation_blend_additive(&body_animation);
+    body_animation.base.flags.modes.animation_mode = anm_draw_mode::quad_rotated;
+    body_animation.base.flags.horizontal_anchor = anm_horizontal_anchor::center;
+    body_animation.base.flags.vertical_anchor = anm_vertical_anchor::bottom;
+    body_animation.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
 
-    context->laser_controller()->file->bind_animation(&animation_1, parameters.color + 0x3a);
-    animation_1.interrupt(2);
-    animation_1.update();
-    set_animation_blend_additive(&animation_1);
-    animation_1.base.flags.modes.animation_mode = anm_draw_mode::quad_rotated;
-    animation_1.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
+    context->laser_controller()->file->bind_animation(&origin_animation, parameters.color + 0x3a);
+    origin_animation.interrupt(2);
+    origin_animation.update();
+    set_animation_blend_additive(&origin_animation);
+    origin_animation.base.flags.modes.animation_mode = anm_draw_mode::quad_rotated;
+    origin_animation.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
 
     if (parameters.sound >= 0) process_sound.request_effect_at(parameters.sound, 0.0f);
 

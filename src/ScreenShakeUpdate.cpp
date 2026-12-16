@@ -1,4 +1,4 @@
-// ScreenInf mode-1 shake callback (0x004249F0). The shake offsets are
+// ScreenInf shake callback (0x004249F0). The shake offsets are
 // written into the Graphics ViewportState::points fields.
 #include "ScreenInf.hpp"
 #include "WindowState.hpp"
@@ -12,14 +12,14 @@ std::int32_t __cdecl screen_update_shake(void* task) {
     if (screen_effect_cancel_frames!=0) return 7;
     static_cast<ScreenInf*>(task)->timer++;
     if (static_cast<ScreenInf*>(task)->timer.at_least(
-            static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->param1))) return 7;
+            static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->duration))) return 7;
 
-    float amplitude=static_cast<ScreenInf*>(task)->timer.fraction()*static_cast<float>(static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->param3)-
-        static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->param2));
+    float amplitude=static_cast<ScreenInf*>(task)->timer.fraction()*static_cast<float>(static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->shake_end_amplitude)-
+        static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->shake_start_amplitude));
     amplitude/=static_cast<float>(static_cast<std::int32_t>(
-        static_cast<ScreenInf*>(task)->param1));
+        static_cast<ScreenInf*>(task)->duration));
     amplitude+=static_cast<float>(static_cast<std::int32_t>(
-        static_cast<ScreenInf*>(task)->param2));
+        static_cast<ScreenInf*>(task)->shake_start_amplitude));
 
     switch (progress_random.bounded(3)) {
     case 0:

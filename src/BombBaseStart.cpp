@@ -9,7 +9,7 @@ namespace th20 {
 std::int32_t BombBaseInf::start(std::int32_t index) {
     select_context(index);
     age = 0;
-    unread_ac = 0u;
+    unread_cleared_animation = 0u;
     context->card()->refresh();
     auto* enemies = context->enemy_controller();
     enemies->add_bomb_count(1);

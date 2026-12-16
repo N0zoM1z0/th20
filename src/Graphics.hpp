@@ -20,7 +20,7 @@ struct GraphicsFlags {
     std::uint32_t device_recreated:1;
     std::uint32_t unused_after_device_recreated:1;
     // 1 after WM_CLOSE or scene release; loaders stop waiting and the
-    // graphics update node requests scene 3 once worker_0 has finished.
+    // graphics update node requests the quit scene once sub_thread has finished.
     std::uint32_t shutdown_request:2;
     std::uint32_t unused_after_shutdown_request:1, unused_before_redirect:1;
     // While set, request_scene replaces every requested scene with 2.
@@ -52,11 +52,14 @@ struct Graphics {
     graphics_api::Resource* overlay_target;
     graphics_api::Resource* back_buffer;
     std::uint32_t unused_after_back_buffer;
-    SprtInf* surface_sprite_0;
-    SprtInf* surface_sprite_1;
-    SprtInf* surface_sprite_2;
-    SprtInf* surface_sprite_3;
-    SprtInf* surface_sprite_4;
+    // text.anm sprites that composite the render targets: the scene,
+    // overlay and front passes, and the window frame around the playfield
+    // (game_frame_sprite in game scenes, menu_frame_sprite elsewhere).
+    SprtInf* scene_surface_sprite;
+    SprtInf* overlay_surface_sprite;
+    SprtInf* front_surface_sprite;
+    SprtInf* game_frame_sprite;
+    SprtInf* menu_frame_sprite;
     std::uint32_t unused_after_surface_sprites;
     // Particle effect spawned with the title transition; GameInf
     // start cancels it.
@@ -85,7 +88,9 @@ struct Graphics {
     std::uint8_t* snapshot_pixels;
     std::int32_t snapshot_pitch;
     char snapshot_path[260];
-    Worker worker_0, worker_1;
+    // sub_thread runs start_background_task loaders ("StartSubThread");
+    // snapshot_thread writes screenshots.
+    Worker sub_thread, snapshot_thread;
     std::uint32_t scene_update_block, loading_transition_state;
     // Cached D3DRS_FOGENABLE value; each drawn frame stores 0xFF so the next
     // fog enable or disable reaches the device.
@@ -163,7 +168,7 @@ static_assert(sizeof(Graphics)==0xde8);
 static_assert(offsetof(Graphics,configuration)==0x1c8);
 static_assert(offsetof(Graphics,viewports)==0x278);
 static_assert(offsetof(Graphics,device_caps)==0xb54);
-static_assert(offsetof(Graphics,worker_0)==0xd90);
+static_assert(offsetof(Graphics,sub_thread)==0xd90);
 static_assert(offsetof(Graphics,update_duration)==0xdd8);
 static_assert(offsetof(Graphics,presentation)==0xe4);
 static_assert(offsetof(Graphics,back_buffer)==0x1a4);

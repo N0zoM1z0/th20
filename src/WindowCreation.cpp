@@ -132,17 +132,17 @@ LRESULT CALLBACK window_procedure(HWND window, UINT message, WPARAM wparam, LPAR
                 window_state.set_device_reset(1);
                 switch (window_state.display_mode()) {
                 case display_mode::windowed_small:
-                    window_state.set_display_mode(0);
+                    window_state.set_display_mode(display_mode::fullscreen_small);
                     break;
                 case display_mode::windowed_medium:
-                    window_state.set_display_mode(1);
+                    window_state.set_display_mode(display_mode::fullscreen_medium);
                     break;
                 case display_mode::windowed_large:
                 default:
-                    window_state.set_display_mode(2);
+                    window_state.set_display_mode(display_mode::fullscreen_large);
                     break;
                 case display_mode::windowed_extra_large:
-                    window_state.set_display_mode(2);
+                    window_state.set_display_mode(display_mode::fullscreen_large);
                     break;
                 }
                 break;
@@ -155,55 +155,55 @@ LRESULT CALLBACK window_procedure(HWND window, UINT message, WPARAM wparam, LPAR
             window_state.set_device_reset(1);
             switch (window_state.display_mode()) {
             case display_mode::windowed_small:
-                window_state.set_display_mode(0);
+                window_state.set_display_mode(display_mode::fullscreen_small);
                 break;
             case display_mode::windowed_medium:
-                window_state.set_display_mode(1);
+                window_state.set_display_mode(display_mode::fullscreen_medium);
                 break;
             case display_mode::windowed_large:
-                window_state.set_display_mode(2);
+                window_state.set_display_mode(display_mode::fullscreen_large);
                 break;
             case display_mode::windowed_extra_large:
-                window_state.set_display_mode(2);
+                window_state.set_display_mode(display_mode::fullscreen_large);
                 break;
             case display_mode::windowed_huge:
-                window_state.set_display_mode(2);
+                window_state.set_display_mode(display_mode::fullscreen_large);
                 break;
             case display_mode::fullscreen_small:
-                window_state.set_display_mode(3);
+                window_state.set_display_mode(display_mode::windowed_small);
                 break;
             case display_mode::fullscreen_medium:
-                window_state.set_display_mode(4);
+                window_state.set_display_mode(display_mode::windowed_medium);
                 break;
             case display_mode::fullscreen_large:
                 if (process_graphics.configuration.scale_choice == scale_choice::huge) {
-                    window_state.set_display_mode(7);
+                    window_state.set_display_mode(display_mode::windowed_huge);
                 } else if (process_graphics.configuration.scale_choice == scale_choice::extra_large) {
-                    window_state.set_display_mode(6);
+                    window_state.set_display_mode(display_mode::windowed_extra_large);
                 } else {
-                    window_state.set_display_mode(5);
+                    window_state.set_display_mode(display_mode::windowed_large);
                 }
                 break;
             case display_mode::desktop_snapped:
             case display_mode::desktop_stretched:
                 switch (process_graphics.configuration.scale_choice) {
                 case scale_choice::standard:
-                    window_state.set_display_mode(3);
+                    window_state.set_display_mode(display_mode::windowed_small);
                     break;
                 case scale_choice::medium:
-                    window_state.set_display_mode(4);
+                    window_state.set_display_mode(display_mode::windowed_medium);
                     break;
                 case scale_choice::large:
-                    window_state.set_display_mode(5);
+                    window_state.set_display_mode(display_mode::windowed_large);
                     break;
                 case scale_choice::extra_large:
-                    window_state.set_display_mode(6);
+                    window_state.set_display_mode(display_mode::windowed_extra_large);
                     break;
                 case scale_choice::huge:
-                    window_state.set_display_mode(7);
+                    window_state.set_display_mode(display_mode::windowed_huge);
                     break;
                 case scale_choice::desktop:
-                    window_state.set_display_mode(5);
+                    window_state.set_display_mode(display_mode::windowed_large);
                     break;
                 }
                 break;

@@ -30,7 +30,7 @@ create_default:
         snapshot->file_buffer=static_cast<std::uint8_t*>(process_allocator->allocate_bytes(
             sizeof(ProgressFileHeader), progress_file_header_label));
         std::memset(snapshot->file_buffer, 0, sizeof(ProgressFileHeader));
-        reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->magic=0x32304854;
+        reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->magic=progress_file_magic;
         reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->version=4;
         reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->unchecked_constant=0x100;
         reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->spell_size=sizeof(ProgressSpell);
@@ -38,7 +38,7 @@ create_default:
         reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->metadata_size=sizeof(ProgressMetadata);
         reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->snapshot_size=sizeof(ProgressSnapshot);
     } else {
-        if (reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->magic!=0x32304854 ||
+        if (reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->magic!=progress_file_magic ||
             reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->version!=4 ||
             reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->compressed_size!=snapshot->file_size-static_cast<std::uint32_t>(sizeof(ProgressFileHeader)) ||
             reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->spell_size!=sizeof(ProgressSpell) ||
@@ -60,7 +60,7 @@ create_default:
         std::int32_t remaining=reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->decoded_size;
         auto* cursor=reinterpret_cast<ProgressRecordHeader*>(snapshot->decoded_buffer);
         while (remaining>0) {
-            if (cursor->magic==0x5243) {
+            if (cursor->magic==progress_profile_magic) {
                 if (cursor->version==1 && cursor->calculate_checksum(sizeof(ProgressProfile))==cursor->checksum &&
                     cursor->size==sizeof(ProgressProfile)) {
                     auto* profile=reinterpret_cast<ProgressProfile*>(cursor);
@@ -68,7 +68,7 @@ create_default:
                         snapshot->profiles[profile->character][profile->profile_index]=*profile;
                     } else snapshot->fallback=*profile;
                 }
-            } else if (cursor->magic==0x5453) {
+            } else if (cursor->magic==progress_metadata_magic) {
                 if (cursor->version==2 && cursor->calculate_checksum(sizeof(ProgressMetadata))==cursor->checksum &&
                     cursor->size==sizeof(ProgressMetadata)) {
                     snapshot->metadata=*reinterpret_cast<ProgressMetadata*>(cursor);

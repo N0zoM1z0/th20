@@ -34,14 +34,14 @@ std::uint32_t InputDevice::poll() {
                 process_input_inf->set_last_input_kind(kind);
             switch (kind) {
             case input_device_kind::keyboard: {
-                flags |= (raw[bindings.keyboard.slot4] & 0x80) ? input_button::up : 0;
-                flags |= (raw[bindings.keyboard.slot5] & 0x80) ? input_button::down : 0;
-                flags |= (raw[bindings.keyboard.slot6] & 0x80) ? input_button::left : 0;
-                flags |= (raw[bindings.keyboard.slot7] & 0x80) ? input_button::right : 0;
-                flags |= (raw[bindings.keyboard.slot0] & 0x80) ? input_button::shot : 0;
-                flags |= (raw[bindings.keyboard.slot1] & 0x80) ? input_button::bomb : 0;
-                flags |= (raw[bindings.keyboard.slot2] & 0x80) ? input_button::focus : 0;
-                flags |= (raw[bindings.keyboard.slot3] & 0x80) ? input_button::pause : 0;
+                flags |= (raw[bindings.keyboard.up] & 0x80) ? input_button::up : 0;
+                flags |= (raw[bindings.keyboard.down] & 0x80) ? input_button::down : 0;
+                flags |= (raw[bindings.keyboard.left] & 0x80) ? input_button::left : 0;
+                flags |= (raw[bindings.keyboard.right] & 0x80) ? input_button::right : 0;
+                flags |= (raw[bindings.keyboard.shot] & 0x80) ? input_button::shot : 0;
+                flags |= (raw[bindings.keyboard.bomb] & 0x80) ? input_button::bomb : 0;
+                flags |= (raw[bindings.keyboard.focus] & 0x80) ? input_button::focus : 0;
+                flags |= (raw[bindings.keyboard.pause] & 0x80) ? input_button::pause : 0;
                 flags |= (raw[VK_RETURN] & 0x80) ? input_button::enter : 0;
                 flags |= (raw[VK_HOME] & 0x80) ? input_button::snapshot : 0;
                 flags |= (raw['P'] & 0x80) ? input_button::snapshot : 0;
@@ -76,10 +76,10 @@ std::uint32_t InputDevice::poll() {
             if (pad_bits & xinput_pad::down) flags |= input_button::down;
             if (pad_bits & xinput_pad::left) flags |= input_button::left;
             if (pad_bits & xinput_pad::right) flags |= input_button::right;
-            if (pad_bits & xinput_button_masks[bindings.alternate_pad.slot0]) flags |= input_button::shot;
-            if (pad_bits & xinput_button_masks[bindings.alternate_pad.slot1]) flags |= input_button::bomb;
-            if (pad_bits & xinput_button_masks[bindings.alternate_pad.slot2]) flags |= input_button::focus;
-            if (pad_bits & xinput_button_masks[bindings.alternate_pad.slot3]) flags |= input_button::pause;
+            if (pad_bits & xinput_button_masks[bindings.alternate_pad.shot]) flags |= input_button::shot;
+            if (pad_bits & xinput_button_masks[bindings.alternate_pad.bomb]) flags |= input_button::bomb;
+            if (pad_bits & xinput_button_masks[bindings.alternate_pad.focus]) flags |= input_button::focus;
+            if (pad_bits & xinput_button_masks[bindings.alternate_pad.pause]) flags |= input_button::pause;
 
             if (state.Gamepad.wButtons & XINPUT_GAMEPAD_A) raw[0] = 0x80;
             if (state.Gamepad.wButtons & XINPUT_GAMEPAD_B) raw[1] = 0x80;
@@ -121,10 +121,10 @@ std::uint32_t InputDevice::poll() {
         if (FAILED(status))
             return flags;
 
-        map_input_byte(&flags, bindings.pad.slot0, input_button::shot, joystick.rgbButtons);
-        map_input_byte(&flags, bindings.pad.slot1, input_button::bomb, joystick.rgbButtons);
-        map_input_byte(&flags, bindings.pad.slot3, input_button::pause, joystick.rgbButtons);
-        map_input_byte(&flags, bindings.pad.slot2, input_button::focus, joystick.rgbButtons);
+        map_input_byte(&flags, bindings.pad.shot, input_button::shot, joystick.rgbButtons);
+        map_input_byte(&flags, bindings.pad.bomb, input_button::bomb, joystick.rgbButtons);
+        map_input_byte(&flags, bindings.pad.pause, input_button::pause, joystick.rgbButtons);
+        map_input_byte(&flags, bindings.pad.focus, input_button::focus, joystick.rgbButtons);
 
         flags |= joystick.lX > static_cast<std::int16_t>(process_graphics.configuration.pad_axis_threshold_x) ? input_button::right : 0;
         flags |= joystick.lX < -static_cast<std::int16_t>(process_graphics.configuration.pad_axis_threshold_x) ? input_button::left : 0;

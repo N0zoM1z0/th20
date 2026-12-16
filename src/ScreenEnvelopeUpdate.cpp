@@ -1,4 +1,4 @@
-// ScreenInf mode-0 envelope callback (0x004244C0). Screen values are
+// ScreenInf envelope callback (0x004244C0). Screen values are
 // written into the Graphics viewport points.
 #include "SystemProtocol.hpp"
 #include "ScreenInf.hpp"
@@ -27,31 +27,31 @@ std::int32_t __cdecl screen_update_envelope(void* task) {
     reinterpret_cast<ScreenInf*>(task)->timer++;
     float progress;
     if (reinterpret_cast<ScreenInf*>(task)->timer.less_than(
-            static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->param2))) {
+            static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->envelope_rise))) {
         progress=reinterpret_cast<ScreenInf*>(task)->timer.fraction()/
-            static_cast<float>(static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->param2));
+            static_cast<float>(static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->envelope_rise));
     } else {
         if (static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->timer)<
-            static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->param2)+
-            static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->param3)) {
+            static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->envelope_rise)+
+            static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->envelope_hold)) {
             progress=1.0f;
         } else {
             if (static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->timer)<
-                static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->param2)+
-                static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->param3)+
-                static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->param4)) {
+                static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->envelope_rise)+
+                static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->envelope_hold)+
+                static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->envelope_fall)) {
                 progress=static_cast<float>(
-                    reinterpret_cast<ScreenInf*>(task)->param2+
-                    reinterpret_cast<ScreenInf*>(task)->param3+
-                    reinterpret_cast<ScreenInf*>(task)->param4-
+                    reinterpret_cast<ScreenInf*>(task)->envelope_rise+
+                    reinterpret_cast<ScreenInf*>(task)->envelope_hold+
+                    reinterpret_cast<ScreenInf*>(task)->envelope_fall-
                     static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->timer))/
-                    static_cast<float>(reinterpret_cast<ScreenInf*>(task)->param4);
+                    static_cast<float>(reinterpret_cast<ScreenInf*>(task)->envelope_fall);
             } else {
                 return 7;
             }
         }
     }
-    progress=static_cast<float>(static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->param1))*progress;
+    progress=static_cast<float>(static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->envelope_strength))*progress;
 
     switch (progress_random.bounded(3)) {
     case 0:

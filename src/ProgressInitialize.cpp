@@ -9,7 +9,7 @@ const char progress_score_default_name[]="--------";
 extern const char progress_metadata_default_name[]="        ";
 
 void ProgressProfile::initialize() {
-    header.magic=0x5243;
+    header.magic=progress_profile_magic;
     header.version=1;
     header.size=sizeof(ProgressProfile);
     for (std::int32_t difficulty=0; difficulty<7; ++difficulty) {
@@ -32,7 +32,7 @@ void ProgressProfile::initialize() {
 }
 
 void ProgressMetadata::initialize() {
-    header.magic=0x5453;
+    header.magic=progress_metadata_magic;
     header.version=2;
     header.size=sizeof(ProgressMetadata);
     strcpy_s(name, sizeof(name), progress_metadata_default_name);

@@ -47,7 +47,7 @@ std::int32_t SprtCtrlInf::draw_billboard_fog(SprtInf* animation) {
                   animation->base.position_offset - process_graphics.current_viewport->position;
     if (animation->base.flags.placement_bits.viewport_placement_mode && animation->parent==nullptr) {
         camera_vector.x+=static_cast<float>(window_state.scaled_width)/2.0f;
-        camera_vector.y+=(static_cast<float>(window_state.scaled_height)-constants::four_hundred_forty_eight)/2.0f;
+        camera_vector.y+=(static_cast<float>(window_state.scaled_height)-constants::playfield_height)/2.0f;
     }
     float depth=animation_depth(camera_vector);
     Mode6PackedColor main_color, other_color;

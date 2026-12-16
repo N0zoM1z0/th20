@@ -67,9 +67,9 @@ std::int32_t ItemInf::update_main() {
                     if (link->node_access()->velocity.y > constants::two) {
                         link->node_access()->velocity.y = 2.0f;
                     }
-                    if (link->node_access()->position.y > 16.0f + constants::four_hundred_forty_eight + constants::eight ||
+                    if (link->node_access()->position.y > 16.0f + constants::playfield_height + constants::eight ||
                         scalar_math::absolute(link->node_access()->position.x) >=
-                            constants::three_hundred_eighty_four / constants::two + constants::eight) {
+                            constants::playfield_width / constants::two + constants::eight) {
                         link->node_access()->retire();
                         continue;
                     }
@@ -80,9 +80,9 @@ std::int32_t ItemInf::update_main() {
                 if (link->node_access()->velocity.y >= constants::zero) {
                     link->node_access()->state = item_state::falling;
                 }
-                if (link->node_access()->position.y > 16.0f + constants::four_hundred_forty_eight + constants::eight ||
+                if (link->node_access()->position.y > 16.0f + constants::playfield_height + constants::eight ||
                     scalar_math::absolute(link->node_access()->position.x) >=
-                        constants::three_hundred_eighty_four / constants::two + constants::eight) {
+                        constants::playfield_width / constants::two + constants::eight) {
                     link->node_access()->retire();
                     continue;
                 }

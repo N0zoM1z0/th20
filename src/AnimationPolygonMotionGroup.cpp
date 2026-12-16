@@ -1,5 +1,6 @@
 // Polygon group draw, tick, configuration and registration. The
 // three-segment std::array supplies the segment accessors.
+#include "AnimationProtocol.hpp"
 #include "PolygonSegment.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
@@ -63,23 +64,23 @@ std::int32_t EffectLineSpark2Inf::configure(
     fixed_position = config.position;
     follow_animation = config.follow_animation;
     age = 0;
-    auto* const array0 = &segments;
-    PolygonSegment* const slot0 = &(*array0)[0];
-    slot0->initialize_palette(0x8040F010u);
-    auto* const array1 = &segments;
-    PolygonSegment* const slot1 = &(*array1)[1];
-    slot1->initialize_palette(0xFF20F000u);
-    auto* const array2 = &segments;
-    PolygonSegment* const slot2 = &(*array2)[2];
-    slot2->initialize_palette(0x80FF1010u);
-    SprtInf* const animation0 = animation;
-    animation0->set_position(config.position);
-    SprtInf* const animation1 = animation;
-    animation1->set_layer(11);
-    SprtInf* const animation2 = animation;
-    animation2->fade_alpha(30,0,255,0);
-    SprtInf* const animation3 = animation;
-    animation3->set_blend_mode(1);
+    auto* const first_segments = &segments;
+    PolygonSegment* const first_segment = &(*first_segments)[0];
+    first_segment->initialize_palette(0x8040F010u);
+    auto* const second_segments = &segments;
+    PolygonSegment* const second_segment = &(*second_segments)[1];
+    second_segment->initialize_palette(0xFF20F000u);
+    auto* const third_segments = &segments;
+    PolygonSegment* const third_segment = &(*third_segments)[2];
+    third_segment->initialize_palette(0x80FF1010u);
+    SprtInf* const positioned = animation;
+    positioned->set_position(config.position);
+    SprtInf* const layered = animation;
+    layered->set_layer(11);
+    SprtInf* const faded = animation;
+    faded->fade_alpha(30,0,255,0);
+    SprtInf* const blended = animation;
+    blended->set_blend_mode(anm_blend_mode::additive);
     return 0;
 }
 

@@ -45,14 +45,14 @@ void WeaponStoneInf::update_progress_mesh() {
                 for (std::int32_t row=0;row<mesh->rows;++row) {
                     FVector radial_offset=*point-center;
                     float distance=bullet_velocity_magnitude(radial_offset);
-                    if (-(constants::three_hundred_eighty_four+constants::thirty_two)/
+                    if (-(constants::playfield_width+constants::thirty_two)/
                         constants::two+
                         static_cast<float>(window_state.mesh_view_x(view_index))>point->x ||
-                        point->x>((constants::three_hundred_eighty_four+constants::thirty_two)/
+                        point->x>((constants::playfield_width+constants::thirty_two)/
                         constants::two)+
                         static_cast<float>(window_state.mesh_view_x(view_index)) ||
                         static_cast<float>(window_state.mesh_view_y(view_index)-32)>point->y ||
-                        point->y>constants::four_hundred_forty_eight+constants::thirty_two+
+                        point->y>constants::playfield_height+constants::thirty_two+
                         static_cast<float>(window_state.mesh_view_y(view_index))) {
                         goto next_vertex;
                     }
@@ -81,16 +81,16 @@ void WeaponStoneInf::update_progress_mesh() {
                             distance*constants::half*radial_offset.y;
                         vertex->position+=radial_offset;
 
-                        if (-(constants::three_hundred_eighty_four+constants::thirty_two)/
+                        if (-(constants::playfield_width+constants::thirty_two)/
                             constants::two+
                             static_cast<float>(window_state.mesh_view_x(view_index))>vertex->position.x) {
-                            vertex->position.x=-(constants::three_hundred_eighty_four+constants::thirty_two)/
+                            vertex->position.x=-(constants::playfield_width+constants::thirty_two)/
                             constants::two+
                             static_cast<float>(window_state.mesh_view_x(view_index));
-                        } else if (vertex->position.x>(constants::three_hundred_eighty_four+constants::thirty_two)/
+                        } else if (vertex->position.x>(constants::playfield_width+constants::thirty_two)/
                             constants::two+
                             static_cast<float>(window_state.mesh_view_x(view_index))) {
-                            vertex->position.x=(constants::three_hundred_eighty_four+constants::thirty_two)/
+                            vertex->position.x=(constants::playfield_width+constants::thirty_two)/
                             constants::two+
                             static_cast<float>(window_state.mesh_view_x(view_index));
                         }
@@ -98,9 +98,9 @@ void WeaponStoneInf::update_progress_mesh() {
                         if (static_cast<float>(window_state.mesh_view_y(view_index)-32)>vertex->position.y) {
                             vertex->position.y=static_cast<float>(window_state.mesh_view_y(view_index))+
                             constants::negative_thirty_two;
-                        } else if (vertex->position.y>constants::four_hundred_forty_eight+constants::thirty_two+
+                        } else if (vertex->position.y>constants::playfield_height+constants::thirty_two+
                             static_cast<float>(window_state.mesh_view_y(view_index))) {
-                            vertex->position.y=constants::four_hundred_forty_eight+constants::thirty_two+
+                            vertex->position.y=constants::playfield_height+constants::thirty_two+
                             static_cast<float>(window_state.mesh_view_y(view_index));
                         }
                         vertex->position.z=0.0f;

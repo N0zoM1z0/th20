@@ -1,5 +1,5 @@
 #pragma once
-// ScreenInf: full-screen fade/flash/shake task with a Timer at +0x30.
+// ScreenInf: full-screen fade, flash, shake and envelope task.
 #include "TaskInfo.hpp"
 #include "Timer.hpp"
 #include <cstddef>
@@ -11,13 +11,21 @@ public:
     std::int32_t effect_mode;
     std::uint32_t unread_word;
     std::uint32_t alpha;
-    // The four effect parameters change role with effect_mode (screen_effect):
-    //   fades, solid and hold: param1 frames, param2 ARGB colour;
-    //   flash:                 param1 frames, param3 ARGB colour (alpha on top);
-    //   shake:                 param1 frames, param2 start and param3 end amplitude;
-    //   envelope:              param1 strength, param2 rise, param3 hold and
-    //                          param4 fall frames.
-    std::uint32_t param1,param2,param3,param4,release_requested;
+    // The four creation parameters change role with effect_mode
+    // (screen_effect): fades, solid and hold use duration and color; flash
+    // uses duration, flash_count and flash_color (alpha in the top byte);
+    // shake uses duration and the start/end amplitudes; envelope uses the
+    // strength and the rise, hold and fall frame counts.
+    union { std::uint32_t duration; std::uint32_t envelope_strength; };
+    union {
+        std::uint32_t color;
+        std::uint32_t flash_count;
+        std::uint32_t shake_start_amplitude;
+        std::uint32_t envelope_rise;
+    };
+    union { std::uint32_t flash_color; std::uint32_t shake_end_amplitude; std::uint32_t envelope_hold; };
+    std::uint32_t envelope_fall;
+    std::uint32_t release_requested;
     th20::Timer timer;
     std::uint32_t point_index;
     void initialize(std::int32_t mode,std::uint32_t p1,std::uint32_t p2,

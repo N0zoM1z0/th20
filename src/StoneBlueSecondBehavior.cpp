@@ -33,7 +33,7 @@ void StoneBlueReimu2Inf::start_phase() {
     phase_timer = weapon_phase_duration();
     active = 1;
     phase_animation.retire();
-    phase_y = constants::four_hundred_forty_eight;
+    phase_y = constants::playfield_height;
     FVector position(0.0f, phase_y, 0.0f);
     phase_animation = player(0)->animation_file_ref()->spawn("pl00", 25, position, 0.0f, -1, nullptr);
 }
@@ -41,7 +41,7 @@ void StoneBlueMarisa2Inf::start_phase() {
     phase_timer = weapon_phase_duration();
     active = 1;
     phase_animation.retire();
-    phase_y = constants::four_hundred_forty_eight;
+    phase_y = constants::playfield_height;
     FVector position(0.0f, phase_y, 0.0f);
     phase_animation = player(0)->animation_file_ref()->spawn("pl01", 24, position, 0.0f, -1, nullptr);
 }

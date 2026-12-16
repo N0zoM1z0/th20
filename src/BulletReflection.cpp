@@ -9,10 +9,10 @@ std::int32_t Bullet::reflect_at_y_limit() {
     float upper = context->bullet_controller()->reflection_bounds_ref().y <= 0.0f
         ? commands.at(4).bounds_or_position.y
         : context->bullet_controller()->reflection_bounds_ref().y;
-    if (position.y >= constants::four_hundred_forty_eight/constants::two + upper/constants::two) {
+    if (position.y >= constants::playfield_height/constants::two + upper/constants::two) {
         if (!(commands.at(4).mode_or_edges & boundary_edge::detect_only)) {
             angle = -static_cast<float>(angle);
-            position.y = (constants::four_hundred_forty_eight + upper) - position.y;
+            position.y = (constants::playfield_height + upper) - position.y;
         }
         return 1;
     }
@@ -63,10 +63,10 @@ int Bullet::reflect_at_upper_y() {
     float upper = context->bullet_controller()->reflection_bounds_ref().y <= 0.0f
         ? commands.at(4).bounds_or_position.y
         : context->bullet_controller()->reflection_bounds_ref().y;
-    if (position.y < constants::four_hundred_forty_eight/constants::two - upper/constants::two) {
+    if (position.y < constants::playfield_height/constants::two - upper/constants::two) {
         if (!(commands.at(4).mode_or_edges & boundary_edge::detect_only)) {
             angle = -static_cast<float>(angle);
-            position.y = (constants::four_hundred_forty_eight - upper) - position.y;
+            position.y = (constants::playfield_height - upper) - position.y;
         }
         return 1;
     }

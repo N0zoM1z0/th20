@@ -41,7 +41,7 @@ public:
     union { std::uint32_t unread_length_bits; float length_float; };
     Timer age;
     // Zeroed by the constructor.
-    void* resource_token_b5c;
+    void* unread_effect_token;
     explicit EffectLineSparkInf(SprtInf* owner);
     std::int32_t configure(const RibbonGroupOptions& options,
                                           std::int32_t token);
@@ -52,6 +52,6 @@ static_assert(sizeof(RibbonSegment) == 0x3C0);
 static_assert(sizeof(std::array<RibbonSegment,3>) == 0xB40);
 static_assert(offsetof(EffectLineSparkInf, segments) == 8);
 static_assert(offsetof(EffectLineSparkInf, age) == 0xB4C);
-static_assert(offsetof(EffectLineSparkInf, resource_token_b5c) == 0xB5C);
+static_assert(offsetof(EffectLineSparkInf, unread_effect_token) == 0xB5C);
 static_assert(sizeof(EffectLineSparkInf) == 0xB60);
 } // namespace th20

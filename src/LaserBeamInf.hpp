@@ -20,7 +20,7 @@ public:
     std::int32_t initialize_laser(const void* input) override;
 
     BeamLaserParameters parameters;
-    SprtInf animation_0;
+    SprtInf body_animation;
     float unread_scalar = 0.0f;
     float unread_length_samples[0x200]{};
     std::array<std::byte,0x800> unread_sample_storage{};
@@ -29,7 +29,7 @@ public:
 #if defined(_M_IX86)
 static_assert(sizeof(LaserBeamInf)==0x1d30);
 static_assert(offsetof(LaserBeamInf,parameters)==0x6f8);
-static_assert(offsetof(LaserBeamInf,animation_0)==0x748);
+static_assert(offsetof(LaserBeamInf,body_animation)==0x748);
 static_assert(offsetof(LaserBeamInf,unread_scalar)==0xd2c);
 static_assert(offsetof(LaserBeamInf,unread_length_samples)==0xd30);
 static_assert(offsetof(LaserBeamInf,unread_sample_storage)==0x1530);

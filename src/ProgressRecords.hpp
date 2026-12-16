@@ -3,6 +3,12 @@
 #include <cstdint>
 
 namespace th20 {
+// Record tags as stored on disk: "CR" profile records and the "ST"
+// metadata record.
+constexpr std::uint16_t progress_profile_magic = 'C' | ('R' << 8);
+constexpr std::uint16_t progress_metadata_magic = 'S' | ('T' << 8);
+static_assert(progress_profile_magic == 0x5243 && progress_metadata_magic == 0x5453);
+
 // Common CR/ST disk prefix, independently used by parsing and checksums.
 struct ProgressRecordHeader {
     std::uint16_t magic, version;

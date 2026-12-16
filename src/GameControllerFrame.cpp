@@ -64,10 +64,10 @@ std::int32_t GameInf::update() {
     current_front->advance_frame();
     if (game_flags.bits >> game_flag::paused_bit & 1u) return 3;
     if (game_flags.bits >> game_flag::gameplay_halted_bit & 1u) return 3;
-    process_graphics.surface_sprite_0->update();
-    process_graphics.surface_sprite_1->update();
-    process_graphics.surface_sprite_2->update();
-    process_graphics.surface_sprite_3->update();
+    process_graphics.scene_surface_sprite->update();
+    process_graphics.overlay_surface_sprite->update();
+    process_graphics.front_surface_sprite->update();
+    process_graphics.game_frame_sprite->update();
     player_record(0)->frame_hook();
     player_table().add_stage_frames(0);
     player_table().add_music_frames(0);

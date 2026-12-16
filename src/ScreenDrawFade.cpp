@@ -8,7 +8,7 @@ std::int32_t __cdecl screen_draw_fade(void* task) {
         static_cast<float>(window_state.scaled_height)};
     screen_draw_rect(&rectangle,
         (static_cast<ScreenInf*>(task)->alpha<<24)|
-        static_cast<ScreenInf*>(task)->param2);
+        static_cast<ScreenInf*>(task)->color);
     return 1;
 }
 }

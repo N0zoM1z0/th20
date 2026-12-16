@@ -43,16 +43,16 @@ public:
 
     InfiniteLaserParameters parameters;
     std::uint32_t unread_reset_word = 0;
-    SprtInf animation_0;
-    SprtInf animation_1;
+    SprtInf body_animation;
+    SprtInf origin_animation;
 };
 
 #if defined(_M_IX86)
 static_assert(sizeof(LaserInfiniteInf)==0x1338);
 static_assert(offsetof(LaserInfiniteInf,parameters)==0x6f8);
 static_assert(offsetof(LaserInfiniteInf,unread_reset_word)==0x76c);
-static_assert(offsetof(LaserInfiniteInf,animation_0)==0x770);
-static_assert(offsetof(LaserInfiniteInf,animation_1)==0xd54);
+static_assert(offsetof(LaserInfiniteInf,body_animation)==0x770);
+static_assert(offsetof(LaserInfiniteInf,origin_animation)==0xd54);
 #endif
 
 } // namespace th20

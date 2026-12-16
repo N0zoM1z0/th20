@@ -45,17 +45,17 @@ public:
     std::int32_t advance_repeated_speed_angle() override;
 
     LineLaserParameters parameters;
-    SprtInf animation_0;
-    SprtInf animation_1;
-    SprtInf animation_2;
+    SprtInf body_animation;
+    SprtInf origin_animation;
+    SprtInf endpoint_animation;
 };
 
 #if defined(_M_IX86)
 static_assert(sizeof(LaserLineInf)==0x18f8);
 static_assert(offsetof(LaserLineInf,parameters)==0x6f8);
-static_assert(offsetof(LaserLineInf,animation_0)==0x74c);
-static_assert(offsetof(LaserLineInf,animation_1)==0xd30);
-static_assert(offsetof(LaserLineInf,animation_2)==0x1314);
+static_assert(offsetof(LaserLineInf,body_animation)==0x74c);
+static_assert(offsetof(LaserLineInf,origin_animation)==0xd30);
+static_assert(offsetof(LaserLineInf,endpoint_animation)==0x1314);
 #endif
 
 } // namespace th20

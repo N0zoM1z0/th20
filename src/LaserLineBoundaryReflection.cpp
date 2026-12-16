@@ -31,10 +31,10 @@ std::int32_t LaserLineInf::reflect_at_bounds() {
             }
             changed = 1;
         }
-        if ((commands.at(4).counter_or_edges & boundary_edge::bottom) != 0 && endpoint.y > constants::four_hundred_forty_eight) {
+        if ((commands.at(4).counter_or_edges & boundary_edge::bottom) != 0 && endpoint.y > constants::playfield_height) {
             if ((commands.at(4).counter_or_edges & boundary_edge::detect_only) == 0) {
                 geometry::segment_intersection_point(parameters.position.x, parameters.position.y,
-                    constants::negative_two_hundred_fifty_six, constants::four_hundred_forty_eight, constants::two_hundred_fifty_six, constants::four_hundred_forty_eight,
+                    constants::negative_two_hundred_fifty_six, constants::playfield_height, constants::two_hundred_fifty_six, constants::playfield_height,
                     endpoint.x, endpoint.y, position.x, position.y);
                 parameters.position.z = 0;
                 parameters.angle = -angle;
@@ -45,11 +45,11 @@ std::int32_t LaserLineInf::reflect_at_bounds() {
             changed = 1;
         }
         if ((commands.at(4).counter_or_edges & boundary_edge::left) != 0 &&
-            endpoint.x < constants::negative_three_hundred_eighty_four / constants::two) {
+            endpoint.x < constants::negative_playfield_width / constants::two) {
             if ((commands.at(4).counter_or_edges & boundary_edge::detect_only) == 0) {
                 geometry::segment_intersection_point(parameters.position.x, parameters.position.y,
-                    constants::negative_three_hundred_eighty_four / constants::two, -192.0f,
-                    constants::negative_three_hundred_eighty_four / constants::two, constants::four_hundred_forty_eight + 192.0f,
+                    constants::negative_playfield_width / constants::two, -192.0f,
+                    constants::negative_playfield_width / constants::two, constants::playfield_height + 192.0f,
                     endpoint.x, endpoint.y, position.x, position.y);
                 parameters.position.z = 0;
                 parameters.angle = normalize_angle(-angle - constants::pi);
@@ -60,11 +60,11 @@ std::int32_t LaserLineInf::reflect_at_bounds() {
             changed = 1;
         }
         if ((commands.at(4).counter_or_edges & boundary_edge::right) != 0 &&
-            endpoint.x > constants::three_hundred_eighty_four / constants::two) {
+            endpoint.x > constants::playfield_width / constants::two) {
             if ((commands.at(4).counter_or_edges & boundary_edge::detect_only) == 0) {
                 geometry::segment_intersection_point(parameters.position.x, parameters.position.y,
-                    constants::three_hundred_eighty_four / constants::two, -192.0f,
-                    constants::three_hundred_eighty_four / constants::two, constants::four_hundred_forty_eight + 192.0f,
+                    constants::playfield_width / constants::two, -192.0f,
+                    constants::playfield_width / constants::two, constants::playfield_height + 192.0f,
                     endpoint.x, endpoint.y, position.x, position.y);
                 parameters.position.z = 0;
                 parameters.angle = normalize_angle(-angle - constants::pi);

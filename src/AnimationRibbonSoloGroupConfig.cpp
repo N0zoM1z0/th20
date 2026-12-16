@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "RibbonSoloGroup.hpp"
 #include "Animation.hpp"
 #include "Vector3.hpp"
@@ -13,7 +14,7 @@ static_assert(offsetof(RibbonSoloGroupOptions,length_bits)==0x24);
 
 std::int32_t EffectFanSparkInf::configure(
         const RibbonSoloGroupOptions& config,std::int32_t token) {
-    resource_token_3dc = reinterpret_cast<void*>(static_cast<std::uintptr_t>(token));
+    unread_effect_token = reinterpret_cast<void*>(static_cast<std::uintptr_t>(token));
     unread_length_bits = config.length_bits;
     age = 0;
     auto* const array = &segments;
@@ -26,7 +27,7 @@ std::int32_t EffectFanSparkInf::configure(
     SprtInf* const anim2 = animation;
     anim2->fade_alpha(30,0,255,0);
     SprtInf* const anim3 = animation;
-    anim3->set_blend_mode(1);
+    anim3->set_blend_mode(anm_blend_mode::additive);
     return 0;
 }
 }

@@ -49,7 +49,7 @@ void ReimuBombOrb::update() {
                     }
                 }
             } else {
-                if (motion.outside_bounds(0.0f,constants::two_hundred_twenty_four,320.0f,constants::three_hundred_eighty_four)) {
+                if (motion.outside_bounds(0.0f,constants::half_playfield_height,320.0f,constants::playfield_width)) {
                     motion.set_speed(motion.speed() * 0.9f);
                 }
             }

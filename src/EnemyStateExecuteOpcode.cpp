@@ -1426,7 +1426,7 @@ int EnemyState::execute_opcode() {
         auto [record, metadata] = shared_shot(static_cast<std::uint32_t>(selector));
         record->absolute_origin.x = float_argument(1);
         record->absolute_origin.y = float_argument(2);
-        if (record->absolute_origin.x < constants::negative_nine_hundred_ninety)
+        if (record->absolute_origin.x < constants::unset_origin_limit)
             record->absolute_origin.z = 0.0f;
         else
             record->absolute_origin.z = constants::one;

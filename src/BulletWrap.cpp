@@ -15,28 +15,28 @@ std::int32_t Bullet::wrap_screen() {
     const float width=animation->sprite_data()->width;
     if (bullet_wrap_outside(position,width,height)) {
         if ((commands.at(6).counter_or_edges & boundary_edge::top) && static_cast<double>(position.y)<0.0) {
-            float extent=constants::four_hundred_forty_eight + animation->sprite_data()->height;
+            float extent=constants::playfield_height + animation->sprite_data()->height;
             float old=position.y;
             position.y=old+extent;
             hit=1;
             goto wrapped;
 }
-        if ((commands.at(6).counter_or_edges & boundary_edge::bottom) && position.y>constants::four_hundred_forty_eight) {
-            float extent=constants::four_hundred_forty_eight+animation->sprite_data()->height;
+        if ((commands.at(6).counter_or_edges & boundary_edge::bottom) && position.y>constants::playfield_height) {
+            float extent=constants::playfield_height+animation->sprite_data()->height;
             float old=position.y;
             position.y=old-extent;
             hit=1;
             goto wrapped;
 }
-        if ((commands.at(6).counter_or_edges & boundary_edge::left) && position.x<constants::negative_three_hundred_eighty_four/constants::two) {
-            float extent=constants::three_hundred_eighty_four+animation->sprite_data()->width;
+        if ((commands.at(6).counter_or_edges & boundary_edge::left) && position.x<constants::negative_playfield_width/constants::two) {
+            float extent=constants::playfield_width+animation->sprite_data()->width;
             float old=position.x;
             position.x=old+extent;
             hit=1;
             goto wrapped;
 }
-        if ((commands.at(6).counter_or_edges & boundary_edge::right) && position.x>constants::three_hundred_eighty_four/constants::two) {
-            float extent=constants::three_hundred_eighty_four+animation->sprite_data()->width;
+        if ((commands.at(6).counter_or_edges & boundary_edge::right) && position.x>constants::playfield_width/constants::two) {
+            float extent=constants::playfield_width+animation->sprite_data()->width;
             float old=position.x;
             position.x=old-extent;
             hit=1;

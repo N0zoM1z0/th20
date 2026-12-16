@@ -37,8 +37,8 @@ SprtID SprtGroupInf::spawn(const char* expected_stem,std::int32_t script,
     if (position != nullptr || (flags&anm_spawn_flag::entity_positioned)!=0) {
         if ((flags&anm_spawn_flag::playfield_coordinates)!=0) {
             if (position) {
-                anim->entity_position.x=(6.4e+02f-constants::three_hundred_eighty_four)/2.0f
-                                    +constants::three_hundred_eighty_four/2.0f+position->x;
+                anim->entity_position.x=(6.4e+02f-constants::playfield_width)/2.0f
+                                    +constants::playfield_width/2.0f+position->x;
                 anim->entity_position.y=position->y+16.0f;
                 anim->entity_position.z=position->z;
             }

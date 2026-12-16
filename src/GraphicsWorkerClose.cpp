@@ -6,7 +6,7 @@ namespace th20 {
 extern const char graphics_worker_close_message[];
 void Graphics::bail_out() {
     ecl_diagnostic_hint(graphics_worker_close_message);
-    worker_0.close_and_detach();
-    worker_0.close_and_join();
+    sub_thread.close_and_detach();
+    sub_thread.close_and_join();
 }
 }

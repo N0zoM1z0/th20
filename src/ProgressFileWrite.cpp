@@ -28,7 +28,7 @@ std::int32_t ScoreInf::write(const char* filename, ProgressSnapshot* snapshot) {
     count+=sizeof(ProgressFileHeader);
     for (auto character : ProgressCharacters::all) {
         for (auto index : ProgressProfiles::all) {
-            if (snapshot->profiles[character][index].header.magic==0x5243) {
+            if (snapshot->profiles[character][index].header.magic==progress_profile_magic) {
                 snapshot->profiles[character][index].character=character;
                 snapshot->profiles[character][index].profile_index=index;
                 snapshot->profiles[character][index].header.checksum=

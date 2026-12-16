@@ -4,3 +4,6 @@
 *	screen_factory	0	screen_effect	value
 *	screen_factory	5	draw_priority	value
 *	insert_update	1	update_priority	value
+*	screen_effect_default	0	screen_effect	value
+*	set_blend_mode	0	anm_blend_mode	value
+*	set_display_mode	0	display_mode	value

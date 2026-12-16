@@ -94,8 +94,8 @@ public:
                            std::int32_t mode, std::int32_t argument) override;
 
     CurveLaserParameters parameters;
-    SprtInf animation_0;
-    SprtInf animation_1;
+    SprtInf body_animation;
+    SprtInf origin_animation;
     float hit_width_scale = 1.1f;
     std::uint32_t unread_split_marker = 0, trail_mode = 0;
     LaserCurveVtxInf* point_data = nullptr;
@@ -107,8 +107,8 @@ public:
 #if defined(_M_IX86)
 static_assert(sizeof(LaserCurveInf)==0x1370);
 static_assert(offsetof(LaserCurveInf,parameters)==0x6f8);
-static_assert(offsetof(LaserCurveInf,animation_0)==0x754);
-static_assert(offsetof(LaserCurveInf,animation_1)==0xd38);
+static_assert(offsetof(LaserCurveInf,body_animation)==0x754);
+static_assert(offsetof(LaserCurveInf,origin_animation)==0xd38);
 static_assert(offsetof(LaserCurveInf,hit_width_scale)==0x131c);
 static_assert(offsetof(LaserCurveInf,unread_split_marker)==0x1320);
 static_assert(offsetof(LaserCurveInf,trail_mode)==0x1324);

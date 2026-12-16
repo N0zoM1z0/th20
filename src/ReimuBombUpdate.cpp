@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "ReimuBomb.hpp"
@@ -72,7 +73,7 @@ std::int32_t BombReimuAInf::update() {
                 if (orb->damage.resolve()->accumulated_damage_value() >= 300) {
                     orb->retire();
                     process_sound.request_effect_at(sound_effect::shot_burst,orb->motion.position_ref().x);
-                    screen_effect_default(1,4,6,6,0);
+                    screen_effect_default(screen_effect::shake,4,6,6,0);
                     continue;
                 }
                 orb->damage.set_position(orb->motion.position_ref());

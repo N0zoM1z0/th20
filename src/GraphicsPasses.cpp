@@ -158,15 +158,15 @@ std::int32_t __cdecl graphics_startup(void*) {
     create_fps_task();
     create_input();
     current_animation_pool->load_resources();
-    process_graphics.surface_sprite_0 = process_allocator->allocate_object<SprtInf>(
+    process_graphics.scene_surface_sprite = process_allocator->allocate_object<SprtInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\mother.cpp:233 SprtInf");
-    process_graphics.surface_sprite_1 = process_allocator->allocate_object<SprtInf>(
+    process_graphics.overlay_surface_sprite = process_allocator->allocate_object<SprtInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\mother.cpp:234 SprtInf");
-    process_graphics.surface_sprite_2 = process_allocator->allocate_object<SprtInf>(
+    process_graphics.front_surface_sprite = process_allocator->allocate_object<SprtInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\mother.cpp:235 SprtInf");
-    process_graphics.surface_sprite_3 = process_allocator->allocate_object<SprtInf>(
+    process_graphics.game_frame_sprite = process_allocator->allocate_object<SprtInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\mother.cpp:236 SprtInf");
-    process_graphics.surface_sprite_4 = process_allocator->allocate_object<SprtInf>(
+    process_graphics.menu_frame_sprite = process_allocator->allocate_object<SprtInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\mother.cpp:237 SprtInf");
     graphics_scene_draw_hook = nullptr;
     graphics_overlay_draw_hook = nullptr;
@@ -216,8 +216,8 @@ std::int32_t __cdecl graphics_draw_scene(void*) {
             process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
             graphics_disable_depth_writes(&process_graphics);
             process_graphics.set_clip(3);
-            process_graphics.surface_sprite_0->submit_draw();
-            process_graphics.surface_sprite_0->set_packed_color(0xFFFFFFFF);
+            process_graphics.scene_surface_sprite->submit_draw();
+            process_graphics.scene_surface_sprite->set_packed_color(0xFFFFFFFF);
             current_animation_pool->select_renderer_group(0x29);
             current_animation_pool->flush_draws();
             process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, TRUE);
@@ -235,8 +235,8 @@ std::int32_t __cdecl graphics_draw_overlay(void*) {
             process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
             graphics_disable_depth_writes(&process_graphics);
             process_graphics.set_clip(3);
-            process_graphics.surface_sprite_1->submit_draw();
-            process_graphics.surface_sprite_1->set_packed_color(0xFFFFFFFF);
+            process_graphics.overlay_surface_sprite->submit_draw();
+            process_graphics.overlay_surface_sprite->set_packed_color(0xFFFFFFFF);
             current_animation_pool->flush_draws();
             process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, TRUE);
         } else {
@@ -251,25 +251,26 @@ std::int32_t __cdecl graphics_draw_front(void*) {
         process_graphics.get_device()->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD);
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
         graphics_disable_depth_writes(&process_graphics);
-        process_graphics.surface_sprite_2->submit_draw();
+        process_graphics.front_surface_sprite->submit_draw();
         current_animation_pool->flush_draws();
-        process_graphics.surface_sprite_2->set_packed_color(0xFFFFFFFF);
+        process_graphics.front_surface_sprite->set_packed_color(0xFFFFFFFF);
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, TRUE);
     }
     return 1;
 }
 
-// View modes 7 and 12 draw surface sprite 3; the others draw sprite 4.
+// The game and next-stage scenes draw the game frame; every other scene
+// draws the menu frame.
 std::int32_t __cdecl graphics_draw_frame(void*) {
     if (process_graphics.scene_target != nullptr) {
         current_animation_pool->select_draw_layer(0x1F, 0);
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
         if (process_graphics.next_scene_value() == scene::game || process_graphics.next_scene_value() == scene::next_stage) {
-            process_graphics.surface_sprite_3->submit_draw();
-            process_graphics.surface_sprite_3->set_packed_color(0xFFFFFFFF);
+            process_graphics.game_frame_sprite->submit_draw();
+            process_graphics.game_frame_sprite->set_packed_color(0xFFFFFFFF);
         } else {
-            process_graphics.surface_sprite_4->submit_draw();
-            process_graphics.surface_sprite_4->set_packed_color(0xFFFFFFFF);
+            process_graphics.menu_frame_sprite->submit_draw();
+            process_graphics.menu_frame_sprite->set_packed_color(0xFFFFFFFF);
         }
         current_animation_pool->flush_draws();
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, TRUE);
@@ -366,29 +367,29 @@ void Graphics::create_surface_targets() {
             0, reinterpret_cast<IDirect3DSurface9**>(&scene_target));
         text_anm->loaded_texture(1)->GetSurfaceLevel(
             0, reinterpret_cast<IDirect3DSurface9**>(&overlay_target));
-        if (!animation_draw_enabled(surface_sprite_0)) {
+        if (!animation_draw_enabled(scene_surface_sprite)) {
             if (window_state.scaled_width == 640) {
-                text_anm->bind_animation(surface_sprite_0, 0, nullptr);
-                text_anm->bind_animation(surface_sprite_1, 7, nullptr);
-                text_anm->bind_animation(surface_sprite_2, 4, nullptr);
-                text_anm->bind_animation(surface_sprite_3, 10, nullptr);
-                text_anm->bind_animation(surface_sprite_4, 13, nullptr);
+                text_anm->bind_animation(scene_surface_sprite, 0, nullptr);
+                text_anm->bind_animation(overlay_surface_sprite, 7, nullptr);
+                text_anm->bind_animation(front_surface_sprite, 4, nullptr);
+                text_anm->bind_animation(game_frame_sprite, 10, nullptr);
+                text_anm->bind_animation(menu_frame_sprite, 13, nullptr);
             } else if (window_state.scaled_width == 960) {
-                text_anm->bind_animation(surface_sprite_0, 1, nullptr);
-                text_anm->bind_animation(surface_sprite_1, 8, nullptr);
-                text_anm->bind_animation(surface_sprite_2, 5, nullptr);
-                text_anm->bind_animation(surface_sprite_3, 11, nullptr);
-                text_anm->bind_animation(surface_sprite_4, 14, nullptr);
+                text_anm->bind_animation(scene_surface_sprite, 1, nullptr);
+                text_anm->bind_animation(overlay_surface_sprite, 8, nullptr);
+                text_anm->bind_animation(front_surface_sprite, 5, nullptr);
+                text_anm->bind_animation(game_frame_sprite, 11, nullptr);
+                text_anm->bind_animation(menu_frame_sprite, 14, nullptr);
             } else if (window_state.scaled_width == 1280) {
-                text_anm->bind_animation(surface_sprite_0, 2, nullptr);
-                text_anm->bind_animation(surface_sprite_1, 9, nullptr);
-                text_anm->bind_animation(surface_sprite_2, 6, nullptr);
-                text_anm->bind_animation(surface_sprite_3, 12, nullptr);
-                text_anm->bind_animation(surface_sprite_4, 15, nullptr);
+                text_anm->bind_animation(scene_surface_sprite, 2, nullptr);
+                text_anm->bind_animation(overlay_surface_sprite, 9, nullptr);
+                text_anm->bind_animation(front_surface_sprite, 6, nullptr);
+                text_anm->bind_animation(game_frame_sprite, 12, nullptr);
+                text_anm->bind_animation(menu_frame_sprite, 15, nullptr);
             }
         }
         if (window_state.scale == 1.5f) {
-            surface_sprite_2->set_filter_mode(anm_filter_mode::linear);
+            front_surface_sprite->set_filter_mode(anm_filter_mode::linear);
         }
     } else {
         viewports[3] = viewports[0];

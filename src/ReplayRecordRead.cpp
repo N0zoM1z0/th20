@@ -36,7 +36,7 @@ std::int32_t ReplayInf::read_file(const char* filename) {
         if (!game_file_exists(full_path)) goto failed;
         if (open_game_input_cp932(full_path)) goto failed;
         header = static_cast<ReplayFileHeaderInf*>(read_game_input_bytes(sizeof(ReplayFileHeaderInf)));
-        if (header->magic != 0x72303274 || header->version != 1 ||
+        if (header->magic != replay_file_magic || header->version != 1 ||
             header->header_size != sizeof(ReplayFileHeaderInf) || header->summary_size != sizeof(ReplayInfo) ||
             header->stage_size != sizeof(ReplayStageDataHeaderInf)) {
             ecl_diagnostic_hint("Attention : リプレイファイルのバージョンが違います\n");

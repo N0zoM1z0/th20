@@ -13,15 +13,15 @@ void bring_window_to_foreground(HWND__* window) {
 }
 
 void WindowState::restore_system_settings() {
-    SystemParametersInfoW(0x11, window_state.saved_screen_saver, nullptr, 2);
-    SystemParametersInfoW(0x55, window_state.saved_low_power, nullptr, 2);
-    SystemParametersInfoW(0x56, window_state.saved_power_off, nullptr, 2);
+    SystemParametersInfoW(SPI_SETSCREENSAVEACTIVE, window_state.saved_screen_saver, nullptr, SPIF_SENDCHANGE);
+    SystemParametersInfoW(SPI_SETLOWPOWERACTIVE, window_state.saved_low_power, nullptr, SPIF_SENDCHANGE);
+    SystemParametersInfoW(SPI_SETPOWEROFFACTIVE, window_state.saved_power_off, nullptr, SPIF_SENDCHANGE);
     WINNLSEnableIME(nullptr, TRUE);
 }
 
 int is_japanese_user_locale() {
     const LCID locale = GetUserDefaultLCID();
-    return locale == 0x411 ? 1 : 0;
+    return locale == MAKELCID(MAKELANGID(LANG_JAPANESE, SUBLANG_JAPANESE_JAPAN), SORT_DEFAULT) ? 1 : 0;
 }
 
 } // namespace th20

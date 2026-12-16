@@ -26,36 +26,36 @@ std::int32_t Bullet::advance_edge_lifetime() {
             float crossed[4]{};
             float projected[4]{};
             polar2(direction, static_cast<float>(angle), 1.0f);
-            // Half-screen extents; the original stores them but never
-            // reads them back.
-            const float screen_half_width = constants::three_hundred_eighty_four;
-            const float screen_half_height = constants::four_hundred_forty_eight;
+            // The original stores the playfield extents here but never reads
+            // them back.
+            const float unread_playfield_width = constants::playfield_width;
+            const float unread_playfield_height = constants::playfield_height;
 
-            corner.x = (constants::negative_three_hundred_eighty_four - animation->sprite_data()->width) / constants::two - position.x;
-            corner.y = (constants::four_hundred_forty_eight / constants::two + (constants::negative_four_hundred_forty_eight - animation->sprite_data()->height) / constants::two) - position.y;
+            corner.x = (constants::negative_playfield_width - animation->sprite_data()->width) / constants::two - position.x;
+            corner.y = (constants::playfield_height / constants::two + (constants::negative_playfield_height - animation->sprite_data()->height) / constants::two) - position.y;
             normalize_vector2(corner,corner);
             crossed[0] = cross_components(direction,corner);
             projected[0] = dot_components(direction,corner);
 
-            corner.x = (constants::three_hundred_eighty_four + animation->sprite_data()->width) / constants::two - position.x;
-            corner.y = (constants::four_hundred_forty_eight / constants::two + (constants::negative_four_hundred_forty_eight - animation->sprite_data()->height) / constants::two) - position.y;
+            corner.x = (constants::playfield_width + animation->sprite_data()->width) / constants::two - position.x;
+            corner.y = (constants::playfield_height / constants::two + (constants::negative_playfield_height - animation->sprite_data()->height) / constants::two) - position.y;
             normalize_vector2(corner,corner);
             crossed[1] = cross_components(direction,corner);
             projected[1] = dot_components(direction,corner);
 
-            corner.x = (constants::negative_three_hundred_eighty_four - animation->sprite_data()->width) / constants::two - position.x;
-            corner.y = (constants::four_hundred_forty_eight / constants::two + (constants::four_hundred_forty_eight + animation->sprite_data()->height) / constants::two) - position.y;
+            corner.x = (constants::negative_playfield_width - animation->sprite_data()->width) / constants::two - position.x;
+            corner.y = (constants::playfield_height / constants::two + (constants::playfield_height + animation->sprite_data()->height) / constants::two) - position.y;
             normalize_vector2(corner,corner);
             crossed[2] = cross_components(direction,corner);
             projected[2] = dot_components(direction,corner);
 
-            corner.x = (constants::three_hundred_eighty_four + animation->sprite_data()->width) / constants::two - position.x;
-            corner.y = (constants::four_hundred_forty_eight / constants::two + (constants::four_hundred_forty_eight + animation->sprite_data()->height) / constants::two) - position.y;
+            corner.x = (constants::playfield_width + animation->sprite_data()->width) / constants::two - position.x;
+            corner.y = (constants::playfield_height / constants::two + (constants::playfield_height + animation->sprite_data()->height) / constants::two) - position.y;
             normalize_vector2(corner,corner);
             crossed[3] = cross_components(direction,corner);
             projected[3] = dot_components(direction,corner);
 
-            float last_negative = constants::negative_nine_hundred_ninety_nine;
+            float last_negative = constants::unset_value;
             for (std::int32_t i = 0; i < 4; ++i) {
                 if (crossed[i] <= 0.0f &&
                     last_negative < projected[i] &&
@@ -63,7 +63,7 @@ std::int32_t Bullet::advance_edge_lifetime() {
                     last_negative = projected[i];
                 }
             }
-            float last_positive = constants::negative_nine_hundred_ninety_nine;
+            float last_positive = constants::unset_value;
             for (std::int32_t i = 0; i < 4; ++i) {
                 if (constants::zero <= crossed[i] &&
                     last_positive < projected[i] &&
@@ -71,7 +71,7 @@ std::int32_t Bullet::advance_edge_lifetime() {
                     last_positive = projected[i];
                 }
             }
-            if (last_negative < constants::negative_nine_hundred_ninety_eight || last_positive < constants::negative_nine_hundred_ninety_eight) {
+            if (last_negative < constants::unset_value_limit || last_positive < constants::unset_value_limit) {
                 command_flags.words.low &= ~bullet_command_flag::edge_lifetime;
                 return 1;
             }

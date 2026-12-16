@@ -28,7 +28,7 @@ std::int32_t PauseInf::draw() {
         auto* child = secondary_animation.find_child(0x5c, 0);
         if (child) {
             const std::uint32_t color = animation_draw_color(child) | 0xff000000u;
-            process_graphics.surface_sprite_2->set_packed_color(color);
+            process_graphics.front_surface_sprite->set_packed_color(color);
         }
     }
     switch (mode) {

@@ -2,7 +2,9 @@
 // Floating-point constants the original code loads from .rdata.
 // The compiler folds a literal into the expression (x / 2.0f becomes
 // x * 0.5f), so values the original read from memory stay named loads.
-// Each name states the value; the comment gives the original address.
+// A name states the meaning when every use shares one (playfield size,
+// screen size, the -999 "unset" marker); otherwise it states the value.
+// The comment gives the original address.
 // Some share their address with a compiler literal in the original; the
 // rebuilt game keeps them as separate read-only copies.
 namespace th20 {
@@ -26,13 +28,13 @@ extern const float thirty_two;  // 0x0056CD94
 extern const float one_hundred_twenty_eight;  // 0x0056CD98
 extern const float two_hundred_fifty_five;  // 0x0056CD9C
 extern const float two_hundred_fifty_six;  // 0x0056CDA0
-extern const float three_hundred_eighty_four;  // 0x0056CDA4
-extern const float four_hundred_eighty;  // 0x0056CDA8
-extern const float six_hundred_forty;  // 0x0056CDAC
+extern const float playfield_width;  // 0x0056CDA4
+extern const float screen_height;  // 0x0056CDA8
+extern const float screen_width;  // 0x0056CDAC
 extern const float one_thousand_twenty_four;  // 0x0056CDB4
 extern const float negative_five_hundred_twelve;  // 0x0056CDC0
 extern const float eight;  // 0x0056D7BC
-extern const float four_hundred_forty_eight;  // 0x0056D7C0
+extern const float playfield_height;  // 0x0056D7C0
 extern const float sixty;  // 0x0056E048
 extern const float zero;  // 0x0056E0E8
 extern const float half;  // 0x0056E0EC
@@ -45,7 +47,7 @@ extern const float ten;  // 0x0056E734
 extern const float twenty;  // 0x0056EC8C
 extern const float two_hundred;  // 0x0056EC98
 extern const float fifty_eight;  // 0x0056ED10
-extern const float two_hundred_twenty_four;  // 0x0056ED14
+extern const float half_playfield_height;  // 0x0056ED14
 extern const float five;  // 0x0056EDD4
 extern const float fifty_nine;  // 0x0056EE48
 extern const float one_tenth;  // 0x0056EF28
@@ -85,11 +87,11 @@ extern const float one_fifth;  // 0x0056FBF8
 extern const float two_point_two;  // 0x0056FD34
 extern const float twenty_eight;  // 0x0056FD48
 extern const float negative_sixty_four;  // 0x0056FD68
-extern const float negative_three_hundred_eighty_four;  // 0x0056FD6C
-extern const float negative_four_hundred_forty_eight;  // 0x0056FD70
-extern const float negative_nine_hundred_ninety;  // 0x0056FD74
-extern const float negative_nine_hundred_ninety_eight;  // 0x0056FD78
-extern const float negative_nine_hundred_ninety_nine;  // 0x0056FD7C
+extern const float negative_playfield_width;  // 0x0056FD6C
+extern const float negative_playfield_height;  // 0x0056FD70
+extern const float unset_origin_limit;  // 0x0056FD74
+extern const float unset_value_limit;  // 0x0056FD78
+extern const float unset_value;  // 0x0056FD7C
 extern const double card_tick_seconds;  // 0x0056FE60
 extern const double two_double;  // 0x0056FE68
 extern const double one_hundred_double;  // 0x0056FE70

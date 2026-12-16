@@ -2,11 +2,11 @@ name,address,type
 th20::session,0x005BA568,data
 th20::native_screen_draw_extent_x_5b87f8,0x005B87F8,data
 th20::native_screen_draw_extent_y_5b87fc,0x005B87FC,data
-th20::constants::six_hundred_forty,0x0056CDAC,data
-th20::constants::three_hundred_eighty_four,0x0056CDA4,data
+th20::constants::screen_width,0x0056CDAC,data
+th20::constants::playfield_width,0x0056CDA4,data
 th20::constants::two,0x0056C8D0,data
 th20::constants::sixteen,0x0056CD90,data
-th20::constants::four_hundred_forty_eight,0x0056D7C0,data
+th20::constants::playfield_height,0x0056D7C0,data
 th20::window_state,0x005B6758,data
 th20::constants::one,0x0056C8CC,data
 th20::current_animation_pool,0x005C0028,data
