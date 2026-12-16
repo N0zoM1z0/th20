@@ -15,20 +15,13 @@ extent (code bytes, tables, literal data and every relocation) cold-builds
 byte-identical to the original. The sources use ZUN's own class names and
 readable, evidence-backed names for fields, protocols and flags.
 
-<!--
-  Gameplay video placeholder. Replace VIDEO_ID (three places) and the caption,
-  then remove this comment and the "coming soon" line below.
-
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=VIDEO_ID">
-    <img src="https://i.ytimg.com/vi/VIDEO_ID/maxresdefault.jpg" width="640" alt="Watch TH20 reconstruction gameplay on YouTube">
+  <a href="https://www.youtube.com/watch?v=0Vp9BN26zUw">
+    <img src="https://i.ytimg.com/vi/0Vp9BN26zUw/maxresdefault.jpg" width="640" alt="Watch Marisa's TH20 Lunatic all clear on the reconstructed build on YouTube">
   </a>
 </p>
 
-[▶ Watch on YouTube](https://youtu.be/VIDEO_ID) · Character · Stages · Difficulty · Launcher
--->
-
-▶ Gameplay video: coming soon.
+[▶ Watch on YouTube](https://youtu.be/0Vp9BN26zUw) · Marisa Kirisame · Lunatic · All clear (Stages 1–6) · Reconstructed build with the no-hit test launcher · Stages 2–5 and the Stage 6 road at 10× speed
 
 <p align="center">
   <img
