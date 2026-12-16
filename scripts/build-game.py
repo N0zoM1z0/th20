@@ -144,34 +144,85 @@ def address_evidence(units: dict) -> tuple[dict[str, int], dict[int, set[str]]]:
     return address, at
 
 
-def write_resources(target: Path, output: Path) -> int:
-    """Write the original executable's resources (startup dialogs, icon,
-    manifest) as a binary .res file for the linker."""
+def placeholder_icon() -> bytes:
+    """A generated 32x32, 24-bit icon: the container shape of the target's only
+    icon image, with a placeholder picture (a gold diamond on dark blue). The
+    original artwork is not copied."""
+    pixels = bytearray()
+    for y in range(32):                      # bottom-up rows
+        for x in range(32):
+            inside = abs(x - 15.5) + abs(y - 15.5) <= 13
+            edge = inside and abs(x - 15.5) + abs(y - 15.5) > 11
+            pixels += bytes((40, 170, 230) if edge else (60, 200, 250) if inside else (70, 30, 20))
+    image = struct.pack("<IiiHHIIiiII", 40, 32, 64, 1, 24, 0, len(pixels) + 128, 0, 0, 0, 0)
+    image += bytes(pixels) + bytes(128)      # AND mask: fully opaque
+    return struct.pack("<HHH", 0, 1, 1) + struct.pack("<BBBBHHII", 32, 32, 0, 0, 1, 24, len(image), 22) + image
+
+
+def resource_entries(data: bytes) -> dict:
+    """(type, name, language) -> payload of a compiled .res file."""
+    def ident(at):
+        if struct.unpack_from("<H", data, at)[0] == 0xFFFF:
+            return struct.unpack_from("<H", data, at + 2)[0], at + 4
+        end = at
+        while struct.unpack_from("<H", data, end)[0]:
+            end += 2
+        return data[at:end].decode("utf-16-le"), end + 2
+    entries, at = {}, 0
+    while at < len(data):
+        size, header = struct.unpack_from("<II", data, at)
+        kind, rest = ident(at + 8)
+        name, rest = ident(rest)
+        rest += -rest % 4
+        language = struct.unpack_from("<H", data, rest + 6)[0]
+        if size or kind != 0:
+            entries[(kind, name, language)] = data[at + header:at + header + size]
+        at += header + size
+        at += -at % 4
+    return entries
+
+
+def original_resources(target: Path) -> dict:
+    """(type, name, language) -> payload of the target's resource tree."""
     import pefile
-
-    def ident(entry) -> bytes:
-        if entry.name is not None:
-            return str(entry.name).encode("utf-16-le") + b"\0\0"
-        return struct.pack("<HH", 0xFFFF, entry.id)
-
     pe = pefile.PE(str(target))
     image = pe.get_memory_mapped_image()
-    blob = bytearray(struct.pack("<II", 0, 32) + struct.pack("<HHHH", 0xFFFF, 0, 0xFFFF, 0)
-                     + struct.pack("<IHHII", 0, 0, 0, 0, 0))
-    count = 0
+    found = {}
     for kind in pe.DIRECTORY_ENTRY_RESOURCE.entries:
         for name in kind.directory.entries:
             for language in name.directory.entries:
                 data = language.data.struct
-                payload = image[data.OffsetToData:data.OffsetToData + data.Size]
-                header = ident(kind) + ident(name)
-                header += b"\0" * (-len(header) % 4)
-                header += struct.pack("<IHHII", 0, 0x1030, language.id, 0, 0)
-                blob += struct.pack("<II", len(payload), 8 + len(header)) + header + payload
-                blob += b"\0" * (-len(blob) % 4)
-                count += 1
-    output.write_bytes(bytes(blob))
-    return count
+                found[(str(kind.name) if kind.name else kind.id, str(name.name) if name.name else name.id,
+                       language.id)] = image[data.OffsetToData:data.OffsetToData + data.Size]
+    return found
+
+
+def compile_resources(cp, product: Path) -> Path:
+    """Compile resources/th20.rc with the SDK resource compiler. When the
+    locked target is present, every resource except the icon image must equal
+    the target's; the build never needs the target."""
+    lock, _, sdk = cp.toolchain_paths()
+    (product / "th20.ico").write_bytes(placeholder_icon())
+    output = product / "th20.res"
+    output.unlink(missing_ok=True)
+    rc = sdk / "bin" / lock["sdk_version"] / "x86" / "rc.exe"
+    command = [*cp.shared_command("wine"), str(rc), "/nologo", "/i", cp.wine_path(product),
+               "/fo", cp.wine_path(output), cp.wine_path(ROOT / "resources/th20.rc")]
+    result = subprocess.run(command, cwd=ROOT, env=cp.compiler_environment(), capture_output=True, text=True)
+    if result.returncode or not output.is_file():
+        raise SystemExit(f"resource compiler failed:\n{result.stdout}{result.stderr}")
+    built = resource_entries(output.read_bytes())
+    target = ROOT / "resources/th20.exe"
+    if target.is_file():
+        original = original_resources(target)
+        differ = sorted(str(key) for key in set(built) | set(original)
+                        if key[0] != 3 and built.get(key) != original.get(key))
+        if differ:
+            raise SystemExit("resources differ from the target: " + ", ".join(differ))
+        print(f"{len(built)} resources; all but the placeholder icon image equal the target's")
+    else:
+        print(f"{len(built)} resources (target absent, not compared)")
+    return output
 
 
 def load(path: Path, name: str):
@@ -290,8 +341,7 @@ def main() -> int:
 
     cp = load(ROOT / "scripts/compile-probe.py", "compile_probe")
     lock, vc = cp.attest_compiler()
-    resources = product / "th20.res"
-    print(f"{write_resources(ROOT / 'resources/th20.exe', resources)} original resources")
+    resources = compile_resources(cp, product)
     exe = product / "th20.exe"
     response = product / "link.rsp"
     lines = ["/NOLOGO", "/MACHINE:X86", "/SUBSYSTEM:WINDOWS", "/INCREMENTAL:NO",

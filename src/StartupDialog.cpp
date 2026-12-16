@@ -3,6 +3,7 @@
 #include "Graphics.hpp"
 #include "InputState.hpp"
 #include "EclDiagnostic.hpp"
+#include "StartupDialogResources.hpp"
 #include <Windows.h>
 #include <cstring>
 
@@ -15,15 +16,19 @@ void register_dialog_raw_input(HWND window);
 // The configuration uses two different radio-button orders: the first
 // maps the selected display mode to the persisted index and scale; the
 // second is the contiguous sequence used by controller navigation.
-std::int32_t display_mode_buttons[10] = {211,210,209,216,215,214,213,212,207,208};
+std::int32_t display_mode_buttons[10] = {
+    IDC_FULLSCREEN_640, IDC_FULLSCREEN_960, IDC_FULLSCREEN_1280, IDC_WINDOW_640, IDC_WINDOW_960,
+    IDC_WINDOW_1280, IDC_WINDOW_1920, IDC_WINDOW_2560, IDC_BORDERLESS_DOT_BY_DOT, IDC_BORDERLESS_MAXIMIZED};
 std::int32_t display_mode_scales[10] = {0,1,2,0,1,2,3,4,5,5};
-std::int32_t display_navigation_buttons[10] = {207,208,209,210,211,212,213,214,215,216};
+std::int32_t display_navigation_buttons[10] = {
+    IDC_BORDERLESS_DOT_BY_DOT, IDC_BORDERLESS_MAXIMIZED, IDC_FULLSCREEN_1280, IDC_FULLSCREEN_960,
+    IDC_FULLSCREEN_640, IDC_WINDOW_2560, IDC_WINDOW_1920, IDC_WINDOW_1280, IDC_WINDOW_960, IDC_WINDOW_640};
 
 HWND__* WindowState::dialog_handle() const { return previous_window; }
 void WindowState::set_dialog_handle(HWND__* value) { previous_window = value; }
 
 void read_startup_dialog_choices() {
-    if (IsDlgButtonChecked(window_state.dialog_handle(), 202) == BST_CHECKED)
+    if (IsDlgButtonChecked(window_state.dialog_handle(), IDC_ASK_EVERY_STARTUP) == BST_CHECKED)
         process_graphics.configuration.flags.show_startup_dialog = 1;
     else
         process_graphics.configuration.flags.show_startup_dialog = 0;
@@ -41,7 +46,7 @@ INT_PTR CALLBACK startup_dialog_procedure(HWND window, UINT message, WPARAM wpar
     switch (message) {
     case WM_INITDIALOG:
         if (process_graphics.configuration.flags.show_startup_dialog)
-            SendMessageW(GetDlgItem(window,202), BM_SETCHECK, BST_CHECKED, 0);
+            SendMessageW(GetDlgItem(window,IDC_ASK_EVERY_STARTUP), BM_SETCHECK, BST_CHECKED, 0);
         SendMessageW(GetDlgItem(window,display_mode_buttons[process_graphics.configuration.saved_display_mode]),
                      BM_SETCHECK, BST_CHECKED, 0);
         window_state.flags.bits.startup_dialog_state = startup_dialog_status::open;
@@ -68,7 +73,7 @@ INT_PTR CALLBACK startup_dialog_procedure(HWND window, UINT message, WPARAM wpar
     }
     case WM_COMMAND:
         switch (LOWORD(wparam)) {
-        case startup_dialog_control::confirm_button:
+        case IDC_START_GAME:
         confirm:
             read_startup_dialog_choices();
             window_state.flags.bits.startup_dialog_state = startup_dialog_status::accepted;
@@ -100,10 +105,10 @@ void show_startup_dialog(HINSTANCE) {
         std::int32_t selected = 0;
         if (is_japanese_user_locale()) {
             window_state.set_dialog_handle(CreateDialogParamW(window_state.instance_handle(),
-                MAKEINTRESOURCEW(203), nullptr, startup_dialog_procedure, 0));
+                MAKEINTRESOURCEW(IDD_STARTUP_JAPANESE), nullptr, startup_dialog_procedure, 0));
         } else {
             window_state.set_dialog_handle(CreateDialogParamW(window_state.instance_handle(),
-                MAKEINTRESOURCEW(204), nullptr, startup_dialog_procedure, 0));
+                MAKEINTRESOURCEW(IDD_STARTUP_ENGLISH), nullptr, startup_dialog_procedure, 0));
         }
 
         DEVMODEW mode;
@@ -112,23 +117,23 @@ void show_startup_dialog(HINSTANCE) {
         EnumDisplaySettingsW(nullptr, ENUM_CURRENT_SETTINGS, &mode);
         if (mode.dmPelsWidth < 2560 || mode.dmPelsHeight < 1920) {
             disabled[5] = 1;
-            EnableWindow(GetDlgItem(window_state.dialog_handle(), 212), FALSE);
+            EnableWindow(GetDlgItem(window_state.dialog_handle(), IDC_WINDOW_2560), FALSE);
         }
         if (mode.dmPelsWidth < 1920 && mode.dmPelsHeight < 1440) {
             disabled[6] = 1;
-            EnableWindow(GetDlgItem(window_state.dialog_handle(), 213), FALSE);
+            EnableWindow(GetDlgItem(window_state.dialog_handle(), IDC_WINDOW_1920), FALSE);
         }
         if (mode.dmPelsWidth < 1280 && mode.dmPelsHeight < 960) {
             disabled[7] = 1;
-            EnableWindow(GetDlgItem(window_state.dialog_handle(), 214), FALSE);
+            EnableWindow(GetDlgItem(window_state.dialog_handle(), IDC_WINDOW_1280), FALSE);
             disabled[2] = 1;
-            EnableWindow(GetDlgItem(window_state.dialog_handle(), 209), FALSE);
+            EnableWindow(GetDlgItem(window_state.dialog_handle(), IDC_FULLSCREEN_1280), FALSE);
         }
         if (mode.dmPelsWidth < 960 && mode.dmPelsHeight < 720) {
             disabled[8] = 1;
-            EnableWindow(GetDlgItem(window_state.dialog_handle(), 215), FALSE);
+            EnableWindow(GetDlgItem(window_state.dialog_handle(), IDC_WINDOW_960), FALSE);
             disabled[3] = 1;
-            EnableWindow(GetDlgItem(window_state.dialog_handle(), 210), FALSE);
+            EnableWindow(GetDlgItem(window_state.dialog_handle(), IDC_FULLSCREEN_960), FALSE);
         }
         for (std::int32_t index = 0; index < 10; ++index) {
             if (IsDlgButtonChecked(window_state.dialog_handle(), display_navigation_buttons[index]) == BST_CHECKED) {
@@ -162,14 +167,14 @@ void show_startup_dialog(HINSTANCE) {
                 ++selected;
                 while (disabled[selected])
                     ++selected;
-                CheckRadioButton(window_state.dialog_handle(),207,216,display_navigation_buttons[selected]);
+                CheckRadioButton(window_state.dialog_handle(),IDC_BORDERLESS_DOT_BY_DOT,IDC_WINDOW_640,display_navigation_buttons[selected]);
             }
             if ((!(((2 & 1) == 1) || !process_input_views[2]) ?
                 process_input_views[2]->repeated_or_pressed(input_button::up) : 0) && selected > 0) {
                 --selected;
                 while (disabled[selected])
                     --selected;
-                CheckRadioButton(window_state.dialog_handle(),207,216,display_navigation_buttons[selected]);
+                CheckRadioButton(window_state.dialog_handle(),IDC_BORDERLESS_DOT_BY_DOT,IDC_WINDOW_640,display_navigation_buttons[selected]);
             }
             if (!window_state.dialog_handle())
                 break;

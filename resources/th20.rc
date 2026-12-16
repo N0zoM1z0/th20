@@ -1,0 +1,75 @@
+// Resources of the TH20 executable, written from the target's resource tree:
+// the Japanese and English resolution dialogs, their empty MFC dialog
+// layouts, the icon group and the application manifest. The icon image is a
+// generated placeholder with the target's container shape (one 32x32, 24-bit
+// image); the original artwork is not copied. Control and dialog ids are the
+// ones in src/StartupDialogResources.hpp, which the startup code uses.
+#pragma code_page(65001)
+#include <windows.h>
+
+#include "../src/StartupDialogResources.hpp"
+
+#define STARTUP_DIALOG_STYLE DS_ABSALIGN | DS_FIXEDSYS | DS_SETFONT | DS_MODALFRAME | DS_CENTER | \
+    WS_POPUP | WS_CAPTION | WS_SYSMENU
+#define RESOLUTION_CHOICE WS_CHILD | WS_VISIBLE | BS_AUTORADIOBUTTON
+
+LANGUAGE LANG_JAPANESE, SUBLANG_DEFAULT
+
+IDD_STARTUP_JAPANESE DIALOGEX 0, 0, 164, 170
+STYLE STARTUP_DIALOG_STYLE
+EXSTYLE WS_EX_TOPMOST
+CAPTION "東方錦上京"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL "解像度を選択してください", -1, "Static", WS_CHILD | WS_VISIBLE | WS_GROUP | SS_LEFT, 7, 3, 111, 8
+    CONTROL "ボーダーレスウィンドウ DOT by DOT（推奨）", IDC_BORDERLESS_DOT_BY_DOT, "Button", RESOLUTION_CHOICE, 7, 16, 150, 10
+    CONTROL "ボーダーレスウィンドウ 最大表示", IDC_BORDERLESS_MAXIMIZED, "Button", RESOLUTION_CHOICE, 7, 28, 131, 10
+    CONTROL "フルスクリーン 1280×960", IDC_FULLSCREEN_1280, "Button", RESOLUTION_CHOICE, 7, 40, 111, 10
+    CONTROL "フルスクリーン  960×720", IDC_FULLSCREEN_960, "Button", RESOLUTION_CHOICE, 7, 52, 111, 10
+    CONTROL "フルスクリーン  640×480", IDC_FULLSCREEN_640, "Button", RESOLUTION_CHOICE, 7, 64, 111, 10
+    CONTROL "ウィンドウ     2560×1920", IDC_WINDOW_2560, "Button", RESOLUTION_CHOICE, 7, 76, 111, 10
+    CONTROL "ウィンドウ     1920×1440", IDC_WINDOW_1920, "Button", RESOLUTION_CHOICE, 7, 88, 111, 10
+    CONTROL "ウィンドウ     1280×960", IDC_WINDOW_1280, "Button", RESOLUTION_CHOICE, 7, 100, 111, 10
+    CONTROL "ウィンドウ      960×720", IDC_WINDOW_960, "Button", RESOLUTION_CHOICE, 7, 112, 111, 10
+    CONTROL "ウィンドウ      640×480", IDC_WINDOW_640, "Button", RESOLUTION_CHOICE, 7, 124, 111, 10
+    CONTROL "起動時に毎回訊ねる", IDC_ASK_EVERY_STARTUP, "Button", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_AUTOCHECKBOX, 7, 138, 111, 14
+    CONTROL "ゲーム起動", IDC_START_GAME, "Button", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_DEFPUSHBUTTON, 54, 153, 50, 14
+END
+
+// The English dialog keeps the TH19 caption the target ships with.
+IDD_STARTUP_ENGLISH DIALOGEX 0, 0, 170, 170
+STYLE STARTUP_DIALOG_STYLE
+CAPTION "TH19"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL "Choose resolution.", -1, "Static", WS_CHILD | WS_VISIBLE | WS_GROUP | SS_LEFT, 7, 3, 111, 8
+    CONTROL "Borderless Window DOT by DOT（Recommend）", IDC_BORDERLESS_DOT_BY_DOT, "Button", RESOLUTION_CHOICE, 7, 16, 160, 10
+    CONTROL "Borderless Window ", IDC_BORDERLESS_MAXIMIZED, "Button", RESOLUTION_CHOICE, 7, 28, 131, 10
+    CONTROL "Full Screen 1280×960", IDC_FULLSCREEN_1280, "Button", RESOLUTION_CHOICE, 7, 40, 111, 10
+    CONTROL "Full Screen  960×720", IDC_FULLSCREEN_960, "Button", RESOLUTION_CHOICE, 7, 52, 111, 10
+    CONTROL "Full Screen  640×480", IDC_FULLSCREEN_640, "Button", RESOLUTION_CHOICE, 7, 64, 111, 10
+    CONTROL "Window     2560×1920", IDC_WINDOW_2560, "Button", RESOLUTION_CHOICE, 7, 76, 111, 10
+    CONTROL "Window     1920×1440", IDC_WINDOW_1920, "Button", RESOLUTION_CHOICE, 7, 88, 111, 10
+    CONTROL "Window     1280×960", IDC_WINDOW_1280, "Button", RESOLUTION_CHOICE, 7, 100, 111, 10
+    CONTROL "Window      960×720", IDC_WINDOW_960, "Button", RESOLUTION_CHOICE, 7, 112, 111, 10
+    CONTROL "Window      640×480", IDC_WINDOW_640, "Button", RESOLUTION_CHOICE, 7, 124, 111, 10
+    CONTROL "Ask each startup time", IDC_ASK_EVERY_STARTUP, "Button", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_AUTOCHECKBOX, 7, 138, 111, 14
+    CONTROL "Play", IDC_START_GAME, "Button", WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_DEFPUSHBUTTON, 60, 153, 50, 14
+END
+
+// Empty MFC dialog layouts (a single zero word each).
+IDD_STARTUP_JAPANESE AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
+
+IDD_STARTUP_ENGLISH AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
+
+IDI_ICON3 ICON "th20.ico"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "th20.manifest"

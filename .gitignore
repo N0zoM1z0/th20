@@ -37,4 +37,5 @@ Thumbs.db
 *.exe.bak
 .env
 *.manifest
+!resources/th20.manifest
 .pytest_cache/

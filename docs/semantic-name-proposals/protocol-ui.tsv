@@ -159,7 +159,6 @@ scale_choice	2	large	src/WindowLayout.cpp:73 1280x960
 scale_choice	3	extra_large	src/WindowLayout.cpp:70 1920x1440
 scale_choice	4	huge	src/WindowLayout.cpp:67 2560x1920
 scale_choice	5	desktop	src/StartupDialog.cpp:18 scale of the desktop modes 8 and 9; maps back to windowed_large
-startup_dialog_control	206	confirm_button	src/StartupDialog.cpp:70 WM_COMMAND from control 206 reads the choices and closes the dialog
 key_config_mode	0	starting	src/KeyConfigTask.cpp:36 switches to device selection
 key_config_mode	1	device_select	src/KeyConfigTask.cpp:37 update_devices
 key_config_mode	2	bindings	src/KeyConfigTask.cpp:38 update_bindings

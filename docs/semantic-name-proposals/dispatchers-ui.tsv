@@ -49,7 +49,6 @@ src/HelpInfUpdate.cpp	switch \(phase\)	help_phase
 src/NoticeInfUpdate.cpp	switch \(state\)	popup_state
 src/NoticeInfUpdate.cpp	switch \(phase\)	notice_phase
 src/TrophyTask.cpp	switch \(mode\)	trophy_mode
-src/StartupDialog.cpp	switch \(LOWORD\(wparam\)\)	startup_dialog_control
 src/CardHudResult.cpp	switch\(mode\)	result_banner
 src/StageClear.cpp	switch \(state\)	stage_clear_state
 src/InputButtonNames.cpp	switch \(kind\)	input_device_kind
