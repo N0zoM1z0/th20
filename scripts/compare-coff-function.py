@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import struct
 import tomllib
@@ -36,6 +37,35 @@ def coff_name(raw: bytes, string_table: bytes) -> str:
             raise ValueError(f"invalid COFF string-table offset {offset}")
         return read_c_string(string_table[offset:])
     return read_c_string(raw)
+
+
+# MSVC names anonymous namespaces (?A0x1234abcd) and lambdas
+# (<lambda_0123...>) with hashes of the source file's absolute path, so a
+# checkout at another path produces other hashes. Names compare equal when
+# they differ only in these hashes and the hashes correspond one to one.
+PATH_HASH = re.compile(r"\?A0x[0-9a-f]{8}|<lambda_[0-9a-f]{32}>")
+
+
+def path_neutral(name: str) -> str:
+    return PATH_HASH.sub(lambda m: "?A0x" if m.group(0).startswith("?") else "<lambda_>", name)
+
+
+class PathHashRenaming:
+    """A one-to-one correspondence between observed and manifest path hashes."""
+
+    def __init__(self) -> None:
+        self.forward: dict[str, str] = {}
+        self.backward: dict[str, str] = {}
+
+    def same(self, observed: str, expected: str) -> bool:
+        if observed == expected:
+            return True
+        if path_neutral(observed) != path_neutral(expected):
+            return False
+        for left, right in zip(PATH_HASH.findall(observed), PATH_HASH.findall(expected)):
+            if self.forward.setdefault(left, right) != right or self.backward.setdefault(right, left) != left:
+                return False
+        return True
 
 
 def numbered_label(name: str, prefix: str) -> bool:
@@ -102,6 +132,12 @@ def object_function(
         for symbol in symbols.values()
         if symbol["name"] == wanted and int(symbol["section"]) > 0
     ]
+    if not matches and PATH_HASH.search(wanted):
+        matches = [
+            symbol
+            for symbol in symbols.values()
+            if int(symbol["section"]) > 0 and path_neutral(str(symbol["name"])) == path_neutral(wanted)
+        ]
     if len(matches) != 1:
         raise ValueError(f"expected one defined symbol {wanted!r}, found {len(matches)}")
     symbol = matches[0]
@@ -374,6 +410,7 @@ def compare_unit(name: str) -> dict[str, object]:
         occupied.update(fields)
 
     actual_by_offset = {row["offset"]: row for row in actual}
+    renaming = PathHashRenaming()
     replay = []
     for relocation in normalized_expected:
         offset = int(relocation["offset"])
@@ -394,7 +431,7 @@ def compare_unit(name: str) -> dict[str, object]:
             literal = bytes.fromhex(str(actual_row["literal"]))
             if pe_bytes_at(image, destination, len(literal)) != literal:
                 raise ValueError(f"COFF literal differs from anchored PE data at {offset:#x}")
-        elif observed_symbol != expected_symbol:
+        elif not renaming.same(observed_symbol, expected_symbol):
             raise ValueError(
                 f"COFF relocations differ from manifest at {offset:#x}: "
                 f"actual={observed_symbol!r} expected={expected_symbol!r}"

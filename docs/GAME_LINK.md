@@ -20,12 +20,16 @@ link uses the static CRT (`libcmt`, `libcpmt`, `libvcruntime`, `libucrt`) as
 the original `WinMainCRTStartup` entry does, plus the SDK, D3DX and WMI import
 libraries. The current link has no warnings.
 
-The original's resources (startup dialogs 203 and 204, the icon group
-`IDI_ICON3`, the application manifest and two dialog layout records) are
-written from the locked target into `th20.res` at link time and linked with
-`/MANIFEST:NO`. Without them `DialogBox` fails, the resolution dialog never
-appears and the startup path differs from the original. The resource bytes
-are original data, like `th20.dat`, and are not committed.
+The resources come from [resources/th20.rc](../resources/th20.rc): the
+Japanese and English resolution dialogs 203 and 204, their empty
+`AFX_DIALOG_LAYOUT` records, the icon group `IDI_ICON3` and the application
+manifest ([resources/th20.manifest](../resources/th20.manifest)), compiled by
+the SDK's `rc.exe` and linked with `/MANIFEST:NO`. Without the dialogs
+`DialogBox` fails and the startup path differs from the original. The icon
+image is a generated placeholder (one 32x32, 24-bit image, the target's
+container shape); the original artwork is not copied. When
+`resources/th20.exe` is present the build checks that every other resource
+equals the target's byte for byte; the build itself never reads the target.
 
 `src/GameDataDefinitions.cpp` defines the data that sources declared but no
 source defined: shared `.rdata` constants and strings, initialized `.data`
@@ -36,6 +40,24 @@ keep their contiguous layout. The eight name tables that the original
 indexes across (`player_names` is read past its own extent) are pinned in
 ordered `.data$th20names_*` sections; see
 [position independence](POSITION_INDEPENDENCE.md).
+
+## Standalone build
+
+The build needs only this repository, the pinned toolchain and Wine. On
+2026-12-16 a fresh clone at another path, with no `resources/th20.exe` and no
+build products, compiled all 1,005 objects and linked the game (about 18
+minutes with `TH20_COMPILER_SLOTS=13`). With the target then linked in for
+comparison only, all 3,815 units compared exact there; the nine shot
+allocator units, whose object the game link does not use, are built with
+`build.py --unit`.
+
+MSVC derives anonymous-namespace and lambda names (`?A0x193176d0`,
+`<lambda_42f6...>`) from the source file's absolute path. In a checkout at
+another path these names differ from `config/match-units.toml`; the comparator
+accepts them when they differ only in those hashes and the hashes correspond
+one to one within a unit. The link binds such names through same-address
+aliases (20 in the fresh clone, none in the canonical checkout), which does
+not change the code.
 
 ## Binding declared views
 

@@ -190,6 +190,17 @@ class ExactOracleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "relocations differ"):
             self.compare()
 
+    def test_path_hashes_compare_up_to_a_consistent_renaming(self):
+        renaming = oracle.PathHashRenaming()
+        first, second, third = "?A0x11111111", "?A0x22222222", "?A0x33333333"
+        self.assertTrue(renaming.same(f"?f@{first}@th20@@", f"?f@{second}@th20@@"))
+        self.assertTrue(renaming.same(f"?g@{first}@th20@@", f"?g@{second}@th20@@"))
+        self.assertFalse(renaming.same(f"?h@{first}@th20@@", f"?h@{third}@th20@@"))
+        self.assertFalse(renaming.same(f"?h@?A0x44444444@th20@@", f"?h@{second}@th20@@"))
+        self.assertFalse(renaming.same(f"?f@{first}@th20@@", f"?k@{second}@th20@@"))
+        lambda_a, lambda_b = "<lambda_" + "a" * 32 + ">", "<lambda_" + "b" * 32 + ">"
+        self.assertTrue(oracle.PathHashRenaming().same(f"??0{lambda_a}@@QAE@XZ", f"??0{lambda_b}@@QAE@XZ"))
+
     def test_same_manifest_with_a_different_target_hash_is_rejected(self):
         self.manifest.write_text(self.manifest.read_text().replace('"fixture"', '"wrong-target"'))
         with self.assertRaisesRegex(ValueError, "different executable"):

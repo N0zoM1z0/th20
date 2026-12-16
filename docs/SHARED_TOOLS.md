@@ -69,3 +69,41 @@ For a private `/MDd` runtime probe, supply both the x86 Microsoft.VC143.DebugCRT
 DLLs and `Windows Kits/10/bin/10.0.26100.0/x86/ucrt/ucrtbased.dll` in its runtime
 search path. Copying only the VC debug DLLs leaves a missing UCRT dependency;
 this failure occurs with the full installation too. Keep that SDK DLL.
+
+## Wine setup for a standalone build
+
+On a fresh clone, install Wine and Python 3 and run `scripts/bootstrap-tools.sh`
+as shown in [Play on Windows](../README.md#play-on-windows). The following
+commands attach the public Factory launcher and select a dedicated 64-bit TH20
+Wine prefix (the locked compiler is the x64-hosted MSVC). Run them once from
+the TH20 checkout; a provisioned checkout keeps its existing configuration.
+
+```bash
+(
+  set -eu
+  test ! -e .tools/shared-runtimes.json
+  factory="$PWD/../touhou-reconstruction-factory"
+  if [ ! -d "$factory/.git" ]; then
+    git clone https://github.com/N0zoM1z0/touhou-reconstruction-factory.git "$factory"
+    git -C "$factory" checkout --detach b6932ea73908977f09c486dcf7bf53327ff76fe3
+  fi
+
+  wine_bin="$factory/.factory/shared-tools/wine/bin"
+  mkdir -p "$wine_bin"
+  for tool in wine winepath wineserver; do
+    test -x "/usr/bin/$tool"
+    if [ ! -x "$wine_bin/$tool" ]; then
+      ln -s "/usr/bin/$tool" "$wine_bin/$tool"
+    fi
+  done
+  ln -s "$(realpath "$factory/runtime/run.py")" .tools/factory-runtime.py
+
+  printf '{"schema_version":1,"repository_id":"th20","owner_token":"%s","wine_prefix":".tools/wine","wine_arch":"win64"}\n' \
+    "$(cat /proc/sys/kernel/random/uuid)" > .tools/shared-runtimes.json
+  python3 -B scripts/shared_runtime.py --describe wine
+)
+```
+
+This setup supports the game build and exact comparison. For headless Ghidra
+queries, provision the locked Ghidra and JDK through Factory
+([Factory provisioning](https://github.com/N0zoM1z0/touhou-reconstruction-factory/blob/main/docs/shared-runtimes.md)).

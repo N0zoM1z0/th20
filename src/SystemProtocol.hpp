@@ -429,11 +429,6 @@ enum : std::int32_t {
     extra_clear = 9,
 };
 } // namespace stage_number
-namespace startup_dialog_control {
-enum : std::int32_t {
-    confirm_button = 206,
-};
-} // namespace startup_dialog_control
 namespace startup_dialog_status {
 enum : std::int32_t {
     accepted = 0,

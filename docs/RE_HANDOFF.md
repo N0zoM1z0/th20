@@ -43,7 +43,7 @@ its fixes are in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md#audit-against-th08s-c
   meaning where every use shares one (`playfield_height`, `unset_value`).
   A few names rest on a single consumer (stone menu handles, the front tally
   group, the `ExtendedCommand` operand roles); their rows record it.
-- **Protocol.** 121 value domains and 43 flag domains in seven
+- **Protocol.** 120 value domains and 43 flag domains in seven
   `*Protocol.hpp` headers cover opcodes, variables, modes, states, ids,
   priorities, file slots and flag bits; dispatchers, transitions, masks,
   call arguments and function-chain results (`chain_action`) use them. File
