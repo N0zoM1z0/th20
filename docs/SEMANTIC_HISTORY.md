@@ -817,3 +817,97 @@ links 1,005 objects with no view or alias; every guard and TH08's scanner
 at zero; tracking valid; the smoke run reaches Player Select; the Lunatic
 all-clear replay gives the original's state sequence (153,333 runs; 9
 load-wait runs differ in length).
+
+### Audit against TH08's closures — 2026-12-16
+
+Question: does the semantic pass meet TH08's six closures when the source is
+read by hand rather than only scanned?
+
+Observed: the guards were at zero, but the debt report only recognised
+offsets with two or more hex digits after a storage word. It missed members
+told apart by a single index whose users name them (`slot0..7`,
+`animation_0..2`, `surface_sprite_0..4`, `worker_0/1`), an offset suffix
+after a two-word stem (`resource_token_b5c`) and a pure-hex suffix
+(`unread_ac`). Value-named float constants were used 744 times, the most
+common being `four_hundred_forty_eight` for the playfield height. Callbacks
+of the function chain returned bare `chain_action` numbers. File magic,
+LCID, SPI and font-weight values were numbers. 124 comments described fields
+by byte offset. The documentation folder held 1,255 pages, mostly
+matching-era notes, with no engine guide and a source map that still
+described frontiers.
+
+Names: `InputBindingSlots` holds `shot, bomb, focus, pause, up, down, left,
+right` (InputDeviceFrame.cpp reads each into its `input_button`); keyboard
+defaults are `'Z'`, `'X'`, `VK_SHIFT`, `VK_ESCAPE` and the arrows. Laser
+sprites are `body_animation`, `origin_animation` (drawn at the emitter while
+`start_offset` is zero) and `endpoint_animation`. `Graphics` surface sprites
+are named for the pass that draws them (`scene_`, `overlay_`,
+`front_surface_sprite`, `game_frame_sprite`, `menu_frame_sprite`); its
+threads are `sub_thread` (`StartSubThread` loaders) and `snapshot_thread`.
+`ScreenInf`'s parameters are unions of their per-mode roles (`duration` or
+`envelope_strength`; `color`, `flash_count`, `shake_start_amplitude` or
+`envelope_rise`; `flash_color`, `shake_end_amplitude` or `envelope_hold`;
+`envelope_fall`). `Context` members are `bullets`, `spell_card` and
+`weapon_stones`. Float constants whose uses all share one meaning are
+`playfield_width/height`, `negative_playfield_width/height`,
+`half_playfield_height`, `screen_width/height` and `unset_value`,
+`unset_value_limit`, `unset_origin_limit` for the -999 marker; generic
+values (`two`, `sixteen`, `pi`) keep value names. File tags are
+`four_cc(...)` constants (`archive_magic` THA1, `anim_include_magic`,
+`ecl_include_magic`, `ecl_file_magic` SCPT, `replay_file_magic` t20r,
+`replay_user_block_magic`, `progress_file_magic` TH02,
+`progress_profile_magic` CR, `progress_metadata_magic` ST).
+
+Protocol: `set_blend_mode`, `set_display_mode` and `screen_effect_default`
+arguments use `anm_blend_mode`, `display_mode` and `screen_effect`. A walk
+from every `register_update`/`register_draw` call through the callbacks and
+the task methods whose result they return named 156 returns as
+`chain_action` (`break_chain` while paused, `restart_chain` for replay and
+ending fast-forward, `shutdown` when a screen effect ends, `exit_game` from
+the graphics update). Before-insert and shutdown callbacks are excluded:
+their results are not chain actions. ANM interrupt numbers, renderer groups,
+ANM layers and bullet sprite-type ranges stay numeric; the reasons are in
+[SEMANTIC_INDEX.md](SEMANTIC_INDEX.md#values-that-stay-numeric).
+
+Representation: two raw byte views had escaped the `raw-offset` rule, which
+only knew hex offsets on a byte pointer. `GameInf::load` waited on
+`reinterpret_cast<const std::uint8_t(*)[0x28]>(pool)[0] + 0x18`, which is
+`capture_requests[0].file_index`, and the graze feedback wrote the alpha byte
+through `reinterpret_cast<std::uint8_t*>(&color.value) + 3`, which is
+`color.channels.alpha`. Both now use the members and stay exact. The
+remaining byte arithmetic reads instruction streams and file formats (ECL
+and MSG arguments, the save checksum, RIFF chunks) and stays byte-oriented.
+
+Comments: 119 of the 124 comments that described a field by byte offset now
+name the member (`// Sets movement_scale (0x00479080).`); the other five are
+Direct3D or virtual-table slots and a size sum. Stale remarks about offset
+labels, provisional names and unknown layouts were corrected, and the
+comment-only check confirmed that the 92 edited files changed no code.
+
+Guards: the debt report gained `numbered-member`, catches offset suffixes
+after any stem and recognises the two byte-view forms above;
+`scripts/semantic/check_chain_returns.py` fails on a numeric function-chain
+result. Each new rule was checked against a planted regression.
+
+Documentation: [PROJECT_GUIDE.md](PROJECT_GUIDE.md) explains the frame, the
+function chain, scenes, scripts, gameplay and replays.
+[ORIGINAL_SOURCE_FILES.md](ORIGINAL_SOURCE_FILES.md) maps the 156
+allocation labels to 78 original files: each file's functions form one
+contiguous block, and the blocks are in path order (`core/`, `effect/`,
+`game/`, `pack/`, `script/`, alphabetical inside), so the labels bound the
+original file of every function between them.
+`scripts/semantic/original_source_files.py` regenerates the table.
+[SOURCE_MAP.md](SOURCE_MAP.md) translates file prefixes to classes and
+original files; [README.md](README.md) indexes the remaining pages. The
+1,229 matching-era notes moved to [evidence/](evidence/) with every link and
+ledger citation rewritten; ROADMAP.md, which described the matching phase,
+is removed.
+
+Oracles: two full rebuilds (`b76a09e5`, `9071350f`), all 3,815 units exact
+each time (nine shot-allocator units whose objects have no receipt were
+cold-built separately); PI unchanged (five baseline initialized-data
+differences); the link has no view or alias; every guard and TH08's scanner
+at zero; tracking and the reference review valid. The Lunatic all-clear
+replay on the final build gives the original's state sequence (153,333
+runs); the ten runs that differ in length are stage-start load waits with the
+player held at its spawn point.

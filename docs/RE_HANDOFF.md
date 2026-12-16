@@ -28,47 +28,63 @@ replays the Lunatic all-clear with the original's state sequence.
 
 ## Semantic closures
 
+Checked by hand against TH08's six closures on 2026-12-16; the audit and
+its fixes are in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md#audit-against-th08s-closures--2026-12-16).
+
 - **Representation.** No overlay view, raw offset, absolute address,
-  offset-named member or address-named identifier is left: both this
-  repository's `report-semantic-debt.py` (including filler bit-fields and
-  offset-named types) and TH08's scanner run over `src/` report zero. Four places keep the original's representation and say why
+  offset-named member, address-named identifier or index-numbered member is
+  left: `report-semantic-debt.py` (now also `numbered-member`) and TH08's
+  scanner report zero over `src/`. Comments name fields instead of byte
+  offsets. A few places keep the original's representation and say why
   ([index](SEMANTIC_INDEX.md#representation-that-stays-as-it-is)).
 - **Consumer.** Names come from cited producers and consumers
-  ([proposals](semantic-name-proposals)). Every `unread_*`/`unused_*` name
-  is checked against the sources by `scripts/semantic/check_unread_names.py`;
-  four contradicted names were renamed. Values no code sets say so in their
-  evidence. A few names rest on a single consumer (stone menu handles, the
-  front tally group, the `ExtendedCommand` operand roles); their rows record
-  it.
-- **Protocol.** 1,573 values in 121 value domains (script opcodes and
-  variables, render modes, scene, sound, display and input ids, game flow,
-  function-chain priorities, ANM file slots, menu, sprite and object states)
-  and 246 bits in 43 flag domains (object, script, input and instruction
-  selector flags) are named in seven `*Protocol.hpp` headers. Dispatchers,
-  state transitions, flag masks and literal call arguments use them; flag
-  views name every used bit and pad the rest anonymously. Seven index or
-  random-pick switches and a few boolean, index or unsettled fields stay
-  numeric with a recorded reason ([index](SEMANTIC_INDEX.md#protocol-domains)).
-- **Ownership.** Each function has one source owner in
-  `config/match-units.toml`; the whole-game link binds every declared name
-  to a definition (no member view, no alias) and stays position independent.
-- **Oracle.** All units exact after a full rebuild; PI unchanged (five
-  baseline initialized-data differences); Lunatic replay equal (see
-  [REPLAY_TESTING.md](REPLAY_TESTING.md)); a headless smoke run reaches the
-  title and player select.
-- **Memory.** This page, the index, the history and the proposal tables
-  record the result. `scripts/final-check.py` guards it: the debt report
-  fails on any finding, `apply_protocols.py --check` fails on a numeric
-  protocol value, flag mask or call argument or an unclassified numeric
-  switch, `name_d3d_states.py --check` fails on a numeric Direct3D state,
-  and the unread-name check fails on a read.
+  ([proposals](semantic-name-proposals)); `check_unread_names.py` checks
+  every `unread_*`/`unused_*` name. Float constants are named for their
+  meaning where every use shares one (`playfield_height`, `unset_value`).
+  A few names rest on a single consumer (stone menu handles, the front tally
+  group, the `ExtendedCommand` operand roles); their rows record it.
+- **Protocol.** 121 value domains and 43 flag domains in seven
+  `*Protocol.hpp` headers cover opcodes, variables, modes, states, ids,
+  priorities, file slots and flag bits; dispatchers, transitions, masks,
+  call arguments and function-chain results (`chain_action`) use them. File
+  tags are `four_cc` constants and Win32/Direct3D values use SDK names.
+  Script-local numbers stay numeric with the reason recorded
+  ([index](SEMANTIC_INDEX.md#values-that-stay-numeric)).
+- **Ownership.** Each function has one build owner in
+  `config/match-units.toml`; the whole-game link binds every name to a
+  definition and is position independent. The emission owner, ZUN's original
+  source file, is mapped from the allocation labels in
+  [ORIGINAL_SOURCE_FILES.md](ORIGINAL_SOURCE_FILES.md); the sources are not
+  merged into those files (see that page).
+- **Oracle.** All 3,815 units exact after a full rebuild; PI unchanged
+  (five baseline initialized-data differences); the Lunatic replay gives the
+  original's state sequence ([REPLAY_TESTING.md](REPLAY_TESTING.md)).
+- **Memory.** [PROJECT_GUIDE.md](PROJECT_GUIDE.md), [SOURCE_MAP.md](SOURCE_MAP.md),
+  the semantic index and history and the proposal tables hold the result;
+  [README.md](README.md) indexes the pages and the matching-era notes are in
+  [evidence/](evidence). `scripts/final-check.py` guards the surface: the
+  debt report, `apply_protocols.py --check` (protocol values, masks, call
+  arguments, unclassified switches), `name_d3d_states.py --check`,
+  `check_chain_returns.py` (numeric function-chain results) and the
+  unread-name check.
 
 ## Next work
 
-None is required for the semantic phase. Open questions that new evidence
-could settle: the meaning of `BulletDrops` modes 2 and 3 and of the laser
-`state = 3` written by `cancel_self`, and whether `player_state::clearing_lasers`
-is reachable.
+None is required for the semantic phase. Optional follow-ups:
+
+- Name the bullet sprite-type ranges that pick a cancel spark, from the
+  sprite table of `bullet.anm`.
+- Merge the per-function sources into ZUN's original files
+  ([ORIGINAL_SOURCE_FILES.md](ORIGINAL_SOURCE_FILES.md)); each merged object
+  needs an exact replay, because string-literal and COMDAT order change.
+- Replace the per-file input-view macros (`TITLE_INPUT`, `ENDING_INPUT`, ...)
+  and their 20 expanded copies with one shared helper; the selector and view
+  index differ in a few copies (`(4 & 1)` with view 2), so keep both
+  arguments.
+
+Open questions that new evidence could settle: the meaning of `BulletDrops`
+modes 2 and 3 and of the laser `state = 3` written by `cancel_self`, and
+whether `player_state::clearing_lasers` is reachable.
 
 ## How to verify a semantic batch
 
