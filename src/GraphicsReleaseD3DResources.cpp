@@ -1,4 +1,4 @@
-// Releases the three surface targets at Graphics +0x19C/+0x1A0/+0x1A4
+// Releases the surface targets scene_target, overlay_target and back_buffer
 // (0x004DD840) before a device Reset, clearing each slot.
 #include "Graphics.hpp"
 namespace th20 {

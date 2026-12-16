@@ -46,7 +46,7 @@ std::int32_t StoneMenuInf::update() {
     switch (state) {
     case stone_menu_state::returning_to_categories:
         if (age.less_than(20)) {
-            return 1;
+            return chain_action::continue_chain;
         }
         {
             state = stone_menu_state::choosing_category;
@@ -62,7 +62,7 @@ std::int32_t StoneMenuInf::update() {
         goto category_input;
     case stone_menu_state::entering_categories:
         if (age.less_than(20)) {
-            return 1;
+            return chain_action::continue_chain;
         }
         {
             state = stone_menu_state::choosing_category;
@@ -230,7 +230,7 @@ std::int32_t StoneMenuInf::update() {
         break;
     case stone_menu_state::opening_gauge: {
         if (age.less_than(20)) {
-            return 1;
+            return chain_action::continue_chain;
         }
         {
             visible = 2;
@@ -320,7 +320,7 @@ std::int32_t StoneMenuInf::update() {
         break;
     }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 #undef STONE_INPUT_BITS

@@ -14,7 +14,7 @@ std::int32_t notice_update_callback(void* notice) {
 }
 
 std::int32_t NoticeInf::draw() {
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t notice_draw_callback(void* notice) {

@@ -46,8 +46,8 @@ std::int32_t LaserInf::initialize(std::int32_t index) {
 }
 
 std::int32_t LaserInf::update_callback(void* owner) {
-    if (current_game_controller->update_suppressed()) return 1;
-    if (((current_game_controller->game_flags.bits >> game_flag::object_updates_frozen_bit) & 1u) != 0) return 1;
+    if (current_game_controller->update_suppressed()) return chain_action::continue_chain;
+    if (((current_game_controller->game_flags.bits >> game_flag::object_updates_frozen_bit) & 1u) != 0) return chain_action::continue_chain;
     if (current_game_controller->animation_frozen()) {
         float saved_clock = static_cast<float>(default_timer_clock);
         default_timer_clock.set(0.0f);
@@ -59,7 +59,7 @@ std::int32_t LaserInf::update_callback(void* owner) {
 }
 
 std::int32_t LaserInf::draw_callback(void* owner) {
-    if (current_game_controller->draw_suppressed()) return 1;
+    if (current_game_controller->draw_suppressed()) return chain_action::continue_chain;
     return static_cast<LaserInf*>(owner)->draw();
 }
 } // namespace th20

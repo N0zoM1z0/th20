@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "Bomb.hpp"
 #include "SprtCtrlInf.hpp"
 #include "EnemyController.hpp"
@@ -13,7 +14,7 @@ std::int32_t BombInf::update() {
             finish();
     }
     age++;
-    return 1;
+    return chain_action::continue_chain;
 }
 
 } // namespace th20

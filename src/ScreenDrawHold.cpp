@@ -1,4 +1,5 @@
 // ScreenInf hold draw callback (0x00424E80).
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "ScreenInf.hpp"
 #include <cstdint>
@@ -19,6 +20,6 @@ std::int32_t __cdecl screen_draw_hold(void* task) {
     screen_draw_rect(&locals.rectangle,
         (static_cast<ScreenInf*>(task)->alpha<<24)|
         static_cast<ScreenInf*>(task)->color);
-    return 1;
+    return chain_action::continue_chain;
 }
 }

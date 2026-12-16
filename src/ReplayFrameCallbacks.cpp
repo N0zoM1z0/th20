@@ -33,14 +33,14 @@ std::int32_t ReplayRecDataInf::append_auxiliary(std::uint8_t amount) {
 using namespace th20;
 
 std::int32_t ReplayInf::play_frame() {
-    if (!current_game_controller) return 1;
-    if (playback_stopped()) return 1;
+    if (!current_game_controller) return chain_action::continue_chain;
+    if (playback_stopped()) return chain_action::continue_chain;
     // Playback checks the slot frame counter before its index guard.
     if (stages[recording_index].frame_index < 0) {
         process_button_states[0].replay_current = 0;
         process_button_states[0].replay_pressed = 0;
         process_button_states[0].replay_released = 0;
-        return 1;
+        return chain_action::continue_chain;
     }
     if (recording_index >= 0) {
         process_button_states[0].replay_previous = process_button_states[0].replay_current;
@@ -53,7 +53,7 @@ std::int32_t ReplayInf::play_frame() {
                 process_button_states[0].replay_released = 0;
                 current_pause->open_replay_result();
                 recording_index = -1;
-                return 1;
+                return chain_action::continue_chain;
             }
             process_button_states[0].replay_current = stages[recording_index].button_cursor->first;
             process_button_states[0].replay_pressed = stages[recording_index].button_cursor->second;
@@ -74,11 +74,11 @@ std::int32_t ReplayInf::play_frame() {
         process_button_states[0].replay_released = 0;
     }
     ++frame_count;
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t ReplayInf::record_frame() {
-    if (!current_game_controller) return 1;
+    if (!current_game_controller) return chain_action::continue_chain;
     process_button_states[0].replay_previous = process_button_states[0].replay_current;
     process_button_states[0].replay_current = process_button_states[0].current & input_button::recorded_buttons;
     process_button_states[0].update_replay();
@@ -90,7 +90,7 @@ std::int32_t ReplayInf::record_frame() {
             process_button_states[0].replay_current |= input_button::focus;
         }
     }
-    if (frame_count < 0) return 1;
+    if (frame_count < 0) return chain_action::continue_chain;
     if (frame_count % 30 == 0) {
         active_input->node_value()->append_auxiliary(current_fps->estimated_fps() + 0.5f >= 256.0f
             ? 0xff : static_cast<std::uint8_t>(static_cast<std::int32_t>(current_fps->estimated_fps() + 0.5f)));
@@ -100,5 +100,5 @@ std::int32_t ReplayInf::record_frame() {
         active_input = append_chunk(session.clamped_stage());
     }
     ++frame_count;
-    return 1;
+    return chain_action::continue_chain;
 }

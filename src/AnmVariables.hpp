@@ -5,10 +5,11 @@
 
 namespace th20 {
 
-// Actual mixed integer/float ANM value at AnimationBase+444.
-// Unresolved slots retain their offset labels. Mode-specific aliases below
-// are grounded in the renderer call signatures; one slot can serve different
-// ANM modes without becoming a universal semantic field.
+// Mixed integer/float ANM script variables, stored as AnimationBase::variables.
+// Slots without a known role keep their generic script-variable names
+// (int_var0..5, float_var0..6). The mode-specific aliases below come from the
+// renderer call signatures; one slot can mean different things in different
+// ANM modes.
 struct AnmVariables {
     // Variable slot 10000 is a script-owned word whose role depends on the
     // consuming animation path. These aliases name observed count uses; they

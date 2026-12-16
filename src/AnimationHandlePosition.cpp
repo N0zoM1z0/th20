@@ -1,6 +1,6 @@
 #include "IntrusiveListAnimation.hpp"
 // SprtID comparison and position access, resolving through the Renderer and
-// reading the SprtInf FVector position at +0x5BC.
+// reading SprtInf::entity_position.
 #include "AnimationHandle.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"

@@ -14,20 +14,22 @@ class BombInf;
 class WeaponStoneInf;
 class LaserInf;
 class SmallScoreInf;
-// Twelve independent context slots. Unresolved pointer roles retain offsets.
+// The controllers of one gameplay view; Session holds two contexts. The
+// player and score-popup pointers are untyped and the weapon-stone pointer
+// is a TaskInf*; their accessors cast them.
 struct Context {
-    BulletInf* primary_owner;
+    BulletInf* bullets;
     void* player_task;
     EnemyCtrlInf* enemies;
     ItemInf* items;
-    CardInf* card_owner;
+    CardInf* spell_card;
     LaserInf* lasers;
     BombInf* bombs;
     void* reward_popups;
     EffectInf* effects;
     PlayerRecord* current_player;
     HitCtrlInf* hits;
-    TaskInf* overlay_owner;
+    TaskInf* weapon_stones;
     Context() noexcept;
     void release_bullet_controller();
     void release_card();

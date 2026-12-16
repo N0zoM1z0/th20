@@ -1,4 +1,4 @@
-// 0x004502F0: set an animation's entity position (SprtInf+0x5BC).
+// 0x004502F0: set an animation's entity_position.
 #include "SpawnPositionFollower.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"

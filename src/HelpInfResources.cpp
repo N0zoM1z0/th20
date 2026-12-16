@@ -11,7 +11,7 @@ std::int32_t help_update_callback(void* task) {
     return static_cast<HelpInf*>(task)->update();
 }
 std::int32_t HelpInf::draw() {
-    return 1;
+    return chain_action::continue_chain;
 }
 std::int32_t help_draw_callback(void* task) {
     return static_cast<HelpInf*>(task)->draw();

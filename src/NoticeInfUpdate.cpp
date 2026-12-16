@@ -133,6 +133,6 @@ std::int32_t NoticeInf::Calc() {
         break;
     }
     timer++;
-    return 1;
+    return chain_action::continue_chain;
 }
 } // namespace th20

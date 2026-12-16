@@ -69,7 +69,7 @@ struct ReplayPlayerTable : PlayerTable {
     using PlayerTable::operator=;
 };
 
-// Per-stage replay state; the player table at its start of stage is at +0x70.
+// Per-stage replay state; table holds the player table at the start of the stage.
 struct ReplayStageDataHeaderInf {
     std::int32_t stage_number;
     std::uint32_t random_seed;
@@ -164,7 +164,7 @@ public:
     th20::ReplayInfo* info() const;
     // State recorded at the start of stage INDEX of a loaded replay, or nullptr.
     th20::ReplayStageDataHeaderInf* stage(std::int32_t index);
-    // The four characters at +0x267, as a NUL-terminated shared buffer.
+    // The four characters at source_filename[7], as a NUL-terminated shared buffer.
     char* version_text();
     const char* source_path();
     std::int32_t read_file(const char* filename);

@@ -15,12 +15,12 @@ template __declspec(noinline) CountedBulletIterator&& std::move<CountedBulletIte
 template __declspec(noinline) std::default_sentinel_t&& std::move<std::default_sentinel_t&>(std::default_sentinel_t&) noexcept;
 namespace th20 {
 std::int32_t __cdecl bullet_update_callback(void* owner) {
-    if (current_game_controller && current_game_controller->update_suppressed()) return 1;
+    if (current_game_controller && current_game_controller->update_suppressed()) return chain_action::continue_chain;
     ++static_cast<BulletInf*>(owner)->age;
     return static_cast<BulletInf*>(owner)->rebuild_active_bullets();
 }
 std::int32_t __cdecl bullet_draw_callback(void* owner) {
-    if (current_game_controller && current_game_controller->draw_suppressed()) return 1;
+    if (current_game_controller && current_game_controller->draw_suppressed()) return chain_action::continue_chain;
     return static_cast<BulletInf*>(owner)->draw_groups();
 }
 std::int32_t BulletInf::initialize(std::int32_t index) {

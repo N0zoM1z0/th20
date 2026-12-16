@@ -5,7 +5,7 @@
 #include <string>
 
 namespace th20 {
-// Diagnostic log: accumulated text at +0 and an error flag byte at +0x1C.
+// Diagnostic log: accumulated text and an error flag byte.
 struct DiagnosticLog {
     std::pmr::string text;
     std::int8_t error;

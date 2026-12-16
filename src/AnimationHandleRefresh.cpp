@@ -1,5 +1,5 @@
-// SprtID animation rebind. previous_file() reads the file slot at
-// AnimationBase+0x18, unlike SprtInf::animation_file(), which reads +0x1C.
+// SprtID animation rebind. previous_file() reads base.script_file_id, unlike
+// SprtInf::animation_file(), which reads base.sprite_file_id.
 #include "Animation.hpp"
 #include "SprtID.hpp"
 #include "AnimationFile.hpp"

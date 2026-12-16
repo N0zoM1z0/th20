@@ -66,9 +66,10 @@ struct Session {
     std::int32_t ending_index, saved_difficulty;
     Session() noexcept;
     bool is_spell_practice();
-    // Sets +0x70, first resetting the +0x88 member unless the old value is 2.
+    // Sets practice_mode, first clearing table's practice spell unless the old
+    // mode is spell practice.
     void set_practice_mode(std::int32_t value);
-    // Stores the spell-practice spell in the +0x88 member (0x0050A7F0).
+    // Stores the spell-practice spell in table (0x0050A7F0).
     void set_practice_spell(std::int32_t spell);
     std::int32_t primary_profile_kind();
     std::int32_t primary_profile_kind_forward();

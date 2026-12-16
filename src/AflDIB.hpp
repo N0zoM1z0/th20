@@ -25,7 +25,7 @@ public:
     void* canvas_dc() const;
     std::uint8_t* bitmap_pixels() const;
     std::int32_t pixel_stride() const;
-    // Width at +0x104.
+    // Returns width.
     std::int32_t canvas_width() const;
     // The fourth parameter is unused.
     bool invert_alpha(std::int32_t rows, std::int32_t start,

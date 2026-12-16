@@ -31,7 +31,7 @@ public:
     IDirectInput8W* direct_input;
     // 0x3D4 bytes each, built by the vector constructor.
     InputDevice devices[12];
-    // Keyboard device at +0x2E10 and four pad devices at +0x2E14.
+    // The keyboard device and the four pad devices.
     IDirectInputDevice8W* keyboard_input_device;
     IDirectInputDevice8W* pad_devices[4];
     std::int32_t view_devices[3];
@@ -51,7 +51,7 @@ public:
     std::int32_t device_count();
     IDirectInputDevice8W* pad_device(std::int32_t index) const;
     IDirectInputDevice8W** pad_device_slot(std::int32_t index);
-    // DirectInput interface accessors for +0x1C.
+    // direct_input accessors.
     IDirectInput8W* direct_input_handle() const;
     IDirectInput8W** direct_input_handle_slot();
     void set_direct_input_handle(IDirectInput8W* value);
@@ -67,8 +67,8 @@ static_assert(offsetof(InputInf, pad_devices) == 0x2e14);
 static_assert(offsetof(InputInf, view_devices) == 0x2e24);
 static_assert(offsetof(InputInf, logical_views) == 0x2e30);
 static_assert(offsetof(InputInf, bindings) == 0x2e38);
-// The constructor initializes members up to +0x2EF8; later fields, if any,
-// are unknown.
+// The constructor initializes members through bindings; later fields, if
+// any, are unknown.
 static_assert(sizeof(InputInf) >= 0x2ef8);
 #endif
 } // namespace th20

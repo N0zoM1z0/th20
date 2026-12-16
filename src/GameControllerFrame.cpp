@@ -22,9 +22,9 @@ void release_scene_task(void* task);
 std::int32_t GameInf::update() {
     ++load_stage;
     player_table().add_music_frames(1);
-    if (process_graphics.flags.shutdown_request != 0) return 0;
+    if (process_graphics.flags.shutdown_request != 0) return chain_action::remove;
     if (stage_finish_requested()) {
-        if (game_flags.bits >> game_flag::paused_bit & 1u) return 3;
+        if (game_flags.bits >> game_flag::paused_bit & 1u) return chain_action::break_chain;
         ++finish_frames;
         if (replay_mode_value() != replay_mode::recording && finish_frames == 120)
             current_pause->open_replay_result();
@@ -36,7 +36,7 @@ std::int32_t GameInf::update() {
         }
     }
     if (frame_timer.equals(0)) {
-        if (initialize_first_frame()) return 1;
+        if (initialize_first_frame()) return chain_action::continue_chain;
     } else if (frame_timer.equals(30)) {
         prepare_stage_frame();
     }
@@ -45,7 +45,7 @@ std::int32_t GameInf::update() {
     if (frame_timer.equals(5)) window_state.present_sleep_profile = 2;
     if (game_flags.bits >> game_flag::loading_bit & 1u) {
         game_flags.bits |= game_flag::updated_while_loading;
-        return 1;
+        return chain_action::continue_chain;
     }
     if (session.flags.bits >> session_flag::demo_playing_bit & 1u) {
         // Channel zero keeps the even/odd input-mode guard.
@@ -62,8 +62,8 @@ std::int32_t GameInf::update() {
             process_graphics.request_scene(scene::title);
     }
     current_front->advance_frame();
-    if (game_flags.bits >> game_flag::paused_bit & 1u) return 3;
-    if (game_flags.bits >> game_flag::gameplay_halted_bit & 1u) return 3;
+    if (game_flags.bits >> game_flag::paused_bit & 1u) return chain_action::break_chain;
+    if (game_flags.bits >> game_flag::gameplay_halted_bit & 1u) return chain_action::break_chain;
     process_graphics.scene_surface_sprite->update();
     process_graphics.overlay_surface_sprite->update();
     process_graphics.front_surface_sprite->update();
@@ -74,13 +74,13 @@ std::int32_t GameInf::update() {
     if (screen_effect_cancel_frames != 0) --screen_effect_cancel_frames;
     frame_timer++;
     player_table().add_stage_frames(1);
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t GameInf::draw() {
     current_animation_pool->common_init();
-    if (game_flags.bits >> game_flag::loading_bit & 1u) return 1;
-    return 1;
+    if (game_flags.bits >> game_flag::loading_bit & 1u) return chain_action::continue_chain;
+    return chain_action::continue_chain;
 }
 
 std::int32_t __cdecl game_update_callback(void* owner) {

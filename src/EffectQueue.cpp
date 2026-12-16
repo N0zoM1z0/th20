@@ -1,5 +1,6 @@
 // Effect request queue: stores a request in the first free slot of the 1024
 // preallocated 72-byte EffectRequest records, copying the 56-byte parameters.
+#include "SystemProtocol.hpp"
 #include "ItemResourceOwners.hpp"
 #include "EffectScriptTable.hpp"
 #include "SprtCtrlInf.hpp"
@@ -46,7 +47,7 @@ std::int32_t EffectInf::process_queued_effects() {
         }
         ++current;
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 namespace th20 {

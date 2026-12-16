@@ -21,7 +21,7 @@ std::int32_t SprtGroupInf::load_resource(const char* requested) {
     std::uint32_t scripts_total=0;
     std::uint32_t sprites_total=0;
     std::int32_t index=0;
-    // The buffer is stored at SprtGroupInf+0x3C.
+    // bytes keeps the raw file buffer.
     bytes=raw;
     std::filesystem::path disk_path(requested);
     filename=disk_path.filename().string<char>(std::allocator<char>{});

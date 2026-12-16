@@ -4,7 +4,9 @@
 
 namespace th20 {
 
-// Four-byte member at MsgInf +0x104. Bit meanings remain provisional.
+// MsgInf::flags. The bit names come from their uses in the MSG interpreter:
+// skip control, the alternate font and the box style. Nothing reads the
+// upper 25 bits.
 struct DialogueFlags {
     std::uint32_t skip_allowed : 1;
     std::uint32_t alternate_font : 1;

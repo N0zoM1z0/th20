@@ -18,7 +18,7 @@ void release_scene_task(void* task);
 
 std::int32_t OptionTaskInf::update() {
     if (current_keyconfig)
-        return 1;
+        return chain_action::continue_chain;
     switch (state) {
     case option_state::opening:
         cursor.set_count(6);
@@ -179,7 +179,7 @@ std::int32_t OptionTaskInf::update() {
         if (timer.at_least(10)) {
             process_graphics.configuration.save();
             release_scene_task(this);
-            return 1;
+            return chain_action::continue_chain;
         }
         break;
     }
@@ -188,7 +188,7 @@ std::int32_t OptionTaskInf::update() {
         shake_timer--;
     if (flash_timer.greater_than(0))
         flash_timer--;
-    return 1;
+    return chain_action::continue_chain;
 }
 #undef OPTION_REPEAT
 #undef OPTION_PRESS

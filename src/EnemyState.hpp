@@ -81,7 +81,7 @@ struct EnemyStateFlags {
     };
 };
 
-// 752-byte enemy state at EnemyInf+0x88. The update callback is a
+// 752-byte enemy state, stored as EnemyInf::state. The update callback is a
 // single-inheritance member function pointer.
 struct EnemyState {
     EnemyHandle identifier, parent_identifier;

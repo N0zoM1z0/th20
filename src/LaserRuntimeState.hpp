@@ -12,7 +12,8 @@ namespace th20 {
 struct LaserRuntimeFlags { std::uint32_t word; };
 
 // Declared as a class with a pointer member so that /sdl clears the
-// allocation with __autoclassinit2. Nothing reads +0x30 or +0x34.
+// allocation with __autoclassinit2. Nothing reads unread_pointer or
+// unread_word.
 class LaserHitDataInf {
 public:
     FVector center;

@@ -46,7 +46,7 @@ std::int32_t EffectInf::load_files() {
 }
 
 
-std::int32_t EffectInf::draw() { return 1; }
+std::int32_t EffectInf::draw() { return chain_action::continue_chain; }
 
 namespace th20 {
 

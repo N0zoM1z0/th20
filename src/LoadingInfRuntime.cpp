@@ -29,7 +29,7 @@ std::int32_t LoadingInf::update() {
         process_graphics.set_next_scene(scene::title);
         flags &= ~task_flag::first_update_pending;
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t LoadingInf::draw() {
@@ -42,7 +42,7 @@ std::int32_t LoadingInf::draw() {
         ++text_stage;
     }
     ++frame_count;
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t loading_update(void* loading) {

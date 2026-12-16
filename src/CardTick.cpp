@@ -1,6 +1,7 @@
 // Spell card per-frame update (0x00486F60): bonus decay, moving the spell
 // info out of the player's way, and the effect following the enemy.
 #include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "Card.hpp"
 #include "StageResource.hpp"
@@ -52,6 +53,6 @@ std::int32_t CardInf::update() {
         !this->context->bomb_controller()->active())
         this->spell_flags.bits&=~spell_flag::bomb_active;
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 }

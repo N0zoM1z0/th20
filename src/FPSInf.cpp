@@ -78,7 +78,7 @@ std::int32_t FPSInf::draw() {
             current_ascii->set_font(0);
         }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 double FPSInf::set_expected_frame_total(double value) {

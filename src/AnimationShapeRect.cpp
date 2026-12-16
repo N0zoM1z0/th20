@@ -16,7 +16,7 @@ std::int32_t SprtCtrlInf::draw_rect(
         std::uint32_t first_color,std::uint32_t second_color,
         std::int32_t horizontal_anchor,std::int32_t vertical_anchor) {
     // The vertex pool holds 65536 colored vertices; colored_current
-    // (+0x7D40E80) is the write cursor. Four vertices must fit.
+    // is the write cursor. Four vertices must fit.
     if (reinterpret_cast<std::uintptr_t>(
             &this->colored_current[4])
             >= reinterpret_cast<std::uintptr_t>(

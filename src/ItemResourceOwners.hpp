@@ -61,7 +61,7 @@ public:
     th20::SprtID spawn_effect_variant(std::int32_t kind,
                                          const th20::EffectParameters* parameters,
                                          th20::SprtInf* existing_animation);
-    // Nonzero once the effect files are loaded (+0x38; getter 0x00438520).
+    // Nonzero once the effect files are loaded (ready; getter 0x00438520).
     std::uint32_t ready_value();
 };
 namespace th20 {
@@ -98,7 +98,7 @@ public:
     bool visible_is_3();
     // Name of a stone; each stone owns four consecutive name rows.
     char* stone_name(std::int32_t stone);
-    // Menu page derived from the +0x210F4 state (0x0051BB90).
+    // Menu page derived from state and the category selection (0x0051BB90).
     std::int32_t page();
     // Releases the menu handles and resets the visible and state words.
     void close();

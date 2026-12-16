@@ -146,9 +146,9 @@ static_assert(sizeof(LineLaserParameters) == 0x54);
 static_assert(sizeof(InfiniteLaserParameters) == 0x74);
 static_assert(sizeof(CurveLaserParameters) == 0x5c);
 static_assert(sizeof(BeamLaserParameters) == 0x50);
-// All four parameter records map onto the three-word field at
-// LaserDataInf+0x704 and the scalar at +0x714; their meaning depends on the
-// type (velocity or vector, angle, width and so on).
+// Each laser class stores its record as parameters. In all four records,
+// offset 0x0C holds a three-word field and offset 0x1C a scalar; their meaning
+// depends on the type (velocity or vector, angle, width and so on).
 static_assert(offsetof(LineLaserParameters, angle) == 0x0c);
 static_assert(offsetof(LineLaserParameters, initial_length) == 0x14);
 static_assert(offsetof(InfiniteLaserParameters, velocity) == 0x0c);
@@ -298,7 +298,7 @@ public:
     std::uint32_t cancel_protection_frames, graze_color, graze_frames;
     LaserHitDataInf* hit_data;
     std::uint32_t hit_capacity, hit_count;
-    std::int32_t bullet_type; // signed laser-family discriminator (+0x6E4)
+    std::int32_t bullet_type; // signed laser-family discriminator
     std::uint32_t color_index;
     std::int32_t view_index;
     Context* context;

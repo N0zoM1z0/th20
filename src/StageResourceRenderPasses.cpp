@@ -13,7 +13,7 @@ std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
 std::int32_t BackGroundInf::draw_background_late() {
     if (state_flags.hidden)
-        return 1;
+        return chain_action::continue_chain;
 
     if (!state_flags.fading || static_cast<std::int32_t>(fade_timer) < 60) {
         current_animation_pool->flush_draws();
@@ -70,7 +70,7 @@ std::int32_t BackGroundInf::draw_background_late() {
     graphics_disable_depth_writes(&process_graphics);
     process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_ALWAYS);
     graphics_disable_fog(&process_graphics);
-    return 1;
+    return chain_action::continue_chain;
 }
 
 // Enables a tint color used by the quad and mesh drawing paths.
@@ -82,7 +82,7 @@ void SprtCtrlInf::set_draw_tint(std::uint32_t color) {
 
 std::int32_t BackGroundInf::draw_background_early() {
     if (state_flags.hidden)
-        return 1;
+        return chain_action::continue_chain;
 
     if (!state_flags.fading || static_cast<std::int32_t>(fade_timer) < 60) {
         current_animation_pool->flush_draws();
@@ -151,7 +151,7 @@ std::int32_t BackGroundInf::draw_background_early() {
     current_animation_pool->reset_draw_cache();
     graphics_disable_depth_writes(&process_graphics);
     process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_ALWAYS);
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t __cdecl stage_background_early_callback(void* owner) {

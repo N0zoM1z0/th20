@@ -1,5 +1,4 @@
-// Forwards a Bezier position interpolation to the VectorInterpolation at
-// SprtInf+0x8C.
+// Forwards a Bezier position interpolation to base.position_interpolation.
 #include "Interpolation.hpp"
 #include "Animation.hpp"
 #include <cstddef>

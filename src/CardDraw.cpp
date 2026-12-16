@@ -1,6 +1,7 @@
 // Spell card draw (0x00487590): bonus (or "$" once failed) and the
 // capture/attempt history.
 #include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "Card.hpp"
 #include "Animation.hpp"
 #include "Session.hpp"
@@ -45,7 +46,7 @@ std::int32_t CardInf::draw() {
             current_ascii->set_alpha(0xFF);
         }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 #undef CARD_RECORD
 #undef CARD_CAPTURE

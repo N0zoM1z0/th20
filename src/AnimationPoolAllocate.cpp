@@ -1,8 +1,8 @@
 #include "IntrusiveListAnimation.hpp"
 // SprtInf pool allocation (0x0044C9B0): reuses a free PooledAnimation
 // (0x600-byte stride) when one is available, otherwise allocates a new
-// SprtInf. The Renderer free list is at +0x06000718. A reused record copies
-// its +0x5FC index into SprtInf+0x4C4. The free-list front is read twice;
+// SprtInf. The free list starts at free_head. A reused record copies its
+// PooledAnimation::index into SprtInf::index. The free-list front is read twice;
 // the second result feeds node_value() directly.
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"

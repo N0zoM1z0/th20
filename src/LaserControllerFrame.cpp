@@ -1,4 +1,5 @@
 #include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "LaserParameters.hpp"
 #include "SprtCtrlInf.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -47,7 +48,7 @@ std::int32_t LaserInf::update() {
             link->node_access()->flags |= laser_flag::updated;
         }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t LaserInf::draw() {
@@ -64,7 +65,7 @@ std::int32_t LaserInf::draw() {
                 link->node_access()->draw();
         }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 } // namespace th20

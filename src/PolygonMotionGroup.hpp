@@ -20,13 +20,13 @@ struct PolygonGroupOptions {
 static_assert(offsetof(PolygonGroupOptions,length_bits)==0x24);
 static_assert(offsetof(PolygonGroupOptions,follow_animation)==0x28);
 
-// The SprtFuncBaseInf base holds the vptr and the SprtInf* at +4.
+// The SprtFuncBaseInf base holds the vptr and the SprtInf* animation.
 class EffectLineSpark2Inf : public SprtFuncBaseInf {
 public:
     std::array<PolygonSegment,3> segments;
     union { std::uint32_t unread_length_bits; float length_float; };
     Timer age;
-    // Opaque resource token at +0xB98; its pointer type is a guess.
+    // Opaque token, written by configure() and never read; its type is a guess.
     void* unread_effect_token;
     FVector fixed_position;
     std::uint8_t follow_animation;

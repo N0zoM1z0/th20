@@ -121,7 +121,7 @@ std::int32_t PlayerInf::update_main_frame() {
     dx = player_direction_steps[input_direction][0];
     dy = player_direction_steps[input_direction][1];
     if (focused_mode()) {
-        // focus_effect at +0x60C is a SprtID.
+        // focus_effect is a SprtID.
         if (focus_effect == std::uint32_t{0}) {
             SprtGroupInf* effect_file = context->effect_info()->animation_file(0);
             focus_effect = effect_file->spawn("effect", 19, -1, nullptr);
@@ -179,8 +179,8 @@ std::int32_t PlayerInf::update_main_frame() {
     }
 
 finish_normal_movement:
-    // Walk animation scripts at +0x22A0 use entries 1 to 4. The previous X
-    // direction is kept at +0x674 for each transition.
+    // The walk animations use animation_scripts entries 1 to 4. last_move_x
+    // keeps the previous X direction for each transition.
     if (dx < 0 && static_cast<std::int32_t>(last_move_x) >= 0)
         animation_file->bind_animation(&animation, animation_scripts[1], nullptr);
     else if (dx == 0 && static_cast<std::int32_t>(last_move_x) < 0)

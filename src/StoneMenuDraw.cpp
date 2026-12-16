@@ -1,5 +1,6 @@
 #include "EclProtocol.hpp"
 #include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "ItemResourceOwners.hpp"
 
@@ -208,7 +209,7 @@ std::int32_t StoneMenuInf::draw() {
         }
         break;
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t __cdecl th20::stone_menu_draw_callback(void* owner) {

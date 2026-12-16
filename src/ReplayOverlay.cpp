@@ -20,26 +20,26 @@ std::int32_t PlayerTable::clamped_music_frames() {
 using namespace th20;
 
 std::int32_t ReplayInf::update_overlay() {
-    if (!current_game_controller) return 1;
+    if (!current_game_controller) return chain_action::continue_chain;
     if (replay_mode == replay_mode::playback) {
         if ((!(((0 & 1) == 1) || !process_input_views[0]) ?
                 process_input_views[0]->current_bits(input_button::skip) : 0) ||
             (!(((0 & 1) == 1) || !process_input_views[0]) ?
                 process_input_views[0]->current_bits(input_button::shot) : 0)) {
             fast_forwarding = 1;
-            if (frame_count % 8 != 0) return 6;
+            if (frame_count % 8 != 0) return chain_action::restart_chain;
         } else {
             if (fast_forwarding != 0)
                 process_sound.seek_music(static_cast<double>(player_table().clamped_music_frames() - 8) / 60.0);
             fast_forwarding = 0;
         }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 
 std::int32_t ReplayInf::draw_overlay() {
-    if (!current_game_controller) return 1;
+    if (!current_game_controller) return chain_action::continue_chain;
     if (replay_mode == replay_mode::recording) {
         // No playback-rate indicator while recording.
     } else if (replay_mode == replay_mode::playback) {
@@ -49,5 +49,5 @@ std::int32_t ReplayInf::draw_overlay() {
         current_ascii->render_format(position, "%3d", recorded_fps);
         current_ascii->set_color(0xffffffffu);
     }
-    return 1;
+    return chain_action::continue_chain;
 }

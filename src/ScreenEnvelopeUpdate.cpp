@@ -13,15 +13,15 @@ extern GameInf* current_game_controller;
 extern GameRandom progress_random;
 
 std::int32_t __cdecl screen_update_envelope(void* task) {
-    if (screen_effect_cancel_frames!=0) return 7;
+    if (screen_effect_cancel_frames!=0) return chain_action::shutdown;
     if (current_game_controller!=nullptr) {
         if (current_game_controller->update_suppressed()!=0 ||
             current_game_controller->animation_frozen()!=0 ||
             ((current_game_controller->game_flags.bits>>game_flag::paused_bit)&1u)!=0 ||
             ((current_game_controller->game_flags.bits>>game_flag::gameplay_halted_bit)&1u)!=0 ||
-            ((current_game_controller->game_flags.bits>>game_flag::stage_clearing_bit)&1u)!=0) return 1;
+            ((current_game_controller->game_flags.bits>>game_flag::stage_clearing_bit)&1u)!=0) return chain_action::continue_chain;
     } else {
-        return 1;
+        return chain_action::continue_chain;
     }
 
     reinterpret_cast<ScreenInf*>(task)->timer++;
@@ -47,7 +47,7 @@ std::int32_t __cdecl screen_update_envelope(void* task) {
                     static_cast<std::int32_t>(reinterpret_cast<ScreenInf*>(task)->timer))/
                     static_cast<float>(reinterpret_cast<ScreenInf*>(task)->envelope_fall);
             } else {
-                return 7;
+                return chain_action::shutdown;
             }
         }
     }
@@ -105,6 +105,6 @@ std::int32_t __cdecl screen_update_envelope(void* task) {
     }
     }
 
-    return 1;
+    return chain_action::continue_chain;
 }
 }

@@ -25,8 +25,8 @@ struct EmbeddedTextureHeader;
 struct AnmGroupHeader;
 struct SprtGroupInf;
 
-// One of four pending surface copies at +0x18: a rectangle of a loaded
-// file texture copied into a destination rectangle at the next frame.
+// One of four pending surface copies (capture_requests): a rectangle of a
+// loaded file texture copied into a destination rectangle at the next frame.
 // file_index is -1 for a free slot. The window frame queues requests and
 // SprtCtrlInf::prepare_frame performs them.
 struct SurfaceCaptureRequest {
@@ -270,8 +270,8 @@ public:
     // Outlined rectangle drawn in two passes.
     std::int32_t draw_outlined_rect(float, float, float, float, float,
                             std::uint32_t, std::uint32_t, int, int);
-    // Line strip between two points. Mode 26 passes the SprtInf flag words
-    // at +0x4AC and +0x4A8 (0x0043CD40).
+    // Line strip between two points. Mode 26 passes flags.vertical_anchor
+    // and flags.horizontal_anchor (0x0043CD40).
     std::int32_t draw_two_point_line(float, float, float, float,
                             std::uint32_t, std::uint32_t, int, int);
     // Closed line strip.

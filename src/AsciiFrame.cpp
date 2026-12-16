@@ -1,4 +1,5 @@
 #include "AnimationProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "TextLine.hpp"
 #include "Graphics.hpp"
 #include "SprtCtrlInf.hpp"
@@ -53,7 +54,7 @@ std::int32_t AsciiInf::update_text_queue() {
     }
     glyph_task_pump();
     ++frame_count;
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t AsciiInf::draw_text_layer(std::int32_t selected_layer) {
@@ -68,7 +69,7 @@ std::int32_t AsciiInf::draw_text_layer(std::int32_t selected_layer) {
     draw_text_jobs(selected_layer);
     current_animation_pool->flush_draws();
     process_graphics.set_clip(2);
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t AsciiInf::draw_transition_layer() {
@@ -79,7 +80,7 @@ std::int32_t AsciiInf::draw_transition_layer() {
     glyph_sprite.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::window;
     current_animation_pool->flush_draws();
     process_graphics.set_clip(2);
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t ascii_update_callback(void* ascii) {

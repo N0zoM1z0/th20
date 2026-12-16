@@ -5,8 +5,8 @@
 
 namespace th20 {
 class SprtGroupInf;
-// Fixed-size Player arrays. Field +18 holds an angle; +1484c is set to
-// zero the same way but its role is unknown.
+// Fixed-size Player arrays (options, position history) with the original's
+// begin/at/end/size accessors.
 template<class T, unsigned Count> struct PlayerValues {
     T values[Count];
     PlayerValues() noexcept;
@@ -135,9 +135,9 @@ public:
     bool restore_replay_focus(bool value);
     void reset_position_history();
     void set_clock_scale(float value);
-    // Sets the float at +0x20EC (0x00479080).
+    // Sets movement_scale (0x00479080).
     void set_movement_scale(float value);
-    // Returns the float at +0x223C (0x004AAA40).
+    // Returns clock_scale (0x004AAA40).
     float clock_scale_value() const;
     th20::FVector& position_ref();
     float direction_to(const th20::FVector& target);

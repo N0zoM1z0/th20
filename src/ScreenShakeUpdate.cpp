@@ -1,5 +1,6 @@
 // ScreenInf shake callback (0x004249F0). The shake offsets are
 // written into the Graphics ViewportState::points fields.
+#include "SystemProtocol.hpp"
 #include "ScreenInf.hpp"
 #include "WindowState.hpp"
 #include "ScreenShakeChannels.hpp"
@@ -9,10 +10,10 @@
 namespace th20 {
 extern GameRandom progress_random;
 std::int32_t __cdecl screen_update_shake(void* task) {
-    if (screen_effect_cancel_frames!=0) return 7;
+    if (screen_effect_cancel_frames!=0) return chain_action::shutdown;
     static_cast<ScreenInf*>(task)->timer++;
     if (static_cast<ScreenInf*>(task)->timer.at_least(
-            static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->duration))) return 7;
+            static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->duration))) return chain_action::shutdown;
 
     float amplitude=static_cast<ScreenInf*>(task)->timer.fraction()*static_cast<float>(static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->shake_end_amplitude)-
         static_cast<std::int32_t>(static_cast<ScreenInf*>(task)->shake_start_amplitude));
@@ -72,6 +73,6 @@ std::int32_t __cdecl screen_update_shake(void* task) {
         break;
     }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 }

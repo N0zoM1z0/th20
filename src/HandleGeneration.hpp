@@ -1,5 +1,5 @@
 #pragma once
-// The renderer storage owns this four-byte generation counter at +0x07D40E88.
+// Four-byte handle generation counter, stored as SprtCtrlInf::generation.
 #include "AnimationHandle.hpp"
 #include <cstdint>
 #include <cstddef>

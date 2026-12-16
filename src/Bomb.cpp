@@ -37,7 +37,7 @@ std::int32_t BombInf::initialize(std::int32_t index) {
 }
 std::int32_t BombInf::draw() {
     if (active_bomb) active_bomb->draw();
-    return 1;
+    return chain_action::continue_chain;
 }
 std::int32_t BombInf::event(const FVector* position,const Vector2* dimensions) {
     if (active_bomb) active_bomb->event(position,dimensions);

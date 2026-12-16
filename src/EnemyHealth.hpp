@@ -13,7 +13,7 @@ struct EnemyHealthFlags {
     };
 };
 
-// 28-byte health record at EnemyState+0x18c. Values are stored unsigned so
+// 28-byte health record (EnemyState::health). Values are stored unsigned so
 // arithmetic wraps modulo 2^32; queries and division read them as signed.
 struct EnemyHealth {
     std::uint32_t health, initial_health, phase_health, scaled_health, threshold, damage;

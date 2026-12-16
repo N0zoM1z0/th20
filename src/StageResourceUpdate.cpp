@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "StageResource.hpp"
 #include "Graphics.hpp"
 
@@ -6,9 +7,9 @@ void normalize_vector3(FVector& output, const FVector& input);
 
 std::int32_t __fastcall BackGroundInf::update() {
     if (state_flags.hidden)
-        return 1;
+        return chain_action::continue_chain;
     if (state_flags.fading && static_cast<std::int32_t>(fade_timer) >= 60)
-        return 1;
+        return chain_action::continue_chain;
 
     for (std::int32_t index = 0; index < 3; ++index) {
         script_state.camera.points[index].x = 0.0f;
@@ -29,7 +30,7 @@ std::int32_t __fastcall BackGroundInf::update() {
         script_state.animations[index].update();
     script_state.update_meshes();
     ++frame_count;
-    return 1;
+    return chain_action::continue_chain;
 }
 
 } // namespace th20

@@ -1,6 +1,6 @@
-// Deferred spell-name draw for CardInf. The text is a std::pmr::string at +4
-// (c_str() is 0x0044BAF0). The variadic text draw is __cdecl with this on
-// the stack; the submit it calls is __thiscall.
+// Deferred spell-name draw for CardInf. The text is the std::pmr::string
+// CardTextTask::text (c_str() is 0x0044BAF0). The variadic text draw is
+// __cdecl with this on the stack; the submit it calls is __thiscall.
 #include "CardTextTask.hpp"
 #include "TextTypes.hpp"
 #include "SprtCtrlInf.hpp"

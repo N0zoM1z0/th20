@@ -113,7 +113,7 @@ std::int32_t EndingInf::update() {
         if (((ending_flags.bits >> ending_flag::chosen_from_menu_bit) & 1u) == 0) {
             ending_flags.bits |= ending_flag::finished;
             process_graphics.request_scene(scene::title_score_entry);
-            return 1;
+            return chain_action::continue_chain;
         } else {
             ending_flags.bits |= ending_flag::finished;
         }
@@ -123,10 +123,10 @@ std::int32_t EndingInf::update() {
         message->fast_forward_allowed() != 0) {
         if (ENDING_INPUT(current_bits, 2, input_button::skip) ||
             ENDING_INPUT(held_frame_count, 2, input_button::shot_bit) >= 20) {
-            if (elapsed_frames % 12 != 0) return 6;
+            if (elapsed_frames % 12 != 0) return chain_action::restart_chain;
         }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 #undef ENDING_INPUT

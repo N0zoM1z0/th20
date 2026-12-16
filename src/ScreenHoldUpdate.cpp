@@ -1,4 +1,5 @@
 // ScreenInf hold callback (0x00424180).
+#include "SystemProtocol.hpp"
 #include "ScreenInf.hpp"
 #include <cstdint>
 namespace th20 {
@@ -18,10 +19,10 @@ std::int32_t __cdecl screen_update_hold(void* task) {
                 static_cast<std::int32_t>((static_cast<ScreenInf*>(task)->timer.fraction()*
                     128.0f)/8.0f));
         } else {
-            return 7;
+            return chain_action::shutdown;
         }
     }
     static_cast<ScreenInf*>(task)->timer++;
-    return 1;
+    return chain_action::continue_chain;
 }
 }

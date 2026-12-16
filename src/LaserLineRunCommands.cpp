@@ -29,8 +29,8 @@ namespace th20 {
 void __fastcall set_animation_blend_normal(SprtInf*);
 void __fastcall set_animation_blend_additive(SprtInf*);
 
-// Line command interpreter (virtual slot +0x08). Its command cursor is
-// separate from the 24 ExtendedCommand state records.
+// Line command interpreter (run_commands, LaserDataInf vtable slot +0x08).
+// Its command cursor is separate from the 24 ExtendedCommand state records.
 void LaserLineInf::run_commands() {
     for (;;) {
         if (command_index >= parameters.commands.size())

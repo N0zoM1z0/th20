@@ -40,7 +40,8 @@ static_assert(offsetof(EffectMenuWindowInf, close_timer) == 0x38);
 static_assert(sizeof(EffectMenuWindowInf) == 0x48);
 #endif
 
-// Effect-table factory (table record at 0x5AFC40, factory slot +0x1C).
+// Effect-table factory: setup.callback of the effect_script_specs record at
+// 0x5AFC40.
 std::int32_t __cdecl spawn_menu_window_effect(
     SprtInf* animation, const EffectParameters* parameters, std::int32_t token);
 

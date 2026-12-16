@@ -57,7 +57,8 @@ public:
     HRESULT restore_buffer(IDirectSoundBuffer*, BOOL*);
     HRESULT fill_buffer(IDirectSoundBuffer*, BOOL, DWORD);
 
-    // The first buffer pointer is at +8, right after the vptr.
+    // buffers is the first member; the double members give CSound 8-byte
+    // alignment, so four bytes of padding follow the vptr.
     IDirectSoundBuffer** buffers;
     DWORD buffer_size;
     CWaveFile* wave;

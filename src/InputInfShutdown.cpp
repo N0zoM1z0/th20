@@ -6,7 +6,7 @@
 
 namespace th20 {
 
-// Releases the DirectInput interface at +0x1C, clearing it afterwards.
+// Releases direct_input, clearing it afterwards.
 void InputInf::release_direct_input() {
     if (direct_input != nullptr) {
         direct_input->Release();

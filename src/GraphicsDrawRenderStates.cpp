@@ -1,5 +1,5 @@
 // Graphics render-state cache transitions used by the SprtInf draw
-// dispatcher. Device vtable +0xE4 is SetRenderState.
+// dispatcher. IDirect3DDevice9 vtable slot +0xE4 is SetRenderState.
 #include "SystemProtocol.hpp"
 #include "Graphics.hpp"
 #include "SprtCtrlInf.hpp"

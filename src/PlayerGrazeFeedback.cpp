@@ -24,7 +24,7 @@ void PlayerInf::record_bullet_graze(const FVector& location, std::uint32_t bulle
     EffectParameters effect;
     effect.position = location;
     effect.color = bullet_color;
-    *(reinterpret_cast<std::uint8_t*>(&effect.color.value) + 3) = 0xff;
+    effect.color.channels.alpha = 0xff;
     {
         context->effect_info()->queue_effect(script_random.next() % 4u,4,effect,0);
     }

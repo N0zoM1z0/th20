@@ -7,8 +7,8 @@
 
 namespace th20 {
 
-// Two arrays of eighteen 68-byte records at 0x0050FDD0. The roles of the
-// floats at 0x30 and 0x34 are unknown.
+// Two arrays of eighteen 68-byte records at 0x0050FDD0. The roles of
+// unread_float and second_unread_float are unknown.
 struct ScoreEntry {
     std::uint8_t digits[12];
     FVector position;

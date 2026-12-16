@@ -3,8 +3,7 @@
 #include "SprtCtrlInf.hpp"
 
 namespace th20 {
-// Look up the sprite file (SprtInf+0x1C) through the renderer manager.
-// The manager's layout is still unknown.
+// Look up the sprite file (base.sprite_file_id) through the sprite manager.
 SprtGroupInf* SprtInf::animation_file() {
     return current_animation_pool->file_by_index(base.sprite_file_id);
 }
@@ -14,7 +13,7 @@ SprtDataInf* SprtGroupInf::sprite(std::int32_t index) {
     return &sprites[index];
 }
 
-// Current sprite: the index is stored at AnimationBase+0x20.
+// Current sprite: the index is stored in base.sprite_index.
 SprtDataInf* SprtInf::sprite_data() {
     SprtGroupInf* file = animation_file();
     const std::int32_t index = base.sprite_index;

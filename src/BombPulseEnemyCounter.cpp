@@ -1,4 +1,4 @@
-// 0x00477F40: adjust the bomb counter (EnemyCtrlInf+0x4C, EnemyData+0x3C).
+// 0x00477F40: adjust the bomb counter (EnemyCtrlInf::data.bomb_count).
 #include "BombPulse.hpp"
 #include "EnemyController.hpp"
 using namespace th20;

@@ -1,4 +1,5 @@
 #include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "Item.hpp"
 #include "SprtCtrlInf.hpp"
 #include "GameController.hpp"
@@ -38,15 +39,15 @@ std::int32_t ItemInf::draw(std::int32_t pass) {
             }
         }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t ItemInf::draw_callback(void* owner) {
-    if (current_game_controller && current_game_controller->draw_suppressed()) return 1;
+    if (current_game_controller && current_game_controller->draw_suppressed()) return chain_action::continue_chain;
     return static_cast<ItemInf*>(owner)->draw(1);
 }
 std::int32_t ItemInf::second_draw_callback(void* owner) {
-    if (current_game_controller && current_game_controller->draw_suppressed()) return 1;
+    if (current_game_controller && current_game_controller->draw_suppressed()) return chain_action::continue_chain;
     return static_cast<ItemInf*>(owner)->draw(0);
 }
 } // namespace th20

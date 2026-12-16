@@ -1,5 +1,6 @@
 // Enables depth writes: flushes the animation pool, then sets render state
-// 14 (D3DRS_ZWRITEENABLE, device vtable +0xE4) and caches it at +0xDBC.
+// 14 (D3DRS_ZWRITEENABLE, IDirect3DDevice9 vtable slot +0xE4) and caches it
+// in depth_write_state.
 #include "SystemProtocol.hpp"
 #include "Graphics.hpp"
 #include "SprtCtrlInf.hpp"

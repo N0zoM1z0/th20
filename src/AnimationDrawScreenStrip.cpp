@@ -44,7 +44,7 @@ std::int32_t SprtCtrlInf::draw_screen_strip(SprtInf* animation,
     }
 
     std::uint8_t render_mode;
-    // The texture-state call runs before the 2-bit mode field at +0x4A0 is
+    // The texture-state call runs before render_bits.texture_combine_mode is
     // read; the comma expression keeps that order in a single statement.
     if ((this->prepare_texture_states(animation), animation->base.flags.render_bits.texture_combine_mode) !=3)
         render_mode=anm_texture_combine_mode::modulate;

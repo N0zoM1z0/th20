@@ -87,7 +87,7 @@ std::int32_t HitCtrlInf::update() {
             auto* link=iterator.get();link->node_access()->update();++count;
         }
     }
-    visited=count;age++;return 1;
+    visited=count;age++;return chain_action::continue_chain;
 }
 std::int32_t HitCtrlInf::update_callback(void* owner) {
     return static_cast<HitCtrlInf*>(owner)->update();

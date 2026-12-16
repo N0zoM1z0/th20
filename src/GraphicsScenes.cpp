@@ -232,7 +232,7 @@ std::int32_t __cdecl graphics_update(void* graphics) {
     process_sound.update_streams();
     process_input_inf->poll_frame();
     if (current_animation_pool->service_file_loads() != 0) {
-        return 4;
+        return chain_action::exit_game;
     }
     if (window_state.reset_delay_value() != 0) {
         window_state.add_reset_delay(-1);
@@ -240,15 +240,15 @@ std::int32_t __cdecl graphics_update(void* graphics) {
     // The game reads the delay once more as part of this condition.
     if (window_state.reset_delay_value(), static_cast<Graphics*>(graphics)->scene_update_block != 0) {
         if (static_cast<Graphics*>(graphics)->scene_update_block == 2) {
-            return 4;
+            return chain_action::exit_game;
         }
-        return 1;
+        return chain_action::continue_chain;
     }
     std::int32_t result = static_cast<Graphics*>(graphics)->update_scene();
     if (result != 1) {
         return result;
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 // Process shutdown of the Graphics owner: drains the sound queue, stops both

@@ -209,8 +209,8 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
 
     // The style entry (0x158 bytes) is indexed afresh at each use.
     if (bullet_styles[shot.type].child_script!=0) {
-        // The child animation comes from the Context's bullet controller
-        // file (+0x286D8C), looked up again rather than using this->file.
+        // The child animation file is read again through
+        // context->bullet_controller() rather than taken from this->file.
         bullet->animation_handle=context->bullet_controller()->file->spawn(nullptr,bullet_styles[shot.type].child_script,bullet->position,0.0f,-1,nullptr);
     }
     bullet->style=&bullet_styles[shot.type];
@@ -225,8 +225,8 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
       case BulletCancelBehavior::fixed_blue_cancel: bullet->cancel_script=18;break;
       case BulletCancelBehavior::fixed_red_cancel: bullet->cancel_script=8;break;
       case BulletCancelBehavior::color_entry_script:
-        // Indexed by the stored 16-bit bullet type (+0x4C, sign-extended),
-        // not shot.type.
+        // Indexed by the stored 16-bit bullet_type (sign-extended), not
+        // shot.type.
         bullet->cancel_script=bullet_styles[static_cast<std::int16_t>(bullet->bullet_type)].colors[shot.color].words[BulletColorStyle::cancel_script_index];
         bullet->color=bullet_styles[static_cast<std::int16_t>(bullet->bullet_type)].colors[shot.color].words[BulletColorStyle::graze_color_index];
         bullet->flags.bits|=bullet_flag::circular_collision;break;
@@ -237,7 +237,7 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
     }
     bullet->flags.bits &= ~bullet_flag::effect_mode;
     bullet->draw_group=bullet_styles[shot.type].draw_group;
-    // Uses alternate_sound (metadata+0x40), not +0x44.
+    // Bullets take the metadata's alternate_sound, not sound.
     bullet->sound_effect_index=metadata_source->alternate_sound;
     bullet->command_index=5;
     // The radius is stored once, then copied to Y before X.
@@ -245,7 +245,7 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
     bullet->size.y=radius;
     bullet->size.x=radius;
     bullet->command_flags.bits=0;
-    // Clear the loop counter (+0x3C) and start at the metadata's 32-bit
+    // Clear command_loop_remaining and start at the metadata's 32-bit
     // initial command index.
     bullet->command_loop_remaining=0;
     bullet->extended_command_index=metadata_source->initial_command_index;
@@ -254,7 +254,7 @@ std::int32_t BulletInf::emit(const ShotParameters& shot,
     if (bullet->extended_command_index<metadata_source->commands.size() &&
         metadata_source->commands[bullet->extended_command_index].opcode==bullet_command::enter_spawn_animation) {
             // The command is indexed again for each use. The opcode-1
-            // operand (+0x10) is a signed 16-bit ECL event id.
+            // operand int_a is a signed 16-bit ECL event id.
             if (static_cast<std::int16_t>(metadata_source->commands[bullet->extended_command_index].int_a)!=1)
                 bullet->animation->interrupt(
                     static_cast<std::int16_t>(metadata_source->commands[bullet->extended_command_index].int_a)+7);

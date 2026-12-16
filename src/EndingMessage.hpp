@@ -60,7 +60,7 @@ public:
 } // namespace th20
 
 // The scheduler owner has a global RTTI name and publishes a separate message
-// interpreter at +0x18.
+// interpreter through message.
 class EndingInf : public th20::TaskInf {
 public:
     std::uint32_t unread_task_word;

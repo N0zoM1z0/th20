@@ -224,8 +224,8 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
         break;
     case anm_draw_mode::triangle:
         // horizontal_anchor/vertical_anchor are the 0..2 anchor indices,
-        // passed as the last two cdecl arguments (vertical +0x4AC is pushed
-        // before horizontal +0x4A8).
+        // passed as the last two cdecl arguments (vertical_anchor is pushed
+        // before horizontal_anchor).
         this->draw_triangle((position.x),(position.y),width,height,angle,animation_draw_color(animation),animation_draw_secondary_color(animation),(animation->base.flags.horizontal_anchor),(animation->base.flags.vertical_anchor));
         break;
     case anm_draw_mode::polygon:

@@ -4,7 +4,7 @@
 namespace th20 {
 
 
-// SprtGroupInf+0x3C is the loaded byte-buffer sentinel. A loaded
+// The bytes buffer doubles as the loaded sentinel. A loaded
 // file's SpriteData record is copied into the Animation's four UV corners,
 // extents, scale matrices and integer source rectangle.
 std::int32_t SprtGroupInf::apply_sprite(SprtInf* animation,std::int32_t sprite_index) {

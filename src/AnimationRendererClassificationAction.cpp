@@ -1,6 +1,6 @@
 // Renderer classification action: performs the category transitions using
-// the Graphics and SprtCtrlInf globals, re-reading the owner's +0x6C0 state
-// member at each access.
+// the Graphics and SprtCtrlInf globals, re-reading SprtCtrlInf::selected_view
+// at each access.
 #include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 #include <cstdint>

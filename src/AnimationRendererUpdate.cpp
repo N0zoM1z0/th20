@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "IntrusiveListAnimation.hpp"
 // RendererPool update wrapper: takes the lock and updates one list.
 #include "Animation.hpp"
@@ -11,6 +12,6 @@ namespace th20 {
 int __fastcall animation_renderer_update(SprtCtrlInf* pool) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));
     animation_list_update(&static_cast<SprtCtrlInf*>(pool)->renderers[0].main);
-    return 1;
+    return chain_action::continue_chain;
 }
 }

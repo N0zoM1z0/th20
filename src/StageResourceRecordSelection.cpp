@@ -3,7 +3,7 @@
 
 namespace th20 {
 
-// Walks the variable-length records at owner+0x3330 (0x004773C0).
+// Walks the variable-length records from instructions (0x004773C0).
 void BackGroundInf::select_record(std::int32_t identifier) {
     const auto* current = instructions;
     while (current->time >= 0) {

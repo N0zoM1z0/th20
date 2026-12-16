@@ -226,7 +226,7 @@ chase_player:
         set_speed_scale(speed_scale + 0.1f);
     }
     attract = 0;
-    return 1;
+    return chain_action::continue_chain;
 }
 
 } // namespace th20

@@ -47,8 +47,8 @@ static_assert(sizeof(SourcePackedColor) == 4);
 
 std::int32_t SprtCtrlInf::render_quad(SprtInf* animation,
                                                 std::int32_t options) {
-    // These are owner offsets +0xC8/+0xD0 and +0xCC/+0xD4, not SprtInf
-    // offsets or Renderer global coordinates.
+    // These are SprtCtrlInf's own viewport_origin/viewport_offset members,
+    // not SprtInf fields or global renderer coordinates.
     const float dx=viewport_origin_x+viewport_offset_x;
     const float dy=viewport_origin_y+viewport_offset_y;
     // Each of the four shared 28-byte vertices is updated individually.
@@ -84,11 +84,10 @@ std::int32_t SprtCtrlInf::render_quad(SprtInf* animation,
         screen_quad_vertices[2].position.y = snap_bottom;
     }
 
-    // The pointer global at 0x005C5840 is process_graphics.current_viewport
-    // (Graphics+0xB00). The bounds +0x11C/+0x124 are ViewportState Vector2
-    // members.
+    // The pointer global at 0x005C5840 is process_graphics.current_viewport.
+    // clip_min and clip_max are ViewportState Vector2 members.
 
-    // Every clipping comparison re-reads Graphics+0xB00. The COMISS/JBE
+    // Every clipping comparison re-reads current_viewport. The COMISS/JBE
     // comparisons accept unordered (NaN) inputs, so the tests are written as
     // !(lower > vertex) and !(vertex > upper) rather than >=/<=. An offscreen
     // quad returns before texture or color submission.
@@ -109,8 +108,8 @@ std::int32_t SprtCtrlInf::render_quad(SprtInf* animation,
          !(screen_quad_vertices[1].position.y>process_graphics.current_viewport->clip_max.y) ||
          !(screen_quad_vertices[2].position.y>process_graphics.current_viewport->clip_max.y) ||
          !(screen_quad_vertices[3].position.y>process_graphics.current_viewport->clip_max.y)))) return 0;
-        // SprtDataInf::texture_id is at +8; the D3D9 texture cache is at
-        // +0x06000E08. A texture change flushes queued draws first.
+        // The sprite's texture_id is compared with the SprtCtrlInf::texture_id
+        // cache. A texture change flushes queued draws first.
         SprtDataInf* sprite=animation->sprite_data();
         if (texture_id!=sprite->texture_id) {
             texture_id=sprite->texture_id;
@@ -189,7 +188,7 @@ std::int32_t SprtCtrlInf::render_quad(SprtInf* animation,
 
         // U uses base UV indices 0 and 2; V uses 0 and 1. V is written in
         // vertex order 0, 2, 1, 3: the second V derives from V0 and V3 from
-        // V1. Texture UV scaling uses +0x398 and +0x68/+0x6C.
+        // V1. Texture UV scaling uses uv_size and uv_scale.
         screen_quad_vertices[0].u=animation->base.uv_corners[0].x+animation->base.texture_offset_u;
         screen_quad_vertices[1].u=screen_quad_vertices[0].u+animation->base.uv_size.x*animation->base.uv_scale.x;
         screen_quad_vertices[2].u=animation->base.uv_corners[2].x+animation->base.texture_offset_u;

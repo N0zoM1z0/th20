@@ -6,7 +6,8 @@
 namespace th20 {
 
 // Actual owner of current/backup records, their buffers and the file Worker.
-// +0x124284 is a 16-entry value stack; +0x124280 counts its entries.
+// continue_flag_stack is a 16-entry value stack; continue_flag_count counts
+// its entries.
 class ScoreInf {
 public:
     ProgressSnapshot current, backup;
@@ -29,7 +30,7 @@ public:
     std::int32_t has_saved_metadata();
     // True when any of the eight configuration choices is available.
     bool any_configuration_available(std::int32_t player);
-    // Pops the most recent value from the +0x124284 stack.
+    // Pops the most recent value from continue_flag_stack.
     std::uint32_t pop_metadata();
     std::uint32_t profile_statistic(std::int32_t index, std::int32_t kind, std::int32_t profile_index);
     // Nonzero when statistic INDEX is set in all eight profiles of KIND.

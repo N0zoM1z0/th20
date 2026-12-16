@@ -12,7 +12,7 @@ struct AnmGroupHeader {
     std::uint32_t embedded_name_offset;
     union { std::uint32_t texture_origin; struct { std::int16_t texture_x, texture_y; }; };
     std::uint32_t unread_memory_priority,embedded_texture_offset;
-    // The group parser reads +0x20 as a byte.
+    // The group parser reads has_embedded_texture as a byte.
     std::uint8_t has_embedded_texture, embedded_flag_high_byte, high_resolution, resolution_flag_high_byte;
     std::uint32_t next_header_offset;
 };

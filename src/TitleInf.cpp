@@ -2051,7 +2051,7 @@ std::int32_t TitleInf::update_frame() {
             process_graphics.preload_stage_music(0, "th20_01");
             process_graphics.play_front_dialogue_voice(0, 0);
         }
-        return 1;
+        return chain_action::continue_chain;
     }
     if (mode == title_mode::main_menu) {
         session.increment_title_idle_frames();
@@ -2261,11 +2261,11 @@ std::int32_t TitleInf::update_frame() {
         shake_timer--;
     if (flash_timer.greater_than(0))
         flash_timer--;
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t TitleInf::draw_frame() {
-    if (current_ending != nullptr) return 1;
+    if (current_ending != nullptr) return chain_action::continue_chain;
     switch (mode) {
     case title_mode::main_menu:
         draw_main_menu();
@@ -2296,7 +2296,7 @@ std::int32_t TitleInf::draw_frame() {
         draw_achievements();
         break;
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 namespace th20 {

@@ -24,8 +24,8 @@ template<class T> void Interpolation<T>::set_end(const T& value) {
     end = value;
 }
 
-// Tangent setters, used by the bullet commands on Bullet +0x420 (FVector)
-// and +0x474 (float).
+// Tangent setters, used by the bullet commands on Bullet::position_interpolation
+// (FVector) and Bullet::scale_interpolation (float).
 template<class T> void Interpolation<T>::set_tangent_start(const T& value) {
     tangent_start = value;
 }

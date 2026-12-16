@@ -1,5 +1,5 @@
-// Ribbon group update (0x0045E770): when the age timer (+0xB4C) changes,
-// each of the three 0x3C0-byte segments is updated; then the timer advances.
+// Ribbon group update (0x0045E770): when the age timer changes, each of the
+// three 0x3C0-byte segments is updated; then the timer advances.
 #include "RibbonPolygonGroup.hpp"
 #include "Animation.hpp"
 namespace th20 {

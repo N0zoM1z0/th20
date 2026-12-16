@@ -8,8 +8,7 @@ namespace th20 {
 // to the shot records.
 struct PlayerShotData {
     std::uint16_t unread_header_half,entry_count;
-    // Speeds at +0x10 through +0x1C are read directly as floats by the
-    // Player reset.
+    // The Player reset reads the four speeds below directly as floats.
     std::uint32_t unread_header_words[3];
     float normal_speed;
     float focused_speed;

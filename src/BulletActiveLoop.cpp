@@ -45,6 +45,6 @@ std::int32_t BulletInf::rebuild_active_bullets() {
         link->node_access()->state_timer++;
     }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 }

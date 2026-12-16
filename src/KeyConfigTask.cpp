@@ -41,14 +41,14 @@ std::int32_t KeyConfigTaskInf::update() {
     case key_config_mode::closing:
         if (timer.at_least(10)) {
             release_scene_task(this);
-            return 1;
+            return chain_action::continue_chain;
         }
         break;
     }
     timer++;
     if (shake_timer.greater_than(0))
         shake_timer--;
-    return 1;
+    return chain_action::continue_chain;
 }
 std::int32_t KeyConfigTaskInf::draw() {
     switch(mode) {
@@ -59,6 +59,6 @@ std::int32_t KeyConfigTaskInf::draw() {
 done:
     current_ascii->set_font(0);
     current_ascii->set_color(0xffffffff);
-    return 1;
+    return chain_action::continue_chain;
 }
 }

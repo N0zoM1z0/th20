@@ -1,4 +1,5 @@
 #include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "PauseInf.hpp"
 #include "Animation.hpp"
 #include "GameController.hpp"
@@ -58,7 +59,7 @@ std::int32_t PauseInf::draw() {
         break;
     }
     current_ascii->set_shadow(0);
-    return 1;
+    return chain_action::continue_chain;
 }
 
 void PauseInf::draw_name_entry(FVector position) {

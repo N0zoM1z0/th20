@@ -81,7 +81,7 @@ std::int32_t __cdecl graphics_begin_frame(void* graphics) {
     current_animation_pool->viewport_origin_x = 0.0f;
     current_animation_pool->invalidate_vertex_stream_cache();
     static_cast<Graphics*>(graphics)->set_clip(2);
-    return 1;
+    return chain_action::continue_chain;
 }
 
 // Clears depth inside the 416x480 frame of viewport 3 on the offscreen target.
@@ -98,7 +98,7 @@ std::int32_t __cdecl graphics_clear_scene_depth(void*) {
         process_graphics.get_device()->Clear(1, &rect, D3DCLEAR_ZBUFFER, process_graphics.clear_color,
                                              1.0f, 0);
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 // Same as above for the second offscreen target and the playfield viewport.
@@ -115,7 +115,7 @@ std::int32_t __cdecl graphics_clear_overlay_depth(void*) {
         process_graphics.get_device()->Clear(1, &rect, D3DCLEAR_ZBUFFER, process_graphics.clear_color,
                                              1.0f, 0);
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t __cdecl graphics_select_backbuffer(void*) {
@@ -124,7 +124,7 @@ std::int32_t __cdecl graphics_select_backbuffer(void*) {
         0, static_cast<IDirect3DSurface9*>(process_graphics.back_buffer));
     process_graphics.get_device()->Clear(0, nullptr, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, 0xFF000000,
                                          1.0f, 0);
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t __cdecl graphics_clear_view_points(void*) {
@@ -139,7 +139,7 @@ std::int32_t __cdecl graphics_clear_view_points(void*) {
         process_graphics.viewports[1].points[i].x = 0.0f;
         process_graphics.viewports[1].points[i].y = 0.0f;
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 // Chain start-up for the Graphics node: version data, clocks, viewports,
@@ -225,7 +225,7 @@ std::int32_t __cdecl graphics_draw_scene(void*) {
             graphics_scene_draw_hook();
         }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t __cdecl graphics_draw_overlay(void*) {
@@ -243,7 +243,7 @@ std::int32_t __cdecl graphics_draw_overlay(void*) {
             graphics_overlay_draw_hook();
         }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t __cdecl graphics_draw_front(void*) {
@@ -256,7 +256,7 @@ std::int32_t __cdecl graphics_draw_front(void*) {
         process_graphics.front_surface_sprite->set_packed_color(0xFFFFFFFF);
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, TRUE);
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 // The game and next-stage scenes draw the game frame; every other scene
@@ -275,7 +275,7 @@ std::int32_t __cdecl graphics_draw_frame(void*) {
         current_animation_pool->flush_draws();
         process_graphics.get_device()->SetRenderState(D3DRS_ALPHATESTENABLE, TRUE);
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 // Composites the offscreen world target onto the 416x480 frame of viewport 3:
@@ -341,7 +341,7 @@ std::int32_t __cdecl graphics_draw_world(void*) {
                                                  process_graphics.clear_color, 1.0f, 0);
         }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 IDirect3DTexture9* SprtGroupInf::loaded_texture(std::int32_t index) {

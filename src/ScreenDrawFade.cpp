@@ -1,4 +1,5 @@
 // ScreenInf fade draw callback (0x00424F30).
+#include "SystemProtocol.hpp"
 #include "ScreenInf.hpp"
 #include "WindowState.hpp"
 #include <cstdint>
@@ -9,6 +10,6 @@ std::int32_t __cdecl screen_draw_fade(void* task) {
     screen_draw_rect(&rectangle,
         (static_cast<ScreenInf*>(task)->alpha<<24)|
         static_cast<ScreenInf*>(task)->color);
-    return 1;
+    return chain_action::continue_chain;
 }
 }

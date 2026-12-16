@@ -8,7 +8,7 @@
 namespace th20 {
 // Queued glyph render job (0x58 bytes): uploads a glyph canvas to
 // target_texture and then sets *completion_flag. The constructor leaves
-// +0x2C unwritten.
+// padding_before_callback unwritten.
 struct GlyphRenderJob {
     AflDIB* canvas;
     IDirect3DBaseTexture9* target_texture;

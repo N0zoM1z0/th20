@@ -1,4 +1,5 @@
 #include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "WeaponStoneInfo.hpp"
 #include "GameController.hpp"
 #include "HudGauge.hpp"
@@ -78,6 +79,6 @@ std::int32_t WeaponStoneInf::update_main() {
         aura.retire();
         main_stone->cancel_phase();
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 }

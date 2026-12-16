@@ -1,4 +1,5 @@
 // ScreenInf solid draw callback (0x00424E00).
+#include "SystemProtocol.hpp"
 #include "ScreenInf.hpp"
 #include "WindowState.hpp"
 #include "SprtCtrlInf.hpp"
@@ -13,6 +14,6 @@ std::int32_t __cdecl screen_draw_solid(void* task) {
     screen_draw_rect(&rectangle,
         (static_cast<ScreenInf*>(task)->alpha<<24)|
         static_cast<ScreenInf*>(task)->color);
-    return 1;
+    return chain_action::continue_chain;
 }
 }

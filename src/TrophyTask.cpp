@@ -77,7 +77,7 @@ TrophyInf::~TrophyInf() {
 
 void TrophyInf::enable() { update_node->enable(); draw_node->enable(); }
 
-std::int32_t TrophyInf::draw() { return 1; }
+std::int32_t TrophyInf::draw() { return chain_action::continue_chain; }
 
 void TrophyInf::enqueue(std::int32_t id) { queue.enqueue(id); }
 
@@ -130,8 +130,8 @@ std::int32_t TrophyInf::Calc() {
         title.retire();
         caption.retire();
         release_scene_task(this);
-        return 1;
+        return chain_action::continue_chain;
     }
     timer++;
-    return 1;
+    return chain_action::continue_chain;
 }

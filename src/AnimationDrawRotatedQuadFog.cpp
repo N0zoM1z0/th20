@@ -35,9 +35,10 @@ std::int32_t SprtCtrlInf::draw_rotated_3d_quad_fog(SprtInf* animation) {
     // Member call to the mode 7 preparation at 0x00441430.
     prepare_rotated_3d_quad(animation);
 
-    // 0x004398D0 is a four-float zero constructor, provisionally named
-    // EnemyBounds. The same 16-byte value receives the four-lane D3DX
-    // transform result. Its original type name is unknown.
+    // 0x004398D0 is the four-float zero constructor of EnemyBounds, so the
+    // projected corners use that type. The same 16-byte value receives the
+    // four-lane D3DX transform result. The original type name of these
+    // locals is unknown.
     EnemyBounds projected[4];
     FVector relative;
     const float fog_range = process_graphics.current_viewport->fog.near_distance -

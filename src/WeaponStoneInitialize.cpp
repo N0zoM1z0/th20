@@ -16,10 +16,10 @@ void WeaponStoneInf::select_context(std::int32_t index) {
 }
 
 void Context::set_weapon_stone_info(WeaponStoneInf* owner) {
-    overlay_owner=owner;
+    weapon_stones=owner;
 }
 
-std::int32_t WeaponStoneInf::draw() { return 1; }
+std::int32_t WeaponStoneInf::draw() { return chain_action::continue_chain; }
 
 std::int32_t __cdecl weapon_stone_draw_callback(void* owner) {
     return static_cast<WeaponStoneInf*>(owner)->draw();

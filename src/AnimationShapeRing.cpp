@@ -17,8 +17,8 @@ std::int32_t SprtCtrlInf::draw_ring(
     float x,float y,float size_x,float size_y,float radius,float thickness,
     float rotation,std::int32_t segment_count,
     std::uint32_t inside_color,std::uint32_t outside_color) {
-    // The vertex pool holds 0x10000 colored vertices at +0x7C00E80, with
-    // the write cursor at +0x7D40E80.
+    // colored_vertices holds 0x10000 colored vertices and colored_current
+    // is the write cursor.
     if (reinterpret_cast<std::uintptr_t>(this->colored_current+(segment_count+2))>=
         reinterpret_cast<std::uintptr_t>(&this->colored_vertices[0x10000])) return 0;
     if (segment_count<2) return 0;

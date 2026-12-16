@@ -36,7 +36,8 @@ public:
     ~EnemyInf() override;
     ::EnemyInf* parent();
     bool bomb_drop_disabled();
-    // Field at +0x88. The accessor shares its code with Session::player_table.
+    // Returns state. Session::table sits at the same offset (0x88), so the
+    // accessor shares its code with Session::player_table.
     th20::EnemyState& state_value();
     th20::FVector& position_ref();
     th20::EnemyCounters& stone_counters();

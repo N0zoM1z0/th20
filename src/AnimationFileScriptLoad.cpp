@@ -8,7 +8,7 @@
 
 namespace th20 {
 void SprtGroupInf::load_script(SprtInf* animation, std::int32_t script_index) {
-    // +0x54 is the loaded script-pointer array and +0x5C the atomic load
+    // scripts is the loaded script-pointer array and stage the atomic load
     // stage; both are checked in this order.
     if (scripts[script_index] == nullptr || stage) {
         // Zero the entire 0x5E4-byte SprtInf object.
@@ -17,7 +17,7 @@ void SprtGroupInf::load_script(SprtInf* animation, std::int32_t script_index) {
         animation->base.script_id = static_cast<std::uint16_t>(script_index);
         animation->base.script_file_id = id;
         animation->base.sprite_file_id = id;
-        // +0x4A0: first clear the upper two mode bits, then set the low two
+        // render_bits: first clear the two flip_bits, then set the two mode
         // bits to 2 with a separate byte write.
         animation->base.flags.render_bits.flip_bits = false;
         animation->base.flags.render_bits.mode = anm_update_mode::first_update;

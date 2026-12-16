@@ -272,6 +272,6 @@ std::int32_t FrontInf::update() {
         }
     }
     stage_timer++;
-    return 1;
+    return chain_action::continue_chain;
 }
 }

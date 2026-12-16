@@ -15,7 +15,8 @@
 namespace th20 {
 
 // Polygon group update: when the age timer changes, update every segment.
-// The per-segment update and the timer gate keep provisional names.
+// update_polygon_dynamics and Timer::changed are descriptive names; the
+// original names are unknown.
 
 std::int32_t EffectLineSpark2Inf::update() {
     if (age.changed()) {

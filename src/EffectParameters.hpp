@@ -48,8 +48,8 @@ class SprtInf;
 struct EffectRequest {
     std::int32_t type = -1;
     const EffectParameters* original_parameters = nullptr;
-    // +0x8 is an optional existing SprtInf* passed on to the spawn; +0xc is
-    // the delay timer.
+    // animation is an optional existing SprtInf* passed on to the spawn;
+    // delay is the delay timer.
     SprtInf* animation = nullptr;
     std::int32_t delay = 0;
     EffectParameters parameters;

@@ -41,7 +41,7 @@ std::int32_t SmallScoreInf::tick() {
             else entry->color = (alpha << 24) | (entry->color & 0x00ffffff);
         }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t __cdecl update_item_reward_popup_queue(void* owner) {
@@ -122,7 +122,7 @@ std::int32_t SmallScoreInf::draw() {
         current_ascii->set_font(0);
         current_ascii->set_alignment(1, 1);
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t __cdecl draw_item_reward_popup_queue(void* owner) {

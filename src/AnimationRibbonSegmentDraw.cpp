@@ -1,5 +1,5 @@
-// Ribbon segment LINESTRIP draw (0x0045EAC0) from the packed-color vertex
-// stream at +0x1E0, with the Motion base at offset zero.
+// Ribbon segment LINESTRIP draw (0x0045EAC0) from the packed vertex_colors
+// and the perimeter points.
 #include "RibbonPolygonGroup.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Vector3.hpp"

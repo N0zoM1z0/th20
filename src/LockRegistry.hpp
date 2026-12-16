@@ -7,8 +7,8 @@
 
 namespace th20 {
 
-// 22 recursive mutexes of 48 bytes each; tracked depths occupy
-// +0x420..+0x435 and the enable byte is at +0x436. Tracking requires matched
+// 22 recursive mutexes of 48 bytes each, followed by one tracked depth byte
+// per mutex (depths_) and the enable byte (enabled_). Tracking requires matched
 // enter/leave calls while the enabled state stays fixed. Slots are 0..21.
 class LockRegistry {
 public:

@@ -13,7 +13,7 @@ void style_menu_entry(FVector*, std::int32_t, Cursor*, std::int32_t, std::int32_
 
 std::int32_t OptionTaskInf::draw() {
     if (current_keyconfig)
-        return 1;
+        return chain_action::continue_chain;
     current_ascii->set_font(7);
     FVector point = position;
     FVector saved;
@@ -92,6 +92,6 @@ std::int32_t OptionTaskInf::draw() {
     current_ascii->set_color(0xffffffff);
     current_ascii->set_scale(1.0f, 1.0f);
     current_ascii->set_alignment(1, 1);
-    return 1;
+    return chain_action::continue_chain;
 }
 }

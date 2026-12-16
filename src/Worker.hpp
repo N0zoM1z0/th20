@@ -6,7 +6,7 @@
 
 namespace th20 {
 
-// A default jthread followed by the close-request flag at +12 (x86).
+// A default jthread (12 bytes on x86) followed by the close_requested_ flag.
 // Lifecycle operations serialize through shared recursive mutex slot 6.
 // Starting a new task detaches the previous thread before resetting the flag.
 class Worker {

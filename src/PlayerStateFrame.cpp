@@ -210,7 +210,7 @@ death_state:
     age++;
     shots.update_frame();
     feedback.update();
-    return 1;
+    return chain_action::continue_chain;
 }
 
 namespace th20 {

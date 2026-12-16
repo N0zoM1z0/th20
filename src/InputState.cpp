@@ -25,7 +25,7 @@ std::uint32_t InputButtonState::current_bits(std::uint32_t mask) const {
     return current & mask;
 }
 
-// Replay input bits at +0x29C, read by the Player frame.
+// Replay input bits (replay_current), read by the Player frame.
 std::uint32_t InputButtonState::replay_current_bits(std::uint32_t mask) const {
     return replay_current & mask;
 }

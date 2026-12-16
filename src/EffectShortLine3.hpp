@@ -40,7 +40,8 @@ static_assert(offsetof(EffectShortLineEffect3Inf, timer) == 0x2D08);
 static_assert(sizeof(EffectShortLineEffect3Inf) == 0x2D18);
 #endif
 
-// Effect-table factory (table record at 0x5AFC00, factory slot +0x1C).
+// Effect-table factory: setup.callback of the effect_script_specs record at
+// 0x5AFC00.
 std::int32_t __cdecl spawn_short_line3_effect(
     SprtInf* animation, const EffectParameters* parameters, std::int32_t token);
 

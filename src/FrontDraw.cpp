@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "HudGauge.hpp"
 #include "Graphics.hpp"
 #include "Player.hpp"
@@ -17,7 +18,7 @@ std::uint32_t __fastcall animation_draw_color(SprtInf* animation);
 std::int32_t FrontInf::draw() {
     process_graphics.set_clip(4);
     player(0)->feedback_value()->draw();
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t FrontInf::draw_secondary() {
@@ -180,7 +181,7 @@ std::int32_t FrontInf::draw_secondary() {
         current_ascii->set_layer(0);
         current_ascii->set_font(0);
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 }

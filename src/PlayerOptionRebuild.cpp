@@ -1,5 +1,5 @@
-// Player option-animation rebuild (0x004FACA0). The shot-data script tables
-// at +0x88/+0xA8 are known; the rest of that file layout is not.
+// Player option-animation rebuild (0x004FACA0) from the shot data's
+// option_scripts and full_power_option_scripts tables.
 #include "GameplayProtocol.hpp"
 #include "Player.hpp"
 #include "AnimationFile.hpp"
@@ -35,7 +35,7 @@ void PlayerInf::rebuild_option_animations(std::int32_t requested_count) {
             option->full_power_animation.retire();
             if (context->player()->animation_file_ref() != nullptr) {
                 SprtGroupInf* file = context->player()->animation_file_ref();
-                // The full-power option scripts at +0xA8 are indexed by a
+                // full_power_option_scripts is indexed by a
                 // byte displacement computed after taking the table base.
                 const std::int32_t* script_table = shot_data->full_power_option_scripts;
                 const std::int32_t displacement = weapon_stone_info(0)->option_script_variant() * 4;

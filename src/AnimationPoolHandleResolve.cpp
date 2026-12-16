@@ -14,8 +14,8 @@
 namespace th20 {
 namespace {
 using LinkPredicate = std::function<bool(IntrusiveLink<SprtInf>&)>;
-// Only the +0/+0x18 lists and the 0x48 slot stride are used here. The third
-// list-shaped slot is a layout guess.
+// Only the first and second lists and the 0x48 slot stride are used here.
+// The third list-shaped slot is a layout guess.
 struct AnimationLookupList : IntrusiveList<SprtInf> {
     IntrusiveLink<SprtInf>* find_if(LinkPredicate predicate);
 };
@@ -79,8 +79,8 @@ SprtInf* SprtCtrlInf::getSprt(std::uint32_t raw_id) {
         }
         reinterpret_cast<SprtID&>(raw_id) = 0;
     } else {
-        // Normal IDs index the 0x600-byte pooled records at owner+0x710.
-        // The active flag is at record+0x5F8 and the handle word at +0x4C0.
+        // Normal IDs index the 0x600-byte PooledAnimation records in pool;
+        // each record is checked through active and animation.handle.
         const std::uint32_t record_index = reinterpret_cast<SprtID&>(raw_id) & 0xffffu;
         auto& records_a = this->pool;
         if (!records_a[record_index].active) {

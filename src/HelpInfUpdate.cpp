@@ -144,7 +144,7 @@ std::int32_t HelpInf::update() {
         break;
     }
     timer++;
-    return 1;
+    return chain_action::continue_chain;
 }
 #undef HELP_REPEAT
 #undef HELP_PRESS

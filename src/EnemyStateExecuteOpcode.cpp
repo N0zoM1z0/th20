@@ -1351,7 +1351,7 @@ int EnemyState::execute_opcode() {
 
         record->offset.x = 0.0f;
         record->offset.y = 0.0f;
-        // The reset leaves offset.z at +0x3C untouched.
+        // The reset leaves offset.z untouched.
         record->absolute_origin.x = 0.0f;
         record->absolute_origin.y = 0.0f;
         record->absolute_origin.z = 0.0f;
@@ -2154,13 +2154,13 @@ int EnemyState::execute_opcode() {
         break;
     }
     // Opcode 1002 reads its operand before loading the current Context's
-    // EnemyCtrlInf, then stores the word at +0xE0.
+    // EnemyCtrlInf, then stores it in script_shared_word.
     case ecl_opcode::set_enemy_shared_word: {
         const auto value = static_cast<std::uint32_t>(integer_argument(0));
         context->enemy_controller()->script_shared_word = value;
         break;
     }
-    // Opcode 1003 writes the signed operand to EnemyState+0x278.
+    // Opcode 1003 writes the signed operand to defeat_reward.
     case ecl_opcode::set_defeat_reward: {
         defeat_reward = integer_argument(0);
         break;

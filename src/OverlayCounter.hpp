@@ -6,7 +6,7 @@
 namespace th20 {
 struct FVector;
 
-// 8-byte member of the Overlay at offset 0x38. Reward accounting uses signed
+// 8-byte WeaponStoneInf::counter. Reward accounting uses signed
 // comparisons and wrapping addition. add_reward is implemented in Item.cpp
 // and forwards threshold rewards to the Item controller.
 struct OverlayCounter {

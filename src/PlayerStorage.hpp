@@ -12,10 +12,10 @@
 #include <array>
 
 namespace th20 {
-// Option, feedback and shot storage. Names containing offsets describe
-// fields whose gameplay role is unknown.
+// Option, feedback and shot storage.
 
-// Player+14 flag word: only bit 10 has a known script setter.
+// Player flag word (PlayerInf::entity_flags, also used by the shot storage):
+// only bit 10 has a known script setter.
 struct PlayerWordFlags {
     union {
         std::uint32_t bits;
@@ -246,7 +246,7 @@ struct PlayerShotController {
     std::int32_t update();
     std::int32_t fire_at_position(std::int32_t script, std::int32_t frame,
                                   std::int32_t secondary_frame, const FVector& position);
-    // Assigns the Timer at +0x12400.
+    // Assigns main_shot_timer.
     void set_shot_frame(std::int32_t value);
     void reset_all();
     ShotInf* acquire();

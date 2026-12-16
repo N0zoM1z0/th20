@@ -190,12 +190,12 @@ std::int32_t StageClearInf::update() {
                 current_game_controller->conclude_dialogue();
             }
             release_scene_task(this);
-            return 1;
+            return chain_action::continue_chain;
         }
         break;
     }
     age++;
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t StageClearInf::draw() {
@@ -227,15 +227,15 @@ std::int32_t StageClearInf::draw() {
         current_ascii->reset_style();
     }
     if (!current_game_controller) {
-        return 1;
+        return chain_action::continue_chain;
     }
     if (current_game_controller->hide_clear_status() || state != stage_clear_state::showing) {
         panel_handle.disable_drawing_recursively();
-        return 1;
+        return chain_action::continue_chain;
     } else {
         panel_handle.enable_drawing_recursively();
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 #undef STAGE_CLEAR_INPUT

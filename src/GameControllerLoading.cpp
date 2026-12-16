@@ -65,10 +65,8 @@ std::int32_t GameInf::load() {
     clear_stage_clearing();
     ++load_stage;
     game_flags.bits |= game_flag::loading;
-    // Read the signed field at +0x18 of the first 0x28-byte renderer slot.
-    // Only the observed byte stride and field are modeled here.
-    while (*reinterpret_cast<const std::int32_t*>(
-        reinterpret_cast<const std::uint8_t(*)[0x28]>(current_animation_pool)[0] + 0x18) >= 0) {
+    // Wait until the first pending surface capture has been performed.
+    while (current_animation_pool->capture_requests[0].file_index >= 0) {
         if (process_graphics.flags.shutdown_request != 0) goto failed;
         Sleep(1);
     }

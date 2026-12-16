@@ -1,5 +1,4 @@
-// RendererPool file-slot release for the std::array<SprtGroupInf*,42> at
-// pool offset +0x06000730.
+// File-slot release for SprtCtrlInf::files (std::array<SprtGroupInf*,42>).
 #include "SprtCtrlInf.hpp"
 #include "AnimationFile.hpp"
 #include "DiagnosticAllocator.hpp"

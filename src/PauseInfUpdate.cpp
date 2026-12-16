@@ -34,7 +34,7 @@ std::int32_t PauseInf::update() {
         if (achievement_stage_mode >= 0 && PAUSE_PRESSED(0x100)) {
             process_graphics.request_scene(scene::title);
             achievement_stage_mode = achievement_challenge::none;
-            return 1;
+            return chain_action::continue_chain;
         }
         break;
     case pause_mode::paused:
@@ -45,7 +45,7 @@ std::int32_t PauseInf::update() {
     }
     substate_timer++;
     mode_timer++;
-    return 1;
+    return chain_action::continue_chain;
 }
 
 namespace th20 {

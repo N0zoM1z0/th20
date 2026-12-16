@@ -15,7 +15,7 @@ class SprtInf;
 struct SprtDataInf;
 class SprtGroupInf;
 // Index 0 is the sibling node and index 1 the child sentinel. The separate
-// +0x53C publication node is initialized and appended on its own.
+// retirement_link node is initialized and appended on its own.
 struct AnimationChildLinks {
     IntrusiveLink<SprtInf> nodes[2];
     IntrusiveLink<SprtInf>& operator[](std::int32_t index);
@@ -111,7 +111,7 @@ struct AnimationFlags {
     };
     union { std::uint8_t script_flags; AnimationScriptBits script_bits; };
     // The BulletInf single draw-group loop reads the top three bits of
-    // SprtInf+0x4A2 as a byte bitfield; other readers use the raw byte.
+    // orientation_flags as a byte bitfield; other readers use the raw byte.
     union {
         std::uint8_t orientation_flags;
         struct { std::uint8_t address_mode_u : 2; std::uint8_t rotation_order : 3; std::uint8_t auto_rotate_mode : 3; } orientation_bits;
@@ -200,7 +200,7 @@ public:
     std::uint8_t unread_text_setting, unread_text_setting_pair;
     Matrix4 transform_matrix;
     FVector entity_position;
-    // Callers store different callback-owner pointers at +0x5C8.
+    // Callers store different callback-owner pointers here.
     void* user_data;
     std::uint32_t effective_color;
     FVector accumulated_rotation;
@@ -320,7 +320,7 @@ public:
     void interpolate_position(std::int32_t duration, std::int32_t mode,
                               const FVector& from, const FVector& to);
     void set_layer(std::int32_t layer);
-    // Writes flags.scale_mode (SprtInf +0x4A4).
+    // Writes base.flags.scale_mode.
     void set_scale_mode(std::uint8_t mode);
     void update_layer();
     void set_blend_mode(std::uint32_t value);

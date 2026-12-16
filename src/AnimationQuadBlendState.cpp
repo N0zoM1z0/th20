@@ -1,6 +1,6 @@
 // Quad renderer texture-stage state machine (0x00446690). Mode changes flush
 // queued draws, then set the stage states through SetTextureStageState
-// (vtable +0x10C).
+// (IDirect3DDevice9 vtable slot +0x10C).
 #include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"

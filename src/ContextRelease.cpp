@@ -28,15 +28,15 @@ void Context::release_reward_popup_queue() {
     }
 }
 void Context::release_bullet_controller() {
-    if (primary_owner) {
-        process_allocator->release_object<TaskInf>(primary_owner);
-        primary_owner = nullptr;
+    if (bullets) {
+        process_allocator->release_object<TaskInf>(bullets);
+        bullets = nullptr;
     }
 }
 void Context::release_card() {
-    if (card_owner) {
-        process_allocator->release_object<TaskInf>(card_owner);
-        card_owner = nullptr;
+    if (spell_card) {
+        process_allocator->release_object<TaskInf>(spell_card);
+        spell_card = nullptr;
     }
 }
 void Context::release_effects() {
@@ -70,9 +70,9 @@ void Context::release_laser_controller() {
     }
 }
 void Context::release_weapon_stone_info() {
-    if (overlay_owner) {
-        process_allocator->release_object<TaskInf>(overlay_owner);
-        overlay_owner = nullptr;
+    if (weapon_stones) {
+        process_allocator->release_object<TaskInf>(weapon_stones);
+        weapon_stones = nullptr;
     }
 }
 void destroy_bullet_controller(std::int32_t index) {

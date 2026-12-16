@@ -16,7 +16,7 @@ struct Graphics;
 class BackGroundInf;
 
 // The instruction stream is variable length: time/opcode/size form the
-// eight-byte instruction header and argument zero follows at +0x08. The
+// eight-byte instruction header and argument zero follows it. The
 // selector and the stage VM both use the same signed size field.
 struct StageResourceFileHeader {
     std::int16_t object_count;
@@ -32,8 +32,8 @@ static_assert(offsetof(StageResourceFileHeader, instance_offset) == 0x04);
 static_assert(offsetof(StageResourceFileHeader, animation_name) == 0x10);
 
 // Object parameter block. The update path advances
-// rotation_y by rotation_y_velocity; the culler consumes the center and full
-// extent vectors at object offsets +0x18 and +0x24 respectively.
+// rotation_y by rotation_y_velocity; the culler consumes bounds_center and the
+// full extent bounds_extent.
 struct StageResourceObjectParameters {
     std::uint32_t projected_bounds_bypass;
     float rotation_y_velocity;
@@ -213,8 +213,8 @@ static_assert(sizeof(StageBackgroundScriptScalars) == 0x44);
 static_assert(offsetof(StageBackgroundScriptScalars, cull_distance_squared) == 0x20);
 static_assert(offsetof(StageBackgroundScriptScalars, meshes) == 0x24);
 
-// The 0x3310-byte stage VM state at Background+0x10. Only fields used by the
-// VM and fog routines are named.
+// The 0x3310-byte stage VM state (BackGroundInf::script_state). Only fields
+// used by the VM and fog routines are named.
 struct StageBackgroundFogOwner {
     StageBackgroundFogOwner() noexcept;
     ~StageBackgroundFogOwner() noexcept;

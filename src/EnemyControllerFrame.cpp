@@ -1,4 +1,5 @@
 #include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "EnemyController.hpp"
 #include "SprtCtrlInf.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -58,5 +59,5 @@ std::int32_t EnemyCtrlInf::update() {
     }
     context->player()->set_clock_scale(1.0f);
     data.unread_update_clock++;
-    return 1;
+    return chain_action::continue_chain;
 }

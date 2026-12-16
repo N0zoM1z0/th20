@@ -1,5 +1,6 @@
 // RendererPool classification: runs the primary and secondary
 // classification, the classification action and the staging follow-up.
+#include "SystemProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "LockRegistry.hpp"
 #include <mutex>
@@ -21,6 +22,6 @@ int SprtCtrlInf::select_renderer_group(int identifier) {
             apply_renderer_staging(&renderers[view]);
         }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 }

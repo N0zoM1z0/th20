@@ -1,5 +1,5 @@
-// Graphics screen viewport switch: selects one of the 0x16C-stride
-// ViewportState entries at +0x278, applies it to the device and copies its
+// Graphics screen viewport switch: selects one of the 0x16C-byte
+// ViewportState entries in viewports, applies it to the device and copies its
 // offsets and origin into the animation pool.
 #include "Graphics.hpp"
 #include "SprtCtrlInf.hpp"

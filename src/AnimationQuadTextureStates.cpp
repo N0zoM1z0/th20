@@ -80,7 +80,7 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
             break;
         }
     }
-    // Sampler MAG/MIN (5/6) state cache, from SprtInf+0x4A0 bits 2-3.
+    // Sampler MAG/MIN (5/6) state cache, from render_bits.filter_mode.
     if (filter_mode_cache != animation->base.flags.render_bits.filter_mode) {
         flush_draws();
         filter_mode_cache = animation->base.flags.render_bits.filter_mode;
@@ -92,7 +92,7 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
             D3D_SET_SAMPLER(D3DSAMP_MINFILTER, D3DTEXF_POINT);
         }
     }
-    // Sampler state 1 from +0x4A2 bits 0..1.
+    // Sampler state 1 from orientation_bits.address_mode_u.
     if (address_u_cache != animation->base.flags.orientation_bits.address_mode_u) {
         flush_draws();
         address_u_cache = animation->base.flags.orientation_bits.address_mode_u;
@@ -109,7 +109,7 @@ void SprtCtrlInf::bind_native_texture_state(SprtInf* animation) {
         default: break;
         }
     }
-    // Sampler state 2 from +0x4A1 bits 5..6.
+    // Sampler state 2 from script_bits.address_mode_v.
     if (address_v_cache != animation->base.flags.script_bits.address_mode_v) {
         flush_draws();
         address_v_cache = animation->base.flags.script_bits.address_mode_v;

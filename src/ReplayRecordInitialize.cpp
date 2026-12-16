@@ -42,12 +42,12 @@ std::int32_t replay_record_frame(void* record) {
 }
 
 std::int32_t replay_update_overlay(void* record) {
-    if (current_game_controller && current_game_controller->draw_suppressed()) return 1;
+    if (current_game_controller && current_game_controller->draw_suppressed()) return chain_action::continue_chain;
     return static_cast<ReplayRecord*>(record)->update_overlay();
 }
 
 std::int32_t replay_draw_overlay(void* record) {
-    if (current_game_controller && current_game_controller->draw_suppressed()) return 1;
+    if (current_game_controller && current_game_controller->draw_suppressed()) return chain_action::continue_chain;
     return static_cast<ReplayRecord*>(record)->draw_overlay();
 }
 

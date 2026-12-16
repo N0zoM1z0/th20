@@ -45,7 +45,7 @@ std::int32_t ScoreInf::ending_seen(std::uint32_t index) {
 
 using namespace th20;
 
-std::int32_t EndingInf::draw() { return 1; }
+std::int32_t EndingInf::draw() { return chain_action::continue_chain; }
 
 std::int32_t EndingInf::initialize() {
     current_ending = this;

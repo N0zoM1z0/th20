@@ -1,4 +1,4 @@
-// Renderer animation-file lookup in the 42-entry pointer array at +0x06000730.
+// Renderer animation-file lookup in the 42-entry files pointer array.
 #include "SprtCtrlInf.hpp"
 #include "AnimationFile.hpp"
 #include <array>

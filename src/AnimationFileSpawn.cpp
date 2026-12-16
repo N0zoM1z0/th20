@@ -1,6 +1,6 @@
 // SprtGroupInf spawn. The RAII scopes, mode-bit writes and the unreachable
-// zero-position branch are intentional. Receiver names of the Renderer and
-// stem helpers are provisional.
+// zero-position branch are intentional. SprtCtrlInf::choose_renderer and
+// prefer_alternate are descriptive names; the original names are unknown.
 #include "AnimationProtocol.hpp"
 #include "FloatConstants.hpp"
 #include "AnimationFile.hpp"

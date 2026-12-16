@@ -33,7 +33,7 @@ std::int32_t EnemyCtrlInf::reset_for_stage(const char* filename) {
 std::int32_t EnemyCtrlInf::draw() {
     current_animation_pool->select_draw_layer(6, player_index);
     stone_enemy_controller()->draw_announcement();
-    return 1;
+    return chain_action::continue_chain;
 }
 
 namespace th20 {
@@ -43,12 +43,12 @@ std::int32_t __cdecl enemy_controller_draw_callback(void* owner) {
 }
 
 std::int32_t __cdecl enemy_controller_update_callback(void* owner) {
-    if (!current_game_controller) return 1;
-    if (current_game_controller->update_suppressed()) return 1;
-    if ((current_game_controller->game_flags.bits >> game_flag::object_updates_frozen_bit) & 1u) return 1;
-    if (current_game_controller->animation_frozen()) return 1;
-    if (current_game_controller->stage_finish_requested()) return 1;
-    if (current_game_controller->combat_frozen()) return 1;
+    if (!current_game_controller) return chain_action::continue_chain;
+    if (current_game_controller->update_suppressed()) return chain_action::continue_chain;
+    if ((current_game_controller->game_flags.bits >> game_flag::object_updates_frozen_bit) & 1u) return chain_action::continue_chain;
+    if (current_game_controller->animation_frozen()) return chain_action::continue_chain;
+    if (current_game_controller->stage_finish_requested()) return chain_action::continue_chain;
+    if (current_game_controller->combat_frozen()) return chain_action::continue_chain;
     return static_cast<EnemyCtrlInf*>(owner)->update();
 }
 

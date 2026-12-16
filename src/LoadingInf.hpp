@@ -9,8 +9,8 @@ namespace th20 {
 
 class SprtGroupInf;
 
-// Loading scene. The animation at +0x24 is owned by
-// the task; the signal animation file at +0x60C belongs to the renderer.
+// Loading scene. The task owns the resident animation; signal_file belongs
+// to the renderer.
 class LoadingInf : public TaskInf {
 public:
     Worker worker;

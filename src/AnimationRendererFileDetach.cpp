@@ -1,8 +1,8 @@
 #include "AnimationProtocol.hpp"
 #include "IntrusiveListAnimation.hpp"
-// Renderer file detachment. Iterates both 24-byte SprtInf intrusive lists in
-// the 72-byte Renderer slot at pool+0x6C8 and marks affected SprtInf records
-// at +0x570. The null-file case is an explicit empty branch.
+// Renderer file detachment. Iterates the main and secondary SprtInf lists of
+// each RendererGroup in renderers and marks affected SprtInf records through
+// retirement_state. The null-file case is an explicit empty branch.
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include "IntrusiveLink.hpp"

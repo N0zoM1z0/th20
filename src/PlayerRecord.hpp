@@ -7,7 +7,6 @@
 namespace th20 {
 
 // 240-byte player record, stored twice in the session player table.
-// Field names are unknown; offset labels are used instead.
 struct PlayerRecord {
     std::uint64_t score;
     std::int32_t character;

@@ -1,7 +1,7 @@
 #pragma once
 // EffectLineSparkInf: ribbon effect group, separate from EffectLineSpark2Inf.
 // Vtable 0x0056EDDC (update 0x0045E770, draw 0x0045EA20); three
-// 0x3C0-byte segments at +8.
+// 0x3C0-byte segments.
 #include "AnimationCallback.hpp"
 #include "Timer.hpp"
 #include "Vector2.hpp"

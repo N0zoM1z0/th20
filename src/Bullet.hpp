@@ -16,7 +16,8 @@ namespace th20 {
 // unread_*.
 class SprtGroupInf;
 struct BulletStyle;
-// Packed color at +88, consumed by effect parameters (not an ANM id).
+// Packed color stored as Bullet::color, consumed by effect parameters (not an
+// ANM id).
 struct BulletColor {
     std::uint32_t value;
     BulletColor();

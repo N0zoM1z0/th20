@@ -1,5 +1,5 @@
 // Single-segment ribbon TRIANGLEFAN draw: a 60-vertex fan using the packed
-// color cells at +0x1E0 and the Motion base at +0x00.
+// vertex_colors and the perimeter points.
 #include "RibbonSoloGroup.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Vector3.hpp"

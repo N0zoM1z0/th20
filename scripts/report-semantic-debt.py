@@ -57,7 +57,10 @@ PATTERNS = {
     "view-overlay": re.compile(r"\bNative[A-Za-z0-9]*View\b"),
     "native-name": re.compile(r"\b(?:Native[A-Z][A-Za-z0-9]*|native_[A-Za-z0-9_]+)\b(?<!View)"),
     "raw-offset": re.compile(r"reinterpret_cast\s*<\s*(?:const\s+)?(?:(?:std::)?u?int8_t|unsigned\s+char|char|std::byte|BYTE)"
-                             r"\s*\*\s*>[^;]*?\+\s*0x[0-9a-f]+",
+                             r"\s*\*\s*>[^;]*?\+\s*0x[0-9a-f]+"
+                             # a byte view of a member plus a decimal offset, or a fixed-size record view
+                             r"|reinterpret_cast\s*<\s*(?:const\s+)?(?:std::)?u?int8_t\s*\*\s*>\s*\(\s*&[^;]*?\)\s*\+\s*\d+"
+                             r"|reinterpret_cast\s*<[^>;]*\(\s*\*\s*\)\s*\[",
                              re.IGNORECASE),
     "placeholder-bits": re.compile(r"\b(?:lower|upper|low|middle|high|rest|remaining\w*|reserved\w*|other|spare|padding"
                                    r"|\w+_and_\w+_bits|bits_(?:below|above)\w*)\s*:\s*\d+\s*[,;]"),
