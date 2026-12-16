@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
 #include "WeaponStoneInfo.hpp"
@@ -7,53 +8,53 @@ namespace th20 {
 extern InputInf* process_input_inf;
 extern InputButtonState* process_input_views[4];
 std::int32_t PlayerShotController::update() {
-    if (current_game_controller->flag_19_set()) return 0;
+    if (current_game_controller->combat_frozen()) return 0;
     const std::int32_t input_view=process_input_inf->for_view(player_index);
     if (((input_view<0 || process_input_views[input_view]==nullptr) ?
         0 : process_input_views[input_view]->replay_current_bits(1))!=0)
-        flags_1255c.bits|=2;
-    if (context->player()->state_value()==1) {
+        shot_flags.bits|=shot_controller_flag::shot_input_this_frame;
+    if (context->player()->state_value()==player_state::normal) {
         if (shot_frame()<0) {
             if (((input_view<0 || process_input_views[input_view]==nullptr) ?
                 0 : process_input_views[input_view]->replay_current_bits(1))!=0 &&
-                ((flags_1255c.bits>>2)&1)==0) {
-                if (timer_12410.less_than(0)) timer_12410=0;
-                reset_timer_12400(0);
+                ((shot_flags.bits>>shot_controller_flag::fire_repeat_blocked_bit)&1)==0) {
+                if (secondary_shot_timer.less_than(0)) secondary_shot_timer=0;
+                set_shot_frame(0);
                 goto advance_primary;
             }
         } else {
             // Activation joins the same primary-Timer stage as an active cycle.
 advance_primary:
-            if (timer_12400.changed())
-                context->weapon_stone_info()->shoot(timer_12400,timer_12410,
+            if (main_shot_timer.changed())
+                context->weapon_stone_info()->shoot(main_shot_timer,secondary_shot_timer,
                     context->player_record()->available_option_count());
-            if (timer_12400.at_least(14)) {
+            if (main_shot_timer.at_least(14)) {
                 if (((input_view<0 || process_input_views[input_view]==nullptr) ?
                     0 : process_input_views[input_view]->replay_current_bits(1))!=0 &&
-                    ((flags_1255c.bits>>2)&1)==0)
-                    timer_12400-=14;
+                    ((shot_flags.bits>>shot_controller_flag::fire_repeat_blocked_bit)&1)==0)
+                    main_shot_timer-=14;
                 else
-                    timer_12400=-1;
+                    main_shot_timer=-1;
             } else {
-                timer_12400++;
+                main_shot_timer++;
             }
         }
-        if (timer_12410.at_least(0)) {
-            if (timer_12410.at_least(119)) {
+        if (secondary_shot_timer.at_least(0)) {
+            if (secondary_shot_timer.at_least(119)) {
                 if (((input_view<0 || process_input_views[input_view]==nullptr) ?
                     0 : process_input_views[input_view]->replay_current_bits(1))!=0 &&
-                    ((flags_1255c.bits>>2)&1)==0)
-                    timer_12410-=119;
+                    ((shot_flags.bits>>shot_controller_flag::fire_repeat_blocked_bit)&1)==0)
+                    secondary_shot_timer-=119;
                 else
-                    timer_12410=-1;
+                    secondary_shot_timer=-1;
             } else {
-                timer_12410++;
+                secondary_shot_timer++;
             }
         }
     } else {
-        field_12578=0;
-        byte_1257c=0;
-        timer_12400=-1;
+        unread_shot_state=0;
+        unread_shot_byte=0;
+        main_shot_timer=-1;
     }
     return 0;
 }

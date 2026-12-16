@@ -7,11 +7,12 @@
 #include <cstring>
 
 namespace th20 {
-extern void sound_log(const char*, ...);
+// Sound diagnostics; the release build logs nothing.
+void sound_log(const char*, ...) {}
 
-// Native startup constructs the 0x57E8-byte process sound owner at 0x005BA830.
-// Member constructors initialize the request, effect, and command arrays;
-// the original constructor then binds each of the 90 effect-channel descriptors.
+// The process sound manager (0x57E8 bytes) lives at 0x005BA830. Member
+// constructors set up the request, effect and command arrays; the
+// constructor then binds each of the 90 effect channels to its definition.
 SoundInf::SoundInf() noexcept {
     for (std::int32_t index = 0; index < 90; ++index)
         effects[static_cast<std::size_t>(index)].bind_definition(index);
@@ -20,8 +21,7 @@ SoundInf::SoundInf() noexcept {
 SoundInf process_sound;
 SoundInf::~SoundInf() = default;
 
-// Complete loading protocol. Original unchecked Win32/CRT statuses,
-// global publication, storage retention and creation order remain visible.
+// Loading. Win32 and CRT status codes are not checked.
 void SoundInf::free_preload(std::int32_t index) {
     if (preloaded[index].allocation) {
         std::uint8_t* memory = preloaded[index].allocation;
@@ -71,7 +71,7 @@ std::int32_t SoundInf::preload(std::int32_t index, const char* name) {
 
 std::int32_t SoundInf::load_track(std::int32_t index) {
     if (!device_owner) return -1;
-    if (!process_graphics.configuration.value_75) return -1;
+    if (!process_graphics.configuration.music_mode) return -1;
     if (!direct_sound) return -1;
     if (!process_graphics.uses_preloaded_music()) return reopen_track(track_names[index]);
     if (preloaded.size() <= static_cast<std::size_t>(index)) preloaded.resize(index + 1);

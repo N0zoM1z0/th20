@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "HitCtrlInf.hpp"
 #include "FunctionChainController.hpp"
 #include "EclDiagnostic.hpp"
@@ -20,7 +21,7 @@ HitCtrlInf::~HitCtrlInf() {
 }
 std::int32_t HitCtrlInf::initialize(std::int32_t index) {
     select_context(index);
-    update_node=register_update_disabled(28,update_callback,this);
+    update_node=register_update_disabled(update_priority::hit_controller,update_callback,this);
     auto& selected=session.context(index);
     selected.set_hit_controller(this);
     auto& active_list=active;active_list.reset(nullptr);
@@ -41,7 +42,7 @@ void HitCtrlInf::advance_handle() {
     if (!(next&=0xffffu)) next=1;
     next_handle=next;
 }
-DamageRegion* HitCtrlInf::find(DamageHandle handle) {
+HitInf* HitCtrlInf::find(DamageHandle handle) {
     if (!handle.get()) return nullptr;
     {
         auto& list=active;
@@ -54,7 +55,7 @@ DamageRegion* HitCtrlInf::find(DamageHandle handle) {
     }
     return nullptr;
 }
-DamageRegion* HitCtrlInf::allocate() {
+HitInf* HitCtrlInf::allocate() {
     auto* link=free.front();
     if (link) {
         link->detach();
@@ -63,14 +64,14 @@ DamageRegion* HitCtrlInf::allocate() {
         region->identifier=next_handle;
         advance_handle();return region;
     }
-    auto* region=process_allocator->allocate_object<DamageRegion>("D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\hit.cpp:605 HitInf");
+    auto* region=process_allocator->allocate_object<HitInf>("D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\hit.cpp:605 HitInf");
     auto& entry=region->link;entry.initialize(region);
     auto& list=active;list.append(&region->link);
     region->identifier=next_handle|0x01000000u;
     region->select_context(0);
     advance_handle();return region;
 }
-void HitCtrlInf::detach(DamageRegion* region) {
+void HitCtrlInf::detach(HitInf* region) {
     if (region) {
         region->link.detach();
         if (!region->is_heap()) free.prepend(&region->link);
@@ -86,12 +87,12 @@ std::int32_t HitCtrlInf::update() {
             auto* link=iterator.get();link->node_access()->update();++count;
         }
     }
-    visited=count;age++;return 1;
+    visited=count;age++;return chain_action::continue_chain;
 }
 std::int32_t HitCtrlInf::update_callback(void* owner) {
     return static_cast<HitCtrlInf*>(owner)->update();
 }
-DamageHandle HitCtrlInf::create_rectangle(const Vector3& position,float width,float height,float angle,
+DamageHandle HitCtrlInf::create_rectangle(const FVector& position,float width,float height,float angle,
                                         std::int32_t duration,std::int32_t damage) {
     DamageHandle result(next_handle);
     auto* region=allocate();
@@ -102,7 +103,7 @@ DamageHandle HitCtrlInf::create_rectangle(const Vector3& position,float width,fl
     } else result=0u;
     return result;
 }
-DamageHandle HitCtrlInf::create_circle(const Vector3& position,float radius,float growth,
+DamageHandle HitCtrlInf::create_circle(const FVector& position,float radius,float growth,
                                      std::int32_t duration,std::int32_t damage) {
     DamageHandle result(next_handle);
     auto* region=allocate();

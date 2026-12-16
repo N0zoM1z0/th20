@@ -1,0 +1,60 @@
+# file	switch head regex	domain
+src/GlyphTextCore.cpp	switch \(font\)	glyph_font
+src/AsciiGlyphRender.cpp	switch \(line->font\)	ascii_font
+src/AsciiGlyphRender.cpp	switch \(line->align_x\)	text_align_x
+src/AsciiGlyphRender.cpp	switch \(line->align_y\)	text_align_y
+src/AsciiTextQueue.cpp	switch \(font\)	ascii_font
+src/GlyphCanvasAlphaInvert.cpp	switch\(format\)	glyph_format
+src/GlyphCanvasCreate.cpp	switch\(this->format\)	glyph_format
+src/GlyphMaskComposite.cpp	switch \(format\)	glyph_format
+src/PauseInfMenu.cpp	switch \(substate\)	pause_menu_state
+src/PauseInfMenu.cpp	switch \(menu_cursor\.current_value\(\)\) \{(?=\s*case [\w:]+:\s*(?:cancel_animation_handle\(secondary_animation\)|if \(mode == 1\)))	pause_menu_entry
+src/PauseInfMenu.cpp	switch \(menu_cursor\.current_value\(\)\) \{(?!\s*case [\w:]+:\s*(?:cancel_animation_handle\(secondary_animation\)|if \(mode == 1\)))	confirm_choice
+src/PauseInfUpdate.cpp	switch \(mode\)	pause_mode
+src/PauseInfDraw.cpp	switch \(mode\)	pause_mode
+src/TitleInf.cpp	switch \(mode\)	title_mode
+src/TitleInf.cpp	switch \(menu_cursor\.current_value\(\)\) \{(?!\s*case [\w:]+:\s*set_mode\()	title_menu_entry
+src/TitleInf.cpp	switch \(menu_cursor\.current_value\(\)\) \{(?=\s*case [\w:]+:\s*set_mode\()	records_menu_entry
+src/TitleInf.cpp	switch \(stone_menu_info\(\)->page\(\)\)	stone_menu_page
+src/TitleInf.cpp	switch \(substate\) \{(?=\s*case [\w:]+: \{\s*FVector position\(58\.0f, 80\.0f)	replay_save_state
+src/TitleInf.cpp	switch \(substate\) \{(?=\s*case [\w:]+:\s*case [\w:]+: \{\s*FVector position\(64\.0f, 96\.0f|\s*case [\w:]+:\s*if \(submenu_animation == 0\)\s*submenu_animation = [^;]*;\s*spawn_handle\(0x28\))	music_room_state
+src/TitleInf.cpp	switch \(substate\) \{(?=\s*case [\w:]+: \{\s*current_ascii->set_text_color\(0xFFFFFFFF\))	title_screen_state
+src/TitleInf.cpp	switch \(substate\) \{(?=\s*case [\w:]+: \{\s*FVector position\(130\.0f, 120\.0f)	achievements_state
+src/TitleInf.cpp	switch \(substate\) \{(?=\s*case [\w:]+: \{\s*FVector position\(32\.0f, 80\.0f)	replay_list_state
+src/TitleInf.cpp	switch \(substate\) \{(?=\s*case [\w:]+:\s*(?:create_option_task|if \(submenu_animation == 0\)\s*submenu_animation = [^;]*;\s*spawn_handle\(0x2D\)))	title_task_state
+src/TitleInf.cpp	switch \(substate\) \{(?!\s*case [\w:]+: \{\s*(?:FVector position\((?:58|130|32)\.0f|current_ascii->set_text_color)|\s*case [\w:]+:\s*case [\w:]+: \{\s*FVector position\(64\.0f|\s*case [\w:]+:\s*(?:create_option_task|if \(submenu_animation == 0\)\s*submenu_animation = [^;]*;\s*spawn_handle\(0x(?:28|2D)\)))	title_menu_state
+src/TitleReplayList.cpp	switch \(substate\)	replay_list_state
+src/TitleReplaySave.cpp	switch \(substate\)	replay_save_state
+src/TitleAchievements.cpp	switch \(substate\)	achievements_state
+src/TitlePlayerData.cpp	switch \(substate\)	title_screen_state
+src/TitleScoreEntry.cpp	switch \(substate\)	title_screen_state
+src/OptionTaskDraw.cpp	switch \(entry\)	option_entry
+src/OptionTaskDraw.cpp	switch \(window_state\.display_mode\(\)\)	display_mode
+src/OptionTaskDraw.cpp	switch \(cursor\.current_value\(\)\)	option_entry
+src/OptionTaskUpdate.cpp	switch \(state\)	option_state
+src/OptionTaskUpdate.cpp	switch \(cursor\.current_value\(\)\)	option_entry
+src/OptionTaskUpdate.cpp	switch \(window_state\.display_mode\(\)\)	display_mode
+src/OptionTaskUpdate.cpp	switch \(process_graphics\.configuration\.scale_choice\)	scale_choice
+src/WindowCreation.cpp	switch \(window_state\.display_mode\(\)\)	display_mode
+src/WindowCreation.cpp	switch \(process_graphics\.configuration\.scale_choice\)	scale_choice
+src/KeyConfigTask.cpp	switch ?\(mode\)	key_config_mode
+src/KeyConfigModes.cpp	switch \(substate\) \{(?=\s*case [\w:]+:\s*cursor\.set_count\(3\))	key_config_device_state
+src/KeyConfigModes.cpp	switch \(substate\) \{(?!\s*case [\w:]+:\s*cursor\.set_count\(3\))	key_config_binding_state
+src/KeyConfigModes.cpp	switch \(cursor\.current_value\(\)\) \{(?=\s*case [\w:]+:\s*if \(KEYCONFIG_FIXED_PRESS\(2,0x40\)\))	key_config_device_entry
+src/KeyConfigModes.cpp	switch \(cursor\.current_value\(\)\) \{(?=\s*case [\w:]+:\s*if \(KEYCONFIG_FIXED_REPEAT\(3,0x80001\)\))	keyboard_binding_entry
+src/KeyConfigModes.cpp	switch \(cursor\.current_value\(\)\) \{(?=\s*default:\s*for \(int i = 0; i < 31)	pad_binding_entry
+src/KeyConfigDraw.cpp	switch \(cursor\.current_value\(\)\)	key_config_device_entry
+src/HelpInfUpdate.cpp	switch \(state\)	popup_state
+src/HelpInfUpdate.cpp	switch \(phase\)	help_phase
+src/NoticeInfUpdate.cpp	switch \(state\)	popup_state
+src/NoticeInfUpdate.cpp	switch \(phase\)	notice_phase
+src/TrophyTask.cpp	switch \(mode\)	trophy_mode
+src/StartupDialog.cpp	switch \(LOWORD\(wparam\)\)	startup_dialog_control
+src/CardHudResult.cpp	switch\(mode\)	result_banner
+src/StageClear.cpp	switch \(state\)	stage_clear_state
+src/InputButtonNames.cpp	switch \(kind\)	input_device_kind
+src/InputDeviceFrame.cpp	switch \(kind\)	input_device_kind
+src/FunctionChainController.cpp	switch \(action\)	chain_action
+src/ScreenInitialize.cpp	switch \(mode\)	screen_effect
+src/SoundPoll.cpp	switch \(command->type\)	sound_command
+src/EffectMenuWindow.cpp	switch \(event\)	menu_window_event

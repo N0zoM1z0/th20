@@ -1,5 +1,5 @@
+#include "FloatConstants.hpp"
 #include "ReimuBomb.hpp"
-#include "ReimuBombNativeViews.hpp"
 #include "Player.hpp"
 #include "EnemyController.hpp"
 #include "MotionMath.hpp"
@@ -8,16 +8,13 @@
 #include "ScalarMath.hpp"
 
 namespace th20 {
-extern const float native_pi, native_one, native_four, native_eight_56d7bc;
-extern const float native_laser_weight_speed_high_56f7a8;
-extern const float native_screen_rect_inner_width_384_56cda4, native_frame_origin_y;
 
 void ReimuBombOrb::update() {
-    Vector3 previous_position;
+    FVector previous_position;
     if (age.changed()) {
         if (age.less_than(90)) {
             motion.set_motion_vector(player(0)->position_ref());
-            reinterpret_cast<ReimuMotionView*>(&motion)->add_orbit_radius(1.5f);
+            motion.add_orbit_radius(1.5f);
             motion.advance_angle(angular_step);
         } else if (age.less_than(90 + ordinal * 10)) {
             motion.set_motion_vector(player(0)->position_ref());
@@ -35,14 +32,14 @@ void ReimuBombOrb::update() {
                     float direction = geometry::direction_xy(motion.position_ref(),target_enemy->position_ref());
                     float delta = angle_difference(direction,static_cast<float>(motion.angle_ref()));
                     float speed = motion.speed();
-                    if (scalar_math::absolute(delta) >= native_pi * native_one / native_four) {
+                    if (scalar_math::absolute(delta) >= constants::pi * constants::one / constants::four) {
                         speed -= 0.7f;
-                        if (native_one > speed)
-                            speed = native_one;
-                    } else if (scalar_math::absolute(delta) < native_pi / native_laser_weight_speed_high_56f7a8) {
+                        if (constants::one > speed)
+                            speed = constants::one;
+                    } else if (scalar_math::absolute(delta) < constants::pi / constants::twelve) {
                         speed += 0.2f;
-                        if (speed > native_eight_56d7bc)
-                            speed = native_eight_56d7bc;
+                        if (speed > constants::eight)
+                            speed = constants::eight;
                     }
                     {
                         motion.set_angle(motion.angle_ref() + delta * 0.1f);
@@ -52,7 +49,7 @@ void ReimuBombOrb::update() {
                     }
                 }
             } else {
-                if (motion.outside_bounds(0.0f,native_frame_origin_y,320.0f,native_screen_rect_inner_width_384_56cda4)) {
+                if (motion.outside_bounds(0.0f,constants::half_playfield_height,320.0f,constants::playfield_width)) {
                     motion.set_speed(motion.speed() * 0.9f);
                 }
             }

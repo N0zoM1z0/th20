@@ -5,15 +5,15 @@
 #include "Vector3.hpp"
 
 namespace th20 {
-class KeyConfigTaskInf : public TaskInfo {
+class KeyConfigTaskInf : public TaskInf {
 public:
-    std::uint32_t field_10 = 0;
+    std::uint32_t unread_task_word = 0;
     Cursor cursor;
     std::int16_t pad[16]{};
     std::int16_t alternate_pad[16]{};
     std::int16_t keyboard[16]{};
     Timer timer, transition_timer;
-    Vector3 position;
+    FVector position;
     Timer shake_timer;
     std::int32_t mode = 0;
     std::int32_t substate = 0;
@@ -24,7 +24,7 @@ public:
     KeyConfigTaskInf() noexcept;
     ~KeyConfigTaskInf() override;
     void enable() override;
-    std::int32_t initialize(const Vector3* position);
+    std::int32_t initialize(const FVector* position);
     std::int32_t update();
     std::int32_t draw();
     std::int32_t update_devices();
@@ -36,7 +36,7 @@ public:
     void assign_binding(std::int32_t slot, std::int32_t value);
 };
 extern KeyConfigTaskInf* current_keyconfig;
-KeyConfigTaskInf* create_keyconfig_task(const Vector3* position);
+KeyConfigTaskInf* create_keyconfig_task(const FVector* position);
 #if defined(_M_IX86)
 static_assert(sizeof(KeyConfigTaskInf)==0x114);
 static_assert(offsetof(KeyConfigTaskInf,pad)==0x60);

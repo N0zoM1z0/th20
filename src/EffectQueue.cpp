@@ -1,16 +1,16 @@
-// Complete native 143-byte request scheduler; returns void, scans exactly
-// 1024 preallocated 72-byte EffectRequest records and copies 56-byte payload.
-// Request+8 is the optional live Animation* (not a strategy number).
+// Effect request queue: stores a request in the first free slot of the 1024
+// preallocated 72-byte EffectRequest records, copying the 56-byte parameters.
+#include "SystemProtocol.hpp"
 #include "ItemResourceOwners.hpp"
 #include "EffectScriptTable.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 #include <cstring>
 
 using namespace th20;
 
 void EffectInf::queue_effect(std::int32_t delay_frames, std::int32_t kind,
-                              const EffectParameters& parameters, Animation* existing_animation) {
+                              const EffectParameters& parameters, SprtInf* existing_animation) {
     EffectRequest* request=&requests[0];
     for (std::int32_t i=0;i<1024;++i) {
         if (request->type < 0) {
@@ -25,8 +25,8 @@ void EffectInf::queue_effect(std::int32_t delay_frames, std::int32_t kind,
     }
 }
 
-// Whole original 271B native EffectInfo frame: preserve direct indexed
-// handle access and the delay <= 0 branch's original /Od evaluation order.
+// EffectInf frame: counts down queued requests and spawns those whose delay
+// has expired.
 
 std::int32_t EffectInf::process_queued_effects() {
     current_animation_pool->select_view(view_index);
@@ -47,30 +47,30 @@ std::int32_t EffectInf::process_queued_effects() {
         }
         ++current;
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 namespace th20 {
-void __fastcall clear_animation_handle_value(AnimationHandle& value);
+void __fastcall clear_animation_handle_value(SprtID& value);
 
 
 } // namespace th20
 
 using namespace th20;
 
-AnimationHandle EffectInf::spawn_effect(std::int32_t kind, const EffectParameters& parameters,
-                                         Animation* existing_animation) {
-    const EffectScriptSetup* spec = &native_effect_scripts[kind].setup;
-    AnimationHandle result;
+SprtID EffectInf::spawn_effect(std::int32_t kind, const EffectParameters& parameters,
+                                         SprtInf* existing_animation) {
+    const EffectScriptSetup* spec = &effect_script_specs[kind].setup;
+    SprtID result;
     clear_animation_handle_value(result);
     if (spec->script_index >= 0) {
         if (!existing_animation) {
-            AnimationFile* file = files[spec->file_index];
+            SprtGroupInf* file = files[spec->file_index];
             const std::int32_t view = view_index;
             const std::int32_t script = spec->script_index;
             result = file->spawn(nullptr,script,view,nullptr);
             existing_animation = result.resolve();
-            existing_animation->set_flag0_recursively();
+            existing_animation->enable_drawing_recursively();
         } else {
             result = 0;
         }
@@ -83,23 +83,23 @@ AnimationHandle EffectInf::spawn_effect(std::int32_t kind, const EffectParameter
 
 namespace th20 {
 
-// The separate original alternate 202-byte spawner uses the same observed
-// 32-byte specification records and callback, but flag-4 ANM creation
-// skips recursive Animation flag updates present in the 227-byte variant.
+// A separate alternate spawner uses the same 32-byte specification records
+// and callback, but its flag-4 ANM creation skips the recursive SprtInf flag
+// updates done above.
 } // namespace th20
 
 using namespace th20;
 
-AnimationHandle EffectInf::spawn_effect_variant(std::int32_t kind,const EffectParameters* parameters,
-                                                 Animation* existing_animation) {
-    const EffectScriptSetup* spec = &native_effect_scripts[kind].setup;
-    AnimationHandle result;
+SprtID EffectInf::spawn_effect_variant(std::int32_t kind,const EffectParameters* parameters,
+                                                 SprtInf* existing_animation) {
+    const EffectScriptSetup* spec = &effect_script_specs[kind].setup;
+    SprtID result;
     clear_animation_handle_value(result);
     if (spec->script_index >= 0) {
         if (!existing_animation) {
-            AnimationFile* file = files[spec->file_index];
+            SprtGroupInf* file = files[spec->file_index];
             const std::int32_t script = spec->script_index;
-            result = file->spawn_flag4(nullptr,script,nullptr);
+            result = file->spawn_secondary(nullptr,script,nullptr);
             existing_animation = result.resolve();
         } else {
             result = 0;

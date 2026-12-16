@@ -1,39 +1,39 @@
 #include "AnimationHandle.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 
 namespace th20 {
 
 // The handle operation updates the scale lanes without setting the
-// dirty-state bit used by the separate direct Animation setter.
-void AnimationPoolOwner::set_handle_scale(std::uint32_t index, float x, float y) {
-    Animation* animation = resolve_handle(index);
+// dirty-state bit used by the separate direct SprtInf setter.
+void SprtCtrlInf::set_handle_scale(std::uint32_t index, float x, float y) {
+    SprtInf* animation = getSprt(index);
     if (animation == nullptr) return;
-    animation->base.vector_50.x = x;
-    animation->base.vector_50.y = y;
+    animation->base.scale.x = x;
+    animation->base.scale.y = y;
 }
 
-void AnimationHandle::set_scale(float x, float y) {
+void SprtID::set_scale(float x, float y) {
     current_animation_pool->set_handle_scale(value, x, y);
 }
 
-void AnimationPoolOwner::set_handle_scale_58(std::uint32_t index, float x, float y) {
-    Animation* animation = resolve_handle(index);
+void SprtCtrlInf::set_handle_secondary_scale(std::uint32_t index, float x, float y) {
+    SprtInf* animation = getSprt(index);
     if (animation == nullptr) return;
-    animation->base.vector_58.x = x;
-    animation->base.vector_58.y = y;
+    animation->base.secondary_scale.x = x;
+    animation->base.secondary_scale.y = y;
 }
 
-void AnimationHandle::set_scale_58(float x, float y) {
-    current_animation_pool->set_handle_scale_58(value, x, y);
+void SprtID::set_secondary_scale(float x, float y) {
+    current_animation_pool->set_handle_secondary_scale(value, x, y);
 }
 
-float AnimationHandle::scale_x() {
-    return resolve_or_resident_44cf10()->scale_x_value();
+float SprtID::scale_x() {
+    return resolve_or_resident()->scale_x_value();
 }
 
-float AnimationHandle::scale_y() {
-    return resolve_or_resident_44cf10()->scale_y_value();
+float SprtID::scale_y() {
+    return resolve_or_resident()->scale_y_value();
 }
 
 } // namespace th20

@@ -1,7 +1,7 @@
 #include "EclRuntime.hpp"
 #include "DiagnosticAllocator.hpp"
 namespace th20 {
-int EclManager::spawn(std::int32_t async_id, std::int32_t argument_skip) {
+int SptInf::spawn(std::int32_t async_id, std::int32_t argument_skip) {
     auto* runtime = process_allocator->allocate_object<EclRuntime>("D:\\cygwin\\home\\zun\\prog\\th20\\src\\script\\sptcmd.cpp:1013 SptBaseInf");
     auto* link = process_allocator->allocate_object<IntrusiveLink<EclRuntime>>("D:\\cygwin\\home\\zun\\prog\\th20\\src\\script\\sptcmd.cpp:1014 LinkInf<SptBaseInf*>");
     runtime->manager = this;
@@ -17,7 +17,7 @@ int EclManager::spawn(std::int32_t async_id, std::int32_t argument_skip) {
     int result = caller->call_into(runtime, argument_skip, 0);
     return result;
 }
-IntrusiveLink<EclRuntime>* EclManager::find_runtime(std::int32_t async_id) {
+IntrusiveLink<EclRuntime>* SptInf::find_runtime(std::int32_t async_id) {
     auto* link = &runtimes;
     while (link) {
         auto* next = link->next_value();
@@ -26,7 +26,7 @@ IntrusiveLink<EclRuntime>* EclManager::find_runtime(std::int32_t async_id) {
     }
     return nullptr;
 }
-void EclManager::invalidate_async() {
+void SptInf::invalidate_async() {
     auto* link = runtimes.next_value();
     while (link) {
         auto* next = link->next_value();

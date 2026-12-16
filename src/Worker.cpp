@@ -28,8 +28,8 @@ void Worker::close_and_detach() {
 template void Worker::start<std::int32_t(void*), void*>(
     std::int32_t (&function)(void*), void*& argument);
 
-template void Worker::start<ProgressSaveManager,
-    void (ProgressSaveManager::*)(void*), void*>(
-    ProgressSaveManager*, void (ProgressSaveManager::*)(void*), void*&);
+template void Worker::start<ScoreInf,
+    void (ScoreInf::*)(void*), void*>(
+    ScoreInf*, void (ScoreInf::*)(void*), void*&);
 
 } // namespace th20

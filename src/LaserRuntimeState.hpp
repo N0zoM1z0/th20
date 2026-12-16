@@ -8,30 +8,30 @@
 
 namespace th20 {
 
-// Native 0x3C Laser-owned runtime geometry/state allocated by 0x004C7FD0.
+// 0x3C-byte laser hit geometry, allocated by 0x004C7FD0.
 struct LaserRuntimeFlags { std::uint32_t word; };
 
-// The class key and the pointer word make /sdl pre-clear the allocation with
-// __autoclassinit2, as the native factory does. No TH20 code reads +0x30 or
-// +0x34; a pointer at either offset emits identical bytes.
-class LaserRuntimeState {
+// Declared as a class with a pointer member so that /sdl clears the
+// allocation with __autoclassinit2. Nothing reads unread_pointer or
+// unread_word.
+class LaserHitDataInf {
 public:
-    Vector3 vector_00;
-    Vector3 vector_0c;
-    Vector2 vector_18;
-    float field_20, field_24, field_28, field_2c;
-    void* field_30;
-    std::uint32_t field_34;
+    FVector center;
+    FVector unread_vector;
+    Vector2 size;
+    float unread_scalar, angle, motion_direction, speed;
+    void* unread_pointer;
+    std::uint32_t unread_word;
     LaserRuntimeFlags flags;
 
-    LaserRuntimeState() noexcept;
+    LaserHitDataInf() noexcept;
 };
 static_assert(sizeof(LaserRuntimeFlags)==4);
-static_assert(sizeof(LaserRuntimeState)==0x3c);
-static_assert(offsetof(LaserRuntimeState,flags)==0x38);
-static_assert(std::is_trivially_destructible_v<LaserRuntimeState>);
-static_assert(offsetof(LaserRuntimeState,vector_0c)==0x0c);
-static_assert(offsetof(LaserRuntimeState,vector_18)==0x18);
+static_assert(sizeof(LaserHitDataInf)==0x3c);
+static_assert(offsetof(LaserHitDataInf,flags)==0x38);
+static_assert(std::is_trivially_destructible_v<LaserHitDataInf>);
+static_assert(offsetof(LaserHitDataInf,unread_vector)==0x0c);
+static_assert(offsetof(LaserHitDataInf,size)==0x18);
 
 
 } // namespace th20

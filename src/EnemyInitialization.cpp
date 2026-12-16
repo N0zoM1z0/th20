@@ -6,8 +6,8 @@
 using namespace th20;
 
 void EnemyState::select_context(std::int32_t index) {
-    field_2e8 = index;
-    context = &session.context(field_2e8);
+    view_index = index;
+    context = &session.context(view_index);
 }
 
 void EnemyInf::select_context(std::int32_t index) {
@@ -54,7 +54,7 @@ void EnemyInf::configure_timeout(std::uint32_t index, const char* name) {
     else state.phases[index].timeout_script[0] = 0;
 }
 
-EclLoader* EnemyCtrlInf::script_loader() const { return loader; }
+SptResourceInf* EnemyCtrlInf::script_loader() const { return loader; }
 
 std::uint32_t EnemyCtrlInf::generation() const { return current_enemy_generation; }
 

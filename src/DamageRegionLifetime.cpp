@@ -1,10 +1,10 @@
 #include "HitCtrlInf.hpp"
 
 namespace th20 {
-void DamageRegion::select_context(std::int32_t index) {
-    value_bc=index;context=&session.context(value_bc);
+void HitInf::select_context(std::int32_t index) {
+    view_index=index;context=&session.context(view_index);
 }
-void DamageRegion::retire() {
+void HitInf::retire() {
     if (!identifier.get()) return;
     const auto handle=identifier.get();
     auto* owner=context->hit_controller();

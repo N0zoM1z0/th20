@@ -1,22 +1,23 @@
+#include "GameplayProtocol.hpp"
 #include "EnemyHealth.hpp"
 
 namespace th20 {
 
 EnemyHealth::EnemyHealth()
-    : health(0), field_04(0), phase_health(0), scaled_health(0),
+    : health(0), initial_health(0), phase_health(0), scaled_health(0),
       threshold(0), damage(0), flags{} {}
 
 void EnemyHealth::reset() {
     health = 0;
-    field_04 = 0;
+    initial_health = 0;
     phase_health = 0;
-    flags.bits &= ~2u;
+    flags.bits &= ~enemy_health_flag::forced_defeat;
     damage = 0;
 }
 
 std::int32_t EnemyHealth::operator-=(std::int32_t amount) {
     damage += static_cast<std::uint32_t>(amount);
-    if (flags.bits & 1u) {
+    if (flags.bits & enemy_health_flag::scaled) {
         scaled_health -= static_cast<std::uint32_t>(amount);
         health = static_cast<std::uint32_t>(
             static_cast<std::int32_t>(scaled_health - threshold * 7u) / 7)
@@ -36,7 +37,7 @@ int EnemyHealth::positive() const {
 }
 
 std::uint32_t EnemyHealth::forced_end() const {
-    return (flags.bits >> 1) & 1u;
+    return (flags.bits >> enemy_health_flag::forced_defeat_bit) & 1u;
 }
 
 } // namespace th20
@@ -50,7 +51,7 @@ std::uint32_t EnemyHealth::operator=(std::uint32_t value) {
 std::uint32_t EnemyHealth::get_health() const { return health; }
 void EnemyHealth::set_scaled_health(std::uint32_t value) { scaled_health = value * 7u; }
 void EnemyHealth::set_scaled_enabled(std::uint32_t value) { flags.fields.scaled = value; }
-void EnemyHealth::set_initial(std::uint32_t value) { field_04 = value; }
+void EnemyHealth::set_initial(std::uint32_t value) { initial_health = value; }
 void EnemyHealth::set_phase(std::uint32_t value) { phase_health = value; }
 void EnemyHealth::set_threshold(std::uint32_t value) { threshold = value; }
 }

@@ -21,8 +21,8 @@ struct EclInstruction {
     std::uint8_t rank;
     std::uint8_t argument_count;
     std::uint8_t stack_drop;
-    std::uint8_t field_0d;
-    std::uint16_t field_0e;
+    std::uint8_t reserved_after_stack_drop;
+    std::uint16_t reserved_tail;
 };
 static_assert(sizeof(EclInstruction) == 16);
 
@@ -36,15 +36,11 @@ static_assert(sizeof(EclScriptPosition) == 8);
 struct EclScriptInterpolation : FloatInterpolation {
     std::int32_t frame_base = 0;
     EclScriptPosition position;
-    void set_tangent_start(const float& value);
-    void set_tangent_end(const float& value);
-    void reset_time();
 };
 
-class EclManager;
+class SptInf;
 
-// Aggregate flag storage preserves the observed four-byte initialization.
-// The original source type name remains unknown.
+// Runtime flag word, initialized as a whole.
 struct EclRuntimeFlags { std::uint32_t bits; };
 static_assert(sizeof(EclRuntimeFlags) == 4);
 
@@ -53,7 +49,7 @@ struct EclRuntime {
     EclScriptPosition position;
     ScriptStack stack;
     std::int32_t async_id;
-    EclManager* manager;
+    SptInf* manager;
     std::int32_t signal;
     std::uint8_t rank;
     std::pmr::vector<EclScriptInterpolation> interpolators;
@@ -83,52 +79,51 @@ struct EclSubroutineRecord {
     std::uint8_t* header;
 };
 
-class EclLoader {
+class SptResourceInf {
 public:
-    // File loading and include parsing precede the deleting destructor.
-    // Derived loading borrows the process cache's writable resource buffers.
+    // Loading in derived classes uses the process cache's writable
+    // resource buffers.
     virtual std::int32_t load(const char* path);
     virtual std::int32_t include_resources(std::uint8_t* block);
-    virtual ~EclLoader();
+    virtual ~SptResourceInf();
 
     std::uint32_t file_count;
     std::uint32_t subroutine_count;
     std::array<std::uint8_t*, 64> files;
-    std::uint32_t fields_10c[64];
+    std::uint32_t unused_file_words[64];
     std::pmr::vector<EclSubroutineRecord> records;
     ScriptStack globals;
 
-    EclLoader() noexcept;
-    // Borrow writable resource buffers. These complete buffer methods have
-    // semantic coverage; their compiler contributions remain nonexact.
+    SptResourceInf() noexcept;
+    // Use writable resource buffers owned elsewhere.
     int append(std::uint8_t* buffer);
-    int activate(EclManager* manager, const char* name);
-    int select(EclManager* manager, const char* name);
-    int select_index(EclManager* manager, std::int32_t index);
+    int activate(SptInf* manager, const char* name);
+    int select(SptInf* manager, const char* name);
+    int select_index(SptInf* manager, std::int32_t index);
     std::int32_t subroutine_index(const char* name);
     EclInstruction* instruction(std::int32_t subroutine, std::int32_t offset);
 };
 
-class EclManager {
+class SptInf {
 public:
-    // Native defaults are concrete zero-return methods, not pure virtual slots.
-    virtual ~EclManager();
+    // The base implementations return zero; they are not pure virtual.
+    virtual ~SptInf();
     virtual std::int32_t execute_opcode();
     virtual std::int32_t read_integer(std::int32_t index);
     virtual std::int32_t* integer_destination(std::int32_t index);
     virtual float read_float(std::int32_t index);
     virtual float* float_destination(std::int32_t index);
 
-    std::uint32_t field_04;
-    std::uint32_t field_08;
+    std::uint32_t unread_first_word;
+    std::uint32_t unread_second_word;
     EclRuntime* current_runtime;
     EclRuntime main;
-    EclLoader* loader;
+    SptResourceInf* loader;
     IntrusiveLink<EclRuntime> runtimes;
 
-    EclManager();
+    SptInf();
     void reset();
-    void set_loader(EclLoader* value);
+    void set_loader(SptResourceInf* value);
     int select(const char* name);
     void select_subroutine(const char* name);
     std::int32_t select_subroutine_index(std::int32_t index);
@@ -136,18 +131,18 @@ public:
     void set_offset(std::int32_t value);
     void set_time(float value);
     void subtract_time(float value);
-    EclLoader* loader_value() const;
+    SptResourceInf* loader_value() const;
     EclInstruction* current_instruction();
     int spawn(std::int32_t async_id, std::int32_t argument_skip);
     IntrusiveLink<EclRuntime>* find_runtime(std::int32_t async_id);
-    // Destructive owner cleanup; the surrounding lifecycle resets the sentinel.
+    // Frees every runtime and its link; the caller resets the list sentinel.
     void terminate_async();
-    // VM opcode 21 marks children ended; tick performs their later retirement.
+    // Opcode 21: mark children ended; tick() retires them later.
     void invalidate_async();
     int tick(float delta);
 };
 
-// Native shared random owner. Production construction remains unresolved.
+// Random generator used by scripts.
 extern GameRandom script_random;
 
 #if defined(_M_IX86)
@@ -158,15 +153,15 @@ static_assert(offsetof(EclRuntime, flags) == 68);
 static_assert(sizeof(EclScriptInterpolation) == 56);
 static_assert(offsetof(EclScriptInterpolation, frame_base) == 44);
 static_assert(sizeof(EclSubroutineRecord) == 8);
-static_assert(sizeof(EclManager) == 112);
-static_assert(offsetof(EclManager, main) == 16);
-static_assert(offsetof(EclManager, loader) == 88);
-static_assert(offsetof(EclManager, runtimes) == 92);
-static_assert(sizeof(EclLoader) == 564);
-static_assert(offsetof(EclLoader, files) == 12);
-static_assert(offsetof(EclLoader, fields_10c) == 268);
-static_assert(offsetof(EclLoader, records) == 524);
-static_assert(offsetof(EclLoader, globals) == 540);
+static_assert(sizeof(SptInf) == 112);
+static_assert(offsetof(SptInf, main) == 16);
+static_assert(offsetof(SptInf, loader) == 88);
+static_assert(offsetof(SptInf, runtimes) == 92);
+static_assert(sizeof(SptResourceInf) == 564);
+static_assert(offsetof(SptResourceInf, files) == 12);
+static_assert(offsetof(SptResourceInf, unused_file_words) == 268);
+static_assert(offsetof(SptResourceInf, records) == 524);
+static_assert(offsetof(SptResourceInf, globals) == 540);
 #endif
 
 } // namespace th20

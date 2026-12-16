@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "StoneYellowFirst.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
@@ -8,19 +9,19 @@
 #include "WeaponFactory.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "ItemResourceOwners.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
-#include "NativeBombPulseViews.hpp"
-#include "AnimationHandleSetFlag0Recursive.hpp"
+#include "ParticleEffectInfoLookup.hpp"
+#include "BombPulse.hpp"
+#include "AnimationHandleEnableDrawing.hpp"
 #include "Bullet.hpp"
 #include "LaserParameters.hpp"
 
 namespace th20 {
-extern std::array<AnimationHandle,4> yellow_reimu_option_animations;
+extern std::array<SprtID,4> yellow_reimu_option_animations;
 extern std::array<DamageHandle,4> yellow_reimu_option_damage;
-extern std::array<AnimationHandle,4> yellow_marisa_option_animations;
+extern std::array<SprtID,4> yellow_marisa_option_animations;
 extern std::array<DamageHandle,4> yellow_marisa_option_damage;
-AnimationHandle yellow_reimu_phase_animation;
-AnimationHandle yellow_marisa_phase_animation;
+SprtID yellow_reimu_phase_animation;
+SprtID yellow_marisa_phase_animation;
 
 std::int32_t weapon_phase_duration();
 std::uint8_t weapon_shooting_suppressed();
@@ -57,10 +58,10 @@ using namespace th20;
 #undef YELLOW_FIRST_OWNER
 
 void StoneYellowReimuInf::initialize_focused_option(PlayerOption* option,int) {
-    option->field_11c = &PlayerOption::default_option_motion;
+    option->focused_motion = &PlayerOption::default_option_motion;
 }
 void StoneYellowReimuInf::initialize_unfocused_option(PlayerOption* option,int) {
-    option->field_120 = &PlayerOption::default_option_motion;
+    option->unfocused_motion = &PlayerOption::default_option_motion;
 }
 
 namespace th20 {

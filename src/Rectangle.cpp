@@ -10,32 +10,31 @@ IntPoint IntPoint::operator+(const IntPoint& other) const {
                     static_cast<std::int32_t>(std::uint32_t(y) + std::uint32_t(other.y)));
 }
 
-// Original 48-byte two-lane signed-coordinate subtraction, with
-// native wrapping low-32-bit operations and aggregate hidden return.
+// Per-lane subtraction with 32-bit wraparound.
 IntPoint IntPoint::operator-(const IntPoint& other) const {
     return IntPoint(static_cast<std::int32_t>(std::uint32_t(x) - std::uint32_t(other.x)),
                     static_cast<std::int32_t>(std::uint32_t(y) - std::uint32_t(other.y)));
 }
 
-// Complete 45-byte native coordinate scaling, returning an IntPoint by value.
+// Scales both coordinates, returning an IntPoint by value.
 IntPoint IntPoint::operator*(std::int32_t factor) const {
     return IntPoint(static_cast<std::int32_t>(std::uint32_t(x) * std::uint32_t(factor)),
                     static_cast<std::int32_t>(std::uint32_t(y) * std::uint32_t(factor)));
 }
 
-// Complete 45-byte native signed per-lane integer division.
+// Signed per-lane division.
 IntPoint IntPoint::operator/(std::int32_t divisor) const {
     return IntPoint(x / divisor, y / divisor);
 }
 
-// Native 65-byte in-place addition returns a value, not IntPoint&.
+// In-place addition; returns a value, not IntPoint&.
 IntPoint IntPoint::operator+=(const IntPoint& other) {
     x = static_cast<std::int32_t>(std::uint32_t(x) + std::uint32_t(other.x));
     y = static_cast<std::int32_t>(std::uint32_t(y) + std::uint32_t(other.y));
     return *this;
 }
 
-// Native 49-byte whole-point scalar inequality, shared by Player options.
+// True when either coordinate differs from the scalar. Used by Player options.
 bool operator!=(const IntPoint& input, std::int32_t amount) {
     return input.x != amount || input.y != amount;
 }

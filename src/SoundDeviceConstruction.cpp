@@ -2,6 +2,6 @@
 
 namespace th20 {
 
-SoundDeviceOwner::SoundDeviceOwner() noexcept : direct_sound(nullptr) {}
+CSoundManager::CSoundManager() noexcept : direct_sound(nullptr) {}
 
 } // namespace th20

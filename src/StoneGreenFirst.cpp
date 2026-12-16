@@ -1,6 +1,7 @@
+#include "FloatConstants.hpp"
 #include "StoneGreenFirst.hpp"
 #include "Animation.hpp"
-#include "AnimationHandleSetFlag0Recursive.hpp"
+#include "AnimationHandleEnableDrawing.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
 #include "Session.hpp"
@@ -8,18 +9,16 @@
 #include "StoneOptionPositions.hpp"
 #include "Item.hpp"
 #include "ItemResourceOwners.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 #include "WeaponFactory.hpp"
 #include "DiagnosticObjectFactories.hpp"
 
 namespace th20 {
 std::int32_t weapon_phase_duration();
 std::uint8_t weapon_shooting_suppressed();
-extern const float native_one;
-extern const float front_hide_y_56fb80;
 
 void PlayerOption::update_green_first_motion() {
-    fixed_position = context->player()->point_630 + offsets[1];
+    fixed_position = context->player()->focus_toggle_position + offsets[1];
 }
 }
 

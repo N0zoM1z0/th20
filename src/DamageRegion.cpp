@@ -1,16 +1,16 @@
+#include "GameplayProtocol.hpp"
 #include "DamageRegion.hpp"
 #include "CollisionGeometry.hpp"
 
 namespace th20 {
-// Native shared exception metadata corroborates nonthrowing construction.
-DamageRegion::DamageRegion() noexcept : link(this), flags{},radius_a(0),radius_b(0),value_20(0),
-    angle(),angular_velocity(0),dimensions(),motion(),timer(),identifier(),value_90(0),damage(0),
-    value_98(0),value_9c(0),value_a0(0),target(),cooldown(0),group(0),animation(),value_b4(0),
-    sides(0),value_bc(0),context(nullptr) {}
+HitInf::HitInf() noexcept : link(this), flags{},radius_a(0),radius_b(0),radius_growth(0),
+    angle(),angular_velocity(0),dimensions(),motion(),timer(),identifier(),shot_id(0),damage(0),
+    accumulated_damage(0),damage_limit(0),hit_interval(0),target(),cooldown(0),group(0),animation(),callback_index(0),
+    sides(0),view_index(0),context(nullptr) {}
 
-bool DamageRegion::intersects(const Vector3* center,const Vector2* size,float direction,float radius) {
+bool HitInf::intersects(const FVector* center,const Vector2* size,float direction,float radius) {
     using namespace geometry;
-    if (flags.fields.kind==0) {
+    if (flags.fields.kind==hit_shape::rectangle) {
         if (size) {
             if (rectangle_rectangle(motion.position_ref().x,motion.position_ref().y,dimensions.x,dimensions.y,
                                     angle,center->x,center->y,size->x,size->y,direction)) return true;
@@ -18,14 +18,14 @@ bool DamageRegion::intersects(const Vector3* center,const Vector2* size,float di
             if (rectangle_circle(motion.position_ref().x,motion.position_ref().y,dimensions.x,dimensions.y,
                                  angle,center->x,center->y,radius)) return true;
         }
-    } else if (flags.fields.kind==1) {
+    } else if (flags.fields.kind==hit_shape::circle) {
         if (size) {
             if (rectangle_circle(center->x,center->y,size->x,size->y,direction,
                                  motion.position_ref().x,motion.position_ref().y,radius_a)) return true;
         } else {
             if ((radius_a+radius)*(radius_a+radius)>=squared_distance_xy(motion.position_ref(),*center)) return true;
         }
-    } else if (flags.fields.kind==2) {
+    } else if (flags.fields.kind==hit_shape::ellipse) {
         if (size) {
             if (rectangle_ellipse(center->x,center->y,size->x,size->y,direction,
                                   motion.position_ref().x,motion.position_ref().y,dimensions.x,dimensions.y,angle)) return true;
@@ -33,7 +33,7 @@ bool DamageRegion::intersects(const Vector3* center,const Vector2* size,float di
             if (circle_ellipse(center->x,center->y,radius,motion.position_ref().x,motion.position_ref().y,
                                dimensions.x,dimensions.y,angle)) return true;
         }
-    } else if (flags.fields.kind==3) {
+    } else if (flags.fields.kind==hit_shape::regular_polygon) {
         if (size) {
             if (rectangle_regular_polygon(center->x,center->y,size->x,size->y,direction,
                  motion.position_ref().x,motion.position_ref().y,radius_a,angle,sides)) return true;
@@ -41,7 +41,7 @@ bool DamageRegion::intersects(const Vector3* center,const Vector2* size,float di
             if (circle_regular_polygon(center->x,center->y,radius,motion.position_ref().x,motion.position_ref().y,
                                        radius_a,angle,sides)) return true;
         }
-    } else if (flags.fields.kind==4) {
+    } else if (flags.fields.kind==hit_shape::star) {
         if (size) {
             if (rectangle_star(center->x,center->y,size->x,size->y,direction,
                  motion.position_ref().x,motion.position_ref().y,radius_a,radius_b,angle,sides)) return true;
@@ -52,19 +52,19 @@ bool DamageRegion::intersects(const Vector3* center,const Vector2* size,float di
     }
     return false;
 }
-Vector3& DamageRegion::position() { return motion.position_ref(); }
-Context* DamageRegion::context_value() { return context; }
-bool DamageRegion::is_heap() { return (identifier.get()&0x01000000u)?true:false; }
-void DamageRegion::set_position(const Vector3& input) {
+FVector& HitInf::position() { return motion.position_ref(); }
+Context* HitInf::context_value() { return context; }
+bool HitInf::is_heap() { return (identifier.get()&0x01000000u)?true:false; }
+void HitInf::set_position(const FVector& input) {
     Motion& state=motion;
     state.set_position(input);
 }
-std::uint32_t DamageRegion::configure_rectangle(const Vector3& center,float width,float height,float direction,
+std::uint32_t HitInf::configure_rectangle(const FVector& center,float width,float height,float direction,
                                                std::int32_t duration,std::int32_t input_damage) {
     flags.fields.active=1;
-    flags.fields.kind=0;
-    flags.fields.bit4=0;
-    flags.fields.bit6=0;
+    flags.fields.kind=hit_shape::rectangle;
+    flags.fields.bomb_damage=0;
+    flags.fields.marks_enemy=0;
     motion.clear();
     set_position(center);
     dimensions.x=width;
@@ -73,31 +73,31 @@ std::uint32_t DamageRegion::configure_rectangle(const Vector3& center,float widt
     angular_velocity=0;
     timer=duration;
     damage=input_damage;
-    value_98=0;
-    value_9c=9999999;
-    value_a0=1;
-    value_b4=0;
+    accumulated_damage=0;
+    damage_limit=9999999;
+    hit_interval=1;
+    callback_index=0;
     target=0u;
     cooldown=0;
     group=0;
     return identifier.get();
 }
-std::uint32_t DamageRegion::configure_circle(const Vector3& center,float radius,float value,
+std::uint32_t HitInf::configure_circle(const FVector& center,float radius,float value,
                                             std::int32_t duration,std::int32_t input_damage) {
     flags.fields.active=1;
-    flags.fields.kind=1;
-    flags.fields.bit4=0;
-    flags.fields.bit6=0;
+    flags.fields.kind=hit_shape::circle;
+    flags.fields.bomb_damage=0;
+    flags.fields.marks_enemy=0;
     motion.clear();
     set_position(center);
     radius_a=radius;
-    value_20=value;
+    radius_growth=value;
     timer=duration;
     damage=input_damage;
-    value_98=0;
-    value_9c=9999999;
-    value_a0=1;
-    value_b4=0;
+    accumulated_damage=0;
+    damage_limit=9999999;
+    hit_interval=1;
+    callback_index=0;
     target=0u;
     cooldown=0;
     group=0;
@@ -106,9 +106,9 @@ std::uint32_t DamageRegion::configure_circle(const Vector3& center,float radius,
 }
 
 namespace th20 {
-void DamageRegion::update() {
+void HitInf::update() {
     motion.update();
-    radius_a += value_20;
+    radius_a += radius_growth;
     angle += angular_velocity;
     target = 0u;
     Timer& lifetime = timer;

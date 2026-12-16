@@ -1,5 +1,6 @@
 #define UNICODE
 #define _UNICODE
+#include "SystemProtocol.hpp"
 #include <Windows.h>
 #include <cstring>
 
@@ -32,25 +33,25 @@ std::int32_t WindowState::create_window(HINSTANCE__* instance) {
     window_class.lpszClassName = L"BASE";
     RegisterClassW(&window_class);
     set_display_mode(process_graphics.configuration.saved_display_mode);
-    process_graphics.presentation.Windowed = display_mode() >= 3 ? 1 : 0;
+    process_graphics.presentation.Windowed = display_mode() >= display_mode::windowed_small ? 1 : 0;
     if (process_graphics.configuration.frame_skip == 0 &&
-        process_graphics.configuration.presentation_mode == 2) {
+        process_graphics.configuration.presentation_mode == frame_pacing::vertical_sync) {
         flags.bits.unlimited = 1;
     } else {
         flags.bits.unlimited = 0;
     }
-    repeat[0].reset(15);
-    repeat[1].reset(12);
-    repeat[2].reset(12);
-    repeat[3].reset(8);
-    input_latch = 0;
+    present_sleep[0].reset(15);
+    present_sleep[1].reset(12);
+    present_sleep[2].reset(12);
+    present_sleep[3].reset(8);
+    present_sleep_profile = 0;
     compute_layout(1);
     if (process_graphics.windowed() == 0) {
         const std::int32_t width = client_width;
         const std::int32_t height = client_height;
         set_window(CreateWindowExW(0, L"BASE", title, WS_POPUP | WS_VISIBLE, 0, 0, width, height,
                                    nullptr, nullptr, instance, nullptr));
-    } else if (window_state.display_mode() != 8 && window_state.display_mode() != 9) {
+    } else if (window_state.display_mode() != display_mode::desktop_snapped && window_state.display_mode() != display_mode::desktop_stretched) {
         RECT rect = {0, 0, client_width, client_height};
         const DWORD style = WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX;
         AdjustWindowRectEx(&rect, style, FALSE, 0);
@@ -87,14 +88,14 @@ LRESULT CALLBACK window_procedure(HWND window, UINT message, WPARAM wparam, LPAR
     case WM_ERASEBKGND:
         return 1;
     case WM_PAINT:
-        if (!window_state.flags.bits.bit7) {
+        if (!window_state.flags.bits.background_painted) {
             PAINTSTRUCT paint;
             HDC context = BeginPaint(window, &paint);
             HBRUSH brush = CreateSolidBrush(RGB(0, 0, 0));
             FillRect(context, &paint.rcPaint, brush);
             DeleteObject(brush);
             EndPaint(window, &paint);
-            window_state.flags.bits.bit7 = 1;
+            window_state.flags.bits.background_painted = 1;
         }
         break;
         break;
@@ -130,18 +131,18 @@ LRESULT CALLBACK window_procedure(HWND window, UINT message, WPARAM wparam, LPAR
             case SIZE_MAXIMIZED:
                 window_state.set_device_reset(1);
                 switch (window_state.display_mode()) {
-                case 3:
-                    window_state.set_display_mode(0);
+                case display_mode::windowed_small:
+                    window_state.set_display_mode(display_mode::fullscreen_small);
                     break;
-                case 4:
-                    window_state.set_display_mode(1);
+                case display_mode::windowed_medium:
+                    window_state.set_display_mode(display_mode::fullscreen_medium);
                     break;
-                case 5:
+                case display_mode::windowed_large:
                 default:
-                    window_state.set_display_mode(2);
+                    window_state.set_display_mode(display_mode::fullscreen_large);
                     break;
-                case 6:
-                    window_state.set_display_mode(2);
+                case display_mode::windowed_extra_large:
+                    window_state.set_display_mode(display_mode::fullscreen_large);
                     break;
                 }
                 break;
@@ -153,56 +154,56 @@ LRESULT CALLBACK window_procedure(HWND window, UINT message, WPARAM wparam, LPAR
         case VK_RETURN:
             window_state.set_device_reset(1);
             switch (window_state.display_mode()) {
-            case 3:
-                window_state.set_display_mode(0);
+            case display_mode::windowed_small:
+                window_state.set_display_mode(display_mode::fullscreen_small);
                 break;
-            case 4:
-                window_state.set_display_mode(1);
+            case display_mode::windowed_medium:
+                window_state.set_display_mode(display_mode::fullscreen_medium);
                 break;
-            case 5:
-                window_state.set_display_mode(2);
+            case display_mode::windowed_large:
+                window_state.set_display_mode(display_mode::fullscreen_large);
                 break;
-            case 6:
-                window_state.set_display_mode(2);
+            case display_mode::windowed_extra_large:
+                window_state.set_display_mode(display_mode::fullscreen_large);
                 break;
-            case 7:
-                window_state.set_display_mode(2);
+            case display_mode::windowed_huge:
+                window_state.set_display_mode(display_mode::fullscreen_large);
                 break;
-            case 0:
-                window_state.set_display_mode(3);
+            case display_mode::fullscreen_small:
+                window_state.set_display_mode(display_mode::windowed_small);
                 break;
-            case 1:
-                window_state.set_display_mode(4);
+            case display_mode::fullscreen_medium:
+                window_state.set_display_mode(display_mode::windowed_medium);
                 break;
-            case 2:
-                if (process_graphics.configuration.scale_choice == 4) {
-                    window_state.set_display_mode(7);
-                } else if (process_graphics.configuration.scale_choice == 3) {
-                    window_state.set_display_mode(6);
+            case display_mode::fullscreen_large:
+                if (process_graphics.configuration.scale_choice == scale_choice::huge) {
+                    window_state.set_display_mode(display_mode::windowed_huge);
+                } else if (process_graphics.configuration.scale_choice == scale_choice::extra_large) {
+                    window_state.set_display_mode(display_mode::windowed_extra_large);
                 } else {
-                    window_state.set_display_mode(5);
+                    window_state.set_display_mode(display_mode::windowed_large);
                 }
                 break;
-            case 8:
-            case 9:
+            case display_mode::desktop_snapped:
+            case display_mode::desktop_stretched:
                 switch (process_graphics.configuration.scale_choice) {
-                case 0:
-                    window_state.set_display_mode(3);
+                case scale_choice::standard:
+                    window_state.set_display_mode(display_mode::windowed_small);
                     break;
-                case 1:
-                    window_state.set_display_mode(4);
+                case scale_choice::medium:
+                    window_state.set_display_mode(display_mode::windowed_medium);
                     break;
-                case 2:
-                    window_state.set_display_mode(5);
+                case scale_choice::large:
+                    window_state.set_display_mode(display_mode::windowed_large);
                     break;
-                case 3:
-                    window_state.set_display_mode(6);
+                case scale_choice::extra_large:
+                    window_state.set_display_mode(display_mode::windowed_extra_large);
                     break;
-                case 4:
-                    window_state.set_display_mode(7);
+                case scale_choice::huge:
+                    window_state.set_display_mode(display_mode::windowed_huge);
                     break;
-                case 5:
-                    window_state.set_display_mode(5);
+                case scale_choice::desktop:
+                    window_state.set_display_mode(display_mode::windowed_large);
                     break;
                 }
                 break;
@@ -211,8 +212,8 @@ LRESULT CALLBACK window_procedure(HWND window, UINT message, WPARAM wparam, LPAR
         }
         break;
     case WM_SETCURSOR:
-        if (process_graphics.windowed() == 0 || window_state.display_mode() == 8 ||
-            window_state.display_mode() == 9) {
+        if (process_graphics.windowed() == 0 || window_state.display_mode() == display_mode::desktop_snapped ||
+            window_state.display_mode() == display_mode::desktop_stretched) {
             if (window_state.cursor_latch) {
                 SetCursor(LoadCursorW(nullptr, IDC_ARROW));
                 do {
@@ -228,7 +229,7 @@ LRESULT CALLBACK window_procedure(HWND window, UINT message, WPARAM wparam, LPAR
         }
         return 1;
     case WM_CLOSE:
-        process_graphics.flags.bits5_6 = 1;
+        process_graphics.flags.shutdown_request = 1;
         return 1;
     }
     return DefWindowProcW(window, message, wparam, lparam);

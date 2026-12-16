@@ -1,12 +1,14 @@
-// Native Card finish status helpers, whole original non-relocated contributions.
-#include "NativeCardFinishViews.hpp"
+// Replay pause test and the card's extra-sound flag.
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
+#include "CardFinish.hpp"
+#include "ReplayRecords.hpp"
 #include "Card.hpp"
-namespace th20 {
-std::int32_t NativeCardPlayView::is_paused_488800() const {
-    return *reinterpret_cast<const std::int32_t*>(
-        reinterpret_cast<const std::uint8_t*>(this)+0x10)==1;
+std::int32_t ReplayInf::is_playing_back() const {
+    return replay_mode==th20::replay_mode::playback;
 }
-std::uint32_t NativeCardEndFlagView::requires_extra_sound_488880() {
-    return (reinterpret_cast<Card*>(this)->spell_flags.bits>>7)&1u;
+namespace th20 {
+std::uint32_t CardInf::requires_extra_sound() {
+    return (this->spell_flags.bits>>spell_flag::timed_out_bit)&1u;
 }
 }

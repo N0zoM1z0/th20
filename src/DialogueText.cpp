@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "DialogueText.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
@@ -53,52 +54,52 @@ const char* decode(const char* input) {
 
 namespace th20 {
 
-Dialogue::Dialogue(std::uint8_t* input)
-    : state(0), field_74(0), field_78(0), field_c8(0), script(nullptr),
-      ready_state(0), field_108(0), field_10c(0), field_110(0), field_114(0),
-      fields_118{}, text_width(0.0f), field_138(0), field_13c(0) {
-    timer_04 = 0;
-    timer_14 = 0;
-    field_c8 = 0;
-    timer_24 = 0;
+MsgInf::MsgInf(std::uint8_t* input)
+    : state(0), unread_word(0), second_unread_word(0), third_unread_word(0), script(nullptr),
+      ready_state(0), line_index(0), continue_box(0), skip_cooldown(0), speaker(0),
+      speaker_colors{}, text_width(0.0f), unread_overlay_flag(0), box_style(0) {
+    age = 0;
+    script_time = 0;
+    third_unread_word = 0;
+    wait = 0;
     script = input;
-    handle_58 = current_ascii->text_animation_file()->spawn("text", 20, -1, nullptr);
-    handle_5c = current_ascii->text_animation_file()->spawn("text", 20, -1, nullptr);
-    handle_5c.interrupt_offset_7(0);
-    handle_58.resolve()->field_578 = 0x15;
-    handle_58.resolve()->field_579 = 0x15;
-    handle_5c.resolve()->field_578 = 0x15;
-    handle_5c.resolve()->field_579 = 0x15;
-    handle_60 = current_ascii->text_animation_file()->spawn("text", 21, -1, nullptr);
-    handle_64 = current_ascii->text_animation_file()->spawn("text", 21, -1, nullptr);
-    handle_64.interrupt_offset_7(0);
-    handle_60.resolve()->field_578 = 0x15;
-    handle_60.resolve()->field_579 = 0x15;
-    handle_64.resolve()->field_578 = 0x15;
-    handle_64.resolve()->field_579 = 0x15;
-    handle_58.resolve()->base.flags.word_04 &= ~0x400u;
-    handle_5c.resolve()->base.flags.word_04 &= ~0x400u;
-    handle_60.resolve()->base.flags.word_04 &= ~0x400u;
-    handle_64.resolve()->base.flags.word_04 &= ~0x400u;
-    AnimationEntryCallback follow = [](Animation* animation) {
+    first_line = current_ascii->text_animation_file()->spawn("text", 20, -1, nullptr);
+    second_line = current_ascii->text_animation_file()->spawn("text", 20, -1, nullptr);
+    second_line.interrupt_from_label7(0);
+    first_line.resolve()->unread_text_setting = 0x15;
+    first_line.resolve()->unread_text_setting_pair = 0x15;
+    second_line.resolve()->unread_text_setting = 0x15;
+    second_line.resolve()->unread_text_setting_pair = 0x15;
+    first_ruby = current_ascii->text_animation_file()->spawn("text", 21, -1, nullptr);
+    second_ruby = current_ascii->text_animation_file()->spawn("text", 21, -1, nullptr);
+    second_ruby.interrupt_from_label7(0);
+    first_ruby.resolve()->unread_text_setting = 0x15;
+    first_ruby.resolve()->unread_text_setting_pair = 0x15;
+    second_ruby.resolve()->unread_text_setting = 0x15;
+    second_ruby.resolve()->unread_text_setting_pair = 0x15;
+    first_line.resolve()->base.flags.state_flags &= ~anm_state_flag::text_outline_disabled;
+    second_line.resolve()->base.flags.state_flags &= ~anm_state_flag::text_outline_disabled;
+    first_ruby.resolve()->base.flags.state_flags &= ~anm_state_flag::text_outline_disabled;
+    second_ruby.resolve()->base.flags.state_flags &= ~anm_state_flag::text_outline_disabled;
+    AnimationEntryCallback follow = [](SprtInf* animation) {
         current_front->dialogue_value()->follow_box(animation);
         return 0;
     };
-    handle_58.resolve()->set_field_5dc(follow);
-    handle_5c.resolve()->set_field_5dc(follow);
-    handle_60.resolve()->set_field_5dc(follow);
-    handle_64.resolve()->set_field_5dc(follow);
-    field_108 = 0;
-    field_10c = 0;
-    fields_118[0] = 0;
-    fields_118[1] = 0;
-    fields_118[2] = 0;
-    fields_118[3] = 0;
-    field_114 = 0;
-    positions[0] = Vector3(16.0f, 0.0f, 0.0f);
-    positions[1] = Vector3(16.0f, 0.0f, 0.0f);
-    positions[2] = Vector3(16.0f, 0.0f, 0.0f);
-    positions[3] = Vector3(16.0f, 0.0f, 0.0f);
+    first_line.resolve()->set_update_callback(follow);
+    second_line.resolve()->set_update_callback(follow);
+    first_ruby.resolve()->set_update_callback(follow);
+    second_ruby.resolve()->set_update_callback(follow);
+    line_index = 0;
+    continue_box = 0;
+    speaker_colors[0] = 0;
+    speaker_colors[1] = 0;
+    speaker_colors[2] = 0;
+    speaker_colors[3] = 0;
+    speaker = 0;
+    positions[0] = FVector(16.0f, 0.0f, 0.0f);
+    positions[1] = FVector(16.0f, 0.0f, 0.0f);
+    positions[2] = FVector(16.0f, 0.0f, 0.0f);
+    positions[3] = FVector(16.0f, 0.0f, 0.0f);
     bullet_controller(0)->cancel_all(0);
     laser_controller(0)->cancel_all(0, 0);
     enemy_controller(0)->clear();
@@ -106,46 +107,46 @@ Dialogue::Dialogue(std::uint8_t* input)
     text_position.y = 640.0f;
     text_position.z = 0.0f;
     text_width = 320.0f;
-    flags.flag_6 = 0;
-    field_110 = 0;
+    flags.skip_requested = 0;
+    skip_cooldown = 0;
 }
 
-Dialogue::~Dialogue() {
+MsgInf::~MsgInf() {
     for (std::int32_t index = 0; index < 4; ++index) {
         portraits[index].retire();
         portrait_overlays[index].retire();
     }
-    handle_54.retire();
-    handle_58.retire();
-    handle_5c.retire();
-    handle_60.retire();
-    handle_64.retire();
-    handle_68.retire();
-    handle_6c.retire();
+    unspawned_speaker_handle.retire();
+    first_line.retire();
+    second_line.retire();
+    first_ruby.retire();
+    second_ruby.retire();
+    boss_name_animation.retire();
+    box.retire();
 }
 
-void Dialogue::follow_box(Animation* animation) {
-    Animation* child = handle_6c.find_child(field_13c + 166, 0);
+void MsgInf::follow_box(SprtInf* animation) {
+    SprtInf* child = box.find_child(box_style + 166, 0);
     if (child) {
-        Vector3 position;
+        FVector position;
         child->position(position);
         position.x = (2.0f / window_state.scale) * position.x;
         position.y = (2.0f / window_state.scale) * position.y;
-        if (field_114 == 1) {
+        if (speaker == 1) {
             if (child->scale_x_value() < 1.0f) {
                 position.x += (child->scale_x_value() + 0.125f) * 32.0f - 8.0f;
             } else {
                 position.x += 1.0f * 32.0f - 8.0f;
             }
-        } else if (field_114 == 0) {
+        } else if (speaker == 0) {
             position.x -= 36.0f;
-        } else if (field_114 == 2) {
+        } else if (speaker == 2) {
             position.x += (child->scale_x_value() + 0.125f) * 16.0f - 8.0f;
         }
         animation->set_position(position);
     }
 }
 
-std::int32_t Dialogue::ready() { return ready_state; }
+std::int32_t MsgInf::ready() { return ready_state; }
 
 } // namespace th20

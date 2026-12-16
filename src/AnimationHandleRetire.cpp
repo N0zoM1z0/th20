@@ -1,32 +1,32 @@
+#include "AnimationProtocol.hpp"
 #include "IntrusiveListAnimation.hpp"
-// Native AnimationHandle retirement and recursive pool-owned subtree marking.
-// Original handle index and pool owner have distinct, observed lifetimes.
+// SprtID retirement and recursive marking of the pool-owned subtree.
 #include "AnimationHandle.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 
 namespace th20 {
 
-void AnimationPoolOwner::mark_animation_tree_for_retirement(Animation* animation) {
+void SprtCtrlInf::mark_animation_tree_for_retirement(SprtInf* animation) {
     if (!animation) return;
-    animation->retirement_state = 1;
+    animation->retirement_state = anm_retirement_state::marked;
     if (animation->child_links[1].next_value()) {
-        IntrusiveLink<Animation>* children = animation->child_links[1].next_value();
-        IntrusiveIterator<Animation> iterator = children->begin();
-        IntrusiveIterator<Animation>* end = children->end();
+        IntrusiveLink<SprtInf>* children = animation->child_links[1].next_value();
+        IntrusiveIterator<SprtInf> iterator = children->begin();
+        IntrusiveIterator<SprtInf>* end = children->end();
         for (; iterator.differs(end); iterator.advance()) {
-            IntrusiveLink<Animation>* link = iterator.get();
+            IntrusiveLink<SprtInf>* link = iterator.get();
             mark_animation_tree_for_retirement(link->node_access());
         }
     }
 }
 
-void AnimationPoolOwner::retire_handle(std::uint32_t index) {
-    Animation* animation = resolve_handle(index);
+void SprtCtrlInf::retire_handle(std::uint32_t index) {
+    SprtInf* animation = getSprt(index);
     mark_animation_tree_for_retirement(animation);
 }
 
-void AnimationHandle::retire() {
+void SprtID::retire() {
     current_animation_pool->retire_handle(value);
     value = 0;
 }

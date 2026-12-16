@@ -1,5 +1,5 @@
 #pragma once
-// Native EffectShortLineEffect3Inf from effshortline3.cpp: a 0x2D18-byte
+// EffectShortLineEffect3Inf (effshortline3.cpp): a 0x2D18-byte
 // callback effect (vtable 0x56F20C) that draws 32 fading 30-point line strips.
 #include "AnimationCallback.hpp"
 #include "EffectParameters.hpp"
@@ -12,22 +12,22 @@
 
 namespace th20 {
 
-class Animation;
+class SprtInf;
 
 struct ShortLine3Segment {
     std::array<Vector2, 30> points;
     std::array<PackedColor, 30> colors;
     void initialize(float direction, float step, float length, PackedColor color);
     // Draws COUNT points starting at START around ORIGIN.
-    void draw(const Vector3* origin, std::int32_t start, std::int32_t count);
+    void draw(const FVector* origin, std::int32_t start, std::int32_t count);
 };
 
-class EffectShortLineEffect3Inf : public AnimationCallback {
+class EffectShortLineEffect3Inf : public SprtFuncBaseInf {
 public:
     std::array<ShortLine3Segment, 32> segments;
     Timer timer;
 
-    explicit EffectShortLineEffect3Inf(Animation* owner);
+    explicit EffectShortLineEffect3Inf(SprtInf* owner);
     std::int32_t update() override;
     std::int32_t draw() override;
     std::int32_t configure(const EffectParameters& parameters, std::int32_t token);
@@ -40,8 +40,9 @@ static_assert(offsetof(EffectShortLineEffect3Inf, timer) == 0x2D08);
 static_assert(sizeof(EffectShortLineEffect3Inf) == 0x2D18);
 #endif
 
-// Effect-table factory (table record at 0x5AFC00, factory slot +0x1C).
+// Effect-table factory: setup.callback of the effect_script_specs record at
+// 0x5AFC00.
 std::int32_t __cdecl spawn_short_line3_effect(
-    Animation* animation, const EffectParameters* parameters, std::int32_t token);
+    SprtInf* animation, const EffectParameters* parameters, std::int32_t token);
 
 } // namespace th20

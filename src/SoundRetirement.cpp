@@ -5,7 +5,7 @@ void SoundEffectChannel::stop() {
     was_playing = 0;
     if (buffer) {
         DWORD status;
-        // Preserve the native HRESULT write before storing the playback bit.
+        // The GetStatus HRESULT is stored first, then replaced by the playing bit.
         was_playing = buffer->GetStatus(&status);
         was_playing = status & DSBSTATUS_PLAYING;
         buffer->Stop();

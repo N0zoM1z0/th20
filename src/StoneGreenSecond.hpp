@@ -3,13 +3,13 @@
 #include "AnimationHandle.hpp"
 #include "Interpolation.hpp"
 
-// The two native second green-stone types use different orders for the
-// phase position, radius and interpolation at the end of their 0x98 bytes.
+// The two second green-stone types order the phase position, radius and
+// interpolation differently at the end of their 0x98 bytes.
 class StoneGreenReimu2Inf : public th20::Weapon {
 public:
-    th20::AnimationHandle phase_animation;
-    th20::Timer phase_timer, secondary_timer;
-    th20::Vector3 center;
+    th20::SprtID phase_animation;
+    th20::Timer unread_first_timer, unread_second_timer;
+    th20::FVector center;
     float radius = 0.0f;
     th20::FloatInterpolation radius_curve;
 
@@ -23,20 +23,20 @@ public:
     void initialize_passive() override;
     int script_variant() override;
     void start_phase() override;
-    int update_phase() override;
+    int OnStoneAttack() override;
     int end_phase() override;
     int cancel_phase() override;
-    const th20::Vector3* phase_position() override;
+    const th20::FVector* phase_position() override;
     std::uint8_t passive_active() override;
 };
 
 class StoneGreenMarisa2Inf : public th20::Weapon {
 public:
-    th20::AnimationHandle phase_animation;
-    th20::Timer phase_timer, secondary_timer;
+    th20::SprtID phase_animation;
+    th20::Timer unread_first_timer, unread_second_timer;
     float radius = 0.0f;
     th20::FloatInterpolation radius_curve;
-    th20::Vector3 center;
+    th20::FVector center;
 
     StoneGreenMarisa2Inf() = default;
     void reset() override;
@@ -48,10 +48,10 @@ public:
     void initialize_passive() override;
     int script_variant() override;
     void start_phase() override;
-    int update_phase() override;
+    int OnStoneAttack() override;
     int end_phase() override;
     int cancel_phase() override;
-    const th20::Vector3* phase_position() override;
+    const th20::FVector* phase_position() override;
     std::uint8_t passive_active() override;
 };
 

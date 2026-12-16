@@ -2,7 +2,7 @@
 
 namespace th20 {
 
-// Native option label and display-mode tables in their original order.
+// Option labels and display-mode names.
 const char* option_labels[6] = {
     "Screen",
     "BGM Vol",

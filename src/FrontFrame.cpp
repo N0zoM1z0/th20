@@ -1,3 +1,6 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
+#include "FloatConstants.hpp"
 #include "HudGauge.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
@@ -6,9 +9,9 @@
 #include "Enemy.hpp"
 #include "Player.hpp"
 #include "Card.hpp"
-#include "NativeCardTickViews.hpp"
-#include "NativeCardHudAnimationView.hpp"
-#include "NativeCardFinishViews.hpp"
+#include "CardTick.hpp"
+#include <cstdint>
+#include "CardFinish.hpp"
 #include "GameController.hpp"
 #include "SoundInf.hpp"
 #include "DialogueText.hpp"
@@ -19,141 +22,131 @@
 #include "Angle.hpp"
 
 namespace th20 {
-extern const float native_one, native_two, native_zero_56e0e8, native_pi, native_32;
-extern const float native_card_y_edge_128_56cd98;
-extern const float native_screen_height_448_56d7c0;
-extern const float popup_half_width_56e050;
-extern const float native_eighty_56fa30;
-extern const float native_card_y_edge_96_56fe7c;
-extern const float front_hide_y_56fb80, front_marker_radius_56fc04;
-extern const float front_alpha_gain_570ae0;
-extern const float front_fade_span_56fa28;
-extern const float front_left_edge_56fa6c;
-void __fastcall interrupt_animation_mode5(Animation* animation);
-void __fastcall interrupt_animation_mode4(Animation* animation);
-void __fastcall restart_hud_animation(Animation* animation);
-void __fastcall cancel_animation_handle_mode2(const AnimationHandle& handle);
-void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
+void __fastcall interrupt_sprite_label5(SprtInf* animation);
+void __fastcall interrupt_sprite_label4(SprtInf* animation);
+void __fastcall restart_hud_animation(SprtInf* animation);
+void __fastcall interrupt_handle_label2(const SprtID& handle);
+void __fastcall interrupt_handle_label3(const SprtID& handle);
 
 
 std::int32_t FrontInf::update() {
-    if (front_flags.fields.bit_8) timer_1a8++;
-    if (front_flags.fields.field_11) {
-        timer_1a8++;
-        if (front_flags.fields.field_11==1 && timer_1a8.at_least(90)) {
-            if (field_120>native_zero_56e0e8) {
-                if (timer_1a8%4==0) process_sound.request_effect(0x27,0);
-                field_120-=native_one;
-                field_12c+=field_130;
+    if (front_flags.fields.tally_timer_running) tally_timer++;
+    if (front_flags.fields.tally_state) {
+        tally_timer++;
+        if (front_flags.fields.tally_state==hud_tally_state::counting && tally_timer.at_least(90)) {
+            if (tally_countdown>constants::zero) {
+                if (tally_timer%4==0) process_sound.request_effect(sound_effect::bonus_tally_tick,0);
+                tally_countdown-=constants::one;
+                tally_total+=tally_step;
             } else {
-                if (timer_1a8!=90) process_sound.request_effect(0x2f,0);
-                field_120=field_124;
-                field_130=0;
-                field_12c=field_128;
-                front_flags.fields.field_11=2;
+                if (tally_timer!=90) process_sound.request_effect(sound_effect::bonus_tally_finish,0);
+                tally_countdown=tally_countdown_end;
+                tally_step=0;
+                tally_total=tally_total_end;
+                front_flags.fields.tally_state=hud_tally_state::finished;
             }
         }
-        if (timer_1a8.at_least(field_1b8)) {
+        if (tally_timer.at_least(tally_duration)) {
             reset_transition();
-            front_flags.fields.field_11=0;
+            front_flags.fields.tally_state=hud_tally_state::idle;
         }
     }
-    if (field_138!=0 && !handle_114.is_valid()) field_138=0;
+    if (spell_time_visible!=0 && !spell_time_handle.is_valid()) spell_time_visible=0;
 
-    if (enemy_controller(0)!=nullptr && field_1c4>=0 &&
+    if (enemy_controller(0)!=nullptr && timer_seconds>=0 &&
         enemy_controller(0)->selected(0)!=nullptr &&
         enemy_controller(0)->hud_disabled()==0 && has_dialogue()==0 &&
-        current_game_controller->flag16_value()==0) {
-        (*animations_88.slot(0))->set_flag0_recursively();
-        (*animations_88.slot(1))->set_flag0_recursively();
-        if (front_flags.fields.field_9==0) {
-            if ((reinterpret_cast<NativeCardBit8GetterView*>(card(0))->flag8_value_4888a0()==0 &&
-                 player(0)->position_ref().y<native_card_y_edge_128_56cd98) ||
-                (reinterpret_cast<NativeCardBit8GetterView*>(card(0))->flag8_value_4888a0()!=0 &&
-                 player(0)->position_ref().y>native_screen_height_448_56d7c0-native_card_y_edge_128_56cd98)) {
-                front_flags.fields.field_9=1;
-                interrupt_animation_mode5(*animations_88.slot(0));
-                interrupt_animation_mode5(*animations_88.slot(1));
+        current_game_controller->pause_blocked()==0) {
+        (timer_digits[0])->enable_drawing_recursively();
+        (timer_digits[1])->enable_drawing_recursively();
+        if (front_flags.fields.timer_digits_state==hud_timer_digits_state::shown) {
+            if ((card(0)->info_at_bottom()==0 &&
+                 player(0)->position_ref().y<constants::one_hundred_twenty_eight) ||
+                (card(0)->info_at_bottom()!=0 &&
+                 player(0)->position_ref().y>constants::playfield_height-constants::one_hundred_twenty_eight)) {
+                front_flags.fields.timer_digits_state=hud_timer_digits_state::near_player;
+                interrupt_sprite_label5(timer_digits[0]);
+                interrupt_sprite_label5(timer_digits[1]);
             }
-        } else if (front_flags.fields.field_9==1) {
-            if ((reinterpret_cast<NativeCardBit8GetterView*>(card(0))->flag8_value_4888a0()==0 &&
-                 player(0)->position_ref().y<front_hide_y_56fb80) ||
-                (reinterpret_cast<NativeCardBit8GetterView*>(card(0))->flag8_value_4888a0()!=0 &&
-                 player(0)->position_ref().y>native_screen_height_448_56d7c0-front_hide_y_56fb80)) {
-                interrupt_animation_mode4(*animations_88.slot(0));
-                interrupt_animation_mode4(*animations_88.slot(1));
-                front_flags.fields.field_9=0;
+        } else if (front_flags.fields.timer_digits_state==hud_timer_digits_state::near_player) {
+            if ((card(0)->info_at_bottom()==0 &&
+                 player(0)->position_ref().y<constants::one_hundred_sixty) ||
+                (card(0)->info_at_bottom()!=0 &&
+                 player(0)->position_ref().y>constants::playfield_height-constants::one_hundred_sixty)) {
+                interrupt_sprite_label4(timer_digits[0]);
+                interrupt_sprite_label4(timer_digits[1]);
+                front_flags.fields.timer_digits_state=hud_timer_digits_state::shown;
             }
         } else {
             if (card(0)->active()) {
-                reinterpret_cast<NativeHudAnimationView*>(*animations_88.slot(0))->start_stage_4888e0();
-                reinterpret_cast<NativeHudAnimationView*>(*animations_88.slot(1))->start_stage_4888e0();
+                (timer_digits[0])->start_stage();
+                (timer_digits[1])->start_stage();
             } else {
-                reinterpret_cast<NativeHudAnimationView*>(*animations_88.slot(0))->finish_stage_488900();
-                reinterpret_cast<NativeHudAnimationView*>(*animations_88.slot(1))->finish_stage_488900();
+                (timer_digits[0])->finish_stage();
+                (timer_digits[1])->finish_stage();
             }
-            restart_hud_animation(*animations_88.slot(0));
-            restart_hud_animation(*animations_88.slot(1));
-            front_flags.fields.field_9=0;
+            restart_hud_animation(timer_digits[0]);
+            restart_hud_animation(timer_digits[1]);
+            front_flags.fields.timer_digits_state=hud_timer_digits_state::shown;
         }
-        if (field_1c4<field_1cc) {
-            if (field_1c4<2) {
-                (*animations_88.slot(0))->interrupt(9);
-                (*animations_88.slot(1))->interrupt(9);
-                process_sound.request_effect(0xc,0);
-            } else if (field_1c4<5) {
-                (*animations_88.slot(0))->interrupt(8);
-                (*animations_88.slot(1))->interrupt(8);
-                process_sound.request_effect(0xb,0);
+        if (timer_seconds<shown_timer_seconds) {
+            if (timer_seconds<2) {
+                (timer_digits[0])->interrupt(9);
+                (timer_digits[1])->interrupt(9);
+                process_sound.request_effect(sound_effect::timer_countdown_final,0);
+            } else if (timer_seconds<5) {
+                (timer_digits[0])->interrupt(8);
+                (timer_digits[1])->interrupt(8);
+                process_sound.request_effect(sound_effect::timer_countdown,0);
             }
-        } else if (field_1c4>field_1cc) {
-            (*animations_88.slot(0))->interrupt(7);
-            (*animations_88.slot(1))->interrupt(7);
+        } else if (timer_seconds>shown_timer_seconds) {
+            (timer_digits[0])->interrupt(7);
+            (timer_digits[1])->interrupt(7);
         }
-        if (field_1c4!=field_1cc) {
-            (*animations_88.slot(0))->set_sprite_from_previous_file(field_1c4/10+0xef);
-            (*animations_88.slot(1))->set_sprite_from_previous_file(field_1c4%10+0xef);
+        if (timer_seconds!=shown_timer_seconds) {
+            (timer_digits[0])->set_sprite_from_previous_file(timer_seconds/10+0xef);
+            (timer_digits[1])->set_sprite_from_previous_file(timer_seconds%10+0xef);
         }
-        field_1cc=field_1c4;
+        shown_timer_seconds=timer_seconds;
     } else {
-        (*animations_88.slot(0))->clear_flag0_recursively();
-        (*animations_88.slot(1))->clear_flag0_recursively();
-        front_flags.fields.field_9=2;
+        (timer_digits[0])->disable_drawing_recursively();
+        (timer_digits[1])->disable_drawing_recursively();
+        front_flags.fields.timer_digits_state=hud_timer_digits_state::hidden;
     }
 
     if (enemy_controller(0)!=nullptr && enemy_controller(0)->hud_disabled()==0) {
-        Vector3 center, offset, rotated;
+        FVector center, offset, rotated;
         for (std::int32_t i=0;i<2;++i) {
-            Enemy* enemy=enemy_controller(0)->selected(i);
+            EnemyInf* enemy=enemy_controller(0)->selected(i);
             if (enemy==nullptr) {
-                boss_panels[i].field_00=0.0f;
+                boss_panels[i].displayed_health=0.0f;
                 boss_panels[i].gauges[0].fraction=0.0f;
                 boss_panels[i].gauges[1].fraction=0.0f;
                 boss_panels[i].gauges[2].fraction=0.0f;
                 boss_panels[i].gauges[3].fraction=0.0f;
-                if (boss_panels[i].field_4c!=0) {
+                if (boss_panels[i].handles_spawned!=0) {
                     for (std::int32_t j=0;j<7;++j) boss_panels[i].handles[j].retire();
-                    boss_panels[i].field_4c=0;
+                    boss_panels[i].handles_spawned=0;
                 }
-                if (i==0) handle_cc.retire();
+                if (i==0) boss_profile_marker.retire();
                 continue;
             }
             if (!(static_cast<std::int32_t>(enemy->health_value()->get_health())<100000 &&
                   !enemy->hud_hidden() && !has_dialogue())) {
-                if (boss_panels[i].field_4c!=0) {
+                if (boss_panels[i].handles_spawned!=0) {
                     for (std::int32_t j=0;j<7;++j) boss_panels[i].handles[j].retire();
-                    boss_panels[i].field_4c=0;
+                    boss_panels[i].handles_spawned=0;
                 }
                 continue;
             }
             EnemyHealth* health=enemy->health_value();
-            boss_panels[i].field_08=static_cast<std::int32_t>(health->get_health());
-            boss_panels[i].field_04=static_cast<float>(boss_panels[i].field_08)/static_cast<float>(health->initial_health_value());
-            if (boss_panels[i].field_00<boss_panels[i].field_04)
-                boss_panels[i].field_00+=0.025f;
-            if (boss_panels[i].field_00>boss_panels[i].field_04)
-                boss_panels[i].field_00=boss_panels[i].field_04;
-            if (boss_panels[i].field_4c==0) {
+            boss_panels[i].health=static_cast<std::int32_t>(health->get_health());
+            boss_panels[i].health_fraction=static_cast<float>(boss_panels[i].health)/static_cast<float>(health->initial_health_value());
+            if (boss_panels[i].displayed_health<boss_panels[i].health_fraction)
+                boss_panels[i].displayed_health+=0.025f;
+            if (boss_panels[i].displayed_health>boss_panels[i].health_fraction)
+                boss_panels[i].displayed_health=boss_panels[i].health_fraction;
+            if (boss_panels[i].handles_spawned==0) {
                 boss_panels[i].handles[0]=front_animation_file()->spawn("front",0x176,-1,nullptr);
                 boss_panels[i].handles[1]=front_animation_file()->spawn("front",0x177,-1,nullptr);
                 boss_panels[i].handles[2]=front_animation_file()->spawn("front",0x178,-1,nullptr);
@@ -161,65 +154,65 @@ std::int32_t FrontInf::update() {
                 boss_panels[i].handles[4]=front_animation_file()->spawn("front",0x179,-1,nullptr);
                 boss_panels[i].handles[5]=front_animation_file()->spawn("front",0x179,-1,nullptr);
                 boss_panels[i].handles[6]=front_animation_file()->spawn("front",0x179,-1,nullptr);
-                boss_panels[i].field_4c=1;
+                boss_panels[i].handles_spawned=1;
             }
             ensure_boss_profile_marker();
-            Animation* animation=boss_panels[i].handles[0].resolve();
-            animation->set_rotation_x_forward(-boss_panels[i].field_00*(native_pi*native_two));
+            SprtInf* animation=boss_panels[i].handles[0].resolve();
+            animation->set_rotation_x_forward(-boss_panels[i].displayed_health*(constants::pi*constants::two));
             center=enemy->position_ref();
-            center.x*=native_two;
-            center.y*=native_two;
+            center.x*=constants::two;
+            center.y*=constants::two;
             animation->set_position(center);
             animation=boss_panels[i].handles[1].resolve();
             animation->set_position(center);
             animation=boss_panels[i].handles[2].resolve();
             animation->set_position(center);
             offset.x=0.0f;
-            offset.y=front_marker_radius_56fc04*native_two;
+            offset.y=constants::fifty_six*constants::two;
             offset.z=0.0f;
             rotated.z=0.0f;
             for (std::int32_t j=0;j<4;++j) {
                 animation=boss_panels[i].handles[j+3].resolve();
-                if (boss_panels[i].gauges[j].fraction==native_zero_56e0e8 ||
-                    boss_panels[i].gauges[j].fraction>=boss_panels[i].field_00) {
-                    animation->clear_flag0_recursively();
+                if (boss_panels[i].gauges[j].fraction==constants::zero ||
+                    boss_panels[i].gauges[j].fraction>=boss_panels[i].displayed_health) {
+                    animation->disable_drawing_recursively();
                     continue;
                 }
-                animation->set_flag0_recursively();
+                animation->enable_drawing_recursively();
                 const float fraction=boss_panels[i].gauges[j].fraction;
-                float angle=normalize_angle(-(native_pi*2.0f)/2.0f-
-                    (native_pi*2.0f)*fraction);
+                float angle=normalize_angle(-(constants::pi*2.0f)/2.0f-
+                    (constants::pi*2.0f)*fraction);
                 animation->set_rotation(angle);
                 rotate_xy(rotated,offset,angle);
                 rotated+=center;
                 animation->set_position(rotated);
             }
-            if (boss_panels[i].field_50!=0) {
-                const Vector3& player_position=player(0)->position_ref();
-                const Vector3& enemy_position=enemy_controller(0)->selected(i)->position_ref();
-                if (native_card_y_edge_96_56fe7c*native_card_y_edge_96_56fe7c<=
+            if (boss_panels[i].faded_near_player!=0) {
+                const FVector& player_position=player(0)->position_ref();
+                const FVector& enemy_position=enemy_controller(0)->selected(i)->position_ref();
+                if (constants::ninety_six*constants::ninety_six<=
                     geometry::squared_distance_xy(enemy_position,player_position)) {
-                    for (std::int32_t j=0;j<7;++j) cancel_animation_handle_mode2(boss_panels[i].handles[j]);
-                    boss_panels[i].field_50=0;
+                    for (std::int32_t j=0;j<7;++j) interrupt_handle_label2(boss_panels[i].handles[j]);
+                    boss_panels[i].faded_near_player=0;
                 }
             } else {
-                const Vector3& player_position=player(0)->position_ref();
-                const Vector3& enemy_position=enemy_controller(0)->selected(i)->position_ref();
-                if (native_eighty_56fa30*native_eighty_56fa30>
+                const FVector& player_position=player(0)->position_ref();
+                const FVector& enemy_position=enemy_controller(0)->selected(i)->position_ref();
+                if (constants::eighty*constants::eighty>
                     geometry::squared_distance_xy(enemy_position,player_position)) {
-                    for (std::int32_t j=0;j<7;++j) cancel_animation_handle_mode3(boss_panels[i].handles[j]);
-                    boss_panels[i].field_50=1;
+                    for (std::int32_t j=0;j<7;++j) interrupt_handle_label3(boss_panels[i].handles[j]);
+                    boss_panels[i].faded_near_player=1;
                 }
             }
         }
     }
     for (std::int32_t i=0;i<10;++i) {
-        if (i<field_180) {
-            if (handles_d0[i]==0) handles_d0[i]=front_file->spawn("front",i+0x3a,-1,nullptr);
+        if (i<boss_icon_count) {
+            if (boss_icon_handles[i]==0) boss_icon_handles[i]=front_file->spawn("front",i+0x3a,-1,nullptr);
         } else {
-            if (handles_d0[i]!=0) {
-                cancel_animation_handle(handles_d0[i]);
-                handles_d0[i]=0;
+            if (boss_icon_handles[i]!=0) {
+                cancel_animation_handle(boss_icon_handles[i]);
+                boss_icon_handles[i]=0;
             }
         }
     }
@@ -228,57 +221,57 @@ std::int32_t FrontInf::update() {
         dialogue=nullptr;
     }
     if (enemy_controller(0)!=nullptr) {
-        Enemy* enemy=enemy_controller(0)->selected(0);
-        if (enemy!=nullptr && enemy->hud_flag5_clear() && enemy->hud_flag0_clear()) {
-            Animation* animation=handle_90.resolve();
-            animation->set_flag0_recursively();
+        EnemyInf* enemy=enemy_controller(0)->selected(0);
+        if (enemy!=nullptr && enemy->is_tangible() && enemy->has_hurtbox()) {
+            SprtInf* animation=enemy_marker_handle.resolve();
+            animation->enable_drawing_recursively();
             if (card(0)->active()) {
-                if (front_flags.fields.field_1==0) {
+                if (front_flags.fields.enemy_marker_level==0) {
                     if (enemy->health_value()->phase_health_value()<2000) {
-                        animation->interrupt(7);front_flags.fields.field_1=1;
+                        animation->interrupt(7);front_flags.fields.enemy_marker_level=1;
                     }
-                } else if (front_flags.fields.field_1==1) {
+                } else if (front_flags.fields.enemy_marker_level==1) {
                     if (enemy->health_value()->phase_health_value()<1000) {
-                        animation->interrupt(8);front_flags.fields.field_1=2;
+                        animation->interrupt(8);front_flags.fields.enemy_marker_level=2;
                     }
-                } else if (front_flags.fields.field_1==2) {
+                } else if (front_flags.fields.enemy_marker_level==2) {
                     if (enemy->health_value()->phase_health_value()<400) {
-                        animation->interrupt(9);front_flags.fields.field_1=3;
+                        animation->interrupt(9);front_flags.fields.enemy_marker_level=3;
                     }
-                } else if (front_flags.fields.field_1==3) {
+                } else if (front_flags.fields.enemy_marker_level==3) {
                     if (enemy->health_value()->phase_health_value()>400) {
-                        animation->interrupt(10);front_flags.fields.field_1=0;
+                        animation->interrupt(10);front_flags.fields.enemy_marker_level=0;
                     }
                 }
-            } else if (front_flags.fields.field_1==0) {
+            } else if (front_flags.fields.enemy_marker_level==0) {
                 if (enemy->health_value()->phase_health_value()<700) {
-                    animation->interrupt(7);front_flags.fields.field_1=1;
+                    animation->interrupt(7);front_flags.fields.enemy_marker_level=1;
                 }
-            } else if (front_flags.fields.field_1==1) {
+            } else if (front_flags.fields.enemy_marker_level==1) {
                 if (enemy->health_value()->phase_health_value()<400) {
-                    animation->interrupt(8);front_flags.fields.field_1=2;
+                    animation->interrupt(8);front_flags.fields.enemy_marker_level=2;
                 }
-            } else if (front_flags.fields.field_1==2) {
+            } else if (front_flags.fields.enemy_marker_level==2) {
                 if (enemy->health_value()->phase_health_value()<200) {
-                    animation->interrupt(9);front_flags.fields.field_1=3;
+                    animation->interrupt(9);front_flags.fields.enemy_marker_level=3;
                 }
-            } else if (front_flags.fields.field_1==3) {
+            } else if (front_flags.fields.enemy_marker_level==3) {
                 if (enemy->health_value()->phase_health_value()>200) {
-                    animation->interrupt(10);front_flags.fields.field_1=0;
+                    animation->interrupt(10);front_flags.fields.enemy_marker_level=0;
                 }
             }
-            animation->vector_5bc_ref().x=(enemy->position_ref().x+native_32+popup_half_width_56e050)*native_two;
-            animation->vector_5bc_ref().y=960.0f;
+            animation->entity_position_ref().x=(enemy->position_ref().x+constants::thirty_two+constants::one_hundred_ninety_two)*constants::two;
+            animation->entity_position_ref().y=960.0f;
             float distance=scalar_math::absolute(enemy->position_ref().x-player(0)->position_ref().x);
             if (static_cast<double>(distance)>=64.0) animation->set_alpha(255);
-            else animation->set_alpha(static_cast<std::uint8_t>(static_cast<std::int32_t>(front_alpha_gain_570ae0*distance/front_fade_span_56fa28))+64);
-            if (enemy->position_ref().x<front_left_edge_56fa6c || enemy->position_ref().x>popup_half_width_56e050)
+            else animation->set_alpha(static_cast<std::uint8_t>(static_cast<std::int32_t>(constants::one_hundred_ninety_one*distance/constants::sixty_four))+64);
+            if (enemy->position_ref().x<constants::negative_half_playfield_width || enemy->position_ref().x>constants::one_hundred_ninety_two)
                 animation->set_alpha(0);
         } else {
-            handle_90.clear_flag0_recursively();
+            enemy_marker_handle.disable_drawing_recursively();
         }
     }
-    timer_140++;
-    return 1;
+    stage_timer++;
+    return chain_action::continue_chain;
 }
 }

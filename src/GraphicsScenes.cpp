@@ -1,11 +1,12 @@
-#include "NativeWindowFrameClockView.hpp"
-// Scene transitions of the Graphics owner (original game/mother.cpp).
+#include "SystemProtocol.hpp"
+#include "FPSInf.hpp"
+#include "ReplayRecords.hpp"
+// Scene transitions of the Graphics owner (mother.cpp).
 #include <mutex>
 
 #include "EclDiagnostic.hpp"
 #include "Animation.hpp"
-#include "AnimationRuntimeOwner.hpp"
-#include "AnimationRendererStorage.hpp"
+#include "SprtCtrlInf.hpp"
 #include "ArchiveOwner.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "EndingMessage.hpp"
@@ -31,193 +32,186 @@
 
 namespace th20 {
 
-extern GameController* current_game_controller;
+extern GameInf* current_game_controller;
 
 // Scene task owners released when the game returns to the title or quits.
-extern void* native_scene_task_5c60fc;
-extern void* native_scene_task_5c6114;
-extern std::int32_t native_stage_entry_mode_5c6128;
+extern void* current_stage_clear;
+extern std::int32_t title_return_menu;
 
-void release_scene_task_4217c0(void* task);
-TaskInfo* create_title_scene_4d85c0();
+void release_scene_task(void* task);
+TaskInf* create_title_scene();
 
 extern InputInf* process_input_inf;
 
-// Non-owning views of per-frame members still under review.
 
-// Non-owning PlayerTable view for the remaining table-selection member.
-struct NativeScenePlayerTable : PlayerTable {
-    void select_card_table_4dd8d0();
-};
-
-void Graphics::release_scenes_4dd730() {
-    session.set_flag0(0);
-    session.set_flag1(0);
-    if (process_graphics.flags.bits5_6 == 0) {
-        process_graphics.flags.bits5_6 = 1;
+void Graphics::release_scenes() {
+    session.set_stage_restart(0);
+    session.set_unused_restart_flag(0);
+    if (process_graphics.flags.shutdown_request == 0) {
+        process_graphics.flags.shutdown_request = 1;
     }
-    release_scene_task_4217c0(current_keyconfig);
-    release_scene_task_4217c0(current_option);
-    destroy_game_controller_4bd3d0(current_game_controller);
-    release_scene_task_4217c0(current_title);
-    release_scene_task_4217c0(current_loading);
-    release_scene_task_4217c0(current_ending);
-    release_scene_task_4217c0(native_scene_task_5c60fc);
+    release_scene_task(current_keyconfig);
+    release_scene_task(current_option);
+    destroy_game_controller(current_game_controller);
+    release_scene_task(current_title);
+    release_scene_task(current_loading);
+    release_scene_task(current_ending);
+    release_scene_task(current_replay_record);
     scene_resources::release_effects(0);
     scene_resources::release_weapon_stone(0);
-    release_scene_task_4217c0(current_help);
-    release_scene_task_4217c0(current_notice);
-    release_scene_task_4217c0(native_scene_task_5c6114);
+    release_scene_task(current_help);
+    release_scene_task(current_notice);
+    release_scene_task(current_stage_clear);
 }
 
 // Applies a pending scene change under lock slot 5. Returns 4 after a
 // failed title start or an explicit quit (scene 3), 5 for scene 17 and 1
 // otherwise.
-std::int32_t Graphics::update_scene_4da540() {
-    if (field_b08 != field_b0c) {
+std::int32_t Graphics::update_scene() {
+    if (current_scene != next_scene) {
         std::lock_guard<std::recursive_mutex> guard(process_locks.slot(5));
-        field_b10 = field_b08;
-        ecl_diagnostic_hint("scene %d -> %d\r\n", field_b08, field_b0c);
+        previous_scene = current_scene;
+        ecl_diagnostic_hint("scene %d -> %d\r\n", current_scene, next_scene);
         clear_color = 0xFF000000;
-        switch (field_b0c) {
-        case 0: {
-            field_b0c = 1;
-            TaskInfo* scene = create_title_scene_4d85c0();
+        switch (next_scene) {
+        case scene::boot: {
+            next_scene = scene::loading;
+            TaskInf* scene = create_title_scene();
             startup_scene = scene;
             if (scene == nullptr) {
-                field_b0c = 3;
+                next_scene = scene::quit;
                 goto release_and_quit;
             }
             break;
         }
-        case 4:
-            switch (field_b08) {
-            case 1:
-            case 2:
+        case scene::title:
+            switch (current_scene) {
+            case scene::loading:
+            case scene::redirected_request:
                 create_title();
                 break;
-            case 7:
-                destroy_game_controller_4bd3d0(current_game_controller);
+            case scene::game:
+                destroy_game_controller(current_game_controller);
                 create_title();
                 break;
-            case 15:
-                release_scene_task_4217c0(current_ending);
-                create_title();
-                break;
-            }
-            break;
-        case 16:
-            switch (field_b08) {
-            case 7:
-                destroy_game_controller_4bd3d0(current_game_controller);
-                field_b0c = 4;
-                native_stage_entry_mode_5c6128 = 3;
-                create_title();
-                break;
-            case 15:
-                release_scene_task_4217c0(current_ending);
-            case 2:
-                field_b0c = 4;
-                native_stage_entry_mode_5c6128 = 3;
+            case scene::ending:
+                release_scene_task(current_ending);
                 create_title();
                 break;
             }
             break;
-        case 7:
-            switch (field_b08) {
-            case 4:
-                release_scene_task_4217c0(current_title);
+        case scene::title_score_entry:
+            switch (current_scene) {
+            case scene::game:
+                destroy_game_controller(current_game_controller);
+                next_scene = scene::title;
+                title_return_menu = 3;
+                create_title();
+                break;
+            case scene::ending:
+                release_scene_task(current_ending);
+            case scene::redirected_request:
+                next_scene = scene::title;
+                title_return_menu = 3;
+                create_title();
+                break;
             }
-            field_b18 = 1;
-            create_game_controller(0);
             break;
-        case 13:
-            switch (field_b08) {
-            case 4:
-                release_scene_task_4217c0(current_title);
+        case scene::game:
+            switch (current_scene) {
+            case scene::title:
+                release_scene_task(current_title);
             }
-            field_b0c = 7;
-            field_b18 = 1;
-            create_game_controller(1);
+            new_game = 1;
+            create_game_controller(replay_mode::recording);
             break;
-        case 12: {
-            std::int32_t restart_mode = current_game_controller->restart();
-            field_b18 = 0;
-            switch (field_b08) {
-            case 7:
-                destroy_game_controller_4bd3d0(current_game_controller);
+        case scene::replay:
+            switch (current_scene) {
+            case scene::title:
+                release_scene_task(current_title);
             }
-            field_b0c = 7;
-            create_game_controller(restart_mode);
+            next_scene = scene::game;
+            new_game = 1;
+            create_game_controller(replay_mode::playback);
+            break;
+        case scene::next_stage: {
+            std::int32_t replay_mode = current_game_controller->replay_mode_value();
+            new_game = 0;
+            switch (current_scene) {
+            case scene::game:
+                destroy_game_controller(current_game_controller);
+            }
+            next_scene = scene::game;
+            create_game_controller(replay_mode);
             break;
         }
-        case 10:
-            destroy_game_controller_4bd3d0(current_game_controller);
-            field_b0c = 7;
-            field_b18 = 1;
-            field_b1c = 0;
-            static_cast<NativeScenePlayerTable&>(player_table()).select_card_table_4dd8d0();
-            create_game_controller(0);
+        case scene::retry_stage:
+            destroy_game_controller(current_game_controller);
+            next_scene = scene::game;
+            new_game = 1;
+            unread_new_game_mode = 0;
+            player_table().restore_stage();
+            create_game_controller(replay_mode::recording);
             break;
-        case 24:
-            if (player_table().clamped_field_1f4() !=
-                player_table().clamped_field_1f8()) {
-                field_b0c = 7;
+        case scene::retry_from_start:
+            if (player_table().clamped_stage() !=
+                player_table().clamped_start_stage()) {
+                next_scene = scene::game;
             }
-            destroy_game_controller_4bd3d0(current_game_controller);
-            if (player_table().clamped_field_1f4() ==
-                player_table().clamped_field_1f8()) {
-                field_b0c = 7;
+            destroy_game_controller(current_game_controller);
+            if (player_table().clamped_stage() ==
+                player_table().clamped_start_stage()) {
+                next_scene = scene::game;
             }
-            field_b18 = 1;
-            field_b1c = 0;
-            static_cast<NativeScenePlayerTable&>(player_table()).select_card_table_4dd8d0();
-            create_game_controller(0);
+            new_game = 1;
+            unread_new_game_mode = 0;
+            player_table().restore_stage();
+            create_game_controller(replay_mode::recording);
             break;
-        case 22:
-            destroy_game_controller_4bd3d0(current_game_controller);
-            field_b0c = 7;
-            static_cast<NativeScenePlayerTable&>(player_table()).select_card_table_4dd8d0();
-            create_game_controller(0);
+        case scene::reload_stage:
+            destroy_game_controller(current_game_controller);
+            next_scene = scene::game;
+            player_table().restore_stage();
+            create_game_controller(replay_mode::recording);
             break;
-        case 11:
-            destroy_game_controller_4bd3d0(current_game_controller);
-            field_b18 = 1;
-            field_b1c = 0;
-            field_b0c = 7;
-            static_cast<NativeScenePlayerTable&>(player_table()).select_card_table_4dd8d0();
-            create_game_controller(1);
+        case scene::restart_replay:
+            destroy_game_controller(current_game_controller);
+            new_game = 1;
+            unread_new_game_mode = 0;
+            next_scene = scene::game;
+            player_table().restore_stage();
+            create_game_controller(replay_mode::playback);
             break;
-        case 19:
-            destroy_game_controller_4bd3d0(current_game_controller);
-            field_b18 = 1;
-            field_b1c = 1;
-            field_b0c = 7;
-            static_cast<NativeScenePlayerTable&>(player_table()).select_card_table_4dd8d0();
-            create_game_controller(0);
+        case scene::retry_stage_alternate:
+            destroy_game_controller(current_game_controller);
+            new_game = 1;
+            unread_new_game_mode = 1;
+            next_scene = scene::game;
+            player_table().restore_stage();
+            create_game_controller(replay_mode::recording);
             break;
-        case 14:
-            destroy_game_controller_4bd3d0(current_game_controller);
-            field_b18 = 1;
-            field_b0c = 7;
-            create_game_controller(0);
+        case scene::continue_game:
+            destroy_game_controller(current_game_controller);
+            new_game = 1;
+            next_scene = scene::game;
+            create_game_controller(replay_mode::recording);
             break;
-        case 15:
-            switch (field_b08) {
-            case 7:
-                destroy_game_controller_4bd3d0(current_game_controller);
+        case scene::ending:
+            switch (current_scene) {
+            case scene::game:
+                destroy_game_controller(current_game_controller);
             }
             create_ending();
             break;
-        case 3:
+        case scene::quit:
         release_and_quit:
-            release_scenes_4dd730();
+            release_scenes();
             return 4;
-        case 17:
-            release_scenes_4dd730();
+        case scene::restart_application:
+            release_scenes();
             return 5;
         }
-        field_b08 = field_b0c;
+        current_scene = next_scene;
     }
     return 1;
 }
@@ -229,65 +223,65 @@ bool Worker::joinable() const {
 // Graphics update node: requests scene 3 once a pending shutdown has no
 // running worker, steps sound and input, and applies scene changes. Returns
 // 4 to stop the frame loop.
-std::int32_t __cdecl graphics_update_4dc510(void* graphics) {
-    if (static_cast<Graphics*>(graphics)->flags.bits5_6 == 1 &&
-        !static_cast<Graphics*>(graphics)->worker_0.joinable()) {
-        process_graphics.set_next_scene_4be250(3);
+std::int32_t __cdecl graphics_update(void* graphics) {
+    if (static_cast<Graphics*>(graphics)->flags.shutdown_request == 1 &&
+        !static_cast<Graphics*>(graphics)->sub_thread.joinable()) {
+        process_graphics.set_next_scene(scene::quit);
     }
     process_sound.poll();
     process_sound.update_streams();
     process_input_inf->poll_frame();
-    if (static_cast<AnimationRendererStorage*>(current_animation_pool)->update_44dfb0() != 0) {
-        return 4;
+    if (current_animation_pool->service_file_loads() != 0) {
+        return chain_action::exit_game;
     }
     if (window_state.reset_delay_value() != 0) {
         window_state.add_reset_delay(-1);
     }
-    // The native evaluates the delay once more as part of this condition.
-    if (window_state.reset_delay_value(), static_cast<Graphics*>(graphics)->field_db0 != 0) {
-        if (static_cast<Graphics*>(graphics)->field_db0 == 2) {
-            return 4;
+    // The game reads the delay once more as part of this condition.
+    if (window_state.reset_delay_value(), static_cast<Graphics*>(graphics)->scene_update_block != 0) {
+        if (static_cast<Graphics*>(graphics)->scene_update_block == 2) {
+            return chain_action::exit_game;
         }
-        return 1;
+        return chain_action::continue_chain;
     }
-    std::int32_t result = static_cast<Graphics*>(graphics)->update_scene_4da540();
+    std::int32_t result = static_cast<Graphics*>(graphics)->update_scene();
     if (result != 1) {
         return result;
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 // Process shutdown of the Graphics owner: drains the sound queue, stops both
 // workers, releases the version data, scenes, vertex buffer, music, archive
 // and the five surface sprites.
-std::int32_t shutdown_graphics_4dd490(Graphics*) {
+std::int32_t shutdown_graphics(Graphics*) {
     ecl_diagnostic_hint("shutdown MotherInf\n");
     while (process_sound.poll() != 0) {
     }
-    process_graphics.worker_1.close_and_join();
-    process_graphics.bail_out_4d9e30();
+    process_graphics.snapshot_thread.close_and_join();
+    process_graphics.bail_out();
     if (process_graphics.dynamic_buffer != nullptr) {
         TH20_RELEASE_BYTES_AND_RESET(process_graphics.dynamic_buffer);
         process_graphics.dynamic_buffer = nullptr;
     }
-    process_graphics.release_scenes_4dd730();
-    release_scene_task_4217c0(native_frame_device_5c4a00);
-    release_scene_task_4217c0(process_input_inf);
+    process_graphics.release_scenes();
+    release_scene_task(current_fps);
+    release_scene_task(process_input_inf);
     ecl_diagnostic_hint("VertexBuffer delete\n");
-    static_cast<AnimationRendererStorage*>(current_animation_pool)->release_vertex_buffer_4dab40();
+    current_animation_pool->release_vertex_buffer();
     ecl_diagnostic_hint("Sound Stop\n");
     process_sound.enqueue(4, 0, "dummy");
     archive_owner.close();
-    process_allocator->release_object(process_graphics.surface_sprite_0);
-    process_graphics.surface_sprite_0 = nullptr;
-    process_allocator->release_object(process_graphics.surface_sprite_1);
-    process_graphics.surface_sprite_1 = nullptr;
-    process_allocator->release_object(process_graphics.surface_sprite_2);
-    process_graphics.surface_sprite_2 = nullptr;
-    process_allocator->release_object(process_graphics.surface_sprite_3);
-    process_graphics.surface_sprite_3 = nullptr;
-    process_allocator->release_object(process_graphics.surface_sprite_4);
-    process_graphics.surface_sprite_4 = nullptr;
+    process_allocator->release_object(process_graphics.scene_surface_sprite);
+    process_graphics.scene_surface_sprite = nullptr;
+    process_allocator->release_object(process_graphics.overlay_surface_sprite);
+    process_graphics.overlay_surface_sprite = nullptr;
+    process_allocator->release_object(process_graphics.front_surface_sprite);
+    process_graphics.front_surface_sprite = nullptr;
+    process_allocator->release_object(process_graphics.game_frame_sprite);
+    process_graphics.game_frame_sprite = nullptr;
+    process_allocator->release_object(process_graphics.menu_frame_sprite);
+    process_graphics.menu_frame_sprite = nullptr;
     return 0;
 }
 

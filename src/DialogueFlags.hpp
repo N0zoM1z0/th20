@@ -4,13 +4,15 @@
 
 namespace th20 {
 
-// Four-byte member at Dialogue +0x104. Bit meanings remain provisional.
+// MsgInf::flags. The bit names come from their uses in the MSG interpreter:
+// skip control, the alternate font and the box style. Nothing reads the
+// upper 25 bits.
 struct DialogueFlags {
-    std::uint32_t flag_0 : 1;
-    std::uint32_t flag_1 : 1;
-    std::uint32_t bits_2_5 : 4;
-    std::uint32_t flag_6 : 1;
-    std::uint32_t retained : 25;
+    std::uint32_t skip_allowed : 1;
+    std::uint32_t alternate_font : 1;
+    std::uint32_t box_style : 4;
+    std::uint32_t skip_requested : 1;
+    std::uint32_t unused_bits : 25;
 
     DialogueFlags();
 };

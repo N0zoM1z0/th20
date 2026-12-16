@@ -10,10 +10,10 @@ float squared_distance_xy(float x1, float x2, float y1, float y2) {
 float distance_xy(float x1, float x2, float y1, float y2) {
     return scalar_math::square_root(squared_distance_xy(x1,x2,y1,y2));
 }
-float squared_distance_xy(const Vector3& first, const Vector3& second) {
+float squared_distance_xy(const FVector& first, const FVector& second) {
     return (first.x-second.x)*(first.x-second.x) + (first.y-second.y)*(first.y-second.y);
 }
-float distance_xy(const Vector3& first, const Vector3& second) {
+float distance_xy(const FVector& first, const FVector& second) {
     return scalar_math::square_root(squared_distance_xy(first,second));
 }
 int line_parameters(float& slope, float& intercept, float ax,float ay,float bx,float by) {
@@ -27,7 +27,7 @@ int line_parameters(float& slope, float& intercept, float ax,float ay,float bx,f
     return 0;
 }
 }
-float geometry::direction_xy(const Vector3& first, const Vector3& second) {
+float geometry::direction_xy(const FVector& first, const FVector& second) {
     return scalar_math::arctangent(second.y - first.y, second.x - first.x);
 }
 

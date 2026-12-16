@@ -1,47 +1,48 @@
+#include "SystemProtocol.hpp"
 #include "FunctionChain.hpp"
 
 namespace th20 {
 
-template class IntrusiveLink<FunctionChainNode>;
+template class IntrusiveLink<funcChainInf>;
 
-FunctionChainNode::FunctionChainNode() noexcept : priority(0), flags{},
+funcChainInf::funcChainInf() noexcept : priority(0), flags{},
     callback(nullptr), before_insert(nullptr), on_shutdown(nullptr), link(this),
     userdata(nullptr) {}
 
-FunctionChainCallback FunctionChainNode::shutdown_callback_value() { return on_shutdown; }
-void* FunctionChainNode::userdata_value() { return userdata; }
+FunctionChainCallback funcChainInf::shutdown_callback_value() { return on_shutdown; }
+void* funcChainInf::userdata_value() { return userdata; }
 
-void FunctionChainNode::set_callback(FunctionChainCallback value) {
+void funcChainInf::set_callback(FunctionChainCallback value) {
     callback = value;
     before_insert = nullptr;
     on_shutdown = nullptr;
 }
 
-void FunctionChainNode::set_userdata(void* value) {
+void funcChainInf::set_userdata(void* value) {
     userdata = value;
 }
 
-void FunctionChainNode::set_owned() {
-    flags.bits |= 1u;
+void funcChainInf::set_owned() {
+    flags.bits |= chain_node_flag::owned;
 }
 
-void FunctionChainNode::enable() {
-    flags.bits |= 2u;
+void funcChainInf::enable() {
+    flags.bits |= chain_node_flag::enabled;
 }
 
-void FunctionChainNode::disable() {
-    flags.bits &= ~2u;
+void funcChainInf::disable() {
+    flags.bits &= ~chain_node_flag::enabled;
 }
 
-void FunctionChainNode::set_before_insert(FunctionChainCallback value) {
+void funcChainInf::set_before_insert(FunctionChainCallback value) {
     before_insert = value;
 }
 
-void FunctionChainNode::set_shutdown_callback(FunctionChainCallback value) {
+void funcChainInf::set_shutdown_callback(FunctionChainCallback value) {
     on_shutdown = value;
 }
 
-FunctionChainNode::~FunctionChainNode() {
+funcChainInf::~funcChainInf() {
     callback = nullptr;
     before_insert = nullptr;
     on_shutdown = nullptr;

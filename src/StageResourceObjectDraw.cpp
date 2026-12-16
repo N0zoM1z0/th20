@@ -1,7 +1,8 @@
+#include "AnimationProtocol.hpp"
 #include "StageResource.hpp"
 #include "StageResourceCursor.hpp"
 
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "AnimationFile.hpp"
 #include "Angle.hpp"
 #include "Graphics.hpp"
@@ -12,27 +13,26 @@
 
 namespace th20 {
 
-extern const float native_zero_56e0e8;
 
 std::int32_t __fastcall graphics_enable_fog(Graphics* graphics);
 std::int32_t __fastcall graphics_disable_fog(Graphics* graphics);
 std::int32_t __fastcall graphics_enable_depth_writes(Graphics* graphics);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics* graphics);
-std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
+std::int32_t BackGroundInf::draw_objects_for_layer(std::int32_t layer) {
     enum class DepthWriteState : std::int32_t {
         disabled = 0,
         enabled = 1,
     };
 
     auto* instance = instances;
-    // The original /Od body writes this local at each depth transition but never reads it.
+    // Written at each depth transition but never read.
     DepthWriteState depth_write_state = DepthWriteState::enabled;
     script_state.draw_inline_animations_for_layer(layer);
 
     current_animation_pool->flush_draws();
     graphics_enable_fog(&process_graphics);
-    process_graphics.select_view_477520(3);
-    current_animation_pool->set_draw_mode_477770(1);
+    process_graphics.select_camera_viewport(3);
+    current_animation_pool->set_draw_mode(1);
 
     while (instance->object_index >= 0) {
         StageResourceObjectRecord& object =
@@ -41,7 +41,7 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
             goto next_instance;
 
         {
-            const Vector3 instance_offset(instance->position.x,
+            const FVector instance_offset(instance->position.x,
                                           instance->position.y,
                                           instance->position.z);
             if (object.is_outside_viewport(
@@ -54,21 +54,20 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
             }
 
             object.flags |= StageResourceObjectRecord::passed_viewport_cull_mask;
-            // The serialized primitive stream begins immediately after the 0x30-byte object.
+            // The primitive stream begins right after the 0x30-byte object.
             auto* primitive = reinterpret_cast<StageResourcePrimitiveHeader*>(
                 reinterpret_cast<std::uintptr_t>(&object) + sizeof(object));
             while (primitive->type >= 0) {
-                // The native computes this signed stride even for unknown positive
-                // record kinds; use integer address arithmetic, not out-of-range
-                // Animation* pointer arithmetic, before the type dispatch.
-                Animation* animation = reinterpret_cast<Animation*>(
+                // The animation address is computed for every record, even
+                // unknown kinds, before the type dispatch.
+                SprtInf* animation = reinterpret_cast<SprtInf*>(
                     reinterpret_cast<std::uintptr_t>(primitive_animations) +
                     static_cast<std::intptr_t>(primitive->animation_index) *
-                    static_cast<std::intptr_t>(sizeof(Animation)));
+                    static_cast<std::intptr_t>(sizeof(SprtInf)));
                 switch (primitive->type) {
                 case StageResourcePrimitiveKind::animation_transform: {
                     const float original_rotation = animation->rotation_y_value();
-                    if (animation->base.flags.bytes_00.animation_mode >= 4) {
+                    if (animation->base.flags.modes.animation_mode >= 4) {
                         D3DXVECTOR3 local_position;
                         D3DXMATRIX rotation;
                         local_position.x =
@@ -79,7 +78,7 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
                             static_cast<const StageResourcePrimitiveTransform*>(primitive)->position.z;
 
                         if (object.parameters.rotation_y !=
-                            native_zero_56e0e8) {
+                            0.0f) {
                             D3DXVECTOR3 transformed_position;
                             D3DXMatrixIdentity(&rotation);
                             D3DXMatrixRotationY(&rotation,
@@ -91,35 +90,35 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
                                 original_rotation + object.parameters.rotation_y));
                         }
 
-                        animation->vector_5bc.x =
+                        animation->entity_position.x =
                             local_position.x + instance->position.x;
-                        animation->vector_5bc.y =
+                        animation->entity_position.y =
                             local_position.y + instance->position.y;
-                        animation->vector_5bc.z =
+                        animation->entity_position.z =
                             local_position.z + instance->position.z;
 
                         if (static_cast<const StageResourcePrimitiveTransform*>(primitive)->scale_x !=
-                            native_zero_56e0e8) {
+                            0.0f) {
                             animation->set_scale_x(
                                 static_cast<const StageResourcePrimitiveTransform*>(primitive)->scale_x /
-                                animation->sprite_data()->extent_4c);
+                                animation->sprite_data()->width);
                         }
                         if (static_cast<const StageResourcePrimitiveTransform*>(primitive)->scale_y !=
-                            native_zero_56e0e8) {
+                            0.0f) {
                             animation->set_scale_y(
                                 static_cast<const StageResourcePrimitiveTransform*>(primitive)->scale_y /
-                                animation->sprite_data()->extent_48);
+                                animation->sprite_data()->height);
                         }
                     }
 
-                    if (animation->base.flags.bytes_00.animation_mode == 8 ||
-                        animation->base.flags.bytes_00.animation_mode == 24) {
+                    if (animation->base.flags.modes.animation_mode == anm_draw_mode::world_matrix_quad ||
+                        animation->base.flags.modes.animation_mode == anm_draw_mode::textured_cylinder) {
                         graphics_enable_fog(&process_graphics);
                     } else {
                         graphics_disable_fog(&process_graphics);
                     }
 
-                    if (animation->base.flags.bits_04.depth_write_disabled != 0) {
+                    if (animation->base.flags.state_bits.depth_write_disabled != 0) {
                         graphics_disable_depth_writes(&process_graphics);
                         depth_write_state = DepthWriteState::disabled;
                     } else {
@@ -143,13 +142,13 @@ std::int32_t StageResourceOwner::draw_objects_for_layer(std::int32_t layer) {
             ++render_counts.visible_objects;
         }
 
-// Native shared edge for layer mismatch and viewport-cull exits.
+// Shared exit for layer mismatch and viewport culling.
 next_instance:
         ++instance;
     }
 
     graphics_disable_depth_writes(&process_graphics);
-    current_animation_pool->reset_after_stage_draw_4750a0();
+    current_animation_pool->reset_after_stage_draw();
     current_animation_pool->flush_draws();
     return 0;
 }

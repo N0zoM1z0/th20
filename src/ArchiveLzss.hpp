@@ -4,7 +4,7 @@
 
 namespace th20 {
 
-// Process-shared native storage, used by both compression and decompression.
+// Dictionary ring shared by compression and decompression.
 extern std::uint8_t archive_dictionary[8192];
 
 struct ArchiveLzssNode {
@@ -13,17 +13,16 @@ struct ArchiveLzssNode {
 extern ArchiveLzssNode archive_lzss_nodes[8193];
 static_assert(sizeof(ArchiveLzssNode) == 12);
 
-// Input must include a readable guard byte after size. Tokens must fit output.
-// Null output requests malloc storage, released with release_bytes(). The ring
-// is retained across calls; the decoder resets only its local cursor to one.
+// Input must have a readable guard byte after size, and the decoded tokens
+// must fit the output. A null output allocates storage, released with
+// release_bytes(). The ring persists across calls; only the cursor resets to 1.
 std::uint8_t* archive_decompress(const std::uint8_t* compressed, std::int32_t size,
     std::uint8_t* output, std::int32_t output_size);
 
-// Signed input extent and malloc-owned output. Failure preserves output_size
-// and shared storage; success resets the shared ring/tree and reports complete
-// bytes only, discarding the final partial byte. Use positive readable extents
-// whose token output fits the native twice-input allocation. Zero input's
-// terminator can overrun that allocation and is outside the tested domain.
+// Returns a malloc-owned buffer of twice the input size. On failure
+// output_size and the shared ring/tree are untouched; on success they are
+// reset and output_size counts whole bytes only (the final partial byte is
+// dropped). With zero-length input the terminator can overrun the buffer.
 std::uint8_t* archive_compress(const std::uint8_t* data, std::int32_t size,
     std::int32_t* output_size);
 

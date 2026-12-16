@@ -1,12 +1,10 @@
+#include "SystemProtocol.hpp"
 #include "OptionTaskInf.hpp"
 #include "FunctionChainController.hpp"
 #include "Graphics.hpp"
 #include "SoundInf.hpp"
 
 namespace th20 {
-extern std::int32_t music_volume, effect_volume;
-std::int32_t option_music_attenuation_5c0014;
-extern const float native_one;
 
 std::int32_t option_update_callback(void* option) {
     return static_cast<OptionTaskInf*>(option)->update();
@@ -16,9 +14,9 @@ std::int32_t option_draw_callback(void* option) {
     return static_cast<OptionTaskInf*>(option)->draw();
 }
 
-std::int32_t OptionTaskInf::initialize(const Vector3* origin) {
-    update_node = register_update(10, option_update_callback, this);
-    draw_node = register_draw(94, option_draw_callback, this);
+std::int32_t OptionTaskInf::initialize(const FVector* origin) {
+    update_node = register_update(update_priority::option_menu, option_update_callback, this);
+    draw_node = register_draw(draw_priority::option_menu, option_draw_callback, this);
     enable();
     cursor = 0;
     cursor.set_wrapping(1);
@@ -39,18 +37,18 @@ void SoundInf::queue_volume_update() {
 }
 
 void OptionTaskInf::apply_volume() {
-    music_volume = static_cast<std::int8_t>(process_graphics.configuration.value_7e);
+    process_sound.music_level = static_cast<std::int8_t>(process_graphics.configuration.music_volume);
     process_sound.queue_volume_update();
-    effect_volume = static_cast<std::int8_t>(process_graphics.configuration.value_7f);
-    float scale = static_cast<float>(music_volume) / 100.0f;
-    if (effect_volume != 0) {
-        scale = native_one - scale;
+    process_sound.effect_level = static_cast<std::int8_t>(process_graphics.configuration.effect_volume);
+    float scale = static_cast<float>(process_sound.music_level) / 100.0f;
+    if (process_sound.effect_level != 0) {
+        scale = 1.0f - scale;
         scale *= scale;
         scale *= scale;
-        scale = native_one - scale;
-        option_music_attenuation_5c0014 = static_cast<int>(5000.0f * scale) - 5000;
+        scale = 1.0f - scale;
+        process_sound.music_directsound_volume = static_cast<int>(5000.0f * scale) - 5000;
     } else {
-        option_music_attenuation_5c0014 = -10000;
+        process_sound.music_directsound_volume = -10000;
     }
 }
 }

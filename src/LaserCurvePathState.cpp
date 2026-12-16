@@ -2,9 +2,9 @@
 
 namespace th20 {
 
-LaserCurvePathState::LaserCurvePathState() noexcept
-    : next(nullptr), previous(nullptr), field_08(0.0f), field_0c(0.0f), field_10(0),
-      vector_14(), vector_20(), angle_2c(0.0f),
-      field_30(0.0f), field_34(0.0f), field_38(0.0f) {}
+CurveEquationInf::CurveEquationInf() noexcept
+    : next(nullptr), previous(nullptr), start_time(0.0f), end_time(0.0f), equation(0),
+      unit_direction(), origin(), start_angle(0.0f),
+      initial_speed(0.0f), speed_change(0.0f), angle_operand(0.0f) {}
 
 } // namespace th20

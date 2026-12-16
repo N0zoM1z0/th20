@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserCurveInf.hpp"
 #include "AnimationFile.hpp"
 #include "Bullet.hpp"
@@ -7,12 +8,12 @@ namespace th20 {
 
 std::int32_t LaserCurveInf::erase(std::int32_t, std::int32_t argument) {
     if (argument!=0) {
-        if (field_6cc!=0) return 0;
+        if (cancel_protection_frames!=0) return 0;
     }
 
     std::int32_t result=0;
-    Vector3 position;
-    LaserCurvePathPoint* point=point_data;
+    FVector position;
+    LaserCurveVtxInf* point=point_data;
     for (std::int32_t index=0;
          index<static_cast<std::int32_t>(parameters.count); ++index) {
         position=point->position;
@@ -23,7 +24,7 @@ std::int32_t LaserCurveInf::erase(std::int32_t, std::int32_t argument) {
         }
         ++point;
     }
-    state=1;
+    state=laser_state::erasing;
     return 0;
 }
 

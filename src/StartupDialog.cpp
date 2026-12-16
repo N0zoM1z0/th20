@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "WindowState.hpp"
 #include "Graphics.hpp"
 #include "InputState.hpp"
@@ -23,9 +24,9 @@ void WindowState::set_dialog_handle(HWND__* value) { previous_window = value; }
 
 void read_startup_dialog_choices() {
     if (IsDlgButtonChecked(window_state.dialog_handle(), 202) == BST_CHECKED)
-        process_graphics.configuration.flags.bit7 = 1;
+        process_graphics.configuration.flags.show_startup_dialog = 1;
     else
-        process_graphics.configuration.flags.bit7 = 0;
+        process_graphics.configuration.flags.show_startup_dialog = 0;
     for (std::int32_t index = 0; index < 10; ++index) {
         if (IsDlgButtonChecked(window_state.dialog_handle(), display_mode_buttons[index]) == BST_CHECKED) {
             process_graphics.configuration.saved_display_mode = index;
@@ -39,11 +40,11 @@ void read_startup_dialog_choices() {
 INT_PTR CALLBACK startup_dialog_procedure(HWND window, UINT message, WPARAM wparam, LPARAM lparam) {
     switch (message) {
     case WM_INITDIALOG:
-        if (process_graphics.configuration.flags.bit7)
+        if (process_graphics.configuration.flags.show_startup_dialog)
             SendMessageW(GetDlgItem(window,202), BM_SETCHECK, BST_CHECKED, 0);
         SendMessageW(GetDlgItem(window,display_mode_buttons[process_graphics.configuration.saved_display_mode]),
                      BM_SETCHECK, BST_CHECKED, 0);
-        window_state.flags.bits.field_3_4 = 2;
+        window_state.flags.bits.startup_dialog_state = startup_dialog_status::open;
         register_dialog_raw_input(window);
         return FALSE;
     case WM_INPUT: {
@@ -67,10 +68,10 @@ INT_PTR CALLBACK startup_dialog_procedure(HWND window, UINT message, WPARAM wpar
     }
     case WM_COMMAND:
         switch (LOWORD(wparam)) {
-        case 206:
+        case startup_dialog_control::confirm_button:
         confirm:
             read_startup_dialog_choices();
-            window_state.flags.bits.field_3_4 = 0;
+            window_state.flags.bits.startup_dialog_state = startup_dialog_status::accepted;
             if (IsWindow(window_state.dialog_handle()))
                 DestroyWindow(window_state.dialog_handle());
             window_state.set_dialog_handle(nullptr);
@@ -80,8 +81,8 @@ INT_PTR CALLBACK startup_dialog_procedure(HWND window, UINT message, WPARAM wpar
             return FALSE;
         }
     case WM_CLOSE:
-        if (window_state.flags.bits.field_3_4 == 2)
-            window_state.flags.bits.field_3_4 = 1;
+        if (window_state.flags.bits.startup_dialog_state == startup_dialog_status::open)
+            window_state.flags.bits.startup_dialog_state = startup_dialog_status::cancelled;
         DestroyWindow(window_state.dialog_handle());
         window_state.set_dialog_handle(nullptr);
         break;
@@ -94,7 +95,7 @@ INT_PTR CALLBACK startup_dialog_procedure(HWND window, UINT message, WPARAM wpar
 void show_startup_dialog(HINSTANCE) {
     std::int32_t disabled[10] = {0,0,0,0,0,0,0,0,0,0};
     MSG message;
-    if (process_graphics.configuration.flags.bit7 ||
+    if (process_graphics.configuration.flags.show_startup_dialog ||
         (GetKeyState(VK_SHIFT) & 0x80) || (GetKeyState(VK_CONTROL) & 0x80)) {
         std::int32_t selected = 0;
         if (is_japanese_user_locale()) {
@@ -149,22 +150,22 @@ void show_startup_dialog(HINSTANCE) {
                 DispatchMessageW(&message);
             }
             if (!(((2 & 1) == 1) || !process_input_views[2]) ?
-                process_input_views[2]->pressed_bits(0x80001) : 0) {
+                process_input_views[2]->pressed_bits(input_button::confirm) : 0) {
                 read_startup_dialog_choices();
-                window_state.flags.bits.field_3_4 = 0;
+                window_state.flags.bits.startup_dialog_state = startup_dialog_status::accepted;
                 DestroyWindow(window_state.dialog_handle());
                 window_state.set_dialog_handle(nullptr);
                 return;
             }
             if ((!(((2 & 1) == 1) || !process_input_views[2]) ?
-                process_input_views[2]->repeated_or_pressed(0x20) : 0) && selected < 9) {
+                process_input_views[2]->repeated_or_pressed(input_button::down) : 0) && selected < 9) {
                 ++selected;
                 while (disabled[selected])
                     ++selected;
                 CheckRadioButton(window_state.dialog_handle(),207,216,display_navigation_buttons[selected]);
             }
             if ((!(((2 & 1) == 1) || !process_input_views[2]) ?
-                process_input_views[2]->repeated_or_pressed(0x10) : 0) && selected > 0) {
+                process_input_views[2]->repeated_or_pressed(input_button::up) : 0) && selected > 0) {
                 --selected;
                 while (disabled[selected])
                     --selected;

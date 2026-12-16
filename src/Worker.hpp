@@ -6,7 +6,7 @@
 
 namespace th20 {
 
-// REF-003: default jthread followed by the close-request flag at x86 +12.
+// A default jthread (12 bytes on x86) followed by the close_requested_ flag.
 // Lifecycle operations serialize through shared recursive mutex slot 6.
 // Starting a new task detaches the previous thread before resetting the flag.
 class Worker {
@@ -36,7 +36,7 @@ public:
         thread_ = std::jthread(function, argument);
     }
 
-    // Native member tasks own copies of the receiver, operation and argument.
+    // Member tasks own copies of the receiver, operation and argument.
     // The receiver itself must outlive the task, including detached tasks.
     template<class Owner, class Function, class Argument>
     struct MemberTask {

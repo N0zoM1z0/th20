@@ -1,0 +1,6 @@
+*	.flags.state_flags	anm_state_flag
+*	.flags.suspend_flags	anm_suspend_flag
+*	.render_bits.flip_bits	anm_flip_flag
+src/AnimationFileSpawn.cpp	flags	anm_spawn_flag
+src/AnimationFileSpawnChild.cpp	flags	anm_spawn_flag
+src/AnimationFileSpawnChildUpdate.cpp	flags	anm_spawn_flag

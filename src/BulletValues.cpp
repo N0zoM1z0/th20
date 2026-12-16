@@ -3,12 +3,12 @@
 namespace th20 {
 
 ExtendedCommand::ExtendedCommand()
-    : timer(), scalar_10(0), scalar_14(0), vector_18(), vector_24(),
-      word_30(0), word_34(0), word_38(0), word_3c(0) {}
+    : timer(), speed(0), angle(0), bounds_or_position(), velocity_or_target(),
+      duration_or_count(0), limit_or_mode(0), counter_or_edges(0), mode_or_edges(0) {}
 
 BulletCommand::BulletCommand()
-    : operand_00(0), operand_04(0), operand_08(0), operand_0c(0),
-      operand_10(0), operand_14(0), operand_18(0), operand_1c(0),
+    : float_r(0), float_s(0), float_m(0), float_n(0),
+      int_a(0), int_b(0), int_c(0), int_d(0),
       opcode(0), flags(0), script(nullptr) {}
 
 } // namespace th20

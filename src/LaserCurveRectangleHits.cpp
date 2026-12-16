@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "LaserCurveInf.hpp"
 #include "AnimationFile.hpp"
 #include "CollisionGeometry.hpp"
@@ -7,42 +8,35 @@
 
 namespace th20 {
 
-extern const float native_screen_half_2_56c8d0;
-extern const float native_16, native_four, native_three, native_one;
-extern const float native_eight_56d7bc;
-extern const float native_card_y_edge_96_56fe7c;
-extern const float native_laser_enemy_sprite_scale_571788;
-extern const float native_laser_weight_speed_high_56f7a8;
-extern const float native_eighty_56fa30;
 
 std::int32_t LaserCurveInf::count_rectangle_hits(
-    const Vector3& center, const Vector3& size, float direction,
+    const FVector& center, const FVector& size, float direction,
     std::int32_t, std::int32_t argument, std::int32_t* enemy_overlap) {
-    if (argument != 0 && field_6cc != 0) return 0;
+    if (argument != 0 && cancel_protection_frames != 0) return 0;
 
     std::int32_t hit_count = 0;
     std::int32_t point_index = 0;
-    Vector3 lower_corner;
-    Vector3 half_size;
-    Vector3 point;
-    const Vector3 base_position_snapshot = this->position;
-    half_size = size / native_screen_half_2_56c8d0;
+    FVector lower_corner;
+    FVector half_size;
+    FVector point;
+    const FVector base_position_snapshot = this->position;
+    half_size = size / constants::two;
     lower_corner = center - half_size;
     half_size = center + half_size;
 
-    LaserCurvePathPoint* current_point = point_data;
+    LaserCurveVtxInf* current_point = point_data;
     point_index = 0;
     for (; point_index < static_cast<std::int32_t>(parameters.count); ++point_index) {
         point = current_point->position;
         if (*enemy_overlap == 0) {
-            float enemy_height = context->enemy_controller()->selected(0)->animation(0)->sprite_data()->extent_48 *
-                native_laser_enemy_sprite_scale_571788;
-            float enemy_width = context->enemy_controller()->selected(0)->animation(0)->sprite_data()->extent_4c *
-                native_laser_enemy_sprite_scale_571788;
+            float enemy_height = context->enemy_controller()->selected(0)->animation(0)->sprite_data()->height *
+                constants::three_quarters;
+            float enemy_width = context->enemy_controller()->selected(0)->animation(0)->sprite_data()->width *
+                constants::three_quarters;
             float enemy_y = context->enemy_controller()->selected(0)->position_ref().y;
             float enemy_x = context->enemy_controller()->selected(0)->position_ref().x;
             if (geometry::rectangle_circle(enemy_x, enemy_y, enemy_width, enemy_height,
-                    0.0f, point.x, point.y, native_16 / native_screen_half_2_56c8d0)) {
+                    0.0f, point.x, point.y, constants::sixteen / constants::two)) {
                 *enemy_overlap = 1;
             }
         }
@@ -53,23 +47,23 @@ std::int32_t LaserCurveInf::count_rectangle_hits(
         {
             ++hit_count;
             std::int32_t weight = 15;
-            if (field_7c >= native_laser_weight_speed_high_56f7a8) {
+            if (speed >= constants::twelve) {
                 weight *= 3;
-            } else if (field_7c >= native_four && field_7c < native_laser_weight_speed_high_56f7a8) {
+            } else if (speed >= constants::four && speed < constants::twelve) {
                 weight = static_cast<std::int32_t>(weight *
-                    ((field_7c - native_four) / native_eight_56d7bc *
-                     native_screen_half_2_56c8d0 + native_one));
+                    ((speed - constants::four) / constants::eight *
+                     constants::two + constants::one));
             }
-            if (speed >= native_card_y_edge_96_56fe7c) {
+            if (width >= constants::ninety_six) {
                 weight = static_cast<std::int32_t>(weight +
-                    (native_card_y_edge_96_56fe7c - native_16) / native_eighty_56fa30 *
-                    native_three + native_one);
-            } else if (speed >= native_16 && speed < native_card_y_edge_96_56fe7c) {
+                    (constants::ninety_six - constants::sixteen) / constants::eighty *
+                    constants::three + constants::one);
+            } else if (width >= constants::sixteen && width < constants::ninety_six) {
                 weight = static_cast<std::int32_t>(weight +
-                    (speed - native_16) / native_eighty_56fa30 *
-                    native_three + native_one);
+                    (width - constants::sixteen) / constants::eighty *
+                    constants::three + constants::one);
             }
-            context->laser_controller()->field_4c += weight;
+            context->laser_controller()->hit_weight += weight;
         }
 curve_rectangle_hit_tail:
         ++current_point;

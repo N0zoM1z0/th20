@@ -1,9 +1,8 @@
-// Complete 21-byte original 0x00435500 renderer-owner update wrapper, native exact.
-// The 39,470-byte Animation::update VM itself remains separately NONEXACT.
-#include "AnimationRuntimeOwner.hpp"
+// Renderer update wrapper (0x00435500) around the SprtInf::update VM.
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 namespace th20 {
-std::int32_t AnimationPoolOwner::update_animation(Animation* animation) {
+std::int32_t SprtCtrlInf::update_animation(SprtInf* animation) {
     return animation->update();
 }
 }

@@ -2,41 +2,38 @@
 #include "GameResourceIo.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "DiagnosticLog.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include <cstring>
 
 namespace th20 {
 
-// The resource path is built in the original process-wide 260-byte buffer.
-char stage_background_path_buffer[260];
+// The resource path is built in a process-wide 260-byte buffer.
+char resource_path_buffer[260];
 
-const char* stage_background_path(const char* filename) {
-    strcpy_s(stage_background_path_buffer, 260, "");
-    strcat_s(stage_background_path_buffer, 260, filename);
-    return stage_background_path_buffer;
+const char* resource_path(const char* filename) {
+    strcpy_s(resource_path_buffer, 260, "");
+    strcat_s(resource_path_buffer, 260, filename);
+    return resource_path_buffer;
 }
 
-// The native loader passes the previous table pointer and the rebased
-// address to the same two-argument, second-argument-returning body.
-// Its game-side template spelling is unknown; it shares the native body
-// with the SDK placement allocation operator, not necessarily its role.
+// Rebases a file pointer: takes the previous table pointer and the new
+// address and returns the address.
 template<class T>
 T* stage_file_pointer(T*, const void* address) {
     return static_cast<T*>(const_cast<void*>(address));
 }
 
-std::int32_t StageResourceOwner::load_background_file(const char* filename) {
+std::int32_t BackGroundInf::load_background_file(const char* filename) {
     if (!original_data) {
-        original_data = read_game_resource(stage_background_path(filename), &data_size, 0);
+        original_data = read_game_resource(resource_path(filename), &data_size, 0);
         if (!original_data)
             return -1;
     }
     file = static_cast<StageResourceFileHeader*>(process_allocator->allocate_bytes(
         data_size, "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\background.cpp:601 StageFileHeaderInf"));
     std::memmove(file, original_data, data_size);
-    AnimationFile* loaded = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)
-        ->find_or_load_file_44eb30((stage_id & 1) + 3, file->animation_name);
+    SprtGroupInf* loaded = current_animation_pool
+        ->find_or_load_file((stage_id & 1) + 3, file->animation_name);
     animation_file_value = loaded;
     if (!loaded) {
         report_log_message(&diagnostic_log, "ステージデータが見つかりません。データが壊れています\r\n");
@@ -51,13 +48,13 @@ std::int32_t StageResourceOwner::load_background_file(const char* filename) {
             static_cast<std::uintptr_t>(objects[index].file_offset.value) + reinterpret_cast<std::uintptr_t>(file));
     }
 
-    primitive_animations = static_cast<Animation*>(process_allocator->allocate_bytes(
-        file->animation_count * sizeof(Animation), "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\background.cpp"));
-    std::memset(primitive_animations, 0, file->animation_count * sizeof(Animation));
+    primitive_animations = static_cast<SprtInf*>(process_allocator->allocate_bytes(
+        file->animation_count * sizeof(SprtInf), "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\background.cpp"));
+    std::memset(primitive_animations, 0, file->animation_count * sizeof(SprtInf));
     return 0;
 }
 
-std::int32_t StageResourceOwner::load_background(const char* filename) {
+std::int32_t BackGroundInf::load_background(const char* filename) {
     if (load_background_file(filename) != 0)
         return -1;
     return 0;

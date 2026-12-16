@@ -15,10 +15,8 @@ const char* report_log_error(DiagnosticLog* log, const char* format, ...) {
     log->error=1;
     return format;
 }
-// Original whole 215B append-only diagnostic logger at 0x00454150.
-// It shares the real PMR string, secure CRT buffer, and lock-guard
-// semantics with the distinct 221B error-flagging log entry, but
-// correctly leaves the native log error byte untouched.
+// Append a formatted message to the log (0x00454150). Same as
+// report_log_error, but leaves the error flag untouched.
 const char* report_log_message(DiagnosticLog* log, const char* format, ...) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(3));
     char buffer[1024];

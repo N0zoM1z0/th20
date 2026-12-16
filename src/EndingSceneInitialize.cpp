@@ -1,3 +1,6 @@
+#include "EclProtocol.hpp"
+#include "StageScriptProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "EndingMessage.hpp"
 
 #include "DiagnosticLog.hpp"
@@ -12,8 +15,7 @@
 namespace th20 {
 EndingInf* current_ending = nullptr;
 extern const char* ending_message_paths[23];
-extern const char native_front_resource_error_56f610[];
-const char* stage_background_path(const char* name);
+extern const char corrupt_data_message[];
 std::int32_t __cdecl ending_update_callback(void* owner);
 extern template EndingMsgInf* DiagnosticAllocator::allocate_object<EndingMsgInf>(
     const char*, const EndingInstruction*, std::int32_t);
@@ -27,14 +29,14 @@ std::int32_t __cdecl ending_draw_callback(void* owner) {
 
 std::int32_t Session::select_ending() {
     if (session.clamped_continue_count() == 0) {
-        field_2b8 = player_record(0)->field_08_value() * 8 + player_record(0)->field_0c_value();
+        ending_index = player_record(0)->character_value() * 8 + player_record(0)->main_stone_value();
     } else {
-        field_2b8 = player_record(0)->field_08_value() + 16;
+        ending_index = player_record(0)->character_value() + 16;
     }
-    return field_2b8;
+    return ending_index;
 }
 
-std::int32_t ProgressSaveManager::ending_seen(std::uint32_t index) {
+std::int32_t ScoreInf::ending_seen(std::uint32_t index) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
     verify_metadata();
     return metadata().ending_seen.at(index);
@@ -43,46 +45,46 @@ std::int32_t ProgressSaveManager::ending_seen(std::uint32_t index) {
 
 using namespace th20;
 
-std::int32_t EndingInf::draw() { return 1; }
+std::int32_t EndingInf::draw() { return chain_action::continue_chain; }
 
 std::int32_t EndingInf::initialize() {
     current_ending = this;
-    update_node = register_update(47, ending_update_callback, this);
-    draw_node = register_draw(87, ending_draw_callback, this);
+    update_node = register_update(update_priority::ending, ending_update_callback, this);
+    draw_node = register_draw(draw_priority::ending, ending_draw_callback, this);
     current_ascii->create_transition_animation(480.0f, 392.0f);
     ending_index = session.select_ending();
-    ending_flags.bits &= ~4u;
+    ending_flags.bits &= ~ending_flag::chosen_from_menu;
     if (ending_override_index >= 0) {
         ending_index = ending_override_index;
         ending_override_index = -1;
-        ending_flags.bits |= 4u;
+        ending_flags.bits |= ending_flag::chosen_from_menu;
     } else {
-        if (progress_save_manager_5c6108->ending_seen(ending_index) == 0) {
-            ending_flags.bits |= 1u;
+        if (progress_save_manager->ending_seen(ending_index) == 0) {
+            ending_flags.bits |= ending_flag::skip_locked;
         }
-        if (progress_save_manager_5c6108->ending_seen(18) == 0 ||
-            progress_save_manager_5c6108->ending_seen(19) == 0 ||
-            progress_save_manager_5c6108->ending_seen(20) == 0 ||
-            progress_save_manager_5c6108->ending_seen(21) == 0) {
-            ending_flags.bits |= 2u;
+        if (progress_save_manager->ending_seen(18) == 0 ||
+            progress_save_manager->ending_seen(19) == 0 ||
+            progress_save_manager->ending_seen(20) == 0 ||
+            progress_save_manager->ending_seen(21) == 0) {
+            ending_flags.bits |= ending_flag::fast_forward_locked;
         }
-        progress_save_manager_5c6108->metadata().ending_seen[ending_index] |= 1;
-        if (session.mode() == 1) {
-            progress_save_manager_5c6108->metadata().ending_seen[ending_index] |= 2;
-        } else if (session.mode() == 2) {
-            progress_save_manager_5c6108->metadata().ending_seen[ending_index] |= 4;
-        } else if (session.mode() == 3) {
-            progress_save_manager_5c6108->metadata().ending_seen[ending_index] |= 8;
+        progress_save_manager->metadata().ending_seen[ending_index] |= 1;
+        if (session.mode() == difficulty::normal) {
+            progress_save_manager->metadata().ending_seen[ending_index] |= 2;
+        } else if (session.mode() == difficulty::hard) {
+            progress_save_manager->metadata().ending_seen[ending_index] |= 4;
+        } else if (session.mode() == difficulty::lunatic) {
+            progress_save_manager->metadata().ending_seen[ending_index] |= 8;
         }
-        progress_save_manager_5c6108->metadata().ending_seen[18] = 1;
-        progress_save_manager_5c6108->metadata().ending_seen[19] = 1;
-        progress_save_manager_5c6108->metadata().ending_seen[20] = 1;
-        progress_save_manager_5c6108->metadata().ending_seen[21] = 1;
+        progress_save_manager->metadata().ending_seen[18] = 1;
+        progress_save_manager->metadata().ending_seen[19] = 1;
+        progress_save_manager->metadata().ending_seen[20] = 1;
+        progress_save_manager->metadata().ending_seen[21] = 1;
     }
     script_resource = reinterpret_cast<EndingResource*>(
-        read_game_resource(stage_background_path(ending_message_paths[ending_index]), nullptr, 0));
+        read_game_resource(resource_path(ending_message_paths[ending_index]), nullptr, 0));
     if (!script_resource) {
-        report_log_message(&diagnostic_log, native_front_resource_error_56f610);
+        report_log_message(&diagnostic_log, corrupt_data_message);
         return -1;
     }
     message = process_allocator->allocate_object<EndingMsgInf>(

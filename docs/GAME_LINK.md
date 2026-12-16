@@ -15,9 +15,7 @@ Factory acceptance.
 
 Each `src/` source with match units contributes its canonical object; stale
 objects are rebuilt through `build.py --unit`. The few sources without units
-are compiled with the common game profile into `build/game/extra/`. Three
-diagnostic variants are excluded (`BulletDrawRotationCxx14.cpp`,
-`BulletRunExtendedCommandsCxx14.cpp`, `StageResourceObjectDraw.for.cpp`). The
+are compiled with the common game profile into `build/game/extra/`. The
 link uses the static CRT (`libcmt`, `libcpmt`, `libvcruntime`, `libucrt`) as
 the original `WinMainCRTStartup` entry does, plus the SDK, D3DX and WMI import
 libraries. The current link has no warnings.
@@ -46,21 +44,15 @@ views. `build-game.py` binds them at link time from the address evidence in
 `config/match-units.toml` and records the result in `build/game/bindings.json`:
 
 - A name with no definition that shares its native address with a defined
-  symbol becomes `/ALTERNATENAME:name=definition` (158 names, including
+  symbol becomes `/ALTERNATENAME:name=definition` (158 names at the first link,
+  105 after the semantic batches, including
   folded getters, register views and literal-pool constants).
-- A name inside `window_state`, `process_sound` or `process_graphics` is a
-  member view. The link copy of each referencing object retargets its DIR32
-  relocations to the container and adds the member offset to the in-place
-  addend (22 views, 137 fields, in 39 objects). Canonical objects are never
-  changed, so exact comparisons are unaffected. Some of these views were also
-  separately defined (`shared_text_animation_file`, `music_volume`,
-  `effect_volume`, `wave_file_base_offset`, `option_music_attenuation_5c0014`,
-  `native_loading_flag_5b8858`); their references now reach the container.
-
-Replacing the views with direct member access in the sources would remove the
-binding step, but several views differ from the member type (signed versus
-unsigned, a bit-field struct read as a word), so each change needs its own
-exact replay.
+- A name inside `window_state`, `process_sound` or `process_graphics` would
+  be a member view: the link copy of each referencing object retargets its
+  DIR32 relocations to the container and adds the member offset to the
+  in-place addend. The first link needed 22 such views; the semantic batches
+  in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md) replaced all of them with
+  direct member access, so the binding step now finds none.
 
 The link also exposed three source issues, now fixed: the native WinMain was
 named `th20::game_main` (now the global `WinMain`, unit `main_startup` still

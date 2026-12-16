@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserCurveInf.hpp"
 #include "AnimationFile.hpp"
 #include "Bullet.hpp"
@@ -9,15 +10,15 @@
 namespace th20 {
 
 std::int32_t LaserCurveInf::cancel_polygon(
-    const Vector3& center, float radius, float direction, std::int32_t sides,
+    const FVector& center, float radius, float direction, std::int32_t sides,
     std::int32_t, std::int32_t argument) {
-    if (argument != 0 && field_6cc != 0) return 0;
+    if (argument != 0 && cancel_protection_frames != 0) return 0;
 
-    LaserCurvePathPoint* current_point;
+    LaserCurveVtxInf* current_point;
     std::int32_t hit_count = 0;
     std::int32_t point_index = 0;
-    Vector3 point;
-    const Vector3 base_position_snapshot = this->position;
+    FVector point;
+    const FVector base_position_snapshot = this->position;
     std::uint8_t segment_mask[512];
     std::memset(segment_mask, 0, sizeof(segment_mask));
 
@@ -40,7 +41,7 @@ std::int32_t LaserCurveInf::cancel_polygon(
     }
 
     if (hit_count >= static_cast<std::int32_t>(parameters.count)) {
-        flags = (flags & 0xfffffff9u) | 2u;
+        flags = (flags & ~laser_flag::retirement_phase) | 2u;
     } else if (hit_count > 0) {
         cancel_segments(segment_mask, point_index);
     }

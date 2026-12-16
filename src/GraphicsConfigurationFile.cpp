@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "Graphics.hpp"
 #include "WindowState.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -8,7 +9,7 @@
 
 namespace th20 {
 
-std::int32_t write_game_cp932_file_410e70(const char*, const void*, std::uint32_t);
+std::int32_t write_game_cp932_file(const char*, const void*, std::uint32_t);
 
 std::int32_t Graphics::load_configuration(const char* filename) {
     process_graphics.configuration = Configuration();
@@ -33,11 +34,11 @@ std::int32_t Graphics::load_configuration(const char* filename) {
         process_graphics.configuration = *loaded;
         TH20_RELEASE_BYTES_AND_RESET(loaded);
         if (process_graphics.configuration.alternate_pixel_format >= 2 ||
-            process_graphics.configuration.value_75 >= 3 ||
-            process_graphics.configuration.value_76 >= 2 ||
-            process_graphics.configuration.saved_display_mode >= 10 ||
+            process_graphics.configuration.music_mode >= 3 ||
+            process_graphics.configuration.sound_effects_enabled >= 2 ||
+            process_graphics.configuration.saved_display_mode >= display_mode::count ||
             process_graphics.configuration.frame_skip >= 3 ||
-            process_graphics.configuration.value_7d >= 3 ||
+            process_graphics.configuration.reserved_option >= 3 ||
             process_graphics.configuration.version != 0x200002 ||
             file_size != sizeof(Configuration))
             goto defaults;
@@ -56,7 +57,7 @@ options:
         process_graphics.disable_vsync = 1;
     }
     if (text_detection_disabled()) report_log_message(&diagnostic_log, "\x95\xb6\x8e\x9a\x95`\x89\xe6\x82\xcc\x8a\xc2\x8b\xab\x82\xf0\x8e\xa9\x93\xae\x8c\x9f\x8fo\x82\xb5\x82\xdc\x82\xb9\x82\xf1\r\n");
-    if (write_game_cp932_file_410e70(name, &process_graphics.configuration, sizeof(Configuration))) {
+    if (write_game_cp932_file(name, &process_graphics.configuration, sizeof(Configuration))) {
         report_log_error(&diagnostic_log, "\x83t\x83@\x83""C\x83\x8b\x82\xaa\x8f\x91\x82\xab\x8fo\x82\xb9\x82\xdc\x82\xb9\x82\xf1 %s\r\n", filename);
         report_log_error(&diagnostic_log, "\x83t\x83H\x83\x8b\x83_\x82\xaa\x8f\x91\x8d\x9e\x82\xdd\x8b\xd6\x8e~\x91\xae\x90\xab\x82\xc9\x82\xc8\x82\xc1\x82\xc4\x82\xa2\x82\xe9\x82\xa9\x81""A\x83""f\x83""B\x83X\x83N\x82\xaa\x82\xa2\x82\xc1\x82\xcf\x82\xa2\x82\xa2\x82\xc1\x82\xcf\x82\xa2\x82\xc9\x82\xc8\x82\xc1\x82\xc4\x82\xdc\x82\xb9\x82\xf1\x82\xa9\x81H\r\n");
         return -1;

@@ -3,7 +3,7 @@
 #include "EclDiagnostic.hpp"
 
 namespace th20 {
-Card::~Card() {
+CardInf::~CardInf() {
     info_handles[0].retire();
     info_handles[1].retire();
     info_handles[2].retire();

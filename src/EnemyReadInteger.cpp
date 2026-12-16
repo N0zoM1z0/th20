@@ -1,3 +1,6 @@
+#include "EclProtocol.hpp"
+#include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "Animation.hpp"
 #include "Bullet.hpp"
 #include "Card.hpp"
@@ -12,25 +15,21 @@
 
 namespace th20 {
 
-extern std::int32_t native_starting_mode_5afcfc;
-std::int32_t native_new_game_state();
+extern std::int32_t achievement_stage_mode;
+std::int32_t starting_new_game();
 
-// Borrow the native receivers for methods used only by this reader.
-struct EnemyMarkedCountView : EnemyController {
-    std::int32_t marked_enemy_count();
-};
-
-struct EnemyAnimationScriptView : Animation {
-    std::int32_t script_index() const;
-};
-static_assert(sizeof(EnemyMarkedCountView) == sizeof(EnemyController));
-static_assert(sizeof(EnemyAnimationScriptView) == sizeof(Animation));
-
-std::int32_t EnemyAnimationScriptView::script_index() const {
-    return static_cast<std::int16_t>(base.field_440);
+std::int32_t SprtInf::script_id_value() const {
+    return static_cast<std::int16_t>(base.script_id);
 }
 
-std::int32_t EnemyMarkedCountView::marked_enemy_count() {
+// Casts of conditional x87 results wait for floating-point exceptions.
+#pragma float_control(push)
+#pragma float_control(except, on)
+} // namespace th20
+
+using namespace th20;
+
+std::int32_t EnemyCtrlInf::marked_enemy_count() {
     std::int32_t count = 0;
     {
         auto& list = enemies;
@@ -38,7 +37,7 @@ std::int32_t EnemyMarkedCountView::marked_enemy_count() {
         auto* end = list.end();
         for (; current.differs(end); current.advance()) {
             auto* node = current.get();
-            if ((node->node_value()->state.flags.word_04 >> 28) & 1u) {
+            if ((node->node_value()->state.flags.state_word >> enemy_state_flag::counted_as_marked_bit) & 1u) {
                 ++count;
             }
         }
@@ -46,143 +45,137 @@ std::int32_t EnemyMarkedCountView::marked_enemy_count() {
     return count;
 }
 
-// The native casts of conditional x87 results wait for floating-point exceptions.
-#pragma float_control(push)
-#pragma float_control(except, on)
-} // namespace th20
-
-using namespace th20;
 
 std::int32_t EnemyInf::read_integer(std::int32_t index) {
     switch (index) {
-    case -10000: return script_random.next() & 0x7fffffffu;
-    case -9999: return static_cast<std::int32_t>(script_random.unit());
-    case -9987: return static_cast<std::int32_t>(script_random.signed_unit());
-    case -9878: return script_random.next() % 2 ? -1 : 1;
-    case -9997: return static_cast<std::int32_t>(position_ref().x);
-    case -9996: return static_cast<std::int32_t>(position_ref().y);
-    case -9995: return static_cast<std::int32_t>(state.movements[0].motion.position_x());
-    case -9994: return static_cast<std::int32_t>(state.movements[0].motion.position_y());
-    case -9993: return static_cast<std::int32_t>(state.movements[1].motion.position_x());
-    case -9992: return static_cast<std::int32_t>(state.movements[1].motion.position_y());
-    case -9991: return static_cast<std::int32_t>(context->player()->position_ref().x);
-    case -9990: return static_cast<std::int32_t>(context->player()->position_ref().y);
-    case -9988: return state.timer_a8;
-    case -9986: return (state.flags.word_04 >> 8) & 1u;
-    case -9977: return static_cast<std::int32_t>(state.motion_110.position_x() - state.motion_c8.position_x());
-    case -9976: return static_cast<std::int32_t>(state.motion_110.position_y() - state.motion_c8.position_y());
-    case -9975: return static_cast<std::int32_t>(state.movements[0].motion.vector_38_x());
-    case -9974: return static_cast<std::int32_t>(state.movements[0].motion.vector_38_y());
-    case -9973: return static_cast<std::int32_t>(state.movements[1].motion.vector_38_x());
-    case -9972: return static_cast<std::int32_t>(state.movements[1].motion.vector_38_y());
-    case -9971: return static_cast<std::int32_t>(static_cast<float>(state.movements[0].motion.angle_ref()));
-    case -9970: return static_cast<std::int32_t>(static_cast<float>(state.movements[1].motion.angle_ref()));
-    case -9958: return static_cast<std::int32_t>(state.motion_110.motion_heading());
-    case -9969: return static_cast<std::int32_t>(state.movements[0].motion.speed());
-    case -9968: return static_cast<std::int32_t>(state.movements[1].motion.speed());
-    case -9967: return static_cast<std::int32_t>(state.movements[0].motion.orbit_radius());
-    case -9966: return static_cast<std::int32_t>(state.movements[1].motion.orbit_radius());
-    case -9965: return static_cast<std::int32_t>(context->player()->position_ref().x);
-    case -9964: return static_cast<std::int32_t>(context->player()->position_ref().y);
-    case -9963: return static_cast<std::int32_t>(context->enemy_controller()->selected(0)->position_ref().x);
-    case -9962: return static_cast<std::int32_t>(context->enemy_controller()->selected(0)->position_ref().y);
-    case -9961:
-        return reinterpret_cast<EnemyAnimationScriptView*>(state.animations[0].handle.resolve())->script_index();
-    case -9959: return state.field_50;
-    case -9885: return session.mode();
-    case -9954: return state.health.get_health();
-    case -9953: return session.mode() == 0 ? 1 : 0;
-    case -9952: return session.mode() == 1 ? 1 : 0;
-    case -9951: return session.mode() == 2 ? 1 : 0;
-    case -9950: return session.mode() == 3 ? 1 : 0;
-    case -9949: return context->enemy_controller()->data_field_38_value();
-    case -9948: return context->enemy_controller()->data_field_3c_value();
-    case -9947: return context->enemy_controller()->data_field_40_value();
-    case -9946: return context->enemy_controller()->count();
-    case -9908: return context->enemy_controller()->visible_enemy_count();
-    case -9889: return static_cast<EnemyMarkedCountView*>(context->enemy_controller())->marked_enemy_count();
-    case -9945: return context->player_record()->profile_kind();
-    case -9944: return static_cast<std::int32_t>(geometry::distance_xy(position_ref(), context->player()->position_ref()));
-    case -9874:
+    case ecl_variable::random_int: return script_random.next() & 0x7fffffffu;
+    case ecl_variable::random_float: return static_cast<std::int32_t>(script_random.unit());
+    case ecl_variable::random_float_signed: return static_cast<std::int32_t>(script_random.signed_unit());
+    case ecl_variable::random_sign: return script_random.next() % 2 ? -1 : 1;
+    case ecl_variable::enemy_x: return static_cast<std::int32_t>(position_ref().x);
+    case ecl_variable::enemy_y: return static_cast<std::int32_t>(position_ref().y);
+    case ecl_variable::absolute_x: return static_cast<std::int32_t>(state.movements[0].motion.position_x());
+    case ecl_variable::absolute_y: return static_cast<std::int32_t>(state.movements[0].motion.position_y());
+    case ecl_variable::relative_x: return static_cast<std::int32_t>(state.movements[1].motion.position_x());
+    case ecl_variable::relative_y: return static_cast<std::int32_t>(state.movements[1].motion.position_y());
+    case ecl_variable::player_x: return static_cast<std::int32_t>(context->player()->position_ref().x);
+    case ecl_variable::player_y: return static_cast<std::int32_t>(context->player()->position_ref().y);
+    case ecl_variable::phase_time: return state.phase_timer;
+    case ecl_variable::phase_timed_out: return (state.flags.state_word >> enemy_state_flag::phase_timed_out_bit) & 1u;
+    case ecl_variable::frame_delta_x: return static_cast<std::int32_t>(state.combined_motion.position_x() - state.previous_motion.position_x());
+    case ecl_variable::frame_delta_y: return static_cast<std::int32_t>(state.combined_motion.position_y() - state.previous_motion.position_y());
+    case ecl_variable::absolute_velocity_x: return static_cast<std::int32_t>(state.movements[0].motion.motion_x());
+    case ecl_variable::absolute_velocity_y: return static_cast<std::int32_t>(state.movements[0].motion.motion_y());
+    case ecl_variable::relative_velocity_x: return static_cast<std::int32_t>(state.movements[1].motion.motion_x());
+    case ecl_variable::relative_velocity_y: return static_cast<std::int32_t>(state.movements[1].motion.motion_y());
+    case ecl_variable::absolute_angle: return static_cast<std::int32_t>(static_cast<float>(state.movements[0].motion.angle_ref()));
+    case ecl_variable::relative_angle: return static_cast<std::int32_t>(static_cast<float>(state.movements[1].motion.angle_ref()));
+    case ecl_variable::velocity_angle: return static_cast<std::int32_t>(state.combined_motion.motion_heading());
+    case ecl_variable::absolute_speed: return static_cast<std::int32_t>(state.movements[0].motion.speed());
+    case ecl_variable::relative_speed: return static_cast<std::int32_t>(state.movements[1].motion.speed());
+    case ecl_variable::absolute_radius: return static_cast<std::int32_t>(state.movements[0].motion.orbit_radius());
+    case ecl_variable::relative_radius: return static_cast<std::int32_t>(state.movements[1].motion.orbit_radius());
+    case ecl_variable::player_x_alt: return static_cast<std::int32_t>(context->player()->position_ref().x);
+    case ecl_variable::player_y_alt: return static_cast<std::int32_t>(context->player()->position_ref().y);
+    case ecl_variable::boss0_x: return static_cast<std::int32_t>(context->enemy_controller()->selected(0)->position_ref().x);
+    case ecl_variable::boss0_y: return static_cast<std::int32_t>(context->enemy_controller()->selected(0)->position_ref().y);
+    case ecl_variable::main_animation_script_id:
+        return state.animations[0].handle.resolve()->script_id_value();
+    case ecl_variable::difficulty: return state.difficulty;
+    case ecl_variable::game_difficulty: return session.mode();
+    case ecl_variable::enemy_health: return state.health.get_health();
+    case ecl_variable::is_easy: return session.mode() == difficulty::easy ? 1 : 0;
+    case ecl_variable::is_normal: return session.mode() == difficulty::normal ? 1 : 0;
+    case ecl_variable::is_hard: return session.mode() == difficulty::hard ? 1 : 0;
+    case ecl_variable::is_lunatic: return session.mode() == difficulty::lunatic ? 1 : 0;
+    case ecl_variable::miss_count: return context->enemy_controller()->miss_count_value();
+    case ecl_variable::bomb_count: return context->enemy_controller()->bomb_count_value();
+    case ecl_variable::capture_eligible: return context->enemy_controller()->capture_eligible_value();
+    case ecl_variable::enemy_count: return context->enemy_controller()->count();
+    case ecl_variable::damageable_enemy_count: return context->enemy_controller()->visible_enemy_count();
+    case ecl_variable::marked_enemy_count: return context->enemy_controller()->marked_enemy_count();
+    case ecl_variable::player_character: return context->player_record()->profile_kind();
+    case ecl_variable::player_distance: return static_cast<std::int32_t>(geometry::distance_xy(position_ref(), context->player()->position_ref()));
+    case ecl_variable::side0_boss_distance:
         return !enemy_controller(0)->graze_reward_active() ? -1 :
             static_cast<std::int32_t>(geometry::distance_xy(position_ref(), enemy_controller(0)->first_reward_target()->position_ref()));
-    case -9931: return context->enemy_controller()->previous_generation();
-    case -9930: return context->player_record()->clamped_option_units();
-    case -9927: return current_game_controller->restart() == 0 && native_new_game_state();
-    case -9943:
+    case ecl_variable::previous_enemy_generation: return context->enemy_controller()->previous_generation();
+    case ecl_variable::player_power: return context->player_record()->clamped_option_units();
+    case ecl_variable::new_game_start: return current_game_controller->replay_mode_value() == replay_mode::recording && starting_new_game();
+    case ecl_variable::boss0_int_var0:
         return context->enemy_controller()->selected(0) ? context->enemy_controller()->selected(0)->state.counters.script_integer_0 : 0;
-    case -9942:
+    case ecl_variable::boss0_int_var1:
         return context->enemy_controller()->selected(0) ? context->enemy_controller()->selected(0)->state.counters.script_integer_1 : 0;
-    case -9941:
+    case ecl_variable::boss0_int_var2:
         return context->enemy_controller()->selected(0) ? context->enemy_controller()->selected(0)->state.counters.script_integer_2 : 0;
-    case -9940:
+    case ecl_variable::boss0_int_var3:
         return context->enemy_controller()->selected(0) ? context->enemy_controller()->selected(0)->state.counters.script_integer_3 : 0;
-    case -9939:
+    case ecl_variable::boss0_float_var0:
         return context->enemy_controller()->selected(0) ? static_cast<std::int32_t>(context->enemy_controller()->selected(0)->state.counters.script_float_0) : 0;
-    case -9938:
+    case ecl_variable::boss0_float_var1:
         return context->enemy_controller()->selected(0) ? static_cast<std::int32_t>(context->enemy_controller()->selected(0)->state.counters.script_float_1) : 0;
-    case -9937:
+    case ecl_variable::boss0_float_var2:
         return context->enemy_controller()->selected(0) ? static_cast<std::int32_t>(context->enemy_controller()->selected(0)->state.counters.script_float_2) : 0;
-    case -9936:
+    case ecl_variable::boss0_float_var3:
         return context->enemy_controller()->selected(0) ? static_cast<std::int32_t>(context->enemy_controller()->selected(0)->state.counters.script_float_3) : 0;
-    case -9911:
-        return context->enemy_controller()->selected(0) ? static_cast<std::int32_t>(context->enemy_controller()->selected(0)->state.motion_110.motion_heading()) : 0;
-    case -9910:
+    case ecl_variable::boss0_velocity_angle:
+        return context->enemy_controller()->selected(0) ? static_cast<std::int32_t>(context->enemy_controller()->selected(0)->state.combined_motion.motion_heading()) : 0;
+    case ecl_variable::boss0_absolute_speed:
         return context->enemy_controller()->selected(0) ? static_cast<std::int32_t>(context->enemy_controller()->selected(0)->state.movements[0].motion.speed()) : 0;
-    case -9909: return state.identifier_04.get();
-    case -9985: return state.counters.script_integer_0;
-    case -9984: return state.counters.script_integer_1;
-    case -9983: return state.counters.script_integer_2;
-    case -9982: return state.counters.script_integer_3;
-    case -9981: return static_cast<std::int32_t>(state.counters.script_float_0);
-    case -9980: return static_cast<std::int32_t>(state.counters.script_float_1);
-    case -9979: return static_cast<std::int32_t>(state.counters.script_float_2);
-    case -9978: return static_cast<std::int32_t>(state.counters.script_float_3);
-    case -9935: return static_cast<std::int32_t>(state.counters.script_float_4);
-    case -9934: return static_cast<std::int32_t>(state.counters.script_float_5);
-    case -9933: return static_cast<std::int32_t>(state.counters.script_float_6);
-    case -9932: return static_cast<std::int32_t>(state.counters.script_float_7);
-    case -9926: return context->enemy_controller()->data.counters.script_integer_0;
-    case -9925: return context->enemy_controller()->data.counters.script_integer_1;
-    case -9924: return context->enemy_controller()->data.counters.script_integer_2;
-    case -9923: return context->enemy_controller()->data.counters.script_integer_3;
-    case -9922: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_0);
-    case -9921: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_1);
-    case -9920: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_2);
-    case -9919: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_3);
-    case -9918: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_4);
-    case -9917: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_5);
-    case -9916: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_6);
-    case -9915: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_7);
-    case -9914: return state.identifier.get();
-    case -9907: return session.clamped_field_204();
-    case -9957: return 1;
-    case -9906: return (state.flags.word_04 >> 3) & 1u;
-    case -9905: return session.clamped_field_1fc();
-    case -9904: return player_table().clamped_field_208();
-    case -9899: return native_starting_mode_5afcfc;
-    case -9898: return context->bullet_controller()->count();
-    case -9897: return 0;
-    case -9896: return context->enemy_controller()->field_e0;
-    case -9895: return enemy_script_globals[0];
-    case -9894: return enemy_script_globals[1];
-    case -9893: return enemy_script_globals[2];
-    case -9892: {
+    case ecl_variable::parent_enemy_id: return state.parent_identifier.get();
+    case ecl_variable::int_var0: return state.counters.script_integer_0;
+    case ecl_variable::int_var1: return state.counters.script_integer_1;
+    case ecl_variable::int_var2: return state.counters.script_integer_2;
+    case ecl_variable::int_var3: return state.counters.script_integer_3;
+    case ecl_variable::float_var0: return static_cast<std::int32_t>(state.counters.script_float_0);
+    case ecl_variable::float_var1: return static_cast<std::int32_t>(state.counters.script_float_1);
+    case ecl_variable::float_var2: return static_cast<std::int32_t>(state.counters.script_float_2);
+    case ecl_variable::float_var3: return static_cast<std::int32_t>(state.counters.script_float_3);
+    case ecl_variable::float_var4: return static_cast<std::int32_t>(state.counters.script_float_4);
+    case ecl_variable::float_var5: return static_cast<std::int32_t>(state.counters.script_float_5);
+    case ecl_variable::float_var6: return static_cast<std::int32_t>(state.counters.script_float_6);
+    case ecl_variable::float_var7: return static_cast<std::int32_t>(state.counters.script_float_7);
+    case ecl_variable::shared_int_var0: return context->enemy_controller()->data.counters.script_integer_0;
+    case ecl_variable::shared_int_var1: return context->enemy_controller()->data.counters.script_integer_1;
+    case ecl_variable::shared_int_var2: return context->enemy_controller()->data.counters.script_integer_2;
+    case ecl_variable::shared_int_var3: return context->enemy_controller()->data.counters.script_integer_3;
+    case ecl_variable::shared_float_var0: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_0);
+    case ecl_variable::shared_float_var1: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_1);
+    case ecl_variable::shared_float_var2: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_2);
+    case ecl_variable::shared_float_var3: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_3);
+    case ecl_variable::shared_float_var4: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_4);
+    case ecl_variable::shared_float_var5: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_5);
+    case ecl_variable::shared_float_var6: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_6);
+    case ecl_variable::shared_float_var7: return static_cast<std::int32_t>(context->enemy_controller()->data.counters.script_float_7);
+    case ecl_variable::enemy_id: return state.identifier.get();
+    case ecl_variable::practice_spell: return session.clamped_practice_spell();
+    case ecl_variable::constant_one: return 1;
+    case ecl_variable::spawn_mirrored: return (state.flags.state_word >> enemy_state_flag::spawn_mirrored_bit) & 1u;
+    case ecl_variable::chapter: return session.clamped_chapter();
+    case ecl_variable::total_miss_count: return player_table().clamped_miss_count();
+    case ecl_variable::achievement_mode: return achievement_stage_mode;
+    case ecl_variable::bullet_count: return context->bullet_controller()->count();
+    case ecl_variable::constant_zero: return 0;
+    case ecl_variable::shared_script_word: return context->enemy_controller()->script_shared_word;
+    case ecl_variable::global_int_var0: return enemy_script_globals[0];
+    case ecl_variable::global_int_var1: return enemy_script_globals[1];
+    case ecl_variable::global_int_var2: return enemy_script_globals[2];
+    case ecl_variable::global_int_var3: {
         return enemy_script_globals[3];
     }
-    // The original case retains its redundant switch terminator.
+    // This case keeps an unreachable break after its return.
     break;
-    case -9887: return context->enemy_controller()->data.field_30;
-    case -9886: return context->enemy_controller()->data.field_34;
-    case -9884: return static_cast<std::int32_t>(player(1 - player_index)->position_ref().x);
-    case -9883: return static_cast<std::int32_t>(player(1 - player_index)->position_ref().y);
-    case -9882: return player_index;
-    case -9881: return player_record(0)->clamped_field_5c();
-    case -9880: return player_record(0)->field_0c_value() / 2;
-    case -9879: return (state.flags.word_08 >> 6) & 1u;
-    case -9877: return bullet_controller(0)->count();
-    case -9876: return card(0)->active();
-    case -9875: return enemy_controller(0)->graze_reward_active();
+    case ecl_variable::unwritten_value_a: return context->enemy_controller()->data.unwritten_script_value_a;
+    case ecl_variable::unwritten_value_b: return context->enemy_controller()->data.unwritten_script_value_b;
+    case ecl_variable::opponent_player_x: return static_cast<std::int32_t>(player(1 - player_index)->position_ref().x);
+    case ecl_variable::opponent_player_y: return static_cast<std::int32_t>(player(1 - player_index)->position_ref().y);
+    case ecl_variable::player_side: return player_index;
+    case ecl_variable::stone_gauge: return player_record(0)->clamped_stone_gauge();
+    case ecl_variable::main_stone_color: return player_record(0)->main_stone_value() / 2;
+    case ecl_variable::on_screen: return (state.flags.extra_state_word >> enemy_extra_flag::on_screen_bit) & 1u;
+    case ecl_variable::side0_bullet_count: return bullet_controller(0)->count();
+    case ecl_variable::side0_card_active: return card(0)->active();
+    case ecl_variable::side0_boss_present: return enemy_controller(0)->graze_reward_active();
     }
     return 0;
 }

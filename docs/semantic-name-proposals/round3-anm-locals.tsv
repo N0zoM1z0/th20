@@ -1,0 +1,292 @@
+old	new	evidence
+local_774	interrupt_file	L74-79 (3 lines); pending-interrupt entry: previous_file() used to locate the current script before jumping to run_interrupt
+local_770	interrupt_script_index	L75-79 (3 lines); pending-interrupt entry: copy of base.script_index for the interrupt fetch
+local_77c	fetch_file	L85-91 (3 lines); fetch_instruction: previous_file() used to address the next instruction
+local_778	fetch_script_index	L86-91 (3 lines); fetch_instruction: copy of base.script_index for the instruction fetch
+local_554	ignore_game_speed_value	L106-113 (4 lines); case 0x1b0: operand 0 stored in state_bits.ignore_game_speed
+local_57c	child_file	L117-128 (3 lines); case 0x1f4: file whose spawn_child creates a normal child (flags 0)
+local_780	child_parent	L118-128 (3 lines); case 0x1f4: this passed as spawn_child parent
+local_558	child_script	L119-128 (4 lines); case 0x1f4: script index operand for spawn_child
+local_564	positioned_child	L138-142 (3 lines); case 0x1f9: resolved child whose position_offset receives operands 1-2
+local_f4	positioned_front_child	L154-158 (3 lines); case 0x1fe: resolved front-list child (flags 2/6) whose position_offset receives operands 1-2
+local_59c	front_child_file	L164-175 (3 lines); case 0x1f6: file for spawn_child flags 2 (renderer front list)
+local_598	front_child_parent	L165-175 (3 lines); case 0x1f6: this passed as spawn_child parent
+local_fc	front_child_script	L166-175 (4 lines); case 0x1f6: script index operand for spawn_child flags 2
+local_5a4	secondary_child_file	L179-190 (3 lines); case 0x1f5: file for spawn_child flags 4 (secondary renderer list)
+local_5a0	secondary_child_parent	L180-190 (3 lines); case 0x1f5: this passed as spawn_child parent
+local_100	secondary_child_script	L181-190 (4 lines); case 0x1f5: script index operand for spawn_child flags 4
+local_5ac	secondary_front_child_file	L194-205 (3 lines); case 0x1f7: file for spawn_child flags 6 (secondary front list)
+local_5a8	secondary_front_child_parent	L195-205 (3 lines); case 0x1f7: this passed as spawn_child parent
+local_104	secondary_front_child_script	L196-205 (4 lines); case 0x1f7: script index operand for spawn_child flags 6
+local_114	updated_positioned_child	L221-228 (3 lines); case 0x1fa: child from spawn_child_and_update receiving a transformed offset
+local_a8	transformed_child_offset	L222-228 (4 lines); case 0x1fa: FVector of operands 1-2 passed through transform_direction then copied to the child offset
+local_5c0	updated_child_file	L232-243 (3 lines); case 0x1f8: file for spawn_child_and_update
+local_5bc	updated_child_parent	L233-243 (3 lines); case 0x1f8: this passed as spawn_child_and_update parent
+local_118	updated_child_script	L234-243 (4 lines); case 0x1f8: script index operand for spawn_child_and_update
+local_11c	effect_index	L247-259 (4 lines); case 0x1fc: operand 0 passed to spawn_effect
+local_5c4	effect_parameter_owner	L249-259 (2 lines); case 0x1fc: this reinterpreted as the EffectParameters payload
+local_5ec	directional_sprite_file	L263-324 (3 lines); case 0x13f: previous_file() that applies the direction-selected sprite
+local_5cc	right_range_angle_low	L269-277 (2 lines); case 0x13f: rotation_z_value() compared against -pi/4 (right-facing interval)
+local_5d0	right_range_angle_high	L268-278 (2 lines); case 0x13f: rotation_z_value() compared against pi/4
+local_5d4	down_range_angle_low	L267-287 (2 lines); case 0x13f: rotation_z_value() compared against pi/4 (second interval)
+local_5d8	down_range_angle_high	L266-288 (2 lines); case 0x13f: rotation_z_value() compared against 3pi/4
+local_5dc	up_range_angle_high	L265-297 (2 lines); case 0x13f: rotation_z_value() compared against -pi/4 (third interval)
+local_5e0	up_range_angle_low	L264-298 (2 lines); case 0x13f: rotation_z_value() compared against -3pi/4
+local_120	right_sprite_operand	L273-285 (4 lines); case 0x13f: operand 0 sprite for angles in (-pi/4,pi/4)
+local_124	down_sprite_operand	L272-295 (4 lines); case 0x13f: operand 3 sprite for angles in [pi/4,3pi/4)
+local_128	up_sprite_operand	L271-305 (4 lines); case 0x13f: operand 2 sprite for angles in (-3pi/4,-pi/4]
+local_12c	left_sprite_operand	L270-314 (4 lines); case 0x13f: operand 1 sprite for the remaining (left-facing) interval
+local_d8	directional_sprite_index	L274-324 (8 lines); case 0x13f: selected sprite, optionally remapped, then applied
+local_148	new_scale_x	L385-392 (4 lines); case 0x192: operand 0 stored in base.scale.x
+local_14c	new_scale_y	L384-399 (4 lines); case 0x192: operand 1 stored in base.scale.y
+local_150	new_secondary_scale_x	L405-412 (4 lines); case 0x1b2: operand 0 stored in base.secondary_scale.x
+local_154	new_secondary_scale_y	L404-419 (4 lines); case 0x1b2: operand 1 stored in base.secondary_scale.y
+local_158	new_uv_scale_x	L425-432 (4 lines); case 0x1ad: operand 0 stored in base.uv_scale.x
+local_15c	new_uv_scale_y	L424-439 (4 lines); case 0x1ad: operand 1 stored in base.uv_scale.y
+local_160	new_alpha	L444-451 (4 lines); case 0x193: operand 0 stored in color_channels.alpha
+local_164	new_red	L457-464 (4 lines); case 0x194: operand 0 stored in color_channels.red
+local_168	new_green	L456-471 (4 lines); case 0x194: operand 1 stored in color_channels.green
+local_16c	new_blue	L455-478 (4 lines); case 0x194: operand 2 stored in color_channels.blue
+local_170	new_secondary_alpha	L482-489 (4 lines); case 0x195: operand 0 stored in secondary_color_channels.alpha
+local_174	new_secondary_red	L495-502 (4 lines); case 0x196: operand 0 stored in secondary_color_channels.red
+local_178	new_secondary_green	L494-509 (4 lines); case 0x196: operand 1 stored in secondary_color_channels.green
+local_17c	new_secondary_blue	L493-516 (4 lines); case 0x196: operand 2 stored in secondary_color_channels.blue
+local_180	loop_counter_slot	L525-528 (3 lines); case 0xc9: integer_argument pointer decremented by the counted jump
+local_184	remaining_loop_count	L526-535 (4 lines); case 0xc9: counter re-read after decrement; jump taken while positive
+local_188	new_rotation_x	L586-593 (4 lines); case 0x191: operand 0 stored in base.rotation.x
+local_18c	new_rotation_y	L585-600 (4 lines); case 0x191: operand 1 stored in base.rotation.y
+local_190	new_rotation_z	L584-607 (4 lines); case 0x191: operand 2 stored in base.rotation.z
+local_19c	rotation_speed_x	L612-633 (4 lines); case 0x19f: operand 0 passed to set_rotation_speed
+local_198	rotation_speed_y	L613-633 (4 lines); case 0x19f: operand 1 passed to set_rotation_speed
+local_194	rotation_speed_z	L614-633 (4 lines); case 0x19f: operand 2 passed to set_rotation_speed
+local_1a4	scale_speed_x	L637-651 (4 lines); case 0x1a0: operand 0 passed to set_scale_speed
+local_1a0	scale_speed_y	L638-651 (4 lines); case 0x1a0: operand 1 passed to set_scale_speed
+local_1a8	linear_fade_duration	L655-666 (4 lines); case 0x1a1: operand 1 duration for interpolate_channel with mode 0
+local_cf	linear_fade_start_alpha	L656-666 (3 lines); case 0x1a1: current color_channels.alpha as interpolation start
+local_ce	linear_fade_target_alpha	L657-666 (3 lines); case 0x1a1: operand 0 low byte as interpolation end
+local_1cc	new_offset_x	L701-722 (4 lines); case 0x1b9: operand 0 of the new position_offset
+local_1c8	new_offset_y	L702-722 (4 lines); case 0x1b9: operand 1 of the new position_offset
+local_1c4	new_offset_z	L703-722 (4 lines); case 0x1b9: operand 2 of the new position_offset
+local_1d0	new_anchor_offset_x	L727-734 (4 lines); case 0x1b4: operand 0 stored in anchor_offset.x
+local_1d4	new_anchor_offset_y	L726-741 (4 lines); case 0x1b4: operand 1 stored in anchor_offset.y
+local_1d8	new_rotation_order	L745-752 (4 lines); case 0x1b5: operand 0 stored in orientation_bits.rotation_order
+local_1dc	wait_frames	L757-764 (4 lines); case 0x6: operand 0 subtracted from script_time (wait)
+local_f0	fallback_interrupt_label	L771-812 (5 lines); case 0x3/0x4 run_interrupt: last opcode-5 label with operand -1, used when no exact label matches
+local_1e0	fallback_interrupt_offset	L775-813 (4 lines); case 0x3/0x4 run_interrupt: byte offset of the fallback label
+local_dc	interrupt_scan_offset	L776-822 (7 lines); case 0x3/0x4 run_interrupt: running byte offset while scanning, then the new instruction_offset
+local_614	interrupt_scan_file	L773-789 (3 lines); case 0x3/0x4 run_interrupt: previous_file() whose script is scanned for the label
+local_610	interrupt_scan_script_index	L774-789 (3 lines); case 0x3/0x4 run_interrupt: copy of base.script_index for the scan
+local_1e4	new_u_scroll_speed	L845-852 (4 lines); case 0x1a9: operand 0 stored in base.u_scroll_speed
+local_1e8	new_v_scroll_speed	L857-864 (4 lines); case 0x1aa: operand 0 stored in base.v_scroll_speed
+local_1ec	move_duration	L886-895 (4 lines); case 0x197: operand 0 position_interpolation duration
+local_1fc	polar_move_duration	L933-942 (4 lines); case 0x1b1: operand 0 duration of the polar position move
+local_b4	polar_move_end	L960-971 (4 lines); case 0x1b1: polar(angle, radius) end point for position_interpolation
+local_90	bezier_start_tangent	L977-1028 (5 lines); case 0x1a4: operands 1-3 start tangent (Bezier mode 8)
+local_9c	bezier_end_tangent	L978-1030 (5 lines); case 0x1a4: operands 7-9 end tangent
+local_20c	bezier_start_tangent_y	L983-993 (4 lines); case 0x1a4: operand 2 copied into the start tangent y
+local_210	bezier_start_tangent_z	L982-1000 (4 lines); case 0x1a4: operand 3 copied into the start tangent z
+local_214	bezier_end_tangent_x	L981-1007 (4 lines); case 0x1a4: operand 7 copied into the end tangent x
+local_218	bezier_end_tangent_y	L980-1014 (4 lines); case 0x1a4: operand 8 copied into the end tangent y
+local_21c	bezier_end_tangent_z	L976-1021 (4 lines); case 0x1a4: operand 9 copied into the end tangent z
+local_670	rgb_fade_mode	L1058-1079 (3 lines); case 0x198: operand 1 interpolation mode for interpolate_primary_rgb
+local_23c	rgb_fade_duration	L1059-1079 (4 lines); case 0x198: operand 0 duration for interpolate_primary_rgb
+local_674	alpha_fade_mode	L1083-1101 (3 lines); case 0x199: operand 1 interpolation mode for interpolate_channel
+local_244	alpha_fade_duration	L1084-1101 (4 lines); case 0x199: operand 0 duration
+local_240	alpha_fade_target	L1085-1101 (4 lines); case 0x199: operand 2 end alpha
+local_d0	alpha_fade_start	L1086-1101 (3 lines); case 0x199: current color_channels.alpha as start
+local_678	secondary_rgb_fade_mode	L1105-1126 (3 lines); case 0x19d: operand 1 interpolation mode for interpolate_rgb
+local_254	secondary_rgb_fade_duration	L1106-1126 (4 lines); case 0x19d: operand 0 duration
+local_67c	secondary_alpha_fade_mode	L1130-1148 (3 lines); case 0x19e: operand 1 interpolation mode for interpolate_secondary_alpha
+local_25c	secondary_alpha_fade_duration	L1131-1148 (4 lines); case 0x19e: operand 0 duration
+local_258	secondary_alpha_fade_target	L1132-1148 (4 lines); case 0x19e: operand 2 end alpha
+local_d1	secondary_alpha_fade_start	L1133-1148 (3 lines); case 0x19e: current secondary alpha as start
+local_27c	target_scale_x	L1213-1234 (4 lines); case 0x19c: operand 2 end scale x for interpolate_scale_range
+local_278	target_scale_y	L1214-1234 (4 lines); case 0x19c: operand 3 end scale y
+local_288	target_secondary_scale_x	L1241-1262 (4 lines); case 0x1b3: operand 2 end value for interpolate_secondary_scale
+local_284	target_secondary_scale_y	L1242-1262 (4 lines); case 0x1b3: operand 3 end value
+local_294	target_uv_scale_x	L1269-1290 (4 lines); case 0x1ae: operand 2 end value for interpolate_uv_scale
+local_290	target_uv_scale_y	L1270-1290 (4 lines); case 0x1ae: operand 3 end value
+local_29c	u_scroll_fade_duration	L1297-1306 (4 lines); case 0x1ab: operand 0 duration of u_scroll_speed_interpolation
+local_6ec	v_scroll_interpolation	L1331-1340 (2 lines); case 0x1ac: pointer to base.v_scroll_speed_interpolation used for set_duration
+local_2a4	v_scroll_fade_duration	L1332-1340 (4 lines); case 0x1ac: operand 0 duration of v_scroll_speed_interpolation
+local_2ac	texture_circle_segment_count	L1375-1383 (4 lines); case 0x258: operand 0 vertex-pair count, animation mode 9
+local_2b0	textured_mesh_segment_count	L1387-1395 (4 lines); case 0x279: operand 0 vertex-pair count, animation mode 47 (also stored in int_var0)
+local_2bc	texture_arc_even_segment_count	L1410-1418 (4 lines); case 0x259: operand 0 vertex-pair count, animation mode 13
+local_2c0	texture_arc_segment_count	L1422-1430 (4 lines); case 0x25a: operand 0 vertex-pair count, animation mode 14
+local_2c4	texture_cylinder_segment_count	L1434-1442 (4 lines); case 0x261: operand 0 world-textured vertex-pair count, animation mode 24
+local_2c8	texture_ring_segment_count	L1446-1454 (4 lines); case 0x262: operand 0 world-textured vertex-pair count, animation mode 25
+local_2cc	continuous_screen_uv_value	L1469-1476 (4 lines); case 0x1a3: operand 0 stored in state_bits.continuous_screen_uv
+local_2d0	rect_width	L1481-1489 (4 lines); case 0x25b: sprite_size.x for mode 16 draw_rect
+local_2d4	rect_height	L1480-1496 (4 lines); case 0x25b: sprite_size.y for mode 16 draw_rect
+local_2d8	gradient_rect_width	L1501-1509 (4 lines); case 0x25e: sprite_size.x for mode 20 two-color draw_rect
+local_2dc	gradient_rect_height	L1500-1516 (4 lines); case 0x25e: sprite_size.y for mode 20
+local_2e0	outlined_rect_width	L1521-1529 (4 lines); case 0x25f: sprite_size.x for mode 21 draw_outlined_rect
+local_2e4	outlined_rect_height	L1520-1536 (4 lines); case 0x25f: sprite_size.y for mode 21
+local_2e8	gradient_outlined_rect_width	L1541-1549 (4 lines); case 0x260: sprite_size.x for mode 22 two-color draw_outlined_rect
+local_2ec	gradient_outlined_rect_height	L1540-1556 (4 lines); case 0x260: sprite_size.y for mode 22
+local_2f0	line_length	L1561-1569 (4 lines); case 0x265: sprite_size.x, the width passed to mode 26 draw_two_point_line
+local_2f4	line_height	L1560-1576 (4 lines); case 0x265: sprite_size.y for mode 26 (not passed to draw_two_point_line)
+local_2f8	closed_strip_rect_width	L1581-1589 (4 lines); case 0x264: sprite_size.x for mode 27 draw_closed_line_strip
+local_2fc	closed_strip_rect_height	L1580-1596 (4 lines); case 0x264: sprite_size.y for mode 27
+local_300	polygon_radius	L1601-1609 (4 lines); case 0x25c: sprite_size.x for mode 17 draw_simple_fan
+local_304	polygon_segment_count	L1600-1616 (4 lines); case 0x25c: int_var0 (draw_shape_count) for mode 17
+local_308	rounded_fan_width	L1623-1631 (4 lines); case 0x26f: sprite_size.x for mode 37 draw_rounded_fan
+local_30c	rounded_fan_height	L1622-1638 (4 lines); case 0x26f: sprite_size.y for mode 37
+local_310	rounded_fan_corner_radius	L1621-1645 (4 lines); case 0x26f: float_var0 (rounded_shape_radius) for mode 37
+local_314	rounded_fan_segment_count	L1620-1652 (4 lines); case 0x26f: int_var0 (draw_shape_count) for mode 37
+local_318	rounded_line_width	L1659-1667 (4 lines); case 0x270: sprite_size.x for mode 38 draw_rounded_line
+local_31c	rounded_line_height	L1658-1674 (4 lines); case 0x270: sprite_size.y for mode 38
+local_320	rounded_line_corner_radius	L1657-1681 (4 lines); case 0x270: float_var0 (rounded_shape_radius) for mode 38
+local_324	rounded_line_segment_count	L1656-1688 (4 lines); case 0x270: int_var0 (draw_shape_count) for mode 38
+local_328	rounded_ring_width	L1696-1704 (4 lines); case 0x271: sprite_size.x for mode 39 draw_ring
+local_32c	rounded_ring_height	L1695-1711 (4 lines); case 0x271: sprite_size.y for mode 39
+local_330	rounded_ring_corner_radius	L1694-1718 (4 lines); case 0x271: float_var0 (ring_center_radius) for mode 39
+local_334	rounded_ring_band_width	L1693-1725 (4 lines); case 0x271: float_var1 (ring_thickness) for mode 39
+local_338	rounded_ring_segment_count	L1692-1732 (4 lines); case 0x271: int_var0 (draw_shape_count) for mode 39
+local_33c	outer_rounded_ring_width	L1740-1748 (4 lines); case 0x272: sprite_size.x for mode 40 (ring offset outward by half thickness)
+local_340	outer_rounded_ring_height	L1739-1755 (4 lines); case 0x272: sprite_size.y for mode 40
+local_344	outer_rounded_ring_corner_radius	L1738-1762 (4 lines); case 0x272: float_var0 (ring_center_radius) for mode 40
+local_348	outer_rounded_ring_band_width	L1737-1769 (4 lines); case 0x272: float_var1 (ring_thickness) for mode 40
+local_34c	outer_rounded_ring_segment_count	L1736-1776 (4 lines); case 0x272: int_var0 for mode 40
+local_350	inner_rounded_ring_width	L1784-1792 (4 lines); case 0x273: sprite_size.x for mode 41 (ring offset inward by half thickness)
+local_354	inner_rounded_ring_height	L1783-1799 (4 lines); case 0x273: sprite_size.y for mode 41
+local_358	inner_rounded_ring_corner_radius	L1782-1806 (4 lines); case 0x273: float_var0 (ring_center_radius) for mode 41
+local_35c	inner_rounded_ring_band_width	L1781-1813 (4 lines); case 0x273: float_var1 (ring_thickness) for mode 41
+local_360	inner_rounded_ring_segment_count	L1780-1820 (4 lines); case 0x273: int_var0 for mode 41
+local_364	polygon_outline_radius	L1825-1833 (4 lines); case 0x25d: sprite_size.x for mode 18 draw_simple_line
+local_368	polygon_outline_segment_count	L1824-1840 (4 lines); case 0x25d: int_var0 for mode 18
+local_36c	ring_radius	L1846-1854 (4 lines); case 0x263: sprite_size.x for mode 19 draw_polar_strip
+local_370	ring_band_width	L1845-1861 (4 lines); case 0x263: sprite_size.y (strip thickness) for mode 19
+local_374	ring_segment_count	L1844-1868 (4 lines); case 0x263: int_var0 for mode 19
+local_378	outer_ring_radius	L1874-1882 (4 lines); case 0x267: sprite_size.x for mode 29 (polar strip widened by half thickness)
+local_37c	outer_ring_band_width	L1873-1889 (4 lines); case 0x267: sprite_size.y for mode 29
+local_380	outer_ring_segment_count	L1872-1896 (4 lines); case 0x267: int_var0 for mode 29
+local_384	inner_ring_radius	L1902-1910 (4 lines); case 0x268: sprite_size.x for mode 30 (polar strip narrowed by half thickness)
+local_388	inner_ring_band_width	L1901-1917 (4 lines); case 0x268: sprite_size.y for mode 30
+local_38c	inner_ring_segment_count	L1900-1924 (4 lines); case 0x268: int_var0 for mode 30
+local_390	elliptic_fan_radius	L1929-1937 (4 lines); case 0x269: sprite_size.x for mode 31 draw_elliptic_fan
+local_394	elliptic_fan_segment_count	L1928-1944 (4 lines); case 0x269: int_var0 for mode 31
+local_398	elliptic_line_radius	L1949-1957 (4 lines); case 0x26b: sprite_size.x for mode 33 draw_elliptic_line
+local_39c	elliptic_line_segment_count	L1948-1964 (4 lines); case 0x26b: int_var0 for mode 33
+local_3a0	rotated_ring_radius	L1970-1978 (4 lines); case 0x26c: sprite_size.x for mode 34 draw_rotated_ring
+local_3a4	rotated_ring_band_width	L1969-1985 (4 lines); case 0x26c: sprite_size.y for mode 34
+local_3a8	rotated_ring_segment_count	L1968-1992 (4 lines); case 0x26c: int_var0 for mode 34
+local_3ac	outer_rotated_ring_radius	L1998-2006 (4 lines); case 0x26d: sprite_size.x for mode 35 (rotated ring widened by half thickness)
+local_3b0	outer_rotated_ring_band_width	L1997-2013 (4 lines); case 0x26d: sprite_size.y for mode 35
+local_3b4	outer_rotated_ring_segment_count	L1996-2020 (4 lines); case 0x26d: int_var0 for mode 35
+local_3b8	inner_rotated_ring_radius	L2026-2034 (4 lines); case 0x26e: sprite_size.x for mode 36 (rotated ring narrowed by half thickness)
+local_3bc	inner_rotated_ring_band_width	L2025-2041 (4 lines); case 0x26e: sprite_size.y for mode 36
+local_3c0	inner_rotated_ring_segment_count	L2024-2048 (4 lines); case 0x26e: int_var0 for mode 36
+local_3c4	alternating_fan_radius	L2053-2061 (4 lines); case 0x274: sprite_size.x for mode 42 draw_alternate_fan
+local_3c8	alternating_fan_point_count	L2052-2068 (4 lines); case 0x274: operand doubled into int_var0 for mode 42
+local_3cc	alternating_line_radius	L2073-2081 (4 lines); case 0x275: sprite_size.x for mode 43 draw_alternate_line
+local_3d0	alternating_line_point_count	L2072-2088 (4 lines); case 0x275: operand doubled into int_var0 for mode 43
+local_3d4	alternating_strip_radius	L2094-2102 (4 lines); case 0x276: sprite_size.x for mode 44 draw_alternate_strip
+local_3d8	alternating_strip_band_width	L2093-2109 (4 lines); case 0x276: sprite_size.y for mode 44
+local_3dc	alternating_strip_point_count	L2092-2116 (4 lines); case 0x276: operand doubled into int_var0 for mode 44
+local_3e0	outer_alternating_strip_radius	L2122-2130 (4 lines); case 0x277: sprite_size.x for mode 45 (strip widened by half thickness)
+local_3e4	outer_alternating_strip_band_width	L2121-2137 (4 lines); case 0x277: sprite_size.y for mode 45
+local_3e8	outer_alternating_strip_point_count	L2120-2144 (4 lines); case 0x277: operand doubled into int_var0 for mode 45
+local_3ec	inner_alternating_strip_radius	L2150-2158 (4 lines); case 0x278: sprite_size.x for mode 46 (strip narrowed by half thickness)
+local_3f0	inner_alternating_strip_band_width	L2149-2165 (4 lines); case 0x278: sprite_size.y for mode 46
+local_3f4	inner_alternating_strip_point_count	L2148-2172 (4 lines); case 0x278: operand doubled into int_var0 for mode 46
+local_3f8	triangle_width	L2177-2185 (4 lines); case 0x266: sprite_size.x for mode 28 draw_triangle
+local_3fc	triangle_height	L2176-2192 (4 lines); case 0x266: sprite_size.y for mode 28
+local_400	detached_from_root_value	L2200-2207 (4 lines); case 0x1fb: operand 0 stored in state_bits.detached_from_root
+local_404	address_mode_u_value	L2212-2219 (4 lines); case 0x138: operand 0 stored in orientation_bits.address_mode_u
+local_408	address_mode_v_value	L2211-2226 (4 lines); case 0x138: operand 1 stored in script_bits.address_mode_v
+local_40c	new_scale_mode	L2230-2237 (4 lines); case 0x139: operand 0 stored in flags.scale_mode
+local_410	inherit_root_rotation_value	L2242-2249 (4 lines); case 0x13a: operand 0 stored in state_bits.inherit_root_rotation
+local_414	inherit_root_scale_value	L2253-2260 (4 lines); case 0x13e: operand 0 stored in state_bits.inherit_root_scale
+local_418	int_set_value	L2264-2271 (4 lines); case 0x64: operand 1 written to the integer variable (iset)
+local_41c	float_set_value	L2275-2282 (4 lines); case 0x65: operand 1 written to the float variable (fset)
+local_420	int_sum_lhs	L2287-2300 (4 lines); case 0x70: operand 1 of a = b + c (iadd3)
+local_424	int_sum_rhs	L2286-2300 (4 lines); case 0x70: operand 2 of a = b + c
+local_428	float_sum_lhs	L2305-2318 (4 lines); case 0x71: operand 1 of a = b + c (fadd3)
+local_42c	float_sum_rhs	L2304-2318 (4 lines); case 0x71: operand 2 of a = b + c
+local_430	int_difference_lhs	L2323-2336 (4 lines); case 0x72: operand 1 of a = b - c (isub3)
+local_434	int_difference_rhs	L2322-2336 (4 lines); case 0x72: operand 2 of a = b - c
+local_438	float_difference_lhs	L2341-2354 (4 lines); case 0x73: operand 1 of a = b - c (fsub3)
+local_43c	float_difference_rhs	L2340-2354 (4 lines); case 0x73: operand 2 of a = b - c
+local_440	int_product_lhs	L2359-2372 (4 lines); case 0x74: operand 1 of a = b * c (imul3)
+local_444	int_product_rhs	L2358-2372 (4 lines); case 0x74: operand 2 of a = b * c
+local_448	float_product_lhs	L2377-2390 (4 lines); case 0x75: operand 1 of a = b * c (fmul3)
+local_44c	float_product_rhs	L2376-2390 (4 lines); case 0x75: operand 2 of a = b * c
+local_450	int_quotient_lhs	L2395-2408 (4 lines); case 0x76: operand 1 of a = b / c (idiv3)
+local_454	int_quotient_rhs	L2394-2408 (4 lines); case 0x76: operand 2 of a = b / c
+local_458	float_quotient_lhs	L2413-2426 (4 lines); case 0x77: operand 1 of a = b / c (fdiv3)
+local_45c	float_quotient_rhs	L2412-2426 (4 lines); case 0x77: operand 2 of a = b / c
+local_460	int_remainder_lhs	L2431-2444 (4 lines); case 0x78: operand 1 of a = b % c (imod3)
+local_464	int_remainder_rhs	L2430-2444 (4 lines); case 0x78: operand 2 of a = b % c
+local_46c	float_remainder_lhs	L2449-2463 (4 lines); case 0x79: operand 1 of a = fmod(b, c) (fmod3)
+local_468	float_remainder_rhs	L2450-2463 (4 lines); case 0x79: operand 2 of a = fmod(b, c)
+local_720	float_remainder_result	L2448-2464 (3 lines); case 0x79: floating_remainder result written to operand 0
+local_474	int_add_target	L2468-2477 (3 lines); case 0x66: integer_argument pointer updated by += (iadd)
+local_470	int_add_operand	L2469-2477 (4 lines); case 0x66: operand 1 added to the target
+local_47c	float_add_target	L2481-2490 (3 lines); case 0x67: float_argument pointer updated by += (fadd)
+local_478	float_add_operand	L2482-2490 (4 lines); case 0x67: operand 1 added to the target
+local_484	int_subtract_target	L2494-2503 (3 lines); case 0x68: integer_argument pointer updated by -= (isub)
+local_480	int_subtract_operand	L2495-2503 (4 lines); case 0x68: operand 1 subtracted from the target
+local_48c	float_subtract_target	L2507-2516 (3 lines); case 0x69: float_argument pointer updated by -= (fsub)
+local_488	float_subtract_operand	L2508-2516 (4 lines); case 0x69: operand 1 subtracted from the target
+local_494	int_multiply_target	L2520-2529 (3 lines); case 0x6a: integer_argument pointer updated by *= (imul)
+local_490	int_multiply_operand	L2521-2529 (4 lines); case 0x6a: operand 1 multiplier
+local_49c	float_multiply_target	L2533-2542 (3 lines); case 0x6b: float_argument pointer updated by *= (fmul)
+local_498	float_multiply_operand	L2534-2542 (4 lines); case 0x6b: operand 1 multiplier
+local_4a4	int_divide_target	L2546-2555 (3 lines); case 0x6c: integer_argument pointer updated by /= (idiv)
+local_4a0	int_divide_operand	L2547-2555 (4 lines); case 0x6c: operand 1 divisor
+local_4ac	float_divide_target	L2559-2568 (3 lines); case 0x6d: float_argument pointer updated by /= (fdiv)
+local_4a8	float_divide_operand	L2560-2568 (4 lines); case 0x6d: operand 1 divisor
+local_4b4	int_modulo_target	L2572-2581 (3 lines); case 0x6e: integer_argument pointer updated by %= (imod)
+local_4b0	int_modulo_operand	L2573-2581 (4 lines); case 0x6e: operand 1 divisor
+local_4bc	float_modulo_current	L2586-2600 (4 lines); case 0x6f: operand 0 current value read before fmod (fmod)
+local_4b8	float_modulo_operand	L2587-2600 (4 lines); case 0x6f: operand 1 divisor
+local_724	float_modulo_result	L2585-2601 (3 lines); case 0x6f: floating_remainder result written back to operand 0
+local_4c0	random_int_limit	L2606-2613 (4 lines); case 0x7a: operand 1 bound for progress_random.bounded
+local_728	random_int_result	L2605-2614 (3 lines); case 0x7a: random integer written to operand 0
+local_4c4	random_float_range	L2619-2626 (4 lines); case 0x7b: operand 1 range for progress_random.range
+local_72c	random_float_result	L2618-2627 (3 lines); case 0x7b: random float written to operand 0
+local_4c8	sine_input	L2632-2639 (4 lines); case 0x7c: operand 1 passed to scalar_math::sine
+local_730	sine_result	L2631-2640 (3 lines); case 0x7c: sine written to operand 0
+local_4cc	cosine_input	L2645-2652 (4 lines); case 0x7d: operand 1 passed to scalar_math::cosine
+local_734	cosine_result	L2644-2653 (3 lines); case 0x7d: cosine written to operand 0
+local_4d0	tangent_input	L2658-2665 (4 lines); case 0x7e: operand 1 passed to native_tan_439850
+local_738	tangent_result	L2657-2666 (3 lines); case 0x7e: tangent written to operand 0
+local_4d4	arccosine_input	L2671-2678 (4 lines); case 0x7f: operand 1 passed to scalar_math::arccosine
+local_73c	arccosine_result	L2670-2679 (3 lines); case 0x7f: arccosine written to operand 0
+local_4d8	arctangent_input	L2684-2691 (4 lines); case 0x80: operand 1 passed to scalar_math::arctangent_single
+local_740	arctangent_result	L2683-2692 (3 lines); case 0x80: arctangent written to operand 0
+local_4dc	angle_to_normalize	L2697-2704 (4 lines); case 0x81: operand 0 passed to add_angles(angle, 0)
+local_744	normalized_angle	L2696-2705 (3 lines); case 0x81: add_angles result written back to operand 0
+local_74c	polar_x_target	L2709-2731 (3 lines); case 0x82: float_argument for operand 0 receiving the x component
+local_748	polar_y_target	L2710-2731 (3 lines); case 0x82: float_argument for operand 1 receiving the y component
+local_4e4	polar_angle	L2711-2731 (4 lines); case 0x82: operand 2 angle passed to polar_components
+local_4e0	polar_radius	L2712-2731 (4 lines); case 0x82: operand 3 radius passed to polar_components
+local_4f0	random_inner_radius	L2737-2745 (3 lines); case 0x83: operand 2 lower radius bound (paired with sampled_outer_radius)
+local_75c	random_radius	L2736-2747 (3 lines); case 0x83: radius sampled between inner and outer bounds
+local_760	random_angle	L2735-2747 (3 lines); case 0x83: progress_random.radians() angle
+local_c0	random_circle_point	L2738-2749 (4 lines); case 0x83: polar(angle, radius) result whose x/y go to operands 0/1
+local_4f4	int_equal_lhs	L2780-2793 (4 lines); case 0xca: operand 0 of the ieq jump
+local_4f8	int_equal_rhs	L2779-2793 (4 lines); case 0xca: operand 1 of the ieq jump
+local_4fc	float_equal_lhs	L2798-2811 (4 lines); case 0xcb: operand 0 of the feq jump
+local_500	float_equal_rhs	L2797-2811 (4 lines); case 0xcb: operand 1 of the feq jump
+local_504	int_not_equal_lhs	L2816-2829 (4 lines); case 0xcc: operand 0 of the ine jump
+local_508	int_not_equal_rhs	L2815-2829 (4 lines); case 0xcc: operand 1 of the ine jump
+local_50c	float_not_equal_lhs	L2834-2847 (4 lines); case 0xcd: operand 0 of the fne jump
+local_510	float_not_equal_rhs	L2833-2847 (4 lines); case 0xcd: operand 1 of the fne jump
+local_514	int_less_lhs	L2852-2865 (4 lines); case 0xce: operand 0 of the ilt jump
+local_518	int_less_rhs	L2851-2865 (4 lines); case 0xce: operand 1 of the ilt jump
+local_520	float_less_lhs	L2869-2883 (4 lines); case 0xcf: operand 0 of the flt jump
+local_51c	float_less_rhs	L2870-2883 (4 lines); case 0xcf: operand 1 of the flt jump
+local_524	int_less_equal_lhs	L2888-2901 (4 lines); case 0xd0: operand 0 of the ile jump
+local_528	int_less_equal_rhs	L2887-2901 (4 lines); case 0xd0: operand 1 of the ile jump
+local_530	float_less_equal_lhs	L2905-2919 (4 lines); case 0xd1: operand 0 of the fle jump
+local_52c	float_less_equal_rhs	L2906-2919 (4 lines); case 0xd1: operand 1 of the fle jump
+local_534	int_greater_lhs	L2924-2937 (4 lines); case 0xd2: operand 0 of the igt jump
+local_538	int_greater_rhs	L2923-2937 (4 lines); case 0xd2: operand 1 of the igt jump
+local_53c	float_greater_lhs	L2942-2955 (4 lines); case 0xd3: operand 0 of the fgt jump
+local_540	float_greater_rhs	L2941-2955 (4 lines); case 0xd3: operand 1 of the fgt jump
+local_544	int_greater_equal_lhs	L2960-2973 (4 lines); case 0xd4: operand 0 of the ige jump
+local_548	int_greater_equal_rhs	L2959-2973 (4 lines); case 0xd4: operand 1 of the ige jump
+local_54c	float_greater_equal_lhs	L2978-2991 (4 lines); case 0xd5: operand 0 of the fge jump
+local_550	float_greater_equal_rhs	L2977-2991 (4 lines); case 0xd5: operand 1 of the fge jump

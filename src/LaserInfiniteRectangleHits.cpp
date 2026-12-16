@@ -9,30 +9,22 @@
 #include <cstring>
 
 namespace th20 {
-extern const float native_sixteen;
-extern const float native_two;
-extern const float native_four, native_three, native_one;
-extern const float native_eight_56d7bc;
-extern const float native_card_y_edge_96_56fe7c;
-extern const float native_laser_enemy_sprite_scale_571788;
-extern const float native_laser_weight_speed_high_56f7a8;
-extern const float native_eighty_56fa30;
 
 std::int32_t LaserInfiniteInf::count_rectangle_hits(
-    const Vector3& center, const Vector3& size, float direction,
+    const FVector& center, const FVector& size, float direction,
     std::int32_t, std::int32_t argument, std::int32_t* enemy_overlap) {
-    if (argument != 0 && field_6cc != 0) return 0;
+    if (argument != 0 && cancel_protection_frames != 0) return 0;
 
     std::int32_t hit_count = 0;
     std::int32_t segment_count = 0;
-    Vector3 sample_position;
-    Vector3 half_size;
-    Vector3 local_position;
-    Vector3 step;
-    Vector3 local_step;
-    const Vector3 base_position_snapshot = this->position;
-    float distance = native_sixteen / native_two;
-    // The native counting path retains its sampled mask without publishing it.
+    FVector sample_position;
+    FVector half_size;
+    FVector local_position;
+    FVector step;
+    FVector local_step;
+    const FVector base_position_snapshot = this->position;
+    float distance = 16.0f / 2.0f;
+    // The counting path fills its mask but never publishes it.
     std::uint8_t segment_mask[512];
     std::memset(segment_mask, 0, sizeof(segment_mask));
 
@@ -41,25 +33,25 @@ std::int32_t LaserInfiniteInf::count_rectangle_hits(
     rotate_xy(local_position, local_position, direction);
     polar(local_step, normalize_angle(angle + direction), 16.0f / 2.0f);
     local_step.z = 0.0f;
-    half_size = size / native_two;
+    half_size = size / 2.0f;
     local_position += local_step;
-    polar(step, angle, native_sixteen / native_two);
+    polar(step, angle, 16.0f / 2.0f);
     step.z = 0.0f;
     sample_position = this->position + step;
     sample_position.z = 0.0f;
     step += step;
 
-    while (native_sixteen / native_two + distance <= field_74) {
+    while (16.0f / 2.0f + distance <= length) {
         if (*enemy_overlap == 0) {
-            float enemy_height = context->enemy_controller()->selected(0)->animation(0)->sprite_data()->extent_48 *
-                native_laser_enemy_sprite_scale_571788;
-            float enemy_width = context->enemy_controller()->selected(0)->animation(0)->sprite_data()->extent_4c *
-                native_laser_enemy_sprite_scale_571788;
+            float enemy_height = context->enemy_controller()->selected(0)->animation(0)->sprite_data()->height *
+                0.75f;
+            float enemy_width = context->enemy_controller()->selected(0)->animation(0)->sprite_data()->width *
+                0.75f;
             float enemy_y = context->enemy_controller()->selected(0)->position_ref().y;
             float enemy_x = context->enemy_controller()->selected(0)->position_ref().x;
             if (geometry::rectangle_circle(enemy_x, enemy_y, enemy_width, enemy_height,
                     0.0f, sample_position.x, sample_position.y,
-                    native_sixteen / native_two)) {
+                    16.0f / 2.0f)) {
                 *enemy_overlap = 1;
             }
         }
@@ -71,21 +63,21 @@ std::int32_t LaserInfiniteInf::count_rectangle_hits(
             segment_mask[segment_count] = 1;
             ++hit_count;
             std::int32_t weight = 18;
-            if (speed >= native_card_y_edge_96_56fe7c) {
+            if (width >= 96.0f) {
                 weight = static_cast<std::int32_t>(weight +
-                    (native_card_y_edge_96_56fe7c - native_sixteen) / native_eighty_56fa30 *
-                    native_three + native_one);
-            } else if (speed >= native_sixteen && speed < native_card_y_edge_96_56fe7c) {
+                    (96.0f - 16.0f) / 8e+01f *
+                    3.0f + 1.0f);
+            } else if (width >= 16.0f && width < 96.0f) {
                 weight = static_cast<std::int32_t>(weight +
-                    (speed - native_sixteen) / native_eighty_56fa30 *
-                    native_three + native_one);
+                    (width - 16.0f) / 8e+01f *
+                    3.0f + 1.0f);
             }
-            context->laser_controller()->field_4c += weight;
+            context->laser_controller()->hit_weight += weight;
         }
 infinite_rectangle_hit_tail:
         sample_position += step;
         local_position += local_step;
-        distance += native_sixteen;
+        distance += 16.0f;
         ++segment_count;
     }
     return hit_count;

@@ -4,9 +4,9 @@
 #include <cstddef>
 #include <new>
 
-// The global template name is observed in the native EtamaArgInf control-block
-// RTTI. Raw allocation and release both use process lock slot 1. Conversion is
-// potentially throwing in the native control-block exception protocol.
+// Allocator named in the EtamaArgInf control-block RTTI. Allocation and
+// release both take process lock slot 1. The converting constructor is not
+// noexcept.
 template<class T>
 struct DebugAllocator {
     using value_type = T;
@@ -25,7 +25,7 @@ struct DebugAllocator {
         ::operator delete(memory);
     }
 
-    // Every specialization uses the same process allocation/release protocol.
+    // All specializations share the same heap, so they compare equal.
     template<class U> bool operator==(const DebugAllocator<U>&) const noexcept {
         return true;
     }

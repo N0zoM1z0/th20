@@ -15,7 +15,7 @@ public: \
     void initialize_passive() override; \
     int script_variant() override; \
     void start_phase() override; \
-    int update_phase() override; \
+    int OnStoneAttack() override; \
     std::uint8_t passive_active() override; \
 };
 

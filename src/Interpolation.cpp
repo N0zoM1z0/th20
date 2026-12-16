@@ -1,3 +1,4 @@
+#include "AnimationProtocol.hpp"
 #include "Interpolation.hpp"
 #include "Easing.hpp"
 
@@ -23,8 +24,8 @@ template<class T> void Interpolation<T>::set_end(const T& value) {
     end = value;
 }
 
-// Original Bullet +0x420 Vector3 and +0x474 float interpolation command
-// setters. These are genuine members on the same native typed instance.
+// Tangent setters, used by the bullet commands on Bullet::position_interpolation
+// (FVector) and Bullet::scale_interpolation (float).
 template<class T> void Interpolation<T>::set_tangent_start(const T& value) {
     tangent_start = value;
 }
@@ -60,19 +61,19 @@ template<class T> T Interpolation<T>::sample() {
         if (timer.at_least(duration)) {
             timer = duration;
             stop();
-            if (mode != 7 && mode != 17) return end;
+            if (mode != easing_mode::constant_velocity && mode != easing_mode::constant_acceleration) return end;
             else return start;
         }
     } else if (duration == 0) {
-        if (mode != 7 && mode != 17) return end;
+        if (mode != easing_mode::constant_velocity && mode != easing_mode::constant_acceleration) return end;
         else return start;
     }
-    if (mode == 7) {
+    if (mode == easing_mode::constant_velocity) {
         if constexpr (std::is_integral_v<T>)
             start = static_cast<T>(static_cast<std::uint32_t>(start) + static_cast<std::uint32_t>(end));
         else start = T(start) + end;
         current = start;
-    } else if (mode == 17) {
+    } else if (mode == easing_mode::constant_acceleration) {
         if constexpr (std::is_integral_v<T>) {
             start = static_cast<T>(static_cast<std::uint32_t>(start) + static_cast<std::uint32_t>(tangent_end));
             tangent_end = static_cast<T>(static_cast<std::uint32_t>(tangent_end) + static_cast<std::uint32_t>(end));
@@ -81,7 +82,7 @@ template<class T> T Interpolation<T>::sample() {
             tangent_end = tangent_end + end;
         }
         current = start;
-    } else if (mode == 8) {
+    } else if (mode == easing_mode::hermite) {
         const float t = timer.fraction() / static_cast<float>(duration);
         const float from_weight = (t-1.0f)*(t-1.0f)*(2.0f*t+1.0f);
         const float to_weight = t*t*(3.0f-2.0f*t);
@@ -104,12 +105,12 @@ template<class T> T Interpolation<T>::sample() {
 }
 
 template<class T> T Interpolation<T>::evaluate() {
-    if (mode == 7) {
+    if (mode == easing_mode::constant_velocity) {
         if constexpr (std::is_integral_v<T>)
             start = static_cast<T>(static_cast<std::uint32_t>(start) + static_cast<std::uint32_t>(end));
         else start = T(start) + end;
         current = start;
-    } else if (mode == 17) {
+    } else if (mode == easing_mode::constant_acceleration) {
         if constexpr (std::is_integral_v<T>) {
             start = static_cast<T>(static_cast<std::uint32_t>(start) + static_cast<std::uint32_t>(tangent_end));
             tangent_end = static_cast<T>(static_cast<std::uint32_t>(tangent_end) + static_cast<std::uint32_t>(end));
@@ -118,7 +119,7 @@ template<class T> T Interpolation<T>::evaluate() {
             tangent_end = tangent_end + end;
         }
         current = start;
-    } else if (mode == 8) {
+    } else if (mode == easing_mode::hermite) {
         const float t = timer.fraction() / static_cast<float>(duration);
         const float from_weight = (t-1.0f)*(t-1.0f)*(2.0f*t+1.0f);
         const float to_weight = t*t*(3.0f-2.0f*t);
@@ -147,6 +148,6 @@ template struct Interpolation<IntegerTriple>;
 template struct Interpolation<Angle>;
 template struct Interpolation<FogValue>;
 template struct Interpolation<Vector2>;
-template struct Interpolation<Vector3>;
+template struct Interpolation<FVector>;
 
 } // namespace th20

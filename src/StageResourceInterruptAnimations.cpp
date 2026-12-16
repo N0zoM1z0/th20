@@ -2,9 +2,9 @@
 
 namespace th20 {
 
-void StageResourceOwner::interrupt_animations(std::int32_t event) {
+void BackGroundInf::interrupt_animations(std::int32_t event) {
     if (primitive_animations != nullptr) {
-        Animation* animation = primitive_animations;
+        SprtInf* animation = primitive_animations;
         for (std::int32_t index = 0; index < file->animation_count; ++index) {
             animation->activate_display(event);
             ++animation;

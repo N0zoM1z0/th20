@@ -1,0 +1,40 @@
+# file	target	domain	(game flow, session, replay, menus, input, player and stones)
+*	replay_mode =	replay_mode
+*	->replay_mode =	replay_mode
+*	replay_mode_value() =	replay_mode
+src/GraphicsScenes.cpp	create_game_controller	replay_mode
+*	practice_mode =	practice_kind
+*	session.set_practice_mode	practice_kind
+*	session.clamped_stage() =	stage_number
+*	session.set_stage	stage_number
+*	session.set_stage_unclamped	stage_number
+src/ReplayRecordWrite.cpp	first_stage =	stage_number
+*	achievement_stage_mode =	achievement_challenge
+*	.music_mode =	sound_music_mode
+*	.startup_dialog_state =	startup_dialog_status
+*	loading_transition_state =	loading_transition
+src/TitleAchievements.cpp	keyboard_kind =	keyboard_sample
+src/TitlePlayerData.cpp	keyboard_kind =	keyboard_sample
+src/TitleInf.cpp	title_sample_keyboard(title_keyboard_keys) =	keyboard_sample
+*	movement_mode() =	player_movement_mode
+*	set_movement_mode	player_movement_mode
+src/ReplayRecordWrite.cpp	user->kind =	replay_user_block
+src/PlayerHit.cpp	stone->set_phase	stone_phase
+*	weapon_stone_info(0)->phase_value() =	stone_phase
+src/WeaponStoneUpdateMain.cpp	phase =	stone_phase
+src/WeaponStoneInfo.cpp	phase =	stone_phase
+src/WeaponStoneCompleteItemProgress.cpp	phase =	stone_phase
+src/WeaponStoneStageReset.cpp	phase =	stone_phase
+src/WeaponStoneRetirement.cpp	phase =	stone_phase
+src/WeaponStoneItemDrop.cpp	phase =	stone_phase
+src/PauseInfMenu.cpp	mode =	pause_mode
+src/PauseInfDraw.cpp	substate =	pause_menu_state
+src/HelpInfResources.cpp	state =	popup_state
+src/NoticeInfRuntime.cpp	state =	popup_state
+src/StoneMenuLifetime.cpp	state =	stone_menu_state
+src/StoneMenuTransition.cpp	state =	stone_menu_state
+src/StoneMenuInitialize.cpp	state =	stone_menu_state
+src/ItemSpawn.cpp	type =	item_type
+src/PlayerShotFrame.cpp	state =	player_shot_state
+src/PlayerShotMotionCallbacks.cpp	state =	player_shot_state
+src/KeyConfigBindings.cpp	kind =	input_device_kind

@@ -5,7 +5,7 @@
 
 namespace th20 {
 
-void LaserController::destroy_lasers() {
+void LaserInf::destroy_lasers() {
     {
         auto& list = active;
         auto it = list.begin();
@@ -19,7 +19,7 @@ void LaserController::destroy_lasers() {
     count = 0;
 }
 
-LaserController::~LaserController() {
+LaserInf::~LaserInf() {
     ecl_diagnostic_hint("shutdown LaserInf\n");
     process_chain->remove(update_node);
     process_chain->remove(draw_node);

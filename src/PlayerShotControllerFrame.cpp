@@ -1,30 +1,32 @@
+#include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "Player.hpp"
 #include "GameController.hpp"
 #include "WeaponStoneInfo.hpp"
 #include "HudGauge.hpp"
 #include "SoundInf.hpp"
 namespace th20 {
-extern void* native_scene_task_5c6114;
+extern void* current_stage_clear;
 std::int32_t PlayerShotController::update_frame() {
     {
-        flags_1255c.bits &= ~2u;
+        shot_flags.bits &= ~shot_controller_flag::shot_input_this_frame;
         if (!current_front->has_dialogue() &&
             !current_game_controller->primary_enemies_empty() &&
-            !native_scene_task_5c6114 &&
-            !current_game_controller->flag_7_value() &&
-            timer_12420.at_least(20) && context->player()->shot_enabled() &&
+            !current_stage_clear &&
+            !current_game_controller->stage_finish_requested() &&
+            startup_timer.at_least(20) && context->player()->shot_enabled() &&
             !context->player()->movement_mode() &&
             !context->player()->collision_expansion_enabled()) {
             update();
         } else {
-            timer_12400 = -1;
-            timer_12410 = -1;
-            field_12578 = 0;
-            byte_1257c = 0;
-            process_sound.cancel_effect(30);
-            process_sound.cancel_effect(55);
+            main_shot_timer = -1;
+            secondary_shot_timer = -1;
+            unread_shot_state = 0;
+            unread_shot_byte = 0;
+            process_sound.cancel_effect(sound_effect::shot_charge);
+            process_sound.cancel_effect(sound_effect::shot_charge_loop);
         }
-        context->weapon_stone_info()->update_shot_activity(timer_12400.equals(-1));
+        context->weapon_stone_info()->update_shot_activity(main_shot_timer.equals(-1));
     }
     std::int32_t count = 0;
     {
@@ -37,10 +39,10 @@ std::int32_t PlayerShotController::update_frame() {
             ++count;
         }
     }
-    field_12464 = count;
-    set_flag0(0);
-    timer_12420++;
-    timer_12580++;
+    active_shot_count = count;
+    set_options_rebuilt(0);
+    startup_timer++;
+    pattern_timer++;
     return 0;
 }
 }

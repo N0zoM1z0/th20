@@ -1,10 +1,10 @@
-// Whole native BulletController firing path, including shared ownership,
-// signed row/column traversal, early-stop status and positional sound.
+// Fire a shot pattern: emit every row/column bullet, stopping early when the
+// pool is full, then play the shot sound at the shot's position.
 #include "Bullet.hpp"
 #include "Player.hpp"
 #include "SoundInf.hpp"
 namespace th20 {
-int BulletController::fire(const ShotParameters& params, std::shared_ptr<ShotMetadata> metadata) {
+int BulletInf::fire(const ShotParameters& params, std::shared_ptr<ShotMetadata> metadata) {
     float base_angle = context->player()->direction_to(params.position);
     for (int row = 0; row < params.rows; ++row) {
         for (int col = 0; col < params.count; ++col) {

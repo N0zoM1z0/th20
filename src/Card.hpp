@@ -5,22 +5,25 @@
 #include "Vector3.hpp"
 
 namespace th20 {
-// Native construction clears this aggregate; bit 0 denotes an active spell.
-// Other bit meanings and the complete start/finish protocol remain open.
+// Spell card flags, cleared on construction. Bit 0 marks an active spell.
 struct CardFlags {
     union {
         std::uint32_t bits;
-        struct { std::uint32_t lower:8, bit_8:1, upper:23; } fields;
+        struct {
+            std::uint32_t active:1, bonus_available:1, info_displaced:1, bonus_frozen:1,
+                effect_removed:1, bomb_active:1, clock_running:1, timed_out:1, info_at_bottom:1,
+                keep_stage_background:1, :22;
+        } fields;
     };
 };
 
-// Actual CardInf owner: five typed handles, Timer, name, scalar state, two
-// aligned double clocks and a real Vector3. Alignment supplies the gaps.
-class Card final : public TaskInfo {
+// Spell card state: animation handles, timer, name, bonus, timing clocks
+// and effect position.
+class CardInf final : public TaskInf {
 public:
-    AnimationHandle background_handle;
-    AnimationHandle info_handles[3];
-    AnimationHandle effect_handle;
+    SprtID background_handle;
+    SprtID info_handles[3];
+    SprtID effect_handle;
     Timer age;
     char name[64];
     std::int32_t spell_index;
@@ -29,46 +32,53 @@ public:
     std::uint32_t capture_index, frames, last_frames;
     double start_time, elapsed;
     std::int32_t encoded_time;
-    Vector3 position;
-    std::uint32_t field_b8;
+    FVector position;
+    std::uint32_t unread_word;
     std::int32_t player_index;
     Context* context;
-    Card() noexcept;
+    CardInf() noexcept;
     std::int32_t initialize(std::int32_t index);
-    // Native cleanup is declared separately; construction is not disposal.
-    ~Card() override;
+    ~CardInf() override;
     void encode_time(std::int32_t seconds, std::int32_t hundredths);
     std::int32_t invalid_encoded_time();
     bool active();
-    std::uint32_t flag_3_value();
+    std::uint32_t bonus_frozen();
     bool reduces_enemy_damage();
     void request_phase_timeout();
     std::int32_t last_frames_value();
     void decode_time(std::int32_t* seconds, std::int32_t* hundredths);
-    void request_flag_3();
-    void request_flag_4();
-    void set_flag_8(std::uint32_t value);
-    // The full resource-owning start/finish bodies remain undefined.
-    void start_spell(std::int32_t index, const char* spell_name,
+    void freeze_bonus();
+    void remove_spell_effect();
+    void set_info_at_bottom(std::uint32_t value);
+    void Start(std::int32_t index, const char* spell_name,
                      std::int32_t duration, std::int32_t arg_3);
     void finish_spell();
-    // Valid index is 0 or 1. Binding does not publish or register callbacks.
+    // index is 0 or 1. Only binds the Context; registers nothing.
     void bind_context(std::int32_t index);
+    void refresh();
+    std::uint32_t info_at_bottom() const;
+    void clear_capture_effect_flag();
+    void set_keep_stage_background(std::uint32_t bit);
+    std::int32_t bonus_grace_elapsed() const;
+    std::uint32_t requires_extra_sound();
+    std::int32_t update();
+    std::int32_t draw();
+    void process_clock();
 };
-Card* card(std::int32_t index);
+CardInf* card(std::int32_t index);
 
 #if defined(_M_IX86)
-static_assert(sizeof(Card)==0xc8);
-static_assert(offsetof(Card,background_handle)==0x10);
-static_assert(offsetof(Card,info_handles)==0x14);
-static_assert(offsetof(Card,effect_handle)==0x20);
-static_assert(offsetof(Card,age)==0x24);
-static_assert(offsetof(Card,name)==0x34);
-static_assert(offsetof(Card,spell_flags)==0x78);
-static_assert(offsetof(Card,start_time)==0x98);
-static_assert(offsetof(Card,elapsed)==0xa0);
-static_assert(offsetof(Card,encoded_time)==0xa8);
-static_assert(offsetof(Card,position)==0xac);
-static_assert(offsetof(Card,context)==0xc0);
+static_assert(sizeof(CardInf)==0xc8);
+static_assert(offsetof(CardInf,background_handle)==0x10);
+static_assert(offsetof(CardInf,info_handles)==0x14);
+static_assert(offsetof(CardInf,effect_handle)==0x20);
+static_assert(offsetof(CardInf,age)==0x24);
+static_assert(offsetof(CardInf,name)==0x34);
+static_assert(offsetof(CardInf,spell_flags)==0x78);
+static_assert(offsetof(CardInf,start_time)==0x98);
+static_assert(offsetof(CardInf,elapsed)==0xa0);
+static_assert(offsetof(CardInf,encoded_time)==0xa8);
+static_assert(offsetof(CardInf,position)==0xac);
+static_assert(offsetof(CardInf,context)==0xc0);
 #endif
 }

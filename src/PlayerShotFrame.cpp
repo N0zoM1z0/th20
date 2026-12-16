@@ -1,85 +1,87 @@
+#include "AnimationProtocol.hpp"
+#include "GameplayProtocol.hpp"
+#include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "PlayerShotRecord.hpp"
 #include "PlayerShotFrame.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DamageRegion.hpp"
 #include "ScalarMath.hpp"
 namespace th20 {
-extern const float native_pi, native_negative_pi;
-void __fastcall cancel_animation_handle(const AnimationHandle& handle);
-std::int32_t PlayerShot::update() {
+void __fastcall cancel_animation_handle(const SprtID& handle);
+std::int32_t ShotInf::update() {
     auto* record=context->player()->shot_record(record_index);
     if (record->animation_end_frame>0) {
-        if (timer_1c.at_least(record->animation_end_frame)) {
-            cancel_animation_handle(handle_18);
-            timer_1c=-999;
+        if (age.at_least(record->animation_end_frame)) {
+            cancel_animation_handle(animation);
+            age=-999;
         }
     }
-    if (field_44 && (this->*field_44)()!=0) {
+    if (update_callback && (this->*update_callback)()!=0) {
         retire();
         return -1;
     }
-    if (field_9c!=2) {
+    if (state!=player_shot_state::expiring) {
         motion.advance_angle(record->angular_velocity);
         motion.accelerate(record->acceleration);
     }
     motion.update();
-    auto* animation=current_animation_pool->resolve_handle(handle_18.value);
+    auto* animation=current_animation_pool->getSprt(this->animation.value);
     if (!animation) {
         retire();
         return -1;
     }
     if (record->kind!=2 && record->kind!=8) {
-        Vector3 corners[4];
+        FVector corners[4];
         animation->project_corners(corners);
-        if (timer_1c.at_least(15) && shot_corners_outside_view(corners,player_index)) {
+        if (age.at_least(15) && shot_corners_outside_view(corners,player_index)) {
             retire();
             return -1;
         }
     }
-    if (damage.get()!=0 && (flags_3c.bits&1)!=0) {
+    if (damage.get()!=0 && (flags.bits&player_shot_flag::syncs_damage_region)!=0) {
         auto* region=damage.resolve();
         if (region) {
             region->set_position(motion.position_ref());
             region->set_angle(static_cast<float>(motion.angle_ref()));
             region->set_dimensions(extent);
-            region->set_damage(field_ac);
+            region->set_damage(damage_amount);
         }
     }
-    animation->vector_5bc=motion.position_ref();
-    switch (animation->base.flags.bits_0a.upper_3) {
-    case 1:
+    animation->entity_position=motion.position_ref();
+    switch (animation->base.flags.orientation_bits.auto_rotate_mode) {
+    case anm_auto_rotate::face_heading:
         animation->set_rotation(static_cast<float>(motion.angle_ref()));
         break;
-    case 2: {
+    case anm_auto_rotate::face_heading_upright: {
         Angle angle=motion.angle_ref();
-        if (static_cast<float>(angle)>=native_negative_pi/2.0f &&
-            static_cast<float>(angle)<=native_pi/2.0f) {
+        if (static_cast<float>(angle)>=constants::negative_pi/2.0f &&
+            static_cast<float>(angle)<=constants::pi/2.0f) {
             animation->set_rotation(static_cast<float>(angle));
             animation->set_scale_x(scalar_math::absolute(animation->scale_x_value()));
         } else {
-            animation->set_rotation(static_cast<float>(angle+native_pi));
+            animation->set_rotation(static_cast<float>(angle+constants::pi));
             animation->set_scale_x(-scalar_math::absolute(animation->scale_x_value()));
         }
         break;
     }
-    case 3: {
+    case anm_auto_rotate::face_away: {
         auto& direction=motion.angle_ref();
-        animation->set_rotation(normalize_angle(static_cast<float>(direction+native_pi)));
+        animation->set_rotation(normalize_angle(static_cast<float>(direction+constants::pi)));
         break;
     }
-    case 4: {
+    case anm_auto_rotate::heading_plus_quarter_turn: {
         auto& direction=motion.angle_ref();
-        animation->set_rotation(normalize_angle(static_cast<float>(direction+native_pi/2.0f)));
+        animation->set_rotation(normalize_angle(static_cast<float>(direction+constants::pi/2.0f)));
         break;
     }
-    case 5: {
+    case anm_auto_rotate::heading_minus_quarter_turn: {
         auto& direction=motion.angle_ref();
-        animation->set_rotation(normalize_angle(static_cast<float>(direction-native_pi/2.0f)));
+        animation->set_rotation(normalize_angle(static_cast<float>(direction-constants::pi/2.0f)));
         break;
     }
     }
-    timer_1c++;
+    age++;
     return 0;
 }
 }

@@ -4,7 +4,7 @@
 
 namespace th20 {
 void polar2(Vector2& destination, float direction, float length);
-void __fastcall set_animation_flag_byte_01_zero(Animation* animation);
+void __fastcall set_animation_blend_normal(SprtInf* animation);
 
 void ShortLine3Segment::initialize(float direction, float step, float length, PackedColor color) {
     const float decay = length / 30.0f;
@@ -30,14 +30,14 @@ void ShortLine3Segment::initialize(float direction, float step, float length, Pa
 
 std::int32_t EffectShortLineEffect3Inf::configure(const EffectParameters& parameters, std::int32_t) {
     { timer = 1; }
-    for (Angle direction(parameters.scalar_18), step(parameters.scalar_1c); auto& segment : segments) {
-        { segment.initialize(direction, step, parameters.scalar_24, parameters.color); }
+    for (Angle direction(parameters.angle), step(parameters.angle_step); auto& segment : segments) {
+        { segment.initialize(direction, step, parameters.length, parameters.color); }
         direction += (3.14159265358979323846f * 2.0f) / static_cast<float>(segments.size());
         step *= -1.0f;
     }
-    animation->set_position(parameters.vector_00);
+    animation->set_position(parameters.position);
     animation->set_layer(5);
-    set_animation_flag_byte_01_zero(animation);
+    set_animation_blend_normal(animation);
     return 0;
 }
 

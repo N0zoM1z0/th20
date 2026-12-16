@@ -2,9 +2,9 @@
 
 namespace th20 {
 
-// This typed Enemy view emits the same relocation-free +0x88 getter as the
-// existing Session::player_table head at 0x004989F0. It is a shared physical
-// alias used by opcode 802, not a second original function or byte credit.
+// Returns state. Session::table sits at the same offset (0x88), so the
+// compiled getter is identical to Session::player_table (0x004989F0) and the
+// two share one body. Used by opcode 802.
 } // namespace th20
 
 using namespace th20;

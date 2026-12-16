@@ -1,3 +1,5 @@
+#include "AnimationProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "Context.hpp"
 #include "LaserLineInf.hpp"
 #include "AnimationFile.hpp"
@@ -9,88 +11,85 @@
 
 namespace th20 {
 
-extern const float native_zero_56e0e8;
-extern const float native_0_01;
-extern const float native_one;
 
-std::int32_t laser_infinite_animation_script_callback(Animation*, std::int32_t);
-void __fastcall set_animation_flag_byte_01_one(Animation*);
+std::int32_t laser_infinite_animation_script_callback(SprtInf*, std::int32_t);
+void __fastcall set_animation_blend_additive(SprtInf*);
 
 std::int32_t LaserLineInf::initialize_laser(const void* input) {
-    parameters = *static_cast<const LaserType0Parameters*>(input);
-    state = 2;
-    field_24 = 0;
-    field_6e4 = static_cast<std::int32_t>(parameters.type);
-    field_6e8 = parameters.color;
+    parameters = *static_cast<const LineLaserParameters*>(input);
+    state = laser_state::active;
+    kind = laser_kind::line;
+    bullet_type = static_cast<std::int32_t>(parameters.type);
+    color_index = parameters.color;
     select_context(parameters.view_index);
 
-    field_6d0 = 0xffd08080u;
-    switch (bullet_style(field_6e4)->cancel_type) {
+    graze_color = 0xffd08080u;
+    switch (bullet_style(bullet_type)->cancel_type) {
     case BulletCancelBehavior::color_entry_script: {
-        BulletColorStyle* colors = bullet_style(field_6e4)->colors;
-        const std::uint32_t color_offset = field_6e8 * sizeof(BulletColorStyle);
-        field_6d0 = reinterpret_cast<const BulletColorStyle*>(
+        BulletColorStyle* colors = bullet_style(bullet_type)->colors;
+        const std::uint32_t color_offset = color_index * sizeof(BulletColorStyle);
+        graze_color = reinterpret_cast<const BulletColorStyle*>(
             reinterpret_cast<const unsigned char*>(colors) + color_offset)->words[BulletColorStyle::graze_color_index];
         break;
     }
     }
 
-    animation_0.reset();
-    animation_0.set_field_5e0(&laser_infinite_animation_script_callback);
-    animation_0.user_data = this;
-    context->laser_controller()->file->load_script(&animation_0, type_to_script(field_6e4));
-    animation_0.interrupt(2);
-    animation_0.update();
-    set_animation_flag_byte_01_one(&animation_0);
-    animation_0.base.flags.bytes_00.animation_mode = 1;
-    animation_0.base.flags.horizontal_anchor = 0;
-    animation_0.base.flags.vertical_anchor = 2;
-    animation_0.base.flags.bits_0b.viewport_placement_mode = 1;
+    body_animation.reset();
+    body_animation.set_sprite_remap_callback(&laser_infinite_animation_script_callback);
+    body_animation.user_data = this;
+    context->laser_controller()->file->load_script(&body_animation, type_to_script(bullet_type));
+    body_animation.interrupt(2);
+    body_animation.update();
+    set_animation_blend_additive(&body_animation);
+    body_animation.base.flags.modes.animation_mode = anm_draw_mode::quad_rotated;
+    body_animation.base.flags.horizontal_anchor = anm_horizontal_anchor::center;
+    body_animation.base.flags.vertical_anchor = anm_vertical_anchor::bottom;
+    body_animation.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
 
-    context->laser_controller()->file->bind_animation(&animation_1, parameters.color + 0x3a);
-    animation_1.interrupt(2);
-    animation_1.update();
-    set_animation_flag_byte_01_one(&animation_1);
-    animation_1.base.flags.bytes_00.animation_mode = 1;
-    animation_1.base.flags.bits_0b.viewport_placement_mode = 1;
+    context->laser_controller()->file->bind_animation(&origin_animation, parameters.color + 0x3a);
+    origin_animation.interrupt(2);
+    origin_animation.update();
+    set_animation_blend_additive(&origin_animation);
+    origin_animation.base.flags.modes.animation_mode = anm_draw_mode::quad_rotated;
+    origin_animation.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
 
-    if (field_6e4 <= 0x11 || field_6e4 == 0x26) {
-        context->laser_controller()->file->bind_animation(&animation_2, parameters.color+0x5d);
-        set_animation_flag_byte_01_one(&animation_2);
+    if (bullet_type <= 0x11 || bullet_type == 0x26) {
+        context->laser_controller()->file->bind_animation(&endpoint_animation, parameters.color+0x5d);
+        set_animation_blend_additive(&endpoint_animation);
     } else {
-        context->laser_controller()->file->bind_animation(&animation_2, parameters.color+0x55);
+        context->laser_controller()->file->bind_animation(&endpoint_animation, parameters.color+0x55);
     }
-    animation_2.base.flags.bits_0b.viewport_placement_mode = 1;
+    endpoint_animation.base.flags.placement_bits.viewport_placement_mode = anm_viewport_placement::centered_playfield;
 
-    timer_6ac = 30;
-    timer_6bc = 3;
+    offscreen_grace_timer = 30;
+    offscreen_hold_timer = 3;
     if (parameters.initial_sound >= 0)
         process_sound.request_effect_at(parameters.initial_sound, 0.0f);
 
-    timer_38 = 0;
-    timer_48 = 0;
+    graze_timer = 0;
+    path_time = 0;
     position = parameters.position;
-    if (parameters.radial_offset != native_zero_56e0e8) {
-        Vector3 offset;
+    if (parameters.radial_offset != 0.0f) {
+        FVector offset;
         polar(offset, parameters.angle, parameters.radial_offset);
         position.x += offset.x;
         position.y += offset.y;
     }
-    field_74 = parameters.initial_length;
-    speed = parameters.width;
-    field_7c = parameters.speed;
+    length = parameters.initial_length;
+    width = parameters.width;
+    speed = parameters.speed;
     angle = parameters.angle;
-    if (field_74 > parameters.length)
-        field_80 = native_0_01;
+    if (length > parameters.length)
+        start_offset = 0.01f;
     else
-        field_80 = 0.0f;
-    polar(velocity, angle, field_7c);
+        start_offset = 0.0f;
+    polar(velocity, angle, speed);
     command_index = parameters.command_index;
-    field_88_real = native_one;
-    field_84_real = native_one;
-    runtime_state_6d8 = process_allocator->allocate_object<LaserRuntimeState>(
+    time_scale = 1.0f;
+    frame_time_scale = 1.0f;
+    hit_data = process_allocator->allocate_object<LaserHitDataInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\laser.cpp:551 LaserHitDataInf");
-    field_6dc = 1;
+    hit_capacity = 1;
     return 0;
 }
 

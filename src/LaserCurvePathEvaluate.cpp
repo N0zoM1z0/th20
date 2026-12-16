@@ -1,37 +1,35 @@
+#include "GameplayProtocol.hpp"
 #include "LaserCurveInf.hpp"
 #include "BulletVelocityMagnitude.hpp"
 #include "MotionMath.hpp"
 
 namespace th20 {
 
-extern const float native_speed_override_threshold;
-extern const float native_one;
-extern const float native_screen_half_2_56c8d0;
 
-void LaserCurvePathState::evaluate(Vector3& output, float& speed,
+void CurveEquationInf::evaluate(FVector& output, float& speed,
                                     float& direction, float time) {
-    time -= field_08;
-    switch (field_10) {
-    case 0:
-        output = vector_20 + vector_14 * time * field_30;
-        speed = field_30;
-        direction = static_cast<float>(angle_2c);
+    time -= start_time;
+    switch (equation) {
+    case curve_equation::straight:
+        output = origin + unit_direction * time * initial_speed;
+        speed = initial_speed;
+        direction = static_cast<float>(start_angle);
         break;
-    case 1:
-        if (native_speed_override_threshold > field_38) {
-            output = vector_20 + vector_14 * (time * field_34 +
-                field_30 * native_screen_half_2_56c8d0) *
+    case curve_equation::accelerated:
+        if ((-9.9e+02f) > angle_operand) {
+            output = origin + unit_direction * (time * speed_change +
+                initial_speed * 2.0f) *
                 (time + 1.0f) / 2.0f;
-            speed = field_34 * time + field_30;
-            direction = static_cast<float>(angle_2c);
+            speed = speed_change * time + initial_speed;
+            direction = static_cast<float>(start_angle);
         } else {
-            Vector3 position = vector_20;
-            Vector3 velocity;
-            Vector3 acceleration;
+            FVector position = origin;
+            FVector velocity;
+            FVector acceleration;
             velocity.z = 0.0f;
             acceleration.z = 0.0f;
-            polar(velocity, static_cast<float>(angle_2c), field_30);
-            polar(acceleration, field_38, field_34);
+            polar(velocity, static_cast<float>(start_angle), initial_speed);
+            polar(acceleration, angle_operand, speed_change);
             velocity += acceleration;
             position += velocity * time;
             output = position;
@@ -39,16 +37,16 @@ void LaserCurvePathState::evaluate(Vector3& output, float& speed,
             direction = vector_direction(velocity);
         }
         break;
-    case 2: {
-        Vector3 position = vector_20;
-        Vector3 step;
+    case curve_equation::turning: {
+        FVector position = origin;
+        FVector step;
         step.z = 0.0f;
-        float angle = static_cast<float>(angle_2c);
-        float magnitude = field_30;
+        float angle = static_cast<float>(start_angle);
+        float magnitude = initial_speed;
         for (int i = 0; i < static_cast<int>(time); ++i) {
             polar(step, angle, magnitude);
-            angle = normalize_angle(angle + field_38);
-            magnitude += field_34;
+            angle = normalize_angle(angle + angle_operand);
+            magnitude += speed_change;
             position += step;
         }
         polar(step, angle, magnitude);

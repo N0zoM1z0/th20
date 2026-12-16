@@ -1,11 +1,10 @@
 #include "TitleInf.hpp"
+#include "WindowState.hpp"
 #include "RenderMesh.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "LockRegistry.hpp"
 
 namespace th20 {
-extern std::int32_t native_screen_draw_extent_x_5b87f8;
-extern std::int32_t native_screen_draw_extent_y_5b87fc;
 
 void TitleWaveColor::operator=(std::uint32_t packed) {
     alpha = (packed & 0xff000000u) >> 24;
@@ -23,14 +22,14 @@ void TitleInf::create_background_mesh() {
     process_allocator->release_object(background_mesh);
     background_mesh = nullptr;
     background_mesh = nullptr;
-    background_mesh = process_allocator->allocate_object<RenderMesh>(
+    background_mesh = process_allocator->allocate_object<RenderMeshInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\title.cpp:5302 RenderMeshInf",
         64, 48, 1, 0);
     background_mesh->initialize_surface_grid(0.0f, 0.0f,
-        static_cast<float>(native_screen_draw_extent_x_5b87f8),
-        static_cast<float>(native_screen_draw_extent_y_5b87fc));
+        static_cast<float>(window_state.scaled_width),
+        static_cast<float>(window_state.scaled_height));
     wave_angle = 0.0f;
-    background_mesh->set_update_callback([](Animation*) {
+    background_mesh->set_update_callback([](SprtInf*) {
         current_title->update_background_wave();
         return 0;
     });

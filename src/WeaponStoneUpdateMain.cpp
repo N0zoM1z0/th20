@@ -1,3 +1,5 @@
+#include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "WeaponStoneInfo.hpp"
 #include "GameController.hpp"
 #include "HudGauge.hpp"
@@ -12,73 +14,71 @@
 #include "LaserParameters.hpp"
 
 namespace th20 {
-extern GameController* current_game_controller;
-extern const float native_screen_alpha_128_56cd98;
-extern const float native_twenty_four_56f7b4;
+extern GameInf* current_game_controller;
 
-std::int32_t WeaponStoneInfo::update_main() {
+std::int32_t WeaponStoneInf::update_main() {
     if (current_game_controller!=nullptr &&
-        current_game_controller->flag_6_set()!=0 && phase!=0) {
-        handle_20.interrupt(1);
-        handle_20=0u;
-        phase=0;
-        weapon_28->end_phase();
+        current_game_controller->stage_clearing()!=0 && phase!=stone_phase::charging) {
+        aura.interrupt(1);
+        aura=0u;
+        phase=stone_phase::charging;
+        main_stone->end_phase();
     }
 
     if (current_game_controller!=nullptr &&
         current_game_controller->update_node_enabled()!=0 &&
         current_front!=nullptr && current_front->has_dialogue()==0) {
-        bool allow_cancellation = (player_record(0)->field_0c_value()==5 ||
-            player_record(0)->field_0c_value()==7) ? false : true;
-        if (phase==2) {
-            if (weapon_28->end_phase()==0) {
-                radius=native_screen_alpha_128_56cd98;
-                if (allow_cancellation) timer_64=60;
+        bool allow_cancellation = (player_record(0)->main_stone_value()==5 ||
+            player_record(0)->main_stone_value()==7) ? false : true;
+        if (phase==stone_phase::guard_broken) {
+            if (main_stone->end_phase()==0) {
+                radius=128.0f;
+                if (allow_cancellation) bullet_cancel_timer=60;
                 goto phase_complete;
             }
-            phase=1;
+            phase=stone_phase::active;
         }
 
-        if (phase==1) {
-            if (!bullet_animation_handle_valid(handle_20)) {
-                handle_20=animation_file->spawn(
+        if (phase==stone_phase::active) {
+            if (!bullet_animation_handle_valid(aura)) {
+                aura=animation_file->spawn(
                     "aura",0x1d,player(0)->position_ref(),0.0f,-1,nullptr);
             }
-            handle_20.set_position_forward(player(0)->position_ref());
+            aura.set_position_forward(player(0)->position_ref());
 
-            if (weapon_28->update_phase()!=0) {
-                weapon_28->end_phase();
-                if (player_record(0)->field_0c_value()==6)
+            if (main_stone->OnStoneAttack()!=0) {
+                main_stone->end_phase();
+                if (player_record(0)->main_stone_value()==6)
                     allow_cancellation=false;
-                if (allow_cancellation) timer_64=4;
-                radius=native_twenty_four_56f7b4;
+                if (allow_cancellation) bullet_cancel_timer=4;
+                radius=24.0f;
 
             phase_complete:
 
-                handle_20.interrupt(1);
-                handle_20=0u;
-                phase=0;
+                aura.interrupt(1);
+                aura=0u;
+                phase=stone_phase::charging;
                 initialize_phase_effect();
-                player_record(0)->set_field_4c(0);
+                player_record(0)->set_weapon_gauge(0);
             }
         }
 
-        if (timer_64.greater_than(0) && allow_cancellation) {
+        if (bullet_cancel_timer.greater_than(0) && allow_cancellation) {
             bullet_controller(0)->cancel_near_limited(
                 player(0)->position_ref(),radius,0,99999,0);
             laser_controller(0)->cancel_near(player(0)->position_ref(),radius,0,1);
-            timer_64--;
+            bullet_cancel_timer--;
         }
 
-        weapon_28->update_main();
-        weapon_2c->update_focused();
-        weapon_30->update_unfocused();
-        weapon_34->update_passive();
-        timer_10++;
+        main_stone->CalcMain();
+        focused_stone->update_focused();
+        unfocused_stone->update_unfocused();
+        passive_stone->CalcSub();
+        active_frames++;
     } else if (current_front!=nullptr && current_front->has_dialogue()!=0) {
-        handle_20.retire();
-        weapon_28->cancel_phase();
+        aura.retire();
+        main_stone->cancel_phase();
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 }

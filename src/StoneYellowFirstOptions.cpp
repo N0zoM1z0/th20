@@ -1,19 +1,19 @@
 #include "StoneYellowFirst.hpp"
 #include "Player.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 #include "HitCtrlInf.hpp"
 #include "ItemResourceOwners.hpp"
 
 namespace th20 {
-std::array<AnimationHandle,4> yellow_reimu_option_animations;
+std::array<SprtID,4> yellow_reimu_option_animations;
 std::array<DamageHandle,4> yellow_reimu_option_damage;
-std::array<AnimationHandle,4> yellow_marisa_option_animations;
+std::array<SprtID,4> yellow_marisa_option_animations;
 std::array<DamageHandle,4> yellow_marisa_option_damage;
 
-void DamageRegion::set_value_9c(std::int32_t value) { value_9c = value; }
-void DamageHandle::set_position(const Vector3& position) {
+void HitInf::set_damage_limit(std::int32_t value) { damage_limit = value; }
+void DamageHandle::set_position(const FVector& position) {
     if (resolve()) {
-        DamageRegion* region = resolve();
+        HitInf* region = resolve();
         region->set_position(position);
     }
 }

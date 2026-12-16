@@ -1,14 +1,14 @@
 #include "AnimationHandle.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
 
 namespace th20 {
 
-void AnimationHandle::clear_flag0_recursively() {
-    Animation* animation = current_animation_pool->resolve_handle(value);
+void SprtID::disable_drawing_recursively() {
+    SprtInf* animation = current_animation_pool->getSprt(value);
     if (!animation)
         return;
-    animation->clear_flag0_recursively();
+    animation->disable_drawing_recursively();
 }
 
 

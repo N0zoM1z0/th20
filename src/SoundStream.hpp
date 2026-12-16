@@ -3,7 +3,7 @@
 
 namespace th20 {
 
-class WaveReader {
+class CWaveFile {
 public:
     HMMIO mmio_handle;
     MMCKINFO chunk, riff_chunk;
@@ -20,8 +20,8 @@ public:
     DWORD paused_offset;
     DWORD loop_mode;
 
-    WaveReader() noexcept;
-    ~WaveReader();
+    CWaveFile() noexcept;
+    ~CWaveFile();
     HRESULT close_file();
     HRESULT open_memory(BYTE*, ULONG, TrackFormat*, DWORD);
     HRESULT open_file(const char*, TrackFormat*, DWORD);
@@ -35,14 +35,14 @@ public:
 
 class CSound {
 public:
-    CSound(IDirectSoundBuffer**, DWORD, DWORD, WaveReader*);
+    CSound(IDirectSoundBuffer**, DWORD, DWORD, CWaveFile*);
     virtual ~CSound();
     virtual HRESULT reset(DWORD offset);
 
     HRESULT stop(std::int32_t close_file);
     IDirectSoundBuffer* get_buffer(DWORD index);
     IDirectSoundBuffer* get_free_buffer();
-    WaveReader* get_wave() const;
+    CWaveFile* get_wave() const;
     HRESULT reset_positions();
     void fade_out(float seconds);
     std::int32_t update_fade_out();
@@ -57,24 +57,24 @@ public:
     HRESULT restore_buffer(IDirectSoundBuffer*, BOOL*);
     HRESULT fill_buffer(IDirectSoundBuffer*, BOOL, DWORD);
 
-    // The native first buffer pointer is at +8. The natural MSVC alignment
-    // follows the vptr; unclassified playback fields retain offset names.
+    // buffers is the first member; the double members give CSound 8-byte
+    // alignment, so four bytes of padding follow the vptr.
     IDirectSoundBuffer** buffers;
     DWORD buffer_size;
-    WaveReader* wave;
+    CWaveFile* wave;
     DWORD buffer_count;
     std::int32_t fade_progress, fade_total, fade_type;
-    DWORD priority, play_flags, field_2c, field_30;
-    double start_time, pause_time, accumulated_pause, field_50;
+    DWORD priority, play_flags, untouched_word, unread_play_word;
+    double start_time, pause_time, accumulated_pause, unread_play_time;
     BOOL playing, paused;
     DSBUFFERDESC description;
-    SoundDeviceOwner* manager;
+    CSoundManager* manager;
 };
 
-class StreamingSound : public CSound {
+class CStreamingSound : public CSound {
 public:
-    StreamingSound(IDirectSoundBuffer*, DWORD, WaveReader*, DWORD);
-    ~StreamingSound() override;
+    CStreamingSound(IDirectSoundBuffer*, DWORD, CWaveFile*, DWORD);
+    ~CStreamingSound() override;
     HRESULT reset(DWORD offset) override;
     HRESULT recreate(TrackFormat* track);
     HRESULT change_track(TrackFormat* track);
@@ -84,17 +84,17 @@ public:
 
     DWORD last_play_position, play_progress, next_write_offset;
     BOOL fill_silence;
-    DWORD field_98, notify_size;
+    DWORD end_reached, notify_size;
     HANDLE notify_event;
     BOOL busy;
 };
 
 #if defined(_M_IX86)
-static_assert(sizeof(WaveReader) == 0xa0);
-static_assert(offsetof(WaveReader, mmio_info) == 0x30);
-static_assert(offsetof(WaveReader, mode) == 0x78);
-static_assert(offsetof(WaveReader, file) == 0x8c);
-static_assert(offsetof(WaveReader, format) == 0x90);
+static_assert(sizeof(CWaveFile) == 0xa0);
+static_assert(offsetof(CWaveFile, mmio_info) == 0x30);
+static_assert(offsetof(CWaveFile, mode) == 0x78);
+static_assert(offsetof(CWaveFile, file) == 0x8c);
+static_assert(offsetof(CWaveFile, format) == 0x90);
 static_assert(sizeof(CSound) == 0x88);
 static_assert(offsetof(CSound, buffers) == 8);
 static_assert(offsetof(CSound, buffer_size) == 0xc);
@@ -104,9 +104,9 @@ static_assert(offsetof(CSound, fade_type) == 0x20);
 static_assert(offsetof(CSound, start_time) == 0x38);
 static_assert(offsetof(CSound, playing) == 0x58);
 static_assert(offsetof(CSound, description) == 0x60);
-static_assert(sizeof(StreamingSound) == 0xa8);
-static_assert(offsetof(StreamingSound, notify_size) == 0x9c);
-static_assert(offsetof(StreamingSound, busy) == 0xa4);
+static_assert(sizeof(CStreamingSound) == 0xa8);
+static_assert(offsetof(CStreamingSound, notify_size) == 0x9c);
+static_assert(offsetof(CStreamingSound, busy) == 0xa4);
 #endif
 
 } // namespace th20

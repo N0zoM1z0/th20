@@ -2,5 +2,5 @@
 #include "DiagnosticObjectFactories.hpp"
 
 namespace th20 {
-template FunctionChainNode* DiagnosticAllocator::allocate_object<FunctionChainNode>(const char*);
+template funcChainInf* DiagnosticAllocator::allocate_object<funcChainInf>(const char*);
 }

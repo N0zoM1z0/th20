@@ -1,9 +1,10 @@
+#include "EclProtocol.hpp"
 #include "EclRuntime.hpp"
 #include <cstring>
 
 namespace th20 {
 
-std::int32_t EclLoader::subroutine_index(const char* name) {
+std::int32_t SptResourceInf::subroutine_index(const char* name) {
     std::int32_t first = 0;
     std::int32_t last = static_cast<std::int32_t>(subroutine_count - 1);
     while (first <= last) {
@@ -17,13 +18,13 @@ std::int32_t EclLoader::subroutine_index(const char* name) {
     return -1;
 }
 
-void EclManager::reset() {
+void SptInf::reset() {
     main.time = 0.0f;
     main.position.offset = -1;
     main.position.subroutine = -1;
     main.async_id = -1;
     main.manager = this;
-    main.flags.bits &= ~1u;
+    main.flags.bits &= ~ecl_runtime_flag::paused;
     main.signal = 0;
     main.interpolators.clear();
     current_runtime = &main;
@@ -32,7 +33,7 @@ void EclManager::reset() {
     list.initialize(&main);
 }
 
-int EclLoader::select(EclManager* manager, const char* name) {
+int SptResourceInf::select(SptInf* manager, const char* name) {
     manager->set_loader(this);
     manager->select_subroutine(name);
     manager->set_offset(0);
@@ -40,27 +41,27 @@ int EclLoader::select(EclManager* manager, const char* name) {
     return 0;
 }
 
-void EclManager::set_loader(EclLoader* value) { loader = value; }
-void EclManager::select_subroutine(const char* name) {
+void SptInf::set_loader(SptResourceInf* value) { loader = value; }
+void SptInf::select_subroutine(const char* name) {
     auto& source = *loader;
     auto index = source.subroutine_index(name);
     current_runtime->position.subroutine = index;
 }
-void EclManager::set_offset(std::int32_t value) { current_runtime->position.offset = value; }
-void EclManager::set_time(float value) { current_runtime->time = value; }
-void EclManager::subtract_time(float value) { current_runtime->time -= value; }
+void SptInf::set_offset(std::int32_t value) { current_runtime->position.offset = value; }
+void SptInf::set_time(float value) { current_runtime->time = value; }
+void SptInf::subtract_time(float value) { current_runtime->time -= value; }
 
-void EclManager::set_subroutine_index(std::int32_t value) {
+void SptInf::set_subroutine_index(std::int32_t value) {
     current_runtime->position.subroutine = value;
 }
-int EclLoader::select_index(EclManager* manager, std::int32_t index) {
+int SptResourceInf::select_index(SptInf* manager, std::int32_t index) {
     manager->set_loader(this);
     manager->set_subroutine_index(index);
     manager->set_offset(0);
     manager->set_time(0.0f);
     return 0;
 }
-std::int32_t EclManager::select_subroutine_index(std::int32_t index) {
+std::int32_t SptInf::select_subroutine_index(std::int32_t index) {
     auto* source = loader;
     return source->select_index(this, index);
 }

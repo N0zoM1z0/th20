@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "SoundStream.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
@@ -5,7 +6,7 @@
 
 namespace th20 {
 
-WaveReader::WaveReader() noexcept {
+CWaveFile::CWaveFile() noexcept {
     format = nullptr;
     mmio_handle = nullptr;
     initial_size = 0;
@@ -14,7 +15,7 @@ WaveReader::WaveReader() noexcept {
     std::memset(&riff_chunk, 0, sizeof(riff_chunk));
     // The original clears only the first 20 bytes of MMIOINFO.
     std::memset(&mmio_info, 0, sizeof(MMCKINFO));
-    mode = 0;
+    mode = sound_wave_source::memory;
     data = nullptr;
     current = nullptr;
     data_size = 0;
@@ -24,12 +25,12 @@ WaveReader::WaveReader() noexcept {
     loop_mode = 0;
 }
 
-WaveReader::~WaveReader() {
+CWaveFile::~CWaveFile() {
     close_file();
 }
 
-HRESULT WaveReader::close_file() {
-    if (mode == 1) {
+HRESULT CWaveFile::close_file() {
+    if (mode == sound_wave_source::streaming_file) {
         ecl_diagnostic_hint("Streaming File Close \r\n");
         CloseHandle(file);
         file = INVALID_HANDLE_VALUE;
@@ -37,7 +38,7 @@ HRESULT WaveReader::close_file() {
     return S_OK;
 }
 
-HRESULT WaveReader::open_memory(BYTE* bytes, ULONG size, TrackFormat* track, DWORD flags) {
+HRESULT CWaveFile::open_memory(BYTE* bytes, ULONG size, TrackFormat* track, DWORD flags) {
     format = track;
     data_size = size;
     data = bytes;
@@ -48,7 +49,7 @@ HRESULT WaveReader::open_memory(BYTE* bytes, ULONG size, TrackFormat* track, DWO
     return S_OK;
 }
 
-CSound::CSound(IDirectSoundBuffer** source, DWORD size, DWORD count, WaveReader* reader) {
+CSound::CSound(IDirectSoundBuffer** source, DWORD size, DWORD count, CWaveFile* reader) {
     buffers = process_allocator->allocate_array<IDirectSoundBuffer*>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\zwave.cpp:278 LPDIRECTSOUNDBUFFER", count);
     DWORD index;
@@ -93,13 +94,13 @@ HRESULT CSound::stop(std::int32_t close) {
         result |= buffers[index]->Stop();
         result |= buffers[index]->SetCurrentPosition(0);
     }
-    fade_type = 0;
+    fade_type = sound_fade_type::none;
     if (close)
         wave->close_file();
     return result;
 }
 
-StreamingSound::StreamingSound(IDirectSoundBuffer* buffer, DWORD size, WaveReader* reader, DWORD notify)
+CStreamingSound::CStreamingSound(IDirectSoundBuffer* buffer, DWORD size, CWaveFile* reader, DWORD notify)
     : CSound(&buffer, size, 1, reader) {
     notify_event = nullptr;
     fill_silence = FALSE;
@@ -107,13 +108,13 @@ StreamingSound::StreamingSound(IDirectSoundBuffer* buffer, DWORD size, WaveReade
     last_play_position = 0;
     play_progress = 0;
     next_write_offset = 0;
-    field_98 = 0;
+    end_reached = 0;
     notify_size = notify;
 }
 
-StreamingSound::~StreamingSound() = default;
+CStreamingSound::~CStreamingSound() = default;
 
-template void DiagnosticAllocator::release_object<WaveReader>(WaveReader*);
-template void DiagnosticAllocator::release_object<StreamingSound>(StreamingSound*);
+template void DiagnosticAllocator::release_object<CWaveFile>(CWaveFile*);
+template void DiagnosticAllocator::release_object<CStreamingSound>(CStreamingSound*);
 
 } // namespace th20

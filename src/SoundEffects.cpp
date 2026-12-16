@@ -1,12 +1,12 @@
+#include "SystemProtocol.hpp"
 #include "SoundEffects.hpp"
 #include "SoundInf.hpp"
 #include <cstring>
 
 namespace th20 {
 
-// The native writable definition table begins at 0x005AE6E8. Preserve
-// its physical row order: the channel binding path searches by id,
-// while request_effect reads the cooldown using its direct row index.
+// Sound effect definition table (0x005AE6E8). Row order matters: channel
+// binding searches by id, while request_effect indexes rows directly.
 SoundEffectDefinition sound_effect_definitions[90] = {
     {0, 0, -2800, 0, 0, 0},
     {1, 0, -200, 0, 0, 0},
@@ -101,7 +101,7 @@ SoundEffectDefinition sound_effect_definitions[90] = {
 };
 
 SoundCommand::SoundCommand() noexcept {
-    type = 0;
+    type = sound_command::none;
     argument = 0;
     stage = 0;
     std::memset(name, 0, sizeof name);
@@ -116,16 +116,13 @@ SoundEffectChannel::SoundEffectChannel() noexcept {
     was_playing = 0;
 }
 
-// Original SoundEffectChannel setter: 22B native game field assignment,
-// physically folded with the already exact EnemyPattern scalar setter.
+// Shares its code with EnemyPattern::set_base_kind (identical body).
 void SoundEffectChannel::set_cooldown(std::int32_t value) {
     cooldown = value;
 }
 
-// Complete original 320-byte SoundInf request queue / cooldown manager.
-// Preserve the true 12-slot array, signed ID sentinel, and 60-pan queue cap.
-// The original MSVC std::array ABI explicitly calls _Unchecked_begin/end
-// to obtain raw request pointers; no synthetic iterator state is added.
+// Queues a sound effect request in one of 12 slots. A repeated ID appends
+// its pan (up to 60 per slot); a negative ID marks the first unused slot.
 void SoundInf::request_effect(std::int32_t id, std::int32_t pan) {
     std::int32_t cooldown = sound_effect_definitions[id].cooldown;
     std::uint32_t index = 0;
@@ -151,8 +148,7 @@ void SoundInf::request_effect(std::int32_t id, std::int32_t pan) {
     effects[id].set_cooldown(cooldown);
 }
 
-// Native absolute-position effect request: sound ID is preserved; x in game
-// coordinates is converted to the effect request's signed integer pan.
+// Requests an effect panned by the x position in game coordinates.
 void SoundInf::request_effect_at(std::int32_t id, float x) {
     request_effect(id, static_cast<std::int32_t>((x * 1000.0f) / 192.0f));
 }

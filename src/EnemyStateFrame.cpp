@@ -1,73 +1,75 @@
+#include "AnimationProtocol.hpp"
+#include "GameplayProtocol.hpp"
+#include "FloatConstants.hpp"
 #include "EnemyState.hpp"
 #include "Animation.hpp"
 #include "MotionMath.hpp"
 #include "ScalarMath.hpp"
 
 namespace th20 {
-extern const float native_pi_56e0f0, native_negative_pi_56e0f8, native_two;
 
 void EnemyPattern::advance() { timer++; }
 
 int EnemyState::tick() {
-    if ((flags.word_04 >> 2) & 1u) return 0;
-    flags.word_04 |= 4u;
+    if ((flags.state_word >> enemy_state_flag::ticked_this_frame_bit) & 1u) return 0;
+    flags.state_word |= enemy_state_flag::ticked_this_frame;
     if (advance_scripts()) return -1;
     if (update_damage()) return -1;
     update_mesh();
-    if (!flags.fields_04.viewport_relative) {
+    if (!flags.state_bits.viewport_relative) {
         for (auto& link : animations) {
-            Animation* animation = link.handle.resolve();
+            SprtInf* animation = link.handle.resolve();
             if (animation) {
-                Vector3 position = link.offset + motion_110.position_ref();
+                FVector position = link.offset + combined_motion.position_ref();
                 if (link.parent >= 0) {
-                    Animation* parent = animations[link.parent].handle.resolve();
+                    SprtInf* parent = animations[link.parent].handle.resolve();
                     if (parent) position += parent->position_ref();
                 }
                 animation->set_position(position);
-                switch (animation->base.flags.bits_0a.upper_3) {
-                case 1:
-                    animation->set_rotation(vector_direction(motion_110.motion_vector()));
-                    field_38 = animation->rotation_z_value();
+                switch (animation->base.flags.orientation_bits.auto_rotate_mode) {
+                case anm_auto_rotate::face_heading:
+                    animation->set_rotation(vector_direction(combined_motion.motion_vector()));
+                    collision_rotation = animation->rotation_z_value();
                     break;
-                case 2: {
-                    Angle heading(vector_direction(motion_110.motion_vector()));
-                    if (heading >= native_negative_pi_56e0f8 / native_two && heading <= native_pi_56e0f0 / native_two) {
+                case anm_auto_rotate::face_heading_upright: {
+                    Angle heading(vector_direction(combined_motion.motion_vector()));
+                    if (heading >= constants::negative_pi / constants::two && heading <= constants::pi / constants::two) {
                         animation->set_rotation(heading);
                         animation->set_scale_x(scalar_math::absolute(animation->scale_x_value()));
                     } else {
-                        animation->set_rotation(heading + native_pi_56e0f0);
+                        animation->set_rotation(heading + constants::pi);
                         animation->set_scale_x(-scalar_math::absolute(animation->scale_x_value()));
                     }
-                    field_38 = animation->rotation_z_value();
+                    collision_rotation = animation->rotation_z_value();
                     break;
                 }
-                case 3:
-                    animation->set_rotation(normalize_angle(vector_direction(motion_110.motion_vector()) + native_pi_56e0f0));
-                    field_38 = animation->rotation_z_value();
+                case anm_auto_rotate::face_away:
+                    animation->set_rotation(normalize_angle(vector_direction(combined_motion.motion_vector()) + constants::pi));
+                    collision_rotation = animation->rotation_z_value();
                     break;
-                case 4:
-                    animation->set_rotation(normalize_angle(vector_direction(motion_110.motion_vector()) + native_pi_56e0f0 / native_two));
-                    field_38 = animation->rotation_z_value();
+                case anm_auto_rotate::heading_plus_quarter_turn:
+                    animation->set_rotation(normalize_angle(vector_direction(combined_motion.motion_vector()) + constants::pi / constants::two));
+                    collision_rotation = animation->rotation_z_value();
                     break;
-                case 5:
-                    animation->set_rotation(normalize_angle(vector_direction(motion_110.motion_vector()) - native_pi_56e0f0 / native_two));
-                    field_38 = animation->rotation_z_value();
+                case anm_auto_rotate::heading_minus_quarter_turn:
+                    animation->set_rotation(normalize_angle(vector_direction(combined_motion.motion_vector()) - constants::pi / constants::two));
+                    collision_rotation = animation->rotation_z_value();
                 }
             }
         }
     } else {
         for (auto& link : animations) {
-            link.handle.set_position_forward(motion_110.position_ref());
+            link.handle.set_position_forward(combined_motion.position_ref());
         }
     }
     {
         pattern.advance();
     }
-    if (timer_288.greater_than(0)) timer_288--;
-    if (timer_298.greater_than(0)) timer_298--;
-    timer_b8++;
-    timer_a8++;
-    flags.word_04 &= ~0x04000000u;
+    if (invulnerable_timer.greater_than(0)) invulnerable_timer--;
+    if (hitbox_disabled_timer.greater_than(0)) hitbox_disabled_timer--;
+    lifetime_timer++;
+    phase_timer++;
+    flags.state_word &= ~enemy_state_flag::scripts_advanced_this_frame;
     return 0;
 }
 }

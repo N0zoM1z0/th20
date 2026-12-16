@@ -1,7 +1,7 @@
 #include "HelpInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "EclDiagnostic.hpp"
 namespace th20 {
 HelpInf* current_help = nullptr;
@@ -13,7 +13,7 @@ HelpInf::~HelpInf() {
     ecl_diagnostic_hint("shutdown HelpInf\n");
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(14);
+    current_animation_pool->release_file_slot(14);
     current_help = nullptr;
 }
 void HelpInf::enable() {

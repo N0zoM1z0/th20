@@ -1,0 +1,20 @@
+# file	call	argument	flag domain	kind (mask, bit, or query: a bit for frame-count queries)
+*	TITLE_INPUT	last	input_button	query
+*	PAUSE_INPUT	last	input_button	query
+*	TITLE_REPLAY_INPUT	last	input_button	query
+*	STONE_INPUT_BITS	last	input_button	query
+*	REPLAY_INPUT	last	input_button	query
+*	ENDING_INPUT	last	input_button	query
+*	PLAYER_DATA_INPUT	last	input_button	query
+*	DIALOGUE_INPUT	last	input_button	query
+*	ACHIEVEMENT_INPUT	last	input_button	query
+*	SCORE_INPUT	last	input_button	query
+*	STAGE_CLEAR_INPUT	last	input_button	query
+*	pressed_bits	0	input_button	mask
+*	replay_pressed_bits	0	input_button	mask
+*	current_bits	0	input_button	mask
+*	repeated_or_pressed	0	input_button	mask
+*	held_frame_count	0	input_button	bit
+*	replay_held_frame_count	0	input_button	bit
+*	map_input_byte	2	input_button	mask
+*	map_input_mask	2	input_button	mask

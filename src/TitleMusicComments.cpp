@@ -38,8 +38,8 @@ std::int32_t TitleInf::load_music_room(void*) {
         process_allocator->release_bytes(bytes);
         bytes = nullptr;
     }
-    cursor_24.set_count(count);
-    cursor_24 = 0;
+    menu_cursor.set_count(count);
+    menu_cursor = 0;
     scroll_offset = 0;
     track_count = count;
     music_loaded = true;

@@ -1,0 +1,13 @@
+domain	bit	width	name	evidence
+timer_flag	0	1	initialized	src/Timer.cpp:84 set when a value is first assigned; src/Timer.hpp TimerFlagBits::initialized
+timer_flag	1	2	clock_source	src/Timer.cpp:104 indexes timer_clock_sources; TimerFlagBits::mode, set by Timer::set_mode (src/Timer.cpp:76)
+motion_flag	0	4	mode	src/Motion.hpp MotionFlags::fields.mode holds a motion_mode; src/Motion.cpp:28 is_orbit
+motion_flag	4	1	spin	src/Motion.hpp MotionFlags::fields.spin
+motion_flag	5	1	frozen	src/Motion.hpp MotionFlags::fields.frozen; src/MotionUpdates.cpp:10 skips both updates
+boundary_edge	0	1	top	src/BulletBoundary.cpp:19 reflect_at_upper_y; src/BulletWrap.cpp:16 y < 0; src/LaserLineBoundaryReflection.cpp:20
+boundary_edge	1	1	bottom	src/BulletBoundary.cpp:20 reflect_at_y_limit; src/BulletWrap.cpp:23 y > 448
+boundary_edge	2	1	left	src/BulletBoundary.cpp:22 reflect_at_left_x; src/BulletWrap.cpp:30 x < -192
+boundary_edge	3	1	right	src/BulletBoundary.cpp:21 reflect_at_right_x; src/BulletWrap.cpp:37 x > 192
+boundary_edge	4	1	detect_only	src/BulletReflection.cpp:12 and src/LaserLineBoundaryReflection.cpp:21 report the edge without reflecting
+shot_anchor	0	4	option_slot	src/PlayerShotInitialize.cpp:39 low nibble: 0 is the player, N is option N-1 (shot_option((anchor & 15) - 1))
+texture_record_flag	0	2	kind	src/AnimationDeviceReset.cpp:30 switch over anm_texture_kind; src/AnimationEmbeddedTexture.cpp:25 cleared on load

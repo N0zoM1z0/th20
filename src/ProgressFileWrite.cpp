@@ -19,7 +19,7 @@ const char progress_backup_filename[]="scoreth20bak.dat";
 const char progress_current_filename[]="scoreth20.dat";
 const char progress_save_end[]="Score.SaveThread end\n";
 
-std::int32_t ProgressSaveManager::write(const char* filename, ProgressSnapshot* snapshot) {
+std::int32_t ScoreInf::write(const char* filename, ProgressSnapshot* snapshot) {
     if (!snapshot->file_buffer) return -1;
     auto* staging=static_cast<char*>(process_allocator->allocate_bytes(
         0x200000, progress_file_staging_label));
@@ -28,9 +28,9 @@ std::int32_t ProgressSaveManager::write(const char* filename, ProgressSnapshot* 
     count+=sizeof(ProgressFileHeader);
     for (auto character : ProgressCharacters::all) {
         for (auto index : ProgressProfiles::all) {
-            if (snapshot->profiles[character][index].header.magic==0x5243) {
-                snapshot->profiles[character][index].field_0c=character;
-                snapshot->profiles[character][index].field_10=index;
+            if (snapshot->profiles[character][index].header.magic==progress_profile_magic) {
+                snapshot->profiles[character][index].character=character;
+                snapshot->profiles[character][index].profile_index=index;
                 snapshot->profiles[character][index].header.checksum=
                     snapshot->profiles[character][index].header.calculate_checksum(sizeof(ProgressProfile));
                 std::memcpy(staging+count, &snapshot->profiles[character][index], sizeof(ProgressProfile));
@@ -38,7 +38,7 @@ std::int32_t ProgressSaveManager::write(const char* filename, ProgressSnapshot* 
             }
         }
     }
-    snapshot->fallback.field_0c=2;
+    snapshot->fallback.character=2;
     snapshot->fallback.header.checksum=snapshot->fallback.header.calculate_checksum(sizeof(ProgressProfile));
     std::memcpy(staging+count, &snapshot->fallback, sizeof(ProgressProfile));
     count+=sizeof(ProgressProfile);
@@ -71,7 +71,7 @@ std::int32_t ProgressSaveManager::write(const char* filename, ProgressSnapshot* 
     return 0;
 }
 
-void ProgressSaveManager::save(void*) {
+void ScoreInf::save(void*) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
     write(progress_backup_filename, &backup);
     write(progress_current_filename, &current);

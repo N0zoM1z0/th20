@@ -2,8 +2,8 @@
 
 namespace th20 {
 
-bool Animation::is_active() const {
-    return base.field_28 >= 0;
+bool SprtInf::is_active() const {
+    return base.instruction_offset >= 0;
 }
 
 } // namespace th20

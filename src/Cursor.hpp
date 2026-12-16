@@ -8,8 +8,8 @@
 
 namespace th20 {
 
-// Shared menu value owner. Native construction, iterator operations and
-// stack adapters establish these containers independently of byte matching.
+// Menu cursor: a current value in [minimum, count), with excluded values
+// and selection/count history stacks.
 struct Cursor {
     std::int32_t current;
     std::int32_t previous;
@@ -20,7 +20,6 @@ struct Cursor {
     std::stack<std::int32_t> count_history;
     std::int32_t wrapping;
 
-    // Native constructor is noexcept, with a separate EH-enabled contribution.
     Cursor() noexcept;
     ~Cursor();
     void snapshot();
@@ -36,7 +35,7 @@ struct Cursor {
     // Steps by DELTA, wrapping or clamping to [minimum, count) and skipping
     // excluded values; returns the new current value.
     std::int32_t move(std::int32_t delta);
-    // Callers always pass zero; the native wrappers ignore the argument.
+    // Callers always pass zero; the argument is ignored.
     void next(std::int32_t unused = 0);
     void prev(std::int32_t unused = 0);
     std::int32_t current_value() const;
@@ -55,8 +54,8 @@ struct Cursor {
     // Adds VALUE to the exclusions unless already present, then advances
     // current past excluded values, wrapping to zero.
     void exclude(std::int32_t value);
-    // Same protocol; the unsigned argument reaches push_back as a converted
-    // temporary, which selects the rvalue overload.
+    // Same; the unsigned argument converts to a temporary, so push_back
+    // takes the rvalue overload.
     void exclude(std::uint32_t value);
 };
 

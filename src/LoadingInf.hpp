@@ -7,17 +7,17 @@
 
 namespace th20 {
 
-class AnimationFile;
+class SprtGroupInf;
 
-// Native loading scene. The animation resident at +0x24 is owned by
-// the task; the signal animation file at +0x60C belongs to the renderer.
-class LoadingInf : public TaskInfo {
+// Loading scene. The task owns the resident animation; signal_file belongs
+// to the renderer.
+class LoadingInf : public TaskInf {
 public:
     Worker worker;
-    std::uint32_t field_20 = 0;
-    Animation resident;
-    AnimationHandle signal;
-    AnimationFile* signal_file = nullptr;
+    std::uint32_t unread_word = 0;
+    SprtInf resident;
+    SprtID signal;
+    SprtGroupInf* signal_file = nullptr;
     std::int32_t signal_stage = 0;
     std::int32_t text_stage = 0;
     std::int32_t frame_count = 0;
@@ -32,7 +32,7 @@ public:
 };
 
 extern LoadingInf* current_loading;
-TaskInfo* create_title_scene_4d85c0();
+TaskInf* create_title_scene();
 std::int32_t loading_thread(LoadingInf* loading);
 std::int32_t loading_update(void* loading);
 std::int32_t loading_draw(void* loading);

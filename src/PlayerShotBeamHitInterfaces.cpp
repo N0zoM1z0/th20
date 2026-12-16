@@ -1,19 +1,19 @@
 #include "Animation.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DamageRegion.hpp"
 #include "CollisionGeometry.hpp"
 namespace th20 {
-float DamageRegion::width_value() const { return dimensions.y; }
-void AnimationPoolOwner::set_handle_rotation(std::uint32_t index,float value) {
-    auto* animation=resolve_handle(index);
+float HitInf::width_value() const { return dimensions.y; }
+void SprtCtrlInf::set_handle_rotation(std::uint32_t index,float value) {
+    auto* animation=getSprt(index);
     if (!animation) return;
     animation->set_rotation_z(value);
 }
-void AnimationHandle::set_rotation(float value) { current_animation_pool->set_handle_rotation(this->value,value); }
+void SprtID::set_rotation(float value) { current_animation_pool->set_handle_rotation(this->value,value); }
 namespace geometry {
-int line_circle_intersections(float&,float&,const Vector3&,float,const Vector3&,float);
-void beam_circle_intersections(float& entry,float& exit,const Vector3& origin,float direction,
-                               const Vector3& center,float radius) {
+int line_circle_intersections(float&,float&,const FVector&,float,const FVector&,float);
+void beam_circle_intersections(float& entry,float& exit,const FVector& origin,float direction,
+                               const FVector& center,float radius) {
     line_circle_intersections(entry,exit,origin,direction,center,radius);
 }
 }

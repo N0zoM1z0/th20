@@ -3,14 +3,14 @@
 #include "AnimationFile.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "RenderMesh.hpp"
 #include "Session.hpp"
 #include "EclDiagnostic.hpp"
 
 namespace th20 {
-extern void* native_scene_task_5c06a0;
-extern template void DiagnosticAllocator::release_referenced_object<RenderMesh>(RenderMesh* const&);
+extern void* secondary_stage_background;
+extern template void DiagnosticAllocator::release_referenced_object<RenderMeshInf>(RenderMeshInf* const&);
 
 StageResourceFlags::StageResourceFlags() noexcept
     : active(0), hide_on_fade(0), fading(0), hidden(0), primary_rotation(0) {}
@@ -23,7 +23,7 @@ StageBackgroundFogOwner::StageBackgroundFogOwner() noexcept
 
 StageBackgroundFogOwner::~StageBackgroundFogOwner() noexcept = default;
 
-StageResourceOwner::StageResourceOwner() noexcept
+BackGroundInf::BackGroundInf() noexcept
     : primitive_animations(nullptr), file(nullptr), objects(nullptr), instances(nullptr),
       instructions(nullptr), animation_file_value(nullptr), render_counts{0,0,0},
       state_flags(), stage_id(0), frame_count(0), original_data(nullptr),
@@ -31,13 +31,13 @@ StageResourceOwner::StageResourceOwner() noexcept
     ecl_diagnostic_hint("initialize BackGroundInf\n");
 }
 
-StageResourceOwner::~StageResourceOwner() {
+BackGroundInf::~BackGroundInf() {
     ecl_diagnostic_hint("shutdown BackGroundInf\n");
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
     process_chain->remove(additional_draw);
     if (primitive_animations) {
-        Animation* animation = primitive_animations;
+        SprtInf* animation = primitive_animations;
         for (std::int32_t i = 0; i < file->animation_count; ++i) {
             animation->release_resources();
             ++animation;
@@ -69,15 +69,15 @@ StageResourceOwner::~StageResourceOwner() {
             script_state.scalars.meshes[1]);
         script_state.scalars.meshes[1] = nullptr;
     }
-    if (!session.flag0_value())
-        static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430((stage_id & 1) + 3);
+    if (!session.stage_restart_value())
+        current_animation_pool->release_file_slot((stage_id & 1) + 3);
     if (process_stage_resource == this)
         process_stage_resource = nullptr;
-    if (native_scene_task_5c06a0 == this)
-        native_scene_task_5c06a0 = nullptr;
+    if (secondary_stage_background == this)
+        secondary_stage_background = nullptr;
 }
 
-void StageResourceOwner::enable() {
+void BackGroundInf::enable() {
     update_node->enable();
     draw_node->enable();
     additional_draw->enable();

@@ -1,21 +1,22 @@
+#include "GameplayProtocol.hpp"
 #include "HudGauge.hpp"
 #include "ItemResourceOwners.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "EclDiagnostic.hpp"
 
 using namespace th20;
 
 void StoneMenuInf::retire_immediately() {
-    handle_c4.retire();
-    handle_cc.retire();
-    handle_d0.retire();
-    handle_c8.retire();
-    handle_d8.retire();
-    handle_e0.retire();
-    handle_e4.retire();
+    category_highlight.retire();
+    category_banner.retire();
+    description_anchor.retire();
+    selection_backdrop.retire();
+    selection_cursor.retire();
+    stone_gauge.retire();
+    character_preview.retire();
     visible = 0;
-    state = 0;
+    state = stone_menu_state::closed;
 }
 
 namespace th20 {
@@ -25,18 +26,18 @@ FrontInf::~FrontInf() {
     stone_menu_info()->retire_immediately();
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
-    process_chain->remove(field_150);
+    process_chain->remove(secondary_draw_node);
     update_node = nullptr;
     {
-        handle_f8.retire();
-        handle_110.retire();
+        start_difficulty_banner.retire();
+        retire_only_handle.retire();
     }
     for (int i = 0; i < 10; ++i) {
-        handles_94[i].retire();
+        bonus_digit_handles[i].retire();
     }
-    handles_48[0].retire();
-    handles_48[1].retire();
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(5, 0);
+    timer_digit_handles[0].retire();
+    timer_digit_handles[1].retire();
+    current_animation_pool->retire_file_animations(5, 0);
     current_front = nullptr;
 }
 }

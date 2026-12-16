@@ -100,7 +100,7 @@ def verify():
   assert calls(inst,head)==edges
   assert not any(head<=p<head+size for p in pe.physical_highlow(im,base,sec))
   print(f'PASS complete native {name}: {size}B/{count} instructions, all {len(edges)} direct calls')
- sources={'src/GlyphTextQueuePump254.cpp','src/GlyphTaskAllocatorConstruct.cpp'}
+ sources={'src/GlyphTextQueuePump.cpp','src/GlyphTaskAllocatorConstruct.cpp'}
  names=[name for name,u in manifest.items() if u['source'] in sources]
  for name in names:
   result=cm.compare_unit(name)

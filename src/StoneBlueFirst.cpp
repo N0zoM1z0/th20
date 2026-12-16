@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "StoneBlueFirst.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
@@ -12,9 +13,9 @@ namespace th20 {
 std::int32_t weapon_phase_duration();
 std::uint8_t weapon_shooting_suppressed();
 
-void WeaponStoneInfo::set_field_78() { byte_78 = 1; }
+void WeaponStoneInf::set_phase_shot_active() { phase_shot_active = 1; }
 std::uint32_t PlayerShotController::emitted_shot_this_frame() const {
-    return (flags_1255c.bits >> 1) & 1u;
+    return (shot_flags.bits >> shot_controller_flag::shot_input_this_frame_bit) & 1u;
 }
 }
 

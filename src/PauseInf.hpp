@@ -12,22 +12,22 @@ class ReplayInf;
 
 namespace th20 {
 
-class AnimationFile;
-struct Vector3;
+class SprtGroupInf;
+struct FVector;
 struct ReplayInfo;
 using ReplayRecord = ::ReplayInf;
 
 } // namespace th20
 
-// Native global task owner (RTTI: .?AVPauseInf@@).
-class PauseInf : public th20::TaskInfo {
+// Global pause-menu task (RTTI: .?AVPauseInf@@).
+class PauseInf : public th20::TaskInf {
 public:
     th20::Timer substate_timer, mode_timer;
     th20::Cursor menu_cursor, name_cursor;
-    th20::AnimationHandle menu_animation, secondary_animation;
+    th20::SprtID menu_animation, secondary_animation;
     std::int32_t mode, previous_mode, substate;
-    std::int32_t name_length, field_e0, field_e4, field_e8;
-    std::uint32_t saved_loading_flag;
+    std::int32_t name_length, stage_cleared, skip_name_entry, replay_end_menu;
+    std::uint32_t saved_present_sleep_profile;
     // The constructor initializes 50 pointer slots; menu operations use the first 25.
     std::array<th20::ReplayRecord*, 50> replay_tasks;
     char replay_name[9];
@@ -35,7 +35,7 @@ public:
     double saved_music_time;
     char saved_music_name[256];
     th20::PauseFlags pause_flags;
-    th20::AnimationFile* front_file;
+    th20::SprtGroupInf* front_file;
 
     PauseInf();
     ~PauseInf() override;
@@ -43,9 +43,9 @@ public:
     std::int32_t initialize();
     std::int32_t update();
     std::int32_t draw();
-    void draw_name_entry(th20::Vector3 position);
+    void draw_name_entry(th20::FVector position);
     void draw_replay_list();
-    void draw_replay_line(std::int32_t slot, const th20::Vector3& position, th20::ReplayInfo* info);
+    void draw_replay_line(std::int32_t slot, const th20::FVector& position, th20::ReplayInfo* info);
     void draw_replay_name();
     void draw_score_ranking();
     void update_menu();

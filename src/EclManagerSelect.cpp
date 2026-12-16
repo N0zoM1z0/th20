@@ -2,8 +2,8 @@
 
 namespace th20 {
 
-int EclManager::select(const char* name) {
-    EclLoader* source = loader;
+int SptInf::select(const char* name) {
+    SptResourceInf* source = loader;
     return source->select(this, name);
 }
 

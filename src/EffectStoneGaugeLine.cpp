@@ -1,11 +1,10 @@
+#include "AnimationProtocol.hpp"
 #include "EffectStoneGaugeLine.hpp"
 #include "Animation.hpp"
-#include "AnimationDrawDetailedOwner.hpp"
-#include "AnimationQuadSubmitOwner.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "GameRandom.hpp"
-#include "NativeAnimationFadeConfig86.hpp"
+#include <cstdint>
 #include "Player.hpp"
 #include "WindowState.hpp"
 #include "ScalarMath.hpp"
@@ -35,8 +34,8 @@ void normalize_to_length_xy(Vector2& destination, const Vector2& input, float le
 
 using namespace th20;
 
-EffectStoneGaugeLineInf::EffectStoneGaugeLineInf(Animation* owner)
-    : AnimationCallback(owner), amplitude(0.0f), token(0) {}
+EffectStoneGaugeLineInf::EffectStoneGaugeLineInf(SprtInf* owner)
+    : SprtFuncBaseInf(owner), amplitude(0.0f), token(0) {}
 
 std::int32_t EffectStoneGaugeLineInf::update() {
     if (timer.less_than(60)) {
@@ -66,10 +65,10 @@ std::int32_t EffectStoneGaugeLineInf::update() {
 }
 
 std::int32_t EffectStoneGaugeLineInf::draw() {
-    reinterpret_cast<AnimationQuadSubmitOwner*>(current_animation_pool)->bind_native_texture_state(animation);
-    Vector3 position;
+    current_animation_pool->bind_native_texture_state(animation);
+    FVector position;
     animation->position(position);
-    reinterpret_cast<AnimationDrawDetailedOwner*>(current_animation_pool)->draw_vertex_line_43d1a0(
+    current_animation_pool->draw_vertex_line(
         30, reinterpret_cast<const Vector2*>(&position), points.data(), &colors[0].value);
     return 0;
 }
@@ -79,7 +78,7 @@ std::int32_t EffectStoneGaugeLineInf::configure(const EffectParameters& paramete
     points[0].x = 0.0f;
     points[0].y = 0.0f;
     {
-        angle = parameters.scalar_18;
+        angle = parameters.angle;
         timer = 1;
     }
     int alpha = 255;
@@ -90,24 +89,24 @@ std::int32_t EffectStoneGaugeLineInf::configure(const EffectParameters& paramete
     }
     points.fill({0.0f,0.0f});
     {
-        animation->set_position(parameters.vector_00);
+        animation->set_position(parameters.position);
     }
-    drift = Vector2{parameters.vector_2c.x * window_state.scale_value() * 0.5f,
-                    parameters.vector_2c.y * window_state.scale_value() * 0.5f};
+    drift = Vector2{parameters.displacement.x * window_state.scale_value() * 0.5f,
+                    parameters.displacement.y * window_state.scale_value() * 0.5f};
     offset = Vector2(0.0f,0.0f);
     animation->set_layer(5);
-    reinterpret_cast<NativeAnimationFadeConfig86*>(animation)->interpolate_channel_438c60(30,0,255,0);
+    animation->fade_alpha(30,0,255,0);
     animation->set_layer(34);
-    animation->set_scale_mode(2);
-    animation->set_flag_byte_01(1);
+    animation->set_scale_mode(anm_scale_mode::half_window);
+    animation->set_blend_mode(anm_blend_mode::additive);
     amplitude = progress_random.unit() * 16.0f + 8.0f;
     angle = progress_random.radians();
     return 0;
 }
 
 namespace th20 {
-extern template EffectStoneGaugeLineInf* DiagnosticAllocator::allocate_object<EffectStoneGaugeLineInf, Animation*>(const char*, Animation*);
-std::int32_t __cdecl spawn_stone_gauge_line_effect(Animation* animation, const EffectParameters* parameters, std::int32_t token) {
+extern template EffectStoneGaugeLineInf* DiagnosticAllocator::allocate_object<EffectStoneGaugeLineInf, SprtInf*>(const char*, SprtInf*);
+std::int32_t __cdecl spawn_stone_gauge_line_effect(SprtInf* animation, const EffectParameters* parameters, std::int32_t token) {
     auto* effect = process_allocator->allocate_object<EffectStoneGaugeLineInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\effect\\effstonegaugeline.cpp:130 EffectStoneGaugeLineInf", animation);
     return effect->configure(*parameters, token);

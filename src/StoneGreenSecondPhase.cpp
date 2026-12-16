@@ -1,7 +1,8 @@
+#include "FloatConstants.hpp"
 #include "StoneGreenSecond.hpp"
 #include "Animation.hpp"
-#include "AnimationRuntimeOwner.hpp"
-#include "AnimationHandleSetFlag0Recursive.hpp"
+#include "SprtCtrlInf.hpp"
+#include "AnimationHandleEnableDrawing.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
 #include "Session.hpp"
@@ -9,19 +10,18 @@
 #include "LaserParameters.hpp"
 #include "HitCtrlInf.hpp"
 #include "ItemResourceOwners.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
-#include "NativeBombPulseViews.hpp"
+#include "ParticleEffectInfoLookup.hpp"
+#include "BombPulse.hpp"
 #include "WeaponStoneInfo.hpp"
 
 namespace th20 {
 std::int32_t weapon_phase_duration();
-extern const float native_screen_top_16_56cd90, native_card_y_edge_96_56fe7c, native_one;
 extern const float green_phase_travel;
 
-void AnimationHandle::clear_flag_4b4_recursively() {
-    auto* animation = current_animation_pool->resolve_handle(value);
+void SprtID::resume_recursively() {
+    auto* animation = current_animation_pool->getSprt(value);
     if (!animation) return;
-    animation->clear_flag_4b4_recursively();
+    animation->resume_recursively();
 }
 
 extern const float green_phase_travel = 280.0f;

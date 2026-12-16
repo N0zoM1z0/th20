@@ -1,5 +1,5 @@
-#include "NativeBombPulseViews.hpp"
+#include "BombPulse.hpp"
 
 namespace th20 {
-NativeBombPulse::NativeBombPulse() = default;
+BombMarisaAInf::BombMarisaAInf() = default;
 }

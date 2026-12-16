@@ -1,122 +1,124 @@
+#include "AnimationProtocol.hpp"
+#include "EclProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "WindowState.hpp"
 #include "GameController.hpp"
 #include "Session.hpp"
 #include "Graphics.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "StageResource.hpp"
-#include "FrontInfDialogueCommand626.hpp"
-#include "NativeScreenEffect.hpp"
-#include "NativeScreenShakeChannels.hpp"
+#include "FrontInfDialogueCommand.hpp"
+#include "ScreenInf.hpp"
+#include "ScreenShakeChannels.hpp"
 #include "InputState.hpp"
 #include <algorithm>
 
 namespace th20 {
 
-extern std::uint32_t native_renderer_async_mode_5c5888;
 extern InputButtonState* process_input_views[4];
-extern void* native_scene_task_5c06a0;
-void release_scene_task_4217c0(void* task);
+extern void* secondary_stage_background;
+void release_scene_task(void* task);
 
-std::int32_t GameController::update() {
+std::int32_t GameInf::update() {
     ++load_stage;
-    player_table().add_field_1f0(1);
-    if ((native_renderer_async_mode_5c5888 >> 5 & 3u) != 0) return 0;
-    if (flag_7_value()) {
-        if (game_flags.bits >> 4 & 1u) return 3;
-        ++field_10c;
-        if (restart() != 0 && field_10c == 120)
+    player_table().add_music_frames(1);
+    if (process_graphics.flags.shutdown_request != 0) return chain_action::remove;
+    if (stage_finish_requested()) {
+        if (game_flags.bits >> game_flag::paused_bit & 1u) return chain_action::break_chain;
+        ++finish_frames;
+        if (replay_mode_value() != replay_mode::recording && finish_frames == 120)
             current_pause->open_replay_result();
-        if (restart() == 0 && field_10c == 180)
-            screen_effect_priority(5,60,0,0,0,0x67);
-        if (restart() == 0 && static_cast<std::int32_t>(field_10c) >= 240) {
-            if (session.mode() != 4) process_graphics.request_scene(15);
-            else process_graphics.request_scene(16);
+        if (replay_mode_value() == replay_mode::recording && finish_frames == 180)
+            screen_effect_priority(screen_effect::fade_in_clipped,60,0,0,0,draw_priority::renderer_group_36);
+        if (replay_mode_value() == replay_mode::recording && static_cast<std::int32_t>(finish_frames) >= 240) {
+            if (session.mode() != difficulty::extra) process_graphics.request_scene(scene::ending);
+            else process_graphics.request_scene(scene::title_score_entry);
         }
     }
     if (frame_timer.equals(0)) {
-        if (initialize_first_frame()) return 1;
+        if (initialize_first_frame()) return chain_action::continue_chain;
     } else if (frame_timer.equals(30)) {
         prepare_stage_frame();
     }
-    if (native_scene_task_5c06a0 && static_cast<StageResourceOwner*>(native_scene_task_5c06a0)->flag_3_value())
-        release_scene_task_4217c0(native_scene_task_5c06a0);
-    if (frame_timer.equals(5)) window_state.input_latch = 2;
-    if (game_flags.bits >> 2 & 1u) {
-        game_flags.bits |= 0x100u;
-        return 1;
+    if (secondary_stage_background && static_cast<BackGroundInf*>(secondary_stage_background)->hidden_value())
+        release_scene_task(secondary_stage_background);
+    if (frame_timer.equals(5)) window_state.present_sleep_profile = 2;
+    if (game_flags.bits >> game_flag::loading_bit & 1u) {
+        game_flags.bits |= game_flag::updated_while_loading;
+        return chain_action::continue_chain;
     }
-    if (session.flags.bits >> 5 & 1u) {
-        // Native channel zero retains the even/odd input-mode guard.
+    if (session.flags.bits >> session_flag::demo_playing_bit & 1u) {
+        // Channel zero keeps the even/odd input-mode guard.
         std::uint32_t input;
         if (!(((0 & 1) == 1) || !process_input_views[0]))
-            input = process_input_views[0]->current_bits(0x8010f);
+            input = process_input_views[0]->current_bits(input_button::any_menu_button);
         else input = 0;
-        if (input || (game_flags.bits >> 4 & 1u) ||
-            (game_flags.bits >> 5 & 1u) || (game_flags.bits >> 6 & 1u))
-            process_graphics.request_scene(4);
+        if (input || (game_flags.bits >> game_flag::paused_bit & 1u) ||
+            (game_flags.bits >> game_flag::gameplay_halted_bit & 1u) || (game_flags.bits >> game_flag::stage_clearing_bit & 1u))
+            process_graphics.request_scene(scene::title);
         if (frame_timer.equals(3540))
-            screen_effect_priority(5,60,0,0,0,0x6d);
+            screen_effect_priority(screen_effect::fade_in_clipped,60,0,0,0,draw_priority::screen_effect);
         else if (frame_timer.equals(3600))
-            process_graphics.request_scene(4);
+            process_graphics.request_scene(scene::title);
     }
     current_front->advance_frame();
-    if (game_flags.bits >> 4 & 1u) return 3;
-    if (game_flags.bits >> 5 & 1u) return 3;
-    process_graphics.surface_sprite_0->update();
-    process_graphics.surface_sprite_1->update();
-    process_graphics.surface_sprite_2->update();
-    process_graphics.surface_sprite_3->update();
+    if (game_flags.bits >> game_flag::paused_bit & 1u) return chain_action::break_chain;
+    if (game_flags.bits >> game_flag::gameplay_halted_bit & 1u) return chain_action::break_chain;
+    process_graphics.scene_surface_sprite->update();
+    process_graphics.overlay_surface_sprite->update();
+    process_graphics.front_surface_sprite->update();
+    process_graphics.game_frame_sprite->update();
     player_record(0)->frame_hook();
-    player_table().add_field_1ec(0);
-    player_table().add_field_1f0(0);
-    if (native_screen_stopped_5ba518 != 0) --native_screen_stopped_5ba518;
+    player_table().add_stage_frames(0);
+    player_table().add_music_frames(0);
+    if (screen_effect_cancel_frames != 0) --screen_effect_cancel_frames;
     frame_timer++;
-    player_table().add_field_1ec(1);
-    return 1;
+    player_table().add_stage_frames(1);
+    return chain_action::continue_chain;
 }
 
-std::int32_t GameController::draw() {
-    current_animation_pool->common_init_475170();
-    if (game_flags.bits >> 2 & 1u) return 1;
-    return 1;
+std::int32_t GameInf::draw() {
+    current_animation_pool->common_init();
+    if (game_flags.bits >> game_flag::loading_bit & 1u) return chain_action::continue_chain;
+    return chain_action::continue_chain;
 }
 
 std::int32_t __cdecl game_update_callback(void* owner) {
-    return static_cast<GameController*>(owner)->update();
+    return static_cast<GameInf*>(owner)->update();
 }
 std::int32_t __cdecl game_draw_callback(void* owner) {
-    return static_cast<GameController*>(owner)->draw();
+    return static_cast<GameInf*>(owner)->draw();
 }
 
-std::uint8_t GameController::flag_7_value() const {
-    return game_flags.bits >> 7 & 1u;
+std::uint8_t GameInf::stage_finish_requested() const {
+    return game_flags.bits >> game_flag::stage_finish_requested_bit & 1u;
 }
-std::uint32_t StageResourceOwner::flag_3_value() const {
+std::uint32_t BackGroundInf::hidden_value() const {
     return state_flags.hidden;
 }
 
-void PlayerTable::add_field_1ec(std::int32_t value) {
-    field_1ec = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_1ec) +
+void PlayerTable::add_stage_frames(std::int32_t value) {
+    stage_frames = static_cast<std::int32_t>(static_cast<std::uint32_t>(stage_frames) +
         static_cast<std::uint32_t>(value));
-    field_1ec = std::clamp(field_1ec,0,999999999);
+    stage_frames = std::clamp(stage_frames,0,999999999);
 }
-void PlayerTable::add_field_1f0(std::int32_t value) {
-    field_1f0 = static_cast<std::int32_t>(static_cast<std::uint32_t>(field_1f0) +
+void PlayerTable::add_music_frames(std::int32_t value) {
+    music_frames = static_cast<std::int32_t>(static_cast<std::uint32_t>(music_frames) +
         static_cast<std::uint32_t>(value));
-    field_1f0 = std::clamp(field_1f0,0,999999999);
+    music_frames = std::clamp(music_frames,0,999999999);
 }
 
-// The complete locked-target hook has an empty body and a saved receiver.
+// Empty frame hook.
 void PlayerRecord::frame_hook() {}
 
 void Graphics::request_scene(std::int32_t scene) {
-    if (!flags.bit9) field_b0c = scene;
-    else field_b0c = 2;
+    if (!flags.redirect_scene_requests) next_scene = scene;
+    else next_scene = 2;
 }
 
-NativeScreenInf* screen_effect_priority(std::int32_t mode, std::uint32_t p1,
+ScreenInf* screen_effect_priority(std::int32_t mode, std::uint32_t p1,
     std::uint32_t p2, std::uint32_t p3, std::uint32_t p4, std::int32_t priority) {
-    return screen_factory_4250f0(mode,p1,p2,p3,p4,priority,0);
+    return screen_factory(mode,p1,p2,p3,p4,priority,0);
 }
 
 } // namespace th20

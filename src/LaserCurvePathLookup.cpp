@@ -2,13 +2,13 @@
 
 namespace th20 {
 
-void LaserCurvePathState::evaluate_at(
-    Vector3& output, float& speed, float& direction,
-    const Vector3& input, float input_speed, float input_direction,
+void CurveEquationInf::evaluate_at(
+    FVector& output, float& speed, float& direction,
+    const FVector& input, float input_speed, float input_direction,
     float time, std::int32_t step) {
-    LaserCurvePathState* node = this;
+    CurveEquationInf* node = this;
     while (node != nullptr) {
-        if (node->field_08 <= time && time < node->field_0c) {
+        if (node->start_time <= time && time < node->end_time) {
             if (step == 0)
                 node->evaluate(output, speed, direction, time);
             else

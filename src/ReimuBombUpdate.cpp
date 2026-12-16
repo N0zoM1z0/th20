@@ -1,24 +1,23 @@
+#include "AnimationProtocol.hpp"
+#include "SystemProtocol.hpp"
+#include "FloatConstants.hpp"
 #include "ReimuBomb.hpp"
-#include "ReimuBombNativeViews.hpp"
-#include "NativeBombPulseViews.hpp"
+#include "BombPulse.hpp"
 #include "Player.hpp"
 #include "DamageRegion.hpp"
 #include "Bullet.hpp"
 #include "LaserParameters.hpp"
 #include "SoundInf.hpp"
-#include "NativeCardFinishViews.hpp"
-#include "NativeScreenEffect.hpp"
+#include "CardFinish.hpp"
+#include "ScreenInf.hpp"
 
 namespace th20 {
-extern const float native_pi, native_negative_pi, native_two;
-extern const float native_mesh_frame_x_56fa28;
-extern const float native_viewport_near_56f280, native_eight_56d7bc;
 
-std::int32_t ReimuBomb::update() {
-    reinterpret_cast<NativeBombPlayerView*>(player(0))->set_invulnerability_479060(40);
+std::int32_t BombReimuAInf::update() {
+    player(0)->set_bomb_invulnerability(40);
     auto* group = &orbs;
     ReimuBombOrb* orb;
-    handle_74.set_position_forward(player(0)->position_ref());
+    bomb_animation.set_position_forward(player(0)->position_ref());
 
     if (age.at_least(120)) {
         std::int32_t live_count = 0;
@@ -29,13 +28,13 @@ std::int32_t ReimuBomb::update() {
             }
         }
         if (live_count == 0) {
-            cancel_animation_handle(handle_74);
+            cancel_animation_handle(bomb_animation);
             return -1;
         }
     }
     if (age.equals(240)) {
         group->retire_all();
-        cancel_animation_handle(handle_74);
+        cancel_animation_handle(bomb_animation);
     } else {
         if (age.changed()) {
             if (age.equals(0)) {
@@ -44,24 +43,24 @@ std::int32_t ReimuBomb::update() {
                 for (std::int32_t index = 0; index < 8; ++index, ++orb) {
                     orb->initialize(index, player(0)->position_ref(),15);
                     orb->motion.select_orbit();
-                    orb->motion.set_parameter_20(0.0f);
+                    orb->motion.set_orbit_radius(0.0f);
                     orb->motion.set_angle(static_cast<float>(angle));
-                    orb->motion.set_parameter_24(native_pi / native_mesh_frame_x_56fa28);
-                    orb->angular_step = native_pi / native_viewport_near_56f280;
-                    angle += native_pi * native_two / native_eight_56d7bc;
+                    orb->motion.set_radial_speed(constants::pi / constants::sixty_four);
+                    orb->angular_step = constants::pi / constants::thirty;
+                    angle += constants::pi * constants::two / constants::eight;
                 }
             } else if (age.equals(40)) {
                 Angle angle(0.0f);
                 orb = &group->entries[8];
-                process_sound.request_effect_at(0x2c,player(0)->position_ref().x);
+                process_sound.request_effect_at(sound_effect::bomb_slash,player(0)->position_ref().x);
                 for (std::int32_t index = 0; index < 8; ++index, ++orb) {
                     orb->initialize(index,player(0)->position_ref(),7);
                     orb->motion.select_orbit();
-                    orb->motion.set_parameter_20(0.0f);
+                    orb->motion.set_orbit_radius(0.0f);
                     orb->motion.set_angle(static_cast<float>(angle));
-                    orb->motion.set_parameter_24(native_negative_pi / native_mesh_frame_x_56fa28);
-                    orb->angular_step = native_negative_pi / native_viewport_near_56f280;
-                    angle += native_pi * native_two / native_eight_56d7bc;
+                    orb->motion.set_radial_speed(constants::negative_pi / constants::sixty_four);
+                    orb->angular_step = constants::negative_pi / constants::thirty;
+                    angle += constants::pi * constants::two / constants::eight;
                 }
             }
         }
@@ -71,13 +70,13 @@ std::int32_t ReimuBomb::update() {
                 continue;
             orb->update();
             if (orb->damage.resolve()) {
-                if (reinterpret_cast<ReimuDamageRegionView*>(orb->damage.resolve())->accumulated_damage() >= 300) {
+                if (orb->damage.resolve()->accumulated_damage_value() >= 300) {
                     orb->retire();
-                    process_sound.request_effect_at(0x1b,orb->motion.position_ref().x);
-                    screen_effect_default_425090(1,4,6,6,0);
+                    process_sound.request_effect_at(sound_effect::shot_burst,orb->motion.position_ref().x);
+                    screen_effect_default(screen_effect::shake,4,6,6,0);
                     continue;
                 }
-                reinterpret_cast<ReimuDamageHandleView*>(&orb->damage)->set_position(orb->motion.position_ref());
+                orb->damage.set_position(orb->motion.position_ref());
             }
         }
         group = &orbs;

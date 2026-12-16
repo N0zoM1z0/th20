@@ -4,7 +4,7 @@
 #include "IntegerTriple.hpp"
 
 namespace th20 {
-void Animation::interpolate_color(std::int32_t duration, std::int32_t mode,
+void SprtInf::interpolate_color(std::int32_t duration, std::int32_t mode,
                                  std::uint32_t from_color, std::uint32_t to_color) {
     IntegerTriple from(static_cast<std::uint8_t>((from_color >> 16) & 255u),
                        static_cast<std::uint8_t>((from_color >> 8) & 255u),
@@ -12,15 +12,15 @@ void Animation::interpolate_color(std::int32_t duration, std::int32_t mode,
     IntegerTriple to(static_cast<std::uint8_t>((to_color >> 16) & 255u),
                      static_cast<std::uint8_t>((to_color >> 8) & 255u),
                      static_cast<std::uint8_t>(to_color & 255u));
-    auto& interpolation = base.interpolation_e0;
+    auto& interpolation = base.color_interpolation;
     interpolation.begin(duration, mode, from, to);
 }
-void AnimationHandle::set_packed_color(std::uint32_t color) {
-    Animation* animation = resolve();
+void SprtID::set_packed_color(std::uint32_t color) {
+    SprtInf* animation = resolve();
     if (animation) animation->set_packed_color(color);
 }
-AnimationHandle AnimationFile::spawn_flag4(const char* expected_stem, std::int32_t script,
-                                          const Vector3& position, Animation** output) {
+SprtID SprtGroupInf::spawn_secondary(const char* expected_stem, std::int32_t script,
+                                          const FVector& position, SprtInf** output) {
     return spawn(expected_stem, script, &position, 0.0f, -1, 4, output);
 }
 std::int32_t Cursor::operator=(std::int32_t value) {

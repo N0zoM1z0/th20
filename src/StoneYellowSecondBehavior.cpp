@@ -11,12 +11,12 @@
 
 namespace th20 {
 std::uint8_t weapon_shooting_suppressed();
-std::array<AnimationHandle,4> yellow_reimu2_phase_animations;
+std::array<SprtID,4> yellow_reimu2_phase_animations;
 std::array<DamageHandle,4> yellow_reimu2_damage_handles;
-AnimationHandle yellow_reimu2_end_animation;
-std::array<AnimationHandle,4> yellow_marisa2_phase_animations;
+SprtID yellow_reimu2_end_animation;
+std::array<SprtID,4> yellow_marisa2_phase_animations;
 std::array<DamageHandle,4> yellow_marisa2_damage_handles;
-AnimationHandle yellow_marisa2_end_animation;
+SprtID yellow_marisa2_end_animation;
 
 } // namespace th20
 

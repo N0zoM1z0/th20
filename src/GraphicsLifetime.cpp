@@ -2,12 +2,11 @@
 
 namespace th20 {
 
-// Shutdown destroys the two Worker members in reverse declaration order.
-// Their destructors own the native thread close/join protocol.
+// Destroys the two workers in reverse declaration order; their destructors
+// close and join the threads.
 Graphics::~Graphics() = default;
 
-// Native static storage at 0x005C4D40, constructed before window startup
-// and registered for destruction at process exit.
+// 0x005C4D40. Constructed before window startup, destroyed at process exit.
 Graphics process_graphics;
 
 } // namespace th20

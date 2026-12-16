@@ -3,7 +3,7 @@
 #include "EclDiagnostic.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 
 using namespace th20;
 
@@ -20,6 +20,6 @@ EnemyCtrlInf::~EnemyCtrlInf() {
     loader = nullptr;
     loader = nullptr;
     for (std::uint32_t index = 0; index < 8; ++index) {
-        static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(index + 25);
+        current_animation_pool->release_file_slot(index + 25);
     }
 }

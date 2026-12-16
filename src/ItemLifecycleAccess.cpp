@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "ItemResourceOwners.hpp"
 #include "Context.hpp"
 #include "PlayerRecord.hpp"
@@ -8,12 +9,12 @@ EffectAnimationHandle::EffectAnimationHandle() noexcept {}
 bool EffectAnimationHandle::matches_value(std::uint32_t input) { return handle.value == input; }
 bool EffectAnimationHandle::missing() { return handle.resolve() == nullptr; }
 StoneMenuInfo* stone_menu_info() {return process_stone_menu;}
-EffectInfo* Context::effect_info() {return object_20;}
+EffectInf* Context::effect_info() {return effects;}
 } // namespace th20
 
 using namespace th20;
 
-AnimationFile* EffectInf::animation_file(std::int32_t index) {
+SprtGroupInf* EffectInf::animation_file(std::int32_t index) {
     auto& loaded=files;
     return loaded[index];
 }
@@ -45,24 +46,24 @@ std::uint32_t EffectInf::publish_handle(std::uint32_t handle) {
 namespace th20 {
 std::int32_t PlayerRecord::starting_configuration(std::int32_t index) {
     switch(index) {
-    case 0:
-    default:return field_0c_value();
-    case 1:return field_14_value();
-    case 2:return field_10_value();
-    case 3:return field_18_value();
+    case stone_role::main:
+    default:return main_stone_value();
+    case stone_role::unfocused:return unfocused_stone_value();
+    case stone_role::focused:return focused_stone_value();
+    case stone_role::passive:return passive_stone_value();
     }
 }
-std::int32_t PlayerRecord::field_0c_value() {return field_0c;}
-std::int32_t PlayerRecord::field_18_value() {return field_18;}
-void Animation::set_position(const Vector3& value) {vector_5bc=value;}
-void Animation::stop() {
-    base.field_28=-1;
-    base.flags.bits_02.bit_10=0;
+std::int32_t PlayerRecord::main_stone_value() {return main_stone;}
+std::int32_t PlayerRecord::passive_stone_value() {return passive_stone;}
+void SprtInf::set_position(const FVector& value) {entity_position=value;}
+void SprtInf::stop() {
+    base.instruction_offset=-1;
+    base.flags.visibility_bits.visible=0;
 }
 
 } // namespace th20
 
-void StoneMenuInf::enable() { TaskInfo::enable(); }
-th20::AnimationFile* StoneMenuInf::animation_file() { return file; }
+void StoneMenuInf::enable() { TaskInf::enable(); }
+th20::SprtGroupInf* StoneMenuInf::animation_file() { return file; }
 bool StoneMenuInf::visible_nonzero() { return visible != 0; }
 bool StoneMenuInf::visible_is_3() { return visible == 3; }

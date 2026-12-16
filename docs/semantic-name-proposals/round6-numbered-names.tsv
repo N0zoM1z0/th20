@@ -1,0 +1,38 @@
+scope	old	new	evidence
+Bullet	advance_command0	advance_initial_speed_transition	command slot 0 (command_slot::initial_speed_transition): 16-frame decaying speed boost
+Bullet	advance_command1	advance_velocity_delta	slot 1: accelerate the velocity, then derive speed and angle
+Bullet	advance_command2	advance_speed_angle_delta	slot 2: clock-gated angle and speed interpolation
+Bullet	advance_command3	advance_repeated_speed_angle	slot 3: decelerate, then change angle and speed, repeating
+Bullet	advance_command3_fixed_angle	advance_repeated_speed_angle_fixed	slot 3 updater for absolute aim modes
+Bullet	advance_command3_aimed	advance_repeated_speed_angle_aimed	slot 3 updater that re-aims at the player
+Bullet	advance_command7	advance_homing_velocity	slot 7: steer the velocity toward the player
+Bullet	advance_command8	advance_position_interpolation	slot 8: interpolate the position to a target
+Bullet	advance_command9	advance_translation	slot 9: fixed per-frame offset
+Bullet	advance_command10	advance_target_speed_delta	slot 10: accelerate toward a target speed
+Bullet	advance_command11	advance_edge_lifetime	slot 11: ray to the crossed screen edge
+SprtCtrlInf	draw_quad_mode0	draw_snapped_quad	anm_draw_mode::quad: axis-aligned, pixel-snapped
+SprtCtrlInf	draw_quad_mode1	draw_rotated_quad	anm_draw_mode::quad_rotated (also quad_rotated_alt)
+SprtCtrlInf	draw_quad_mode2	draw_unsnapped_quad	anm_draw_mode::quad_unsnapped
+SprtCtrlInf	draw_quad_mode4	draw_billboard	anm_draw_mode::billboard
+SprtCtrlInf	draw_quad_mode5	draw_rotated_3d_quad	anm_draw_mode::rotated_3d_quad
+SprtCtrlInf	draw_complex_mode6	draw_billboard_fog	anm_draw_mode::billboard_fog
+SprtCtrlInf	prepare_complex_mode6	prepare_billboard	projection shared by billboard and billboard_fog
+SprtCtrlInf	draw_simple_mode7	draw_rotated_3d_quad_fog	anm_draw_mode::rotated_3d_quad_fog
+SprtCtrlInf	prepare_simple_mode7	prepare_rotated_3d_quad	transform shared by rotated_3d_quad and its fog variant
+SprtCtrlInf	draw_simple_mode8	draw_world_matrix_quad	anm_draw_mode::world_matrix_quad
+SprtCtrlInf	draw_strip_mode9	draw_screen_strip	screen-space D3DPT_TRIANGLESTRIP (FVF 0x144); draw modes 9, 12, 13 and the curve laser
+SprtCtrlInf	draw_strip_mode11	draw_screen_fan	screen-space D3DPT_TRIANGLEFAN (FVF 0x144); anm_draw_mode::textured_fan
+global	cancel_animation_handle_mode2	interrupt_handle_label2	sends ANM interrupt label 2 through a handle
+global	cancel_animation_handle_mode3	interrupt_handle_label3	sends ANM interrupt label 3 through a handle
+global	interrupt_animation_mode2	interrupt_sprite_label2	sends ANM interrupt label 2
+global	interrupt_animation_mode3	interrupt_sprite_label3	sends ANM interrupt label 3
+global	interrupt_animation_mode4	interrupt_sprite_label4	sends ANM interrupt label 4
+global	interrupt_animation_mode5	interrupt_sprite_label5	sends ANM interrupt label 5
+SprtInf	interrupt_mode1	interrupt_label1	interrupt(1)
+SprtInf	interrupt_offset_7	interrupt_from_label7	interrupt(event + 7)
+ShotInf	initialize_zero_length_mode1	initialize_beam_hit_each_frame	zero-length beam with hit interval 1
+ShotInf	initialize_zero_length_mode4	initialize_beam_hit_every_fourth_frame	zero-length beam with hit interval 4
+global	item_award_reward_type_0	item_award_power	reward for item_type::power
+global	item_award_reward_type_1	item_award_point	reward for item_type::point and point_fragment
+global	item_award_reward_type_2	item_award_big_power	reward for item_type::big_power
+global	laser_type1_child_segment_flag	infinite_laser_child_segment_flag	flag of the infinite laser (laser_kind 1) parameters

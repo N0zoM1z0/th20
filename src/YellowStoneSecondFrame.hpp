@@ -13,9 +13,9 @@
 #include "ItemResourceOwners.hpp"
 
 using namespace th20;
-void TH20_YELLOW_STONE_OWNER::update_main() {
+void TH20_YELLOW_STONE_OWNER::CalcMain() {
     if (cancel_timer.greater_than(0)) {
-        auto predicate=[this](Vector3& hit_position) {
+        auto predicate=[this](FVector& hit_position) {
             player(0)->shot_controller()->fire_at_position(stone_id*20+15,0,0,hit_position);
             return 1;
         };
@@ -26,14 +26,14 @@ void TH20_YELLOW_STONE_OWNER::update_main() {
     }
 }
 
-void TH20_YELLOW_STONE_OWNER::update_passive() {
+void TH20_YELLOW_STONE_OWNER::CalcSub() {
     passive=0;
     if (shot_timer.changed()) {
         for (std::int32_t index=0;index<player_record(0)->available_option_count();++index) {
-            std::int32_t interval=player_record(0)->field_2f_value() ? 22 : 16;
+            std::int32_t interval=player_record(0)->passive_uses_main_stone_value() ? 22 : 16;
             if (static_cast<std::int32_t>(shot_timer)%interval==index<<2) {
-                Vector3 position=player(0)->option(index)->previous_position_ref();
-                auto predicate=[this](Vector3& hit_position) {
+                FVector position=player(0)->option(index)->previous_position_ref();
+                auto predicate=[this](FVector& hit_position) {
                     player(0)->shot_controller()->fire_at_position(stone_id*20+15,0,0,hit_position);
                     passive=1;
                     return 1;

@@ -1,0 +1,129 @@
+class	old	new	rung	evidence
+FrontInf	handle_f8	start_difficulty_banner	5	src/FrontEnable.cpp:80-81 spawned from front script 69+difficulty only when a new game starts and immediately cancelled with mode 3 (plays out); retired in src/FrontDestruction.cpp:31
+FrontInf	handle_fc	difficulty_label	5	src/FrontEnable.cpp:85 spawned on every enable from front script 75+difficulty (session.mode()), the persistent HUD difficulty display
+FrontInf	handle_100	character_label	5	src/FrontEnable.cpp:86 spawned on every enable from front script 101+primary character (PlayerRecord::profile_kind is character_value)
+FrontInf	handle_13c	base_panel	3	src/FrontEnable.cpp:39-40 spawned once from front script 0 when still zero and never touched again; the first front script is the HUD base layer
+FrontInf	handle_118	tally_animation	3	src/FrontFrameSupport.cpp:13 cancelled when the tally cycle ends; hidden in src/ReplayResult.cpp:33 and shown again in src/PauseMenuAccess.cpp:29; never assigned in src or native (xref 0x118)
+FrontInf	handle_110	retire_only_handle	2	src/FrontDestruction.cpp:32 only retired in the destructor; never spawned, read or assigned (native xref 0x110 has no FrontInf use)
+FrontInf	handle_c8	untouched_handle	1	src/HudGauge.hpp:75 declared only; no source or native access (xref 0xc8 hits only PauseInf/CardInf)
+FrontInf	handle_108	second_untouched_handle	1	src/HudGauge.hpp:77 declared only; no source or native access (xref 0x108 hits only PauseInf/GameInf)
+FrontInf	handle_10c	third_untouched_handle	1	src/HudGauge.hpp:78 declared only; no source or native access (xref 0x10c hits only PauseInf/GameInf/StageClear)
+FrontInf	field_11c	unread_word	1	src/HudGauge.cpp:33 constructor-cleared only (native 0x004af123); StoneGreenFirstPhase.inc:14 is PlayerOption, not FrontInf
+FrontInf	field_120	tally_countdown	3	src/FrontFrame.cpp:44-50 float decremented by 1 per frame after 90 frames of tally state 1 with tick sound 0x27 every 4 frames; at zero it is reloaded from field_124
+FrontInf	field_124	tally_countdown_end	3	src/FrontFrame.cpp:50 value copied into field_120 when the countdown finishes; constructor-cleared only
+FrontInf	field_128	tally_total_end	3	src/FrontFrame.cpp:52 final value snapped into field_12c when the countdown finishes; constructor-cleared only
+FrontInf	field_12c	tally_total	3	src/FrontFrame.cpp:47,52 accumulates field_130 every countdown frame and snaps to field_128 at the end; not drawn in src
+FrontInf	field_130	tally_step	3	src/FrontFrame.cpp:47,51 per-frame increment added to field_12c; cleared when the countdown finishes
+FrontInf	field_134	second_unread_word	1	src/HudGauge.cpp:34 constructor-cleared only (native 0x004af173)
+FrontInf	field_158	unread_wide_value	1	src/HudGauge.cpp:35 64-bit, constructor-cleared only (native 0x004af1ba/1c0); same width as displayed_score and score_roll_step that follow it
+FrontInf	field_174	unread_float	1	src/HudGauge.cpp:36 constructor-cleared only (native 0x004af1ff)
+FrontInf	field_178	second_unread_float	1	src/HudGauge.cpp:36 constructor-cleared only (native 0x004af20d)
+FrontInf	field_17c	third_unread_word	1	src/HudGauge.cpp:36 constructor-cleared only (native 0x004af218)
+FrontInf	gauges_184	unused_gauges	1	src/HudGauge.hpp:89 four HudGauge records only default-constructed; set_boss_gauge writes boss_panels[].gauges instead (src/HudGauge.cpp:56-57)
+FrontInf	timer_1a8	tally_timer	3	src/FrontFrame.cpp:40-56 advanced while the tally state is nonzero (or bit_8 is set); gates the 90-frame start and the field_1b8 end; reset in src/FrontFrameSupport.cpp:15
+FrontInf	field_1b8	tally_duration	3	src/FrontFrame.cpp:56 the tally ends once timer_1a8 reaches it; constructor-cleared only
+FrontInf	field_2d0	trailing_unread_word	1	src/HudGauge.cpp:38 constructor-cleared only; last member before the 8-byte tail padding (sizeof 0x2d8)
+FrontFlags	field_11	tally_state	3	src/FrontFrame.cpp:41-58 0 idle, 1 counting down, 2 countdown finished; src/FrontFrameSupport.cpp:14 reset_transition sets 1 but is only called from inside the nonzero branch, so nothing starts a tally in this build
+FrontFlags	field_5	retired_bits	2	src/FrontTransitionRetirement.cpp:45 retire_for_transition sets bits 5-7 (0xe0); src/HudGauge.cpp:21 clears; never read
+FrontFlags	bit_4	stage_finished	2	src/GameControllerConclusion.cpp:19 mark_stage_finished sets it (callers lines 47 and 77); never read
+FrontFlags	bit_8	tally_timer_running	2	src/FrontFrame.cpp:40 advances timer_1a8 while set; only cleared (src/HudGauge.cpp:22)
+FrontFlags	bit_13	show_collection_hint	3	src/FrontEnable.cpp:69-77 forces the front script 57 marker at the item collection line (collection_line_y*2-80) and is then cleared; the marker otherwise shows only on a fresh stage-1 start
+FrontFlags	bit_0	unread_bit	1	src/HudGauge.cpp:17 constructor-cleared only
+FrontFlags	bit_3	second_unread_bit	1	src/HudGauge.cpp:19 constructor-cleared only
+FrontBossPanel	field_0c	unread_word	1	src/HudGauge.cpp:13 constructor-cleared only; health/health_fraction/displayed_health are the live members
+HudGauge	value_04	unread_script_value	2	src/HudGauge.cpp:57 stores ECL opcode 527 integer argument 2 (src/EnemyStateExecuteOpcode.cpp:991-997); FrontFrame reads only fraction
+StoneMenuInf	handle_c4	category_highlight	4	src/StoneMenuTransition.cpp:70-79 effect 12 tinted with the main stone colour; src/StoneMenuUpdate.cpp:51,94,214 interrupted with category+7 on every category change, 27 on close (line 110), recoloured on stone choice (170-171)
+StoneMenuInf	handle_cc	category_banner	3	src/StoneMenuUpdate.cpp:52-56,95-99 respawned from stone script category+15 on each non-zero category and cancelled when the category changes
+StoneMenuInf	handle_d0	description_anchor	4	src/StoneMenuUpdate.cpp:57,100 stone script category+19; src/StoneMenuDraw.cpp:70-72 its world position places description_panel and the description text
+StoneMenuInf	handle_dc	category_selector	3	src/StoneMenuTransition.cpp:80 stone script 27; src/StoneMenuUpdate.cpp:114-133 receives event category+6 on confirm and its position is where selection_backdrop and selection_cursor appear
+StoneMenuInf	handle_e4	character_preview	4	src/StoneMenuTransition.cpp:91-93 stone script 1 spawned at (1000,800) in transition mode 2; src/TitlePlayerData.cpp:9 set_preview_character interrupts it with character+7
+EffectInf	field_1c	unread_word	1	src/EffectLifetime.cpp:9 constructor-cleared only (native xref 0x1c has no EffectInf use besides the constructor)
+EffectInf	field_24	second_unread_word	1	src/EffectLifetime.cpp:9 constructor-cleared only; handle_cursor between them is the live member
+EffectMenuWindowInf	field_24	unread_pointer	1	src/EffectMenuWindow.hpp:22 pointer-typed, default-initialized; no reader in src or native besides the constructor
+MsgInf	handle_54	unspawned_speaker_handle	2	src/DialogueExecuteFrame.cpp:268,287,298,313 cancelled (mode 2 for player, mode 3 otherwise) on each speaker change; hidden/shown by pause (src/PauseTransitions.cpp:25, src/ReplayResult.cpp:46); never assigned
+MsgInf	handle_68	boss_name_animation	4	src/DialogueExecuteFrame.cpp:370-372 opcode 20 spawns the stage group animation_20 script and calls ensure_boss_profile_marker; opcode 5 cancels it (line 230)
+MsgInf	handle_70	unspawned_pause_handle	2	src/PauseTransitions.cpp:31 and src/ReplayResult.cpp:52 only hide/show it; never assigned in src or native
+MsgInf	field_74	unread_word	1	src/DialogueText.cpp:57 constructor-cleared only (native 0x004af3d6)
+MsgInf	field_78	second_unread_word	1	src/DialogueText.cpp:57 constructor-cleared only (native 0x004af3e0)
+MsgInf	field_c8	third_unread_word	1	src/DialogueText.cpp:57,62 cleared twice by the constructor, never read
+MsgInf	field_10c	continue_box	3	src/DialogueExecuteFrame.cpp:101 when zero the first line resets text_width and hides the four text handles; cleared on speaker change, wait end and NotifyTextReady reset (DialogueFrameTasks.hpp:37); never set nonzero in this build
+MsgInf	field_138	unread_overlay_flag	2	src/DialogueExecuteFrame.cpp:201,207 cleared whenever opcode 2 or 31 spawns a portrait overlay; never read (native writes only)
+TextLine	field_120	unread_word	1	src/TextLine.cpp:9 constructor-cleared only; draw_text_line reads no +0x120 of a TextLine
+TextLine	field_124	unread_queue_word	2	src/AsciiTextQueue.cpp:23 copied from AsciiInf::field_1a1d4 on enqueue; never read by the glyph renderer (native xref 0x124)
+Entry	field_00	unread_leading_word	1	src/EndingSceneInitialize.cpp:91 and src/EndingMessage.cpp:244 read only script_offset; for entries[0] this word is the file's first header word
+EndingInf	field_10	unread_task_word	1	src/EndingMessageLifetime.cpp:61 constructor-cleared only; first word after TaskInf
+TitleInf	field_5734	unread_replay_list_word	2	src/TitleReplayList.cpp:92 cleared with replay_records and the replay read flags on entering the replay list; never read
+TitleInf	field_58e0	unread_word	1	src/TitleLifetime.cpp:28 constructor-cleared only (native 0x0051dd87)
+ScoreEntry	value_30	unread_float	1	src/ScoreEntry.cpp:6 constructor-cleared only; SmallScoreInf tick/enqueue never touch +0x30
+ScoreEntry	value_34	second_unread_float	1	src/ScoreEntry.cpp:6 constructor-cleared only
+SmallScoreInf	field_18	unread_word	1	src/ItemRewardPopupLifetime.cpp:7 constructor-cleared only
+PlayerTable	field_1e4	second_player_enabled	3	src/PlayerResetInitial.cpp:74-76 while zero (and not flag0) the view-1 player enters special state 6 (hidden, options suspended); clamped to 0..1 (src/PlayerResetStateAccessors.cpp:8); only constructor-cleared
+PlayerTable	clamped_field_1e4	clamped_second_player_enabled	3	src/PlayerResetStateAccessors.cpp:7-9 clamped getter of field_1e4
+PlayerTable	field_200	unread_index	1	src/Session.cpp:7 constructor sets -1 (like practice_spell), never read
+PlayerTable	field_20c	unread_word	1	src/Session.cpp:7 constructor-cleared only
+PlayerTable	field_210	unread_load_word	2	src/SessionLoadState.cpp:52 cleared with miss_count by reset_for_load; never read
+PlayerTable	field_220	second_unread_index	1	src/Session.cpp:8 constructor sets -1, never read
+Session	set_player_field_08	set_primary_character	4	src/Session.cpp:86-88 forwards to contexts[0].player_record()->set_character; callers pass the chosen character (src/TitleInf.cpp:720, src/ReplayRecordInitialize.cpp:104)
+Session	set_player_field_0c	set_primary_main_stone	4	src/Session.cpp:89-91 forwards to player_record()->set_main_stone; src/TitleInf.cpp:1782 stores the stone menu cursor
+GameInf	field_34	chapter	4	src/GameController.cpp:17-19 set together with session.table chapter by ECL (src/EnemyStateExecuteOpcode.cpp:1978); local copy never read
+GameInf	set_field_34	set_chapter	4	src/GameController.cpp:17 writes field_34 and PlayerTable::chapter
+GameInf	field_ec	unread_word	1	src/GameController.cpp:7 constructor-cleared only (native 0x004b9e6c)
+GameInf	field_f0	second_unread_word	1	src/GameController.cpp:7 constructor-cleared only
+GameInf	field_f4	unread_load_value	2	src/GameControllerLoading.cpp:224 set to 60 at the end of load; never read
+GameInf	field_f8	unread_double	1	src/GameController.cpp:8 double, constructor-cleared only (native 0x004b9e96)
+GameInf	field_100	second_unread_double	1	src/GameController.cpp:8 double, constructor-cleared only
+CSound	field_2c	untouched_word	1	src/SoundStream.hpp:67 never written or read; native +0x2c accesses in sound code belong to CWaveFile/arguments
+CSound	field_30	unread_play_word	2	src/SoundPlayback.cpp:159 cleared by play; native +0x30 loads in play/resume are IDirectSoundBuffer vtable slots
+CSound	field_50	unread_play_time	2	src/SoundPlayback.cpp:161 double cleared by play next to start_time/pause_time/accumulated_pause; never read (+0x50 loads in restore_buffer are vtable slots)
+SoundInf	field_18	unread_word	1	src/SoundInf.hpp:35 default-initialized only
+SoundInf	field_57c8	unread_stream_word	1	src/SoundInf.hpp:49 default-initialized only; follows stream
+SoundInf	field_57d0	unread_notification_word	1	src/SoundInf.hpp:51 default-initialized only; follows notification
+SoundInf	field_57d8	trailing_unread_word	1	src/SoundInf.hpp:55 default-initialized only
+PlayerOption	state_100	focus_state	3	src/PlayerOptionFrame.cpp:29,53 .focused records the focus mode the option animations were built for (rebuilt on change); .flags bit 1 suppresses the motion callbacks (line 57), cleared on rebuild (src/PlayerOptionRebuild.cpp:97)
+PlayerOption	field_11c	focused_motion	3	src/StoneGreenFirstPhase.inc:14 stale spelling: the member is already named focused_motion (src/PlayerStorage.hpp:55)
+PlayerOption	point_b8	unused_point	1	src/PlayerStorage.hpp:39 declared only; no access
+PlayerOption	point_c0	second_unused_point	1	src/PlayerStorage.hpp:39 declared only; no access
+PlayerOption	vector_c8	unused_vector	1	src/PlayerStorage.hpp:40 declared only; no access
+PlayerOption	handle_114	unused_handle	1	src/PlayerStorage.hpp:50 declared only; no access
+PlayerFeedback	vector_40	unused_vector	1	src/PlayerStorage.hpp:79 declared only; no access
+PlayerInf	point_628	unused_fixed_point	1	src/Player.hpp:35 declared between fixed_position and focus_toggle_position; no source or native access (xref 0x628)
+PlayerInf	timer_664	unused_timer	1	src/Player.hpp:37 declared only; no access (xref 0x664)
+StoneBaseInf	field_08	unread_word	1	src/Weapon.cpp:3 constructor-cleared only
+StoneBaseInf	field_10	unread_reset_flag	2	src/Weapon.cpp:3 and every stone reset (src/StoneYellowFirstBehavior.inc:4, StoneGreenFirstPhase.inc:4, ...) set it to 1; never read (native +0x10 reads in shoot_* are stack arguments)
+EffectParameters	vector_00	position	3	src/YellowStoneSecondOptions.hpp:18, YellowStoneSecondPhase.hpp:28, StoneGreenFirstPhase.inc:22 stale spelling of EffectParameters::position (offset 0, src/EffectParameters.hpp:39)
+LoadingInf	field_20	unread_word	1	src/LoadingInf.hpp:17 default-initialized only; sits between worker and resident
+ScreenInf	field_14	unread_word	1	src/ScreenInfConstruction187.cpp:8 constructor-cleared only
+ScreenInf	field_2c	release_requested	3	src/ScreenHoldUpdate221.cpp:6-21 zero fades the hold in over param1 frames; nonzero fades it out over 8 frames and ends the task (returns 7); no writer besides the constructor in this build
+KeyConfigTaskInf	field_10	unread_task_word	1	src/KeyConfigTaskInf.hpp:10 default-initialized only; first word after TaskInf
+OptionTaskInf	field_10	unread_task_word	1	src/OptionTaskInf.hpp:10 default-initialized only; first word after TaskInf
+ItemInf	field_10	unread_task_word	1	src/Item.cpp:12 constructor-cleared only; first word after TaskInf
+FPSInf	field_10	unread_task_word	1	src/FPSInf.cpp:44 constructor-cleared only; first word after TaskInf
+GameRandom	field_00	unread_counter	2	src/ReplayRecordInitialize.cpp:83,114 and src/ReplayBeginStage.cpp:21,30 cleared after each stage seed; never incremented or read
+GameRandom	clear_field_00	clear_unread_counter	2	src/ReplayRecordInitialize.cpp:15 clears field_00
+NativeRendererRandomPulse	unknown_00	unread_counter	2	src/EffectLineStone2.cpp:66 the view is a reinterpret of GameRandom progress_random; +0 is GameRandom::field_00 (same layout, last at +0x14)
+NativeRendererRandomPulse	unknown_08	minimum	3	mirrors GameRandom::minimum at +8 (src/GameRandom.hpp:16); the view could be folded into GameRandom
+NativeRendererRandomPulse	unknown_0c	upper	3	mirrors GameRandom::upper at +0xc (src/GameRandom.hpp:17)
+NativeRendererRandomPulse	unknown_10	modulus	3	mirrors GameRandom::modulus at +0x10 (src/GameRandom.hpp:18)
+NativeGlyphQueueView	resource_00	resource	3	src/NativeGlyphTextQueueView.hpp:14 std::pmr list layout: memory_resource pointer, head node, size
+NativeGlyphQueueView	child_04	head	3	src/NativeGlyphTextQueueView.hpp:15 list head node; the submission bridge touches only this member
+NativeGlyphQueueView	count_08	size	3	src/NativeGlyphTextQueueView.hpp:16 list element count
+NativeGlyphQueueView	append_4131e0	append	3	src/NativeGlyphTextQueueView.hpp:17 appends a task node after the given child
+StageClearInf	field_1c	unread_state_word	2	src/StageClear.cpp:174 cleared when the clear bonus is applied (state 1); never read
+StageClearInf	field_4c	unread_word	1	src/StageClear.cpp:58 constructor-cleared only
+StageClearInf	field_90	second_unread_word	1	src/StageClear.cpp:60 constructor-cleared only; follows counters[16]
+StageClearInf	field_94	third_unread_word	1	src/StageClear.cpp:61 constructor-cleared only
+StageClearRecordView	level_84	clamped_red_stones_summoned	4	src/StageClear.cpp:125 clamps PlayerRecord::red_stones_summoned to 0..999999; printed as the red incident level (line 221) and multiplied into the clear bonus (167)
+StageClearRecordView	level_88	clamped_blue_stones_summoned	4	src/StageClear.cpp:126 clamps blue_stones_summoned; printed at line 223
+StageClearRecordView	level_8c	clamped_yellow_stones_summoned	4	src/StageClear.cpp:127 clamps yellow_stones_summoned; printed at line 225
+StageClearRecordView	level_90	clamped_green_stones_summoned	4	src/StageClear.cpp:128 clamps green_stones_summoned; printed at line 227
+InputButtonState	field_298	unread_replay_word	2	src/InputState.cpp:93 cleared by reset_replay with the other replay words; never read
+CardInf	field_b8	unread_word	1	src/Card.cpp:9 constructor-cleared only
+StageDefinition	field_60	unread_word	1	src/StageDefinition.cpp:10 zero in all eight stage records; never read
+EffectPyramidInf	field_140	unread_float	1	src/EffectPyramidLifetime.cpp:8 constructor-cleared only; radius beside it is the live value
+JapaneseStrInf	field_628	unread_word	1	src/TextJob.hpp:21 default-initialized only (native 0x0046acd5); prepare_text_job never sets it
+JapaneseStrInf	field_668	second_unread_word	1	src/TextJob.hpp:33 default-initialized only (native 0x0046ad76)
+ArchiveCipherParameters	field_02	unread_tag	1	src/GameDataDefinitions.cpp:145-152 distinct byte per entry (0xaa, 0xff, ...); src/ArchiveOwner.cpp:113-114 reads only key, step, block and limit
+StageBackgroundFogOwner	unknown_015	camera_motion_padding	1	src/StageResource.hpp:229 three bytes after camera_motion before a 4-aligned Timer; never accessed, so natural alignment would also supply them (consider deleting)
+EmbeddedTextureHeader	field_04	reserved	1	src/AnimationEmbeddedTexture.cpp:12 THTX header word between signature and format; never read
+PlayerShotData	field_00	unread_header_half	1	src/ShotData.hpp:9 first 16-bit header word before entry_count; never read
+PlayerShotData	header_words_04_0c	unread_header_words	1	src/ShotData.hpp:12 three header words before normal_speed; never read

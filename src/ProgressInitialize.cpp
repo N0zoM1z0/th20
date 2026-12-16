@@ -3,14 +3,13 @@
 #include "SecureCrt.hpp"
 
 namespace th20 {
-// Independent native consumers establish this GameRandom stream at 5BA4C4.
-// The complete owner is declared; its process-global startup remains pending.
+// GameRandom stream at 0x005BA4C4.
 extern GameRandom progress_random;
 const char progress_score_default_name[]="--------";
 extern const char progress_metadata_default_name[]="        ";
 
 void ProgressProfile::initialize() {
-    header.magic=0x5243;
+    header.magic=progress_profile_magic;
     header.version=1;
     header.size=sizeof(ProgressProfile);
     for (std::int32_t difficulty=0; difficulty<7; ++difficulty) {
@@ -33,14 +32,14 @@ void ProgressProfile::initialize() {
 }
 
 void ProgressMetadata::initialize() {
-    header.magic=0x5453;
+    header.magic=progress_metadata_magic;
     header.version=2;
     header.size=sizeof(ProgressMetadata);
     strcpy_s(name, sizeof(name), progress_metadata_default_name);
-    for (std::int32_t index=0; index<32; ++index) salt_1b0[index]=progress_random.next()&0xff;
-    for (std::int32_t index=0; index<32; ++index) salt_1d2[index]=progress_random.next()&0xff;
+    for (std::int32_t index=0; index<32; ++index) integrity_salt_before_counter[index]=progress_random.next()&0xff;
+    for (std::int32_t index=0; index<32; ++index) integrity_salt_after_checksum[index]=progress_random.next()&0xff;
     auto& owned_stones=stones;
-    // The independently reviewed native accessor checks the nine-element bound.
+    // The bounds-checked accessor tests the nine-element limit.
     owned_stones.at(8)=9;
     update_integrity();
 }

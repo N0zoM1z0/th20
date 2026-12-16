@@ -1,17 +1,18 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "PauseInf.hpp"
 
 #include "ClockScalar.hpp"
 #include "GameController.hpp"
 #include "Graphics.hpp"
 #include "InputState.hpp"
-#include "NativeCardFinishViews.hpp"
+#include "CardFinish.hpp"
 #include "Session.hpp"
 
 namespace th20 {
 
 extern InputButtonState* process_input_views[4];
-extern std::int32_t native_starting_mode_5afcfc;
-extern std::uint32_t native_renderer_async_mode_5c5888;
+extern std::int32_t achievement_stage_mode;
 
 // This is the same guarded input dispatch used by the other menu tasks.
 #define PAUSE_PRESSED(mask) \
@@ -23,28 +24,28 @@ using namespace th20;
 
 std::int32_t PauseInf::update() {
     switch (mode) {
-    case 0:
-        if (!session.flag5_value() && !(current_game_controller->game_flags.bits >> 16 & 1u) &&
-            native_starting_mode_5afcfc < 0 &&
-            (PAUSE_PRESSED(0x100) || (native_renderer_async_mode_5c5888 >> 3 & 1u)) &&
+    case pause_mode::inactive:
+        if (!session.demo_playing_value() && !(current_game_controller->game_flags.bits >> game_flag::pause_blocked_bit & 1u) &&
+            achievement_stage_mode < 0 &&
+            (PAUSE_PRESSED(0x100) || process_graphics.flags.device_recreated) &&
             current_game_controller->update_node_enabled() && current_game_controller->elapsed_frames() >= 30) {
             open_pause_menu();
         }
-        if (native_starting_mode_5afcfc >= 0 && PAUSE_PRESSED(0x100)) {
-            process_graphics.request_scene(4);
-            native_starting_mode_5afcfc = -1;
-            return 1;
+        if (achievement_stage_mode >= 0 && PAUSE_PRESSED(0x100)) {
+            process_graphics.request_scene(scene::title);
+            achievement_stage_mode = achievement_challenge::none;
+            return chain_action::continue_chain;
         }
         break;
-    case 1:
-    case 2:
-    case 3:
+    case pause_mode::paused:
+    case pause_mode::game_over:
+    case pause_mode::clear_result:
         update_menu();
         break;
     }
     substate_timer++;
     mode_timer++;
-    return 1;
+    return chain_action::continue_chain;
 }
 
 namespace th20 {
@@ -78,7 +79,7 @@ void PauseInf::finish_result() {
 
 namespace th20 {
 
-std::int32_t GameController::elapsed_frames() const {
+std::int32_t GameInf::elapsed_frames() const {
     return frame_timer;
 }
 

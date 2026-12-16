@@ -1,0 +1,257 @@
+domain	value	name	evidence
+glyph_font	0	gothic_24px	src/GlyphFontInitialization.cpp:28 Yu Gothic 24 px, weight 400 (created only when Yu Gothic exists)
+glyph_font	1	gothic_30px	src/GlyphFontInitialization.cpp:29 Yu Gothic 30 px (created only when Yu Gothic exists)
+glyph_font	2	gothic_36px	src/GlyphFontInitialization.cpp:30 gothic 36 px (24 px with the MS Gothic fallback); default in src/FrontDrawSupport.cpp:51
+glyph_font	3	gothic_42px	src/GlyphFontInitialization.cpp:31 gothic 42 px; option and key-config help text src/OptionTaskDraw.cpp:64
+glyph_font	4	gothic_48px	src/GlyphFontInitialization.cpp:32 gothic 48 px; title and stage-clear text src/StageClear.cpp:209
+glyph_font	5	gothic_54px	src/GlyphFontInitialization.cpp:33 gothic 54 px
+glyph_font	6	gothic_60px	src/GlyphFontInitialization.cpp:34 gothic 60 px
+glyph_font	7	gothic_66px	src/GlyphFontInitialization.cpp:35 gothic 66 px
+glyph_font	8	gothic_72px	src/GlyphFontInitialization.cpp:36 gothic 72 px
+glyph_font	9	gothic_90px	src/GlyphFontInitialization.cpp:37 gothic 90 px
+glyph_font	10	gothic_96px	src/GlyphFontInitialization.cpp:38 gothic 96 px
+glyph_font	11	gothic_bold_48px	src/GlyphFontInitialization.cpp:39 gothic 48 px, weight 600
+glyph_font	12	system_default	src/GlyphFontInitialization.cpp:70 no CreateFontW for index 12, so the DC keeps its default font; selected by src/StoneMenuDraw.cpp:39
+glyph_font	13	mincho_bold_32px	src/GlyphFontInitialization.cpp:70 Mincho 32 px, weight 700
+glyph_font	14	mincho_bold_40px	src/GlyphFontInitialization.cpp:71 Mincho 40 px, weight 700
+glyph_font	15	mincho_bold_48px	src/GlyphFontInitialization.cpp:72 Mincho 48 px, weight 700
+glyph_font	16	mincho_bold_60px	src/GlyphFontInitialization.cpp:73 Mincho 60 px, weight 700; src/StoneMenuDraw.cpp:63
+glyph_font	17	mincho_bold_64px	src/GlyphFontInitialization.cpp:74 Mincho 64 px, weight 700
+glyph_font	18	gothic_15px	src/GlyphFontInitialization.cpp:77 gothic 15 px, weight 400
+glyph_font	19	gothic_15_alternate	src/GlyphFontInitialization.cpp:78 second gothic 15 px handle, same parameters as font 18
+glyph_font	20	mincho_bold_15px	src/GlyphFontInitialization.cpp:75 Mincho 15 px, weight 700
+glyph_font	21	mincho_bold_15_alternate	src/GlyphFontInitialization.cpp:76 second Mincho 15 px handle, same parameters as font 20
+ascii_font	0	ascii_regular	src/AsciiGlyphRender.cpp:27 fixed-width ASCII sheet, font_width x 14; default in src/FrontDrawSupport.cpp:50
+ascii_font	1	ascii_small	src/AsciiGlyphRender.cpp:35 6x9 ASCII sheet at sprite +0x42; FPS counter src/FPSInf.cpp:75
+ascii_font	2	letters_small	src/AsciiGlyphRender.cpp:56 7x10 letter and symbol sheet, linear filtering
+ascii_font	3	letters_small_point_sampled	src/AsciiGlyphRender.cpp:61 same 7x10 sheet drawn with point sampling (anm_filter_mode 1)
+ascii_font	4	digits	src/AsciiGlyphRender.cpp:66 12x16 digit sheet at sprite 0xef, linear filtering; spell timer src/FrontDraw.cpp:36
+ascii_font	5	digits_point_sampled	src/AsciiGlyphRender.cpp:71 same 12x16 digit sheet drawn with point sampling (anm_filter_mode 1)
+ascii_font	6	proportional_medium	src/AsciiGlyphRender.cpp:40 proportional 12x16 glyphs at sprite +0x120; combo counter src/FrontDrawSupport.cpp:162
+ascii_font	7	heading	src/AsciiGlyphRender.cpp:48 proportional 17.5x23.5 glyphs at sprite +0x1e4; menu headings src/OptionTaskDraw.cpp:15
+ascii_font	8	proportional_medium_shadow	src/AsciiTextQueue.cpp:11 shadow pass of font 6 (sprite +0x182)
+ascii_font	9	heading_shadow	src/AsciiTextQueue.cpp:12 shadow pass of font 7 (sprite +0x246)
+ascii_font	10	hud_digits	src/AsciiGlyphRender.cpp:66 digit sheet at sprite 0x10d; HUD score src/FrontDraw.cpp:65
+ascii_font	11	hud_digits_shadow	src/AsciiTextQueue.cpp:10 shadow pass of font 10 (sprite 0xfe)
+ascii_font	12	announcement	src/AsciiGlyphRender.cpp:76 proportional 7x11.5 glyphs at sprite +0x2a8; stone enemy announcement src/StoneEnemyAnnouncement.cpp:19
+ascii_font	13	announcement_shadow	src/AsciiTextQueue.cpp:13 shadow pass of font 12 (sprite +0x30c)
+text_align_x	0	center	src/AsciiGlyphRender.cpp:86 offset is minus half the line width
+text_align_x	1	left	src/TextLine.cpp:10 default; no horizontal offset
+text_align_x	2	right	src/AsciiGlyphRender.cpp:148 offset is minus the full line width
+text_align_y	0	middle	src/AsciiGlyphRender.cpp:212 offset is minus half the glyph height
+text_align_y	1	top	src/TextLine.cpp:10 default; no vertical offset
+text_align_y	2	bottom	src/AsciiGlyphRender.cpp:213 offset is minus the full glyph height
+glyph_format	0x15	a8r8g8b8	src/GlyphCanvasAlphaInvert.cpp:21 32-bit pixels with an alpha byte (D3DFMT_A8R8G8B8)
+glyph_format	0x16	x8r8g8b8	src/GlyphCanvasCreate.cpp:28 created without BI_BITFIELDS masks (D3DFMT_X8R8G8B8)
+glyph_format	0x18	x1r5g5b5	src/GlyphCanvasCreate.cpp:28 created without BI_BITFIELDS masks (D3DFMT_X1R5G5B5)
+glyph_format	0x19	a1r5g5b5	src/GlyphCanvasAlphaInvert.cpp:31 16-bit pixels with a 1-bit alpha (D3DFMT_A1R5G5B5)
+glyph_format	0x1a	a4r4g4b4	src/GlyphCanvasAlphaInvert.cpp:46 16-bit pixels with a 4-bit alpha (D3DFMT_A4R4G4B4)
+pause_mode	0	inactive	src/PauseInfUpdate.cpp:26 waits for the pause key and opens the menu
+pause_mode	1	paused	src/PauseTransitions.cpp:92 open_pause_menu
+pause_mode	2	game_over	src/PauseTransitions.cpp:65 open_stage_result: continue screen with game-over music and credits
+pause_mode	3	clear_result	src/PauseTransitions.cpp:123 open_practice_result: stage_cleared is set
+pause_menu_state	0	pause_opening	src/PauseInfMenu.cpp:45 sets up the six-entry pause menu after 10 frames
+pause_menu_state	1	replay_end_opening	src/PauseInfMenu.cpp:73 leaves only quit_to_title and retry; sets replay_end_menu
+pause_menu_state	2	game_over_opening	src/PauseTransitions.cpp:66 set by open_stage_result; name entry, then the result menu
+pause_menu_state	3	clear_result_opening	src/PauseTransitions.cpp:124 set by open_practice_result
+pause_menu_state	4	result_opening	src/PauseInfMenu.cpp:89 shares the result opening path; no producer in the reconstructed source
+pause_menu_state	5	spell_practice_result_opening	src/PauseTransitions.cpp:125 spell-practice result
+pause_menu_state	6	selecting	src/PauseInfMenu.cpp:133 main pause-menu input
+pause_menu_state	7	confirm_leave	src/PauseInfMenu.cpp:239 yes/no prompt reached from quit_to_title and retry
+pause_menu_state	8	confirm_closing	src/PauseInfMenu.cpp:304 applies the yes/no answer after 20 frames
+pause_menu_state	9	confirm_save_replay	src/PauseInfMenu.cpp:240 yes/no prompt before the replay list when paused (set at :183)
+pause_menu_state	10	replay_slots_loading	src/PauseInfMenu.cpp:323 loads the 25 replay slots
+pause_menu_state	11	replay_slot_select	src/PauseInfMenu.cpp:436 replay slot cursor
+pause_menu_state	12	replay_name_entry	src/PauseInfMenu.cpp:339 name entry that saves the replay
+pause_menu_state	14	manual	src/PauseInfMenu.cpp:500 runs the help task
+pause_menu_state	15	score_name_entry	src/PauseInfMenu.cpp:340 name entry that writes the score record
+pause_menu_state	16	options	src/PauseInfMenu.cpp:512 runs the option task
+pause_menu_state	18	closing	src/PauseInfMenu.cpp:527 finishes the pause or result and acts on the chosen entry
+pause_menu_entry	0	resume	src/PauseInfMenu.cpp:537 resumes play; on the result screen continues the game
+pause_menu_entry	1	quit_to_title	src/PauseInfMenu.cpp:579 requests scene::title
+pause_menu_entry	2	save_replay	src/PauseInfMenu.cpp:175 replay list; excluded once a continue was used
+pause_menu_entry	3	manual	src/PauseInfMenu.cpp:188 substate 14 runs the help task
+pause_menu_entry	4	options	src/PauseInfMenu.cpp:195 substate 16 runs the option task
+pause_menu_entry	5	retry	src/PauseInfMenu.cpp:597 restarts the stage or the run
+confirm_choice	0	yes	src/PauseInfMenu.cpp:268 proceeds with the pending action
+confirm_choice	1	no	src/PauseInfMenu.cpp:278 plays menu_cancel and returns to the menu
+title_mode	0	initializing	src/TitleInf.cpp:2094 seeds the RNGs, builds the background and picks the return menu
+title_mode	1	main_menu	src/TitleInf.cpp:2184 update_main_menu
+title_mode	2	leaving_title	src/TitleInf.cpp:2192 requests the quit scene; used after a game, replay or Quit is chosen
+title_mode	3	options	src/TitleInf.cpp:2189 update_options
+title_mode	5	difficulty_select	src/TitleInf.cpp:2199 update_difficulty_menu
+title_mode	6	character_select	src/TitleInf.cpp:2203 update_character_menu
+title_mode	7	stone_select	src/TitleInf.cpp:2207 update_stone_select
+title_mode	8	practice_stage_select	src/TitleInf.cpp:2210 update_practice_select
+title_mode	9	stop_music	src/TitleInf.cpp:2196 only stops the music; no producer in the reconstructed source
+title_mode	10	records_menu	src/TitleInf.cpp:2232 update_three_option_menu: player data or achievements
+title_mode	11	player_data	src/TitleInf.cpp:2235 update_player_data
+title_mode	12	replay_list	src/TitleInf.cpp:2225 update_replay_list
+title_mode	13	stop_music_alternate	src/TitleInf.cpp:2229 same body as mode 9; no producer in the reconstructed source
+title_mode	14	music_room	src/TitleInf.cpp:2213 update_music_room
+title_mode	15	score_entry	src/TitleInf.cpp:2241 update_score_entry
+title_mode	16	replay_save	src/TitleInf.cpp:2245 update_replay_save
+title_mode	17	manual	src/TitleInf.cpp:2238 update_help
+title_mode	18	spell_stage_select	src/TitleInf.cpp:2216 update_resume_menu: seven stage groups for spell practice
+title_mode	19	spell_select	src/TitleInf.cpp:2219 update_spell_select: spell rows of the chosen stage
+title_mode	20	spell_variant_select	src/TitleInf.cpp:2222 update_spell_practice: five entries, then the game starts
+title_mode	23	achievements	src/TitleInf.cpp:2248 update_achievements
+title_mode	24	placeholder	src/TitleInf.cpp:2252 calls the empty update_unused
+title_menu_state	0	opening	src/TitleInf.cpp:380 spawns handles and sets the cursor count
+title_menu_state	1	fading_in	src/TitleInf.cpp:391 waits a few frames before input
+title_menu_state	2	selecting	src/TitleInf.cpp:394 cursor input
+title_menu_state	3	confirmed	src/TitleInf.cpp:422 confirmed choice; leaves forward or starts the game (src/TitleInf.cpp:1580)
+title_menu_state	4	leaving	src/TitleInf.cpp:436 leaves the menu; cancel in submenus, any choice in the main menu (src/TitleInf.cpp:1974)
+title_screen_state	0	opening	src/TitlePlayerData.cpp:53 and src/TitleScoreEntry.cpp:48 set up the screen
+title_screen_state	1	fading_in	src/TitlePlayerData.cpp:81 waits 6 frames
+title_screen_state	2	active	src/TitlePlayerData.cpp:84 browsing; src/TitleScoreEntry.cpp:93 name entry
+title_screen_state	3	leaving	src/TitlePlayerData.cpp:213 and src/TitleScoreEntry.cpp:158 return to another mode
+music_room_state	0	opening	src/TitleInf.cpp:1424 starts the music-room loader
+music_room_state	1	loading	src/TitleInf.cpp:1437 waits for music_loaded
+music_room_state	2	selecting	src/TitleInf.cpp:1444 track cursor and playback
+music_room_state	3	leaving	src/TitleInf.cpp:1500 restores the title music and returns to the main menu
+title_task_state	0	opening	src/TitleInf.cpp:1817 creates the option task; src/TitleInf.cpp:1833 creates the help task
+title_task_state	1	running	src/TitleInf.cpp:1822 waits for the child task to finish
+replay_list_state	0	opening	src/TitleReplayList.cpp:80 starts the replay loader
+replay_list_state	1	fading_in	src/TitleReplayList.cpp:103 waits 6 frames
+replay_list_state	2	selecting_replay	src/TitleReplayList.cpp:106 slot and page cursors
+replay_list_state	3	starting_replay	src/TitleReplayList.cpp:167 transition, then scene::replay
+replay_list_state	4	selecting_stage	src/TitleReplayList.cpp:144 stage cursor of the chosen replay
+replay_list_state	5	leaving	src/TitleReplayList.cpp:202 releases the replays and returns to the main menu
+replay_save_state	0	opening	src/TitleReplaySave.cpp:27 loads the 25 replay slots
+replay_save_state	1	fading_in	src/TitleReplaySave.cpp:44 waits 6 frames
+replay_save_state	2	selecting_slot	src/TitleReplaySave.cpp:49 slot cursor
+replay_save_state	3	name_entry	src/TitleReplaySave.cpp:79 name entry that saves the replay
+replay_save_state	4	leaving	src/TitleReplaySave.cpp:144 returns to the main menu
+achievements_state	0	opening	src/TitleAchievements.cpp:38 sets up the trophy grid
+achievements_state	1	selecting	src/TitleAchievements.cpp:52 trophy cursor; endings replay directly
+achievements_state	2	starting_challenge	src/TitleAchievements.cpp:155 transition, then scene::game with achievement_stage_mode
+achievements_state	3	leaving	src/TitleAchievements.cpp:180 returns to the records menu
+title_menu_entry	0	game_start	src/TitleInf.cpp:1977 normal difficulty select
+title_menu_entry	1	extra_start	src/TitleInf.cpp:1985 sets difficulty 4; excluded without a configuration
+title_menu_entry	2	practice_start	src/TitleInf.cpp:1993 practice mode 1
+title_menu_entry	3	spell_practice	src/TitleInf.cpp:2001 practice mode 2, character select
+title_menu_entry	4	replay	src/TitleInf.cpp:2009 mode 12
+title_menu_entry	5	player_records	src/TitleInf.cpp:2014 mode 10
+title_menu_entry	6	music_room	src/TitleInf.cpp:2020 mode 14
+title_menu_entry	7	options	src/TitleInf.cpp:2025 mode 3
+title_menu_entry	8	manual	src/TitleInf.cpp:2030 mode 17
+title_menu_entry	9	quit	src/TitleInf.cpp:2035 mode 2; cancel jumps here at src/TitleInf.cpp:1916
+records_menu_entry	2	achievements	src/TitleInf.cpp:426 mode 23; the other two entries open player data
+stone_menu_page	0	other_category	src/StoneMenuInitialize.cpp:121 main-stone category not selected
+stone_menu_page	1	main_stone_category	src/StoneMenuInitialize.cpp:121 category 1 highlighted (state 3)
+stone_menu_page	2	main_stone_choice	src/StoneMenuInitialize.cpp:121 choosing within category 1 (state 4)
+option_state	0	opening	src/OptionTaskUpdate.cpp:21 sets the six-entry cursor
+option_state	1	fading_in	src/OptionTaskUpdate.cpp:26 waits 6 frames
+option_state	2	selecting	src/OptionTaskUpdate.cpp:30 option input
+option_state	3	opening_key_config	src/OptionTaskUpdate.cpp:166 creates the key-config task after 30 frames
+option_state	4	resetting_device	src/OptionTaskUpdate.cpp:159 requests a device reset after a display change
+option_state	5	closing	src/OptionTaskUpdate.cpp:176 saves the configuration and releases the task
+option_entry	0	display_mode	src/OptionTaskDraw.cpp:35 window/fullscreen label; left/right cycles display_mode
+option_entry	1	music_volume	src/OptionTaskUpdate.cpp:44 music volume in 5% steps
+option_entry	2	effect_volume	src/OptionTaskUpdate.cpp:51 effect volume in 5% steps
+option_entry	3	key_config	src/OptionTaskUpdate.cpp:150 opens the key-config task
+option_entry	4	restore_defaults	src/OptionTaskUpdate.cpp:140 volumes back to 100 and 80
+option_entry	5	back	src/OptionTaskUpdate.cpp:145 closes the option menu; cancel jumps here
+scale_choice	0	standard	src/WindowLayout.cpp:78 640x480, scale 1
+scale_choice	1	medium	src/WindowLayout.cpp:76 960x720
+scale_choice	2	large	src/WindowLayout.cpp:73 1280x960
+scale_choice	3	extra_large	src/WindowLayout.cpp:70 1920x1440
+scale_choice	4	huge	src/WindowLayout.cpp:67 2560x1920
+scale_choice	5	desktop	src/StartupDialog.cpp:18 scale of the desktop modes 8 and 9; maps back to windowed_large
+startup_dialog_control	206	confirm_button	src/StartupDialog.cpp:70 WM_COMMAND from control 206 reads the choices and closes the dialog
+key_config_mode	0	starting	src/KeyConfigTask.cpp:36 switches to device selection
+key_config_mode	1	device_select	src/KeyConfigTask.cpp:37 update_devices
+key_config_mode	2	bindings	src/KeyConfigTask.cpp:38 update_bindings
+key_config_mode	3	closing	src/KeyConfigTask.cpp:39 releases the task after 10 frames
+key_config_device_state	0	opening	src/KeyConfigModes.cpp:30 sets the three-entry cursor
+key_config_device_state	1	fading_in	src/KeyConfigModes.cpp:38 waits 6 frames and refreshes devices
+key_config_device_state	2	selecting	src/KeyConfigModes.cpp:47 device menu input
+key_config_device_state	3	entering_bindings	src/KeyConfigModes.cpp:100 switches to the binding mode
+key_config_device_state	4	leaving	src/KeyConfigModes.cpp:109 saves the routing and closes
+key_config_binding_state	0	opening	src/KeyConfigModes.cpp:137 copies the bindings into the edit buffers
+key_config_binding_state	1	fading_in	src/KeyConfigModes.cpp:150 waits 6 frames
+key_config_binding_state	2	binding	src/KeyConfigModes.cpp:154 captures key or button presses
+key_config_binding_state	3	returning	src/KeyConfigModes.cpp:238 returns to device selection after 10 frames
+key_config_binding_state	4	returning_immediately	src/KeyConfigModes.cpp:245 returns at once; no producer in the reconstructed source
+key_config_device_entry	0	controller	src/KeyConfigDraw.cpp:94 "<device> Setting"; left/right changes the routed device
+key_config_device_entry	1	reset_all	src/KeyConfigDraw.cpp:105 "KeyConfig ALL Reset"
+key_config_device_entry	2	quit	src/KeyConfigDraw.cpp:110 "Quit"
+keyboard_binding_entry	0	shot	src/KeyConfigText.cpp:86 keyboard label "Shot"
+keyboard_binding_entry	1	spellcard	src/KeyConfigText.cpp:86 keyboard label "Spellcard"
+keyboard_binding_entry	2	slow	src/KeyConfigText.cpp:86 keyboard label "Slow"
+keyboard_binding_entry	3	pause	src/KeyConfigText.cpp:86 keyboard label "Pause"
+keyboard_binding_entry	4	up	src/KeyConfigText.cpp:86 keyboard label "Up"
+keyboard_binding_entry	5	down	src/KeyConfigText.cpp:86 keyboard label "Down"
+keyboard_binding_entry	6	left	src/KeyConfigText.cpp:86 keyboard label "Left"
+keyboard_binding_entry	7	right	src/KeyConfigText.cpp:86 keyboard label "Right"
+keyboard_binding_entry	8	quit	src/KeyConfigModes.cpp:172 commits the bindings; label "Quit" in src/KeyConfigText.cpp:89
+pad_binding_entry	0	shot	src/KeyConfigText.cpp:81 pad label "Shot"
+pad_binding_entry	1	spellcard	src/KeyConfigText.cpp:81 pad label "Spellcard"
+pad_binding_entry	2	slow	src/KeyConfigText.cpp:81 pad label "Slow"
+pad_binding_entry	3	pause	src/KeyConfigText.cpp:81 pad label "Pause"
+pad_binding_entry	4	restore_defaults	src/KeyConfigModes.cpp:216 copies the default bindings; label "Default"
+pad_binding_entry	5	quit	src/KeyConfigModes.cpp:223 commits the bindings; label "Quit"
+popup_state	0	starting	src/HelpInfUpdate.cpp:23 and src/NoticeInfUpdate.cpp:26 advance to running
+popup_state	1	running	src/HelpInfUpdate.cpp:26 phase machine
+popup_state	2	closing	src/HelpInfUpdate.cpp:140 sets finished after 30 frames
+popup_state	3	closing_image	src/NoticeInfUpdate.cpp:129 sets finished after 240 frames, after an image notice
+help_phase	0	opening_index	src/HelpInfUpdate.cpp:28 spawns the nine page entries
+help_phase	1	selecting_page	src/HelpInfUpdate.cpp:42 page cursor
+help_phase	2	loading_page	src/HelpInfUpdate.cpp:61 starts the background image load
+help_phase	3	page_loaded	src/HelpInfResources.cpp:19 set by the loader; src/HelpInfUpdate.cpp:83 refreshes the texture
+help_phase	4	viewing_page	src/HelpInfUpdate.cpp:98 page flips and exit
+help_phase	5	turning_page	src/HelpInfUpdate.cpp:133 waits 20 frames, then loads the next page
+notice_phase	0	opening	src/NoticeInfUpdate.cpp:31 plays notice_popup and draws the notice text
+notice_phase	1	opened	src/NoticeInfUpdate.cpp:36 transient value before showing
+notice_phase	3	image_loaded	src/NoticeInfUpdate.cpp:68 refreshes the notice texture; no producer in the reconstructed source
+notice_phase	4	showing	src/NoticeInfUpdate.cpp:85 waits for confirm, then closing
+notice_phase	5	turning	src/NoticeInfUpdate.cpp:98 waits 20 frames, then shows the notice; no producer in the reconstructed source
+notice_phase	6	image_opening	src/NoticeInfUpdate.cpp:102 spawns the image animation
+notice_phase	7	image_showing	src/NoticeInfUpdate.cpp:109 waits 240 frames for confirm, then closing_image
+trophy_mode	0	dequeue	src/TrophyTask.cpp:106 takes the next trophy and spawns its panel
+trophy_mode	1	showing	src/TrophyTask.cpp:121 shows the panel for 240 frames
+trophy_mode	2	finished	src/TrophyTask.cpp:127 retires the panel and releases the task
+result_banner	0	spell_bonus	src/CardFinishSpell.cpp:29 captured spell with its bonus digits
+result_banner	1	spell_bonus_failed	src/CardFinishSpell.cpp:51 spell ended without capture
+result_banner	2	full_power	src/PlayerRecordItemUpdateAccessors.cpp:27 power reached its maximum
+result_banner	3	high_score	src/FrontScoreAdvance.cpp:29 the high score was beaten
+result_banner	4	extend	src/PlayerRecordItemProgress.cpp:83 award_extend
+result_banner	6	spell_banner_other	src/CardHudResult.cpp:69 front sprite 0x36 in the spell slot; no caller in the reconstructed source
+stage_clear_state	1	starting	src/StageClear.cpp:155 computes and adds the clear bonus; set by initialize at :97
+stage_clear_state	2	bonus_awarded	src/StageClear.cpp:170 transient, falls into showing
+stage_clear_state	4	showing	src/StageClear.cpp:173 waits for confirm or 300 frames; draw checks state 4
+stage_clear_state	6	closing	src/StageClear.cpp:185 concludes the dialogue and releases the task
+input_device_kind	0	keyboard	src/InputDeviceFrame.cpp:29 GetKeyboardState; keyboard key names in src/InputButtonNames.cpp:17
+input_device_kind	1	direct_input	src/KeyConfigDraw.cpp:54 kind 1 for a DirectInput device; src/InputDeviceFrame.cpp:99
+input_device_kind	2	xinput	src/InputDeviceFrame.cpp:61 XInputGetState; XInput button names in src/InputButtonNames.cpp:13
+chain_action	0	remove	src/FunctionChainController.cpp:118 removes the node and keeps iterating
+chain_action	1	continue_chain	src/FunctionChainController.cpp:119 next node
+chain_action	2	execute_again	src/FunctionChainController.cpp:120 calls the same node again
+chain_action	3	break_chain	src/FunctionChainController.cpp:123 stops the pass with count 1
+chain_action	4	exit_game	src/FunctionChainController.cpp:121 stops the pass with count 0
+chain_action	5	exit_with_error	src/FunctionChainController.cpp:124 stops the pass with count -1
+chain_action	6	restart_chain	src/FunctionChainController.cpp:125 restarts from the first node
+chain_action	7	shutdown	src/FunctionChainController.cpp:126 runs the node shutdown callback; returned by finished screen effects (src/ScreenFadeOutUpdate.cpp:8)
+chain_action	8	exit_game_alternate	src/FunctionChainController.cpp:122 same as exit_game; update chain only
+screen_effect	0	fade_out_clipped	src/ScreenInitialize.cpp:29 fade-out update with the clipped solid draw
+screen_effect	1	shake	src/ScreenInitialize.cpp:33 shake update only; src/ReimuBombUpdate.cpp:75
+screen_effect	2	fade_in	src/ScreenInitialize.cpp:36 fade-in update with the full-screen fade draw
+screen_effect	3	fade_out	src/ScreenInitialize.cpp:40 starts at alpha 255, fade-out update with the fade draw
+screen_effect	4	flash	src/ScreenInitialize.cpp:49 flash update and draw
+screen_effect	5	fade_in_clipped	src/ScreenInitialize.cpp:45 fade-in update with the clipped solid draw
+screen_effect	6	dim_screen	src/ScreenInitialize.cpp:53 hold update to alpha 128 with the full-screen draw
+screen_effect	7	dim_playfield	src/ScreenInitialize.cpp:57 hold update with the 384x448 playfield draw
+screen_effect	8	envelope	src/ScreenInitialize.cpp:61 envelope update; bomb pulse src/BombPulseStart.cpp:39
+screen_effect	9	blackout	src/ScreenInitialize.cpp:64 opaque for param1 frames; display-mode changes src/OptionTaskUpdate.cpp:59
+sound_command	0	none	src/SoundPoll.cpp:187 an empty command ends the queue
+sound_command	1	preload_track	src/SoundPoll.cpp:28 "PreLoad Stage"; src/GraphicsSceneOperations.cpp:23
+sound_command	2	play_track	src/SoundPoll.cpp:45 load or recreate the stream and play it looping
+sound_command	3	stop_track	src/SoundPoll.cpp:136 stops the stream; streamed music in src/GraphicsViewports.cpp:18
+sound_command	4	release_stream	src/SoundPoll.cpp:100 stops the stream and its notify thread and frees it
+sound_command	5	fade_out	src/SoundPoll.cpp:149 "Fade Out Stage"; src/GraphicsLoadTransitions.cpp:45
+sound_command	6	pause	src/SoundPoll.cpp:153 pauses the stream; enqueued as "Pause" in src/ReplayResult.cpp:19
+sound_command	7	resume	src/SoundPoll.cpp:165 resumes the stream; enqueued as "UnPause" in src/PauseResultPreparation.cpp:66
+sound_command	8	set_volume	src/SoundPoll.cpp:24 sets the stream volume; enqueued as "SetVol" in src/OptionTaskInitialization.cpp:35
+sound_command	9	change_track	src/SoundPoll.cpp:175 switches the stream to the named track
+menu_window_event	1	close	src/EffectMenuWindow.cpp:46 shrinks and slides back over 20 frames, then the effect ends

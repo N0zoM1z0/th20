@@ -1,4 +1,4 @@
 #include "WeaponStoneInfo.hpp"
 namespace th20 {
-std::int32_t WeaponStoneInfo::phase_value() const { return phase; }
+std::int32_t WeaponStoneInf::phase_value() const { return phase; }
 }

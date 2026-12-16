@@ -12,12 +12,12 @@ namespace th20 {
 struct SpawnFlags { std::uint32_t bits; };
 
 struct EnemySpawn {
-    Vector3 position;
+    FVector position;
     std::int32_t identifier, base_pattern_kind, health;
-    std::uint32_t flags_18;
-    SpawnFlags flags_1c;
+    std::uint32_t mirrored;
+    SpawnFlags flags;
     EnemyCounters script_variables;
-    EnemyHandle field_50;
+    EnemyHandle parent_identifier;
 
     EnemySpawn();
 };
@@ -27,8 +27,8 @@ static_assert(sizeof(SpawnFlags) == 4);
 static_assert(sizeof(EnemySpawn) == 84);
 static_assert(offsetof(EnemySpawn, identifier) == 0x0c);
 static_assert(offsetof(EnemySpawn, health) == 0x14);
-static_assert(offsetof(EnemySpawn, flags_1c) == 0x1c);
+static_assert(offsetof(EnemySpawn, flags) == 0x1c);
 static_assert(offsetof(EnemySpawn, script_variables) == 0x20);
-static_assert(offsetof(EnemySpawn, field_50) == 0x50);
+static_assert(offsetof(EnemySpawn, parent_identifier) == 0x50);
 
 } // namespace th20

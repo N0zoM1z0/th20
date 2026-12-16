@@ -12,9 +12,9 @@ struct AxisModes { std::int32_t values[3]; };
 struct EnemyInterpolationFlags { std::uint32_t bits; };
 
 // ECL movement puts current first and adds three independent axis modes.
-// This is a distinct native value from the 84-byte ANM VectorInterpolation.
+// This is distinct from the 84-byte ANM VectorInterpolation.
 struct EnemyMotionInterpolation {
-    Vector3 current, start, end, tangent_start, tangent_end;
+    FVector current, start, end, tangent_start, tangent_end;
     Timer timer;
     std::int32_t duration;
     AxisModes axis_modes;
@@ -24,27 +24,27 @@ struct EnemyMotionInterpolation {
     EnemyMotionInterpolation();
     // Positive durations advance and clamp. Terminal returns leave current intact
     // and use the shared mode even when the low flags bit selects axis modes.
-    Vector3 sample();
+    FVector sample();
     void stop();
     void set_duration(std::int32_t value);
-    void set_start(const Vector3& value);
-    void set_end(const Vector3& value);
-    void set_tangent_start(const Vector3& value);
-    void set_tangent_end(const Vector3& value);
+    void set_start(const FVector& value);
+    void set_end(const FVector& value);
+    void set_tangent_start(const FVector& value);
+    void set_tangent_end(const FVector& value);
     std::int32_t set_mode(std::int32_t value);
     std::int32_t set_axis_mode(std::int32_t axis, std::int32_t value);
     void reset_timer();
     std::int32_t duration_value() const;
     float factor() const;
-    // Axis indices are the native signed 0, 1 and 2 coordinate indices.
+    // Axis indices are the signed coordinate indices 0, 1 and 2.
     float factor(std::int32_t axis) const;
 };
 
 struct EnemyMovement {
     Motion motion;
     EnemyMotionInterpolation position;
-    FloatInterpolation scalar_ac, scalar_d8;
-    Vector2Interpolation vector_104, vector_144;
+    FloatInterpolation angle_interpolation, speed_interpolation;
+    Vector2Interpolation orbit_interpolation, ellipse_interpolation;
 
     EnemyMovement();
 };
@@ -61,9 +61,9 @@ static_assert(offsetof(EnemyMotionInterpolation, mode) == 0x5c);
 static_assert(offsetof(EnemyMotionInterpolation, flags) == 0x60);
 static_assert(sizeof(EnemyMovement) == 388);
 static_assert(offsetof(EnemyMovement, position) == 0x48);
-static_assert(offsetof(EnemyMovement, scalar_ac) == 0xac);
-static_assert(offsetof(EnemyMovement, scalar_d8) == 0xd8);
-static_assert(offsetof(EnemyMovement, vector_104) == 0x104);
-static_assert(offsetof(EnemyMovement, vector_144) == 0x144);
+static_assert(offsetof(EnemyMovement, angle_interpolation) == 0xac);
+static_assert(offsetof(EnemyMovement, speed_interpolation) == 0xd8);
+static_assert(offsetof(EnemyMovement, orbit_interpolation) == 0x104);
+static_assert(offsetof(EnemyMovement, ellipse_interpolation) == 0x144);
 
 } // namespace th20

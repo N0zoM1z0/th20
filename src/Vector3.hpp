@@ -6,39 +6,39 @@ namespace th20 {
 
 struct Angle;
 
-// REF-018: Card position and native vector arithmetic use three float lanes.
-struct Vector3 {
+// Three-float vector used for positions such as CardInf and general vector
+// arithmetic.
+struct FVector {
     float x;
     float y;
     float z;
 
-    // Native unchecked access returns a reference to the actual float subobject.
-    // Requires index in [0,2]; byte addressing keeps the named coordinate storage.
+    // Unchecked access to a coordinate by index; index must be in [0,2].
     float& operator[](int index);
-    Vector3() noexcept;
-    Vector3(float x, float y, float z);
-    Vector3(float x, float y);
+    FVector() noexcept;
+    FVector(float x, float y, float z);
+    FVector(float x, float y);
 
-    // Constant initialization without changing the two native runtime constructors.
-    static constexpr Vector3 zero() noexcept { return Vector3(ZeroInit{}); }
-    Vector3 operator+(const Vector3& other) const;
-    Vector3 operator-(const Vector3& other) const;
-    Vector3& operator-=(const Vector3& other);
-    Vector3 operator*(float factor) const;
-    Vector3 operator/(float divisor) const;
-    Vector3& operator/=(float divisor);
-    Vector3& operator*=(float factor);
-    Vector3& operator*=(Angle direction);
-    Vector3& operator+=(const Vector3& other);
+    // Constant initialization that bypasses the runtime constructors.
+    static constexpr FVector zero() noexcept { return FVector(ZeroInit{}); }
+    FVector operator+(const FVector& other) const;
+    FVector operator-(const FVector& other) const;
+    FVector& operator-=(const FVector& other);
+    FVector operator*(float factor) const;
+    FVector operator/(float divisor) const;
+    FVector& operator/=(float divisor);
+    FVector& operator*=(float factor);
+    FVector& operator*=(Angle direction);
+    FVector& operator+=(const FVector& other);
 
 private:
     struct ZeroInit {};
-    explicit constexpr Vector3(ZeroInit) noexcept : x(0.0f), y(0.0f), z(0.0f) {}
+    explicit constexpr FVector(ZeroInit) noexcept : x(0.0f), y(0.0f), z(0.0f) {}
 };
 
-static_assert(sizeof(Vector3) == 12);
-static_assert(offsetof(Vector3, x) == 0);
-static_assert(offsetof(Vector3, y) == 4);
-static_assert(offsetof(Vector3, z) == 8);
+static_assert(sizeof(FVector) == 12);
+static_assert(offsetof(FVector, x) == 0);
+static_assert(offsetof(FVector, y) == 4);
+static_assert(offsetof(FVector, z) == 8);
 
 } // namespace th20

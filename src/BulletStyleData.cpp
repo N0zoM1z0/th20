@@ -1,8 +1,7 @@
 #include "BulletStyle.hpp"
 
 namespace th20 {
-// The native shared palette is mutable, file-backed data. The style
-// aggregate reads these entries during dynamic initialization.
+// Bullet color palette. The style table reads it during initialization.
 std::uint32_t bullet_palette[16] = {
     0x808080u, 0xff0000u, 0xff8080u, 0xff00ffu,
     0xff80ffu, 0x0000ffu, 0x8080ffu, 0x0080ffu,
@@ -10,15 +9,14 @@ std::uint32_t bullet_palette[16] = {
     0xffff00u, 0xffff80u, 0xffd080u, 0xffffffu,
 };
 
-// Preserve the physical type and color order, including the native
-// zero-filled tails and the disabled script entries. Palette expressions
-// are intentional runtime reads rather than copied packed colors.
+// Styles in type and color order, including zero-filled tails and disabled
+// script entries. Colors are read from bullet_palette at run time.
 BulletStyle bullet_styles[50];
 
 namespace {
-// Populate the BSS owner during C++ static initialization, before any
-// consumer runs. The separate object prevents partial static initialization
-// of the first record by newer MSVC versions.
+// Filled during static initialization, before any consumer runs. A separate
+// initializer object keeps newer MSVC versions from statically initializing
+// part of the first record.
 struct BulletStyleInitializer {
     BulletStyleInitializer() {
         // Type 0
@@ -445,7 +443,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 6.0f, 2, BulletCancelBehavior::fixed_script_107, 12, 0 };
+        }, 6.0f, 2, BulletCancelBehavior::fixed_red_large_cancel, 12, 0 };
         // Type 26
         bullet_styles[26] = { 111, {
             {{0xffffffffu, 0xffffffffu, 0, 263, bullet_palette[2]}},
@@ -464,7 +462,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 6.0f, 2, BulletCancelBehavior::fixed_script_10a, 12, 0 };
+        }, 6.0f, 2, BulletCancelBehavior::fixed_magenta_large_cancel, 12, 0 };
         // Type 27
         bullet_styles[27] = { 112, {
             {{0xffffffffu, 0xffffffffu, 0, 269, bullet_palette[6]}},
@@ -483,7 +481,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 4.0f, 2, BulletCancelBehavior::fixed_script_10d, 12, 0 };
+        }, 4.0f, 2, BulletCancelBehavior::fixed_blue_large_cancel, 12, 0 };
         // Type 28
         bullet_styles[28] = { 113, {
             {{0xffffffffu, 0xffffffffu, 0, 278, bullet_palette[13]}},
@@ -502,7 +500,7 @@ struct BulletStyleInitializer {
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
             {{0xffffffffu, 0xffffffffu, 0xffffffffu}},
-        }, 4.0f, 2, BulletCancelBehavior::fixed_script_116, 12, 0 };
+        }, 4.0f, 2, BulletCancelBehavior::fixed_yellow_large_cancel, 12, 0 };
         // Type 29
         bullet_styles[29] = { 83, {
             {{444, 323, 0, 260, bullet_palette[0]}},

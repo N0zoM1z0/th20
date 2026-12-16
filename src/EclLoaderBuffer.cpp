@@ -1,18 +1,20 @@
 #include "EclRuntime.hpp"
 #include "EclDiagnostic.hpp"
+#include "FourCC.hpp"
 #include <algorithm>
 #include <cstring>
 
 namespace th20 {
 namespace {
+constexpr std::uint32_t ecl_file_magic = four_cc('S', 'C', 'P', 'T');
 // Only consumed fields are typed; the remaining fixed file header is opaque.
 struct EclFilePrefix {
     std::uint32_t magic;
     std::uint16_t version;
     std::uint16_t include_size;
-    std::uint8_t fields_08[8];
+    std::uint8_t reserved_after_include_size[8];
     std::uint16_t subroutine_count;
-    std::uint8_t fields_12[18];
+    std::uint8_t reserved_after_subroutine_count[18];
 };
 static_assert(offsetof(EclFilePrefix, subroutine_count) == 0x10);
 static_assert(sizeof(EclFilePrefix) == 36);
@@ -20,9 +22,9 @@ struct EclSubroutinePrefix { std::uint8_t bytes[16]; };
 static_assert(sizeof(EclSubroutinePrefix) == 16);
 }
 
-int EclLoader::append(std::uint8_t* buffer) {
+int SptResourceInf::append(std::uint8_t* buffer) {
     files[file_count] = buffer;
-    if (reinterpret_cast<EclFilePrefix*>(files[file_count])->magic != 0x54504353) {
+    if (reinterpret_cast<EclFilePrefix*>(files[file_count])->magic != ecl_file_magic) {
         ecl_diagnostic_hint(ecl_invalid_magic_format);
         files[file_count] = nullptr;
         return -1;
@@ -56,7 +58,7 @@ int EclLoader::append(std::uint8_t* buffer) {
     return file;
 }
 
-EclInstruction* EclLoader::instruction(std::int32_t subroutine, std::int32_t offset) {
+EclInstruction* SptResourceInf::instruction(std::int32_t subroutine, std::int32_t offset) {
     auto& table = records;
     return reinterpret_cast<EclInstruction*>(
         reinterpret_cast<std::uint8_t*>(&reinterpret_cast<EclSubroutinePrefix*>(table[subroutine].header)[1]) + offset);

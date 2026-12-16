@@ -1,10 +1,9 @@
 // EffectMenuWindowInf construction, frame update, drawing, close event and
 // effect-table factory (original effmenuwindow.cpp).
+#include "AnimationProtocol.hpp"
 #include "EffectMenuWindow.hpp"
 #include "Animation.hpp"
-#include "AnimationDrawDetailedOwner.hpp"
-#include "AnimationQuadSubmitOwner.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "Vector2.hpp"
 #include "WindowState.hpp"
@@ -12,10 +11,10 @@
 namespace th20 {
 
 extern template EffectMenuWindowInf* DiagnosticAllocator::allocate_object<
-    EffectMenuWindowInf, Animation*>(const char*, Animation*);
+    EffectMenuWindowInf, SprtInf*>(const char*, SprtInf*);
 
-EffectMenuWindowInf::EffectMenuWindowInf(Animation* owner)
-    : AnimationCallback(owner) {}
+EffectMenuWindowInf::EffectMenuWindowInf(SprtInf* owner)
+    : SprtFuncBaseInf(owner) {}
 
 std::int32_t EffectMenuWindowInf::update() {
     if (close_timer.greater_than(0)) {
@@ -31,13 +30,13 @@ std::int32_t EffectMenuWindowInf::draw() {
         size.x * animation->scale_x_value() * (window_state.scale_value() * 0.5f);
     const float height =
         size.y * animation->scale_y_value() * (window_state.scale_value() * 0.5f);
-    Vector3 origin;
-    reinterpret_cast<AnimationQuadSubmitOwner*>(current_animation_pool)
+    FVector origin;
+    current_animation_pool
         ->bind_native_texture_state(animation);
     animation->position(origin);
-    reinterpret_cast<AnimationDrawDetailedOwner*>(current_animation_pool)->draw_shape_43a2b0(
+    current_animation_pool->draw_rounded_fan(
         origin.x, origin.y, width, height, 8.0f, 0.0f, 64, color.get(), color.get());
-    reinterpret_cast<AnimationDrawDetailedOwner*>(current_animation_pool)->draw_shape_43ab20(
+    current_animation_pool->draw_ring(
         origin.x, origin.y, width - 8.0f, height - 8.0f, 8.0f, 6.0f, 0.0f, 32,
         0xFF808080u, 0xFFC0C0C0u);
     return 0;
@@ -45,7 +44,7 @@ std::int32_t EffectMenuWindowInf::draw() {
 
 std::int32_t EffectMenuWindowInf::interrupt(std::int32_t event) {
     switch (event) {
-    case 1: {
+    case menu_window_event::close: {
         // Shrink to nothing and slide back to the stored position over 20 frames.
         animation->interpolate_scale_range(
             20, 4, {animation->scale_x_value(), animation->scale_y_value()}, {0.0f, 0.0f});
@@ -58,19 +57,19 @@ std::int32_t EffectMenuWindowInf::interrupt(std::int32_t event) {
 }
 
 std::int32_t EffectMenuWindowInf::configure(const EffectParameters& parameters, std::int32_t) {
-    position = parameters.vector_00;
-    size = parameters.vector_0c;
+    position = parameters.position;
+    size = parameters.size;
     color = parameters.color;
     frame_timer = 0;
     animation->set_layer(0x23);
-    animation->set_scale_mode(2);
+    animation->set_scale_mode(anm_scale_mode::half_window);
     return 0;
 }
 
 std::int32_t __cdecl spawn_menu_window_effect(
-    Animation* animation, const EffectParameters* parameters, std::int32_t token) {
+    SprtInf* animation, const EffectParameters* parameters, std::int32_t token) {
     EffectMenuWindowInf* const effect =
-        process_allocator->allocate_object<EffectMenuWindowInf, Animation*>(
+        process_allocator->allocate_object<EffectMenuWindowInf, SprtInf*>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\effect\\effmenuwindow.cpp:93 "
             "EffectMenuWindowInf",
             animation);

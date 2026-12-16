@@ -137,9 +137,10 @@ attested Ghidra workflow directly.
 
 Keep RE_HANDOFF.md limited to current status, protected products and next work.
 Architecture, oracles and source navigation each have their own documentation
-role. Put unique native findings in focused evidence documents and link them
-through EVIDENCE_INDEX.md; do not duplicate cumulative checkpoint logs across
-core documents. Historical batch totals must not masquerade as current status.
+role (see `docs/README.md`). Put unique native findings in focused evidence
+documents under `docs/evidence/` and link them through EVIDENCE_INDEX.md; do
+not duplicate cumulative checkpoint logs across core documents. Historical
+batch totals must not masquerade as current status.
 
 At the beginning of each continuation, inspect the entire live Git status
 (staged, unstaged and untracked). Do not assume dirty work belongs to another
@@ -148,7 +149,8 @@ silently discarding any meaningful changes. For an unfinished ABI hypothesis,
 retain its exact diff and private source before restoring validated public
 headers; keep exact claims separate from unverified hypotheses.
 
-Keep native reconstruction writes and MSVC builds serialized. Do not delegate
+Keep native reconstruction writes serialized. MSVC builds may run in parallel
+within the limit below. Do not delegate
 matching. Keep `config/claims.csv` header-only. Work on one
 bounded address, coherent owner/protocol, or workflow-maintenance batch.
 Replay only exact units actually affected by source, shared-header, profile,
@@ -172,7 +174,10 @@ replay scope in the handoff (zero for an unchanged native graph). Reuse passing
 evidence for unchanged inputs. Shared headers expand their captured include
 closure. Use `replay-exact-units.py --source ...` or individual `build.py --unit`
 and `compare-coff-function.py --unit` commands. Never use an unfiltered
-whole-graph replay for routine checkpoints. These scope rules supersede broader
+whole-graph replay for routine checkpoints. A semantic rename of a widely
+included name changes decorated names across the graph; for such a batch,
+rebuilding the stale objects and comparing all units
+(`scripts/semantic/verify_graph.sh`) is the affected scope. These scope rules supersede broader
 verification requirements in historical records.
 
 Keep required inputs, current reconstruction products and useful knowledge.
@@ -185,7 +190,11 @@ verify retained hashes. See `docs/RE_WORKFLOW.md`.
 
 The user also requires controlled CPU and memory use. Run compiler, headless
 Ghidra, cold replay and focused probes at reduced scheduling priority (for
-example `nice -n 15`), keep heavy jobs serial and reuse existing evidence.
+example `nice -n 15`) and reuse existing evidence. On 2026-12-15 the user
+approved parallel compiles using at most about two thirds of host CPU and
+memory, without saturating either: set `TH20_COMPILER_SLOTS` (default 1) and
+run no more compile jobs than slots; 6 suits the current 20-core, 15 GB host
+when other repositories are also compiling. Keep Ghidra and game runs serial.
 Keep queries bounded to the reviewed scope. Do not repeat cold builds of an
 unchanged graph solely for documentation or cleanup.
 

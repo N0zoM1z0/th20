@@ -1,8 +1,7 @@
 #include "StageResourceDrawAdapters.hpp"
 
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
-#include "NativeGraphicsModeAction.hpp"
 
 namespace th20 {
 
@@ -12,13 +11,13 @@ std::int32_t __fastcall graphics_enable_depth_writes(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
 void stage_resource_select_viewport(std::int32_t index) {
-    reinterpret_cast<NativeGraphicsModeAction&>(process_graphics)
-        .select_view_477520(index);
+    process_graphics
+        .select_camera_viewport(index);
 }
 
 void stage_resource_set_clip(std::int32_t index) {
-    reinterpret_cast<NativeGraphicsModeAction&>(process_graphics)
-        .set_clip_41dce0(index);
+    process_graphics
+        .set_clip(index);
 }
 
 void stage_resource_enable_fog() {

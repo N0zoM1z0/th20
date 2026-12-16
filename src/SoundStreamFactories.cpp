@@ -6,22 +6,22 @@
 
 namespace th20 {
 
-template WaveReader* DiagnosticAllocator::allocate_object<WaveReader>(const char*);
-template StreamingSound* DiagnosticAllocator::allocate_object<StreamingSound, IDirectSoundBuffer*, DWORD, WaveReader*, DWORD>(
-    const char*, IDirectSoundBuffer*, DWORD, WaveReader*, DWORD);
+template CWaveFile* DiagnosticAllocator::allocate_object<CWaveFile>(const char*);
+template CStreamingSound* DiagnosticAllocator::allocate_object<CStreamingSound, IDirectSoundBuffer*, DWORD, CWaveFile*, DWORD>(
+    const char*, IDirectSoundBuffer*, DWORD, CWaveFile*, DWORD);
 template DSBPOSITIONNOTIFY* DiagnosticAllocator::allocate_array<DSBPOSITIONNOTIFY>(const char*, std::int32_t);
 template void DiagnosticAllocator::release_object<DSBPOSITIONNOTIFY>(DSBPOSITIONNOTIFY*);
 
-HRESULT SoundDeviceOwner::create_memory_stream(StreamingSound** output, BYTE* data,
+HRESULT CSoundManager::create_memory_stream(CStreamingSound** output, BYTE* data,
         ULONG size, TrackFormat* track, DWORD flags, GUID algorithm,
         DWORD count, DWORD stride, HANDLE event) {
     ecl_diagnostic_hint("StreamingSound Create \r\n");
     if (!direct_sound)
         return CO_E_NOTINITIALIZED;
     IDirectSoundBuffer* buffer = nullptr;
-    WaveReader* reader = nullptr;
+    CWaveFile* reader = nullptr;
     DSBPOSITIONNOTIFY* positions = nullptr;
-    reader = process_allocator->allocate_object<WaveReader>(
+    reader = process_allocator->allocate_object<CWaveFile>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\zwave.cpp:209 CWaveFile");
     reader->open_memory(data, size, track, 0);
     DWORD buffer_bytes = stride * count;
@@ -70,7 +70,7 @@ HRESULT SoundDeviceOwner::create_memory_stream(StreamingSound** output, BYTE* da
         process_allocator->release_object(positions);
         positions = nullptr;
     }
-    *output = process_allocator->allocate_object<StreamingSound>(
+    *output = process_allocator->allocate_object<CStreamingSound>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\zwave.cpp:256 CStreamingSound",
         buffer, buffer_bytes, reader, stride);
     (*output)->description = desc;
@@ -81,14 +81,14 @@ HRESULT SoundDeviceOwner::create_memory_stream(StreamingSound** output, BYTE* da
     return S_OK;
 }
 
-HRESULT SoundDeviceOwner::create_file_stream(StreamingSound** output, const char* path,
+HRESULT CSoundManager::create_file_stream(CStreamingSound** output, const char* path,
         DWORD flags, GUID algorithm, DWORD count, DWORD stride, HANDLE event, TrackFormat* track) {
     if (!direct_sound)
         return CO_E_NOTINITIALIZED;
     IDirectSoundBuffer* buffer = nullptr;
-    WaveReader* reader = nullptr;
+    CWaveFile* reader = nullptr;
     DSBPOSITIONNOTIFY* positions = nullptr;
-    reader = process_allocator->allocate_object<WaveReader>(
+    reader = process_allocator->allocate_object<CWaveFile>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\zwave.cpp:119 CWaveFile");
     if (reader->open_file(path, track, 1) != S_OK) {
         process_allocator->release_object(reader);
@@ -143,7 +143,7 @@ HRESULT SoundDeviceOwner::create_file_stream(StreamingSound** output, const char
         process_allocator->release_object(positions);
         positions = nullptr;
     }
-    *output = process_allocator->allocate_object<StreamingSound>(
+    *output = process_allocator->allocate_object<CStreamingSound>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\zwave.cpp:173 CStreamingSound",
         buffer, buffer_bytes, reader, stride);
     (*output)->description = desc;

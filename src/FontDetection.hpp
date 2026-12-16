@@ -4,8 +4,8 @@
 
 namespace th20 {
 
-// Native font enumeration selects one of three availability bytes through
-// this global pointer. Original font initialization/storage remain undefined.
+// Font enumeration marks one of three availability bytes through this
+// global pointer.
 extern std::uint8_t* current_font_probe;
 int CALLBACK mark_font_available(const LOGFONTW*, const TEXTMETRICW*, DWORD, LPARAM);
 

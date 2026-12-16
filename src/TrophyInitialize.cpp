@@ -3,8 +3,7 @@
 #include "DiagnosticAllocator.hpp"
 #include "DiagnosticLog.hpp"
 #include "GameResourceIo.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "SceneResources.hpp"
 
 #include <algorithm>
@@ -13,7 +12,7 @@
 #include <string>
 
 namespace th20::trophy_text {
-Message::Message() noexcept : id(0) {}
+TrophyMsgInf::TrophyMsgInf() noexcept : id(0) {}
 
 void store_encoded(std::uint8_t* destination, std::pmr::string line) {
     // Original loop counts encoded bytes, including the terminator.
@@ -37,15 +36,15 @@ void store_encoded(std::uint8_t* destination, std::pmr::string line) {
 
 namespace th20 {
 extern const char trophy_load_failure[];
-void release_scene_task_4217c0(void* task);
+void release_scene_task(void* task);
 
 int scene_resources::initialize_trophies() {
     using namespace trophy_text;
-    if (!static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->load_file(20, "trophy.anm")) {
+    if (!current_animation_pool->load_file(20, "trophy.anm")) {
         report_log_message(&diagnostic_log, trophy_load_failure);
         return -1;
     }
-    messages = process_allocator->allocate_array<Message>(
+    messages = process_allocator->allocate_array<TrophyMsgInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\trophy.cpp:92 TrophyMsgInf", 128);
     std::int32_t bytes_read;
     auto* bytes = read_game_resource("trophy.txt", &bytes_read, 0);
@@ -86,8 +85,8 @@ int scene_resources::initialize_trophies() {
     return 0;
 }
 int scene_resources::release_trophies() {
-    release_scene_task_4217c0(current_trophy);
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(20);
+    release_scene_task(current_trophy);
+    current_animation_pool->release_file_slot(20);
     TH20_RELEASE_ARRAY_AND_RESET(trophy_text::messages);
     return 0;
 }

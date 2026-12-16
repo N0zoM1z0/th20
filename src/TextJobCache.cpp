@@ -1,10 +1,10 @@
 #include "TextJob.hpp"
+#include "WindowState.hpp"
 #include "TextLine.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "AnimationFile.hpp"
-#include "AnimationRuntimeOwner.hpp"
-#include "NativeRendererFormattedTextView.hpp"
-#include "NativeCardAsciiTaskQueueView.hpp"
+#include "SprtCtrlInf.hpp"
+#include <functional>
 #include "SecureCrt.hpp"
 
 #include <cstdarg>
@@ -12,25 +12,23 @@
 
 namespace th20 {
 
-extern float native_texture_scale_5b8818;
-extern template TextJob* DiagnosticAllocator::allocate_object<TextJob>(const char*);
-extern template void DiagnosticAllocator::release_object<TextJob>(TextJob*);
+extern template JapaneseStrInf* DiagnosticAllocator::allocate_object<JapaneseStrInf>(const char*);
+extern template void DiagnosticAllocator::release_object<JapaneseStrInf>(JapaneseStrInf*);
 
 void format_japanese_text(char* output, const char* format, std::va_list arguments) {
     vsprintf_s(output, 256, format, arguments);
 }
 
 struct TextJobTask {
-    TextJob* job;
+    JapaneseStrInf* job;
     std::pmr::string text;
 
-    TextJobTask(TextJob* const& input, const std::pmr::string& source)
+    TextJobTask(JapaneseStrInf* const& input, const std::pmr::string& source)
         : job(input), text(source) {}
     void operator()() const;
 };
 
-// Preserve the original out-of-line std::forward instantiation for the
-// erased callable that owns the text job.
+// Out-of-line std::forward for the erased callable that owns the text job.
 template __declspec(noinline) TextJobTask&&
 std::forward<TextJobTask>(TextJobTask&) noexcept;
 
@@ -40,14 +38,14 @@ void TextJobTask::operator()() const {
         process_allocator->release_object(job);
         return;
     }
-    reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_formatted_text_44ac20(
-        &job->animation, job->field_650, job->shadow_color, job->font,
+    current_animation_pool->draw_formatted_text(
+        &job->animation, job->text_color, job->shadow_color, job->font,
         0, job->spacing, reinterpret_cast<std::int32_t>(&job->ready),
-        // The upload job publishes ready itself; the native notification is empty.
+        // The upload job sets ready itself, so the notification is empty.
         [] {}, text.c_str());
 }
 
-void __cdecl AsciiInf::render_japanese_format(const Vector3& position, std::string_view format, ...) {
+void __cdecl AsciiInf::JPrintf(const FVector& position, std::string_view format, ...) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(18));
     char formatted[256];
     std::va_list arguments;
@@ -55,26 +53,26 @@ void __cdecl AsciiInf::render_japanese_format(const Vector3& position, std::stri
     format_japanese_text(formatted, format.data(), arguments);
     va_end(arguments);
     std::pmr::string text(formatted);
-    TextJob* cached = nullptr;
+    JapaneseStrInf* cached = nullptr;
     {
         auto& list = jobs;
         auto it = list.begin();
         auto* end = list.end();
         for (; it.differs(end); it.advance()) {
             auto* link = it.get();
-            if (link->node_access()->text == text && link->node_access()->font == field_1a1e4) {
+            if (link->node_access()->text == text && link->node_access()->font == japanese_font) {
                 cached = link->node_access();
                 if (cached->frames == 0) {
-                    cached->position.x = position.x * native_texture_scale_5b8818;
-                    cached->position.y = position.y * native_texture_scale_5b8818;
+                    cached->position.x = position.x * window_state.scale;
+                    cached->position.y = position.y * window_state.scale;
                     cached->color = color;
                     cached->shadow_color = shadow_color;
-                    cached->field_650 = field_1a1c8;
+                    cached->text_color = text_color;
                     cached->frames = 1;
                 } else {
-                    auto* job = process_allocator->allocate_object<TextJob>(
+                    auto* job = process_allocator->allocate_object<JapaneseStrInf>(
                         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\ascii.cpp:1118 JapaneseStrInf");
-                    job->font = field_1a1e4;
+                    job->font = japanese_font;
                     job->measured = cached->measured;
                     job->atlas = cached->atlas;
                     text_animation_file()->initialize_sprite(&job->animation, 52);
@@ -89,17 +87,17 @@ void __cdecl AsciiInf::render_japanese_format(const Vector3& position, std::stri
         }
     }
     if (!cached) {
-        auto* job = process_allocator->allocate_object<TextJob>(
+        auto* job = process_allocator->allocate_object<JapaneseStrInf>(
             "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\ascii.cpp:1139 JapaneseStrInf");
         prepare_text_job(position, job);
         text_animation_file()->initialize_sprite(&job->animation, 27);
-        job->font = field_1a1e4;
+        job->font = japanese_font;
         if (!job->spacing) {
-            job->measured = measure_glyph_text_4156e0(text.c_str(), field_1a1e4);
+            job->measured = measure_glyph_text(text.c_str(), japanese_font);
             job->atlas.width = job->measured.x;
             job->atlas.height = job->measured.y;
         } else {
-            job->measured = measure_glyph_text_4156e0("\x89\xbc", field_1a1e4);
+            job->measured = measure_glyph_text("\x89\xbc", japanese_font);
             job->measured.x += static_cast<int>(text.size()) * job->spacing;
             job->atlas.width = job->measured.x;
             job->atlas.height = job->measured.y;
@@ -116,7 +114,7 @@ void __cdecl AsciiInf::render_japanese_format(const Vector3& position, std::stri
         job->ready = false;
         job->cancelled = false;
         job->text = text;
-        reinterpret_cast<NativeCardAsciiTaskQueueView*>(this)->enqueue_470180(
+        this->enqueue_task(
             std::function<void()>(TextJobTask(job, text)));
     }
 }

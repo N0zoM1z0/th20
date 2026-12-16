@@ -1,19 +1,14 @@
-// Complete native-exact 192-byte AnimationPoolOwner submission-queue
-// flush at original 0x004455C0. Original D3D9 DrawPrimitiveUP evaluates
-// the true virtual call receiver before the source argument temporaries;
-// both named arguments are written during the original call expression.
-// Confirmed with all four independently PE-attested relocation operands.
-// Keep unknown multi-megabyte owner fields as separately native-attested
-// offsets instead of inventing a padded 130-MiB Renderer layout.
-#include "AnimationRuntimeOwner.hpp"
+// SprtCtrlInf submission-queue flush (0x004455C0). The device pointer for
+// DrawPrimitiveUP is fetched before the argument temporaries, and both named
+// arguments are written inside the call expression.
+#include "SprtCtrlInf.hpp"
 #include "Graphics.hpp"
 #include "SpriteVertices.hpp"
 #include <cstdint>
 
 namespace th20 {
-void AnimationPoolOwner::flush_draws() {
-    if (*reinterpret_cast<std::uint32_t*>(
-            reinterpret_cast<std::uint8_t*>(this) + 0x6000E70) != 0) {
+void SprtCtrlInf::flush_draws() {
+    if (quad_count != 0) {
         graphics_api::Device* device = process_graphics.get_device();
         device->SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
         graphics_api::Device* draw_device = process_graphics.get_device();
@@ -21,15 +16,12 @@ void AnimationPoolOwner::flush_draws() {
         void* stream;
         draw_device->DrawPrimitiveUP(
             D3DPT_TRIANGLELIST,
-            (primitive_count = *reinterpret_cast<std::uint32_t*>(
-                reinterpret_cast<std::uint8_t*>(this) + 0x6000E70) * 2),
-            (stream = *reinterpret_cast<void**>(
-                reinterpret_cast<std::uint8_t*>(this) + 0x7C00E78)),
-            sizeof(SpriteTexturedVertex));
-        *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(this) + 0x7C00E78) =
-            *reinterpret_cast<void**>(reinterpret_cast<std::uint8_t*>(this) + 0x7C00E74);
-        *reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this) + 0x6000E70) = 0;
-        ++*reinterpret_cast<std::uint32_t*>(reinterpret_cast<std::uint8_t*>(this) + 0xC4);
+            (primitive_count = quad_count * 2),
+            (stream = textured_begin),
+            sizeof(sprtVERTEXC));
+        textured_begin = textured_current;
+        quad_count = 0;
+        ++draw_call_count;
     }
 }
 } // namespace th20

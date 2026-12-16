@@ -43,7 +43,7 @@ def main():
         unrelated['inputs']['probes/NoRelationToEffectLookup.cpp'] = '0' * 64
         check('added unrelated source', unrelated)
         unrelated = copy.deepcopy(original_receipt)
-        other = next((s for s in unrelated['inputs'] if s.endswith('/AnimationDrawBoss.cpp')))
+        other = next((s for s in unrelated['inputs'] if s.endswith('/AnimationDraw.cpp')))
         unrelated['inputs'].pop(other)
         check('removed unrelated source', unrelated)
         unrelated = copy.deepcopy(original_receipt)

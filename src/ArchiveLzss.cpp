@@ -6,8 +6,8 @@ namespace th20 {
 std::uint8_t archive_dictionary[8192];
 const char lzss_output_label[] = "D:\\cygwin\\home\\zun\\prog\\th20\\src\\pack\\LzssUtil.cpp:202 BYTE";
 
-// Shared MSB-first token reader. Preserve the native fetch before the length
-// check; exhausted input synthesizes zero bits without advancing the cursor.
+// MSB-first token reader. The byte is fetched before the length check;
+// exhausted input yields zero bits without advancing the cursor.
 #define ARCHIVE_FETCH_BYTE() \
     if (mask == 0x80) { \
         current_byte = *input; \

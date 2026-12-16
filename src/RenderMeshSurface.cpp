@@ -2,9 +2,9 @@
 #include "Graphics.hpp"
 
 namespace th20 {
-void RenderMesh::initialize_surface_grid(float x,float y,float width,float height) {
+void RenderMeshInf::initialize_surface_grid(float x,float y,float width,float height) {
     if (!columns) return;
-    Vector3 position(x,y,0.0f);
+    FVector position(x,y,0.0f);
     float step_x=width/(float(columns)-1.0f);
     float step_y=height/(float(rows)-1.0f);
     auto* vertex=vertices;

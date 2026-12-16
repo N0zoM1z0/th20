@@ -1,26 +1,27 @@
+#include "TextProtocol.hpp"
 #include "TextLine.hpp"
+#include "WindowState.hpp"
 #include <cstring>
 
 namespace th20 {
-extern float native_texture_scale_5b8818;
 
-void AsciiInf::enqueue_text(const Vector3& position) {
+void AsciiInf::enqueue_text(const FVector& position) {
     if (line_count >= 320) return;
     switch (font) {
-    case 10: enqueue_shadow(position, 11); break;
-    case 6: enqueue_shadow(position, 8); break;
-    case 7: enqueue_shadow(position, 9); break;
-    case 12: enqueue_shadow(position, 13); break;
+    case ascii_font::hud_digits: enqueue_shadow(position, 11); break;
+    case ascii_font::proportional_medium: enqueue_shadow(position, 8); break;
+    case ascii_font::heading: enqueue_shadow(position, 9); break;
+    case ascii_font::announcement: enqueue_shadow(position, 13); break;
     }
     TextLine& line = lines[line_count];
     ++line_count;
     line.position = position;
-    line.position *= native_texture_scale_5b8818;
+    line.position *= window_state.scale;
     line.layer = layer;
     line.color = color;
     line.scale_x = scale_x;
     line.scale_y = scale_y;
-    line.field_124 = field_1a1d4;
+    line.unread_queue_word = line_queue_word;
     line.font = font;
     line.shadow = shadow;
     line.frames = frames;
@@ -29,7 +30,7 @@ void AsciiInf::enqueue_text(const Vector3& position) {
     line.align_y = align_y;
     line.rotation = rotation;
 }
-void AsciiInf::enqueue_shadow(const Vector3& position, std::int32_t shadow_font) {
+void AsciiInf::enqueue_shadow(const FVector& position, std::int32_t shadow_font) {
     if (line_count + 1 >= 320) return;
     char* next_text = lines[line_count + 1].text;
     char* current_text = lines[line_count].text;
@@ -42,7 +43,7 @@ void AsciiInf::enqueue_shadow(const Vector3& position, std::int32_t shadow_font)
     color = saved_color;
     font = saved_font;
 }
-void AsciiInf::render_character(const Vector3& position, std::uint8_t value) {
+void AsciiInf::render_character(const FVector& position, std::uint8_t value) {
     char* buffer = next_text_buffer();
     buffer[0] = value;
     buffer[1] = '\0';

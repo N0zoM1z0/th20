@@ -16,10 +16,10 @@ ReplayFlagWord::ReplayFlagWord() noexcept {
 using namespace th20;
 
 ReplayInf::ReplayInf()
-    : replay_mode(0), field_14(0), header(nullptr), summary(nullptr),
+    : replay_mode(0), fast_forwarding(0), header(nullptr), summary(nullptr),
       recorded_states{nullptr}, active_input(nullptr), chunk_count(0),
-      decoded_data(nullptr), field_24c(0), field_250(0), extra_node(nullptr),
-      recording_index(0), field_260{} {}
+      decoded_data(nullptr), recorded_fps(0), frame_count(0), extra_node(nullptr),
+      recording_index(0), source_filename{} {}
 
 ReplayInf::~ReplayInf() {
     process_allocator->release_object(header);
@@ -43,7 +43,7 @@ ReplayRecord* load_replay(const char* path) {
     auto* task = process_allocator->allocate_object<ReplayInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.cpp:188 ReplayInf");
     if (task->initialize(2, path) != 0) {
-        process_allocator->release_object(static_cast<TaskInfo*>(task));
+        process_allocator->release_object(static_cast<TaskInf*>(task));
         task = nullptr;
         return nullptr;
     }
@@ -58,7 +58,7 @@ ReplayRecord* create_replay(std::int32_t mode, const char* path) {
     return task;
 failed:
     if (task) {
-        process_allocator->release_object(static_cast<TaskInfo*>(task));
+        process_allocator->release_object(static_cast<TaskInf*>(task));
         task = nullptr;
     }
     return nullptr;

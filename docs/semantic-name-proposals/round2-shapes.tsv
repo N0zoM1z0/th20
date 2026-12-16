@@ -1,0 +1,19 @@
+class	old	new	rung	evidence
+SprtCtrlInf	draw_shape_43d9b0	draw_alternate_fan	4	src/AnimationShapeAlternateFan809.cpp triangle fan alternating two colors
+SprtCtrlInf	draw_shape_43dce0	draw_alternate_line	4	src/AnimationShapeAlternateLine583.cpp line strip alternating two colors
+SprtCtrlInf	draw_shape_43df30	draw_alternate_strip	4	src/AnimationShapeAlternating899.cpp polar triangle strip alternating two colors
+SprtCtrlInf	draw_shape_43c180	draw_elliptic_fan	4	src/AnimationShapeEllipticFan863.cpp elliptic triangle fan
+SprtCtrlInf	draw_shape_43c4e0	draw_elliptic_line	4	src/AnimationShapeEllipticLine660.cpp elliptic line strip
+SprtCtrlInf	draw_shape_43b0e0	draw_closed_line_strip	4	src/AnimationShapeLineStrip2169.cpp closed rectangle line strip
+SprtCtrlInf	draw_shape_43a1c0	draw_outlined_rect	4	src/AnimationShapeOutline240.cpp draw_rect twice: a one-pixel larger half-alpha outline then the fill
+SprtCtrlInf	draw_shape_43d830	draw_point	4	src/AnimationShapePoint375.cpp single point primitive
+SprtCtrlInf	draw_shape_43be80	draw_polar_strip	4	src/AnimationShapePolarStrip766.cpp inner/outer radius triangle strip
+SprtCtrlInf	draw_shape_43ab20	draw_ring	4	src/AnimationShapeRing1468.cpp ring of segments with two colors
+SprtCtrlInf	draw_shape_43c780	draw_rotated_ring	4	src/AnimationShapeRotatedRing1001.cpp rotated triangle strip ring
+SprtCtrlInf	draw_shape_43a2b0	draw_rounded_fan	4	src/AnimationShapeRoundedFan1174.cpp centre plus rounded ring fan
+SprtCtrlInf	draw_shape_43a750	draw_rounded_line	4	src/AnimationShapeRoundedLine971.cpp rounded line strip
+SprtCtrlInf	draw_shape_43b960	draw_simple_fan	4	src/AnimationShapeSimpleFan755.cpp circle triangle fan, centre and rim colors
+SprtCtrlInf	draw_shape_43bc60	draw_simple_line	4	src/AnimationShapeSimpleLine541.cpp circle line strip
+SprtCtrlInf	draw_shape_43e2c0	draw_triangle	4	src/AnimationShapeTriangle1601.cpp filled triangle
+SprtCtrlInf	draw_shape_43cd40	draw_two_point_line	4	src/AnimationShapeTwoPoint1116.cpp line strip between two points
+SprtCtrlInf	draw_polygon_outline_43d370	draw_polygon_outline	4	src/AnimationPolygonOutline1204.cpp polygon outline with thickness

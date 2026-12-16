@@ -8,16 +8,16 @@
 #include "Player.hpp"
 #include "Bullet.hpp"
 #include "ItemResourceOwners.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 using namespace th20;
 void TH20_YELLOW_STONE_OWNER::update_unfocused_options(std::int32_t count) {
     for (std::int32_t index=0;index<count;++index) {
-        const Vector3 position=player(0)->option(index)->previous_position_ref();
+        const FVector position=player(0)->option(index)->previous_position_ref();
         if (TH20_YELLOW_STONE_ANIMATIONS[index]==0) {
             EffectParameters parameters;
-            parameters.vector_00=player(0)->position_ref();
+            parameters.position=player(0)->position_ref();
             TH20_YELLOW_STONE_ANIMATIONS[index].value=
-                particle_effect_info_for_session_437520(0)->spawn_effect(8,parameters,nullptr).value;
+                particle_effect_info_for_session(0)->spawn_effect(8,parameters,nullptr).value;
             TH20_YELLOW_STONE_ANIMATIONS[index].set_scale(32.0f,1.0f);
         }
         TH20_YELLOW_STONE_ANIMATIONS[index].set_position_forward(position);

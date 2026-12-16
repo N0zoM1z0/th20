@@ -1,4 +1,8 @@
+#include "StageScriptProtocol.hpp"
+#include "SystemProtocol.hpp"
+#include "FloatConstants.hpp"
 #include "DialogueText.hpp"
+#include "WindowState.hpp"
 
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
@@ -8,9 +12,8 @@
 #include "Graphics.hpp"
 #include "HudGauge.hpp"
 #include "InputState.hpp"
-#include "NativeAnimationReadView.hpp"
-#include "NativeCardAsciiTaskQueueView.hpp"
-#include "NativeCardFinishViews.hpp"
+#include <functional>
+#include "CardFinish.hpp"
 #include "PauseAnimationEvents.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
@@ -30,9 +33,7 @@ extern InputButtonState* process_input_views[4];
 namespace {
 std::int32_t player_dialogue_scripts[2] = {66, 77};
 }
-extern const float native_one, native_two, native_six_56f00c;
-extern float native_texture_scale_5b8818;
-void __fastcall cancel_animation_handle_mode3(const AnimationHandle& handle);
+void __fastcall interrupt_handle_label3(const SprtID& handle);
 StageClearInf* create_stage_clear(std::int32_t index);
 
 namespace dialogue_frame {
@@ -46,7 +47,7 @@ extern const char text_clear_spaces[] =
     (!((((index) & 1) == 1) || !process_input_views[index]) \
         ? process_input_views[index]->query(argument) : 0u)
 #define DIALOGUE_ARGUMENT(type, index) reinterpret_cast<const type*>(script + 4)[index]
-#define DIALOGUE_TEXT_QUEUE reinterpret_cast<NativeCardAsciiTaskQueueView*>(current_ascii)
+#define DIALOGUE_TEXT_QUEUE current_ascii
 
 namespace {
 struct DialogueCommand {
@@ -58,53 +59,53 @@ struct DialogueCommand {
 };
 }
 
-std::int32_t Dialogue::execute_frame() {
+std::int32_t MsgInf::execute_frame() {
     using namespace dialogue_frame;
 
     if (ready_state > 0) {
         --ready_state;
     }
-    if (field_110 <= 0) {
-        if (DIALOGUE_INPUT(replay_pressed_bits, 0, 0x200) || DIALOGUE_INPUT(replay_pressed_bits, 0, 1)) {
-            flags.flag_6 = 1;
+    if (skip_cooldown <= 0) {
+        if (DIALOGUE_INPUT(replay_pressed_bits, 0, input_button::skip) || DIALOGUE_INPUT(replay_pressed_bits, 0, input_button::shot)) {
+            flags.skip_requested = 1;
         }
     } else {
-        --field_110;
-        flags.flag_6 = 0;
+        --skip_cooldown;
+        flags.skip_requested = 0;
     }
-    if (flags.flag_0 && flags.flag_6 &&
-        (DIALOGUE_INPUT(replay_held_frame_count, 0, 9) >= 20 || DIALOGUE_INPUT(replay_held_frame_count, 0, 0) >= 20)) {
-        timer_14 = *reinterpret_cast<const std::uint16_t*>(script);
+    if (flags.skip_allowed && flags.skip_requested &&
+        (DIALOGUE_INPUT(replay_held_frame_count, 0, input_button::skip_bit) >= 20 || DIALOGUE_INPUT(replay_held_frame_count, 0, input_button::shot_bit) >= 20)) {
+        script_time = *reinterpret_cast<const std::uint16_t*>(script);
     }
-    while (static_cast<int>(timer_14) >= *reinterpret_cast<const std::uint16_t*>(script)) {
+    while (static_cast<int>(script_time) >= *reinterpret_cast<const std::uint16_t*>(script)) {
         switch (reinterpret_cast<const DialogueCommand*>(script)->opcode) {
-        case 0:
+        case msg_opcode::end_script:
             return -1;
-        case 26:
-            flags.flag_1 = 1;
+        case msg_opcode::use_alternate_font:
+            flags.alternate_font = 1;
             break;
-        case 15:
+        case msg_opcode::write_first_line:
             {
-                DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(WriteLiveText<&Dialogue::handle_58>(this, handle_58.resolve())));
+                DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(WriteLiveText<&MsgInf::first_line>(this, first_line.resolve())));
             }
             break;
-        case 16:
+        case msg_opcode::write_second_line:
             {
-                DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(WriteLiveText<&Dialogue::handle_5c>(this, handle_5c.resolve())));
+                DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(WriteLiveText<&MsgInf::second_line>(this, second_line.resolve())));
             }
             break;
-        case 28:
-            text_position.x = DIALOGUE_ARGUMENT(float, 0) * native_two;
-            text_position.y = DIALOGUE_ARGUMENT(float, 1) * native_two;
+        case msg_opcode::set_text_position:
+            text_position.x = DIALOGUE_ARGUMENT(float, 0) * constants::two;
+            text_position.y = DIALOGUE_ARGUMENT(float, 1) * constants::two;
             break;
-        case 17:
-            if (field_108 == 0) {
-                if (field_10c == 0) {
+        case msg_opcode::text_line:
+            if (line_index == 0) {
+                if (continue_box == 0) {
                     text_width = 0.0f;
-                    pause_menu_event3(handle_58);
-                    pause_menu_event3(handle_5c);
-                    pause_menu_event3(handle_60);
-                    pause_menu_event3(handle_64);
+                    pause_menu_event3(first_line);
+                    pause_menu_event3(second_line);
+                    pause_menu_event3(first_ruby);
+                    pause_menu_event3(second_ruby);
                 }
                 std::pmr::string line(dialogue_text::decode(reinterpret_cast<const char*>(script + 4)));
                 if (line[0] == '|') {
@@ -113,28 +114,28 @@ std::int32_t Dialogue::execute_frame() {
                     const int spacing = std::atoi(&separator[1]);
                     separator = std::strchr(&separator[1], ',');
                     std::pmr::string ruby(&separator[1]);
-                    DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(
-                        WriteRubyText<&Dialogue::handle_60, false>(this, ruby, horizontal, spacing, handle_60.resolve())));
+                    DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(
+                        WriteRubyText<&MsgInf::first_ruby, false>(this, ruby, horizontal, spacing, first_ruby.resolve())));
                 } else {
-                    const float width = static_cast<float>((line.size() * 8 / 16) * 16 - 24) * native_two;
+                    const float width = static_cast<float>((line.size() * 8 / 16) * 16 - 24) * constants::two;
                     text_width = width > text_width ? width : text_width;
-                    rebuild_box(text_position.x, text_position.y, text_width, flags.bits_2_5 * 3 + field_114);
-                    size_box(text_width, field_114 + flags.bits_2_5 * 2);
-                    DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(
-                        WriteTextCopy<&Dialogue::handle_58, false>(this, line, handle_58.resolve())));
-                    switch (field_114) {
-                    case 0:
-                        handle_58.set_position(text_position);
+                    rebuild_box(text_position.x, text_position.y, text_width, flags.box_style * 3 + speaker);
+                    size_box(text_width, speaker + flags.box_style * 2);
+                    DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(
+                        WriteTextCopy<&MsgInf::first_line, false>(this, line, first_line.resolve())));
+                    switch (speaker) {
+                    case msg_speaker::player:
+                        first_line.set_position(text_position);
                         break;
-                    case 1:
-                    case 2:
-                        handle_58.set_position(text_position);
-                        handle_60.set_position(text_position);
-                        handle_5c.set_position(text_position);
-                        handle_64.set_position(text_position);
+                    case msg_speaker::enemy:
+                    case msg_speaker::narrator:
+                        first_line.set_position(text_position);
+                        first_ruby.set_position(text_position);
+                        second_line.set_position(text_position);
+                        second_ruby.set_position(text_position);
                         break;
                     }
-                    ++field_108;
+                    ++line_index;
                 }
             } else {
                 std::pmr::string line(dialogue_text::decode(reinterpret_cast<const char*>(script + 4)));
@@ -144,120 +145,120 @@ std::int32_t Dialogue::execute_frame() {
                     const int spacing = std::atoi(&separator[1]);
                     separator = std::strchr(&separator[1], ',');
                     std::pmr::string ruby(&separator[1]);
-                    DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(
-                        WriteRubyText<&Dialogue::handle_64, true>(this, ruby, horizontal, spacing, handle_64.resolve())));
+                    DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(
+                        WriteRubyText<&MsgInf::second_ruby, true>(this, ruby, horizontal, spacing, second_ruby.resolve())));
                 } else {
-                    const float width = static_cast<float>((line.size() * 8 / 16) * 16 - 24) * native_two;
+                    const float width = static_cast<float>((line.size() * 8 / 16) * 16 - 24) * constants::two;
                     text_width = width > text_width ? width : text_width;
-                    rebuild_box(text_position.x, text_position.y, text_width, (field_114 + flags.bits_2_5 * 3) + 24);
-                    size_box(text_width, field_114 + flags.bits_2_5 * 2 + 8);
-                    DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(
-                        WriteTextCopy<&Dialogue::handle_5c, true>(this, line, handle_5c.resolve())));
-                    switch (field_114) {
-                    case 0:
-                        handle_58.set_position(text_position);
+                    rebuild_box(text_position.x, text_position.y, text_width, (speaker + flags.box_style * 3) + 24);
+                    size_box(text_width, speaker + flags.box_style * 2 + 8);
+                    DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(
+                        WriteTextCopy<&MsgInf::second_line, true>(this, line, second_line.resolve())));
+                    switch (speaker) {
+                    case msg_speaker::player:
+                        first_line.set_position(text_position);
                         break;
-                    case 1:
-                    case 2:
-                        handle_58.set_position(text_position);
-                        handle_60.set_position(text_position);
-                        handle_5c.set_position(text_position);
-                        handle_64.set_position(text_position);
+                    case msg_speaker::enemy:
+                    case msg_speaker::narrator:
+                        first_line.set_position(text_position);
+                        first_ruby.set_position(text_position);
+                        second_line.set_position(text_position);
+                        second_ruby.set_position(text_position);
                         break;
                     }
                 }
             }
             break;
-        case 18: {
+        case msg_opcode::clear_text: {
             retire_box();
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_58, 11, true>(this, handle_58.resolve()))); }
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_5c, 11, true>(this, handle_5c.resolve()))); }
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_60, 18, true>(this, handle_60.resolve()))); }
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_64, 18, true>(this, handle_64.resolve()))); }
+            { DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(ClearText<&MsgInf::first_line, 11, true>(this, first_line.resolve()))); }
+            { DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(ClearText<&MsgInf::second_line, 11, true>(this, second_line.resolve()))); }
+            { DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(ClearText<&MsgInf::first_ruby, 18, true>(this, first_ruby.resolve()))); }
+            { DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(ClearText<&MsgInf::second_ruby, 18, true>(this, second_ruby.resolve()))); }
             {
-                pause_menu_event3(handle_58);
-                pause_menu_event3(handle_5c);
-                pause_menu_event3(handle_60);
-                pause_menu_event3(handle_64);
+                pause_menu_event3(first_line);
+                pause_menu_event3(second_line);
+                pause_menu_event3(first_ruby);
+                pause_menu_event3(second_ruby);
             }
             break;
         }
         // The original case also retains the enclosing switch terminator.
         break;
-        case 1: {
+        case msg_opcode::show_player_portrait: {
             const int index = DIALOGUE_ARGUMENT(std::int32_t, 0);
             if (index == 0) {
                 portraits[index] = player(0)->animation_file_ref()->spawn(nullptr, player_dialogue_scripts[session.primary_profile_kind()], -1, nullptr);
-                portraits[index].interrupt_offset_7((index + (player_record(0)->field_0c_value() / 2) * 10) + 10);
+                portraits[index].interrupt_from_label7((index + (player_record(0)->main_stone_value() / 2) * 10) + 10);
             } else {
-                portraits[index] = enemy_controller(0)->animation_file(current_stage_definition->animation_groups[index].scripts.animation_28.words[StageAnimationReference::File])->spawn(
-                    nullptr, current_stage_definition->animation_groups[index].scripts.animation_28.words[StageAnimationReference::Script], -1, nullptr);
+                portraits[index] = enemy_controller(0)->animation_file(current_stage_definition->animation_groups[index].scripts.dialogue_portrait.words[StageAnimationReference::File])->spawn(
+                    nullptr, current_stage_definition->animation_groups[index].scripts.dialogue_portrait.words[StageAnimationReference::Script], -1, nullptr);
             }
             break;
         }
-        case 2: {
+        case msg_opcode::show_enemy_portrait: {
             const int index = DIALOGUE_ARGUMENT(std::int32_t, 0);
-            portrait_overlays[index] = enemy_controller(0)->animation_file(current_stage_definition->animation_groups[index].scripts.animation_28.words[StageAnimationReference::File])->spawn(
-                nullptr, current_stage_definition->animation_groups[index].scripts.animation_28.words[StageAnimationReference::Script], -1, nullptr);
-            field_138 = 0;
+            portrait_overlays[index] = enemy_controller(0)->animation_file(current_stage_definition->animation_groups[index].scripts.dialogue_portrait.words[StageAnimationReference::File])->spawn(
+                nullptr, current_stage_definition->animation_groups[index].scripts.dialogue_portrait.words[StageAnimationReference::Script], -1, nullptr);
+            unread_overlay_flag = 0;
             break;
         }
-        case 31:
-            portrait_overlays[1] = enemy_controller(0)->animation_file(current_stage_definition->animation_groups[1].scripts.animation_28.words[StageAnimationReference::File])->spawn(
-                nullptr, current_stage_definition->animation_groups[1].scripts.animation_28.words[StageAnimationReference::Script], -1, nullptr);
-            field_138 = 0;
+        case msg_opcode::show_enemy_portrait_1:
+            portrait_overlays[1] = enemy_controller(0)->animation_file(current_stage_definition->animation_groups[1].scripts.dialogue_portrait.words[StageAnimationReference::File])->spawn(
+                nullptr, current_stage_definition->animation_groups[1].scripts.dialogue_portrait.words[StageAnimationReference::Script], -1, nullptr);
+            unread_overlay_flag = 0;
             break;
-        case 25:
-            reinterpret_cast<NativeAnimationReadView*>(handle_58.resolve())->vector_484_44cb00().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
-            reinterpret_cast<NativeAnimationReadView*>(handle_5c.resolve())->vector_484_44cb00().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
-            reinterpret_cast<NativeAnimationReadView*>(handle_60.resolve())->vector_484_44cb00().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
-            reinterpret_cast<NativeAnimationReadView*>(handle_64.resolve())->vector_484_44cb00().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
+        case msg_opcode::set_text_offset_y:
+            first_line.resolve()->position_offset_ref().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
+            second_line.resolve()->position_offset_ref().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
+            first_ruby.resolve()->position_offset_ref().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
+            second_ruby.resolve()->position_offset_ref().y = static_cast<float>(DIALOGUE_ARGUMENT(std::int32_t, 0));
             break;
-        case 23:
+        case msg_opcode::interrupt_player_portraits:
             portraits[0].interrupt(7);
             portraits[1].interrupt(7);
             break;
-        case 24:
+        case msg_opcode::interrupt_enemy_portraits:
             portrait_overlays[0].interrupt(7);
             portrait_overlays[1].interrupt(7);
             break;
-        case 4:
+        case msg_opcode::hide_player_portrait:
             cancel_animation_handle(portraits[DIALOGUE_ARGUMENT(std::int32_t, 0)]);
             portraits[DIALOGUE_ARGUMENT(std::int32_t, 0)] = 0;
             break;
-        case 5:
+        case msg_opcode::hide_enemy_portrait:
             cancel_animation_handle(portrait_overlays[DIALOGUE_ARGUMENT(std::int32_t, 0)]);
             portrait_overlays[DIALOGUE_ARGUMENT(std::int32_t, 0)] = 0;
-            cancel_animation_handle(handle_68);
+            cancel_animation_handle(boss_name_animation);
             break;
-        case 6:
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_58, 11, false>(this, handle_58.resolve()))); }
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_5c, 11, false>(this, handle_5c.resolve()))); }
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_60, 18, false>(this, handle_60.resolve()))); }
-            { DIALOGUE_TEXT_QUEUE->enqueue_470180(std::function<void()>(ClearText<&Dialogue::handle_64, 18, false>(this, handle_64.resolve()))); }
+        case msg_opcode::close_textbox:
+            { DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(ClearText<&MsgInf::first_line, 11, false>(this, first_line.resolve()))); }
+            { DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(ClearText<&MsgInf::second_line, 11, false>(this, second_line.resolve()))); }
+            { DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(ClearText<&MsgInf::first_ruby, 18, false>(this, first_ruby.resolve()))); }
+            { DIALOGUE_TEXT_QUEUE->enqueue_task(std::function<void()>(ClearText<&MsgInf::second_ruby, 18, false>(this, second_ruby.resolve()))); }
             {
-                cancel_animation_handle(handle_58);
-                cancel_animation_handle(handle_5c);
-                cancel_animation_handle(handle_60);
-                cancel_animation_handle(handle_64);
+                cancel_animation_handle(first_line);
+                cancel_animation_handle(second_line);
+                cancel_animation_handle(first_ruby);
+                cancel_animation_handle(second_ruby);
                 retire_box();
             }
             break;
-        case 33:
+        case msg_opcode::dim_portrait:
             if (DIALOGUE_ARGUMENT(std::int32_t, 0) == 0) {
                 pause_menu_event3(portraits[DIALOGUE_ARGUMENT(std::int32_t, 1)]);
             } else {
                 pause_menu_event3(portrait_overlays[DIALOGUE_ARGUMENT(std::int32_t, 1)]);
             }
             break;
-        case 34:
+        case msg_opcode::highlight_portrait:
             if (DIALOGUE_ARGUMENT(std::int32_t, 0) == 0) {
                 play_text_ready_event(portraits[DIALOGUE_ARGUMENT(std::int32_t, 1)]);
             } else {
                 play_text_ready_event(portrait_overlays[DIALOGUE_ARGUMENT(std::int32_t, 1)]);
             }
             break;
-        case 7:
+        case msg_opcode::focus_player:
             for (int i = 0; i < 4; ++i) {
                 pause_menu_event3(portrait_overlays[i]);
                 if (i == DIALOGUE_ARGUMENT(std::int32_t, 0)) {
@@ -266,17 +267,17 @@ std::int32_t Dialogue::execute_frame() {
                     pause_menu_event3(portraits[i]);
                 }
             }
-            cancel_animation_handle_mode2(handle_54);
-            field_114 = 0;
-            reinterpret_cast<NativeAnimationReadView*>(handle_58.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_5c.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_60.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_64.resolve())->vector_484_44cb00().y = 0.0f;
-            field_108 = 0;
-            field_10c = 0;
-            flags.flag_1 = 0;
+            interrupt_handle_label2(unspawned_speaker_handle);
+            speaker = msg_speaker::player;
+            first_line.resolve()->position_offset_ref().y = 0.0f;
+            second_line.resolve()->position_offset_ref().y = 0.0f;
+            first_ruby.resolve()->position_offset_ref().y = 0.0f;
+            second_ruby.resolve()->position_offset_ref().y = 0.0f;
+            line_index = 0;
+            continue_box = 0;
+            flags.alternate_font = 0;
             break;
-        case 8:
+        case msg_opcode::focus_enemy:
             for (int i = 0; i < 4; ++i) {
                 pause_menu_event3(portraits[i]);
                 if (i == DIALOGUE_ARGUMENT(std::int32_t, 0)) {
@@ -285,116 +286,116 @@ std::int32_t Dialogue::execute_frame() {
                     pause_menu_event3(portrait_overlays[i]);
                 }
             }
-            cancel_animation_handle_mode3(handle_54);
-            field_114 = 1;
-            reinterpret_cast<NativeAnimationReadView*>(handle_58.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_5c.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_60.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_64.resolve())->vector_484_44cb00().y = 0.0f;
-            field_108 = 0;
-            field_10c = 0;
-            flags.flag_1 = 0;
+            interrupt_handle_label3(unspawned_speaker_handle);
+            speaker = msg_speaker::enemy;
+            first_line.resolve()->position_offset_ref().y = 0.0f;
+            second_line.resolve()->position_offset_ref().y = 0.0f;
+            first_ruby.resolve()->position_offset_ref().y = 0.0f;
+            second_ruby.resolve()->position_offset_ref().y = 0.0f;
+            line_index = 0;
+            continue_box = 0;
+            flags.alternate_font = 0;
             break;
-        case 32:
-            cancel_animation_handle_mode3(handle_54);
-            field_114 = DIALOGUE_ARGUMENT(std::int32_t, 0);
-            reinterpret_cast<NativeAnimationReadView*>(handle_58.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_5c.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_60.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_64.resolve())->vector_484_44cb00().y = 0.0f;
-            field_108 = 0;
-            field_10c = 0;
-            flags.flag_1 = 0;
+        case msg_opcode::set_speaker:
+            interrupt_handle_label3(unspawned_speaker_handle);
+            speaker = DIALOGUE_ARGUMENT(std::int32_t, 0);
+            first_line.resolve()->position_offset_ref().y = 0.0f;
+            second_line.resolve()->position_offset_ref().y = 0.0f;
+            first_ruby.resolve()->position_offset_ref().y = 0.0f;
+            second_ruby.resolve()->position_offset_ref().y = 0.0f;
+            line_index = 0;
+            continue_box = 0;
+            flags.alternate_font = 0;
             break;
-        case 9:
+        case msg_opcode::focus_narrator:
             for (int i = 0; i < 4; ++i) {
                 pause_menu_event3(portraits[i]);
                 pause_menu_event3(portrait_overlays[i]);
             }
-            cancel_animation_handle_mode3(handle_54);
-            field_114 = 2;
-            reinterpret_cast<NativeAnimationReadView*>(handle_58.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_5c.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_60.resolve())->vector_484_44cb00().y = 0.0f;
-            reinterpret_cast<NativeAnimationReadView*>(handle_64.resolve())->vector_484_44cb00().y = 0.0f;
-            field_108 = 0;
-            field_10c = 0;
-            flags.flag_1 = 0;
+            interrupt_handle_label3(unspawned_speaker_handle);
+            speaker = msg_speaker::narrator;
+            first_line.resolve()->position_offset_ref().y = 0.0f;
+            second_line.resolve()->position_offset_ref().y = 0.0f;
+            first_ruby.resolve()->position_offset_ref().y = 0.0f;
+            second_ruby.resolve()->position_offset_ref().y = 0.0f;
+            line_index = 0;
+            continue_box = 0;
+            flags.alternate_font = 0;
             break;
-        case 10:
-            flags.flag_0 = DIALOGUE_ARGUMENT(std::int8_t, 0);
+        case msg_opcode::set_skippable:
+            flags.skip_allowed = DIALOGUE_ARGUMENT(std::int8_t, 0);
             break;
-        case 13:
+        case msg_opcode::set_player_expression:
             {
-                portraits[DIALOGUE_ARGUMENT(std::int32_t, 1)].interrupt_offset_7(
-                    DIALOGUE_ARGUMENT(std::int32_t, 0) + 10 + (player_record(0)->field_0c_value() / 2) * 10);
+                portraits[DIALOGUE_ARGUMENT(std::int32_t, 1)].interrupt_from_label7(
+                    DIALOGUE_ARGUMENT(std::int32_t, 0) + 10 + (player_record(0)->main_stone_value() / 2) * 10);
             }
             break;
-        case 14:
+        case msg_opcode::set_enemy_expression:
             {
-                portrait_overlays[DIALOGUE_ARGUMENT(std::int32_t, 1)].interrupt_offset_7(DIALOGUE_ARGUMENT(std::int32_t, 0) + 10);
+                portrait_overlays[DIALOGUE_ARGUMENT(std::int32_t, 1)].interrupt_from_label7(DIALOGUE_ARGUMENT(std::int32_t, 0) + 10);
             }
             break;
-        case 11:
-            if (static_cast<int>(timer_24) <= 0) {
-                timer_24 = DIALOGUE_ARGUMENT(std::int32_t, 0);
+        case msg_opcode::wait_input:
+            if (static_cast<int>(wait) <= 0) {
+                wait = DIALOGUE_ARGUMENT(std::int32_t, 0);
             }
-            { timer_24--; }
-            if ((DIALOGUE_INPUT(replay_pressed_bits, 0, 0x80001) || static_cast<int>(timer_24) <= 0) && field_110 <= 0) {
-                if (static_cast<int>(timer_24) <= 0) {
-                    field_110 = 40;
+            { wait--; }
+            if ((DIALOGUE_INPUT(replay_pressed_bits, 0, input_button::confirm) || static_cast<int>(wait) <= 0) && skip_cooldown <= 0) {
+                if (static_cast<int>(wait) <= 0) {
+                    skip_cooldown = 40;
                 }
-                process_sound.request_effect(0, 0);
-                timer_24 = 0;
-                field_108 = 0;
-                field_10c = 0;
+                process_sound.request_effect(sound_effect::player_shot, 0);
+                wait = 0;
+                line_index = 0;
+                continue_box = 0;
                 break;
             }
-            if (flags.flag_0 && flags.flag_6 &&
-                (DIALOGUE_INPUT(replay_held_frame_count, 0, 9) >= 20 || DIALOGUE_INPUT(replay_held_frame_count, 0, 0) >= 20)) {
-                timer_24 = 0;
-                field_108 = 0;
-                field_10c = 0;
+            if (flags.skip_allowed && flags.skip_requested &&
+                (DIALOGUE_INPUT(replay_held_frame_count, 0, input_button::skip_bit) >= 20 || DIALOGUE_INPUT(replay_held_frame_count, 0, input_button::shot_bit) >= 20)) {
+                wait = 0;
+                line_index = 0;
+                continue_box = 0;
                 break;
             }
             goto update_text_position;
-        case 12:
+        case msg_opcode::signal_enemy_ready:
             ready_state = 1;
             break;
-        case 19:
-            process_graphics.play_front_dialogue_voice_4d9b50(1, current_stage_definition->voice_ids[1]);
+        case msg_opcode::play_boss_music:
+            process_graphics.play_front_dialogue_voice(1, current_stage_definition->voice_ids[1]);
             current_front->message_animation_file()->spawn(nullptr, 2, -1, nullptr);
-            player_table().set_field_1f0(0);
+            player_table().set_music_frames(0);
             break;
-        case 20: {
+        case msg_opcode::show_boss_name: {
             const int index = DIALOGUE_ARGUMENT(std::int32_t, 0);
-            handle_68 = enemy_controller(0)->animation_file(current_stage_definition->animation_groups[index].scripts.animation_20.words[StageAnimationReference::File])->spawn(
-                nullptr, current_stage_definition->animation_groups[index].scripts.animation_20.words[StageAnimationReference::Script], -1, nullptr);
+            boss_name_animation = enemy_controller(0)->animation_file(current_stage_definition->animation_groups[index].scripts.boss_name.words[StageAnimationReference::File])->spawn(
+                nullptr, current_stage_definition->animation_groups[index].scripts.boss_name.words[StageAnimationReference::Script], -1, nullptr);
             current_front->ensure_boss_profile_marker();
             break;
         }
-        case 21:
+        case msg_opcode::stage_clear:
             create_stage_clear(0);
             break;
-        case 22:
-            if (session.clamped_field_1f4() == 6) {
+        case msg_opcode::fade_music:
+            if (session.clamped_stage() == stage_number::last_main) {
                 process_graphics.fade_music(2.0f);
             } else {
                 process_graphics.fade_music(8.0f);
             }
             break;
-        case 27:
+        case msg_opcode::fade_music_timed:
             {
                 process_graphics.fade_music(DIALOGUE_ARGUMENT(float, 0));
             }
             break;
-        case 29:
-            flags.bits_2_5 = DIALOGUE_ARGUMENT(std::int32_t, 0);
+        case msg_opcode::set_box_style:
+            flags.box_style = DIALOGUE_ARGUMENT(std::int32_t, 0);
             break;
-        case 35:
+        case msg_opcode::show_dialogue_marker:
             current_front->spawn_dialogue_marker();
             break;
-        case 36:
+        case msg_opcode::finish_dialogue:
             current_game_controller->mark_dialogue_complete();
             script = reinterpret_cast<std::uint8_t*>(&reinterpret_cast<DialogueCommand*>(script)->first_argument[0]) +
                 reinterpret_cast<const DialogueCommand*>(script)->argument_bytes;
@@ -403,28 +404,28 @@ std::int32_t Dialogue::execute_frame() {
         script = reinterpret_cast<std::uint8_t*>(&reinterpret_cast<DialogueCommand*>(script)->first_argument[0]) +
             reinterpret_cast<const DialogueCommand*>(script)->argument_bytes;
     }
-    { timer_14++; }
+    { script_time++; }
 update_text_position:
-    if (Animation* child = handle_6c.find_child(field_13c + 166, 0)) {
-        Vector3 position;
+    if (SprtInf* child = box.find_child(box_style + 166, 0)) {
+        FVector position;
         child->position(position);
-        position.x = native_two / native_texture_scale_5b8818 * position.x;
-        position.y = native_two / native_texture_scale_5b8818 * position.y;
-        if (field_114 == 1) {
-            if (child->scale_x_value() < native_one) {
-                position.x += (child->scale_x_value() + 0.125f) * 32.0f - native_six_56f00c;
+        position.x = constants::two / window_state.scale * position.x;
+        position.y = constants::two / window_state.scale * position.y;
+        if (speaker == msg_speaker::enemy) {
+            if (child->scale_x_value() < constants::one) {
+                position.x += (child->scale_x_value() + 0.125f) * 32.0f - constants::six;
             } else {
-                position.x += native_one * 32.0f - native_six_56f00c;
+                position.x += constants::one * 32.0f - constants::six;
             }
-        } else if (field_114 == 0) {
+        } else if (speaker == msg_speaker::player) {
             position.x -= 36.0f;
-        } else if (field_114 == 2) {
-            position.x += (child->scale_x_value() + 0.125f) * 16.0f - native_six_56f00c;
+        } else if (speaker == msg_speaker::narrator) {
+            position.x += (child->scale_x_value() + 0.125f) * 16.0f - constants::six;
         }
-        handle_58.set_position(position);
-        handle_60.set_position(position);
-        handle_5c.set_position(position);
-        handle_64.set_position(position);
+        first_line.set_position(position);
+        first_ruby.set_position(position);
+        second_line.set_position(position);
+        second_ruby.set_position(position);
     }
     return 0;
 }

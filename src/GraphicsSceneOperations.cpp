@@ -6,8 +6,8 @@
 
 namespace th20 {
 
-void Graphics::set_next_scene_4be250(std::int32_t scene) {
-    field_b0c = scene;
+void Graphics::set_next_scene(std::int32_t scene) {
+    next_scene = scene;
 }
 
 std::int32_t Graphics::preload_stage_music(std::int32_t index, const char* filename) {
@@ -25,8 +25,8 @@ std::int32_t Graphics::preload_stage_music(std::int32_t index, const char* filen
     return 1;
 }
 
-void release_scene_task_4217c0(void* task) {
-    auto* owner = static_cast<TaskInfo*>(task);
+void release_scene_task(void* task) {
+    auto* owner = static_cast<TaskInf*>(task);
     if (owner) {
         process_allocator->release_object(owner);
         owner = nullptr;

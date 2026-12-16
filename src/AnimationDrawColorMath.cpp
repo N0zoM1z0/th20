@@ -1,6 +1,4 @@
-// Original game per-channel color combination from the 3159B renderer Boss.
-// Both functions are separately whole original physical code bodies, not
-// compiler library routines; exact source-level naming remains provisional.
+// Per-channel color combination helpers used by the quad submission path.
 #include <cstdint>
 
 namespace th20 {
@@ -10,7 +8,7 @@ std::uint8_t __cdecl multiply_color_128_saturating(std::uint8_t a, std::uint8_t 
     return std::uint8_t(result);
 }
 
-std::uint8_t __cdecl multiply_color_255(std::uint8_t a, std::uint8_t b) {
+std::uint8_t __cdecl multiply_color_normalized(std::uint8_t a, std::uint8_t b) {
     std::uint32_t result = std::uint32_t(a) * std::uint32_t(b) / 255;
     return std::uint8_t(result);
 }

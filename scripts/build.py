@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tomllib
+from project import load_toml
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,8 +19,7 @@ TARGET = ROOT / "config" / "target.toml"
 def load() -> dict[str, object]:
     with TARGET.open("rb") as stream:
         target = tomllib.load(stream)["target"]
-    with MANIFEST.open("rb") as stream:
-        manifest = tomllib.load(stream)
+    manifest = load_toml(MANIFEST)
     if manifest.get("schema_version") != 1:
         raise ValueError("match-units.toml must use schema_version = 1")
     if str(manifest.get("target_sha256", "")).lower() != str(target["sha256"]).lower():

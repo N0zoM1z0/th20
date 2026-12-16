@@ -1,16 +1,17 @@
+#include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "LaserParameters.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticAllocator.hpp"
-#include "AnimationRendererStorage.hpp"
 
 namespace th20 {
 
-void LaserController::unlink_laser(Laser* chosen) {
+void LaserInf::unlink_laser(LaserDataInf* chosen) {
     chosen->link.detach();
     --count;
 }
 
-std::int32_t LaserController::update() {
+std::int32_t LaserInf::update() {
     current_animation_pool->select_view(view_index);
     {
         auto& list = active;
@@ -21,14 +22,14 @@ std::int32_t LaserController::update() {
             if (link->node_access()->frame_flags.retirement_phase != 0) {
                 ++link->node_access()->frame_flags.retirement_phase;
                 if (link->node_access()->frame_flags.retirement_phase >= 2) {
-                    link->node_access()->slot_24();
+                    link->node_access()->release_resources();
                     unlink_laser(link->node_access());
                     process_allocator->release_referenced_object(link->node_access());
                     continue;
                 }
             }
-            if (link->node_access()->state == 1) {
-                link->node_access()->slot_24();
+            if (link->node_access()->state == laser_state::erasing) {
+                link->node_access()->release_resources();
                 unlink_laser(link->node_access());
                 process_allocator->release_referenced_object(link->node_access());
                 continue;
@@ -38,19 +39,19 @@ std::int32_t LaserController::update() {
                 continue;
             }
             if (link->node_access()->update() != 0) {
-                link->node_access()->slot_24();
+                link->node_access()->release_resources();
                 unlink_laser(link->node_access());
                 process_allocator->release_referenced_object(link->node_access());
                 continue;
             }
             link->node_access()->age++;
-            link->node_access()->flags |= 1u;
+            link->node_access()->flags |= laser_flag::updated;
         }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
-std::int32_t LaserController::draw() {
+std::int32_t LaserInf::draw() {
     current_animation_pool->select_view(view_index);
     current_animation_pool->select_draw_layer(
         12, view_index);
@@ -60,11 +61,11 @@ std::int32_t LaserController::draw() {
         auto* last = list.end();
         for (; it.differs(last); it.advance()) {
             auto* link = it.get();
-            if (link->node_access()->state != 1)
+            if (link->node_access()->state != laser_state::erasing)
                 link->node_access()->draw();
         }
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
 } // namespace th20

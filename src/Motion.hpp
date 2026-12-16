@@ -7,7 +7,7 @@
 
 namespace th20 {
 
-// The low four bits select motion mode; bit 5 freezes both native updates.
+// The low four bits select the motion mode; bit 5 freezes both updates.
 struct MotionFlags {
     union {
         std::uint32_t bits;
@@ -15,35 +15,35 @@ struct MotionFlags {
             std::uint32_t mode : 4;
             std::uint32_t spin : 1;
             std::uint32_t frozen : 1;
-            std::uint32_t reserved : 26;
+            std::uint32_t : 26;
         } fields;
     };
 };
 
-// Shared by native Bomb, Damage and Enemy. Unknown scalar roles retain offsets.
+// Shared by BombBaseInf, Damage and EnemyInf.
 struct Motion {
-    Vector3 position, velocity;
-    float value_18;
-    Angle angle_1c;
-    float value_20, value_24;
-    Angle angle_28;
-    float value_2c;
-    Angle angle_30;
-    float value_34;
-    Vector3 vector_38;
+    FVector position, velocity;
+    float move_speed;
+    Angle angle;
+    float radius, radial_rate;
+    Angle ellipse_rotation;
+    float ellipse_aspect;
+    Angle wave_phase;
+    float damping;
+    FVector mode_vector;
     MotionFlags flags;
 
     Motion();
-    Motion& operator=(const Vector3& input);
-    Vector3& position_ref();
+    Motion& operator=(const FVector& input);
+    FVector& position_ref();
     // Returns a copy of the current position.
-    operator Vector3() const;
-    void set_position(const Vector3& input);
-    void add_position(const Vector3& input);
+    operator FVector() const;
+    void set_position(const FVector& input);
+    void add_position(const FVector& input);
     float position_x() const;
     float position_y() const;
-    float vector_38_x() const;
-    float vector_38_y() const;
+    float motion_x() const;
+    float motion_y() const;
     float motion_heading() const;
     void set_position_x(float value);
     void add_position_x(float value);
@@ -66,15 +66,16 @@ struct Motion {
     int is_orbit() const;
     int is_elliptic() const;
     int is_wave() const;
-    void set_parameter_20(float value);
-    void set_parameter_24(float value);
+    void set_orbit_radius(float value);
+    void add_orbit_radius(float delta);
+    void set_radial_speed(float value);
     void set_frozen(std::uint32_t value);
     void clear();
-    Vector3& motion_vector();
+    FVector& motion_vector();
     void set_motion_x(float value);
     void set_motion_y(float value);
     void set_motion_z(float value);
-    void set_motion_vector(const Vector3& value);
+    void set_motion_vector(const FVector& value);
     void snap_position();
     void update_velocity();
     void update_position();
@@ -86,10 +87,10 @@ struct Motion {
 static_assert(sizeof(MotionFlags) == 4);
 static_assert(sizeof(Motion) == 72);
 static_assert(offsetof(Motion, velocity) == 0x0c);
-static_assert(offsetof(Motion, angle_1c) == 0x1c);
-static_assert(offsetof(Motion, angle_28) == 0x28);
-static_assert(offsetof(Motion, angle_30) == 0x30);
-static_assert(offsetof(Motion, vector_38) == 0x38);
+static_assert(offsetof(Motion, angle) == 0x1c);
+static_assert(offsetof(Motion, ellipse_rotation) == 0x28);
+static_assert(offsetof(Motion, wave_phase) == 0x30);
+static_assert(offsetof(Motion, mode_vector) == 0x38);
 static_assert(offsetof(Motion, flags) == 0x44);
 
 } // namespace th20

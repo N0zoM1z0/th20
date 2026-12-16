@@ -8,7 +8,7 @@
 
 namespace th20 {
 
-HRESULT StreamingSound::handle_notification(BOOL repeat) {
+HRESULT CStreamingSound::handle_notification(BOOL repeat) {
     BYTE* first = nullptr;
     void* second = nullptr;
     if (!buffers || !wave)
@@ -46,7 +46,7 @@ HRESULT StreamingSound::handle_notification(BOOL repeat) {
         if (second)
             return E_UNEXPECTED;
         DWORD actual;
-        if (!field_98) {
+        if (!end_reached) {
             result = wave->read(first, length, &actual);
             if (FAILED(result)) {
                 ecl_diagnostic_hint("error : m_pWaveFile->Read in HandleWaveStreamNotification\r\n");
@@ -60,7 +60,7 @@ HRESULT StreamingSound::handle_notification(BOOL repeat) {
             wave->loop_mode = 1;
             if (!repeat) {
                 std::memset(first + actual, static_cast<BYTE>(wave->format->format.wBitsPerSample == 8 ? 128 : 0), length - actual);
-                field_98 = 1;
+                end_reached = 1;
             } else {
                 DWORD written = actual;
                 while (written < length) {
@@ -103,7 +103,7 @@ done:
 
 DWORD WINAPI sound_notification_thread(void*) {
     BOOL done = FALSE;
-    // Native worker initializes this flag and retains the notification HRESULT.
+    // Worker state: an initial flag and the last notification HRESULT.
     struct NotificationState {
         BOOL initial_flag;
         HRESULT status;

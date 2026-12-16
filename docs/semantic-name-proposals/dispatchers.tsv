@@ -1,0 +1,22 @@
+# file	switch head regex	domain
+src/EnemyStateExecuteOpcode.cpp	switch \(instruction\.opcode\)	ecl_opcode
+src/EclRuntimeTick.cpp	switch\(ins->opcode\)	ecl_opcode
+src/EnemyReadInteger.cpp	switch \(index\)	ecl_variable
+src/EnemyReadFloat.cpp	switch \(index\)	ecl_variable
+src/EnemyVariables.cpp	switch \(index\)	ecl_variable
+src/AnimationOperands.cpp	switch ?\((?:static_cast<std::int32_t>\()?value(?:\[0\])?\)?\)	anm_variable
+src/AnimationUpdate.cpp	switch \(instruction->opcode\)	anm_opcode
+src/AnimationDraw.cpp	switch \(animation->base\.flags\.modes\.animation_mode\)	anm_draw_mode
+src/Easing.cpp	switch \(mode\)	easing_mode
+src/AnimationQuadTextureStates.cpp	switch \(blend_mode_cache\)	anm_blend_mode
+src/AnimationQuadBlendState.cpp	switch \(mode\)	anm_texture_combine_mode
+src/StageResourceScript.cpp	switch \(instruction->opcode\)	std_opcode
+src/StageResourceScript.cpp	switch \(camera_motion\)	std_camera_motion
+src/DialogueExecuteFrame.cpp	switch \(reinterpret_cast<const DialogueCommand\*>\(script\)->opcode\)	msg_opcode
+src/DialogueExecuteFrame.cpp	switch \(speaker\)	msg_speaker
+src/EndingMessage.cpp	switch \(cursor->opcode\)	ending_opcode
+src/EndingMessage.cpp	switch \(session\.mode\(\)\)	difficulty
+src/GraphicsScenes.cpp	switch \((?:next|current)_scene\)	scene
+src/LaserLineRunCommands.cpp	switch \(opcode\)	bullet_command
+src/LaserCurveRunCommands.cpp	switch \(opcode\)	bullet_command
+src/LaserInfiniteRunCommands.cpp	switch \(opcode\)	bullet_command

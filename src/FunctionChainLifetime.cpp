@@ -4,14 +4,14 @@
 
 namespace th20 {
 
-FunctionChainController* process_chain = nullptr;
+FuncCtrlInf* process_chain = nullptr;
 
-FunctionChainController::~FunctionChainController() {
+FuncCtrlInf::~FuncCtrlInf() {
     shutdown();
 }
 
-void FunctionChainController::shutdown() {
-    process_graphics.bail_out_4d9e30();
+void FuncCtrlInf::shutdown() {
+    process_graphics.bail_out();
     shutting_down = 1;
     update();
     {
@@ -34,7 +34,7 @@ void FunctionChainController::shutdown() {
     }
 }
 
-template FunctionChainController* DiagnosticAllocator::allocate_object<FunctionChainController>(const char*);
-template void DiagnosticAllocator::release_object<FunctionChainController>(FunctionChainController*);
+template FuncCtrlInf* DiagnosticAllocator::allocate_object<FuncCtrlInf>(const char*);
+template void DiagnosticAllocator::release_object<FuncCtrlInf>(FuncCtrlInf*);
 
 } // namespace th20

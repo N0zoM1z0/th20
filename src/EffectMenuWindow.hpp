@@ -1,6 +1,6 @@
 #pragma once
-// Native EffectMenuWindowInf from effmenuwindow.cpp: a 0x48-byte callback effect
-// (vtable 0x56EFA0) that draws a framed window centred on its Animation.
+// EffectMenuWindowInf (effmenuwindow.cpp): a 0x48-byte callback effect
+// (vtable 0x56EFA0) that draws a framed window centred on its SprtInf.
 #include "AnimationCallback.hpp"
 #include "EffectParameters.hpp"
 #include "Timer.hpp"
@@ -10,21 +10,20 @@
 
 namespace th20 {
 
-class Animation;
+class SprtInf;
 
-class EffectMenuWindowInf : public AnimationCallback {
+class EffectMenuWindowInf : public SprtFuncBaseInf {
 public:
-    Vector3 position;
-    Vector3 size;
+    FVector position;
+    FVector size;
     PackedColor color;
-    // Pointer-typed (the /sdl allocation runs __autoclassinit2); no reviewed
-    // method reads it.
-    void* field_24 = nullptr;
+    // Pointer-typed, so the /sdl allocation clears it. Nothing reads it.
+    void* unread_pointer = nullptr;
     Timer frame_timer;
     // Counts down after the close event; the effect retires when it expires.
     Timer close_timer;
 
-    explicit EffectMenuWindowInf(Animation* owner);
+    explicit EffectMenuWindowInf(SprtInf* owner);
     std::int32_t update() override;
     std::int32_t draw() override;
     std::int32_t interrupt(std::int32_t event) override;
@@ -35,14 +34,15 @@ public:
 static_assert(offsetof(EffectMenuWindowInf, position) == 0x08);
 static_assert(offsetof(EffectMenuWindowInf, size) == 0x14);
 static_assert(offsetof(EffectMenuWindowInf, color) == 0x20);
-static_assert(offsetof(EffectMenuWindowInf, field_24) == 0x24);
+static_assert(offsetof(EffectMenuWindowInf, unread_pointer) == 0x24);
 static_assert(offsetof(EffectMenuWindowInf, frame_timer) == 0x28);
 static_assert(offsetof(EffectMenuWindowInf, close_timer) == 0x38);
 static_assert(sizeof(EffectMenuWindowInf) == 0x48);
 #endif
 
-// Effect-table factory (table record at 0x5AFC40, factory slot +0x1C).
+// Effect-table factory: setup.callback of the effect_script_specs record at
+// 0x5AFC40.
 std::int32_t __cdecl spawn_menu_window_effect(
-    Animation* animation, const EffectParameters* parameters, std::int32_t token);
+    SprtInf* animation, const EffectParameters* parameters, std::int32_t token);
 
 } // namespace th20

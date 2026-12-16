@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "EnemyController.hpp"
 #include "Context.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -5,18 +6,18 @@
 
 namespace th20 {
 
-template Enemy* DiagnosticAllocator::allocate_object<Enemy>(const char*);
+template EnemyInf* DiagnosticAllocator::allocate_object<EnemyInf>(const char*);
 
 } // namespace th20
 
 using namespace th20;
 
-std::int32_t EnemyCtrlInf::count() const { return static_cast<std::int32_t>(field_124); }
+std::int32_t EnemyCtrlInf::count() const { return static_cast<std::int32_t>(enemy_count); }
 
-std::int32_t EnemyCtrlInf::capacity() const { return static_cast<std::int32_t>(data.field_88); }
+std::int32_t EnemyCtrlInf::capacity() const { return static_cast<std::int32_t>(data.spawn_limit); }
 
-Enemy* EnemyCtrlInf::create(const char* name, const EnemySpawn& parameters, Enemy* parent) {
-    Enemy* enemy = process_allocator->allocate_object<Enemy>(
+EnemyInf* EnemyCtrlInf::create(const char* name, const EnemySpawn& parameters, EnemyInf* parent) {
+    EnemyInf* enemy = process_allocator->allocate_object<EnemyInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\enemy.cpp:69 EnemyInf");
     enemy->initialize(player_index, name);
     if (parent) {
@@ -26,7 +27,7 @@ Enemy* EnemyCtrlInf::create(const char* name, const EnemySpawn& parameters, Enem
     enemy->apply_spawn(parameters);
     auto& list = enemies;
     list.prepend(&enemy->controller_link);
-    ++field_124;
+    ++enemy_count;
     return enemy;
 }
 
@@ -35,100 +36,100 @@ void EnemyCtrlInf::clear() {
     for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
         auto* link = it.get();
         auto* enemy = link->node_value();
-        if (!(((enemy->state.flags.word_00 >> 5) & 1u)
-            || ((enemy->state.flags.word_00 >> 7) & 1u)
-            || ((enemy->state.flags.word_04 >> 6) & 1u)
-            || ((enemy->state.flags.word_04 >> 7) & 1u)
-            || ((enemy->state.flags.word_00 >> 10) & 1u))
-            || ((enemy->state.flags.word_00 >> 8) & 1u)) {
+        if (!(((enemy->state.flags.script_word >> enemy_script_flag::intangible_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::immortal_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::exempt_from_clear_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::boss_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::clear_exempt_bit) & 1u))
+            || ((enemy->state.flags.script_word >> enemy_script_flag::always_cleared_bit) & 1u)) {
             enemy->state.pattern.reset();
-            enemy->state.vector_6c.x = 0;
-            enemy->state.vector_6c.y = 192.0f;
-            enemy->state.field_284 = 0;
+            enemy->state.damage_source.x = 0;
+            enemy->state.damage_source.y = 192.0f;
+            enemy->state.section_credit = 0;
             enemy->defeat();
             for (auto& animation : enemy->state.animations) animation.handle.retire();
             enemy->state.animations.clear();
-            enemy->state.flags.word_04 |= 0x200u;
+            enemy->state.flags.state_word |= enemy_state_flag::marked_for_release;
         }
     }
-    data.timer_8c++;
+    data.unread_update_clock++;
 }
 
-void EnemyCtrlInf::clear_matching(std::int32_t field_30) {
+void EnemyCtrlInf::clear_matching(std::int32_t group) {
     auto& list = enemies;
     for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
         auto* link = it.get();
         auto* enemy = link->node_value();
-        if (!(((enemy->state.flags.word_00 >> 5) & 1u)
-            || ((enemy->state.flags.word_00 >> 7) & 1u)
-            || ((enemy->state.flags.word_04 >> 6) & 1u)
-            || ((enemy->state.flags.word_04 >> 7) & 1u)
-            || ((enemy->state.flags.word_00 >> 10) & 1u))
-            || ((enemy->state.flags.word_00 >> 8) & 1u)) {
-            if (enemy->state.field_30 == field_30) {
+        if (!(((enemy->state.flags.script_word >> enemy_script_flag::intangible_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::immortal_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::exempt_from_clear_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::boss_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::clear_exempt_bit) & 1u))
+            || ((enemy->state.flags.script_word >> enemy_script_flag::always_cleared_bit) & 1u)) {
+            if (enemy->state.clear_group == group) {
                 enemy->state.pattern.reset();
-                enemy->state.vector_6c.x = 0;
-                enemy->state.vector_6c.y = 192.0f;
-                enemy->state.field_284 = 0;
+                enemy->state.damage_source.x = 0;
+                enemy->state.damage_source.y = 192.0f;
+                enemy->state.section_credit = 0;
                 enemy->defeat();
                 for (auto& animation : enemy->state.animations) animation.handle.retire();
                 enemy->state.animations.clear();
-                enemy->state.flags.word_04 |= 0x200u;
+                enemy->state.flags.state_word |= enemy_state_flag::marked_for_release;
             }
         }
     }
-    data.timer_8c++;
+    data.unread_update_clock++;
 }
 
-void EnemyCtrlInf::clear_variant_565() {
+void EnemyCtrlInf::clear_without_defeat_scripts() {
     auto& list = enemies;
     for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
         auto* link = it.get();
         auto* enemy = link->node_value();
-        if (!(((enemy->state.flags.word_00 >> 5) & 1u)
-            || ((enemy->state.flags.word_00 >> 7) & 1u)
-            || ((enemy->state.flags.word_04 >> 6) & 1u)
-            || ((enemy->state.flags.word_04 >> 7) & 1u)
-            || ((enemy->state.flags.word_00 >> 10) & 1u))
-            || ((enemy->state.flags.word_00 >> 8) & 1u)) {
+        if (!(((enemy->state.flags.script_word >> enemy_script_flag::intangible_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::immortal_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::exempt_from_clear_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::boss_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::clear_exempt_bit) & 1u))
+            || ((enemy->state.flags.script_word >> enemy_script_flag::always_cleared_bit) & 1u)) {
             enemy->state.pattern.reset();
-            enemy->state.vector_6c.x = 0;
-            enemy->state.vector_6c.y = 192.0f;
-            enemy->state.field_284 = 0;
-            enemy->state.field_27c = -1;
+            enemy->state.damage_source.x = 0;
+            enemy->state.damage_source.y = 192.0f;
+            enemy->state.section_credit = 0;
+            enemy->state.defeat_subroutine = -1;
             enemy->defeat();
             for (auto& animation : enemy->state.animations) animation.handle.retire();
             enemy->state.animations.clear();
-            enemy->state.flags.word_04 |= 0x200u;
+            enemy->state.flags.state_word |= enemy_state_flag::marked_for_release;
         }
     }
-    data.timer_8c++;
+    data.unread_update_clock++;
 }
 
-void EnemyCtrlInf::clear_variant_573() {
+void EnemyCtrlInf::clear_non_stone() {
     auto& list = enemies;
     for (auto it = list.begin(), *finish = list.end(); it.differs(finish); it.advance()) {
         auto* link = it.get();
         auto* enemy = link->node_value();
-        if (!(((enemy->state.flags.word_00 >> 5) & 1u)
-            || ((enemy->state.flags.word_00 >> 7) & 1u)
-            || ((enemy->state.flags.word_04 >> 6) & 1u)
-            || ((enemy->state.flags.word_04 >> 7) & 1u)
-            || ((enemy->state.flags.word_00 >> 10) & 1u))
-            || ((enemy->state.flags.word_00 >> 8) & 1u)) {
-            if (!enemy->state.flag_04_bit_30()) {
+        if (!(((enemy->state.flags.script_word >> enemy_script_flag::intangible_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::immortal_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::exempt_from_clear_bit) & 1u)
+            || ((enemy->state.flags.state_word >> enemy_state_flag::boss_bit) & 1u)
+            || ((enemy->state.flags.script_word >> enemy_script_flag::clear_exempt_bit) & 1u))
+            || ((enemy->state.flags.script_word >> enemy_script_flag::always_cleared_bit) & 1u)) {
+            if (!enemy->state.is_stone_enemy()) {
                 enemy->state.pattern.reset();
-                enemy->state.vector_6c.x = 0;
-                enemy->state.vector_6c.y = 192.0f;
-                enemy->state.field_284 = 0;
+                enemy->state.damage_source.x = 0;
+                enemy->state.damage_source.y = 192.0f;
+                enemy->state.section_credit = 0;
                 enemy->defeat();
                 for (auto& animation : enemy->state.animations) animation.handle.retire();
                 enemy->state.animations.clear();
-                enemy->state.flags.word_04 |= 0x200u;
+                enemy->state.flags.state_word |= enemy_state_flag::marked_for_release;
             }
         }
     }
-    data.timer_8c++;
+    data.unread_update_clock++;
 }
 
-void EnemyCtrlInf::set_angle_128(float angle) { angle_128 = angle; }
+void EnemyCtrlInf::set_last_defeat_direction(float angle) { last_defeat_direction = angle; }

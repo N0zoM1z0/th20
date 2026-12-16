@@ -12,7 +12,7 @@
 
 namespace th20 {
 
-// Shared scalar, angle and component interpolation values. Padding is implicit.
+// Scalar, angle and vector interpolation.
 template<class T> struct Interpolation {
     T start, end, tangent_start, tangent_end, current;
     Timer timer;
@@ -21,27 +21,30 @@ template<class T> struct Interpolation {
     Interpolation() noexcept(std::is_same_v<T, float>);
     // Advance positive durations, then sample; zero duration returns an endpoint.
     T sample();
-    // Evaluate without advancing or clamping the timer. Only float/byte native
-    // entries have been bound so far; other template emissions are unbound.
+    // Evaluate without advancing or clamping the timer.
     T evaluate();
     bool pending();
     T& current_value();
     float factor() const;
     void stop();
-    // Full signed duration, rather than a narrowed activity flag. Float/Vector2
-    // physical heads are bound; other emissions remain unbound.
+    // The signed duration, not just an activity flag.
     std::int32_t duration_value() const;
     void set_duration(std::int32_t value);
     std::int32_t set_mode(std::int32_t value);
     void set_start(const T& value);
     void set_end(const T& value);
-    // Native Bullet command paths update independent cubic interpolation
-    // tangent values and restart the real Timer without altering duration.
+    // Bullet commands set the cubic tangents directly and restart the
+    // timer without changing the duration.
     void set_tangent_start(const T& value);
     void set_tangent_end(const T& value);
     void reset_timer();
     void begin(std::int32_t duration, std::int32_t mode,
                const T& from, const T& to);
+    // Like begin, with explicit tangents for the cubic modes; also restarts
+    // the timer and sets current to from. FVector version: 0x0045D190.
+    void begin_with_tangents(std::int32_t duration, std::int32_t mode,
+                             const T& from, const T& to,
+                             const T& tangent_first, const T& tangent_last);
 };
 
 using ByteInterpolation = Interpolation<std::uint8_t>;
@@ -51,7 +54,7 @@ using IntegerTripleInterpolation = Interpolation<IntegerTriple>;
 using AngleInterpolation = Interpolation<Angle>;
 using FogInterpolation = Interpolation<FogValue>;
 using Vector2Interpolation = Interpolation<Vector2>;
-using VectorInterpolation = Interpolation<Vector3>;
+using VectorInterpolation = Interpolation<FVector>;
 static_assert(sizeof(ByteInterpolation) == 32);
 static_assert(offsetof(ByteInterpolation, timer) == 8);
 static_assert(sizeof(FloatInterpolation) == 44);
@@ -80,6 +83,6 @@ extern template struct Interpolation<IntegerTriple>;
 extern template struct Interpolation<Angle>;
 extern template struct Interpolation<FogValue>;
 extern template struct Interpolation<Vector2>;
-extern template struct Interpolation<Vector3>;
+extern template struct Interpolation<FVector>;
 
 } // namespace th20

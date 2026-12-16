@@ -1,0 +1,43 @@
+domain	value	name	evidence
+bullet_command	0	end	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	1	enter_spawn_animation	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	2	add_velocity	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	3	add_speed_and_angle	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	4	repeat_speed_angle	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	5	reserved_command	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	6	reflect_boundary	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	7	set_collision_cooldown	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	8	set_edge_lifetime	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	9	replace_style_or_script	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	10	cancel_self	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	11	play_sound	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	12	wrap_screen	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	13	spawn_shot	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	14	ignored_after_spawn_shot	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	15	set_script_parameter	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	16	repeat_from_index	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	17	interpolate_position	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	18	set_velocity	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	19	configure_translation	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	20	set_blend_mode	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	21	approach_target_speed	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	22	configure_scale_interpolation	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	23	save_motion_state	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	24	spawn_enemy	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	25	set_draw_group	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	26	freeze_wait	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	27	create_laser	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	28	curve_laser_only	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	29	set_collision_radius	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	30	timed_wait	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	31	home_velocity	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	32	scale_speed_over_time	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_command	33	set_graze_visual_suppression	src/BulletRunExtendedCommands.cpp handler; laser interpreters src/Laser*RunCommands.cpp share the numbering
+bullet_aim_mode	0	relative_to_heading	src/BulletRunExtendedCommands.cpp aim switch on command int_c; command 3 updaters in src/BulletRepeatedSpeedAngle.cpp, src/LaserLineAdvance.cpp, src/LaserCurveRebuildSamples.cpp
+bullet_aim_mode	1	relative_to_player	src/BulletRunExtendedCommands.cpp aim switch on command int_c; command 3 updaters in src/BulletRepeatedSpeedAngle.cpp, src/LaserLineAdvance.cpp, src/LaserCurveRebuildSamples.cpp
+bullet_aim_mode	2	absolute_from_saved_position	src/BulletRunExtendedCommands.cpp aim switch on command int_c; command 3 updaters in src/BulletRepeatedSpeedAngle.cpp, src/LaserLineAdvance.cpp, src/LaserCurveRebuildSamples.cpp
+bullet_aim_mode	3	absolute_from_saved_heading	src/BulletRunExtendedCommands.cpp aim switch on command int_c; command 3 updaters in src/BulletRepeatedSpeedAngle.cpp, src/LaserLineAdvance.cpp, src/LaserCurveRebuildSamples.cpp
+bullet_aim_mode	4	absolute_selected	src/BulletRunExtendedCommands.cpp aim switch on command int_c; command 3 updaters in src/BulletRepeatedSpeedAngle.cpp, src/LaserLineAdvance.cpp, src/LaserCurveRebuildSamples.cpp
+bullet_aim_mode	5	random_relative_to_heading	src/BulletRunExtendedCommands.cpp aim switch on command int_c; command 3 updaters in src/BulletRepeatedSpeedAngle.cpp, src/LaserLineAdvance.cpp, src/LaserCurveRebuildSamples.cpp
+bullet_aim_mode	6	random_relative_to_player	src/BulletRunExtendedCommands.cpp aim switch on command int_c; command 3 updaters in src/BulletRepeatedSpeedAngle.cpp, src/LaserLineAdvance.cpp, src/LaserCurveRebuildSamples.cpp
+bullet_aim_mode	7	explicit_or_player_aim_with_random_speed	src/BulletRunExtendedCommands.cpp aim switch on command int_c; command 3 updaters in src/BulletRepeatedSpeedAngle.cpp, src/LaserLineAdvance.cpp, src/LaserCurveRebuildSamples.cpp

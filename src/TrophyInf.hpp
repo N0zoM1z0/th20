@@ -6,7 +6,7 @@
 #include <memory_resource>
 
 namespace th20 {
-class AnimationFile;
+class SprtGroupInf;
 struct TrophyQueue {
     std::pmr::deque<std::int32_t> values;
     TrophyQueue() noexcept {}
@@ -17,13 +17,13 @@ struct TrophyQueue {
 };
 }
 
-class TrophyInf : public th20::TaskInfo {
+class TrophyInf : public th20::TaskInf {
 public:
-    th20::AnimationFile* file;
+    th20::SprtGroupInf* file;
     th20::TrophyQueue queue;
     std::int32_t previous_mode, mode, substate;
     th20::Timer timer;
-    th20::AnimationHandle panel, title, caption;
+    th20::SprtID panel, title, caption;
     TrophyInf() noexcept;
     ~TrophyInf() override;
     void enable() override;
@@ -31,7 +31,7 @@ public:
     void enqueue(std::int32_t id);
     void set_mode(std::int32_t next);
     std::int32_t initialize(std::int32_t id);
-    std::int32_t update();
+    std::int32_t Calc();
 };
 
 namespace th20 {

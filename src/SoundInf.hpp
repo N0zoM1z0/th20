@@ -6,11 +6,10 @@
 #include "SoundEffects.hpp"
 
 namespace th20 {
-// Complete native storage. Unnamed scalars retain observed offsets;
-// original startup remains an open interface; shutdown owns resource retirement.
-// All fields have native storage evidence; there is no appended service context.
-class SoundDeviceOwner;
-class StreamingSound;
+// Process sound manager.
+// Shutdown releases all sound resources.
+class CSoundManager;
+class CStreamingSound;
 struct TrackFormat {
     char name[16];
     std::uint32_t file_offset, preload_bytes, loop_start, total_bytes;
@@ -29,10 +28,10 @@ struct SoundInf {
     IDirectSound8* direct_sound = nullptr;
     IDirectSoundBuffer* silent_buffer = nullptr;
     HWND window = nullptr;
-    SoundDeviceOwner* device_owner = nullptr;
+    CSoundManager* device_owner = nullptr;
     DWORD notify_thread_id = 0;
     HANDLE notify_thread = nullptr;
-    std::uint32_t field_18 = 0;
+    std::uint32_t unread_word = 0;
     std::array<SoundEffectRequest, 12> requests;
     std::pmr::vector<PreloadedTrack> preloaded;
     std::int32_t preloaded_index = 0;
@@ -45,12 +44,20 @@ struct SoundInf {
     std::array<SoundCommand, 32> commands;
     char track_names[16][256]{{}};
     char music_file[256]{};
-    StreamingSound* stream = nullptr;
-    std::uint32_t field_57c8 = 0;
+    CStreamingSound* stream = nullptr;
+    std::uint32_t unread_stream_word = 0;
     HANDLE notification = nullptr;
-    std::uint32_t field_57d0 = 0, field_57d4 = 0, field_57d8 = 0;
+    std::uint32_t unread_notification_word = 0;
+    // Base added to every streamed wave file position; cleared at construction
+    // and not otherwise written in this build.
+    std::uint32_t wave_file_base_offset = 0;
+    std::uint32_t trailing_unread_word = 0;
+    // Configured music and effect levels (0-100), from Configuration
+    // value_7e and value_7f; CSound applies them to music and effect buffers.
     std::int32_t music_level = 0, effect_level = 0;
-    std::uint32_t field_57e4 = 0;
+    // Music level converted to a DirectSound volume (hundredths of a decibel,
+    // -10000 when muted) and scaled by 9/10. No reader is known in this build.
+    std::int32_t music_directsound_volume = 0;
     SoundInf() noexcept;
     ~SoundInf();
     void set_effect_pan_at(std::int32_t id,float position);
@@ -94,5 +101,9 @@ static_assert(offsetof(SoundInf, preloaded) == 0x187c);
 static_assert(offsetof(SoundInf, effects) == 0x1994);
 static_assert(offsetof(SoundInf, commands) == 0x2544);
 static_assert(offsetof(SoundInf, stream) == 0x57c4);
+static_assert(offsetof(SoundInf, wave_file_base_offset) == 0x57d4);
+static_assert(offsetof(SoundInf, music_level) == 0x57dc);
+static_assert(offsetof(SoundInf, effect_level) == 0x57e0);
+static_assert(offsetof(SoundInf, music_directsound_volume) == 0x57e4);
 #endif
 }

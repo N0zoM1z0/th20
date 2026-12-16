@@ -11,10 +11,10 @@
 
 namespace th20::dialogue_text {
 
-// Original shared storage starts at 0x005c4a20; its allocation remains external.
+// Shared decode buffer at 0x005C4A20.
 extern char decoded_text[];
 
-// Native ABI takes one byte and returns a full int, not a bool.
+// Whether the byte is a CP932 lead byte. Returns int, not bool.
 int is_lead(std::uint8_t value);
 
 // Input includes its encoded NUL. Both passes must stay within result storage;
@@ -26,50 +26,50 @@ const char* decode(const char* input);
 
 namespace th20 {
 
-// Complete nonvirtual message owner. Cursor owns its three containers.
-class Dialogue {
+// Dialogue message manager.
+class MsgInf {
 public:
     void resume_animation();
     void clear_replay_dialogue_handles();
     std::int32_t state;
-    Timer timer_04, timer_14, timer_24;
-    std::array<AnimationHandle, 4> portraits, portrait_overlays;
-    AnimationHandle handle_54, handle_58, handle_5c, handle_60;
-    AnimationHandle handle_64, handle_68, handle_6c, handle_70;
-    std::uint32_t field_74, field_78;
+    Timer age, script_time, wait;
+    std::array<SprtID, 4> portraits, portrait_overlays;
+    SprtID unspawned_speaker_handle, first_line, second_line, first_ruby;
+    SprtID second_ruby, boss_name_animation, box, unspawned_pause_handle;
+    std::uint32_t unread_word, second_unread_word;
     Cursor cursor;
-    std::int32_t field_c8;
+    std::int32_t third_unread_word;
     std::uint8_t* script;
-    Vector3 positions[4];
+    FVector positions[4];
     std::int32_t ready_state;
     DialogueFlags flags;
-    std::int32_t field_108, field_10c, field_110, field_114;
-    std::int32_t fields_118[4];
-    Vector3 text_position;
+    std::int32_t line_index, continue_box, skip_cooldown, speaker;
+    std::int32_t speaker_colors[4];
+    FVector text_position;
     float text_width;
-    std::int32_t field_138, field_13c;
+    std::int32_t unread_overlay_flag, box_style;
 
-    explicit Dialogue(std::uint8_t* input);
-    ~Dialogue();
+    explicit MsgInf(std::uint8_t* input);
+    ~MsgInf();
     std::int32_t ready();
     std::int32_t execute_frame();
     std::int32_t update();
-    void follow_box(Animation* animation);
+    void follow_box(SprtInf* animation);
     void retire_box();
     void size_box(float width, std::int32_t style);
     void rebuild_box(float x, float y, float width, std::int32_t style);
 };
 
 #if defined(_M_IX86)
-static_assert(sizeof(Dialogue) == 0x140);
-static_assert(offsetof(Dialogue, portraits) == 0x34);
-static_assert(offsetof(Dialogue, portrait_overlays) == 0x44);
-static_assert(offsetof(Dialogue, cursor) == 0x7C);
-static_assert(offsetof(Dialogue, script) == 0xCC);
-static_assert(offsetof(Dialogue, positions) == 0xD0);
-static_assert(offsetof(Dialogue, ready_state) == 0x100);
-static_assert(offsetof(Dialogue, flags) == 0x104);
-static_assert(offsetof(Dialogue, text_position) == 0x128);
+static_assert(sizeof(MsgInf) == 0x140);
+static_assert(offsetof(MsgInf, portraits) == 0x34);
+static_assert(offsetof(MsgInf, portrait_overlays) == 0x44);
+static_assert(offsetof(MsgInf, cursor) == 0x7C);
+static_assert(offsetof(MsgInf, script) == 0xCC);
+static_assert(offsetof(MsgInf, positions) == 0xD0);
+static_assert(offsetof(MsgInf, ready_state) == 0x100);
+static_assert(offsetof(MsgInf, flags) == 0x104);
+static_assert(offsetof(MsgInf, text_position) == 0x128);
 #endif
 
 } // namespace th20

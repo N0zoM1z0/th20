@@ -1,15 +1,17 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "AnimationHandle.hpp"
-#include "AnimationHandleSetFlag0Recursive.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "AnimationHandleEnableDrawing.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
 #include "FunctionChainController.hpp"
-#include "FrontInfDialogueCommand626.hpp"
+#include "FrontInfDialogueCommand.hpp"
 #include "Graphics.hpp"
 #include "InputState.hpp"
-#include "NativeParticleAnimationAccess.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
-#include "NativeScreenShakeChannels.hpp"
+#include "Animation.hpp"
+#include <cstdint>
+#include "ScreenShakeChannels.hpp"
 #include "PlayerRecord.hpp"
 #include "Session.hpp"
 #include "TaskInfo.hpp"
@@ -19,18 +21,18 @@
 #include <algorithm>
 #include <cstring>
 
-// The native RTTI names StageClearInf in the global namespace.
+// RTTI places StageClearInf in the global namespace.
 using namespace th20;
 
-class StageClearInf final : public TaskInfo {
+class StageClearInf final : public TaskInf {
 public:
-    AnimationFile* file;
-    AnimationHandle panel_handle, secondary_handle;
-    std::int32_t field_1c, kind, state, bonus;
+    SprtGroupInf* file;
+    SprtID panel_handle, secondary_handle;
+    std::int32_t unread_state_word, kind, state, bonus;
     Timer age, secondary_age;
-    std::int32_t field_4c;
+    std::int32_t unread_word;
     std::int32_t counters[16];
-    std::int32_t field_90, field_94;
+    std::int32_t second_unread_word, third_unread_word;
 
     StageClearInf() noexcept;
     ~StageClearInf() override;
@@ -47,22 +49,21 @@ static_assert(offsetof(StageClearInf, counters) == 0x50);
 #endif
 
 namespace th20 {
-void* native_scene_task_5c6114;
-void release_scene_task_4217c0(void* task);
+void* current_stage_clear;
+void release_scene_task(void* task);
 StageClearInf* create_stage_clear(std::int32_t kind);
 void format_grouped_score(char* buffer, std::int32_t capacity, std::int64_t score);
-extern const float native_two;
 extern InputButtonState* process_input_views[4];
 } // namespace th20
 
 StageClearInf::StageClearInf() noexcept
-    : file(nullptr), panel_handle(), secondary_handle(), field_1c(0), kind(0), state(0), bonus(0),
-      age(), secondary_age(), field_4c(0) {
+    : file(nullptr), panel_handle(), secondary_handle(), unread_state_word(0), kind(0), state(0), bonus(0),
+      age(), secondary_age(), unread_word(0) {
     std::memset(counters, 0, sizeof(counters));
-    field_90 = 0;
-    field_94 = 0;
+    second_unread_word = 0;
+    third_unread_word = 0;
     ecl_diagnostic_hint("initialize StageClearInf\n");
-    native_scene_task_5c6114 = this;
+    current_stage_clear = this;
 }
 
 StageClearInf::~StageClearInf() {
@@ -70,7 +71,7 @@ StageClearInf::~StageClearInf() {
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
     secondary_handle.retire();
-    native_scene_task_5c6114 = nullptr;
+    current_stage_clear = nullptr;
 }
 
 void StageClearInf::enable() {
@@ -87,23 +88,23 @@ std::int32_t stage_clear_draw_callback(void* task) {
 }
 
 std::int32_t StageClearInf::initialize(std::int32_t selected_kind) {
-    auto* loaded_file = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)
-        ->find_or_load_file_44eb30(5, "fronttr.anm");
+    auto* loaded_file = current_animation_pool
+        ->find_or_load_file(5, "fronttr.anm");
     file = loaded_file;
     if (!loaded_file) {
         return -1;
     }
-    update_node = register_update(45, stage_clear_update_callback, this);
-    draw_node = register_draw(86, stage_clear_draw_callback, this);
-    state = 1;
+    update_node = register_update(update_priority::stage_clear, stage_clear_update_callback, this);
+    draw_node = register_draw(draw_priority::stage_clear, stage_clear_draw_callback, this);
+    state = stage_clear_state::starting;
     age = 0;
     kind = selected_kind;
     return 0;
 }
 
 StageClearInf* th20::create_stage_clear(std::int32_t index) {
-    if (native_scene_task_5c6114) {
-        release_scene_task_4217c0(native_scene_task_5c6114);
+    if (current_stage_clear) {
+        release_scene_task(current_stage_clear);
     }
     auto* task = process_allocator->allocate_object<StageClearInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\stageclear.cpp:89 StageClearInf");
@@ -116,35 +117,28 @@ StageClearInf* th20::create_stage_clear(std::int32_t index) {
     return task;
 failed:
     if (task) {
-        process_allocator->release_object(static_cast<TaskInfo*>(task));
+        process_allocator->release_object(static_cast<TaskInf*>(task));
         task = nullptr;
     }
     return nullptr;
 }
 
+std::int32_t PlayerRecord::clamped_red_stones_summoned() { red_stones_summoned = std::clamp(red_stones_summoned, 0, 999999); return red_stones_summoned; }
+std::int32_t PlayerRecord::clamped_blue_stones_summoned() { blue_stones_summoned = std::clamp(blue_stones_summoned, 0, 999999); return blue_stones_summoned; }
+std::int32_t PlayerRecord::clamped_yellow_stones_summoned() { yellow_stones_summoned = std::clamp(yellow_stones_summoned, 0, 999999); return yellow_stones_summoned; }
+std::int32_t PlayerRecord::clamped_green_stones_summoned() { green_stones_summoned = std::clamp(green_stones_summoned, 0, 999999); return green_stones_summoned; }
+
+void GameInf::begin_stage_clear() {
+    game_flags.bits |= game_flag::stage_clearing;
+    finish_frames = 0;
+}
+
+bool GameInf::hide_clear_status() const {
+    return (game_flags.bits >> game_flag::paused_bit) & 1u;
+}
+
 namespace {
-struct StageClearRecordView : PlayerRecord {
-    std::int32_t level_84() { field_84 = std::clamp(field_84, 0, 999999); return field_84; }
-    std::int32_t level_88() { field_88 = std::clamp(field_88, 0, 999999); return field_88; }
-    std::int32_t level_8c() { field_8c = std::clamp(field_8c, 0, 999999); return field_8c; }
-    std::int32_t level_90() { field_90 = std::clamp(field_90, 0, 999999); return field_90; }
-};
-
-struct StageClearGameView {
-    void begin_stage_clear();
-    bool hide_clear_status() const;
-};
-
-void StageClearGameView::begin_stage_clear() {
-    reinterpret_cast<GameController*>(this)->game_flags.bits |= 0x40u;
-    reinterpret_cast<GameController*>(this)->field_10c = 0;
-}
-
-bool StageClearGameView::hide_clear_status() const {
-    return (reinterpret_cast<const GameController*>(this)->game_flags.bits >> 4) & 1u;
-}
-
-// Original Shift-JIS clear-status labels, in draw order.
+// Shift-JIS clear-status labels, in draw order.
 constexpr char clear_status[] = "\x83\x4e\x83\x8a\x83\x41\x83\x58\x83\x65\x81\x5b\x83\x5e\x83\x58";
 constexpr char red_level[] = "\x90\xd4\x82\xcc\x88\xd9\x95\xcf\x83\x8c\x83\x78\x83\x8b\x81\x40\x81\x40\x81\x40%d";
 constexpr char blue_level[] = "\x90\xc2\x82\xcc\x88\xd9\x95\xcf\x83\x8c\x83\x78\x83\x8b\x81\x40\x81\x40\x81\x40%d";
@@ -153,98 +147,95 @@ constexpr char green_level[] = "\x97\xce\x82\xcc\x88\xd9\x95\xcf\x83\x8c\x83\x78
 constexpr char clear_bonus[] = "\x83\x4e\x83\x8a\x83\x41\x83\x7b\x81\x5b\x83\x69\x83\x58\x81\x40\x81\x40\x81\x40%s";
 } // namespace
 
-// Read the even input slot twice, as the native input-view expansion does.
+// Reads the even input slot twice, as the original input-view macro does.
 #define STAGE_CLEAR_INPUT(index, mask) \
     (!((((index) & 1) == 1) || !process_input_views[index]) \
         ? process_input_views[index]->pressed_bits(mask) : 0u)
-#define STAGE_CLEAR_RECORD(index) reinterpret_cast<StageClearRecordView*>(player_record(index))
 
 std::int32_t StageClearInf::update() {
     switch (state) {
-    case 1:
-        reinterpret_cast<StageClearGameView*>(current_game_controller)->begin_stage_clear();
+    case stage_clear_state::starting:
+        current_game_controller->begin_stage_clear();
         panel_handle = file->spawn("front", 111, -1, nullptr);
-        bonus = session.clamped_field_1f4() * 100000;
-        bonus += player_record(0)->clamped_field_44() *
-            (STAGE_CLEAR_RECORD(0)->level_84() + STAGE_CLEAR_RECORD(0)->level_88() +
-             STAGE_CLEAR_RECORD(0)->level_90() + STAGE_CLEAR_RECORD(0)->level_8c());
+        bonus = session.clamped_stage() * 100000;
+        bonus += player_record(0)->clamped_point_value_bonus() *
+            (player_record(0)->clamped_red_stones_summoned() + player_record(0)->clamped_blue_stones_summoned() +
+             player_record(0)->clamped_green_stones_summoned() + player_record(0)->clamped_yellow_stones_summoned());
         bonus += (player_record(0)->stone_level_red() + player_record(0)->stone_level_blue() +
                   player_record(0)->stone_level_green() + player_record(0)->stone_level_yellow()) * 100000;
         bonus -= bonus % 10;
         session.add_score(bonus);
-        state = 2;
-        field_1c = 0;
-        native_screen_stopped_5ba518 = 0;
+        state = stage_clear_state::bonus_awarded;
+        unread_state_word = 0;
+        screen_effect_cancel_frames = 0;
         [[fallthrough]];
-    case 2:
-        state = 4;
+    case stage_clear_state::bonus_awarded:
+        state = stage_clear_state::showing;
         [[fallthrough]];
-    case 4:
-        if (age.at_least(120) && (STAGE_CLEAR_INPUT(0, 0x80001) || age.at_least(300))) {
+    case stage_clear_state::showing:
+        if (age.at_least(120) && (STAGE_CLEAR_INPUT(0, input_button::confirm) || age.at_least(300))) {
             if (current_game_controller) {
-                current_game_controller->game_flags.bits &= ~(1u << 26);
+                current_game_controller->game_flags.bits &= ~game_flag::stage_in_progress;
             }
             { panel_handle.retire(); }
-            state = 6;
+            state = stage_clear_state::closing;
             { age = 0; }
-            process_graphics.fade_music(native_two);
+            process_graphics.fade_music(2.0f);
             break;
         }
         break;
-    case 6:
+    case stage_clear_state::closing:
         if (age.equals(10)) {
             if (current_game_controller) {
                 current_game_controller->conclude_dialogue();
             }
-            release_scene_task_4217c0(this);
-            return 1;
+            release_scene_task(this);
+            return chain_action::continue_chain;
         }
         break;
     }
     age++;
-    return 1;
+    return chain_action::continue_chain;
 }
 
 std::int32_t StageClearInf::draw() {
     if (panel_handle.is_valid() &&
-        !reinterpret_cast<StageClearGameView*>(current_game_controller)->hide_clear_status()) {
-        // Native constructs the heading position before resetting the text style.
-        // The actual heading render below uses a separate temporary.
-        [[maybe_unused]] const Vector3 header_position{224.0f, 200.0f, 0.0f};
+        !current_game_controller->hide_clear_status()) {
+        // The original builds the heading position before resetting the text
+        // style; the heading render below uses its own temporary.
+        [[maybe_unused]] const FVector header_position{224.0f, 200.0f, 0.0f};
         current_ascii->reset_style();
-        const auto alpha = reinterpret_cast<const AnimationColorChannels*>(&reinterpret_cast<NativeParticleAnimationAccess*>(
-            panel_handle.resolve())->color_ref_45d0e0())->alpha;
+        const auto alpha = reinterpret_cast<const AnimationColorChannels*>(&panel_handle.resolve()->color_ref())->alpha;
         {
             current_ascii->set_alpha(alpha);
-            current_ascii->set_field_1a1e4(4);
+            current_ascii->set_japanese_font(4);
             current_ascii->set_alignment(0, 0);
         }
-        current_ascii->render_japanese_format({224.0f, 200.0f, 0.0f}, clear_status);
-        const auto red = STAGE_CLEAR_RECORD(0)->level_84();
-        current_ascii->render_japanese_format({224.0f, 230.0f, 0.0f}, red_level, red);
-        const auto blue = STAGE_CLEAR_RECORD(0)->level_88();
-        current_ascii->render_japanese_format({224.0f, 250.0f, 0.0f}, blue_level, blue);
-        const auto yellow = STAGE_CLEAR_RECORD(0)->level_8c();
-        current_ascii->render_japanese_format({224.0f, 270.0f, 0.0f}, yellow_level, yellow);
-        const auto green = STAGE_CLEAR_RECORD(0)->level_90();
-        current_ascii->render_japanese_format({224.0f, 290.0f, 0.0f}, green_level, green);
+        current_ascii->JPrintf({224.0f, 200.0f, 0.0f}, clear_status);
+        const auto red = player_record(0)->clamped_red_stones_summoned();
+        current_ascii->JPrintf({224.0f, 230.0f, 0.0f}, red_level, red);
+        const auto blue = player_record(0)->clamped_blue_stones_summoned();
+        current_ascii->JPrintf({224.0f, 250.0f, 0.0f}, blue_level, blue);
+        const auto yellow = player_record(0)->clamped_yellow_stones_summoned();
+        current_ascii->JPrintf({224.0f, 270.0f, 0.0f}, yellow_level, yellow);
+        const auto green = player_record(0)->clamped_green_stones_summoned();
+        current_ascii->JPrintf({224.0f, 290.0f, 0.0f}, green_level, green);
         char bonus_text[256];
         format_grouped_score(bonus_text, sizeof(bonus_text), bonus);
-        current_ascii->render_japanese_format({224.0f, 320.0f, 0.0f}, clear_bonus, bonus_text);
+        current_ascii->JPrintf({224.0f, 320.0f, 0.0f}, clear_bonus, bonus_text);
         current_ascii->set_font(4);
         current_ascii->reset_style();
     }
     if (!current_game_controller) {
-        return 1;
+        return chain_action::continue_chain;
     }
-    if (reinterpret_cast<StageClearGameView*>(current_game_controller)->hide_clear_status() || state != 4) {
-        panel_handle.clear_flag0_recursively();
-        return 1;
+    if (current_game_controller->hide_clear_status() || state != stage_clear_state::showing) {
+        panel_handle.disable_drawing_recursively();
+        return chain_action::continue_chain;
     } else {
-        panel_handle.set_flag0_recursively();
+        panel_handle.enable_drawing_recursively();
     }
-    return 1;
+    return chain_action::continue_chain;
 }
 
-#undef STAGE_CLEAR_RECORD
 #undef STAGE_CLEAR_INPUT

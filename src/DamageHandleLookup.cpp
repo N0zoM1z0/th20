@@ -1,7 +1,7 @@
 #include "DamageHandle.hpp"
 #include "HitCtrlInf.hpp"
 namespace th20 {
-DamageRegion* DamageHandle::resolve() {
+HitInf* DamageHandle::resolve() {
     auto* owner=hit_controller(0);
     DamageHandle id=*this;
     auto* region=owner->find(id);

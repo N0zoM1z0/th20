@@ -2,10 +2,10 @@
 #include "Weapon.hpp"
 #include "AnimationHandle.hpp"
 
-// Native diagnostic identity, 0x40-byte allocation and thirty-slot vtable.
+// Blue stone, second Reimu variant: 0x40 bytes, thirty-slot vtable.
 class StoneBlueReimu2Inf : public th20::Weapon {
 public:
-    th20::AnimationHandle phase_animation;
+    th20::SprtID phase_animation;
     float phase_y = 0.0f;
 
     StoneBlueReimu2Inf() = default;
@@ -18,15 +18,15 @@ public:
     void initialize_passive() override;
     int script_variant() override;
     void start_phase() override;
-    int update_phase() override;
+    int OnStoneAttack() override;
     int end_phase() override;
     int cancel_phase() override;
 };
 
-// Native diagnostic identity, 0x40-byte allocation and thirty-slot vtable.
+// Blue stone, second Marisa variant: 0x40 bytes, thirty-slot vtable.
 class StoneBlueMarisa2Inf : public th20::Weapon {
 public:
-    th20::AnimationHandle phase_animation;
+    th20::SprtID phase_animation;
     float phase_y = 0.0f;
 
     StoneBlueMarisa2Inf() = default;
@@ -39,7 +39,7 @@ public:
     void initialize_passive() override;
     int script_variant() override;
     void start_phase() override;
-    int update_phase() override;
+    int OnStoneAttack() override;
     int end_phase() override;
     int cancel_phase() override;
 };
@@ -47,7 +47,7 @@ public:
 namespace th20 {
 using StoneBlueReimu2Inf = ::StoneBlueReimu2Inf;
 using StoneBlueMarisa2Inf = ::StoneBlueMarisa2Inf;
-// Shared native phase length computed from the primary PlayerRecord.
+// Phase length computed from the primary PlayerRecord.
 std::int32_t weapon_phase_duration();
 
 #if defined(_M_IX86)

@@ -9,14 +9,14 @@ namespace th20 {
 struct EnemyHealthFlags {
     union {
         std::uint32_t bits;
-        struct { std::uint32_t scaled:1, upper:31; } fields;
+        struct { std::uint32_t scaled:1, forced_defeat:1, :30; } fields;
     };
 };
 
-// The real 28-byte value at EnemyState+18c. Integer storage preserves native
-// modulo32 accounting; queries and division interpret the required signed bits.
+// 28-byte health record (EnemyState::health). Values are stored unsigned so
+// arithmetic wraps modulo 2^32; queries and division read them as signed.
 struct EnemyHealth {
-    std::uint32_t health, field_04, phase_health, scaled_health, threshold, damage;
+    std::uint32_t health, initial_health, phase_health, scaled_health, threshold, damage;
     EnemyHealthFlags flags;
 
     EnemyHealth();

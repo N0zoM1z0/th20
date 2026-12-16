@@ -1,0 +1,25 @@
+domain	value	name	evidence
+anm_file_slot	0	text	src/LoadingInfRuntime.cpp:77 find_or_load_file(0, "text.anm"); released src/LoadingInfLifetime.cpp:31, src/AsciiStartup.cpp:34
+anm_file_slot	1	signal	src/LoadingInfRuntime.cpp:72 find_or_load_file(1, "sig.anm"); released src/LoadingInfLifetime.cpp:28, src/TitleLifetime.cpp:59
+anm_file_slot	2	ascii	src/AsciiStartup.cpp:66 loads ascii.anm/ascii_960.anm/ascii1280.anm by window scale; released :33
+anm_file_slot	3	background_even	src/StageResourceLoad.cpp:36 (stage_id & 1) + 3 loads the background file's animation_name; released src/StageResourceLifetime.cpp:73
+anm_file_slot	4	background_odd	src/StageResourceLoad.cpp:36 odd stage_id selects slot 4 (the other background slot)
+anm_file_slot	5	front	src/FrontCreation.cpp:58 load_file(5, "front.anm"); later find_or_load_file(5, "fronttr.anm") at :33 and src/StageClear.cpp:91 return the already loaded front file; released src/FrontCreation.cpp:73
+anm_file_slot	6	stage_logo	src/FrontStageLoading.cpp:16 loads current_stage_definition->logo_file (stNNlogo.anm, src/StageDefinition.cpp:10); released src/FrontStageRetirement.cpp:15, src/FrontTransitionRetirement.cpp:12
+anm_file_slot	7	bullet	src/EffectStartup.cpp:25, src/BulletInitialize.cpp:26, src/LaserControllerCreation.cpp:30 "bullet.anm"; released src/EffectLifetime.cpp:21
+anm_file_slot	8	effect	src/EffectStartup.cpp:31 "effect.anm"; released src/EffectLifetime.cpp:20
+anm_file_slot	9	player_view_0	src/PlayerInitialize.cpp:65 find_or_load_file(view + 9, "plNN.anm"); released src/PlayerLifetime.cpp:30
+anm_file_slot	10	player_view_1	view 1 of src/PlayerInitialize.cpp:65; src/PlayerLifetime.cpp:25,31 also retire/release view_index + 10
+anm_file_slot	11	title	src/TitleInf.cpp:126 load_file(11, "title.anm"); released src/TitleLifetime.cpp:41
+anm_file_slot	12	title_v	src/TitleInf.cpp:132 load_file(12, "title_v.anm"); released src/TitleLifetime.cpp:42
+anm_file_slot	14	help_or_notice	src/HelpInfResources.cpp:24 "help.anm" and src/NoticeInfRuntime.cpp:24 "notice.anm" share the slot; released src/HelpInfLifetime.cpp:16, src/NoticeInfLifetime.cpp:20
+anm_file_slot	15	ending_0	src/EndingMessage.cpp:326 find_or_load_file(pending_file_index + 15, ...) and :159 release; released src/EndingMessageLifetime.cpp:73
+anm_file_slot	16	ending_1	src/EndingMessageLifetime.cpp:74 (ending file index 1)
+anm_file_slot	17	ending_2	src/EndingMessageLifetime.cpp:75 (ending file index 2)
+anm_file_slot	18	ending_3	src/EndingMessageLifetime.cpp:76 (ending file index 3)
+anm_file_slot	20	trophy	src/TrophyInitialize.cpp:43, src/TrophyTask.cpp:92 "trophy.anm"; released src/TrophyInitialize.cpp:89
+anm_file_slot	21	screen_switch	src/EffectStartup.cpp:37 "screenswitch.anm"; released src/EffectLifetime.cpp:22
+anm_file_slot	22	notice_second	released only by src/NoticeInfLifetime.cpp:21 next to slot 14; no loader found in source
+anm_file_slot	23	aura	src/WeaponStoneInitialize.cpp:35 load_file(0x17, "aura.anm"); released src/WeaponStoneLifetime.cpp:25, retired src/WeaponStoneRetirement.cpp:11
+anm_file_slot	24	stone	src/StoneMenuInitialize.cpp:132 loads stone_menu_animation_asset "stone.anm" (:19); released src/StoneMenuLifetime.cpp:28
+anm_file_slot	25	enemy_0	src/EclIncludeResources.cpp:44 find_or_load_file(file_index + 25, name) for ECL-included files; released src/EnemyControllerLifetime.cpp:23, retired src/EnemyControllerTransition.cpp:12; 42 slots total (src/SprtCtrlInf.hpp:78)

@@ -1,9 +1,9 @@
-#include "AnimationRendererStorage.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 
 namespace th20 {
 
-template AnimationRendererStorage* DiagnosticAllocator::allocate_object<AnimationRendererStorage>(const char*);
-template void DiagnosticAllocator::release_object<AnimationRendererStorage>(AnimationRendererStorage*);
+template SprtCtrlInf* DiagnosticAllocator::allocate_object<SprtCtrlInf>(const char*);
+template void DiagnosticAllocator::release_object<SprtCtrlInf>(SprtCtrlInf*);
 
 } // namespace th20

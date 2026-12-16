@@ -8,26 +8,26 @@
 
 #include <array>
 
-// The native RTTI places this callback in the global namespace.
-class EffectPyramidInf : public th20::AnimationCallback {
+// RTTI places this callback in the global namespace.
+class EffectPyramidInf : public th20::SprtFuncBaseInf {
 public:
     struct MarkerFlash {
         std::uint8_t active;
         std::int32_t frames;
     };
 
-    explicit EffectPyramidInf(th20::Animation* owner);
+    explicit EffectPyramidInf(th20::SprtInf* owner);
     std::int32_t update() override;
     std::int32_t draw() override;
-    std::int32_t slot_0c() override;
+    std::int32_t on_release() override;
     std::int32_t initialize(const th20::EffectParameters& parameters, std::int32_t token);
     std::int32_t interrupt(std::int32_t event) override;
 
     std::array<th20::Vector2, 12> points, draw_points;
     std::array<th20::PackedColor, 12> colors, draw_colors;
-    std::array<th20::AnimationHandle, 4> markers;
-    th20::AnimationHandle center_marker, driver;
-    float field_140, radius;
+    std::array<th20::SprtID, 4> markers;
+    th20::SprtID center_marker, driver;
+    float unread_float, radius;
     th20::PackedColor base_color;
     th20::Timer age, fade_timer;
     std::int32_t highlighted;

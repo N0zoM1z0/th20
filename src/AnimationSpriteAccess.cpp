@@ -1,31 +1,28 @@
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 
 namespace th20 {
-// Original Animation+0x1C file identity goes through the real Renderer
-// manager interface. The owner layout remains unknown: use its true ABI.
-AnimationFile* Animation::animation_file() {
-    return current_animation_pool->file_by_index(base.field_1c);
+// Look up the sprite file (base.sprite_file_id) through the sprite manager.
+SprtGroupInf* SprtInf::animation_file() {
+    return current_animation_pool->file_by_index(base.sprite_file_id);
 }
 
-// Native SpriteData storage belongs to the existing 0x70-byte AnimationFile;
-// the original sprite element is 0x58 bytes, not a fabricated prefix.
-SpriteData* AnimationFile::sprite(std::int32_t index) {
+// Sprites live in the 0x70-byte SprtGroupInf; each element is 0x58 bytes.
+SprtDataInf* SprtGroupInf::sprite(std::int32_t index) {
     return &sprites[index];
 }
 
-// Complete typed native Animation sprite lookup. The original script/sprite
-// selector lives in AnimationBase+0x20 and uses the real file lookup above.
-SpriteData* Animation::sprite_data() {
-    AnimationFile* file = animation_file();
-    const std::int32_t index = base.field_20;
+// Current sprite: the index is stored in base.sprite_index.
+SprtDataInf* SprtInf::sprite_data() {
+    SprtGroupInf* file = animation_file();
+    const std::int32_t index = base.sprite_index;
     return file->sprite(index);
 }
 
-// Native indexed sprite lookup used by Animation's geometry preparation.
-SpriteData* Animation::sprite_data(std::int32_t index) {
-    AnimationFile* file = animation_file();
+// Indexed sprite lookup used by geometry preparation.
+SprtDataInf* SprtInf::sprite_data(std::int32_t index) {
+    SprtGroupInf* file = animation_file();
     return file->sprite(index);
 }
 } // namespace th20

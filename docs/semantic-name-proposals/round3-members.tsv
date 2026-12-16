@@ -1,0 +1,206 @@
+class	old	new	rung	evidence
+BulletCommand	operand_00	float_r	3	src/BulletValues.hpp:44 first float operand: src/EnemyStateExecuteOpcode.cpp:1487 stores the first float argument of ECL 609-612 here (ECL r/s/m/n float order); meaning varies per command (speed, angle, x)
+BulletCommand	operand_04	float_s	3	src/BulletValues.hpp:45 second float operand (EnemyStateExecuteOpcode.cpp:1488); angle/speed/y depending on command (BulletRunExtendedCommands.cpp:226,292,370)
+BulletCommand	operand_08	float_m	3	src/BulletValues.hpp:46 third float operand, written only by 610/612 (EnemyStateExecuteOpcode.cpp:1490); aim deviation, initial length, speed
+BulletCommand	operand_0c	float_n	3	src/BulletValues.hpp:47 fourth float operand, written only by 610/612 (EnemyStateExecuteOpcode.cpp:1491); speed step, length, length limit
+BulletCommand	operand_10	int_a	3	src/BulletValues.hpp:48 first integer operand (EnemyStateExecuteOpcode.cpp:1481); duration, type, sound, index depending on command
+BulletCommand	operand_14	int_b	3	src/BulletValues.hpp:49 second integer operand (EnemyStateExecuteOpcode.cpp:1482); mode bits, color, loop count
+BulletCommand	operand_18	int_c	3	src/BulletValues.hpp:50 third integer operand, written only by 610/612 (EnemyStateExecuteOpcode.cpp:1484); aim mode, count, color
+BulletCommand	operand_1c	int_d	3	src/BulletValues.hpp:51 fourth integer operand, written only by 610/612 (EnemyStateExecuteOpcode.cpp:1485); rows, shrink time, packed laser flags
+BulletCommand	operand_00_integer	float_r_integer	3	src/BulletValues.hpp:44 signed-integer alias of float_r; declared only
+BulletCommand	operand_00_word	float_r_word	3	src/BulletValues.hpp:44 raw-word alias of float_r; declared only
+BulletCommand	operand_04_integer	float_s_integer	3	src/BulletValues.hpp:45 signed-integer alias of float_s; declared only
+BulletCommand	operand_04_word	float_s_word	3	src/BulletValues.hpp:45 raw-word alias of float_s; declared only
+BulletCommand	operand_08_integer	float_m_integer	3	src/BulletValues.hpp:46 signed-integer alias of float_m; declared only
+BulletCommand	operand_08_word	float_m_word	3	src/BulletValues.hpp:46 raw-word alias of float_m; declared only
+BulletCommand	operand_0c_integer	float_n_integer	3	src/BulletValues.hpp:47 signed-integer alias of float_n; declared only
+BulletCommand	operand_0c_word	float_n_word	3	src/BulletValues.hpp:47 raw-word alias of float_n; declared only
+BulletCommand	operand_10_real	int_a_real	3	src/BulletValues.hpp:48 float alias of int_a; declared only
+BulletCommand	operand_10_word	int_a_word	3	src/BulletValues.hpp:48 unsigned view of int_a, used by most command handlers (BulletRunExtendedCommands.cpp:234)
+BulletCommand	operand_14_real	int_b_real	3	src/BulletValues.hpp:49 float alias of int_b; declared only
+BulletCommand	operand_14_word	int_b_word	3	src/BulletValues.hpp:49 unsigned view of int_b (BulletRunExtendedCommands.cpp:361)
+BulletCommand	operand_18_real	int_c_real	3	src/BulletValues.hpp:50 float alias of int_c; declared only
+BulletCommand	operand_18_word	int_c_word	3	src/BulletValues.hpp:50 unsigned view of int_c (BulletRunExtendedCommands.cpp:363)
+BulletCommand	operand_1c_real	int_d_real	3	src/BulletValues.hpp:51 float alias of int_d; declared only
+BulletCommand	operand_1c_word	int_d_word	3	src/BulletValues.hpp:51 unsigned view of int_d (BulletRunExtendedCommands.cpp:531)
+Configuration	value_80	unread_option_after_volumes	1	src/Configuration.hpp:63 byte after effect_volume, ctor 0; no instruction reads process_graphics+0x248, GameInf+0xb8 or ReplayInfo+0xa0
+Configuration	flag_83	unread_option_flag	1	src/Configuration.hpp:64 one-bit ConfigurationByteFlag after scale_choice; no absolute or owner-relative reader of config+0x83
+Configuration	value_90	unread_option_after_window	1	src/Configuration.hpp:67 dword after saved_window_y, ctor 1; no reader of config+0x90 in any of the three Configuration owners
+Configuration	value_94	trailing_option_first	1	src/Configuration.hpp:68 first of 17 trailing option bytes, ctor 0; whole block unread (only copied with the record)
+Configuration	value_95	trailing_option_second	1	src/Configuration.hpp:68 trailing option byte, ctor 0, unread
+Configuration	value_96	trailing_option_third	1	src/Configuration.hpp:68 trailing option byte, ctor 0, unread
+Configuration	value_97	trailing_option_fourth	1	src/Configuration.hpp:68 trailing option byte, ctor 0, unread
+Configuration	value_98	trailing_option_fifth	1	src/Configuration.hpp:68 trailing option byte, ctor 0, unread
+Configuration	value_99	trailing_option_sixth	1	src/Configuration.hpp:68 trailing option byte, ctor 0, unread
+Configuration	value_9a	trailing_option_seventh	1	src/Configuration.hpp:69 trailing option byte, the only one defaulting to 1 (src/ConfigurationValue.cpp:10); unread
+Configuration	value_9b	trailing_option_eighth	1	src/Configuration.hpp:69 trailing option byte, ctor 0, unread
+Configuration	value_9c	trailing_option_ninth	1	src/Configuration.hpp:69 trailing option byte, ctor 0, unread
+Configuration	value_9d	trailing_option_tenth	1	src/Configuration.hpp:69 trailing option byte, ctor 0, unread
+Configuration	value_9e	trailing_option_eleventh	1	src/Configuration.hpp:69 trailing option byte, ctor 0, unread
+Configuration	value_9f	trailing_option_twelfth	1	src/Configuration.hpp:69 trailing option byte, ctor 0, unread
+Configuration	value_a0	trailing_option_thirteenth	1	src/Configuration.hpp:70 trailing option byte, ctor 0, unread
+Configuration	value_a1	trailing_option_fourteenth	1	src/Configuration.hpp:70 trailing option byte, ctor 0, unread
+Configuration	value_a2	trailing_option_fifteenth	1	src/Configuration.hpp:70 trailing option byte, ctor 0, unread
+Configuration	value_a3	trailing_option_sixteenth	1	src/Configuration.hpp:70 trailing option byte, ctor 0, unread
+Configuration	value_a4	trailing_option_seventeenth	1	src/Configuration.hpp:70 last trailing option byte, ctor 0, unread
+Configuration	values_a8	trailing_counter_pair	1	src/Configuration.hpp:71 final ConfigurationCounterPair (same type as saved_view_devices), zeroed; no reader of config+0xa8
+ReplayFileHeaderInf	reserved_06	reserved_after_version	1	src/ReplayRecords.hpp:18 byte after the u16 version, ctor 0; read_file (ReplayRecordRead.cpp:39) does not check it
+ReplayFileHeaderInf	reserved_07	reserved_middle_byte	1	src/ReplayRecords.hpp:18 second reserved byte after version, ctor 0, unread
+ReplayFileHeaderInf	reserved_08	reserved_before_user_data_offset	1	src/ReplayRecords.hpp:18 third reserved byte; three padding bytes follow before user_data_offset; unread
+ReplayFileHeaderInf	reserved_10	unchecked_constant	1	src/ReplayRecords.hpp:19 ctor writes 0x100 (ReplayRecords.cpp:5); nothing validates it; mirrors ProgressFileHeader::reserved_20
+ReplayFileHeaderInf	reserved_14	reserved_after_constant	1	src/ReplayRecords.hpp:19 dword after the unchecked constant, ctor 0, unread
+ReplayFileHeaderInf	reserved_18	reserved_first_trailing_byte	1	src/ReplayRecords.hpp:20 byte before header_size, ctor 0, unread
+ReplayFileHeaderInf	reserved_19	reserved_second_trailing_byte	1	src/ReplayRecords.hpp:20 byte before header_size, ctor 0, unread
+ReplayFileHeaderInf	reserved_1a	padding_before_header_size	1	src/ReplayRecords.hpp:21 two zeroed bytes that align header_size at +0x1c
+ReplayInfo	reserved_09	name_padding	1	src/ReplayRecords.hpp:33 byte after char name[9], ctor 0 (ReplayStateConstruction.cpp:7); unread
+ReplayInfo	reserved_0b	padding_after_flags	1	src/ReplayRecords.hpp:40 one zeroed byte after the Flags byte, before the 8-aligned timestamp
+ProgressFileHeader	reserved_1c	reserved_after_section_sizes	1	src/ProgressStorage.hpp:12 four bytes after snapshot_size; creation memset-zeroes them (ProgressFileParse.cpp:33); never checked
+ProgressFileHeader	reserved_20	unchecked_constant	1	src/ProgressStorage.hpp:13 written 0x100 only when a new file is created (ProgressFileParse.cpp:36); the parser does not check it
+PracticeScore	reserved_0a	padding_after_reached	1	src/ProgressRecords.hpp:28 two zeroed bytes after reached that fill the 16-byte record
+ProgressMetadata	reserved_56	reserved_after_music_heard	1	src/ProgressStorage.hpp:28 two zeroed bytes after music_heard; not covered by the integrity sum
+ProgressMetadata	reserved_58	reserved_before_play_time	1	src/ProgressStorage.hpp:28 eight zeroed bytes; calculate_integrity starts its byte sum here (ProgressIntegrity.cpp:10)
+ProgressMetadata	salt_1b0	integrity_salt_before_counter	4	src/ProgressStorage.hpp:37 32 random bytes (ProgressInitialize.cpp:40); update_integrity bumps one random byte each save (ProgressIntegrity.cpp:24)
+ProgressMetadata	salt_1d2	integrity_salt_after_checksum	4	src/ProgressStorage.hpp:38 32 random bytes after checksum (ProgressInitialize.cpp:41); bumped like the first salt (ProgressIntegrity.cpp:28)
+BulletOpcode	reserved_14	ignored_after_spawn_shot	1	src/BulletRunExtendedCommands.cpp:49 opcode 14 falls into the shared no-op (line 802); no laser runner handles it either
+BulletOpcode	reserved_28	curve_laser_only	2	src/BulletRunExtendedCommands.cpp:63 no-op for bullets (line 803); curve lasers use opcode 28 to set flag_fields.bit_4 (LaserCurveRunCommands.cpp:239)
+BulletCancelBehavior	fixed_script_12	fixed_blue_cancel	3	src/BulletStyle.hpp:26 cancel script 18 (BulletEmitter.cpp:266); in the 16-color series color*2+6 script 18 is palette 6 (light blue 0x8080ff); no style uses it
+BulletCancelBehavior	fixed_script_08	fixed_red_cancel	3	src/BulletStyle.hpp:27 cancel script 8 (BulletEmitter.cpp:267) = 16-color series entry 1 (red 0xff0000); no style uses it
+BulletCancelBehavior	fixed_script_0e	fixed_magenta_cancel	3	src/BulletStyle.hpp:28 cancel script 14 (BulletRunExtendedCommands.cpp:476) = 16-color series entry 4 (light magenta 0xff80ff); no style uses it
+BulletCancelBehavior	fixed_script_107	fixed_red_large_cancel	3	src/BulletStyle.hpp:30 script 263, the palette[2] (light red) entry of the large-bullet cancel series 260..281 (BulletStyleData.cpp:417); used by type 25
+BulletCancelBehavior	fixed_script_10a	fixed_magenta_large_cancel	3	src/BulletStyle.hpp:31 script 266, palette[4] (light magenta) entry of the 260..281 series (BulletStyleData.cpp:418); used by type 26
+BulletCancelBehavior	fixed_script_10d	fixed_blue_large_cancel	3	src/BulletStyle.hpp:32 script 269, palette[6] (light blue) entry of the 260..281 series (BulletStyleData.cpp:419); used by type 27
+BulletCancelBehavior	fixed_script_116	fixed_yellow_large_cancel	3	src/BulletStyle.hpp:33 script 278, palette[13] (light yellow) entry of the 260..281 series (BulletStyleData.cpp:422); used by type 28
+BulletStyle	unread_150	unread_style_parameter	1	src/BulletStyle.hpp:43 table values 6/8/12/30/60 (BulletStyleData.cpp); no instruction reads bullet_styles+0x150
+BulletFlags	lower_11	bits_below_effect_mode	1	src/Bullet.hpp:36 bits 0..10 of the bullet flag word, below effect_mode; raw-word users go through bits
+BulletFlags	upper_19	bits_above_effect_mode	1	src/Bullet.hpp:38 bits 13..31 above effect_mode
+Bullet	unread_54	unread_word_after_state	1	src/Bullet.hpp:75 cleared on spawn (BulletEmitter.cpp:224) and deactivate (BulletLifecycle.cpp:24); never read
+Bullet	unread_518	unread_word_after_timers	1	src/Bullet.hpp:91 after lifetime_timer, ctor 0 (Bullet.cpp:11); never read
+BulletInf	unread_54	unread_bounds_after_reflection	1	src/Bullet.hpp:137 Vector2 declared beside reflection_bounds; never read
+BulletInf	unread_286d84	unread_counter_after_items	1	src/Bullet.hpp:141 between item_counter and cancel_counter, ctor 0 (BulletController.cpp:8); never read
+BulletInf	unread_286d90	unread_stage_word_first	1	src/Bullet.hpp:143 zeroed at construction and per stage (BulletStageReset.cpp:34); never read
+BulletInf	unread_286d94	unread_stage_word_second	1	src/Bullet.hpp:143 zeroed at construction and per stage (BulletStageReset.cpp:35); never read
+BulletInf	unread_286d98	unread_stage_word_third	1	src/Bullet.hpp:143 zeroed at construction and per stage (BulletStageReset.cpp:36); never read
+LaserDataInf	slot_50	advance_command0	3	src/LaserParameters.hpp:233 virtual stepper for active-command bit 0 (LaserLineAdvance.cpp:20), the laser twin of Bullet::advance_command0; base returns 0, not overridden
+LaserDataInf	slot_64	advance_command3_fixed_angle	3	src/LaserParameters.hpp:238 bit-4 stepper when commands[3] mode is 4 (LaserCurveRebuildSamples.cpp:31); Bullet::advance_command3 mode 4 sets the absolute angle; base returns 0
+LaserDataInf	slot_68	advance_command3_aimed	3	src/LaserParameters.hpp:239 bit-4 stepper when commands[3] mode is 1 (LaserCurveRebuildSamples.cpp:34); Bullet mode 1 aims at the player; base returns 0
+LaserDataInf	slot_70	wrap_screen	3	src/LaserParameters.hpp:241 stepper for active-command bit 12 (LaserLineAdvance.cpp:43), the bit Bullet::wrap_screen serves (BulletPhysics.cpp:100); base returns 0
+LaserDataInf	slot_74	unused_command_stepper	1	src/LaserParameters.hpp:242 vtable slot between wrap_screen and advance_command7; base returns 0 (LaserCommands.cpp:32); no caller or override
+LaserDataInf	slot_78	advance_command7	4	src/LaserParameters.hpp:243 bit-31 homing stepper on commands[7]; LaserCurveInf override (LaserCommands.cpp:162) matches Bullet::advance_command7
+LaserDataInf	slot_7c	advance_command11	4	src/LaserParameters.hpp:244 bit-8 countdown on commands[11]; LaserCurveInf override (LaserCommands.cpp:182) matches Bullet::advance_command11's timer
+LaserCurveInf	slot_78	advance_command7	4	src/LaserCurveInf.hpp:79 override of the renamed base slot; homes toward the player with commands[7]
+LaserCurveInf	slot_7c	advance_command11	4	src/LaserCurveInf.hpp:80 override of the renamed base slot; clears bit 8 when commands[11].timer expires
+LaserDataInf	bit_32	scale_speed_command_bit	2	src/LaserParameters.hpp:282 active-command bit 32 = opcode scale_speed_over_time (bit n tracks opcode n, LaserCurveRunCommands.cpp:35); never set or read by lasers
+LaserDataInf	bit_33	graze_tint_suppressed	4	src/LaserParameters.hpp:283 opcode 33 stores it (LaserLineRunCommands.cpp:205); line/infinite graze skips the tint when high bit 1 is set (LaserLinePlayerCollision.cpp:42)
+LaserDataInf	upper_30	remaining_command_bits	1	src/LaserParameters.hpp:284 bits 34..63 of active_commands
+LaserType0FlagFields	upper_31	remaining_bits	1	src/LaserParameters.hpp:21 bits 1..31 above bit_0
+LaserType3Parameters	upper_31	remaining_bits	1	src/LaserParameters.hpp:86 bits 1..31 above bit_0 in flag_fields
+PlayerShotController	counters_12468	group_shot_counts	4	src/PlayerStorage.hpp:228 per-group count written by set_group_count (PlayerShotBeamInterfaces.cpp:18) and read by group_count (PlayerShotRecordDispatch.cpp:10)
+PlayerShotController	counters_124e0	group_shots	4	src/PlayerStorage.hpp:229 per-group ShotInf* written by set_group_shot (PlayerShotInitializationHelpers.cpp:37) and read by group_shot (PlayerShotRecordDispatch.cpp:6)
+PlayerShotController	angle_12560	fire_angle	4	src/PlayerStorage.hpp:232 initialized to -pi/2 (upward) (PlayerShotControllerInitialization.cpp:18); angle_value adds it to each record angle (PlayerShotRecordInitialization.cpp:38)
+PlayerShotController	reset_timer_12400	set_shot_frame	4	src/PlayerStorage.hpp:255 assigns timer_12400, which shot_frame() returns (PlayerShotDispatch.cpp:13); -1 stops firing, 0 starts a cycle (PlayerShotControllerUpdate.cpp:21)
+PlayerShotMotionParameters	words_08	unused_words	1	src/PlayerStorage.hpp:112 six words after the two motion values; zero-initialized, nothing reads them
+ShotInf	words_e0	reserved_words	1	src/PlayerStorage.hpp:136 eight words after damage; zero-initialized, nothing reads them
+PlayerOption	vectors_1c	unused_float_offsets	1	src/PlayerStorage.hpp:37 seven FVectors, the float counterpart of offsets[7]; nothing writes or reads them
+PlayerOption	unread_d8	unread_float_after_orbit	1	src/PlayerStorage.hpp:43 float after orbit_angle, ctor 0 (PlayerStorage.cpp:5); never read
+PlayerOption	unread_f4	unread_word_after_motion_timer	1	src/PlayerStorage.hpp:46 dword after motion_timer, ctor 0; never read
+PlayerOption	unread_108	unread_cleared_on_rebuild	1	src/PlayerStorage.hpp:48 zeroed for every option on rebuild (PlayerOptionRebuild.cpp:96,103,112); never read
+PlayerOption	unread_10c	unread_cleared_on_spawn	1	src/PlayerStorage.hpp:48 zeroed only when an option animation spawns (PlayerOptionRebuild.cpp:98); never read
+PlayerOption	unread_110	unread_float_after_focus_state	1	src/PlayerStorage.hpp:49 float after unread_cleared_on_spawn, ctor 0; never read
+PlayerOption	unread_118	unread_word_after_unused_handle	1	src/PlayerStorage.hpp:51 dword before the motion callbacks, ctor 0; never read
+PlayerMotionParameters	unread_0c	unread_second_attract_radius	2	src/PlayerStorage.hpp:103 set to 70 like item_attract_radius (PlayerResetInitial.cpp:49); no accessor reads it
+PlayerWordFlags	bit_10	respawn_cancels_bullets	4	src/PlayerStorage.hpp:23 when set, the death state cancels bullets within 80 px at respawn (PlayerStateFrame4043.cpp:128); ECL 575 sets it
+PlayerInf	set_entity_flag_10	set_respawn_cancels_bullets	4	src/Player.hpp:98 writes entity_flags.fields.bit_10 (Player.cpp:21); called by ECL opcode 575 (EnemyStateExecuteOpcode.cpp:1966)
+PlayerInf	unread_20	unread_word_after_animation_file	1	src/Player.hpp:30 dword between animation_file and shot_animation_file_value, ctor 0 (Player.cpp:7); never read
+PlayerInf	unread_2240	unread_word_after_clock_scale	1	src/Player.hpp:56 dword before feedback, ctor 0 (Player.cpp:11); never read
+PlayerRecord	unread_58	unread_after_weapon_phase_length	1	src/PlayerRecord.hpp:37 between weapon_phase_length and stone_gauge, ctor 0 (PlayerRecord.cpp:32); never read
+EtamaArgInf	unread_18	unread_laser_float_a	1	src/ShotMetadata.hpp:13 first float after laser_width, ctor 0 (ShotMetadata.cpp:4); no ECL command writes or reads it
+EtamaArgInf	unread_1c	unread_laser_float_b	1	src/ShotMetadata.hpp:13 second float after laser_width, ctor 0; unread
+EtamaArgInf	unread_20	unread_laser_float_c	1	src/ShotMetadata.hpp:13 third float after laser_width, before laser_delay, ctor 0; unread
+EtamaArgInf	unread_3a	unread_after_spread_pattern	1	src/ShotMetadata.hpp:15 int16 after spread_pattern, ctor 0; unread
+EtamaArgInf	unread_48	unread_byte_after_command_index	1	src/ShotMetadata.hpp:18 char after initial_command_index, ctor 0; unread
+EtamaArgInf	unread_49	unread_bool	1	src/ShotMetadata.hpp:19 bool after that byte, ctor false; unread
+BombBaseInf	unread_04	unread_word_after_vtable	1	src/Bomb.hpp:22 first data word, ctor 0 (Bomb.cpp:6); no reader at +0x04 among bomb methods
+BombBaseInf	unread_78	unread_word_after_animations	1	src/Bomb.hpp:26 after bomb_animation, ctor 0; only the ctor touches +0x78
+BombBaseInf	unread_7c	unread_word_before_interpolation	1	src/Bomb.hpp:26 before interpolation, ctor 0; only the ctor touches +0x7c
+BombInf	unread_10	unread_word_after_task	1	src/Bomb.hpp:36 first BombInf word, ctor 0 (Bomb.cpp:20); never read
+BombInf	unread_2c	unread_word_after_age	1	src/Bomb.hpp:40 after age, ctor 0; only the ctor touches +0x2c
+BombInf	unread_30	unread_word_before_view_index	1	src/Bomb.hpp:40 before view_index, ctor 0; only the ctor touches +0x30
+SptInf	unread_04	unread_first_word	1	src/EclRuntime.hpp:122 first word after the vtable, ctor 0 (EclRuntimeLifetime.cpp:10); never read
+SptInf	unread_08	unread_second_word	1	src/EclRuntime.hpp:123 second word, ctor 0; never read
+EclInstruction	unread_0d	reserved_after_stack_drop	1	src/EclRuntime.hpp:24 instruction-header byte after stack_drop; the interpreter never reads it
+EclInstruction	unread_0e	reserved_tail	1	src/EclRuntime.hpp:25 last u16 of the 16-byte instruction header; never read
+SptResourceInf	fields_10c	unused_file_words	1	src/EclRuntime.hpp:97 64 words parallel to files[64], zeroed by the ctor (EclLoaderBase.cpp:6); no access at +0x10c
+EclFilePrefix	fields_08	reserved_after_include_size	1	src/EclLoaderBuffer.cpp:13 eight header bytes between include_size and subroutine_count; append() does not read them
+EclFilePrefix	fields_12	reserved_after_subroutine_count	1	src/EclLoaderBuffer.cpp:15 18 trailing header bytes after subroutine_count; unread
+EnemyMeshOwner	unread_04	unread_word_after_mesh	1	src/RenderMesh.hpp:34 word after mesh, default 0; never read
+EnemyState	unread_40	unread_float_after_slowdown	1	src/EnemyState.hpp:87 float after slowdown, zeroed at construction and reset (EnemyState.cpp:54); never read
+EnemyState	unread_260	unread_after_damage_flash	1	src/EnemyState.hpp:103 after damage_flash_timer, ctor 0 (EnemyState.cpp:20); never read
+EnemyCtrlInf	unread_c4	unread_word_after_names	1	src/EnemyController.hpp:37 after loaded_names, ctor 0 (EnemyControllerConstruction.cpp:7); never read
+EnemyCtrlInf	field_30	group	3	src/EnemyController.hpp:82 parameter name in the clear_matching declaration; the definition already calls it group (EnemySpawning.cpp:57)
+EffectMenuWindowInf	field_24	unread_pointer	1	src/EffectMenuWindow.hpp:38 stale static_assert: the member is already unread_pointer (line 22)
+StoneBaseInf	field_10	unread_reset_flag	1	src/StoneYellowFirstBehavior.inc:4 (and four sibling .inc files) stale uses: the Weapon.hpp:44 member is already unread_reset_flag
+AnimationFlags	word_04	state_flags	3	src/StageResourceObjectDraw.for.cpp:125 stale use: Animation.hpp:107 already renamed word_04 to state_flags
+SprtCtrlInf	original_parameter_10	unused_argument	1	src/SprtCtrlInf.hpp:178 create_uploaded_texture parameter; the only caller passes 0 (AnimationFilePostload.cpp:57) and the definition ignores it (AnimationFileTextureLoad562.cpp:23)
+SprtCtrlInf	draw_mesh_2425	draw_world_strip	4	src/SprtCtrlInf.hpp:250 builds a world matrix from scale and x/y/z rotation, sets D3DTS_WORLD and draws a triangle strip (AnimationDrawMesh2425.cpp:82); modes 24/25/47/48 (AnimationDrawBoss.cpp:123)
+::	animation_draw_color_490	animation_draw_color	4	src/AnimationDrawAccess.cpp:9 returns animation->base.color
+::	animation_draw_color_494	animation_draw_secondary_color	4	src/AnimationDrawAccess.cpp:13 returns animation->base.secondary_color
+::	multiply_color_255	multiply_color_normalized	4	src/AnimationDrawColorMath.cpp:13 returns a*b/255, the normalized counterpart of multiply_color_128_saturating
+SprtID	set_scale_58	set_secondary_scale	4	src/AnimationHandle.hpp:56 forwards to set_handle_secondary_scale (AnimationHandleScale.cpp:28), like SprtInf::set_secondary_scale
+SprtFuncBaseInf	slot_0c	on_release	4	src/AnimationCallback.hpp:13 called just before the callback object is freed (AnimationPoolRelease308.cpp:18); overrides stop or retire child animations (EffectPyramidLifetime.cpp:11)
+SprtFuncBaseInf	slot_14	unused_callback	1	src/AnimationCallback.hpp:16 sixth virtual; base returns 0, no override and no caller
+EffectChargePointInf	slot_0c	on_release	4	src/NativeParticleGridGroup.hpp:29 override: stops the 200 particle animations (AnimationParticleGridStop92.cpp:4)
+EffectPyramidInf	slot_0c	on_release	4	src/EffectPyramid.hpp:22 override: retires markers, center marker and driver (EffectPyramidLifetime.cpp:11)
+NativePolygonGroupOptions	unresolved_0c_to_24	unused_parameter_lanes	2	src/NativePolygonMotionGroup.hpp:16 view of EffectParameters size/angle/angle_step/color (+0x0c..+0x24); configure ignores them
+NativePolygonGroupOptions	control_24	length_bits	3	src/NativePolygonMotionGroup.hpp:17 EffectParameters::length lane at +0x24, copied raw (AnimationPolygonMotionGroup233.cpp:67)
+NativePolygonGroupOptions	choose_animation_28	follow_animation	4	src/NativePolygonMotionGroup.hpp:18 EffectParameters::enabled lane; copied to follow_animation, which picks the animation position over fixed_position (AnimationPolygonMotionGroup233.cpp:69)
+NativeRibbonGroupOptions	unresolved_0c_to_24	unused_parameter_lanes	2	src/NativeRibbonPolygonGroup.hpp:35 EffectParameters size/angle/angle_step/color lanes; unread
+NativeRibbonGroupOptions	control_24	length_bits	3	src/NativeRibbonPolygonGroup.hpp:36 EffectParameters::length lane, copied raw (AnimationRibbonGroupConfig252.cpp:14)
+NativeRibbonSoloGroupOptions	control_24	length_bits	3	src/AnimationRibbonSoloGroupConfig182.cpp:11 EffectParameters::length lane, copied raw (line 18)
+EffectLineSpark2Inf	control_b84	unread_length_bits	2	src/NativePolygonMotionGroup.hpp:30 stores the options length lane (AnimationPolygonMotionGroup233.cpp:67); never read; rename alias control_b84_float to unread_length
+EffectLineSparkInf	control_b48	unread_length_bits	2	src/NativeRibbonPolygonGroup.hpp:44 stores the options length lane (AnimationRibbonGroupConfig252.cpp:14); never read; rename alias control_b48_float to unread_length
+EffectFanSparkInf	control_3c8	unread_length_bits	2	src/NativeRibbonSoloGroup.hpp:10 stores the options length lane (AnimationRibbonSoloGroupConfig182.cpp:18); never read; rename alias control_3c8_float to unread_length
+NativeRibbonSegment	perimeter_00	perimeter	3	src/NativeRibbonPolygonGroup.hpp:20 60 points built by polar2 from radius and angle (AnimationRibbonSegmentDynamics538.cpp:36); same name as NativePolygonSegmentSlot::perimeter
+NativeRibbonSegment	color_cells_1e0	vertex_colors	3	src/NativeRibbonPolygonGroup.hpp:21 per-point colors filled by the palette initializers (AnimationRibbonPalette88.cpp:10); not colors: a local named colors aliases it (AnimationRibbonSoloSegmentDynamics697.cpp:15)
+NativeRibbonSegment	radius_2d0	radii	3	src/NativeRibbonPolygonGroup.hpp:22 per-point radius fed to polar2 (AnimationRibbonSegmentDynamics538.cpp:36); not radius: locals named radius alias it
+EffectLineEffectInf	token_31c	unread_effect_token	1	src/NativeRibbonTrailGroup.hpp:20 stores the configure token (AnimationRibbonTrailGroupPink382.cpp:12); never read; same name as EffectLineSpark2Inf's token
+::	construct_ribbon_points_60	construct_ribbon_perimeter	3	src/AnimationRibbonColorArrayCtor75.cpp:10 constructs NativeRibbonSegment's 60-point perimeter array
+::	construct_polygon_points_61	construct_polygon_perimeter	3	src/AnimationPolygonSegmentArrayCtor78.cpp:19 constructs NativePolygonSegmentSlot::perimeter (61 points)
+::	construct_ribbon_points_64	construct_trail_points	3	src/AnimationRibbonTrailColorArrayCtor75.cpp:8 constructs EffectLineEffectInf::points (64)
+::	construct_native_trail_colors_64	construct_trail_colors	3	src/AnimationRibbonTrailColorArrayCtor75.cpp:5 constructs EffectLineEffectInf::colors (64)
+NativeViewIndexOwner	view_index_6c4	view_index	3	src/NativeViewIndexOwner.hpp:9 SprtCtrlInf::select_view stores its argument here (NativeViewIndexOwner.cpp:6)
+FPSInf	time_40	unread_time	1	src/NativeWindowFrameClockView.hpp:20 double after estimated_fps_value; only the ctor writes +0x40
+FPSInf	time_48	second_unread_time	1	src/NativeWindowFrameClockView.hpp:20 following double; only the ctor writes +0x48
+NativeGlyphRenderJob	unresolved_2c	padding_before_callback	1	src/NativeGlyphRenderJob.hpp:20 never written; fills +0x2c so the 8-aligned std::function starts at +0x30
+AflDIB	unresolved_glyph_state_00	unread_leading_storage	1	src/NativeGlyphCanvasStorage.hpp:12 0x100 allocated bytes before format; no AflDIB method touches them
+ScreenInf	mode_10	effect_mode	3	src/NativeScreenEffect.hpp:11 initialize stores its mode (ScreenInitialize637.cpp:72) after choosing the callbacks; not mode: initialize's parameter is named mode
+SoundEffectDefinition	retained_10	unread_flag	1	src/SoundEffects.hpp:13 0 or 1 per row (SoundEffects.cpp); no reader of sound_effect_definitions+0x10
+InputDevice	retained_3d0	unread_word_after_raw	1	src/InputState.hpp:47 dword after the 256-byte raw buffer, ctor 0 (InputState.cpp:22); never read
+TitleInf	cursor_70	unused_cursor	1	src/TitleInf.hpp:46 second of four Cursor members; constructed but no title method touches +0x70
+TitleInf	unresolved_479	padding_after_music_loaded	1	src/TitleInf.hpp:58 three bytes between the atomic<bool> and the int32 track_count
+TitleInf	unresolved_5940	unread_words_after_wave	1	src/TitleInf.hpp:102 TitleQuadWords after wave_color, zero-constructed; no access at +0x5940
+TitleInf	unresolved_5950	unread_words_before_stone	1	src/TitleInf.hpp:102 second TitleQuadWords before last_stone; no access at +0x5950
+AsciiInf	animation_10	glyph_sprite	4	src/TextLine.hpp:66 ascii.anm script 0 (AsciiStartup.cpp:76); select_sprite per character draws each glyph (AsciiGlyphRender.cpp:93)
+AsciiInf	animation_5f4	unused_script_sprite	1	src/TextLine.hpp:67 initialized from ascii.anm script 98 (AsciiStartup.cpp:77) and never used again
+AsciiInf	animation_bd8	unused_sprite	1	src/TextLine.hpp:68 constructed only
+AsciiInf	draw_node_1a250	transition_draw_node	4	src/TextLine.hpp:97 registered at priority 61 with ascii_draw_transition_callback (AsciiStartup.cpp:72)
+AsciiInf	draw_node_1a254	layer2_draw_node	4	src/TextLine.hpp:98 priority 84, draws text layer 2 (AsciiStartup.cpp:73, AsciiFrame.cpp:96)
+AsciiInf	draw_node_1a258	layer3_draw_node	4	src/TextLine.hpp:99 priority 75, draws text layer 3 (AsciiStartup.cpp:74, AsciiFrame.cpp:103)
+AsciiInf	draw_node_1a25c	layer4_draw_node	4	src/TextLine.hpp:100 priority 85, draws text layer 4 (AsciiStartup.cpp:75, AsciiFrame.cpp:108)
+AsciiInf	set_field_1a1c8	set_text_color	4	src/TextLine.hpp:131 sets field_1a1c8, which becomes JapaneseStrInf::text_color (TextJobDraw.cpp:22, TextJobCache.cpp:71)
+AsciiInf	set_field_1a1d8	set_unread_style_word	1	src/TextLine.hpp:132 field_1a1d8 is only written (ctor, reset_style at FrontDrawSupport.cpp:46); no reader of +0x1a1d8
+AsciiInf	set_field_1a1e4	set_japanese_font	4	src/TextLine.hpp:130 sets field_1a1e4, the font JPrintf uses to match cached jobs and measure text (TextJobCache.cpp:64,95,97); default 2
+AsciiInf	field_1a1c8	text_color	4	not in inventory, renamed with set_text_color: src/TextLine.hpp:73 copied into job->text_color (TextJobDraw.cpp:22)
+AsciiInf	field_1a1d8	unread_style_word	1	not in inventory, renamed with its setter: src/TextLine.hpp:77 written by ctor and reset_style only
+AsciiInf	field_1a1e4	japanese_font	4	not in inventory, renamed with set_japanese_font: src/TextLine.hpp:80 JPrintf font (TextJobCache.cpp:64); AsciiInf::font is the ascii font
+StageScriptSet	animation_20	boss_name	4	src/StageDefinition.hpp:17 dialogue command 20 spawns it into boss_name_animation (DialogueExecuteFrame.cpp:370)
+StageScriptSet	animation_28	dialogue_portrait	4	src/StageDefinition.hpp:17 dialogue commands 1/2/31 spawn the enemy-side portrait and overlay from it (DialogueExecuteFrame.cpp:192,199,205)
+::	initial_session_78	starting_credits	4	src/GameControllerLoading.cpp:51 indexed by session.mode() and stored in session.credits on a new game (line 102)
+::	initial_table_218	bounded_minimum_by_mode	3	src/GameControllerLoading.cpp:52 per-mode value (x100) passed to session.table.set_bounded_minimum (line 131)
+::	initial_table_21c	bounded_maximum_by_mode	3	src/GameControllerLoading.cpp:53 per-mode value (x100) passed to session.table.set_bounded_maximum (line 132)
+GameInf	set_flag_23	set_unread_game_flag	1	src/GameController.hpp:38 writes game_flags bit 23 (GameControllerLoading.cpp:38), cleared on load; no instruction tests bit 23 of GameInf+0xe8
+PlayerShotRecord	words_58	reserved_after_callbacks	1	src/PlayerShotRecord.hpp:22 four sht-record words after hit_callback; no shot method reads +0x58..+0x64
+PlayerShotRecord	words_6c	reserved_tail	1	src/PlayerShotRecord.hpp:24 last three words of the 0x78-byte record; no reader of +0x6c..+0x74
+ArchiveEntry	reserved_0c	reserved_catalog_word	1	src/ArchiveOwner.hpp:15 fourth catalog word copied by parse_catalog (ArchiveOwner.cpp:75); nothing reads it
+StageResourceFileHeader	reserved_0c	reserved_after_script_offset	1	src/StageResource.hpp:26 header word before animation_name; unread
+StageResourceObjectParameters	reserved_0c	reserved_after_rotation	1	src/StageResource.hpp:41 float after rotation_y; unread
+StageResourceObjectParameters	reserved_10	reserved_before_bounds	1	src/StageResource.hpp:42 float before bounds_center; unread

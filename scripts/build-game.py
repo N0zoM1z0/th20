@@ -15,7 +15,9 @@ import argparse
 import importlib.util
 import json
 import struct
+import os
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 import sys
 import tomllib
 from pathlib import Path
@@ -25,11 +27,7 @@ OUT = ROOT / "build" / "game"
 GAME_PROFILE = ["/std:c++20", "/Od", "/Ob0", "/GS", "/Gy", "/Zl", "/arch:SSE2",
                 "/fp:precise", "/sdl", "/EHsc"]
 # Diagnostic variants of sources that already provide the same definitions.
-EXCLUDED_SOURCES = {
-    "src/BulletDrawRotationCxx14.cpp",
-    "src/BulletRunExtendedCommandsCxx14.cpp",
-    "src/StageResourceObjectDraw.for.cpp",
-}
+EXCLUDED_SOURCES: set[str] = set()
 LIBRARIES = [
     "libcmt.lib", "libcpmt.lib", "libvcruntime.lib", "libucrt.lib",
     "kernel32.lib", "user32.lib", "gdi32.lib", "ole32.lib", "oleaut32.lib",
@@ -71,7 +69,9 @@ def coff_symbols(data: bytes) -> tuple[list[tuple[str, int, int, int]], int, int
 
 def defined_symbols(path: Path) -> set[str]:
     records, _, _ = coff_symbols(path.read_bytes())
-    return {name for name, section, storage, _ in records if section > 0 and storage == 2}
+    # External (2) and translation-unit-local (3) definitions; an alias for a
+    # TU-local name would never bind anything.
+    return {name for name, section, storage, _ in records if section > 0 and storage in (2, 3)}
 
 
 def bind_member_views(source: Path, output: Path, views: dict[str, tuple[str, int]]) -> int:
@@ -196,7 +196,7 @@ def main() -> int:
                              "(a moved layout for position-independence checks)")
     args = parser.parse_args()
     product = OUT / "reordered" if args.reverse else OUT
-    units = tomllib.loads((ROOT / "config/match-units.toml").read_text())["units"]
+    units = load(ROOT / "scripts/project.py", "project").load_toml(ROOT / "config/match-units.toml")["units"]
     objects: dict[str, Path] = {}
     first_unit: dict[str, str] = {}
     for name, unit in units.items():
@@ -213,33 +213,40 @@ def main() -> int:
 
     failures = []
     if not args.no_build:
-        rebuild = stale("") & set(first_unit)
-        for source in sorted(rebuild):
-            print(f"rebuild {source}", flush=True)
-            result = subprocess.run([sys.executable, "scripts/build.py", "--unit", first_unit[source]],
-                                    cwd=ROOT, capture_output=True, text=True)
-            if result.returncode:
-                failures.append(source)
-                print(result.stdout[-2000:] + result.stderr[-2000:])
-                if not args.keep_going:
-                    return 1
-        for source in extra:
-            output = objects[source]
+        jobs = max(1, int(os.environ.get("TH20_COMPILER_SLOTS", "1")))
+        probe = load(ROOT / "scripts/project.py", "project")
+
+        def current(source: str, output: Path) -> bool:
             receipt = output.with_suffix(".receipt.json")
-            if output.is_file() and receipt.is_file():
-                inputs = json.loads(receipt.read_text()).get("inputs")
-                probe = load(ROOT / "scripts/project.py", "project")
-                if inputs == probe.source_fingerprint(ROOT / source):
-                    continue
+            if not (output.is_file() and receipt.is_file()):
+                return False
+            record = json.loads(receipt.read_text())
+            if record.get("inputs") != probe.source_fingerprint(ROOT / source):
+                return False
+            return all(Path(header).is_file() and probe.digest(Path(header)) == value
+                       for header, value in record.get("headers", {}).items())
+
+        tasks = []
+        for source in sorted(stale("") & set(first_unit)):
+            tasks.append((source, [sys.executable, "scripts/build.py", "--unit", first_unit[source]]))
+        for source in extra:
+            if not current(source, objects[source]):
+                tasks.append((source, [str(ROOT / "scripts/compile-probe.sh"), source,
+                                       str(objects[source].relative_to(ROOT)), *GAME_PROFILE]))
+
+        def run(task):
+            source, command = task
             print(f"compile {source}", flush=True)
-            result = subprocess.run([str(ROOT / "scripts/compile-probe.sh"), source,
-                                     str(output.relative_to(ROOT)), *GAME_PROFILE],
-                                    cwd=ROOT, capture_output=True, text=True)
-            if result.returncode:
-                failures.append(source)
-                print(result.stdout[-2000:] + result.stderr[-2000:])
-                if not args.keep_going:
-                    return 1
+            return source, subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
+
+        with ThreadPoolExecutor(jobs) as pool:
+            for source, result in pool.map(run, tasks):
+                if result.returncode:
+                    failures.append(source)
+                    print(result.stdout[-2000:] + result.stderr[-2000:])
+        if failures and not args.keep_going:
+            print(f"failed: {failures}")
+            return 1
     missing = [s for s, o in objects.items() if not o.is_file()]
     if missing or failures:
         print(f"missing objects: {missing}\nfailed: {failures}")

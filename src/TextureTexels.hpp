@@ -4,7 +4,7 @@
 
 namespace th20 {
 
-// Native x86 little-endian channel views; original struct tags are unknown.
+// Little-endian texel channel layouts; the original struct names are unknown.
 struct Texel1555 { std::uint16_t blue : 5, green : 5, red : 5, alpha : 1; };
 struct Texel4444 { std::uint16_t blue : 4, green : 4, red : 4, alpha : 4; };
 struct Texel8332 { std::uint16_t blue : 2, green : 3, red : 3, alpha : 8; };
@@ -15,8 +15,8 @@ static_assert(sizeof(Texel4444) == 2);
 static_assert(sizeof(Texel8332) == 2);
 static_assert(sizeof(Texel8888) == 4);
 
-// Null rgb returns without touching pixel or count. Otherwise both are valid;
-// count may alias an rgb component, preserving the native update order.
+// A null rgb returns without touching pixel or count. Otherwise both are
+// valid; count may alias an rgb component, so the update order matters.
 void accumulate_texel1555(std::uint32_t* rgb, const Texel1555* pixel,
                           std::uint32_t& count);
 void accumulate_texel4444(std::uint32_t* rgb, const Texel4444* pixel,

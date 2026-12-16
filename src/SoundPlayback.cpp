@@ -1,27 +1,26 @@
+#include "SystemProtocol.hpp"
 #include "SoundStream.hpp"
-#include "NativeCardClockViews.hpp"
+#include "WindowState.hpp"
 #include "EclDiagnostic.hpp"
 #include <cstdlib>
 
 namespace th20 {
 
 // Both settings are written from the configuration at 0x004E0FC0.
-std::int32_t music_volume;
-std::int32_t effect_volume;
 
-TrackFormat* WaveReader::get_format() const {
+TrackFormat* CWaveFile::get_format() const {
     return format;
 }
 
-DWORD WaveReader::saved_position() const {
+DWORD CWaveFile::saved_position() const {
     return paused_offset;
 }
 
-DWORD WaveReader::file_position() {
+DWORD CWaveFile::file_position() {
     return SetFilePointer(file, 0, nullptr, FILE_CURRENT);
 }
 
-HRESULT WaveReader::reopen(TrackFormat* track, DWORD offset) {
+HRESULT CWaveFile::reopen(TrackFormat* track, DWORD offset) {
     if (memory_mode)
         return E_FAIL;
     if (file == INVALID_HANDLE_VALUE)
@@ -36,7 +35,7 @@ HRESULT WaveReader::reopen(TrackFormat* track, DWORD offset) {
     return S_OK;
 }
 
-WaveReader* CSound::get_wave() const {
+CWaveFile* CSound::get_wave() const {
     return wave;
 }
 
@@ -77,7 +76,7 @@ HRESULT CSound::reset_positions() {
 }
 
 void CSound::fade_out(float seconds) {
-    fade_type = 1;
+    fade_type = sound_fade_type::fade_out;
     int frames = static_cast<int>(seconds * 60.0f);
     fade_progress = frames;
     fade_total = frames;
@@ -103,7 +102,7 @@ HRESULT CSound::pause() {
     playing = FALSE;
     paused = TRUE;
     result |= buffers[0]->Stop();
-    pause_time = native_card_window_time_5b6758.current_seconds_41cb10();
+    pause_time = window_state.current_seconds();
     wave->paused_offset = wave->file_position() - wave->format->file_offset;
     wave->close_file();
     return result;
@@ -118,14 +117,14 @@ HRESULT CSound::resume() {
     reopen(wave->get_format(), wave->saved_position());
     IDirectSoundBuffer* buffer = buffers[0];
     playing = TRUE;
-    const double now = native_card_window_time_5b6758.current_seconds_41cb10();
+    const double now = window_state.current_seconds();
     accumulated_pause = now - pause_time + accumulated_pause;
     return buffer->Play(0, priority, play_flags);
 }
 
 HRESULT CSound::set_volume(std::int32_t volume) {
-    float scale = static_cast<float>(music_volume) / 100.0f;
-    if (music_volume) {
+    float scale = static_cast<float>(process_sound.music_level) / 100.0f;
+    if (process_sound.music_level) {
         scale = 1.0f - scale;
         scale *= scale;
         scale = 1.0f - scale;
@@ -151,16 +150,16 @@ HRESULT CSound::play(DWORD new_priority, DWORD flags, DWORD offset) {
             return result;
         reset_positions();
     }
-    fade_type = 0;
+    fade_type = sound_fade_type::none;
     fade_progress = 0;
     fade_total = 0;
     set_volume(0);
     playing = TRUE;
     priority = new_priority;
     play_flags = flags;
-    field_30 = 0;
-    start_time = native_card_window_time_5b6758.current_seconds_41cb10();
-    field_50 = 0;
+    unread_play_word = 0;
+    start_time = window_state.current_seconds();
+    unread_play_time = 0;
     accumulated_pause = 0;
     pause_time = 0;
     return buffer->Play(0, new_priority, flags);
@@ -173,8 +172,8 @@ void SoundEffectChannel::play(std::int32_t value) {
     buffer->SetCurrentPosition(0);
     buffer->SetPan(value);
     pan = value;
-    float scale = static_cast<float>(effect_volume) / 100.0f;
-    if (effect_volume) {
+    float scale = static_cast<float>(process_sound.effect_level) / 100.0f;
+    if (process_sound.effect_level) {
         scale = 1.0f - scale;
         scale = scale * scale * scale;
         scale = 1.0f - scale;

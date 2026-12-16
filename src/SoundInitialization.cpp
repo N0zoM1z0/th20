@@ -6,7 +6,7 @@
 
 namespace th20 {
 
-// Native 72-entry file table at 0x005AEDF0, in resource loading order.
+// 72-entry sound file table (0x005AEDF0), in resource loading order.
 const char* sound_effect_files[72] = {
     "se_plst00.wav", "se_enep00.wav", "se_pldead00.wav", "se_power0.wav",
     "se_power1.wav", "se_tan00.wav", "se_tan01.wav", "se_tan02.wav",
@@ -30,7 +30,7 @@ const char* sound_effect_files[72] = {
 
 std::int32_t SoundInf::initialize(HWND owner_window) {
     requests.fill({-1, 0, {}});
-    device_owner = process_allocator->allocate_object<SoundDeviceOwner>(
+    device_owner = process_allocator->allocate_object<CSoundManager>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\sound.cpp:255 CSoundManager");
     if (FAILED(device_owner->initialize(owner_window, DSSCL_PRIORITY, 2, 44100, 16))) {
         report_log_message(&diagnostic_log, "DirectSound \x83I\x83u\x83W\x83""F\x83N\x83g\x82\xcc\x8f\x89\x8a\xfa\x89\xbb\x82\xaa\x8e\xb8\x94s\x82\xb5\x82\xbd\x82\xe6\r\n");

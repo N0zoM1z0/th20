@@ -1,20 +1,21 @@
 #include "PlayerStorage.hpp"
 namespace th20 {
 DamageHandle::DamageHandle(std::uint32_t initial):value(initial) {}
+FVector& PlayerOption::previous_position_ref() { return previous_position; }
 PlayerOption::PlayerOption() noexcept
-    : state(0),field_d8(0),field_f4(0),field_f8(0),field_fc(0),state_100{},
-      field_108(0),field_10c(0),field_110(0),field_118(0),field_11c(0),field_120(0),
+    : state(0),unread_float_after_orbit(0),unread_word_after_motion_timer(0),option_index(0),snap_frames(0),focus_state{},
+      unread_cleared_on_rebuild(0),unread_cleared_on_spawn(0),unread_float_after_focus_state(0),unread_word_after_unused_handle(0),focused_motion(0),unfocused_motion(0),
       player_index(0),context(nullptr) {}
 PlayerFeedback::PlayerFeedback()
-    : field_30(0),field_34(0),field_38(0),field_3c(0),enabled(0),player_index(0),context(nullptr) {}
+    : latest_combo(0),displayed_combo(0),combo_count(0),max_combo(0),enabled(0),player_index(0),context(nullptr) {}
 PlayerCollisionBounds::PlayerCollisionBounds():normal_radius(0),focus_radius(0) {}
 PlayerMotionParameters::PlayerMotionParameters() noexcept
-    :field_00(0),field_04(0),field_08(0),field_0c(0),field_10(0) {}
+    :item_attract_speed(0),item_collect_radius(0),item_attract_radius(0),unread_second_attract_radius(0),collection_line_y(0) {}
 PlayerShotPool::PlayerShotPool() noexcept {}
 PlayerShotController::PlayerShotController()
-    :field_12460(0),field_12464(0),counters_12468{},counters_124e0{},field_12558(0),
-     flags_1255c{},field_12564(0),field_12578(0),byte_1257c(0),player_index(0),context(nullptr) {}
-std::int32_t PlayerFeedback::count_value() { return static_cast<std::int32_t>(field_38); }
+    :last_shot_identifier(0),active_shot_count(0),group_shot_counts{},group_shots{},shot_data(0),
+     shot_flags{},spread(0),unread_shot_state(0),unread_shot_byte(0),player_index(0),context(nullptr) {}
+std::int32_t PlayerFeedback::count_value() { return static_cast<std::int32_t>(combo_count); }
 void PlayerFeedback::operator+=(std::int32_t amount) { Timer::add(amount); }
 void PlayerFeedback::record_hit(std::int32_t amount) {
     // Advance the timer before reading its capped value.
@@ -23,10 +24,10 @@ void PlayerFeedback::record_hit(std::int32_t amount) {
     }
     Timer& timer = *this;
     if (timer.greater_than(30)) Timer::operator=(30);
-    ++field_38;
-    field_30 = field_38;
-    if (static_cast<std::int32_t>(field_3c) < static_cast<std::int32_t>(field_30))
-        field_3c = field_30;
+    ++combo_count;
+    latest_combo = combo_count;
+    if (static_cast<std::int32_t>(max_combo) < static_cast<std::int32_t>(latest_combo))
+        max_combo = latest_combo;
 }
 
 }

@@ -5,14 +5,14 @@
 #include "Vector2.hpp"
 #include <array>
 
-class EffectLineStoneInf : public th20::AnimationCallback {
+class EffectLineStoneInf : public th20::SprtFuncBaseInf {
 public:
     std::array<th20::Vector2,80> points;
     std::array<th20::PackedColor,80> colors;
     float angle, turn;
     th20::Timer timer;
     std::int32_t token;
-    explicit EffectLineStoneInf(th20::Animation* owner);
+    explicit EffectLineStoneInf(th20::SprtInf* owner);
     std::int32_t update() override;
     std::int32_t draw() override;
     std::int32_t configure(const th20::EffectParameters& parameters, std::int32_t id);

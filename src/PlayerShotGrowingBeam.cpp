@@ -3,12 +3,11 @@
 #include "DamageRegion.hpp"
 #include "MotionMath.hpp"
 namespace th20 {
-extern const float native_two;
-std::int32_t PlayerShot::update_growing_beam() {
+std::int32_t ShotInf::update_growing_beam() {
     auto& movement=motion;
     movement.accelerate(0.1f);
     float length=16.0f;
-    auto& handle=handle_18;
+    auto& handle=animation;
     auto* animation=handle.find_child(9,0);
     if (animation) {
         animation->set_scale_x(motion.speed()+animation->scale_x_value());
@@ -16,17 +15,17 @@ std::int32_t PlayerShot::update_growing_beam() {
     }
     auto* region=damage.resolve();
     if (region) {
-        Vector3 position;
+        FVector position;
         Vector2 dimensions;
-        normalize_to_length(position,motion.motion_vector(),-length/native_two);
+        normalize_to_length(position,motion.motion_vector(),-length/2.0f);
         position+=motion.position_ref();
         region->set_position(position);
         region->set_angle(static_cast<float>(motion.angle_ref()));
         dimensions={length,28.0f};
         region->set_dimensions(dimensions);
-        region->set_damage(field_ac);
+        region->set_damage(damage_amount);
     }
-    auto& clock=timer_1c;
+    auto& clock=age;
     if (clock.at_least(130)) return 1;
     return 0;
 }

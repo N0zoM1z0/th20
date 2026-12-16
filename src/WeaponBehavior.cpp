@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "Weapon.hpp"
 #include "Player.hpp"
 #include "PlayerRecord.hpp"
@@ -8,12 +9,12 @@
 namespace th20 {
 
 std::int32_t PlayerRecord::clamped_phase_bonus() {
-    field_a8 = std::clamp(field_a8, 0, 100);
-    return field_a8;
+    weapon_phase_bonus = std::clamp(weapon_phase_bonus, 0, 100);
+    return weapon_phase_bonus;
 }
 
 std::int32_t weapon_phase_duration() {
-    std::int32_t duration = player_record(0)->clamped_field_54() * 1200 / 100;
+    std::int32_t duration = player_record(0)->clamped_weapon_phase_length() * 1200 / 100;
     return player_record(0)->clamped_phase_bonus() * duration / 100 + duration;
 }
 
@@ -26,8 +27,8 @@ std::uint8_t weapon_shooting_suppressed() {
 using namespace th20;
 
 void StoneBaseInf::reset() {
-    timer_14 = 0;
-    timer_24 = 0;
+    phase_timer = 0;
+    shot_idle_timer = 0;
     active = 0;
     passive = 0;
 }
@@ -45,21 +46,21 @@ void StoneBaseInf::initialize_unfocused_option(PlayerOption*, int) {}
 void StoneBaseInf::update_focused_option(PlayerOption*, int) {}
 void StoneBaseInf::update_unfocused_option(PlayerOption*, int) {}
 void StoneBaseInf::initialize_passive() {}
-void StoneBaseInf::update_main() {}
+void StoneBaseInf::CalcMain() {}
 void StoneBaseInf::update_focused() {}
 void StoneBaseInf::update_unfocused() {}
-void StoneBaseInf::update_passive() { passive = 0; }
+void StoneBaseInf::CalcSub() { passive = 0; }
 int StoneBaseInf::script_variant() { return 0; }
 void StoneBaseInf::start_phase() {}
-int StoneBaseInf::update_phase() { return 0; }
+int StoneBaseInf::OnStoneAttack() { return 0; }
 int StoneBaseInf::end_phase() { active = 0; return 0; }
 int StoneBaseInf::cancel_phase() { return 0; }
-const Vector3* StoneBaseInf::phase_position() { return nullptr; }
+const FVector* StoneBaseInf::phase_position() { return nullptr; }
 int StoneBaseInf::shot_script_index() {
     switch (role) {
-    case 0: return stone_id * 20 + player_record(0)->available_option_count();
-    case 1: return stone_id * 20 + player_record(0)->available_option_count() + 5;
-    case 2: return stone_id * 20 + player_record(0)->available_option_count() + 10;
+    case stone_role::main: return stone_id * 20 + player_record(0)->available_option_count();
+    case stone_role::unfocused: return stone_id * 20 + player_record(0)->available_option_count() + 5;
+    case stone_role::focused: return stone_id * 20 + player_record(0)->available_option_count() + 10;
     default: return 0;
     }
 }

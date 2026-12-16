@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "DialogueText.hpp"
 
 #include "Animation.hpp"
@@ -9,53 +10,53 @@
 namespace th20 {
 
 namespace dialogue_frame {
-void __fastcall play_text_ready_event(AnimationHandle& handle) {
-    handle.update_descendants_event_44f0d0(2);
+void __fastcall play_text_ready_event(SprtID& handle) {
+    handle.update_descendants_event(2);
 }
 }
 
 std::uint32_t InputButtonState::replay_held_frame_count(std::uint32_t index) const {
-    return replay_current_bits(1u << index) ? retained_218[index] : 0;
+    return replay_current_bits(1u << index) ? replay_held_frames[index] : 0;
 }
 
-void Dialogue::retire_box() {
-    handle_6c.retire();
+void MsgInf::retire_box() {
+    box.retire();
 }
 
-void Dialogue::size_box(float width, std::int32_t) {
+void MsgInf::size_box(float width, std::int32_t) {
     int ordinal = 0;
-    Animation* child;
+    SprtInf* child;
     do {
-        child = handle_6c.find_child(-1, ordinal);
+        child = box.find_child(-1, ordinal);
         if (child) {
-            child->variables().field_10 = width + 16.0f;
+            child->variables().float_var0 = width + 16.0f;
         }
         ++ordinal;
     } while (child);
 }
 
-void Dialogue::rebuild_box(float x, float y, float width, std::int32_t style) {
+void MsgInf::rebuild_box(float x, float y, float width, std::int32_t style) {
     retire_box();
-    Vector3 position(x, y, 0.0f);
-    handle_6c = current_front->front_animation_file()->spawn("front", style + 270, position, 0.0f, -1, nullptr);
+    FVector position(x, y, 0.0f);
+    box = current_front->front_animation_file()->spawn("front", style + 270, position, 0.0f, -1, nullptr);
     int ordinal = 0;
-    Animation* child;
+    SprtInf* child;
     do {
-        child = handle_6c.find_child(-1, ordinal);
+        child = box.find_child(-1, ordinal);
         if (child) {
-            child->variables().field_10 = width;
+            child->variables().float_var0 = width;
         }
         ++ordinal;
     } while (child);
-    field_13c = style;
+    box_style = style;
 }
 
 void FrontInf::spawn_dialogue_marker() {
-    handle_104 = front_animation_file()->spawn("front", 48, -1, nullptr);
+    dialogue_marker_handle = front_animation_file()->spawn("front", 48, -1, nullptr);
 }
 
-void GameController::mark_dialogue_complete() {
-    game_flags.bits |= 0x20000u;
+void GameInf::mark_dialogue_complete() {
+    game_flags.bits |= game_flag::dialogue_complete;
 }
 
 } // namespace th20

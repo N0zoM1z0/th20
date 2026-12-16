@@ -1,10 +1,9 @@
+#include "SystemProtocol.hpp"
 #include "Graphics.hpp"
 #include "GraphicsPasses.hpp"
 #include "WindowState.hpp"
-#include "NativeWindowFrameScheduleView.hpp"
-#include "NativeCardClockViews.hpp"
-#include "NativeGlyphFontResources.hpp"
-#include "AnimationRendererStorage.hpp"
+#include "GlyphFontResources.hpp"
+#include "SprtCtrlInf.hpp"
 #include "FunctionChainController.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "DiagnosticLog.hpp"
@@ -27,21 +26,17 @@ std::int32_t initialize_legacy_joysticks();
 void clear_keyboard_toggles();
 std::int32_t initialize_direct3d();
 std::int32_t configure_graphics_device(std::int32_t);
-void window_frame_initialize_41a2c0();
-std::int32_t shutdown_graphics_4dd490(Graphics*);
+void window_frame_initialize();
+std::int32_t shutdown_graphics(Graphics*);
 
-struct NativeFrameGraphicsView {
-    void frame_recover_4dd840();
-};
-
-// These specializations own the complete native renderer, not the borrowed view.
-extern template AnimationRendererStorage* DiagnosticAllocator::allocate_object<AnimationRendererStorage>(const char*);
-extern template void DiagnosticAllocator::release_object<AnimationRendererStorage>(AnimationRendererStorage*);
-extern template void DiagnosticAllocator::release_object<FunctionChainController>(FunctionChainController*);
+// Renderer and function-chain allocator instantiations.
+extern template SprtCtrlInf* DiagnosticAllocator::allocate_object<SprtCtrlInf>(const char*);
+extern template void DiagnosticAllocator::release_object<SprtCtrlInf>(SprtCtrlInf*);
+extern template void DiagnosticAllocator::release_object<FuncCtrlInf>(FuncCtrlInf*);
 
 } // namespace th20
 
-// The original WinMain at 0x0041E7D0, entered from the static CRT's
+// WinMain (0x0041E7D0), entered from the static CRT's
 // WinMainCRTStartup (it reads the narrow command line).
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int) {
     using namespace th20;
@@ -57,7 +52,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int) {
         auto* allocator = new DiagnosticAllocator;
         process_allocator = allocator;
     }
-    DebugMemoryResource resource;
+    debug_memory_resource resource;
     std::pmr::set_default_resource(&resource);
     report_log_message(&diagnostic_log, "\x93\x8c\x95\xfb\x93\xae\x8d\xec\x8bL\x98^ --------------------------------------------- \r\n");
     if (initialize_instance_mutex(instance) == -1)
@@ -72,12 +67,11 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int) {
     initialize_legacy_joysticks();
     clear_keyboard_toggles();
     show_startup_dialog(instance);
-    if (window_state.flags.bits.field_3_4)
+    if (window_state.flags.bits.startup_dialog_state)
         goto cleanup;
     window_state.display_mode_value = process_graphics.configuration.saved_display_mode;
-    // Native startup discards the result of the shared all-ones return
-    // helper. numeric_limits::max is an independently identified folded
-    // source identity; the original spelling at this call remains unknown.
+    // The game calls an all-ones helper here and discards the result; its
+    // source form is unknown.
     (void)(std::numeric_limits<std::uint32_t>::max)();
     initialize_glyph_fonts();
 
@@ -88,9 +82,9 @@ restart:
         goto cleanup;
     if (window_state.initialize_graphics_device())
         goto cleanup;
-    process_chain = process_allocator->allocate_object<FunctionChainController>(
+    process_chain = process_allocator->allocate_object<FuncCtrlInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\main.cpp:172 FuncCtrlInf");
-    current_animation_pool = process_allocator->allocate_object<AnimationRendererStorage>(
+    current_animation_pool = process_allocator->allocate_object<SprtCtrlInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\core\\main.cpp:173 SprtCtrlInf");
     if (!process_graphics.windowed() || process_graphics.uses_desktop_display_mode()) {
         WINNLSEnableIME(nullptr, FALSE);
@@ -98,10 +92,10 @@ restart:
         SetCursor(nullptr);
     }
     window_state.clock_offset = 0;
-    window_state.next_update_time = reinterpret_cast<NativeCardWindowTimeView&>(window_state).current_seconds_41cb10();
+    window_state.next_update_time = window_state.current_seconds();
     window_state.current_time = window_state.next_update_time;
     window_state.previous_time = window_state.current_time;
-    window_state.current_draw_time = reinterpret_cast<NativeCardWindowTimeView&>(window_state).current_seconds_41cb10();
+    window_state.current_draw_time = window_state.current_seconds();
     window_state.previous_draw_time = window_state.current_draw_time;
     bring_window_to_foreground(window_state.window);
     status = register_graphics_chain();
@@ -129,25 +123,25 @@ restart:
                 if (window_state.needs_device_reset())
                     goto reset_device;
                 if (window_state.flags.bits.unlimited) {
-                    status = reinterpret_cast<NativeWindowFrameScheduleView&>(window_state).frame_controller_step_419c20();
+                    status = window_state.run_frame_scheduled();
                     if (status)
                         goto retire;
                 } else if (process_graphics.presentation.PresentationInterval == D3DPRESENT_INTERVAL_ONE &&
                            !process_graphics.configuration.frame_skip) {
-                    status = reinterpret_cast<NativeWindowFrameScheduleView&>(window_state).frame_controller_paced_41a030();
+                    status = window_state.run_frame_vsync();
                     if (status)
                         goto retire;
                 } else {
-                    status = reinterpret_cast<NativeWindowFrameScheduleView&>(window_state).frame_controller_no_wait_419de0();
+                    status = window_state.run_frame_fixed_step();
                     if (status)
                         goto retire;
                 }
-                process_graphics.flags.bit3 = 0;
+                process_graphics.flags.device_recreated = 0;
             } else if (cooperative == D3DERR_DEVICENOTRESET) {
         reset_device:
                 window_state.set_reset_delay(10);
                 if (window_state.needs_device_reset()) {
-                    if (window_state.display_mode() <= 2) {
+                    if (window_state.display_mode() <= display_mode::fullscreen_large) {
                         GetWindowRect(window_state.window, &process_graphics.window_rectangle);
                         process_graphics.presentation.Windowed = FALSE;
                         if (!process_graphics.configuration.alternate_pixel_format)
@@ -161,17 +155,17 @@ restart:
                     }
                     window_state.compute_layout(0);
                 }
-                reinterpret_cast<NativeFrameGraphicsView&>(process_graphics).frame_recover_4dd840();
-                current_animation_pool->frame_lost_41dbe0();
+                process_graphics.release_surface_targets();
+                current_animation_pool->frame_lost();
                 if (configure_graphics_device(1))
                     goto retire;
-                window_frame_initialize_41a2c0();
-                current_animation_pool->frame_restored_41d9f0();
-                process_graphics.reset_countdown = 3;
-                process_graphics.flags.bit3 = 1;
+                window_frame_initialize();
+                current_animation_pool->frame_restored();
+                process_graphics.device_reset_status = 3;
+                process_graphics.flags.device_recreated = 1;
                 if (window_state.needs_device_reset()) {
                     process_graphics.apply_render_offset();
-                    if (window_state.display_mode() == 8 || window_state.display_mode() == 9) {
+                    if (window_state.display_mode() == display_mode::desktop_snapped || window_state.display_mode() == display_mode::desktop_stretched) {
                         SetWindowLongW(window_state.window, GWL_STYLE, 0);
                         ShowWindow(window_state.window, SW_SHOW);
                         int width = window_state.client_width;
@@ -183,7 +177,7 @@ restart:
                         do {} while (ShowCursor(FALSE) >= 0);
                         SetCursor(nullptr);
                         window_state.cursor_latch = 0;
-                    } else if (window_state.display_mode() == 3) {
+                    } else if (window_state.display_mode() == display_mode::windowed_small) {
                         SetWindowLongW(window_state.window, GWL_STYLE, WS_VISIBLE | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX);
                         int width = GetSystemMetrics(SM_CXFIXEDFRAME) * 2 + window_state.client_width;
                         int height = GetSystemMetrics(SM_CYFIXEDFRAME) * 2 + window_state.client_height + GetSystemMetrics(SM_CYCAPTION);
@@ -204,36 +198,36 @@ restart:
                     }
                 }
                 GetWindowRect(window_state.window, &process_graphics.window_rectangle);
-                process_graphics.create_surface_targets_4dbd70();
+                process_graphics.create_surface_targets();
                 window_state.set_device_reset(0);
             }
         }
     }
 retire:
     process_graphics.configuration.saved_display_mode = window_state.display_mode();
-    if (process_graphics.configuration.saved_display_mode >= 3) {
+    if (process_graphics.configuration.saved_display_mode >= display_mode::windowed_small) {
         GetWindowRect(window_state.window, &process_graphics.window_rectangle);
         process_graphics.configuration.saved_window_x = process_graphics.window_rectangle.left;
         process_graphics.configuration.saved_window_y = process_graphics.window_rectangle.top;
     }
-    shutdown_graphics_4dd490(&process_graphics);
+    shutdown_graphics(&process_graphics);
     process_allocator->release_object(process_chain);
     process_chain = nullptr;
 cleanup:
     process_sound.shutdown();
-    process_allocator->release_object(static_cast<AnimationRendererStorage*>(current_animation_pool));
+    process_allocator->release_object(current_animation_pool);
     current_animation_pool = nullptr;
-    if (process_graphics.resource_19c) {
-        process_graphics.resource_19c->Release();
-        process_graphics.resource_19c = nullptr;
+    if (process_graphics.scene_target) {
+        process_graphics.scene_target->Release();
+        process_graphics.scene_target = nullptr;
     }
-    if (process_graphics.resource_1a0) {
-        process_graphics.resource_1a0->Release();
-        process_graphics.resource_1a0 = nullptr;
+    if (process_graphics.overlay_target) {
+        process_graphics.overlay_target->Release();
+        process_graphics.overlay_target = nullptr;
     }
-    if (process_graphics.resource_1a4) {
-        process_graphics.resource_1a4->Release();
-        process_graphics.resource_1a4 = nullptr;
+    if (process_graphics.back_buffer) {
+        process_graphics.back_buffer->Release();
+        process_graphics.back_buffer = nullptr;
     }
     process_graphics.release_device();
     process_graphics.release_direct3d();
@@ -256,7 +250,7 @@ cleanup:
             }
             ++restart_messages;
         }
-        process_graphics.flags.bits5_6 = 0;
+        process_graphics.flags.shutdown_request = 0;
         goto restart;
     }
     {

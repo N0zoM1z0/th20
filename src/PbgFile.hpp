@@ -2,8 +2,7 @@
 #include <cstdint>
 #include "Win32FileApi.hpp"
 
-// Names and class tags are native RTTI evidence. Operation and field names,
-// access visibility and original header spelling remain inferred.
+// Class names come from RTTI; operation and field names are inferred.
 namespace Pbg {
 class IFile {
 public:
@@ -33,6 +32,6 @@ public:
     DWORD access;
 };
 static_assert(sizeof(void*)!=4 || sizeof(File)==12);
-// Native CP932/module-prefix conversion; failures retain the observed contract.
+// Converts a CP932 name to a wide path with the module prefix.
 void convert_filename(wchar_t* destination,const char* name);
 } // namespace Pbg

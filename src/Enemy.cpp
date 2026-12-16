@@ -1,22 +1,23 @@
+#include "GameplayProtocol.hpp"
 #include "Enemy.hpp"
 #include "EnemyController.hpp"
 #include "Context.hpp"
 
 using namespace th20;
 
-EnemyInf::EnemyInf() noexcept : EclManager(), flags{}, controller_link(this), state(),
+EnemyInf::EnemyInf() noexcept : SptInf(), flags{}, controller_link(this), state(),
     spawn_parameters(), children(), parent_link(), callback(nullptr),
     player_index(0), context(nullptr) {}
 
-Enemy* EnemyInf::parent() { return parent_link.owner_value()->node_value(); }
+EnemyInf* EnemyInf::parent() { return parent_link.owner_value()->node_value(); }
 
-Vector3& EnemyInf::position_ref() { return state.motion_110.position_ref(); }
+FVector& EnemyInf::position_ref() { return state.combined_motion.position_ref(); }
 
-bool EnemyInf::bomb_drop_disabled() { return (state.flags.word_08 >> 5) & 1u; }
+bool EnemyInf::bomb_drop_disabled() { return (state.flags.extra_state_word >> enemy_extra_flag::special_drop_forfeited_bit) & 1u; }
 
-AnimationFile* EnemyInf::animation_file(std::int32_t index) {
+SprtGroupInf* EnemyInf::animation_file(std::int32_t index) {
     auto* controller = context->enemy_controller();
     return controller->animation_file(index);
 }
 
-bool EnemyInf::damage_marked() { return (state.flags.word_08 >> 4) & 1u; }
+bool EnemyInf::damage_marked() { return (state.flags.extra_state_word >> enemy_extra_flag::damage_marked_bit) & 1u; }

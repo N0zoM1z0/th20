@@ -5,8 +5,8 @@
 namespace th20 {
 
 void Graphics::reset_view_selection() {
-    field_b08 = -2;
-    field_b0c = 0;
+    current_scene = -2;
+    next_scene = 0;
 }
 
 // Both branches request the same "dummy" track; preloaded music uses the
@@ -23,18 +23,18 @@ std::int32_t Graphics::stop_background_music() {
 // Every viewport keeps its pixel rectangle as unsigned D3D fields and its
 // clip bounds as floats; the original repeats this conversion inline.
 #define TH20_VIEWPORT_BOUNDS(state)                                                        \
-    (state)->bounds_11c.x = static_cast<float>((state)->adjusted_viewport.x);              \
-    (state)->bounds_11c.y = static_cast<float>((state)->adjusted_viewport.y);              \
-    (state)->bounds_124.x = static_cast<float>((state)->adjusted_viewport.x) +             \
+    (state)->clip_min.x = static_cast<float>((state)->adjusted_viewport.x);              \
+    (state)->clip_min.y = static_cast<float>((state)->adjusted_viewport.y);              \
+    (state)->clip_max.x = static_cast<float>((state)->adjusted_viewport.x) +             \
                             static_cast<float>((state)->adjusted_viewport.width);          \
-    (state)->bounds_124.y = static_cast<float>((state)->adjusted_viewport.y) +             \
+    (state)->clip_max.y = static_cast<float>((state)->adjusted_viewport.y) +             \
                             static_cast<float>((state)->adjusted_viewport.height)
 
 void Graphics::initialize_viewports() {
     ViewportState* state = &viewports[2];
-    state->vector_00 = Vector3(0.0f, 0.0f, 0.0f);
-    state->vector_0c = Vector3(0.0f, 0.0f, 0.0f);
-    state->vector_18 = Vector3(0.0f, 1.0f, 0.0f);
+    state->position = FVector(0.0f, 0.0f, 0.0f);
+    state->facing = FVector(0.0f, 0.0f, 0.0f);
+    state->up = FVector(0.0f, 1.0f, 0.0f);
     state->field_of_view = 3.14159274f / 6.0f;
     state->viewport.x = 0;
     state->viewport.y = 0;
@@ -42,11 +42,11 @@ void Graphics::initialize_viewports() {
     state->viewport.height = window_state.scaled_height;
     state->viewport.min_z = 0.0f;
     state->viewport.max_z = 1.0f;
-    state->field_f8 = 2;
-    state->vector_3c = Vector3(0.0f, 0.0f, 0.0f);
-    state->vector_48 = Vector3(0.0f, 0.0f, 0.0f);
-    state->field_58 = window_state.scaled_width;
-    state->field_5c = window_state.scaled_height;
+    state->unread_kind = 2;
+    state->position_offset = FVector(0.0f, 0.0f, 0.0f);
+    state->facing_offset = FVector(0.0f, 0.0f, 0.0f);
+    state->unread_target_width = window_state.scaled_width;
+    state->unread_target_height = window_state.scaled_height;
     state->offset_x = 0;
     state->offset_y = 0;
     state->adjusted_viewport = state->viewport;
@@ -55,11 +55,11 @@ void Graphics::initialize_viewports() {
     state->adjusted_viewport.width = window_state.scaled_width;
     state->adjusted_viewport.height = window_state.scaled_height;
     TH20_VIEWPORT_BOUNDS(state);
-    recompute_current_4da1f0(state, &state->viewport);
+    recompute_current(state, &state->viewport);
 
     state = &viewports[0];
     *state = viewports[2];
-    state->field_f8 = 0;
+    state->unread_kind = 0;
     state->offset_x = 0;
     state->offset_y = 0;
     state->viewport.x = window_state.scaled_width / 2 - static_cast<std::int32_t>((384.0f + 32.0f) / 2.0f);
@@ -68,11 +68,11 @@ void Graphics::initialize_viewports() {
     state->viewport.height = static_cast<std::int32_t>(448.0f + 32.0f);
     state->adjusted_viewport = state->viewport;
     TH20_VIEWPORT_BOUNDS(state);
-    recompute_current_4da1f0(state, &state->viewport);
+    recompute_current(state, &state->viewport);
 
     state = &viewports[1];
     *state = viewports[0];
-    state->field_f8 = 1;
+    state->unread_kind = 1;
     state->offset_x = 0;
     state->offset_y = 0;
     state->viewport.x = static_cast<std::int32_t>((640.0f - 384.0f) / 2.0f * window_state.scale);
@@ -81,11 +81,11 @@ void Graphics::initialize_viewports() {
     state->viewport.height = static_cast<std::int32_t>(448.0f * window_state.scale);
     state->adjusted_viewport = state->viewport;
     TH20_VIEWPORT_BOUNDS(state);
-    recompute_current_4da1f0(state, &state->viewport);
+    recompute_current(state, &state->viewport);
 
     state = &viewports[4];
     *state = viewports[0];
-    state->field_f8 = 1;
+    state->unread_kind = 1;
     state->offset_x = viewports[2].offset_x;
     state->offset_y = viewports[2].offset_y;
     state->viewport.x = state->offset_x;
@@ -94,11 +94,11 @@ void Graphics::initialize_viewports() {
     state->viewport.height = window_state.scaled_height;
     state->adjusted_viewport = state->viewport;
     TH20_VIEWPORT_BOUNDS(state);
-    recompute_current_4da1f0(state, &state->viewport);
+    recompute_current(state, &state->viewport);
 
     state = &viewports[5];
     *state = viewports[2];
-    state->field_f8 = 1;
+    state->unread_kind = 1;
     state->offset_x = viewports[2].offset_x +
                       static_cast<std::int32_t>((640.0f - 384.0f) / 2.0f * window_state.scale) +
                       static_cast<std::int32_t>(384.0f * window_state.scale) / 2;
@@ -109,11 +109,11 @@ void Graphics::initialize_viewports() {
     state->viewport.height = viewports[2].offset_y + static_cast<std::int32_t>(448.0f * window_state.scale);
     state->adjusted_viewport = state->viewport;
     TH20_VIEWPORT_BOUNDS(state);
-    recompute_current_4da1f0(state, &state->viewport);
+    recompute_current(state, &state->viewport);
 
     state = &viewports[3];
     *state = viewports[0];
-    state->field_f8 = 3;
+    state->unread_kind = 3;
     state->offset_x = 0;
     state->offset_y = 0;
     state->viewport.x = static_cast<std::int32_t>((static_cast<float>(window_state.scaled_width) - (384.0f + 32.0f)) / 2.0f);
@@ -122,7 +122,7 @@ void Graphics::initialize_viewports() {
     state->viewport.height = static_cast<std::int32_t>(448.0f + 32.0f);
     state->adjusted_viewport = state->viewport;
     TH20_VIEWPORT_BOUNDS(state);
-    recompute_current_4da1f0(state, &state->viewport);
+    recompute_current(state, &state->viewport);
 }
 
 void Graphics::set_view_offset(std::int32_t x, std::int32_t y) {
@@ -146,7 +146,7 @@ void Graphics::set_view_offset(std::int32_t x, std::int32_t y) {
     state->viewport.height = static_cast<std::int32_t>(448.0f * window_state.scale);
     state->adjusted_viewport = state->viewport;
     TH20_VIEWPORT_BOUNDS(state);
-    recompute_current_4da1f0(state, &state->viewport);
+    recompute_current(state, &state->viewport);
 }
 
 } // namespace th20

@@ -1,7 +1,7 @@
 #include "NoticeInf.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "EclDiagnostic.hpp"
 
 namespace th20 {
@@ -17,8 +17,8 @@ NoticeInf::~NoticeInf() {
     ecl_diagnostic_hint("shutdown NoticeInf\n");
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(14);
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(22);
+    current_animation_pool->release_file_slot(14);
+    current_animation_pool->release_file_slot(22);
     current_notice = nullptr;
 }
 

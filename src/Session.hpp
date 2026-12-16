@@ -2,26 +2,23 @@
 #include "Context.hpp"
 #include "PlayerRecord.hpp"
 namespace th20 {
-// Native low-bit setters preserve the other flags.
+// Low-bit setters preserve the other flags.
 struct SessionFlags {
     union {
         std::uint32_t bits;
-        struct { std::uint32_t bit0:1, bit1:1, bit2:1, retained:29; } fields;
         struct {
-            std::uint32_t retained_low:4, bit4:1, retained_high:27;
-        } flag4_fields;
-        struct {
-            std::uint32_t retained_low:5, bit5:1, bit6:1, retained_high:25;
-        } flag56_fields;
+            std::uint32_t stage_restart:1, unused_restart_flag:1, advancing_stage:1,
+                high_score_beaten:1, continuing:1, demo_playing:1, unused_demo_flag:1, :25;
+        } fields;
     };
 };
-// Two real PlayerRecord values; alignment supplies the trailing four-byte gap.
+// Two PlayerRecord values; alignment adds a trailing four-byte gap.
 struct PlayerTable {
     PlayerRecord players[2];
-    std::int32_t field_1e0, field_1e4, continue_count;
-    std::int32_t field_1ec, field_1f0, field_1f4, field_1f8, field_1fc;
-    std::int32_t field_200, field_204, field_208, field_20c, field_210;
-    std::int32_t field_214, field_218, field_21c, field_220;
+    std::int32_t difficulty, second_player_enabled, continue_count;
+    std::int32_t stage_frames, music_frames, stage, start_stage, chapter;
+    std::int32_t unread_index, practice_spell, miss_count, unread_word, unread_load_word;
+    std::int32_t bounded_value, bounded_minimum, bounded_maximum, second_unread_index;
     PlayerTable() noexcept;
     bool display_fps() const;
     void reset_for_load();
@@ -33,115 +30,115 @@ struct PlayerTable {
     void set_continue_count(std::int32_t value);
     // Score of the first player record.
     std::uint64_t score();
-    void set_field_1ec(std::int32_t value);
-    void set_field_1f0(std::int32_t value);
-    void add_field_1f0(std::int32_t value);
-    std::int32_t clamped_field_1f0();
-    void add_field_1ec(std::int32_t value);
-    void set_field_1f8(std::int32_t value);
-    void add_field_208_clamped(std::int32_t amount);
-    void set_field_218(std::int32_t value);
-    void set_field_21c(std::int32_t value);
-    std::int32_t field_218_value();
-    void set_scaled_field_214(float value);
+    void set_stage_frames(std::int32_t value);
+    void set_music_frames(std::int32_t value);
+    void add_music_frames(std::int32_t value);
+    std::int32_t clamped_music_frames();
+    void add_stage_frames(std::int32_t value);
+    void set_start_stage(std::int32_t value);
+    void add_miss_count(std::int32_t amount);
+    void set_bounded_minimum(std::int32_t value);
+    void set_bounded_maximum(std::int32_t value);
+    std::int32_t bounded_minimum_value();
+    void set_scaled_bounded_value(float value);
     void add_continue_count(std::int32_t delta);
     std::int32_t clamped_continue_count();
     PlayerRecord& player(std::int32_t index);
     std::int32_t mode();
-    std::int32_t clamped_field_1f8();
-    std::int32_t clamped_field_1e4();
-    void set_field_1fc(std::int32_t value);
-    std::int32_t clamped_field_1fc();
-    std::int32_t clamped_field_1f4();
+    std::int32_t clamped_start_stage();
+    std::int32_t clamped_second_player_enabled();
+    void set_chapter(std::int32_t value);
+    std::int32_t clamped_chapter();
+    std::int32_t clamped_stage();
     void set_practice_spell(std::int32_t spell);
-    std::int32_t clamped_field_204();
-    std::int32_t clamped_field_208();
+    std::int32_t clamped_practice_spell();
+    std::int32_t clamped_miss_count();
 };
-// Actual process Session. Native construction and accessors establish every
-// subobject below. Original scalar names retain their offsets and uncertainty.
+// Process-wide game session.
 struct Session {
     Context contexts[2];
-    std::uint64_t field_60;
-    std::int32_t field_68;
+    std::uint64_t high_score;
+    std::int32_t high_score_continues;
     SessionFlags flags;
-    std::int32_t field_70, field_74, field_78, field_7c, field_80;
+    std::int32_t practice_mode, practice_lives, credits, title_idle_frames, demo_replay_index;
     PlayerTable table;
-    double field_2b0;
-    std::int32_t field_2b8, field_2bc;
+    double play_time_start;
+    std::int32_t ending_index, saved_difficulty;
     Session() noexcept;
-    bool field_70_is_two();
-    // Sets +0x70, first resetting the +0x88 member unless the old value is 2.
-    void set_field_70(std::int32_t value);
-    // Stores the spell-practice spell in the +0x88 member (0x0050A7F0).
+    bool is_spell_practice();
+    // Sets practice_mode, first clearing table's practice spell unless the old
+    // mode is spell practice.
+    void set_practice_mode(std::int32_t value);
+    // Stores the spell-practice spell in table (0x0050A7F0).
     void set_practice_spell(std::int32_t spell);
     std::int32_t primary_profile_kind();
     std::int32_t primary_profile_kind_forward();
     std::int32_t primary_character_index();
     void set_stage(std::int32_t value);
     void set_stage_unclamped(std::int32_t value);
-    bool field_70_nonzero();
-    void clear_flag3();
+    bool is_practice();
+    void clear_high_score_beaten();
     void capture_load_time();
     void commit_elapsed_play_time();
     std::int32_t clamped_continue_count();
     std::int32_t select_ending();
-    std::int32_t result_counter();
-    void set_result_counter(std::int32_t value);
-    std::uint32_t flag3_value() const;
-    void set_flag3();
-    void set_flag2(std::uint32_t value);
-    void set_field_60(std::uint64_t value);
-    std::uint64_t field_60_value();
-    void set_field_68(std::int32_t value);
-    std::int32_t field_68_value();
+    std::int32_t credits_value();
+    void set_credits(std::int32_t value);
+    std::uint32_t high_score_beaten_value() const;
+    void mark_high_score_beaten();
+    void set_advancing_stage(std::uint32_t value);
+    void set_high_score(std::uint64_t value);
+    std::uint64_t high_score_value();
+    void set_high_score_continues(std::int32_t value);
+    std::int32_t high_score_continues_value();
     std::uint64_t current_score();
     void set_primary_score(std::uint32_t value);
     void set_mode(std::int32_t value);
     void set_continue_count(std::int32_t value);
-    void set_field_1f8(std::int32_t value);
-    std::int32_t flag5_value() const;
-    std::uint32_t flag2_value() const;
-    std::uint32_t flag4_value() const;
-    void set_flag4(std::uint32_t value);
-    std::uint32_t flag0_value() const;
+    void set_start_stage(std::int32_t value);
+    std::int32_t demo_playing_value() const;
+    std::uint32_t advancing_stage_value() const;
+    std::uint32_t continuing_value() const;
+    void set_continuing(std::uint32_t value);
+    std::uint32_t stage_restart_value() const;
     void add_score(std::uint32_t amount);
     void increment_continue_count();
-    void set_flag0(std::uint32_t value);
-    void set_flag1(std::uint32_t value);
+    void set_stage_restart(std::uint32_t value);
+    void set_unused_restart_flag(std::uint32_t value);
     Context& context(std::int32_t index);
     PlayerTable& player_table();
     std::int32_t mode();
-    std::int32_t clamped_field_1fc();
-    std::int32_t clamped_field_1f4();
-    std::int32_t clamped_field_204();
+    std::int32_t clamped_chapter();
+    std::int32_t clamped_stage();
+    std::int32_t clamped_practice_spell();
     // Title-state accessors used by the title update.
-    std::int32_t field_7c_value();
-    void increment_field_7c();
-    void set_field_7c(std::int32_t value);
-    std::int32_t field_80_value();
-    void set_field_80(std::int32_t value);
-    std::int32_t field_2bc_value();
-    void set_field_2bc(std::int32_t value);
-    void set_field_74(std::int32_t value);
-    void set_flag5(std::uint32_t value);
-    void set_flag6(std::uint32_t value);
+    std::int32_t title_idle_frames_value();
+    void increment_title_idle_frames();
+    void set_title_idle_frames(std::int32_t value);
+    std::int32_t demo_replay_index_value();
+    void set_demo_replay_index(std::int32_t value);
+    std::int32_t saved_difficulty_value();
+    void set_saved_difficulty(std::int32_t value);
+    void set_practice_lives(std::int32_t value);
+    void set_demo_playing(std::uint32_t value);
+    void set_unused_demo_flag(std::uint32_t value);
     // Forward to the primary context's PlayerRecord.
-    void set_player_field_08(std::int32_t value);
-    void set_player_field_0c(std::int32_t value);
+    void set_primary_character(std::int32_t value);
+    void set_primary_main_stone(std::int32_t value);
 };
 extern Session session;
 PlayerTable& player_table();
 PlayerRecord* player_record(std::int32_t index);
-EnemyController* enemy_controller(std::int32_t index);
+EnemyCtrlInf* enemy_controller(std::int32_t index);
 static_assert(sizeof(PlayerTable) == 0x228);
-static_assert(offsetof(PlayerTable,field_1e0) == 0x1e0);
-static_assert(offsetof(PlayerTable,field_220) == 0x220);
+static_assert(offsetof(PlayerTable,difficulty) == 0x1e0);
+static_assert(offsetof(PlayerTable,second_unread_index) == 0x220);
 #if defined(_M_IX86)
 static_assert(sizeof(Session) == 0x2c0);
-static_assert(offsetof(Session,field_60) == 0x60);
+static_assert(offsetof(Session,high_score) == 0x60);
 static_assert(offsetof(Session,flags) == 0x6c);
-static_assert(offsetof(PlayerTable,field_1fc) == 0x1fc);
+static_assert(offsetof(PlayerTable,chapter) == 0x1fc);
 static_assert(offsetof(Session,table) == 0x88);
-static_assert(offsetof(Session,field_2b0) == 0x2b0);
+static_assert(offsetof(Session,play_time_start) == 0x2b0);
 #endif
 }

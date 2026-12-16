@@ -1,8 +1,9 @@
+#include "AnimationProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "StageResource.hpp"
 #include "Graphics.hpp"
-#include "AnimationRuntimeOwner.hpp"
-#include "AnimationRendererStorage.hpp"
-#include "NativeScreenEffect.hpp"
+#include "SprtCtrlInf.hpp"
+#include "ScreenInf.hpp"
 
 namespace th20 {
 std::int32_t __fastcall graphics_enable_fog(Graphics*);
@@ -10,30 +11,30 @@ std::int32_t __fastcall graphics_disable_fog(Graphics*);
 std::int32_t __fastcall graphics_enable_depth_writes(Graphics*);
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
-std::int32_t StageResourceOwner::draw_background_late() {
+std::int32_t BackGroundInf::draw_background_late() {
     if (state_flags.hidden)
-        return 1;
+        return chain_action::continue_chain;
 
     if (!state_flags.fading || static_cast<std::int32_t>(fade_timer) < 60) {
         current_animation_pool->flush_draws();
-        // Preserve the two viewport point lanes as their actual raw scalar bits.
+        // Copy the viewport point as raw bits.
         *reinterpret_cast<std::uint32_t*>(&script_state.camera.points[0].x) =
             *reinterpret_cast<const std::uint32_t*>(&process_graphics.viewports[3].points[2].x);
         *reinterpret_cast<std::uint32_t*>(&script_state.camera.points[0].y) =
             *reinterpret_cast<const std::uint32_t*>(&process_graphics.viewports[3].points[2].y);
         process_graphics.viewports[3] = script_state.camera;
-        process_graphics.select_view_477520(3);
+        process_graphics.select_camera_viewport(3);
         graphics_disable_fog(&process_graphics);
         graphics_disable_depth_writes(&process_graphics);
-        process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_ALWAYS);
-        static_cast<AnimationRendererStorage*>(current_animation_pool)->select_renderer_group_449e40(0x27);
-        process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
-        static_cast<AnimationRendererStorage*>(current_animation_pool)->select_renderer_group_449e40(0x28);
-        process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
-        process_graphics.set_render_state_4d9db0(D3DRS_FOGCOLOR, script_state.camera.fog.packed);
-        process_graphics.set_render_state_4d9db0(D3DRS_FOGSTART,
+        process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_ALWAYS);
+        current_animation_pool->select_renderer_group(0x27);
+        process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
+        current_animation_pool->select_renderer_group(0x28);
+        process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
+        process_graphics.set_render_state(D3DRS_FOGCOLOR, script_state.camera.fog.packed);
+        process_graphics.set_render_state(D3DRS_FOGSTART,
             *reinterpret_cast<const std::uint32_t*>(&script_state.camera.fog.near_distance));
-        process_graphics.set_render_state_4d9db0(D3DRS_FOGEND,
+        process_graphics.set_render_state(D3DRS_FOGEND,
             *reinterpret_cast<const std::uint32_t*>(&script_state.camera.fog.far_distance));
     }
 
@@ -54,7 +55,7 @@ std::int32_t StageResourceOwner::draw_background_late() {
         draw_objects_for_layer(11);
         current_animation_pool->flush_draws();
     }
-    current_animation_pool->reset_draw_cache_475120();
+    current_animation_pool->reset_draw_cache();
     if (static_cast<std::int32_t>(fade_timer) > 0) {
         fade_timer--;
         if (fade_timer.at_most(0)) {
@@ -67,21 +68,21 @@ std::int32_t StageResourceOwner::draw_background_late() {
         }
     }
     graphics_disable_depth_writes(&process_graphics);
-    process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_ALWAYS);
+    process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_ALWAYS);
     graphics_disable_fog(&process_graphics);
-    return 1;
+    return chain_action::continue_chain;
 }
 
-// The original tint operation enables the same packed color consumed by
-// the quad and mesh drawing paths. reset_draw_cache clears this state.
-void AnimationRendererStorage::set_draw_tint(std::uint32_t color) {
+// Enables a tint color used by the quad and mesh drawing paths.
+// reset_draw_cache clears it.
+void SprtCtrlInf::set_draw_tint(std::uint32_t color) {
     color_override = 1;
     draw_color.value = color;
 }
 
-std::int32_t StageResourceOwner::draw_background_early() {
+std::int32_t BackGroundInf::draw_background_early() {
     if (state_flags.hidden)
-        return 1;
+        return chain_action::continue_chain;
 
     if (!state_flags.fading || static_cast<std::int32_t>(fade_timer) < 60) {
         current_animation_pool->flush_draws();
@@ -90,13 +91,13 @@ std::int32_t StageResourceOwner::draw_background_early() {
         *reinterpret_cast<std::uint32_t*>(&script_state.camera.points[0].y) =
             *reinterpret_cast<const std::uint32_t*>(&process_graphics.viewports[3].points[2].y);
         process_graphics.viewports[3] = script_state.camera;
-        process_graphics.select_view_477520(3);
+        process_graphics.select_camera_viewport(3);
         graphics_enable_depth_writes(&process_graphics);
-        process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
-        process_graphics.set_render_state_4d9db0(D3DRS_FOGCOLOR, script_state.camera.fog.packed);
-        process_graphics.set_render_state_4d9db0(D3DRS_FOGSTART,
+        process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
+        process_graphics.set_render_state(D3DRS_FOGCOLOR, script_state.camera.fog.packed);
+        process_graphics.set_render_state(D3DRS_FOGSTART,
             *reinterpret_cast<const std::uint32_t*>(&script_state.camera.fog.near_distance));
-        process_graphics.set_render_state_4d9db0(D3DRS_FOGEND,
+        process_graphics.set_render_state(D3DRS_FOGEND,
             *reinterpret_cast<const std::uint32_t*>(&script_state.camera.fog.far_distance));
         D3DRECT fog_rectangle, black_rectangle;
         if (!state_flags.fading || static_cast<std::int32_t>(frame_count) >= 34) {
@@ -104,8 +105,7 @@ std::int32_t StageResourceOwner::draw_background_early() {
             fog_rectangle.y1 = process_graphics.viewports[3].viewport.y;
             fog_rectangle.x2 = process_graphics.viewports[3].viewport.x + process_graphics.viewports[3].viewport.width;
             fog_rectangle.y2 = process_graphics.viewports[3].viewport.y + process_graphics.viewports[3].viewport.height;
-            // The native fog clear consumes its HRESULT as an empty condition:
-            // the call has no following NOP, unlike the unchecked black clear.
+            // The Clear result is tested but nothing is done on failure.
             if (FAILED(process_graphics.get_device()->Clear(1, &fog_rectangle,
                     D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, script_state.camera.fog.packed, 1.0f, 0))) {
             }
@@ -121,7 +121,7 @@ std::int32_t StageResourceOwner::draw_background_early() {
 
     if (state_flags.fading) {
         if (static_cast<std::int32_t>(fade_timer) < 30) {
-            screen_effect_priority(3, 30, 0, 0, 0, 10);
+            screen_effect_priority(screen_effect::fade_out, 30, 0, 0, 0, draw_priority::renderer_group_3);
             state_flags.active = 1;
             fade_timer = 1;
         } else {
@@ -130,7 +130,7 @@ std::int32_t StageResourceOwner::draw_background_early() {
         }
     }
     if (script_state.overlay.channels.alpha != 0) {
-        static_cast<AnimationRendererStorage*>(current_animation_pool)->set_draw_tint(script_state.overlay.value);
+        current_animation_pool->set_draw_tint(script_state.overlay.value);
         script_state.overlay.channels.alpha = 0;
     }
     render_counts.visible_objects = 0;
@@ -148,19 +148,19 @@ std::int32_t StageResourceOwner::draw_background_early() {
         draw_objects_for_layer(7);
         current_animation_pool->flush_draws();
     }
-    current_animation_pool->reset_draw_cache_475120();
+    current_animation_pool->reset_draw_cache();
     graphics_disable_depth_writes(&process_graphics);
-    process_graphics.set_render_state_4d9db0(D3DRS_ZFUNC, D3DCMP_ALWAYS);
-    return 1;
+    process_graphics.set_render_state(D3DRS_ZFUNC, D3DCMP_ALWAYS);
+    return chain_action::continue_chain;
 }
 
 std::int32_t __cdecl stage_background_early_callback(void* owner) {
-    return static_cast<StageResourceOwner*>(owner)->draw_background_early();
+    return static_cast<BackGroundInf*>(owner)->draw_background_early();
 }
 
-// Function-chain registration uses the original late-pass cdecl bridge.
+// Function-chain callback for the late background pass.
 std::int32_t __cdecl stage_background_late_callback(void* owner) {
-    return static_cast<StageResourceOwner*>(owner)->draw_background_late();
+    return static_cast<BackGroundInf*>(owner)->draw_background_late();
 }
 
 } // namespace th20

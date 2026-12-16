@@ -1,0 +1,30 @@
+# file	switch head regex	domain
+src/ItemInfUpdateMain.cpp	switch \(link->node_access\(\)->type\)	item_type
+src/ItemLifecycle.cpp	switch\(type\)	item_type
+src/ItemLifecycleAccess.cpp	switch\(index\)	stone_role
+src/StoneMenuProgress.cpp	switch \(index\)	stone_role
+src/WeaponStoneActivation.cpp	switch ?\(component\)	stone_role
+src/WeaponStoneConfiguration.cpp	switch \(component\)	stone_role
+src/ReplayRecordInitialize.cpp	switch \(component\)	stone_role
+src/WeaponBehavior.cpp	switch \(role\)	stone_role
+src/GameControllerLoading.cpp	switch \(player_record\(0\)->main_stone_value\(\)\)	stone_choice
+src/PlayerRecord.cpp	switch \(kind\)	stone_choice
+src/StoneAttackInitialize.cpp	switch \((?:color|stone_class)\)	stone_color
+src/StoneEnemyUpdate.cpp	switch \(color\)	stone_color
+src/StoneMenuUpdate.cpp	switch \(state\)	stone_menu_state
+src/StoneMenuDraw.cpp	switch \(state\)	stone_menu_state
+src/StoneMenuTransition.cpp	switch \(mode\)	stone_menu_transition
+src/BulletEmitter.cpp	switch \(static_cast<std::uint16_t>\(metadata_source->spread_pattern\)\)	bullet_spread_pattern
+src/BulletPhysics.cpp	switch \(state\)	bullet_state
+src/BulletStep.cpp	switch \(state\)	bullet_state
+src/LaserInfiniteAdvance.cpp	switch \(state\)	laser_state
+src/LaserFactory.cpp	switch \(kind\)	laser_kind
+src/LaserCurvePathEvaluate.cpp	switch \(equation\)	curve_equation
+src/LaserCurvePathStep.cpp	switch \(equation\)	curve_equation
+src/EnemyMovementUpdate.cpp	switch \(horizontal_direction\)	enemy_horizontal_motion
+src/EnemyStateExecuteOpcode.cpp	(?<=_by_difficulty:\n        )switch \(difficulty\)	difficulty
+src/EclRuntimeTick.cpp	switch\(manager->execute_opcode\(\)\)	ecl_step_result
+src/PlayerStateFrame.cpp	switch \(state_value\(\)\)	player_state
+src/BulletRepeatedSpeedAngle.cpp	switch \(commands\.at\(3\)\.mode_or_edges\)	bullet_aim_mode
+src/LaserCurveRebuildSamples.cpp	switch \(commands\.at\(3\)\.mode_or_edges\)	bullet_aim_mode
+src/LaserLineAdvance.cpp	switch \(commands\.at\(3\)\.mode_or_edges\)	bullet_aim_mode

@@ -1,3 +1,4 @@
+#include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "PlayerShotRecord.hpp"
 #include "AnimationFile.hpp"
@@ -9,32 +10,30 @@
 #include "BulletVelocityMagnitude.hpp"
 #include "ScalarMath.hpp"
 namespace th20 {
-extern const float native_two, native_pi;
-extern const float native_eight_56d7bc;
-extern const Vector3 shot_origin;
-void __fastcall cancel_animation_handle_mode2(const AnimationHandle&);
+extern const FVector shot_origin;
+void __fastcall interrupt_handle_label2(const SprtID&);
 void shot_hit_notification(std::int32_t value);
 namespace geometry {
-void beam_circle_intersections(float&,float&,const Vector3&,float,const Vector3&,float);
+void beam_circle_intersections(float&,float&,const FVector&,float,const FVector&,float);
 }
-std::int32_t PlayerShot::hit_beam(const Vector3& position,const Vector2* size,float direction,float radius) {
+std::int32_t ShotInf::hit_beam(const FVector& position,const Vector2* size,float direction,float radius) {
     auto* record=context->player()->shot_record(record_index);
-    field_a4=1;
-    if (field_a8==0) {
-        cancel_animation_handle_mode2(animation_handle());
-        field_a8=1;
+    hit_this_frame=1;
+    if (contact_active==0) {
+        interrupt_handle_label2(animation_handle());
+        contact_active=1;
     }
     if (size==nullptr) {
         auto* region=damage.resolve();
         if (region==nullptr) return 0;
         float entry,exit;
         geometry::beam_circle_intersections(entry,exit,motion.position_ref(),
-            static_cast<float>(motion.angle_ref()),position,region->width_value()/native_two+radius);
+            static_cast<float>(motion.angle_ref()),position,region->width_value()/constants::two+radius);
         extent.x=entry+8.0f;
         if (extent.x<0.0f) extent.x=0.0f;
         region->set_length(extent.x);
     } else {
-        Vector3 entry,exit;
+        FVector entry,exit;
         auto* region=damage.resolve();
         if (region==nullptr) return 0;
         if (geometry::line_rectangle_intersections(entry,exit,motion.position_ref(),
@@ -42,16 +41,16 @@ std::int32_t PlayerShot::hit_beam(const Vector3& position,const Vector2* size,fl
             size->x+region->width_value(),size->y+region->width_value(),direction)) {
             if (scalar_math::absolute(angle_difference(
                 geometry::direction_xy(motion.position_ref(),entry),
-                static_cast<float>(motion.angle_ref()))) < native_pi/native_two) {
+                static_cast<float>(motion.angle_ref()))) < constants::pi/constants::two) {
                 entry-=motion.position_ref();
                 extent.x=bullet_velocity_magnitude(entry)+8.0f;
             } else {
-                extent.x=0.0f+native_eight_56d7bc;
+                extent.x=0.0f+constants::eight;
             }
             if (extent.x<0.0f) extent.x=0.0f;
             region->set_length(extent.x);
         } else {
-            Vector3 offset=position;
+            FVector offset=position;
             offset-=motion.position_ref();
             extent.x=bullet_velocity_magnitude(offset)-24.0f;
             if (extent.x<0.0f) extent.x=0.0f;
@@ -60,15 +59,15 @@ std::int32_t PlayerShot::hit_beam(const Vector3& position,const Vector2* size,fl
     }
 
     if (timer_ref().every(2)) {
-        Vector3 effect_position,effect_motion;
+        FVector effect_position,effect_motion;
         polar(effect_position,static_cast<float>(motion.angle_ref()),extent.x);
         effect_position+=motion;
         polar(effect_motion,static_cast<float>(motion.angle_ref()),64.0f);
         effect_position.z=0.0f;
         effect_motion.z=0.0f;
-        AnimationHandle effect;
+        SprtID effect;
         {
-            effect=field_10c->spawn(nullptr,record->word_2e,effect_position,0.0f,-1,nullptr);
+            effect=animation_file->spawn(nullptr,record->hit_effect_script,effect_position,0.0f,-1,nullptr);
             context->effect_info()->publish_handle(effect.value);
         }
         effect.set_rotation(static_cast<float>(motion.angle_ref()));

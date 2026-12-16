@@ -1,10 +1,12 @@
+#include "GameplayProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "ItemResourceOwners.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "DiagnosticLog.hpp"
 #include "EclDiagnostic.hpp"
 #include "FunctionChainController.hpp"
 #include "GameResourceIo.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "Session.hpp"
 #include <algorithm>
 #include <cstring>
@@ -12,7 +14,7 @@
 #include <string_view>
 
 namespace th20 {
-extern const char native_front_resource_error_56f610[];
+extern const char corrupt_data_message[];
 
 constexpr char stone_menu_load_note[] = "initialize StoneMenuInf\n";
 constexpr char stone_menu_animation_asset[] = "stone.anm";
@@ -118,8 +120,8 @@ void StoneMenuInf::select_context(std::int32_t view) {
 }
 
 std::int32_t StoneMenuInf::page() {
-    return state == 4 && category.selected(1) ? 2 :
-        (state == 3 && category.selected(1) ? 1 : 0);
+    return state == stone_menu_state::choosing_stone && category.selected(1) ? 2 :
+        (state == stone_menu_state::choosing_category && category.selected(1) ? 1 : 0);
 }
 
 std::int32_t StoneMenuInf::initialize(std::int32_t view) {
@@ -128,12 +130,12 @@ std::int32_t StoneMenuInf::initialize(std::int32_t view) {
         select_context(view);
         current_animation_pool->select_view(view);
     }
-    if (!(file = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->load_file(24, stone_menu_animation_asset))) {
-        report_log_message(&diagnostic_log, native_front_resource_error_56f610);
+    if (!(file = current_animation_pool->load_file(24, stone_menu_animation_asset))) {
+        report_log_message(&diagnostic_log, corrupt_data_message);
         return -1;
     }
-    update_node = register_update(27, stone_menu_update_callback, this);
-    draw_node = register_draw(55, stone_menu_draw_callback, this);
+    update_node = register_update(update_priority::weapon_stones, stone_menu_update_callback, this);
+    draw_node = register_draw(draw_priority::weapon_stones, stone_menu_draw_callback, this);
     auto* bytes = read_game_resource(stone_menu_text_asset, nullptr, 0);
     {
         std::pmr::string text(reinterpret_cast<const char*>(bytes));

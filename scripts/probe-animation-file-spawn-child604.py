@@ -4,7 +4,7 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-SOURCE=ROOT/'src/AnimationFileSpawnChild604.cpp'
+SOURCE=ROOT/'src/AnimationFileSpawnChild.cpp'
 OBJECT=ROOT/'build/gptweb-animation-spawn-child/AnimationFileSpawnChild604.obj'
 FLAGS=['/std:c++20','/Od','/Ob0','/GS','/Gy','/Zl','/arch:SSE2','/fp:precise','/sdl','/EHsc']
 

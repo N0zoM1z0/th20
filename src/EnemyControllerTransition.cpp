@@ -1,5 +1,5 @@
 #include "EnemyController.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticAllocator.hpp"
 
 using namespace th20;
@@ -8,7 +8,7 @@ EnemyID::EnemyID(std::uint32_t input) noexcept : value(input) {}
 
 void EnemyCtrlInf::retire_for_transition() {
     for (std::int32_t index = 0; index < static_cast<std::int32_t>(animation_files.size()); ++index) {
-        static_cast<NativeFileClearPoolView*>(current_animation_pool)
+        current_animation_pool
             ->retire_file_animations(index + 25, 0);
     }
     {
@@ -22,8 +22,8 @@ void EnemyCtrlInf::retire_for_transition() {
     data.handles.fill(EnemyHandle(0));
     loaded_names.clear();
     disable_callbacks();
-    field_cc = 0;
-    data.field_34 = 0;
-    data.field_30 = 0;
+    countdown_active = 0;
+    data.unwritten_script_value_b = 0;
+    data.unwritten_script_value_a = 0;
     data.counters.reset();
 }

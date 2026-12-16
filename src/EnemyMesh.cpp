@@ -16,15 +16,14 @@ template void DiagnosticAllocator::release_object<EnemyMeshOwner>(EnemyMeshOwner
 void EnemyState::update_mesh() {
     if (mesh) {
         auto* point=mesh->mesh->positions;
-        Vector3 center,delta;
+        FVector center,delta;
         float radius=mesh->current_radius;
         Angle phase_x=mesh->phase_x,phase_y=mesh->phase_y;
         const float strength=8.0f;
         if (mesh->current_radius<mesh->radius)
             mesh->current_radius+=float(default_timer_clock)*2.0f;
-        // The original computes this radius-dependent opacity but does not
-        // subsequently consume the byte. Retain the actual FP calculation;
-        // vertex alpha below follows the separate native per-point policy.
+        // The game computes this radius-dependent opacity but never uses the
+        // byte; vertex alpha below is set per point instead.
         [[maybe_unused]] std::uint8_t radius_alpha = 255;
         if (mesh->current_radius < 32.0f) {
             radius_alpha = 0;
@@ -34,8 +33,8 @@ void EnemyState::update_mesh() {
         center=position_ref();
         mesh->mesh->initialize((center.x-radius)-20.0f,(center.y-radius)-20.0f,
                                radius*2.0f+40.0f,radius*2.0f+40.0f);
-        center.x=float(window_state.mesh_view_x(field_2e8))+center.x;
-        center.y=float(window_state.mesh_view_y(field_2e8))+center.y;
+        center.x=float(window_state.mesh_view_x(view_index))+center.x;
+        center.y=float(window_state.mesh_view_y(view_index))+center.y;
         auto* vertex=mesh->mesh->vertices;
         for (std::int32_t column=0;column<mesh->mesh->columns;++column) {
             for (std::int32_t row=0;row<mesh->mesh->rows;++row) {

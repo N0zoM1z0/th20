@@ -1,10 +1,10 @@
+#include "FloatConstants.hpp"
 #include "Player.hpp"
 #include "Session.hpp"
 namespace th20 {
-extern const float native_negative_pi, native_two;
 void PlayerShotController::initialize(std::int32_t index) {
     select_context(index);
-    field_12558=context->player()->shot_data_value();
+    shot_data=context->player()->shot_data_value();
     auto& active_list=active; active_list.reset(nullptr);
     auto& free_list=free; free_list.reset(nullptr);
     for (auto& shot:pool) {
@@ -12,26 +12,26 @@ void PlayerShotController::initialize(std::int32_t index) {
         auto& link=shot.link; link.initialize(&shot);
         auto& destination=free; destination.append(&shot.link);
     }
-    reset_timer_12400(-1);
-    timer_12410=-1;
-    timer_12420=0;
-    angle_12560=native_negative_pi/native_two;
-    field_12564=0.0f;
-    timer_12568=0;
-    field_12460=1;
+    set_shot_frame(-1);
+    secondary_shot_timer=-1;
+    startup_timer=0;
+    fire_angle=constants::negative_pi/constants::two;
+    spread=0.0f;
+    unread_timer=0;
+    last_shot_identifier=1;
 }
 void PlayerShotController::select_context(std::int32_t index) {
     player_index=index;
     context=&session.context(player_index);
 }
-void PlayerShot::initialize_storage(std::int32_t index) { select_player(index); }
-void PlayerShot::select_player(std::int32_t index) {
+void ShotInf::initialize_storage(std::int32_t index) { select_player(index); }
+void ShotInf::select_player(std::int32_t index) {
     player_index=index;
     context=&session.context(player_index);
     owner=context->player()->shot_controller();
 }
-PlayerShot* PlayerShotPool::begin() { return slots; }
-PlayerShot* PlayerShotPool::end() { return slots+256; }
+ShotInf* PlayerShotPool::begin() { return slots; }
+ShotInf* PlayerShotPool::end() { return slots+256; }
 } // namespace th20
 
 using namespace th20;

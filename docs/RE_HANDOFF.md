@@ -1,102 +1,129 @@
 # TH20 reconstruction handoff
 
-Start with [AGENTS.md](../AGENTS.md), [the remaining work list](RE_OPEN_BOSS_BACKLOG.md),
-and the live ledgers in `config/`. The native code baseline is commit
-`36c45d77` (typed corner projection in Animation VM). The subsequent handoff
-changes reconcile metadata and retire redundant local products without changing
-native inputs.
+Start with [AGENTS.md](../AGENTS.md), this page and the live ledgers in
+`config/`. Work happens on branch `semantic-readable`; `main` holds the exact
+reconstruction, the whole-game link, position independence and replay
+acceptance.
 
 ## Current state
 
-All 3,255 confirmed game-authored functions have maintained source and a mapping.
-Of these, 3,253 have canonical local exact credit (967,886 of 969,050 authored
-bytes, about 99.88%). The remaining two authored bodies total 1,164 bytes.
-One eight-byte folded identity at 0x0040B280 still awaits final origin
-classification; compiler/library support is tracked separately. The source
-ledger includes 3,800 entries and the manifest defines 3,805 comparison units.
+- **Exactness.** 3,253 of 3,255 authored functions are canonical exact
+  (967,886 of 969,050 bytes). The two open bodies are the 578-byte ASCII
+  renderer (0x0044B020) and the 586-byte centered text caller (0x0044ADD0).
+  Both hit the same SSE evaluation-order question. The user chose to leave
+  them; see [the backlog](RE_OPEN_BOSS_BACKLOG.md).
+- **Whole game.** `scripts/build-game.py` links all sources into a playable
+  executable ([GAME_LINK.md](GAME_LINK.md)). The link is position independent
+  ([POSITION_INDEPENDENCE.md](POSITION_INDEPENDENCE.md)), and a full Lunatic
+  all-clear replay matches the original frame by frame
+  ([REPLAY_TESTING.md](REPLAY_TESTING.md)).
+- **Semantic phase.** Complete against TH08's six closures
+  (TH08 `SEMANTIC_PLAYBOOK.md`, "Define completion as several closures").
+  The policy is in [SEMANTIC_RECONSTRUCTION.md](SEMANTIC_RECONSTRUCTION.md),
+  navigation and the protocol domains in [SEMANTIC_INDEX.md](SEMANTIC_INDEX.md),
+  and every accepted batch in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md).
 
-These are checkout-level ledger facts, not a fresh whole-graph replay or a
-whole-game build. Read live totals rather than reusing this checkpoint's numbers:
+All 3,815 units compare exact; the game links, is position independent and
+replays the Lunatic all-clear with the original's state sequence.
 
-    scripts/repo-python scripts/report-reconstruction-status.py --summary
-    scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size
-    scripts/repo-python scripts/report-reconstruction-status.py --category authored --state source-missing
+## Semantic closures
 
-The target is the user-selected Japanese 1.00a Steamless executable, SHA-256
-`a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
-Embedded title/replay strings say 1.00c. Preserve both observations. Use the
-pinned MSVC 19.44.35211 x86 compiler and per-unit profiles, and the attested
-[Ghidra workflow](GHIDRA.md).
+Checked by hand against TH08's six closures on 2026-12-16; the audit and
+its fixes are in [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md#audit-against-th08s-closures--2026-12-16).
+
+- **Representation.** No overlay view, raw offset, absolute address,
+  offset-named member, address-named identifier or index-numbered member is
+  left: `report-semantic-debt.py` (now also `numbered-member`) and TH08's
+  scanner report zero over `src/`. Comments name fields instead of byte
+  offsets. A few places keep the original's representation and say why
+  ([index](SEMANTIC_INDEX.md#representation-that-stays-as-it-is)).
+- **Consumer.** Names come from cited producers and consumers
+  ([proposals](semantic-name-proposals)); `check_unread_names.py` checks
+  every `unread_*`/`unused_*` name. Float constants are named for their
+  meaning where every use shares one (`playfield_height`, `unset_value`).
+  A few names rest on a single consumer (stone menu handles, the front tally
+  group, the `ExtendedCommand` operand roles); their rows record it.
+- **Protocol.** 121 value domains and 43 flag domains in seven
+  `*Protocol.hpp` headers cover opcodes, variables, modes, states, ids,
+  priorities, file slots and flag bits; dispatchers, transitions, masks,
+  call arguments and function-chain results (`chain_action`) use them. File
+  tags are `four_cc` constants and Win32/Direct3D values use SDK names.
+  Script-local numbers stay numeric with the reason recorded
+  ([index](SEMANTIC_INDEX.md#values-that-stay-numeric)).
+- **Ownership.** Each function has one build owner in
+  `config/match-units.toml`; the whole-game link binds every name to a
+  definition and is position independent. The emission owner, ZUN's original
+  source file, is mapped from the allocation labels in
+  [ORIGINAL_SOURCE_FILES.md](ORIGINAL_SOURCE_FILES.md); the sources are not
+  merged into those files (see that page).
+- **Oracle.** All 3,815 units exact after a full rebuild; PI unchanged
+  (five baseline initialized-data differences); the Lunatic replay gives the
+  original's state sequence ([REPLAY_TESTING.md](REPLAY_TESTING.md)).
+- **Memory.** [PROJECT_GUIDE.md](PROJECT_GUIDE.md), [SOURCE_MAP.md](SOURCE_MAP.md),
+  the semantic index and history and the proposal tables hold the result;
+  [README.md](README.md) indexes the pages and the matching-era notes are in
+  [evidence/](evidence). `scripts/final-check.py` guards the surface: the
+  debt report, `apply_protocols.py --check` (protocol values, masks, call
+  arguments, unclassified switches), `name_d3d_states.py --check`,
+  `check_chain_returns.py` (numeric function-chain results) and the
+  unread-name check.
 
 ## Next work
 
-- Pursue genuine remaining physical bodies, not already-exact refactorings
-  presented as new coverage. The [backlog](RE_OPEN_BOSS_BACKLOG.md) lists all
-  two current authored gaps and the useful negative controls.
-- The two text renderers (578/586 bytes) share one SSE evaluation-order
-  question: the native evaluates `LEN * W` and the outer subtraction right to
-  left, which 19.44 does not do for these shapes. See the backlog for the
-  rule and the rejected forms before trying new spellings.
-- Do not reopen Animation VM (39,470B), Enemy opcode dispatch (41,967B), Bullet
-  extended commands (12,140B), Animation Draw (5,993B), Dialogue VM, Player
-  state frame or the three Animation-list leaves on the basis of old frontier
-  notes. They have canonical local exact units. The Sound notification worker
-  at 0x00426C70 is also closed (244B). See [source navigation](SOURCE_MAP.md)
-  and [the evidence index](EVIDENCE_INDEX.md).
-- The remaining origin question is documented in
-  [final shared lifetime roles](ORIGIN_FINAL_SHARED_LIFETIME_ROLES_REVIEW.md).
-  A byte-identical SDK identity does not establish an original game owner.
+None is required for the semantic phase. Optional follow-ups:
 
-## Local verification and Factory status
+- Name the bullet sprite-type ranges that pick a cancel spark, from the
+  sprite table of `bullet.anm`.
+- Merge the per-function sources into ZUN's original files
+  ([ORIGINAL_SOURCE_FILES.md](ORIGINAL_SOURCE_FILES.md)); each merged object
+  needs an exact replay, because string-literal and COMDAT order change.
+- Replace the per-file input-view macros (`TITLE_INPUT`, `ENDING_INPUT`, ...)
+  and their 20 expanded copies with one shared helper; the selector and view
+  index differ in a few copies (`(4 & 1)` with view 2), so keep both
+  arguments.
 
-The earlier [stage object-layer focus](TH20_RECONSTRUCTION_FOCUS.md) is a
-historical local checkpoint, not an unresolved codegen target. The 1,119-byte
-draw and 11-byte cursor leaf pass local exact comparison; the latest focused
-StageResource CPU oracle completed 48,070 checks with no failures. Factory
-acceptance is separate: TH20 had no configured replay worker in the last
-confirmed Factory configuration. Do not claim a Factory accepted receipt or
-change its acceptance rules. If a worker becomes available, submit the locally
-verified contribution through the proper Factory workflow.
+Open questions that new evidence could settle: the meaning of `BulletDrops`
+modes 2 and 3 and of the laser `state = 3` written by `cancel_self`, and
+whether `player_state::clearing_lasers` is reachable.
 
-The local build cache is partial. At this handoff, 44 of 985 canonical
-object/receipt pairs were incomplete. This does not change the historical
-ledger, but missing or stale receipts must be rebuilt before a fresh exact
-claim. Use explicit source filters to inspect stale inputs and only rebuild
-what the selected task requires. Do not refill the cache as a handoff chore.
+## How to verify a semantic batch
+
+Renames of widely used names change decorated names across the graph.
+Recompiling the stale objects and comparing every unit is the affected scope,
+and is fast with parallel compiles:
+
+    JOBS=12 scripts/semantic/verify_graph.sh TAG
+    scripts/repo-python scripts/validate-tracking.py --require-target
+    scripts/repo-python scripts/run-game.py --name built --seconds 40 --shots 2 \
+        --keys Return,sleep:8,z,sleep:2,z,sleep:2,z
+    scripts/repo-python scripts/final-check.py
+
+`verify_graph.sh` rebuilds stale objects (receipt-tracked headers), links the
+game, compares all units and runs the PI verifier. If a renamed decorated
+name differs only in back-references, `scripts/semantic/sync_names.py`
+copies the compiler's spelling into the manifest; targets and addends never
+change. See [TOOLS.md](TOOLS.md#parallel-builds) for compiler slots
+(`TH20_COMPILER_SLOTS`).
 
 ## Operating rules
 
-Inspect all staged, unstaged and untracked changes and continue their useful
-work. Use the existing native sources, independently established relocation
-anchors, full contribution boundaries and owned tables. No assembly, padding,
-fake semantic operations, receipt editing or truncated comparisons. Keep
-large bosses and leaf functions in the same work queue; commit each meaningful
-validated checkpoint with the prefix requested by the user.
-
-For native changes:
-
-    scripts/repo-python scripts/verify-target.py
-    scripts/repo-python scripts/validate-tracking.py --require-target
-    scripts/repo-python scripts/replay-exact-units.py --source src/SelectedOwner.cpp
-    scripts/repo-python scripts/final-check.py
-
-Use the actual affected source/include closure, not a full cold replay. For
-documentation or cleanup with unchanged native inputs, replay scope is zero.
-Keep compiler/Ghidra jobs serialized and at reduced priority. The
-[workflow](RE_WORKFLOW.md) and [shared tools](SHARED_TOOLS.md) explain the
-existing scripts; no new verification framework is needed.
+- Inspect staged, unstaged and untracked changes first.
+- The target is the Japanese 1.00a Steamless executable, SHA-256
+  `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
+  Embedded strings say 1.00c; preserve both observations.
+- Use the pinned MSVC 19.44.35211 x86 compiler with per-unit profiles, and
+  the attested [Ghidra workflow](GHIDRA.md).
+- Keep game runs headless: private Xvfb, no sound device.
+- Do not touch other repositories' Wine prefixes or wineservers.
+- Never deduplicate `#include` lines. The Stone sources include the same
+  `.inc` several times under different macros.
+- Commit each validated batch with the prefix the user requests.
 
 ## Protected local inputs
 
 Preserve the executable, supplied game files, Ghidra project, compiler/SDK,
-game-specific Wine/Java state, reference checkouts, canonical objects and
-receipts, and active open-question evidence. Private output paths in old
-evidence documents are historical; redundant snapshots and staging copies
-may have been retired. Reproduce a needed probe using its source, recorded
-profile and Git provenance. Do not infer a missing artifact is a new mismatch.
-
-The whole game links (`scripts/build-game.py`) and runs headless to Stage 1
-gameplay (`scripts/run-game.py`); see [GAME_LINK.md](GAME_LINK.md). Exact
-function coverage, link coherence, runtime behavior and Factory acceptance
-remain distinct. A full Lunatic all-clear replay matches the original
-frame by frame in both links; see [REPLAY_TESTING.md](REPLAY_TESTING.md).
+game-specific Wine/Java state, canonical objects and receipts, and
+`build/game/replay` (the replay acceptance captures). Old private output
+paths cited by dated evidence documents may be gone. Reproduce a probe from
+its source, recorded profile and Git provenance; a missing artifact is not a
+new mismatch.

@@ -5,7 +5,7 @@
 
 namespace th20 {
 
-// Typed 48-byte ECL variable block at the beginning of native EnemyData:
+// 48-byte ECL variable block at the start of EnemyData:
 // four integer slots followed by eight float slots.
 struct EnemyCounters {
     std::uint32_t script_integer_0, script_integer_1;

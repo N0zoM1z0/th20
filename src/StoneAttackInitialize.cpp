@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "StoneEnemyRecord.hpp"
 #include "EnemyController.hpp"
 #include "Session.hpp"
@@ -5,8 +6,8 @@
 #include "Bullet.hpp"
 #include "LaserParameters.hpp"
 #include "ItemResourceOwners.hpp"
-#include "NativeBombPulseViews.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "BombPulse.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 
 #include <algorithm>
 
@@ -26,46 +27,46 @@ const char* attack_scripts[4][5] = {
 
 using namespace th20;
 
-void EnemyInf::set_defeat_callback(std::function<std::int32_t(Enemy*)> action) { callback = action; }
+void EnemyInf::set_defeat_callback(std::function<std::int32_t(EnemyInf*)> action) { callback = action; }
 
 void StoneEnemyInf::Start(EnemyID origin, std::int32_t color) {
-    enemy_14.value = origin.value;
-    timer_1c = 0;
-    field_2c = color;
-    handle_18 = enemy_controller(0)->animation_file(2)->spawn("enemy", color + 319, Vector3(0, 0, 0), 0.0f, -1, nullptr);
+    enemy_handle.value = origin.value;
+    effect_timer = 0;
+    stone_class = color;
+    marker_animation = enemy_controller(0)->animation_file(2)->spawn("enemy", color + 319, FVector(0, 0, 0), 0.0f, -1, nullptr);
     {
         EffectParameters effect;
-        effect.vector_00 = enemy_14.position();
-        effect.scalar_18 = 0;
-        effect.scalar_1c = 0.06f;
-        effect.scalar_24 = 128.0f;
+        effect.position = enemy_handle.position();
+        effect.angle = 0;
+        effect.angle_step = 0.06f;
+        effect.length = 128.0f;
         std::uint32_t colors[4] = {0xffff0000, 0xff0000ff, 0xffffff00, 0xff00ff00};
         effect.color = colors[color];
-        particle_effect_info_for_session_437520(0)->spawn_effect(11, effect, nullptr);
+        particle_effect_info_for_session(0)->spawn_effect(11, effect, nullptr);
     }
-    reinterpret_cast<NativeBombEffectHandleView*>(&handle_18)->bind_owner_450850(this);
-    handle_18.set_entry_callback_forward_44f100([](Animation* animation) {
+    (&marker_animation)->bind_owner(this);
+    marker_animation.set_entry_callback_forward([](SprtInf* animation) {
         animation->set_position(static_cast<StoneEnemyRecord*>(animation->user_data)->enemy_handle_ref().position());
         return 0;
     });
-    Enemy* enemy = origin.resolve();
+    EnemyInf* enemy = origin.resolve();
     EnemySpawn spawn;
-    spawn.position = Vector3(0, 0, 0);
+    spawn.position = FVector(0, 0, 0);
     if (enemy) spawn.script_variables = enemy->stone_counters();
-    spawn.field_50.value = origin.value;
+    spawn.parent_identifier.value = origin.value;
     std::int32_t levels[4] = {
         player_record(0)->stone_level_red(), player_record(0)->stone_level_blue(),
         player_record(0)->stone_level_yellow(), player_record(0)->stone_level_green(),
     };
-    field_30 = levels[color];
-    enemy = enemy_controller(0)->create(attack_scripts[color][field_30], spawn, enemy);
+    level = levels[color];
+    enemy = enemy_controller(0)->create(attack_scripts[color][level], spawn, enemy);
     switch (player_record(0)->stone_attack_variant() % 3) {
-    case 0: enemy->stone_pattern().set_base_kind(6); break;
-    case 1: enemy->stone_pattern().set_base_kind(6); break;
-    case 2: enemy->stone_pattern().set_base_kind(4); break;
+    case 0: enemy->stone_pattern().set_base_kind(item_type::bomb_piece); break;
+    case 1: enemy->stone_pattern().set_base_kind(item_type::bomb_piece); break;
+    case 2: enemy->stone_pattern().set_base_kind(item_type::life_piece); break;
     }
 
-    switch (field_30) {
+    switch (level) {
     case 0:
         enemy->stone_pattern().set_stone_count(1, 30);
         enemy->stone_pattern().set_stone_count(2, 30);
@@ -94,23 +95,23 @@ void StoneEnemyInf::Start(EnemyID origin, std::int32_t color) {
         break;
     }
     switch (color) {
-    case 0: player_record(0)->add_stone_red(1); break;
-    case 1: player_record(0)->add_stone_blue(1); break;
-    case 2: player_record(0)->add_stone_yellow(1); break;
-    case 3: player_record(0)->add_stone_green(1);
+    case stone_color::red: player_record(0)->add_stone_red(1); break;
+    case stone_color::blue: player_record(0)->add_stone_blue(1); break;
+    case stone_color::yellow: player_record(0)->add_stone_yellow(1); break;
+    case stone_color::green: player_record(0)->add_stone_green(1);
     }
     player_record(0)->add_stone_total(1);
-    enemy->set_defeat_callback([this](Enemy* defeated) {
+    enemy->set_defeat_callback([this](EnemyInf* defeated) {
         bullet_controller(0)->cancel_near_limited(defeated->position_ref(), 320.0f, 0, 99999, 0);
         laser_controller(0)->cancel_near(defeated->position_ref(), 320.0f, 0, 1);
-        switch (field_2c) {
-        case 0: player_record(0)->add_field_74_clamped(1); break;
-        case 1: player_record(0)->add_field_78_clamped(1); break;
-        case 2: player_record(0)->add_field_7c_clamped(1); break;
-        case 3: player_record(0)->add_field_80_clamped(1);
+        switch (stone_class) {
+        case stone_color::red: player_record(0)->add_red_stone_level(1); break;
+        case stone_color::blue: player_record(0)->add_blue_stone_level(1); break;
+        case stone_color::yellow: player_record(0)->add_yellow_stone_level(1); break;
+        case stone_color::green: player_record(0)->add_green_stone_level(1);
         }
-        if (player_record(0)->clamped_field_5c() >= player_record(0)->clamped_field_60() / 2) {
-            player_record(0)->set_field_5c(player_record(0)->clamped_field_60() / 2);
+        if (player_record(0)->clamped_stone_gauge() >= player_record(0)->clamped_stone_gauge_threshold() / 2) {
+            player_record(0)->set_stone_gauge(player_record(0)->clamped_stone_gauge_threshold() / 2);
         }
         player_record(0)->add_stone_limit(150);
         return 0;

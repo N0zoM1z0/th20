@@ -7,8 +7,7 @@
 
 namespace th20 {
 
-// Complete native NUL-terminated diagnostics, shared independently of local
-// compiler literal numbering. These names do not assert original source names.
+// Score file diagnostics. The variable names are not original.
 const char progress_file_init[] = "Init ScoreFile\n";
 const char progress_file_header_label[] = "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\score.cpp:175 ScoreFileHeaderInf";
 const char progress_file_version[] = "Attention : ScoreFile の Version が変わったので作り直しました\n";
@@ -23,7 +22,7 @@ std::uint32_t ProgressRecordHeader::calculate_checksum(std::int32_t extent) cons
     return sum;
 }
 
-std::int32_t ProgressSaveManager::parse(ProgressSnapshot* snapshot) {
+std::int32_t ScoreInf::parse(ProgressSnapshot* snapshot) {
     if (!snapshot->file_buffer) {
 create_default:
         ecl_diagnostic_hint(progress_file_init);
@@ -31,15 +30,15 @@ create_default:
         snapshot->file_buffer=static_cast<std::uint8_t*>(process_allocator->allocate_bytes(
             sizeof(ProgressFileHeader), progress_file_header_label));
         std::memset(snapshot->file_buffer, 0, sizeof(ProgressFileHeader));
-        reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->magic=0x32304854;
+        reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->magic=progress_file_magic;
         reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->version=4;
-        reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->field_20=0x100;
+        reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->unchecked_constant=0x100;
         reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->spell_size=sizeof(ProgressSpell);
         reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->profile_size=sizeof(ProgressProfile);
         reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->metadata_size=sizeof(ProgressMetadata);
         reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->snapshot_size=sizeof(ProgressSnapshot);
     } else {
-        if (reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->magic!=0x32304854 ||
+        if (reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->magic!=progress_file_magic ||
             reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->version!=4 ||
             reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->compressed_size!=snapshot->file_size-static_cast<std::uint32_t>(sizeof(ProgressFileHeader)) ||
             reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->spell_size!=sizeof(ProgressSpell) ||
@@ -61,15 +60,15 @@ create_default:
         std::int32_t remaining=reinterpret_cast<ProgressFileHeader*>(snapshot->file_buffer)->decoded_size;
         auto* cursor=reinterpret_cast<ProgressRecordHeader*>(snapshot->decoded_buffer);
         while (remaining>0) {
-            if (cursor->magic==0x5243) {
+            if (cursor->magic==progress_profile_magic) {
                 if (cursor->version==1 && cursor->calculate_checksum(sizeof(ProgressProfile))==cursor->checksum &&
                     cursor->size==sizeof(ProgressProfile)) {
                     auto* profile=reinterpret_cast<ProgressProfile*>(cursor);
-                    if (profile->field_0c!=2) {
-                        snapshot->profiles[profile->field_0c][profile->field_10]=*profile;
+                    if (profile->character!=2) {
+                        snapshot->profiles[profile->character][profile->profile_index]=*profile;
                     } else snapshot->fallback=*profile;
                 }
-            } else if (cursor->magic==0x5453) {
+            } else if (cursor->magic==progress_metadata_magic) {
                 if (cursor->version==2 && cursor->calculate_checksum(sizeof(ProgressMetadata))==cursor->checksum &&
                     cursor->size==sizeof(ProgressMetadata)) {
                     snapshot->metadata=*reinterpret_cast<ProgressMetadata*>(cursor);

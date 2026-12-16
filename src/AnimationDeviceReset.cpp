@@ -1,19 +1,20 @@
-#include "AnimationRendererStorage.hpp"
-#include "NativeAnimationResetHooksBase.hpp"
-#include "NativeAnimationFileLoadView.hpp"
-#include "NativeRendererTextureCreate.hpp"
+#include "AnimationProtocol.hpp"
+#include "MenuProtocol.hpp"
+#include "SprtCtrlInf.hpp"
+#include "AnmGroupHeader.hpp"
+#include <cstdint>
 #include <array>
 #include <d3d9.h>
 
 namespace th20 {
 
-// Both original reset callbacks visit the same 42 file slots as the
-// native file lookup and retirement methods, without freeing file storage.
-void NativeAnimationResetHooks::frame_lost_41dbe0() {
-    for (auto& file : static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files) {
+// Both device-reset callbacks visit the 42 file slots, like the file lookup
+// and retirement methods, without freeing file storage.
+void SprtCtrlInf::frame_lost() {
+    for (auto& file : this->files) {
         if (file != nullptr) {
             for (std::int32_t index = 0; index < file->texture_count; ++index) {
-                if ((file->textures[index].flags.bits & 3u) != 0 &&
+                if ((file->textures[index].flags.bits & texture_record_flag::kind) != 0 &&
                     file->textures[index].texture != nullptr) {
                     file->textures[index].texture->Release();
                     file->textures[index].texture = nullptr;
@@ -23,23 +24,23 @@ void NativeAnimationResetHooks::frame_lost_41dbe0() {
     }
 }
 
-void NativeAnimationResetHooks::frame_restored_41d9f0() {
-    for (auto& file : static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->files) {
+void SprtCtrlInf::frame_restored() {
+    for (auto& file : this->files) {
         if (file != nullptr) {
             for (std::int32_t index = 0; index < file->texture_count; ++index) {
-                switch (file->textures[index].flags.bits & 3u) {
-                case 1:
-                    reinterpret_cast<NativeRendererTextureOwner*>(this)->create_render_target_44c150(
+                switch (file->textures[index].flags.bits & texture_record_flag::kind) {
+                case anm_texture_kind::render_target:
+                    this->create_render_target(
                         &file->textures[index],
-                        reinterpret_cast<const NativeAnmGroupHeader*>(file->textures[index].header)->texture_width,
-                        reinterpret_cast<const NativeAnmGroupHeader*>(file->textures[index].header)->texture_height);
+                        reinterpret_cast<const AnmGroupHeader*>(file->textures[index].header)->texture_width,
+                        reinterpret_cast<const AnmGroupHeader*>(file->textures[index].header)->texture_height);
                     break;
-                case 2:
-                    reinterpret_cast<NativeRendererTextureOwner*>(this)->create_dynamic_texture_44c0b0(
+                case anm_texture_kind::dynamic_texture:
+                    this->create_dynamic_texture(
                         &file->textures[index],
-                        reinterpret_cast<const NativeAnmGroupHeader*>(file->textures[index].header)->texture_width,
-                        reinterpret_cast<const NativeAnmGroupHeader*>(file->textures[index].header)->texture_height,
-                        reinterpret_cast<const NativeAnmGroupHeader*>(file->textures[index].header)->texture_format);
+                        reinterpret_cast<const AnmGroupHeader*>(file->textures[index].header)->texture_width,
+                        reinterpret_cast<const AnmGroupHeader*>(file->textures[index].header)->texture_height,
+                        reinterpret_cast<const AnmGroupHeader*>(file->textures[index].header)->texture_format);
                     break;
                 }
             }

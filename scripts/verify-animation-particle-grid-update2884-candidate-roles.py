@@ -110,7 +110,7 @@ def main():
     # Preserve the native spawn-result lifetime as one direct C++ assignment:
     # materializing a named AnimationHandle in each branch adds copies and
     # moves all later physical call sites away from the original.
-    source=(ROOT/'src/AnimationParticleGridUpdate2884.cpp').read_text()
+    source=(ROOT/'src/AnimationParticleGridUpdate.cpp').read_text()
     for index,script in enumerate(('0x95','0x95','0x95','0x96')):
         expression=(f'colors_08[emission_index+{index}]=file->spawn_45d210('
                     f'"effect",{script},nullptr,0.0f,effect_index);')

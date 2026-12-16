@@ -1,0 +1,47 @@
+// Formatted ASCII text draw (right-aligned entry point).
+#include "AnimationProtocol.hpp"
+#include "TextTypes.hpp"
+#include "AnimationTextFormat.hpp"
+#include "Animation.hpp"
+#include "AnimationFile.hpp"
+#include "SprtCtrlInf.hpp"
+#include "LockRegistry.hpp"
+#include <cstdarg>
+#include <cstring>
+#include <cstdint>
+#include <functional>
+#include <mutex>
+namespace th20 {
+extern const float font_glyph_advances[];
+TextExtent __cdecl SprtCtrlInf::draw_right_aligned_text(
+ SprtInf* animation,
+ std::int32_t layer,std::uint32_t color,std::int32_t font,
+ std::int32_t align,std::int32_t mode,std::function<void()> callback,
+ const char* format, ...)
+{
+    // The transform is declared before the lock guard.
+    TextRect transform;
+    std::lock_guard<std::recursive_mutex> guard(process_locks.slot(9));
+    float glyph_width=font_glyph_advances[font];
+    char formatted[0x500];
+    va_list args;
+    va_start(args,format);
+    format_text(formatted,format,args);
+    va_end(args);
+    SprtDataInf* sprite=animation->sprite_data();
+    transform.left=animation->base.source_left;
+    transform.top=animation->base.source_top;
+    transform.right=animation->base.source_right;
+    transform.bottom=animation->base.source_bottom;
+    animation->base.flags.visibility_bits.visible = 1;
+    auto shadow=static_cast<std::int32_t>((animation->base.flags.state_flags>>anm_state_flag::text_outline_disabled_bit)&1);
+    std::int32_t x=static_cast<std::int32_t>(
+        sprite->width -
+        ((glyph_width*2.0f-1.0f) *
+         static_cast<float>(std::strlen(formatted))) / 2.0f);
+    auto* texture=this->texture_for_sprite(sprite->texture_id);
+    return this->submit_text(
+       texture,sprite,x,layer,color,formatted,
+       shadow,font,align<<1,&transform,mode,callback);
+}
+}

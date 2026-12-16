@@ -3,6 +3,6 @@
 namespace th20 {
 
 DialogueFlags::DialogueFlags()
-    : flag_0(0), flag_1(0), bits_2_5(0), flag_6(0) {}
+    : skip_allowed(0), alternate_font(0), box_style(0), skip_requested(0) {}
 
 } // namespace th20

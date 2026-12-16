@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "SoundInf.hpp"
 #include "SoundStream.hpp"
 #include "DiagnosticAllocator.hpp"
@@ -21,11 +22,11 @@ command_loop:
         std::lock_guard<std::recursive_mutex> guard(process_locks.slot(11));
         repeat = 0;
         switch (command->type) {
-        case 8:
+        case sound_command::set_volume:
             if (stream)
             stream->set_volume(0);
             break;
-        case 1:
+        case sound_command::preload_track:
             if (process_graphics.uses_preloaded_music()) {
                 ecl_diagnostic_hint("Sound : PreLoad Stage\r\n");
                 if (command->stage == 0) {
@@ -42,7 +43,7 @@ command_loop:
             }
             ++command->stage;
             goto effects_pending;
-        case 2:
+        case sound_command::play_track:
             if (process_graphics.uses_preloaded_music() && command->argument >= 0) {
                 if (command->stage == 0) {
                     ecl_diagnostic_hint("Sound : Load Stage\r\n");
@@ -97,7 +98,7 @@ command_loop:
             }
             ++command->stage;
             goto effects_pending;
-        case 4:
+        case sound_command::release_stream:
             if (!stream)
             break;
             {
@@ -133,7 +134,7 @@ command_loop:
                 ++command->stage;
                 goto effects_pending;
             }
-        case 3:
+        case sound_command::stop_track:
             if (!stream)
             break;
             {
@@ -146,12 +147,12 @@ command_loop:
                 ++command->stage;
                 goto effects_pending;
             }
-        case 5:
+        case sound_command::fade_out:
             ecl_diagnostic_hint("Sound : Fade Out Stage %d\r\n", command->argument);
             process_sound.fade_out(static_cast<float>(command->argument));
             break;
-        case 6:
-            if (process_graphics.configuration.value_75 == 1) {
+        case sound_command::pause:
+            if (process_graphics.configuration.music_mode == sound_music_mode::streamed) {
                 if (stream) {
                     if (stream->busy) {
                         ecl_diagnostic_hint("locked\n");
@@ -162,8 +163,8 @@ command_loop:
                 }
             }
             break;
-        case 7:
-            if (process_graphics.configuration.value_75 == 1) {
+        case sound_command::resume:
+            if (process_graphics.configuration.music_mode == sound_music_mode::streamed) {
                 if (stream) {
                     if (stream->busy)
                     goto effects_pending;
@@ -172,7 +173,7 @@ command_loop:
                 }
             }
             break;
-        case 9:
+        case sound_command::change_track:
             if (stream) {
                 const char* name = command->name;
                 int index = find_track(name);
@@ -193,11 +194,11 @@ command_loop:
     if (repeat)
         goto command_loop;
 effects_pending:
-    if (!process_graphics.configuration.value_76)
+    if (!process_graphics.configuration.sound_effects_enabled)
         return commands[0].type;
     {
         std::lock_guard<std::recursive_mutex> guard(process_locks.slot(11));
-        // The native request pass resets the same command-retirement counter.
+        // The request pass resets the same command-retirement counter.
         retired = 0;
         for (auto& request : requests) {
             if (request.id < 0)

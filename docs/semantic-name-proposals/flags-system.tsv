@@ -1,0 +1,84 @@
+domain	bit	width	name	evidence
+game_flag	0	1	updates_suppressed	no setter in source; src/GameController.cpp:12 update_suppressed (with bit 2) stops enemy, bullet, item, laser and screen-effect updates (src/EnemyControllerStartup.cpp:46, src/ItemInfUpdateGate.cpp:6, src/ScreenFadeInUpdate.cpp:25)
+game_flag	1	1	animation_frozen	no setter in source; src/GameController.cpp:14; src/AnimationUpdate.cpp:79 skips animation updates and src/LaserControllerCreation.cpp:49 runs lasers with a zero clock
+game_flag	2	1	loading	set src/GameControllerCreation.cpp:22 and src/GameControllerLoading.cpp:67, cleared after load at :229; src/GameControllerFrame.cpp:45,81 skip the frame, src/GameController.cpp:21 draw_suppressed, src/WindowFrameDeviceClock.cpp:31 no FPS accounting
+game_flag	3	1	load_failed	set on the load failure path src/GameControllerLoading.cpp:249; src/GameControllerStart.cpp:35 bails out and requests scene::quit
+game_flag	4	1	paused	set by the pause, stage-result, practice-result and replay-result openers src/PauseTransitions.cpp:68,94,123 and src/ReplayResult.cpp:65, cleared src/PauseTransitions.cpp:43 and src/PauseInfMenu.cpp:567; src/GameControllerFrame.cpp:26,64 skip the game frame, src/WindowFrameDeviceClock.cpp:30, src/StageClear.cpp:136 hides the clear panel
+game_flag	5	1	gameplay_halted	no setter in source; src/GameControllerFrame.cpp:56 ends the demo, :65 skips the game frame like bit 4; src/ScreenEnvelopeUpdate.cpp:20 holds the envelope
+game_flag	6	1	stage_clearing	src/StageClear.cpp:131 begin_stage_clear, cleared src/GameController.cpp:16 and src/GameControllerLoading.cpp:80; src/GameControllerStageClearing.cpp:6 read by src/WeaponStoneUpdateMain.cpp:20; src/GameControllerFrame.cpp:56 ends the demo
+game_flag	7	1	stage_finish_requested	src/GameControllerConclusion.cpp:17 request_stage_finish, cleared src/GameControllerLoading.cpp:79; src/GameControllerFrame.cpp:93 drives the finish countdown at :25 and stops enemies at src/EnemyControllerStartup.cpp:49
+game_flag	8	1	updated_while_loading	set when an update runs during loading src/GameControllerFrame.cpp:46; cleared once per FPS sample src/WindowFrameDeviceClock.cpp:37; no reader
+game_flag	11	1	object_updates_frozen	no setter in source; skips enemy (src/EnemyControllerStartup.cpp:47), item (src/ItemInfUpdateGate.cpp:9) and laser (src/LaserControllerCreation.cpp:48) updates; bullets skip physics but still draw (src/BulletActiveLoop.cpp:23)
+game_flag	12	1	stage_reset_deferred	set when the previous stage background cross-fades src/GameControllerStart.cpp:44, cleared :47; src/GameControllerStart.cpp:92 resets bullets, player, items, enemies and lasers at frame 30
+game_flag	16	1	pause_blocked	no setter in source; src/PauseInfUpdate.cpp:28 the pause key cannot open the menu; src/FrontFrameSupport.cpp:27 read by src/FrontFrame.cpp:59 and src/FrontDraw.cpp:167 to hide the boss timer
+game_flag	17	1	dialogue_complete	src/DialogueFrameAccess.cpp:58 mark_dialogue_complete, called at src/DialogueExecuteFrame.cpp:399; no reader
+game_flag	19	1	combat_frozen	no setter in source; src/PlayerStateAccessors.cpp:48 read by src/PlayerShotControllerUpdate.cpp:11 (no shots), src/PlayerStateFrame.cpp:79 (no bombs), src/EnemyControllerStartup.cpp:50
+game_flag	23	1	unread_flag	existing src/GameController.hpp:13; only written (0) at src/GameControllerLoading.cpp:41; no reader
+game_flag	26	1	stage_in_progress	set on the first stage frame src/GameControllerStart.cpp:34; cleared when the stage-clear panel closes src/StageClear.cpp:177; no reader
+spell_flag	0	1	active	src/CardStartSpell.cpp:47, cleared src/CardFinishSpell.cpp:22; src/Card.cpp:29 active(), src/CardTick.cpp:15, src/CardDraw.cpp:18
+spell_flag	1	1	bonus_available	src/CardStartSpell.cpp:48, cleared with the bonus src/CardCaptureRefresh.cpp:10; src/CardFinishSpell.cpp:27 awards the bonus and records the capture; src/CardDraw.cpp:26 prints the bonus instead of "$"
+spell_flag	2	1	info_displaced	src/CardTick.cpp:32 set when the player nears the spell info (handles interrupted with 3), cleared :41 (interrupt 2); tested :25
+spell_flag	3	1	bonus_frozen	src/Card.cpp:31 freeze_bonus from ECL src/EnemyStateExecuteOpcode.cpp:1696, cleared src/CardStartSpell.cpp:49; src/CardTick.cpp:19 stops the decay; src/EnemyPhaseTransitions.cpp:27 timeout grants the phase bonus
+spell_flag	4	1	effect_removed	src/Card.cpp:34 remove_spell_effect (ECL 537, src/EnemyStateExecuteOpcode.cpp:1699), cleared src/CardStartSpell.cpp:50; no reader
+spell_flag	5	1	bomb_active	set while a bomb runs src/CardStartSpell.cpp:71 and src/CardCaptureRefresh.cpp:13, cleared src/CardTick.cpp:52 when the bomb ends and :11 with the bonus; src/CardEnemyDamage.cpp:9 read by src/EnemyDamageFrame.cpp:124 (damage / 30)
+spell_flag	6	1	clock_running	src/CardClock.cpp:22 records the start time, cleared :37 after encoding the spell time; cleared src/CardStartSpell.cpp:73
+spell_flag	7	1	timed_out	src/CardEnemyDamage.cpp:13 request_phase_timeout from src/EnemyPhaseTransitions.cpp:28, cleared src/CardStart.cpp:11; src/CardFinishStatusHelpers.cpp:11 plays spell_fault at src/CardFinishSpell.cpp:54
+spell_flag	8	1	info_at_bottom	existing field src/Card.hpp:12; src/CardInfoAtBottom.cpp:7 read by src/CardTick.cpp:26,35
+spell_flag	9	1	keep_stage_background	existing field src/Card.hpp:12; set src/CardStartSpell.cpp:51 and :129; src/CardTick.cpp:17 otherwise deactivates the stage background after 60 frames
+session_flag	0	1	stage_restart	existing field src/Session.hpp:9; src/PlayerResetStateAccessors.cpp:10 stage_restart_value
+session_flag	1	1	unused_restart_flag	existing field src/Session.hpp:9; written only (src/Session.cpp:65)
+session_flag	2	1	advancing_stage	existing field src/Session.hpp:9; src/Session.cpp:67 advancing_stage_value
+session_flag	3	1	high_score_beaten	inside placeholder upper:29 (src/Session.hpp:9); set src/FrontScoreAdvance.cpp:44 when the score passes the high score (:26), cleared src/SessionLoadState.cpp:90; read src/FrontScoreAdvance.cpp:42,28
+session_flag	4	1	continuing	existing field src/Session.hpp:11; src/Session.cpp:68 continuing_value
+session_flag	5	1	demo_playing	existing field src/Session.hpp:14; src/Session.cpp:24; src/GameControllerFrame.cpp:49, src/GameControllerLoading.cpp:215, src/GameControllerStart.cpp:78
+session_flag	6	1	unused_demo_flag	existing field src/Session.hpp:14; written only (src/Session.cpp:86)
+front_flag	1	2	enemy_marker_level	existing field src/HudGauge.hpp:38; src/FrontFrame.cpp:229-248
+front_flag	4	1	stage_finished	existing field src/HudGauge.hpp:38; src/GameControllerConclusion.cpp:21
+front_flag	5	3	transition_retired	placeholder retired_bits:3 (src/HudGauge.hpp:38); all three set together src/FrontTransitionRetirement.cpp:45 when the transition handles are retired; no reader
+front_flag	8	1	tally_timer_running	existing field src/HudGauge.hpp:39; src/FrontFrame.cpp:33
+front_flag	9	2	timer_digits_state	existing field src/HudGauge.hpp:39; src/FrontFrame.cpp:62-78
+front_flag	11	2	tally_state	existing field src/HudGauge.hpp:39; src/FrontFrame.cpp:34-51
+front_flag	13	1	show_collection_hint	existing field src/HudGauge.hpp:39; src/FrontEnable.cpp:72 spawns the collection-line marker (front 57), cleared :79
+replay_flag	0	1	finalized	existing field src/ReplayRecords.hpp:132; set after the file is written src/ReplayRecordWrite.cpp:159; :42,53,58 skip the end marker and stream sizing on a second save
+replay_flag	1	1	stopped	existing field src/ReplayRecords.hpp:132; src/ReplayResult.cpp:28 mark_playback_stopped, cleared src/ReplayActivation.cpp:41; src/ReplayFrameCallbacks.cpp:20 playback_stopped stops play_frame (:36)
+ending_flag	0	1	skip_locked	src/EndingSceneInitialize.cpp:61 set when this ending was not seen before; src/EndingMessage.cpp:306 read at :130,147 blocks the skip-button text skip
+ending_flag	1	1	fast_forward_locked	src/EndingSceneInitialize.cpp:67 set while any staff roll (endings 18..21) is unseen; src/EndingMessageLifetime.cpp:59 gates the fast-forward at :120
+ending_flag	2	1	chosen_from_menu	src/EndingSceneInitialize.cpp:58 set when ending_override_index (src/TitleAchievements.cpp:75) picks the ending, cleared :54; src/EndingMessage.cpp:310 (misnamed loading()) skips the staff roll at :212; src/EndingMessageLifetime.cpp:111 no score-entry scene
+ending_flag	3	1	finished	src/EndingMessageLifetime.cpp:112,116 when the message script ends; :57 finished()
+ending_message_flag	0	1	music_unfaded	set in the constructor src/EndingMessageLifetime.cpp:36, cleared by the fade_music opcode src/EndingMessage.cpp:209; no reader
+ending_message_flag	1	1	fast_forward_allowed	src/EndingMessageLifetime.cpp:45 (called src/EndingSceneInitialize.cpp:93) and src/EndingMessage.cpp:249 at the staff roll; read :47 by src/EndingMessageLifetime.cpp:121
+ending_message_flag	2	1	waiting_for_file	src/EndingMessage.cpp:160 load_animation_file starts the worker, cleared :327 when loaded; src/EndingMessage.cpp:81 pauses the script, src/EndingMessageLifetime.cpp:46
+task_flag	1	1	first_update_pending	src/TaskInfoConstruction.cpp:5 and src/LoadingInfLifetime.cpp:19 set at construction; src/LoadingInfRuntime.cpp:24 runs the one-time title setup and clears it at :30
+chain_node_flag	0	1	owned	src/FunctionChain.cpp:25 set_owned for allocator-created nodes (src/FunctionChainController.cpp:11); src/FunctionChainController.cpp:48 releases the node on removal
+chain_node_flag	1	1	enabled	src/FunctionChain.cpp:29,33 enable/disable; src/FunctionChainController.cpp:110,157 run only enabled callbacks; src/FunctionChainNodeEnabled.cpp:6
+window_flag	0	1	started	existing field src/WindowState.hpp:15; src/MainStartup.cpp:112, src/WindowCreation.cpp:128
+window_flag	1	1	device_reset	existing field src/WindowState.hpp:16; src/WindowState.cpp:17,25
+window_flag	2	1	unlimited	existing field src/WindowState.hpp:17; src/WindowCreation.cpp:39; mask read src/WindowFrameController.cpp:14
+window_flag	3	2	startup_dialog_state	existing field src/WindowState.hpp:18; src/StartupDialog.cpp:47,74; src/MainStartup.cpp:70
+window_flag	6	1	snapshot_disabled	existing field src/WindowState.hpp:20; mask read src/WindowSnapshotScene.cpp:29 blocks the screenshot
+window_flag	7	1	background_painted	existing field src/WindowState.hpp:21; src/WindowCreation.cpp:91,98
+input_button	0	1	shot	keyboard slot0 "Shot" src/InputDeviceFrame.cpp:41 (labels src/KeyConfigText.cpp:87), pad slot0 :79, DirectInput :124; src/PlayerShotControllerUpdate.cpp:14; part of confirm 0x80001 (src/StageClear.cpp:175)
+input_button	1	1	unbound_cancel	no device sets it (src/InputDeviceFrame.cpp, src/SystemInput.cpp); appears only in the cancel mask 0x106 (src/TitleInf.cpp:408) and any-button mask 0x8010f (src/GameControllerFrame.cpp:53, src/KeyConfigModes.cpp:75)
+input_button	2	1	bomb	keyboard slot1 "Spellcard" src/InputDeviceFrame.cpp:42, pad :80, DirectInput :125; src/PlayerStateFrame.cpp:82,94 replay_pressed_bits(4) starts a bomb; part of cancel 0x106
+input_button	3	1	focus	keyboard slot2 "Slow" src/InputDeviceFrame.cpp:43, pad :81, DirectInput :127; hold-shot focus src/ReplayFrameCallbacks.cpp:89; src/PlayerMainFrame.cpp:104,109
+input_button	4	1	up	keyboard slot4 and numpad 8 src/InputDeviceFrame.cpp:37,50, pad up :75; src/PlayerMainFrame.cpp:81 direction 1; menus repeated_or_pressed(0x10) src/StartupDialog.cpp:168
+input_button	5	1	down	keyboard slot5 and numpad 2 src/InputDeviceFrame.cpp:38,51, pad down :76; src/PlayerMainFrame.cpp:78 direction 2; src/StartupDialog.cpp:161
+input_button	6	1	left	keyboard slot6 and numpad 4 src/InputDeviceFrame.cpp:39,52, pad left :77; src/PlayerMainFrame.cpp:84 direction 3
+input_button	7	1	right	keyboard slot7 and numpad 6 src/InputDeviceFrame.cpp:40,53, pad right :78; src/PlayerMainFrame.cpp:87 direction 4
+input_button	8	1	pause	keyboard slot3 "Pause" src/InputDeviceFrame.cpp:44, pad :82, DirectInput :126; src/PauseInfUpdate.cpp:30 opens the pause menu, src/PauseInfMenu.cpp:224,302 resume; part of cancel 0x106
+input_button	9	1	skip	no producer in the reconstructed poll; src/ReplayOverlay.cpp:26 replay fast-forward, src/DialogueExecuteFrame.cpp:69,77 dialogue skip (held index 9), src/EndingMessage.cpp:131 and src/EndingMessageLifetime.cpp:122 ending skip
+input_button	16	1	quit_shortcut	no producer in the reconstructed poll; src/PauseInfMenu.cpp:233 selects quit_to_title (cursor 1) and closes the menu
+input_button	18	1	snapshot	VK_HOME and 'P' src/InputDeviceFrame.cpp:46,47; src/WindowSnapshotScene.cpp:26 saves a screenshot
+input_button	19	1	enter	VK_RETURN src/InputDeviceFrame.cpp:45; part of confirm 0x80001 (src/StageClear.cpp:175, src/NoticeInfUpdate.cpp:89) and any-button 0x8010f
+input_button	21	1	retry_shortcut	VK_END and 'R' src/InputDeviceFrame.cpp:48,49; src/PauseInfMenu.cpp:210 selects retry (cursor 5)
+input_button	0	16	recorded_buttons	the low 16 bits are recorded into replays src/ReplayFrameCallbacks.cpp:82; any of them resets the title idle timer src/TitleInf.cpp:2057
+xinput_pad	0	1	up	XINPUT_GAMEPAD_DPAD_UP, also set from the left stick src/InputDeviceFrame.cpp:70 and src/SystemInput.cpp:66; mapped to input_button up at src/InputDeviceFrame.cpp:75, src/SystemInput.cpp:71
+xinput_pad	1	1	down	XINPUT_GAMEPAD_DPAD_DOWN, left stick src/InputDeviceFrame.cpp:71; mapped at :76, src/SystemInput.cpp:72
+xinput_pad	2	1	left	XINPUT_GAMEPAD_DPAD_LEFT, left stick src/InputDeviceFrame.cpp:73; mapped at :77, src/SystemInput.cpp:73
+xinput_pad	3	1	right	XINPUT_GAMEPAD_DPAD_RIGHT, left stick src/InputDeviceFrame.cpp:72; mapped at :78, src/SystemInput.cpp:74
+xinput_pad	16	1	left_trigger	synthesized from bLeftTrigger src/InputDeviceFrame.cpp:68, src/SystemInput.cpp:64; bindable through xinput_button_masks slot 6 src/SystemInput.cpp:16 (read src/InputDeviceFrame.cpp:79-82)
+xinput_pad	17	1	right_trigger	synthesized from bRightTrigger src/InputDeviceFrame.cpp:69, src/SystemInput.cpp:65; xinput_button_masks slot 7 src/SystemInput.cpp:16
+input_button	mask	0x3ef0300	system_buttons	src/InputFrame.cpp:35 the buttons kept while input is suppressed: pause, skip, the quit/snapshot/enter/retry shortcuts and four bits no poll sets (17, 22-25)
+input_button	mask	0x80001	confirm	shot or enter: menus confirm with either (src/StageClear.cpp, pause and title menus)
+input_button	mask	0x106	cancel	unbound_cancel, bomb or pause: menus go back with any of them
+input_button	mask	0x8010f	any_menu_button	shot, unbound_cancel, bomb, focus, pause or enter

@@ -1,6 +1,6 @@
 #pragma once
 
 namespace th20 {
-class GameController;
-void destroy_game_controller_4bd3d0(GameController* controller);
+class GameInf;
+void destroy_game_controller(GameInf* controller);
 } // namespace th20

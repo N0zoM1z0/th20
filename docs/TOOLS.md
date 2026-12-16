@@ -69,4 +69,18 @@ two fresh attested queries, scanning 10,453 and 23,733 decoded instructions.
 Use matches to select full producer/consumer bodies for further review. Immediate
 values and displacements can be numerically equal without sharing a field role;
 listing omissions and indirect access make absence an invalid ownership or padding
-proof. See [Animation binding evidence](ANIMATION_BINDING_RECONSTRUCTION.md).
+proof. See [Animation binding evidence](evidence/ANIMATION_BINDING_RECONSTRUCTION.md).
+
+## Parallel builds
+
+`TH20_COMPILER_SLOTS=N` lets `compile-probe.py` run N compilers at once
+(default 1). `build-game.py` compiles stale objects with that many jobs and
+treats an extra source as stale when its source or any recorded header
+changed. Parsed TOML is cached under `build/.toml-cache`, keyed by content
+hash, which cuts a per-unit comparison from about 7 s to under 1 s.
+
+## Semantic batch tools
+
+`scripts/semantic/` contains the rename, view-folding and verification tools
+of the semantic phase; [SEMANTIC_RECONSTRUCTION.md](SEMANTIC_RECONSTRUCTION.md#tools)
+describes each one. Their scratch output goes to `build/semantic/`.

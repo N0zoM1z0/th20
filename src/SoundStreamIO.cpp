@@ -1,17 +1,17 @@
+#include "SystemProtocol.hpp"
 #include "SoundStream.hpp"
 #include "EclDiagnostic.hpp"
 #include <cstring>
 
 namespace th20 {
 
-// Native file reset reads the zero-initialized BSS word at 0x005C0004.
-// Both direct PE references are reads; a separate producing owner is not established.
-DWORD wave_file_base_offset = 0;
+// File reset reads the zero-initialized word at 0x005C0004; nothing is
+// known to write it.
 
-HRESULT WaveReader::open_file(const char* path, TrackFormat* track, DWORD flags) {
+HRESULT CWaveFile::open_file(const char* path, TrackFormat* track, DWORD flags) {
     mode = flags;
     memory_mode = FALSE;
-    if (mode == 1) {
+    if (mode == sound_wave_source::streaming_file) {
         if (!path)
             return E_INVALIDARG;
         ecl_diagnostic_hint("Streaming File Open %s\r\n", path);
@@ -33,7 +33,7 @@ HRESULT WaveReader::open_file(const char* path, TrackFormat* track, DWORD flags)
     return S_OK;
 }
 
-HRESULT WaveReader::read(BYTE* destination, DWORD count, DWORD* read_count) {
+HRESULT CWaveFile::read(BYTE* destination, DWORD count, DWORD* read_count) {
     if (memory_mode) {
         if (!current)
             return CO_E_NOTINITIALIZED;
@@ -63,7 +63,7 @@ HRESULT WaveReader::read(BYTE* destination, DWORD count, DWORD* read_count) {
     }
 }
 
-HRESULT WaveReader::reset(bool loop, DWORD offset) {
+HRESULT CWaveFile::reset(bool loop, DWORD offset) {
     if (memory_mode) {
         current = data;
         if (static_cast<LONG>(format->total_bytes) > 0)
@@ -75,12 +75,12 @@ HRESULT WaveReader::reset(bool loop, DWORD offset) {
             return CO_E_NOTINITIALIZED;
         [[maybe_unused]] DWORD position;
         if (loop && static_cast<LONG>(format->loop_start) > 0) {
-            position = SetFilePointer(file, wave_file_base_offset + format->loop_start + format->file_offset, nullptr, FILE_BEGIN);
+            position = SetFilePointer(file, process_sound.wave_file_base_offset + format->loop_start + format->file_offset, nullptr, FILE_BEGIN);
             chunk.cksize = format->total_bytes - format->loop_start;
         } else {
             if (offset >= format->total_bytes)
                 offset -= format->total_bytes - format->loop_start;
-            position = SetFilePointer(file, wave_file_base_offset + format->file_offset + offset, nullptr, FILE_BEGIN);
+            position = SetFilePointer(file, process_sound.wave_file_base_offset + format->file_offset + offset, nullptr, FILE_BEGIN);
             chunk.cksize = format->total_bytes - offset;
         }
     }
@@ -151,14 +151,14 @@ HRESULT CSound::fill_buffer(IDirectSoundBuffer* buffer, BOOL repeat, DWORD offse
     return S_OK;
 }
 
-HRESULT StreamingSound::reset(DWORD offset) {
+HRESULT CStreamingSound::reset(DWORD offset) {
     if (!buffers[0] || !wave)
         return CO_E_NOTINITIALIZED;
     last_play_position = 0;
     play_progress = 0;
     next_write_offset = 0;
     fill_silence = FALSE;
-    field_98 = 0;
+    end_reached = 0;
     BOOL restored;
     HRESULT result = restore_buffer(buffers[0], &restored);
     if (FAILED(result))

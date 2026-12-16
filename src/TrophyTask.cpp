@@ -1,10 +1,11 @@
+#include "MenuProtocol.hpp"
+#include "SystemProtocol.hpp"
 #include "TrophyInf.hpp"
 #include "TrophyText.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeRendererAnmFindOrLoadView.hpp"
-#include "NativeRendererFormattedTextView.hpp"
+#include "SprtCtrlInf.hpp"
 #include "AnimationFile.hpp"
 #include "ProgressSaveManager.hpp"
 #include "DiagnosticLog.hpp"
@@ -14,7 +15,7 @@ namespace th20 {
 TrophyInf* current_trophy;
 extern const char trophy_load_failure[];
 const char* trophy_unlocked_caption = "の実績を手に入れた";
-void release_scene_task_4217c0(void* task);
+void release_scene_task(void* task);
 
 void TrophyQueue::enqueue(std::int32_t value) { values.push_back(value); }
 std::uint32_t TrophyQueue::count() const { return values.size(); }
@@ -26,21 +27,21 @@ std::int32_t TrophyQueue::take(std::uint32_t index) {
     return result;
 }
 
-void ProgressSaveManager::unlock_trophy(std::int32_t id) {
+void ScoreInf::unlock_trophy(std::int32_t id) {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(20));
     metadata().trophies.at(id) = 1;
     update_metadata();
 }
 
 std::int32_t __cdecl trophy_update_callback(void* owner) {
-    return static_cast<TrophyInf*>(owner)->update();
+    return static_cast<TrophyInf*>(owner)->Calc();
 }
 
 std::int32_t __cdecl trophy_draw_callback(void* owner) { return static_cast<TrophyInf*>(owner)->draw(); }
 
 TrophyInf* show_ending_trophy(std::int32_t id) {
-    if (progress_save_manager_5c6108->trophy_unlocked(id)) return nullptr;
-    progress_save_manager_5c6108->unlock_trophy(id);
+    if (progress_save_manager->trophy_unlocked(id)) return nullptr;
+    progress_save_manager->unlock_trophy(id);
     if (current_trophy) {
         current_trophy->enqueue(id);
         return current_trophy;
@@ -76,7 +77,7 @@ TrophyInf::~TrophyInf() {
 
 void TrophyInf::enable() { update_node->enable(); draw_node->enable(); }
 
-std::int32_t TrophyInf::draw() { return 1; }
+std::int32_t TrophyInf::draw() { return chain_action::continue_chain; }
 
 void TrophyInf::enqueue(std::int32_t id) { queue.enqueue(id); }
 
@@ -88,49 +89,49 @@ void TrophyInf::set_mode(std::int32_t next) {
 }
 
 std::int32_t TrophyInf::initialize(std::int32_t id) {
-    auto* loaded = static_cast<NativeRendererAnmFindOrLoadView*>(current_animation_pool)->find_or_load_file_44eb30(20, "trophy.anm");
+    auto* loaded = current_animation_pool->find_or_load_file(20, "trophy.anm");
     file = loaded;
     if (!loaded) {
         report_log_message(&diagnostic_log, trophy_load_failure);
         return -1;
     }
-    update_node = register_update(17, trophy_update_callback, this);
-    draw_node = register_draw(93, trophy_draw_callback, this);
+    update_node = register_update(update_priority::trophy, trophy_update_callback, this);
+    draw_node = register_draw(draw_priority::trophy, trophy_draw_callback, this);
     queue.enqueue(id);
-    set_mode(0);
+    set_mode(trophy_mode::dequeue);
     return 0;
 }
 
-std::int32_t TrophyInf::update() {
+std::int32_t TrophyInf::Calc() {
     switch (mode) {
-    case 0:
+    case trophy_mode::dequeue:
         if (queue.count_forward()) {
             const auto id = queue.take(0);
-            set_mode(1);
-            panel = file->spawn_flag4("trophy", 0, nullptr);
-            title = file->spawn_flag4("trophy", 7, nullptr);
-            caption = file->spawn_flag4("trophy", 8, nullptr);
-            reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_centered_text_44add0(
+            set_mode(trophy_mode::showing);
+            panel = file->spawn_secondary("trophy", 0, nullptr);
+            title = file->spawn_secondary("trophy", 7, nullptr);
+            caption = file->spawn_secondary("trophy", 8, nullptr);
+            current_animation_pool->draw_centered_text(
                 title.resolve(), 0x80c0c0, 0, 2, 0, 0, [] {}, "『%s』",
                 trophy_text::decode(trophy_text::messages[id].title));
-            reinterpret_cast<NativeRendererFormattedTextView*>(current_animation_pool)->draw_centered_text_44add0(
+            current_animation_pool->draw_centered_text(
                 caption.resolve(), 0x80c0c0, 0, 2, 0, 0, [] {}, trophy_unlocked_caption);
-            process_sound.request_effect(79, 0);
+            process_sound.request_effect(sound_effect::trophy_unlock, 0);
         }
         [[fallthrough]];
-    case 1:
+    case trophy_mode::showing:
         if (timer.at_least(240)) {
-            if (queue.count_forward()) set_mode(0);
-            else set_mode(2);
+            if (queue.count_forward()) set_mode(trophy_mode::dequeue);
+            else set_mode(trophy_mode::finished);
         }
         break;
-    case 2:
+    case trophy_mode::finished:
         panel.retire();
         title.retire();
         caption.retire();
-        release_scene_task_4217c0(this);
-        return 1;
+        release_scene_task(this);
+        return chain_action::continue_chain;
     }
     timer++;
-    return 1;
+    return chain_action::continue_chain;
 }

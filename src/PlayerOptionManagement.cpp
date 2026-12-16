@@ -1,68 +1,66 @@
-// Exact native Player option count, shared 10/12-slot iteration, and
-// PlayerShotController bit-zero update. Original option index storage is typed.
+// Player option count, option iteration helpers and the
+// PlayerShotController bit-zero setter.
 #include "Player.hpp"
 
 using namespace th20;
 
 std::int32_t PlayerInf::active_option_count() const {
-    return static_cast<std::int32_t>(field_680);
+    return static_cast<std::int32_t>(option_count);
 }
 
 namespace th20 {
 
-void PlayerShotController::set_flag0(std::uint32_t flag) {
-    flags_1255c.bit0_view.bit0 = flag;
+void PlayerShotController::set_options_rebuilt(std::uint32_t flag) {
+    shot_flags.marker_view.marker = flag;
 }
 
 } // namespace th20
 
 using namespace th20;
 
-void PlayerInf::set_option_field_fc(std::int32_t value) {
-    for (auto& option : options) option.field_fc = value;
-    for (auto& option : secondary_options) option.field_fc = value;
+void PlayerInf::set_option_snap_frames(std::int32_t value) {
+    for (auto& option : options) option.snap_frames = value;
+    for (auto& option : secondary_options) option.snap_frames = value;
 }
 
 namespace th20 {
 
-// Original two-bit Player movement-mode getter at 0x004FF870.
+// Two-bit movement-mode getter (0x004FF870).
 } // namespace th20
 
 using namespace th20;
 
 std::uint32_t PlayerInf::movement_mode() const {
-    return entity_flags.mode_6_view.mode;
+    return entity_flags.movement_mode_view.mode;
 }
 
 namespace th20 {
 
-// The native 75-byte setter returns the actual *assigned bitfield value*.
-// Returning the assignment expression preserves MSVC's original single
-// temporary state word, rather than reloading the field or fabricating data.
+// Returns the assigned bitfield value.
 } // namespace th20
 
 using namespace th20;
 
 std::uint32_t PlayerInf::set_movement_mode(std::uint32_t value) {
-    timer_2070 = 0;
-    return entity_flags.mode_6_view.mode = value;
+    movement_mode_timer = 0;
+    return entity_flags.movement_mode_view.mode = value;
 }
 
 namespace th20 {
 
-// The original 90-byte method updates only the twelve secondary options;
-// the previously exact set_option_field_fc updates both option arrays.
+// Updates only the twelve secondary options; set_option_snap_frames updates
+// both arrays.
 } // namespace th20
 
 using namespace th20;
 
-void PlayerInf::set_secondary_option_field_fc(std::int32_t value) {
+void PlayerInf::set_secondary_option_snap_frames(std::int32_t value) {
     auto& items = secondary_options;
     auto* current = items.begin();
     auto* end = items.end();
     for (; current != end; ++current) {
         PlayerOption* entry = current;
-        entry->field_fc = value;
+        entry->snap_frames = value;
     }
 }
 

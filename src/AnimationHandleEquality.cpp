@@ -1,11 +1,8 @@
-// Native four-byte AnimationHandle equality used by original Player frame.
-// Byte-identical to the separately accepted 45-byte effect-handle equality
-// at physical 0x00449430; native ICF provenance remains an open question.
-// This defines a genuine method on the live AnimationHandle object rather
-// than aliasing it to an unrelated C++ object through a cast.
+// SprtID word equality used by Player. Identical to the effect-handle
+// equality at 0x00449430; whether the linker folded them is unknown.
 #include "AnimationHandle.hpp"
 namespace th20 {
-bool AnimationHandle::operator==(std::uint32_t input) const {
+bool SprtID::operator==(std::uint32_t input) const {
     return value == input;
 }
 }

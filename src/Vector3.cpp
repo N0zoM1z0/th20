@@ -2,47 +2,47 @@
 
 namespace th20 {
 
-float& Vector3::operator[](int index) {
+float& FVector::operator[](int index) {
     return *reinterpret_cast<float*>(reinterpret_cast<unsigned char*>(this) + index * sizeof(float));
 }
 
-Vector3::Vector3() noexcept : x(0.0f), y(0.0f), z(0.0f) {}
+FVector::FVector() noexcept : x(0.0f), y(0.0f), z(0.0f) {}
 
-Vector3::Vector3(float x, float y, float z) : x(x), y(y), z(z) {}
+FVector::FVector(float x, float y, float z) : x(x), y(y), z(z) {}
 
-Vector3::Vector3(float x, float y) : Vector3(x, y, 0.0f) {}
+FVector::FVector(float x, float y) : FVector(x, y, 0.0f) {}
 
-Vector3 Vector3::operator+(const Vector3& other) const {
-    return Vector3(x + other.x, y + other.y, z + other.z);
+FVector FVector::operator+(const FVector& other) const {
+    return FVector(x + other.x, y + other.y, z + other.z);
 }
 
-Vector3& Vector3::operator-=(const Vector3& other) {
+FVector& FVector::operator-=(const FVector& other) {
     x -= other.x;
     y -= other.y;
     z -= other.z;
     return *this;
 }
 
-Vector3 Vector3::operator-(const Vector3& other) const {
-    return Vector3(x - other.x, y - other.y, z - other.z);
+FVector FVector::operator-(const FVector& other) const {
+    return FVector(x - other.x, y - other.y, z - other.z);
 }
 
-Vector3 Vector3::operator*(float factor) const {
-    return Vector3(x * factor, y * factor, z * factor);
+FVector FVector::operator*(float factor) const {
+    return FVector(x * factor, y * factor, z * factor);
 }
 
-Vector3 Vector3::operator/(float divisor) const {
-    return Vector3(x / divisor, y / divisor, z / divisor);
+FVector FVector::operator/(float divisor) const {
+    return FVector(x / divisor, y / divisor, z / divisor);
 }
 
-Vector3& Vector3::operator*=(float factor) {
+FVector& FVector::operator*=(float factor) {
     x *= factor;
     y *= factor;
     z *= factor;
     return *this;
 }
 
-Vector3& Vector3::operator+=(const Vector3& other) {
+FVector& FVector::operator+=(const FVector& other) {
     x += other.x;
     y += other.y;
     z += other.z;
@@ -52,7 +52,7 @@ Vector3& Vector3::operator+=(const Vector3& other) {
 } // namespace th20
 
 namespace th20 {
-Vector3& Vector3::operator/=(float divisor) {
+FVector& FVector::operator/=(float divisor) {
     x /= divisor; y /= divisor; z /= divisor;
     return *this;
 }

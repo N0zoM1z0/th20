@@ -4,7 +4,7 @@ namespace th20::trophy_text {
 
 char decoded_text[256];
 
-void Message::reset() {
+void TrophyMsgInf::reset() {
     id = -1;
 }
 

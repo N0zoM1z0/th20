@@ -1,30 +1,30 @@
+#include "GameplayProtocol.hpp"
 #include "PlayerStorage.hpp"
 #include "EnemyController.hpp"
 namespace th20 {
-extern const float native_negative_pi;
-void __fastcall cancel_animation_handle_mode2(const AnimationHandle&);
-std::int32_t PlayerShot::update_targeted_sweep() {
-    if (field_9c==2) return 0;
-    if (flags_3c.shot_target_view.mode==0) {
+void __fastcall interrupt_handle_label2(const SprtID&);
+std::int32_t ShotInf::update_targeted_sweep() {
+    if (state==player_shot_state::expiring) return 0;
+    if (flags.shot_target_view.mode==shot_sweep_mode::seeking) {
         if (!context->enemy_controller()) {
-            handle_a0=0;
+            target=0;
         } else {
-            if (!handle_a0.get()) {
-                Vector3 position=motion.position_ref();
+            if (!target.get()) {
+                FVector position=motion.position_ref();
                 auto& list=context->enemy_controller()->enemy_list();
                 auto iterator=list.begin();
                 auto* finish=list.end();
                 for (;iterator.differs(finish);iterator.advance()) {
                     auto* entry=iterator.get();
-                    if (entry->node_access()->hud_flag0_clear() && !entry->node_access()->targeting_disabled()) {
+                    if (entry->node_access()->has_hurtbox() && !entry->node_access()->targeting_disabled()) {
                         if (entry->node_access()->position_ref().y-16.0f<=position.y &&
                             position.y<=entry->node_access()->position_ref().y+16.0f) {
                             if (position.x<=entry->node_access()->position_ref().x-16.0f ||
                                 entry->node_access()->position_ref().x+16.0f<=position.x) {
-                                flags_3c.shot_target_view.mode=1;
-                                cancel_animation_handle_mode2(animation_handle());
+                                flags.shot_target_view.mode=shot_sweep_mode::aligning;
+                                interrupt_handle_label2(animation_handle());
                                 set_secondary_timer(0), motion.set_speed(0.0f),
-                                    vector_100=entry->node_access()->position_ref();
+                                    sweep_target_position=entry->node_access()->position_ref();
                                 break;
                             }
                         }
@@ -33,16 +33,16 @@ std::int32_t PlayerShot::update_targeted_sweep() {
             }
         }
     }
-    if (flags_3c.shot_target_view.mode==1) {
+    if (flags.shot_target_view.mode==shot_sweep_mode::aligning) {
         auto& clock=secondary_timer_ref();
         if (clock.equals(4)) {
-            if (motion.position_x()>vector_100.x) {
-                auto& movement=motion; movement.set_angle(native_negative_pi);
+            if (motion.position_x()>sweep_target_position.x) {
+                auto& movement=motion; movement.set_angle((-3.1415927f));
             } else {
                 auto& movement=motion; movement.set_angle(0.0f);
             }
             { auto& movement=motion;
-              movement.set_speed(14.0f), flags_3c.shot_target_view.mode=2; }
+              movement.set_speed(14.0f), flags.shot_target_view.mode=shot_sweep_mode::sweeping; }
         }
         advance_secondary_timer(1);
     }

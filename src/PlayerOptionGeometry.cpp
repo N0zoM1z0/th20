@@ -16,8 +16,8 @@ Vector2 IntPoint::to_vector2() const {
     result.y=static_cast<float>(y)/128.0f;
     return result;
 }
-Vector3& Vector3::operator*=(Angle direction) {
-    Vector3 result;
+FVector& FVector::operator*=(Angle direction) {
+    FVector result;
     rotate_xy(result,*this,static_cast<float>(direction));
     *this=result;
     return *this;

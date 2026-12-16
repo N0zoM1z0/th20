@@ -3,8 +3,8 @@ namespace th20 {
 ProgressRecordHeader::ProgressRecordHeader()
     : magic(0), version(0), checksum(0), size(0) {}
 PracticeScore::PracticeScore()
-    : score(0), field_08(0), field_09(0), field_0a{} {}
+    : score(0), cleared(0), reached(0), padding_after_reached{} {}
 bool PracticeScore::available() const {
-    return field_09 != 0 || field_08 != 0;
+    return reached != 0 || cleared != 0;
 }
 } // namespace th20

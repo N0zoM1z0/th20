@@ -1,52 +1,53 @@
+#include "AnimationProtocol.hpp"
 #include "IntrusiveListAnimation.hpp"
 #include "Animation.hpp"
 namespace th20 {
-IntrusiveLink<Animation>& AnimationChildLinks::operator[](std::int32_t index) { return nodes[index]; }
-void Animation::clear_flag0_recursively() {
-    base.flags.word_04 &= ~1u;
+IntrusiveLink<SprtInf>& AnimationChildLinks::operator[](std::int32_t index) { return nodes[index]; }
+void SprtInf::disable_drawing_recursively() {
+    base.flags.state_flags &= ~anm_state_flag::drawing_enabled;
     if (child_links[1].next_value()) {
-        IntrusiveLink<Animation>* children = child_links[1].next_value();
-        IntrusiveIterator<Animation> it = children->begin();
-        IntrusiveIterator<Animation>* end = children->end();
+        IntrusiveLink<SprtInf>* children = child_links[1].next_value();
+        IntrusiveIterator<SprtInf> it = children->begin();
+        IntrusiveIterator<SprtInf>* end = children->end();
         for (; it.differs(end); it.advance()) {
-            IntrusiveLink<Animation>* link = it.get();
-            link->node_access()->clear_flag0_recursively();
+            IntrusiveLink<SprtInf>* link = it.get();
+            link->node_access()->disable_drawing_recursively();
         }
     }
 }
-void Animation::set_flag0_recursively() {
-    base.flags.word_04 |= 1u;
+void SprtInf::enable_drawing_recursively() {
+    base.flags.state_flags |= anm_state_flag::drawing_enabled;
     if (child_links[1].next_value()) {
-        IntrusiveLink<Animation>* children = child_links[1].next_value();
-        IntrusiveIterator<Animation> it = children->begin();
-        IntrusiveIterator<Animation>* end = children->end();
+        IntrusiveLink<SprtInf>* children = child_links[1].next_value();
+        IntrusiveIterator<SprtInf> it = children->begin();
+        IntrusiveIterator<SprtInf>* end = children->end();
         for (; it.differs(end); it.advance()) {
-            IntrusiveLink<Animation>* link = it.get();
-            link->node_access()->set_flag0_recursively();
+            IntrusiveLink<SprtInf>* link = it.get();
+            link->node_access()->enable_drawing_recursively();
         }
     }
 }
-void Animation::clear_flag_4b4_recursively() {
-    base.flags.word_1c &= ~1u;
+void SprtInf::resume_recursively() {
+    base.flags.suspend_flags &= ~anm_suspend_flag::suspended;
     if (child_links[1].next_value()) {
-        IntrusiveLink<Animation>* children = child_links[1].next_value();
-        IntrusiveIterator<Animation> it = children->begin();
-        IntrusiveIterator<Animation>* end = children->end();
+        IntrusiveLink<SprtInf>* children = child_links[1].next_value();
+        IntrusiveIterator<SprtInf> it = children->begin();
+        IntrusiveIterator<SprtInf>* end = children->end();
         for (; it.differs(end); it.advance()) {
-            IntrusiveLink<Animation>* link = it.get();
-            link->node_access()->clear_flag_4b4_recursively();
+            IntrusiveLink<SprtInf>* link = it.get();
+            link->node_access()->resume_recursively();
         }
     }
 }
-void Animation::set_flag_4b4_recursively() {
-    base.flags.word_1c |= 1u;
+void SprtInf::suspend_recursively() {
+    base.flags.suspend_flags |= anm_suspend_flag::suspended;
     if (child_links[1].next_value()) {
-        IntrusiveLink<Animation>* children = child_links[1].next_value();
-        IntrusiveIterator<Animation> it = children->begin();
-        IntrusiveIterator<Animation>* end = children->end();
+        IntrusiveLink<SprtInf>* children = child_links[1].next_value();
+        IntrusiveIterator<SprtInf> it = children->begin();
+        IntrusiveIterator<SprtInf>* end = children->end();
         for (; it.differs(end); it.advance()) {
-            IntrusiveLink<Animation>* link = it.get();
-            link->node_access()->set_flag_4b4_recursively();
+            IntrusiveLink<SprtInf>* link = it.get();
+            link->node_access()->suspend_recursively();
         }
     }
 }

@@ -4,11 +4,8 @@
 namespace th20 {
 const char lzss_compressed_label[] = "D:\\cygwin\\home\\zun\\prog\\th20\\src\\pack\\LzssUtil.cpp:57 BYTE";
 
-// Original whole 1,036B / 315-instruction MSB-first LZSS compressor.
-// The immutable original performs seven genuine emitted-byte running-sum
-// updates and retains the resulting source-local value under MSVC /Od.
-// Its eventual owner/consumer is unobserved; do not invent an output or
-// change the caller ABI. The original also discards its final partial byte.
+// MSB-first LZSS compressor. It keeps a running sum of emitted bytes that
+// nothing reads, and discards the final partial byte.
 #define ARCHIVE_ADVANCE_OUTPUT() \
     mask >>= 1; \
     if (!mask) { \

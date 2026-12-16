@@ -6,18 +6,17 @@
 
 namespace th20 {
 
-class FunctionChainNode;
-using FunctionChainList = IntrusiveList<FunctionChainNode>;
-using FunctionChainIterator = IntrusiveIterator<FunctionChainNode>;
-using FunctionChainLink = IntrusiveLink<FunctionChainNode>;
+class funcChainInf;
+using FunctionChainList = IntrusiveList<funcChainInf>;
+using FunctionChainIterator = IntrusiveIterator<funcChainInf>;
+using FunctionChainLink = IntrusiveLink<funcChainInf>;
 
-// The x86 compile profile explicitly selects the default __cdecl convention.
+// Callbacks use __cdecl.
 using FunctionChainCallback = std::int32_t (*)(void*);
 
-// The native flags are a four-byte aggregate word. Allocation, destruction
-// and enclosing dispatch ownership remain separately reconstructed.
+// Four-byte flag word.
 struct FunctionChainFlags { std::uint32_t bits; };
-class FunctionChainNode {
+class funcChainInf {
 public:
     std::int32_t priority;
     FunctionChainFlags flags;
@@ -27,8 +26,8 @@ public:
     FunctionChainLink link;
     void* userdata;
 
-    FunctionChainNode() noexcept;
-    ~FunctionChainNode();
+    funcChainInf() noexcept;
+    ~funcChainInf();
     FunctionChainCallback shutdown_callback_value();
     void* userdata_value();
     void set_callback(FunctionChainCallback value);
@@ -43,9 +42,9 @@ public:
 
 static_assert(sizeof(FunctionChainFlags) == 4);
 static_assert(sizeof(void*) != 4 || sizeof(FunctionChainLink) == 20);
-static_assert(sizeof(void*) != 4 || sizeof(FunctionChainNode) == 44);
-static_assert(sizeof(void*) != 4 || offsetof(FunctionChainNode, callback) == 8);
-static_assert(sizeof(void*) != 4 || offsetof(FunctionChainNode, link) == 20);
-static_assert(sizeof(void*) != 4 || offsetof(FunctionChainNode, userdata) == 40);
+static_assert(sizeof(void*) != 4 || sizeof(funcChainInf) == 44);
+static_assert(sizeof(void*) != 4 || offsetof(funcChainInf, callback) == 8);
+static_assert(sizeof(void*) != 4 || offsetof(funcChainInf, link) == 20);
+static_assert(sizeof(void*) != 4 || offsetof(funcChainInf, userdata) == 40);
 
 } // namespace th20

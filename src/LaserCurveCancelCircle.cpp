@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserCurveInf.hpp"
 #include "AnimationFile.hpp"
 #include "Bullet.hpp"
@@ -8,15 +9,15 @@
 
 namespace th20 {
 
-std::int32_t LaserCurveInf::cancel_circle(const Vector3& center, float radius,
+std::int32_t LaserCurveInf::cancel_circle(const FVector& center, float radius,
                                          std::int32_t mode, std::int32_t argument) {
-    if (argument!=0 && field_6cc!=0) return 0;
+    if (argument!=0 && cancel_protection_frames!=0) return 0;
 
-    LaserCurvePathPoint* current_point;
+    LaserCurveVtxInf* current_point;
     std::int32_t hit_count=0;
     std::int32_t point_index=0;
-    Vector3 point;
-    const Vector3 base_position_snapshot=this->position;
+    FVector point;
+    const FVector base_position_snapshot=this->position;
     std::uint8_t segment_mask[512];
     std::memset(segment_mask,0,sizeof(segment_mask));
 
@@ -27,9 +28,7 @@ std::int32_t LaserCurveInf::cancel_circle(const Vector3& center, float radius,
         point=current_point->position;
 
         const float squared_distance=geometry::squared_distance_xy(center,point);
-        // Preserve the native unordered-aware hit edge with a forward miss path.
-        // A forward miss edge preserves the native JBE/two-JMP layout
-        // while retaining the unordered-aware COMISS hit semantics.
+        // A miss jumps forward to the loop tail; a NaN distance counts as a hit.
         if (squared_distance>radius) goto curve_iteration_tail;
         {
             segment_mask[point_index]=1;
@@ -48,7 +47,7 @@ curve_iteration_tail:
     }
 
     if (hit_count>=static_cast<std::int32_t>(parameters.count)) {
-        flags=(flags&0xfffffff9u)|2u;
+        flags=(flags&~laser_flag::retirement_phase)|2u;
     } else if (hit_count>0) {
         cancel_segments(segment_mask,point_index);
     }

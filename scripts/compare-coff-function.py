@@ -15,7 +15,7 @@ from pathlib import Path
 import struct
 import tomllib
 
-from project import verified_target as attest_target, verify_build_receipt, load_manifest
+from project import verified_target as attest_target, verify_build_receipt, load_manifest, load_toml
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -304,8 +304,7 @@ def compare(path: Path, symbol: str, address: int, expected_size: int) -> dict[s
 
 
 def compare_unit(name: str) -> dict[str, object]:
-    with UNITS_MANIFEST.open("rb") as stream:
-        manifest = tomllib.load(stream)
+    manifest = load_toml(UNITS_MANIFEST)
     units = manifest.get("units", {})
     if not isinstance(units, dict) or name not in units:
         raise ValueError(f"unknown match unit {name!r}")

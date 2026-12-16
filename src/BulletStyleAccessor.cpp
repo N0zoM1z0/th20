@@ -2,8 +2,8 @@
 
 namespace th20 {
 
-// Kept in its own translation unit because the native accessor's exception
-// profile differs from the neighboring unchecked BulletStyle field readers.
+// In its own file because it is compiled with different exception settings
+// from the other BulletStyle readers.
 BulletStyle* bullet_style(std::int32_t type) {
     return &bullet_styles[type];
 }

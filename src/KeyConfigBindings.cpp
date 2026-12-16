@@ -1,19 +1,19 @@
+#include "SystemProtocol.hpp"
 #include "KeyConfigTaskInf.hpp"
 #include "InputInf.hpp"
 #include "SoundInf.hpp"
 
 namespace th20 {
 extern InputInf* process_input_inf;
-// The native static initializer at 0x4010F0 invokes InputBindings' real
-// default constructor on this shared default record.
+// Default bindings, constructed by the static initializer at 0x004010F0.
 InputBindings default_input_bindings;
 
 InputDevice* InputInf::selected_device(std::int32_t view) {
-    return &devices[routing_2e24[view]];
+    return &devices[view_devices[view]];
 }
 
 void InputInf::set_routing(std::int32_t view, std::int32_t device) {
-    routing_2e24[view] = device;
+    view_devices[view] = device;
 }
 
 void InputInf::reset_bindings(std::int32_t view) {
@@ -21,7 +21,7 @@ void InputInf::reset_bindings(std::int32_t view) {
 }
 
 std::int32_t InputInf::device_count() {
-    return state_14;
+    return num_devices;
 }
 
 std::uint8_t* InputDevice::raw_buttons() {
@@ -29,35 +29,35 @@ std::uint8_t* InputDevice::raw_buttons() {
 }
 
 std::int32_t InputDevice::is_keyboard() {
-    return kind == 0 ? 1 : 0;
+    return kind == input_device_kind::keyboard ? 1 : 0;
 }
 std::int32_t InputDevice::is_directinput() {
-    return kind == 1 ? 1 : 0;
+    return kind == input_device_kind::direct_input ? 1 : 0;
 }
 std::int32_t InputDevice::is_xinput() {
-    return kind == 2 ? 1 : 0;
+    return kind == input_device_kind::xinput ? 1 : 0;
 }
 
 void copy_binding_to_edit(std::int16_t* destination, const InputBindingSlots* source) {
-    destination[0] = source->slot0;
-    destination[1] = source->slot1;
-    destination[2] = source->slot2;
-    destination[3] = source->slot3;
-    destination[4] = source->slot4;
-    destination[5] = source->slot5;
-    destination[6] = source->slot6;
-    destination[7] = source->slot7;
+    destination[0] = source->shot;
+    destination[1] = source->bomb;
+    destination[2] = source->focus;
+    destination[3] = source->pause;
+    destination[4] = source->up;
+    destination[5] = source->down;
+    destination[6] = source->left;
+    destination[7] = source->right;
 }
 
 void copy_edit_to_binding(const std::int16_t* source, InputBindingSlots* destination) {
-    destination->slot0 = source[0];
-    destination->slot1 = source[1];
-    destination->slot2 = source[2];
-    destination->slot3 = source[3];
-    destination->slot4 = source[4];
-    destination->slot5 = source[5];
-    destination->slot6 = source[6];
-    destination->slot7 = source[7];
+    destination->shot = source[0];
+    destination->bomb = source[1];
+    destination->focus = source[2];
+    destination->pause = source[3];
+    destination->up = source[4];
+    destination->down = source[5];
+    destination->left = source[6];
+    destination->right = source[7];
 }
 
 void KeyConfigTaskInf::assign_binding(std::int32_t slot, std::int32_t value) {
@@ -75,7 +75,7 @@ void KeyConfigTaskInf::assign_binding(std::int32_t slot, std::int32_t value) {
             bindings[i] = bindings[slot];
     }
     bindings[slot] = static_cast<std::int16_t>(value);
-    process_sound.request_effect(7, 0);
+    process_sound.request_effect(sound_effect::menu_confirm, 0);
     shake_timer = 8;
 }
 }

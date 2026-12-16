@@ -1,15 +1,16 @@
+#include "GameplayProtocol.hpp"
 #include "Player.hpp"
 #include "Session.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 
 namespace th20 {
 extern PlayerShotData* carried_shot_data;
 HitCtrlInf* create_hit_controller(std::int32_t view);
 
-PlayerFeedback::~PlayerFeedback() { handle_4c.retire(); }
+PlayerFeedback::~PlayerFeedback() { combo_gauge.retire(); }
 } // namespace th20
 
 using namespace th20;
@@ -19,16 +20,16 @@ PlayerInf::~PlayerInf() {
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
     shots.reset_all();
-    if (session.flag0_value()) {
-        if (((entity_flags.bits >> 8) & 3) == 0) {
-            static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(view_index + 9, 0);
-            static_cast<NativeFileClearPoolView*>(current_animation_pool)->retire_file_animations(view_index + 10, 0);
+    if (session.stage_restart_value()) {
+        if (((entity_flags.bits >> player_flag::shot_resource_mode_bit) & 3) == 0) {
+            current_animation_pool->retire_file_animations(view_index + 9, 0);
+            current_animation_pool->retire_file_animations(view_index + 10, 0);
             if (shot_data) TH20_RELEASE_BYTES_AND_RESET(shot_data);
             carried_shot_data = nullptr;
         }
-    } else if (((entity_flags.bits >> 8) & 3) == 0) {
-        static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(view_index + 9);
-        static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(view_index + 10);
+    } else if (((entity_flags.bits >> player_flag::shot_resource_mode_bit) & 3) == 0) {
+        current_animation_pool->release_file_slot(view_index + 9);
+        current_animation_pool->release_file_slot(view_index + 10);
         if (shot_data) TH20_RELEASE_BYTES_AND_RESET(shot_data);
         carried_shot_data = nullptr;
     }
@@ -50,7 +51,7 @@ PlayerInf* create_player(std::int32_t view) {
     return task;
 failed:
     if (task) {
-        process_allocator->release_object(static_cast<TaskInfo*>(task));
+        process_allocator->release_object(static_cast<TaskInf*>(task));
         task = nullptr;
     }
     return nullptr;

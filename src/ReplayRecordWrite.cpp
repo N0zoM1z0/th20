@@ -1,9 +1,10 @@
+#include "SystemProtocol.hpp"
 #include "ReplayRecords.hpp"
 #include "ArchiveCrypt.hpp"
 #include "ArchiveLzss.hpp"
 #include "DiagnosticAllocator.hpp"
 #include "GameFileIo.hpp"
-#include "NativeWindowFrameClockView.hpp"
+#include "FPSInf.hpp"
 #include "WindowState.hpp"
 #include <cstdio>
 #include <cstring>
@@ -20,14 +21,14 @@ struct ReplayUserBlock {
     void initialize();
 };
 
-void ReplayUserBlock::initialize() { magic = 0x52455355; }
+void ReplayUserBlock::initialize() { magic = replay_user_block_magic; }
 
 } // namespace th20
 
 using namespace th20;
 
 float FPSInf::replay_slowdown() {
-    return 100.0f - static_cast<float>(time_28 / time_30) * 100.0f;
+    return 100.0f - static_cast<float>(presented_frame_total / expected_frame_total) * 100.0f;
 }
 
 
@@ -38,7 +39,7 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     for (std::int32_t i = static_cast<std::int32_t>(std::strlen(name)); i < 8; ++i) {
         summary->name[i] = ' ';
     }
-    if (!(replay_flags.bits & 1) && finish_input) {
+    if (!(replay_flags.bits & replay_flag::finalized) && finish_input) {
         if (active_input->node_value()->append_buttons(0xffff, 0xffff, 0xffff)) {
             active_input = append_chunk(recording_index);
         }
@@ -49,12 +50,12 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
         if (!recorded_states[i]) continue;
         if (!first_stage) first_stage = i;
         last_stage = i;
-        if (!(replay_flags.bits & 1)) recorded_states[i]->stream_size = 0;
-        size += sizeof(ReplayStageState);
+        if (!(replay_flags.bits & replay_flag::finalized)) recorded_states[i]->stream_size = 0;
+        size += sizeof(ReplayStageDataHeaderInf);
         auto* link = input_heads[i].next_value();
         while (link) {
             size += link->node_value()->serialized_size();
-            if (!(replay_flags.bits & 1)) {
+            if (!(replay_flags.bits & replay_flag::finalized)) {
                 recorded_states[i]->stream_size += link->node_value()->serialized_size();
                 recorded_states[i]->button_count += link->node_value()->button_count();
             }
@@ -64,7 +65,7 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     }
     summary->recorded_stage_count = stage_count;
     summary->score = session.current_score();
-    summary->slowdown = native_frame_device_5c4a00->replay_slowdown();
+    summary->slowdown = current_fps->replay_slowdown();
 
     auto* staging = static_cast<std::uint8_t*>(process_allocator->allocate_bytes(size,
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\replay.cpp:530 void"));
@@ -73,10 +74,10 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     size += sizeof(ReplayInfo);
     for (std::int32_t i = 0; i < 8; ++i) {
         if (!recorded_states[i]) continue;
-        std::memcpy(staging + size, recorded_states[i], sizeof(ReplayStageState));
-        size += sizeof(ReplayStageState);
+        std::memcpy(staging + size, recorded_states[i], sizeof(ReplayStageDataHeaderInf));
+        size += sizeof(ReplayStageDataHeaderInf);
         auto* link = input_heads[i].next_value();
-        ReplayInputChunk* chunk;
+        ReplayRecDataInf* chunk;
         while (link) {
             chunk = link->node_value();
             std::memcpy(staging + size, &chunk->buttons[0], chunk->buttons_size());
@@ -98,7 +99,7 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     archive_encrypt(packed, packed_size, 0x5c, 0xe1, 0x400, packed_size);
     header->unpacked_size = size;
     header->packed_size = packed_size;
-    header->field_0c = header->packed_size + sizeof(ReplayFileHeader);
+    header->user_data_offset = header->packed_size + sizeof(ReplayFileHeaderInf);
     {
         std::filesystem::path path(window_state.user_data_directory);
         path /= "replay";
@@ -106,7 +107,7 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
         const auto narrow = path.string();
         const auto* output = narrow.c_str();
         open_game_output(output);
-        write_game_output(header, sizeof(ReplayFileHeader));
+        write_game_output(header, sizeof(ReplayFileHeaderInf));
         write_game_output(packed, packed_size);
         TH20_RELEASE_BYTES_AND_RESET(packed);
     }
@@ -116,7 +117,7 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     std::memset(user_bytes, 0, 0xffff);
     auto* user = reinterpret_cast<ReplayUserBlock*>(user_bytes);
     user->initialize();
-    user->kind = 0;
+    user->kind = replay_user_block::information;
     char* out = reinterpret_cast<char*>(&user[1]);
     out += sprintf_s(out, 60000, "%s リプレイファイル情報\r\n", "東方錦上京");
     out += sprintf_s(out, 60000, "Version %s\r\n", "1.00c");
@@ -128,10 +129,10 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     out += sprintf_s(out, 60000, "Chara %s\r\n", player_names[summary->character * 9 + summary->shot[0]]);
     out += sprintf_s(out, 60000, "Rank %s\r\n", difficulty_names[summary->difficulty]);
     if (summary->stage > 7) {
-        if (first_stage == 7) out += sprintf_s(out, 60000, "Extra Stage Clear\r\n");
+        if (first_stage == stage_number::extra) out += sprintf_s(out, 60000, "Extra Stage Clear\r\n");
         else out += sprintf_s(out, 60000, "Stage All Clear\r\n");
     } else if (first_stage == last_stage) {
-        if (first_stage == 7) out += sprintf_s(out, 60000, "Extra Stage\r\n");
+        if (first_stage == stage_number::extra) out += sprintf_s(out, 60000, "Extra Stage\r\n");
         else out += sprintf_s(out, 60000, "Stage %d\r\n", first_stage);
     } else {
         out += sprintf_s(out, 60000, "Stage %d ～ %d\r\n", first_stage, last_stage);
@@ -146,7 +147,7 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     std::memset(user_bytes, 0, 0xffff);
     user = reinterpret_cast<ReplayUserBlock*>(user_bytes);
     user->initialize();
-    user->kind = 1;
+    user->kind = replay_user_block::comment;
     out = reinterpret_cast<char*>(&user[1]);
     out += sprintf_s(out, 60000, "コメントを書けます");
     ++out;
@@ -155,6 +156,6 @@ std::int32_t ReplayInf::save(const char* filename, const char* name, std::int32_
     write_game_output(user_bytes, out - user_bytes);
     TH20_RELEASE_BYTES_AND_RESET(user_bytes);
     close_game_output();
-    replay_flags.bits |= 1;
+    replay_flags.bits |= replay_flag::finalized;
     return 0;
 }

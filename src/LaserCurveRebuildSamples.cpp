@@ -1,77 +1,77 @@
+#include "GameplayProtocol.hpp"
 #include "LaserCurveInf.hpp"
 #include "BulletScreenBounds.hpp"
 #include "MotionMath.hpp"
 
 namespace th20 {
 
-extern const Vector3 native_curve_zero_velocity_571068;
-extern const float native_zero_56e0e8;
+extern const FVector curve_laser_zero_velocity;
 
-std::int32_t LaserCurveInf::slot_18() {
-    if (((flags >> 5) & 1u) != 0)
+std::int32_t LaserCurveInf::advance() {
+    if (((flags >> laser_flag::advanced_this_frame_bit) & 1u) != 0)
         return 0;
-    flags |= 0x20;
-    flags &= ~0x40u;
+    flags |= laser_flag::advanced_this_frame;
+    flags &= ~laser_flag::hit_records_built;
     std::int32_t transitions;
 retry_commands:
-    slot_08();
+    run_commands();
     if (active_commands != 0) {
         transitions = 0;
-        if ((active_command_words.low & 1u) != 0)
-            transitions += slot_50();
-        if (((active_command_words.low >> 2) & 1u) != 0)
-            transitions += advance_command1();
-        if (((active_command_words.low >> 3) & 1u) != 0)
-            transitions += advance_command2();
-        if (((active_command_words.low >> 4) & 1u) != 0) {
-            switch (commands.at(3).word_3c) {
-            case 0:
-                transitions += advance_command3();
+        if ((active_command_words.low & bullet_command_flag::initial_speed_transition) != 0)
+            transitions += advance_initial_speed_transition();
+        if (((active_command_words.low >> bullet_command_flag::velocity_delta_bit) & 1u) != 0)
+            transitions += advance_velocity_delta();
+        if (((active_command_words.low >> bullet_command_flag::speed_angle_delta_bit) & 1u) != 0)
+            transitions += advance_speed_angle_delta();
+        if (((active_command_words.low >> bullet_command_flag::repeated_speed_angle_bit) & 1u) != 0) {
+            switch (commands.at(3).mode_or_edges) {
+            case bullet_aim_mode::relative_to_heading:
+                transitions += advance_repeated_speed_angle();
                 break;
-            case 4:
-                transitions += slot_64();
+            case bullet_aim_mode::absolute_selected:
+                transitions += advance_repeated_speed_angle_fixed();
                 break;
-            case 1:
-                transitions += slot_68();
+            case bullet_aim_mode::relative_to_player:
+                transitions += advance_repeated_speed_angle_aimed();
                 break;
             }
         }
-        if (((active_command_words.low >> 6) & 1u) != 0)
-            transitions += slot_6c();
-        if (((active_command_words.low >> 12) & 1u) != 0)
-            transitions += slot_70();
-        if (((active_command_words.low >> 31) & 1u) != 0)
-            transitions += slot_78();
-        if (((active_command_words.low >> 8) & 1u) != 0)
-            transitions += slot_7c();
-        if (((active_command_words.low >> 30) & 1u) != 0) {
+        if (((active_command_words.low >> bullet_command_flag::boundary_reflection_bit) & 1u) != 0)
+            transitions += reflect_at_bounds();
+        if (((active_command_words.low >> bullet_command_flag::screen_wrap_bit) & 1u) != 0)
+            transitions += wrap_screen();
+        if (((active_command_words.low >> bullet_command_flag::homing_velocity_bit) & 1u) != 0)
+            transitions += advance_homing_velocity();
+        if (((active_command_words.low >> bullet_command_flag::edge_lifetime_bit) & 1u) != 0)
+            transitions += advance_edge_lifetime();
+        if (((active_command_words.low >> bullet_command_flag::timed_wait_bit) & 1u) != 0) {
             if (commands.at(5).timer.at_most(0)) {
-                active_command_words.low &= ~0x40000000u;
+                active_command_words.low &= ~bullet_command_flag::timed_wait;
                 ++transitions;
             } else {
                 commands.at(5).timer--;
             }
         }
-        if (field_6cc != 0)
-            --field_6cc;
+        if (cancel_protection_frames != 0)
+            --cancel_protection_frames;
         if (transitions != 0)
             goto retry_commands;
     }
 
-    LaserCurvePathPoint* points = point_data;
-    if (field_1324 == 0) {
-        if (((flags >> 4) & 1u) == 0) {
+    LaserCurveVtxInf* points = point_data;
+    if (trail_mode == laser_trail_mode::path_samples) {
+        if (((flags >> laser_flag::path_frozen_bit) & 1u) == 0) {
             std::int32_t step = 0;
             for (std::int32_t index = 0; index < static_cast<std::int32_t>(parameters.count); ++index) {
-                if (timer_48.fraction() - static_cast<float>(index) >= native_zero_56e0e8) {
+                if (path_time.fraction() - static_cast<float>(index) >= 0.0f) {
                     path_state.evaluate_at(points[index].position, points[index].speed,
                         points[index].direction, points[index - 1].position,
                         points[index - 1].speed, points[index - 1].direction,
-                        timer_48.fraction() - static_cast<float>(index), step);
+                        path_time.fraction() - static_cast<float>(index), step);
                     step = 1;
                 } else {
                     points[index].position = parameters.position;
-                    points[index].velocity = native_curve_zero_velocity_571068;
+                    points[index].velocity = curve_laser_zero_velocity;
                     points[index].direction = parameters.angle;
                     points[index].speed = parameters.speed;
                 }
@@ -80,25 +80,25 @@ retry_commands:
     } else {
         for (std::int32_t index = static_cast<std::int32_t>(parameters.count) - 1; index > 0; --index)
             point_data[index] = point_data[index - 1];
-        point_data[0].speed = field_7c;
+        point_data[0].speed = speed;
         point_data[0].velocity = velocity;
         point_data[0].position += velocity;
         point_data[0].direction = angle;
     }
 
     points = point_data;
-    if (timer_6ac.at_most(0) && ((active_command_words.low >> 8) & 1u) == 0) {
+    if (offscreen_grace_timer.at_most(0) && ((active_command_words.low >> bullet_command_flag::edge_lifetime_bit) & 1u) == 0) {
         for (std::int32_t index = 0; index < static_cast<std::int32_t>(parameters.count); ++index) {
-            Vector3 offset;
-            polar(offset, angle, field_74);
+            FVector offset;
+            polar(offset, angle, length);
             offset += position;
-            if (bullet_position_outside_screen(points->position, speed, speed) == 0)
+            if (bullet_position_outside_screen(points->position, width, width) == 0)
                 goto visible;
             ++points;
         }
         return 1;
     } else {
-        timer_6ac--;
+        offscreen_grace_timer--;
     }
 visible:
     return 0;

@@ -72,11 +72,15 @@ with clock rate 64; executables from `main` at `89c9e243` (regular link map
 | Original, second run (control) | 238,857 / 238,873 | 22,418 | 153,333 / 153,333 | equal | 5 |
 | Regular link | 238,857 / 238,859 | 22,418 | 153,333 / 153,333 | equal | 9 |
 | Reordered link | 238,857 / 238,852 | 22,418 | 153,333 / 153,333 | equal | 7 |
+| Semantic branch, regular link (2026-12-15) | 238,857 / 238,865 | 22,418 | 153,333 / 153,333 | equal | 8 |
+| Semantic branch with protocol enums, final link (2026-12-15) | 238,857 / 238,870 | 22,418 | 153,333 / 153,333 | equal | 9 |
+| Semantic branch, numbered names replaced (2026-12-16) | 238,857 / 238,869 | 22,418 | 153,333 / 153,333 | equal | 8 |
+| Semantic branch, flag bits and Direct3D names (2026-12-16) | 238,857 / 238,871 | 22,418 | 153,333 / 153,333 | equal | 9 |
 
-All three comparisons follow every gameplay frame of the six stages to the
+All comparisons follow every gameplay frame of the six stages to the
 end of the replay with identical score, counters, `script_random` and player
 position; the last gameplay frame has score 66,544,857 in every capture. The
 file's 86,999,311 includes the bonuses settled after the last player frame.
 Every differing run, including the control's, is a waiting run at one of the
 five stage changes (scores 221,171, 3,151,938, 13,399,940, 29,290,159 and
-37,820,966), with the player at (0, 400). Each capture took 43 to 48 minutes.
+37,820,966), with the player at (0, 400). Each capture took 38 to 48 minutes.

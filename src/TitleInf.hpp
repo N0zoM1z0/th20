@@ -1,7 +1,6 @@
 #pragma once
-// Native TitleInf from game/title.cpp: the title-screen task (0x5978 bytes,
-// vtable 0x574FBC). Only the members its reconstructed methods use are typed;
-// the remaining storage is kept as unreviewed bytes.
+// TitleInf from game/title.cpp: the title-screen task (0x5978 bytes,
+// vtable 0x00574FBC). Storage not used by the methods here is kept as bytes.
 #include "AnimationHandle.hpp"
 #include "Angle.hpp"
 #include "Cursor.hpp"
@@ -16,9 +15,9 @@
 #include <cstdint>
 
 namespace th20 {
-class RenderMesh;
+class RenderMeshInf;
 
-class AnimationFile;
+class SprtGroupInf;
 
 struct TitleWaveColor {
     std::int32_t blue, green, red, alpha;
@@ -27,7 +26,7 @@ struct TitleWaveColor {
 };
 static_assert(sizeof(TitleWaveColor) == 16);
 
-// Two independently constructed four-word values, with roles still open.
+// Two separately constructed four-word values; their roles are unknown.
 struct TitleQuadWords {
     std::int32_t first, second, third, fourth;
     TitleQuadWords() : first(0), second(0), third(0), fourth(0) {}
@@ -35,27 +34,27 @@ struct TitleQuadWords {
 
 } // namespace th20
 
-class TitleInf : public th20::TaskInfo {
+class TitleInf : public th20::TaskInf {
 public:
-    th20::AnimationFile* animation_file;
-    th20::AnimationFile* animation_file_v;
+    th20::SprtGroupInf* animation_file;
+    th20::SprtGroupInf* animation_file_v;
     std::int32_t mode;
     std::int32_t previous_mode;
     std::int32_t substate;
     // Four menu cursors, constructed in order by Cursor::Cursor (0x004AEF00).
-    th20::Cursor cursor_24, cursor_70, cursor_bc, cursor_108;
+    th20::Cursor menu_cursor, unused_cursor, difficulty_cursor, page_cursor;
     th20::Timer mode_timer;
-    std::array<th20::AnimationHandle, 139> handles;
-    th20::AnimationHandle handle_390;
-    std::array<th20::AnimationHandle, 16> entry_handles;
+    std::array<th20::SprtID, 139> handles;
+    th20::SprtID submenu_animation;
+    std::array<th20::SprtID, 16> entry_handles;
     // Music room: the track-title and comment-line animations.
-    std::array<th20::AnimationHandle, 32> track_handles;
-    std::array<th20::AnimationHandle, 8> comment_handles;
+    std::array<th20::SprtID, 32> track_handles;
+    std::array<th20::SprtID, 8> comment_handles;
     // Main-menu demo animation spawned after 120 idle frames.
-    th20::AnimationHandle handle_474;
+    th20::SprtID demo_animation;
     // Set by the music-room loader task when the track list is ready.
     std::atomic<bool> music_loaded;
-    std::uint8_t unresolved_479[0x3];
+    std::uint8_t padding_after_music_loaded[0x3];
     // Music room: track and comment-line counts, the selected track, the
     // spoiler-warning flag, then the loaded titles and comments.
     std::int32_t track_count;
@@ -73,9 +72,9 @@ public:
     // Set once the score-entry name is confirmed.
     std::int32_t name_entered;
     th20::Cursor name_cursor;
-    std::int32_t field_5734;
+    std::int32_t unread_replay_list_word;
     std::int32_t replay_slot;
-    std::int32_t field_573c;
+    std::int32_t replay_start_stage;
     std::array<th20::ReplayRecord*, 100> replay_records;
     // Frames since the title music restart was armed, and the title state flags.
     std::int32_t music_restart_frames;
@@ -83,7 +82,7 @@ public:
     std::int32_t confirmed_selection;
     // Spell-select row saved when a row is confirmed.
     std::int32_t selected_row;
-    std::int32_t field_58e0;
+    std::int32_t unread_word;
     // Spell-default indices for the five entries; negative means unused.
     std::int32_t entry_spells[5];
     // Player-data view: nonzero shows spell records instead of scores.
@@ -95,11 +94,11 @@ public:
     th20::Timer shake_timer;
     th20::Timer flash_timer;
     // Background mesh and the diagonal wave that moves across it.
-    th20::RenderMesh* background_mesh;
+    th20::RenderMeshInf* background_mesh;
     th20::Angle wave_angle;
     float wave_position;
     th20::TitleWaveColor wave_color;
-    th20::TitleQuadWords unresolved_5940, unresolved_5950;
+    th20::TitleQuadWords unread_words_after_wave, unread_words_before_stone;
     // Stone-select state: the last shown stone and stone-menu page.
     std::int32_t last_stone;
     std::int32_t last_stone_page;
@@ -165,11 +164,11 @@ public:
     std::int32_t update_score_entry();
     std::int32_t update_replay_save();
     std::int32_t update_achievements();
-    // Mode 24 has no work; the native call target is a folded `return 0` body.
+    // Mode 24 has no work; the body just returns 0.
     std::int32_t update_unused();
     // Loads the music-room titles and comments on the loader thread.
     std::int32_t load_music_room(void* argument);
-    // Creates the background th20::RenderMesh (game/title.cpp:5302).
+    // Creates the background th20::RenderMeshInf (game/title.cpp:5302).
     void create_background_mesh();
 
     void set_mode(std::int32_t next);
@@ -182,7 +181,7 @@ public:
     void send_event_3(std::int32_t slot);
     void send_event(std::int32_t slot, std::int32_t event);
     std::int32_t handle_alive(std::int32_t slot);
-    th20::AnimationHandle find_child(std::int32_t slot, std::int32_t identifier);
+    th20::SprtID find_child(std::int32_t slot, std::int32_t identifier);
     void release_title_file();
 };
 
@@ -196,8 +195,8 @@ static_assert(offsetof(TitleInf, animation_file) == 0x10);
 static_assert(offsetof(TitleInf, mode) == 0x18);
 static_assert(offsetof(TitleInf, previous_mode) == 0x1C);
 static_assert(offsetof(TitleInf, substate) == 0x20);
-static_assert(offsetof(TitleInf, cursor_24) == 0x24);
-static_assert(offsetof(TitleInf, cursor_108) == 0x108);
+static_assert(offsetof(TitleInf, menu_cursor) == 0x24);
+static_assert(offsetof(TitleInf, page_cursor) == 0x108);
 static_assert(offsetof(TitleInf, mode_timer) == 0x154);
 static_assert(offsetof(TitleInf, handles) == 0x164);
 static_assert(offsetof(TitleInf, entry_handles) == 0x394);
@@ -209,7 +208,7 @@ static_assert(offsetof(TitleInf, entry_spells) == 0x58E4);
 static_assert(offsetof(TitleInf, track_handles) == 0x3D4);
 static_assert(offsetof(TitleInf, music_loaded) == 0x478);
 static_assert(offsetof(TitleInf, music_loader) == 0x5968);
-static_assert(offsetof(TitleInf, handle_474) == 0x474);
+static_assert(offsetof(TitleInf, demo_animation) == 0x474);
 static_assert(offsetof(TitleInf, track_count) == 0x47C);
 static_assert(offsetof(TitleInf, track_titles) == 0xC90);
 static_assert(offsetof(TitleInf, scroll_offset) == 0x56D0);

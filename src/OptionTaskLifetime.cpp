@@ -29,7 +29,7 @@ void OptionTaskInf::enable() {
 template OptionTaskInf* DiagnosticAllocator::allocate_object<OptionTaskInf>(const char*);
 template void DiagnosticAllocator::release_object<OptionTaskInf>(OptionTaskInf*);
 
-OptionTaskInf* create_option_task(const Vector3* position) {
+OptionTaskInf* create_option_task(const FVector* position) {
     auto* option = process_allocator->allocate_object<OptionTaskInf>(
         "D:\\cygwin\\home\\zun\\prog\\th20\\src\\game\\option.cpp:60 OptionTaskInf");
     if (!option)

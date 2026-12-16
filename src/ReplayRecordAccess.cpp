@@ -4,15 +4,14 @@
 #include <cstring>
 
 const char* ReplayInf::source_path() {
-    return field_260;
+    return source_filename;
 }
 
 char* ReplayInf::version_text() {
     static char text[5];
-    std::memcpy(text, &field_260[7], 4);
+    std::memcpy(text, &source_filename[7], 4);
     text[4] = '\0';
     return text;
 }
 
 th20::ReplayInfo* ReplayInf::info() const { return summary; }
-th20::ReplayStageState* ReplayInf::stage(std::int32_t index) { return stages[index].state; }

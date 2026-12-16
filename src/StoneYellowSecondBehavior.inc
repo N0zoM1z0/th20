@@ -1,9 +1,9 @@
 void YELLOW_SECOND_OWNER::reset() {
     active = 0;
-    timer_14 = 0;
-    field_10 = 1;
-    timer_24 = 0;
-    YELLOW_SECOND_ANIMATIONS.fill(AnimationHandle(0));
+    phase_timer = 0;
+    unread_reset_flag = 1;
+    shot_idle_timer = 0;
+    YELLOW_SECOND_ANIMATIONS.fill(SprtID(0));
     YELLOW_SECOND_DAMAGE.fill(DamageHandle(0));
     YELLOW_SECOND_END_ANIMATION = 0;
     shot_timer = 0;
@@ -37,7 +37,7 @@ void YELLOW_SECOND_OWNER::activate_main() {
     for (auto& handle : YELLOW_SECOND_DAMAGE) handle.retire();
 }
 void YELLOW_SECOND_OWNER::activate_focused() {
-    if (player_record(0)->field_0c_value() != 5 || !weapon_stone_info(0)->phase_one()) {
+    if (player_record(0)->main_stone_value() != 5 || !weapon_stone_info(0)->phase_one()) {
         for (auto& handle : YELLOW_SECOND_ANIMATIONS) {
             handle.retire();
             handle = 0;
@@ -47,7 +47,7 @@ void YELLOW_SECOND_OWNER::activate_focused() {
 }
 
 void YELLOW_SECOND_OWNER::activate_unfocused() {
-    if (player_record(0)->field_0c_value() != 5 || !weapon_stone_info(0)->phase_one()) {
+    if (player_record(0)->main_stone_value() != 5 || !weapon_stone_info(0)->phase_one()) {
         for (auto& handle : YELLOW_SECOND_ANIMATIONS) {
             handle.retire();
             handle = 0;
@@ -59,7 +59,7 @@ void YELLOW_SECOND_OWNER::activate_unfocused() {
 void YELLOW_SECOND_OWNER::initialize_passive() { shot_timer = 0; }
 int YELLOW_SECOND_OWNER::script_variant() { return stone_id; }
 void YELLOW_SECOND_OWNER::start_phase() {
-    timer_14 = weapon_phase_duration();
+    phase_timer = weapon_phase_duration();
     active = 1;
 }
 int YELLOW_SECOND_OWNER::end_phase() {

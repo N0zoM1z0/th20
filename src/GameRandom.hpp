@@ -11,7 +11,7 @@ namespace th20 {
 using GameRandomEngine = std::linear_congruential_engine<std::uint32_t, 48271, 0, 0x7fffffff>;
 
 struct GameRandom {
-    std::uint32_t field_00 = 0;
+    std::uint32_t unread_counter = 0;
     GameRandomEngine engine;
     std::uint32_t minimum = 0;
     std::uint32_t upper = 0x00ffff00;
@@ -24,7 +24,9 @@ struct GameRandom {
     // next requires a nonzero modulus; next_word takes raw engine bits.
     void seed(std::uint32_t value);
     std::uint32_t last_value();
-    void clear_field_00();
+    // Advances the engine and returns its low byte (0x00449D20).
+    std::uint8_t random_byte();
+    void clear_unread_counter();
     std::uint32_t next();
     std::uint16_t next_word();
     std::uint32_t bounded(std::uint32_t count);

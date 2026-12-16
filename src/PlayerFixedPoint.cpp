@@ -1,20 +1,17 @@
-// Original Player option fixed-coordinate scaling: native 128.0f and
-// two separately truncated x/y lanes, not a generic integer conversion.
+// Conversion between Player fixed-point coordinates (1/128 pixel) and floats.
 #include "Rectangle.hpp"
 #include "Vector2.hpp"
 #include "Vector3.hpp"
 
 namespace th20 {
-extern const float native_128;
 void IntPoint::assign_scaled(const Vector2& position) {
-    x = static_cast<std::int32_t>(position.x * native_128);
-    y = static_cast<std::int32_t>(position.y * native_128);
+    x = static_cast<std::int32_t>(position.x * 128.0f);
+    y = static_cast<std::int32_t>(position.y * 128.0f);
 }
-// Entire original 70-byte /Od member: both signed fixed coordinates
-// become floats divided by original 128.0f; Z is reset to 0.
-void IntPoint::to_vector3(Vector3& output) const {
-    output.x = static_cast<float>(x) / native_128;
-    output.y = static_cast<float>(y) / native_128;
+// Converts both fixed coordinates to floats and resets Z to 0.
+void IntPoint::to_vector3(FVector& output) const {
+    output.x = static_cast<float>(x) / 128.0f;
+    output.y = static_cast<float>(y) / 128.0f;
     output.z = 0.0f;
 }
 

@@ -1,0 +1,173 @@
+class	old	new	rung	evidence
+AnimationBase	field_10	interrupt_return_offset	3	src/AnimationUpdate39470.cpp:818 saved from field_28 when an interrupt label is taken; opcode 7 restores it at :830
+AnimationBase	field_14	layer	4	src/AnimationParameters.cpp:83 set_layer stores it and selects viewport placement; renderer classifies by it at src/AnimationRendererClassification382394.cpp:20
+AnimationBase	field_18	script_file_id	3	src/AnimationHandleRefresh118.cpp:12 previous_file() looks up the script file by it; src/AnimationUpdate39470.cpp:78 fetches the script from that file
+AnimationBase	field_1c	sprite_file_id	3	src/AnimationSpriteAccess.cpp:9 animation_file() feeding sprite_data(); set separately by initialize_sprite at src/AnimationSpriteBinding.cpp:9
+AnimationBase	field_20	sprite_index	3	src/AnimationFileSpriteApply.cpp:12 apply_sprite stores the index; src/AnimationSpriteAccess.cpp:22 sprite_data() reads it
+AnimationBase	field_24	script_index	3	src/AnimationFilePostload.cpp:183 prepare_template stores script_index; src/AnimationUpdate39470.cpp:78 script(field_24)
+AnimationBase	field_28	instruction_offset	3	src/AnimationUpdate39470.cpp:80 byte offset added to the script base; advanced by byte_advance at :3001, -1 means stopped (:69)
+AnimationBase	vector_2c	position	3	src/AnimationUpdate39470.cpp:676 opcode 400 writes it; ANM vars 10013-10015 at src/AnimationOperands.cpp:28; summed into world position at src/AnimationGeometry.cpp:11
+AnimationBase	vector_38	rotation	4	src/AnimationUpdate39470.cpp:594 opcode 401 writes xyz and sets dirty bit 2; rotation_z_value() reads .z at src/AnimationGeometry.cpp:7
+AnimationBase	vector_44	rotation_speed	4	src/AnimationParameters.cpp:9 set_rotation_speed writes it; src/AnimationUpdates.cpp:25 update_motion adds it to rotation per frame
+AnimationBase	vector_50	scale	4	src/AnimationParameters.cpp:20 set_scale writes it; flipX/flipY negate it at src/AnimationUpdate39470.cpp:545; scale_x_value() reads it
+AnimationBase	vector_58	secondary_scale	4	src/AnimationParameters.cpp:25 set_scale_58 writes it; multiplied with scale in src/AnimationCornerProjection985.cpp:21
+AnimationBase	vector_60	scale_speed	4	src/AnimationParameters.cpp:15 set_scale_speed writes it; src/AnimationUpdates.cpp:38 update_motion adds it to scale per frame
+AnimationBase	vector_68	uv_scale	4	src/AnimationUpdate39470.cpp:433 opcode 0x1ad writes it with dirty bit 8; src/AnimationQuadSubmit.cpp:209 scales the UV span; src/AnimationDrawWorldMatrixQuad.cpp:137 scales the texture matrix
+AnimationBase	vector_70	sprite_size	4	src/AnimationFileSpriteApply.cpp:24 copied from sprite width/height; src/Animation.cpp:89 width() returns vector_70.x times scale; set_sprite_size writes it
+AnimationBase	vector_80	anchor_offset	4	src/AnimationUpdate39470.cpp:735 opcode 0x1b4 writes x/y; subtracted from the sprite pivot in src/AnimationCornerProjection985.cpp:19 and from world translation in src/AnimationDrawWorldMatrixQuad.cpp:96
+AnimationBase	interpolation_8c	position_interpolation	4	src/AnimationUpdates.cpp:58 samples into vector_2c (or vector_484 when word_04 bit 6); src/AnimationParameters.cpp:40 interpolate_position
+AnimationBase	interpolation_e0	color_interpolation	4	src/AnimationUpdates.cpp:61 samples into channels_490 RGB; src/AnimationParameters.cpp:53 interpolate_color
+AnimationBase	interpolation_134	alpha_interpolation	4	src/AnimationUpdates.cpp:67 samples into channels_490.alpha; src/AnimationParameters.cpp:65 interpolate_alpha
+AnimationBase	interpolation_160	rotation_interpolation	4	src/AnimationUpdates.cpp:77 samples into vector_38; opcode 0x19a at src/AnimationUpdate39470.cpp:1155
+AnimationBase	interpolation_1b4	rotation_z_interpolation	4	src/AnimationUpdates.cpp:80 AngleInterpolation sampled into vector_38.z; opcode 0x19b at src/AnimationUpdate39470.cpp:1201
+AnimationBase	interpolation_1e0	scale_interpolation	4	src/AnimationUpdates.cpp:68 samples into vector_50; src/AnimationParameters.cpp:33 interpolate_scale
+AnimationBase	interpolation_220	secondary_scale_interpolation	4	src/AnimationUpdates.cpp:71 samples into vector_58; src/AnimationVector2ConfigLeaves153.cpp:7 interpolate_secondary_scale
+AnimationBase	interpolation_260	uv_scale_interpolation	4	src/AnimationUpdates.cpp:74 samples into vector_68; src/AnimationVector2ConfigLeaves153.cpp:21 interpolate_uv_scale
+AnimationBase	interpolation_2a0	secondary_color_interpolation	4	src/AnimationUpdates.cpp:83 samples into channels_494 RGB; src/AnimationColorConfig274.cpp:20 interpolate_rgb
+AnimationBase	interpolation_2f4	secondary_alpha_interpolation	4	src/AnimationUpdates.cpp:89 samples into channels_494.alpha; src/AnimationColorConfig274.cpp:10 interpolate_secondary_alpha
+AnimationBase	interpolation_320	u_scroll_speed_interpolation	4	src/AnimationUpdates.cpp:90 samples into field_3a0; opcode 0x1ab at src/AnimationUpdate39470.cpp:1319
+AnimationBase	interpolation_34c	v_scroll_speed_interpolation	4	src/AnimationUpdates.cpp:91 samples into field_3a4; opcode 0x1ac at src/AnimationUpdate39470.cpp:1353
+AnimationBase	vectors_378	uv_corners	3	src/AnimationFileSpriteApply.cpp:14 four corners from sprite u0/v0/u1/v1; src/AnimationDrawWorldMatrixQuad.cpp:135 texture origin
+AnimationBase	vector_398	uv_size	3	src/AnimationSpriteBinding.cpp:20 u1-u0 and v1-v0 of the corners; src/AnimationQuadSubmit.cpp:209 UV span per quad
+AnimationBase	field_3a0	u_scroll_speed	4	src/AnimationUpdate39470.cpp:853 opcode 0x1a9 writes it; src/AnimationUpdates.cpp:46 adds it to texture_offset_u per frame, wrapped to [0,2)
+AnimationBase	field_3a4	v_scroll_speed	4	src/AnimationUpdate39470.cpp:865 opcode 0x1aa writes it; src/AnimationUpdates.cpp:51 adds it to texture_offset_v per frame, wrapped to [0,2)
+AnimationBase	field_3a8	source_left	3	src/AnimationFileSpriteApply.cpp:35 int(sprite->left); src/AnimationSpriteCrop.cpp:23 cropped left; consumed as text transform rect at src/AsciiTextRender578.cpp:32
+AnimationBase	field_3ac	source_top	3	src/AnimationFileSpriteApply.cpp:36 int(sprite->top); src/AnimationSpriteCrop.cpp:24 cropped top
+AnimationBase	field_3b0	source_right	3	src/AnimationFileSpriteApply.cpp:37 int(sprite->right); src/AnimationSpriteCrop.cpp:25 left+x+width
+AnimationBase	field_3b4	source_bottom	3	src/AnimationFileSpriteApply.cpp:38 int(sprite->bottom); src/AnimationSpriteCrop.cpp:26 top+y+height
+AnimationBase	matrix_3b8	size_matrix	3	src/AnimationFileSpriteApply.cpp:28 diagonal = sprite_size/256; copied as the base of the model matrix at src/AnimationDrawWorldMatrixQuad.cpp:47
+AnimationBase	matrix_3f8	texture_matrix	3	src/AnimationFileSpriteApply.cpp:30 diagonal = size/texture extent * texture scale; set as D3DTS_TEXTURE0 base at src/AnimationDrawWorldMatrixQuad.cpp:134
+AnimationBase	field_438	pending_interrupt	4	src/AnimationCallback.cpp:23 interrupt(event) stores the event; src/AnimationUpdate39470.cpp:791 scans for opcode 5 with that label, then clears it at :801
+AnimationBase	field_43c	sprite_change_time	2	src/AnimationUpdate39470.cpp:327 written with script time after every sprite opcode (0x12c/0x12d/0x13f); no reader found
+AnimationBase	field_440	script_id	3	src/AnimationFilePostload.cpp:178 stores the script index as int16; src/AnimationBinding.cpp:19 find_child matches children by it; src/EnemyReadInteger.cpp:30 script_index()
+AnimationBase	vector_484	position_offset	3	src/AnimationRawWorldPosition.cpp:7 third additive world-position term; opcode 0x1b9 writes it at src/AnimationUpdate39470.cpp:723; child spawn copies parent position into it at src/AnimationFileSpawnChildUpdate619.cpp:26
+AnimationBase	color_490	color	4	src/AnimationUpdate39470.cpp:465 opcode 404 sets RGB, :452 opcode 403 sets alpha; src/AnimationDrawWorldMatrixQuad.cpp:106 vertex color when color_mode is 0
+AnimationBase	channels_490	color_channels	4	src/AnimationParameters.cpp:43 set_color/set_alpha write the BGRA lanes of color_490
+AnimationBase	color_494	secondary_color	4	src/PlayerStateNativeAccessors.cpp:73 set_secondary_color; src/AnimationDrawWorldMatrixQuad.cpp:106 used when color_mode != 0
+AnimationBase	channels_494	secondary_color_channels	4	src/AnimationUpdate39470.cpp:503 opcode 406 RGB and :490 opcode 405 alpha write these lanes
+AnimationBase	field_4b8	camera_fade_start	4	src/AnimationDrawBillboardFog.cpp:92 alpha fades as depth drops below it; set by opcode 0x1b7 with word_04 bit 20 at src/AnimationUpdate39470.cpp:580
+AnimationBase	field_4bc	camera_fade_end	4	src/AnimationDrawBillboardFog.cpp:91 draw is culled at or below this depth; denominator of the fade at :94
+AnimationFlags	word_1c	suspend_flags	3	src/AnimationUpdate39470.cpp:48 bit 0 makes update() return immediately; set/cleared recursively at src/AnimationChildren.cpp:30 and :42
+AnimationFlags	bits_18.bit_1	keep_on_file_detach	4	src/AnimationRendererFileDetach691.cpp:23 when the preserve flag is passed, animations with this bit are not marked for retirement; set by src/EffectPyramidCommands.cpp:23
+AnimationFlags	bits_0a.low_2	address_mode_u	4	src/AnimationQuadTextureStates.cpp:112 bits 0..1 of +0x4A2 select D3DSAMP_ADDRESSU (wrap/clamp/mirror); opcode 0x138 operand 0 at src/AnimationUpdate39470.cpp:2220
+AnimationFlags	bits_0a.middle_3	rotation_order	4	src/AnimationDrawWorldMatrixQuad.cpp:59 bits 2..4 select one of six X/Y/Z rotation orders; opcode 0x1b5 at src/AnimationUpdate39470.cpp:753
+AnimationFlags	bits_0a.upper_3	auto_rotate_mode	4	src/AnimationUpdate39470.cpp:2772 opcode 0x1a8; owners rotate the sprite to their motion direction by mode at src/PlayerShotFrame.cpp:50 and src/BulletDrawGroup.cpp:16
+AnimationFlagBytes	flag_byte_01	blend_mode	4	src/AnimationQuadTextureStates.cpp:33 selects D3DRS SRCBLEND/DESTBLEND/BLENDOP sets; opcode 0x12f at src/AnimationUpdate39470.cpp:671; text sets it from line->blend at src/AsciiGlyphRender.cpp:22
+AnimationFlagByte02	bit_10	visible	4	src/AnimationDrawAccess.cpp:18 animation_draw_enabled gate; set by sprite opcodes (src/AnimationUpdate39470.cpp:276), cleared by stop/delete (:98) and set by opcode 0x136 (:833)
+AnimationFlagByte09	bit_0	waiting_for_interrupt	3	src/AnimationUpdate39470.cpp:779 set when stop opcode 3/4 has no pending interrupt; cleared when an interrupt label is taken at :802
+AnimationFlagByte09	other_09_5_6	address_mode_v	4	src/AnimationQuadTextureStates.cpp:129 bits 5..6 of +0x4A1 select D3DSAMP_ADDRESSV; opcode 0x138 operand 1 at src/AnimationUpdate39470.cpp:2227
+AnimationModeBits	other_2_3	filter_mode	4	src/AnimationQuadTextureStates.cpp:100 zero selects linear MAG/MIN filtering, nonzero point; opcode 0x137 at src/AnimationUpdate39470.cpp:880
+AnimationModeBits	other_6_7	flip_bits	4	src/AnimationUpdate39470.cpp:545 opcode 0x134 toggles bit 0 with scale.x negation, 0x135 bit 1 with scale.y; 0x1b8 undoes both at :555
+SprtInf	timer_4c8	script_time	3	src/AnimationUpdate39470.cpp:94 compared with instruction->frame; jump opcodes reset it at :521
+SprtInf	timer_4d8	age	3	src/AnimationUpdate39470.cpp:72 incremented every executed update; reset to 0 on script load (src/AnimationFilePostload.cpp:185); read by age_45d0a0 at src/AnimationParticleAnimationAccess.cpp:4
+SprtInf	field_4e8	renderer_group	3	src/AnimationSpawnRendererFourModes.cpp:11 stores the owning RendererGroup pointer; src/AnimationFileSpawnChild604.cpp:13 child spawns reuse and cast it to RendererGroup*
+SprtInf	link_4ec	renderer_link	3	src/AnimationSpawnRendererFourModes.cpp:13 appended/prepended to a RendererGroup list; detached on release at src/AnimationPoolRelease308.cpp:23
+SprtInf	link_500	staging_link	3	src/AnimationRendererClassification382394.cpp:25 appended to the renderer staging list
+SprtInf	link_53c	retirement_link	3	src/AnimationQueueRetirement411.cpp:22 appended to the pending-retirement list; detached on release at src/AnimationPoolRelease308.cpp:24
+SprtInf	parent_558	root	3	src/AnimationUpdates.cpp:13 bind_animation stores the parent's root (or the parent itself); slowdown() and transform_position() recurse through it
+SprtInf	parent_55c	parent	3	src/AnimationUpdates.cpp:10 bind_animation stores the direct parent; parent scale/color inheritance reads it at src/AnimationCornerProjection985.cpp:23
+SprtInf	field_560	local_slowdown	4	src/AnimationParameters.cpp:95 set_slowdown writes it; src/AnimationUpdates.cpp:22 slowdown() returns it when no root overrides
+SprtInf	field_574	spawn_flags	2	src/AnimationFileSpawn922.cpp:60 and src/AnimationFileSpawnChild604.cpp:22 store the spawn flags argument (bits 2/4 pick the renderer list); no reader found
+SprtInf	matrix_57c	transform_matrix	3	src/AnimationDrawWorldMatrixQuad.cpp:47 built from size_matrix * scale then rotated; copied into the world matrix at :94
+SprtInf	vector_5bc	entity_position	3	src/ItemLifecycleAccess.cpp:57 set_position writes it; opcode 0x1a6 moves it into vector_2c at src/AnimationUpdate39470.cpp:1369; summed in src/AnimationGeometry.cpp:11
+SprtInf	field_5cc	effective_color	4	src/AnimationQuadSubmit.cpp:146 stores the final vertex color after parent modulation; children multiply by parent->field_5cc at :143
+SprtInf	vector_5d0	accumulated_rotation	3	src/AnimationOperands.cpp:110 rotation_sum() caches own rotation plus the root's rotation sum and returns it
+SprtInf	field_5dc	update_callback	4	src/AnimationUpdate39470.cpp:65 called each update; nonzero result ends the frame early; set_field_5dc stores it
+SprtInf	field_5e0	sprite_remap_callback	4	src/AnimationUpdate39470.cpp:318 maps the requested sprite index before apply_sprite; bullet_animation_script is such a mapper (src/AnimationCallback.cpp:27)
+SprtInf	clear_field_570	clear_retirement_state	3	src/AnimationBinding.cpp:40 zeroes field_570, which aliases retirement_state
+SprtInf	set_field_5dc	set_update_callback	4	src/AnimationBinding.cpp:41 stores field_5dc (see update_callback)
+SprtInf	set_field_5e0	set_sprite_remap_callback	4	src/AnimationBinding.cpp:42 stores field_5e0 (see sprite_remap_callback)
+SprtInf	set_alpha_494	set_secondary_alpha	4	src/AnimationParameters.cpp:59 writes channels_494.alpha
+SprtInf	interpolate_alpha_494	interpolate_secondary_alpha_to	4	src/AnimationParameters.cpp:68 starts interpolation_2f4 from the current secondary alpha; distinct name avoids overloading the 4-argument interpolate_secondary_alpha
+SprtInf	set_scale_58	set_secondary_scale	4	src/AnimationParameters.cpp:24 writes vector_58 and sets the scale dirty bit
+SprtInf	vector_5bc_ref	entity_position_ref	3	src/AnimationParameters.cpp:37 returns vector_5bc
+SprtInf	vector_484_44cb00	position_offset_ref	3	src/AnimationFieldReadLeaves.cpp:9 returns base.vector_484
+SprtInf	clear_flag_02	hide	4	src/AnimationClearFlag02.cpp:6 clears the visible bit (AnimationFlagByte02 bit_10)
+SprtInf	set_flag_byte_01	set_blend_mode	4	src/AnimationParameters.cpp:75 writes flags.bytes_00.flag_byte_01, the blend mode; EnemyAnimation opcode 337 uses it at src/EnemyAnimation.cpp:41
+SprtInf	set_flag_4b0_bit1	set_keep_on_file_detach	4	src/EffectPyramidCommands.cpp:22 writes flags.bits_18.bit_1 checked by detach_file
+SprtInf	set_flag_4b4_recursively	suspend_recursively	3	src/AnimationChildren.cpp:41 sets word_1c bit 0 (update() early exit) on the node and all children
+SprtInf	clear_flag_4b4_recursively	resume_recursively	3	src/AnimationChildren.cpp:29 clears word_1c bit 0 on the node and all children
+SprtInf	configure_45d150	interpolate_position_bezier	4	src/AnimationParticleInterpolationForward57.cpp:7 begins interpolation_8c in mode 8 with start/end tangents (same mode as opcode 0x1a4)
+SprtInf	find_child_handle_44c830	find_child_handle	3	src/AnimationChildHandleLookup108127.cpp:6 returns find_child(...)->handle or an empty handle
+AnmVariables	field_00	int_var0	3	src/AnimationOperands.cpp:12 ANM variable 10000 (integer I0); existing count aliases stay as mode-specific views
+AnmVariables	field_04	int_var1	3	src/AnimationOperands.cpp:13 ANM variable 10001 (integer I1)
+AnmVariables	field_08	int_var2	3	src/AnimationOperands.cpp:14 ANM variable 10002 (integer I2); written by src/CardStartSpell1896.cpp:118
+AnmVariables	field_0c	int_var3	3	src/AnimationOperands.cpp:15 ANM variable 10003 (integer I3)
+AnmVariables	field_10	float_var0	3	src/AnimationOperands.cpp:26 ANM variable 10004 (float F0); draw-mode aliases stay as views
+AnmVariables	field_14	float_var1	3	src/AnimationOperands.cpp:27 ANM variable 10005 (float F1)
+AnmVariables	field_18	float_var2	3	src/AnimationOperands.cpp:28 ANM variable 10006 (float F2)
+AnmVariables	field_1c	float_var3	3	src/AnimationOperands.cpp:29 ANM variable 10007 (float F3)
+AnmVariables	field_20	float_var4	3	src/AnimationOperands.cpp:36 ANM variable 10033 (float)
+AnmVariables	field_24	float_var5	3	src/AnimationOperands.cpp:37 ANM variable 10034 (float)
+AnmVariables	field_28	float_var6	3	src/AnimationOperands.cpp:38 ANM variable 10035 (float); particle_grid_angle_offset alias stays as a view
+AnmVariables	field_2c	int_var4	3	src/AnimationOperands.cpp:16 ANM variable 10008 (integer)
+AnmVariables	field_30	int_var5	3	src/AnimationOperands.cpp:17 ANM variable 10009 (integer)
+AnmVariables	field_34	random_float_scale	4	src/AnimationOperands.cpp:83 variables 10011/10012 return random range/signed range of it; default 1.0 at src/Animation.cpp:44
+AnmVariables	field_38	random_angle_scale	4	src/AnimationOperands.cpp:85 variable 10010 returns a signed random range of it; default pi at src/Animation.cpp:45
+AnmVariables	field_3c	random_int_bound	4	src/AnimationOperands.cpp:63 variable 10022 returns a random integer below it; default 0x10000 at src/Animation.cpp:46
+SprtDataInf	extent_1c	texture_height	3	src/AnimationFilePostload.cpp:97 desc.Height of the loaded texture; v0/v1 = top/bottom divided by it at src/AnimationFile.cpp:21
+SprtDataInf	extent_20	texture_width	3	src/AnimationFilePostload.cpp:96 desc.Width of the loaded texture; u0/u1 = left/right divided by it at src/AnimationFile.cpp:19
+SprtDataInf	field_24	pivot_x	3	src/AnimationCornerProjection985.cpp:19 subtracted (minus anchor_offset.x) from each corner x
+SprtDataInf	field_28	pivot_y	3	src/AnimationCornerProjection985.cpp:20 subtracted (minus anchor_offset.y) from each corner y
+SprtDataInf	field_2c	scale_x	3	src/AnimationCornerProjection985.cpp:34 multiplies every corner x; loaded from record +0x1C at src/AnimationFilePostload.cpp:100
+SprtDataInf	field_30	scale_y	3	src/AnimationCornerProjection985.cpp:35 multiplies every corner y; loaded from record +0x20 at src/AnimationFilePostload.cpp:101
+SprtDataInf	field_34	rotation	3	src/AnimationCornerRotated1486.cpp:19 added to the animation's z rotation sum; loaded from record +0x24 at src/AnimationFilePostload.cpp:102
+SprtDataInf	extent_48	height	3	src/AnimationFile.cpp:24 (bottom-top)/texture scale; copied into sprite_size.y at src/AnimationFileSpriteApply.cpp:25
+SprtDataInf	extent_4c	width	3	src/AnimationFile.cpp:23 (right-left)/texture scale; copied into sprite_size.x at src/AnimationFileSpriteApply.cpp:24
+SprtDataInf	scale_50	texture_scale_x	3	src/AnimationFilePostload.cpp:90 loaded texture width / header texture_width; scales left/right at :92
+SprtDataInf	scale_54	texture_scale_y	3	src/AnimationFilePostload.cpp:91 loaded texture height / header texture_height; scales top/bottom at :93
+SprtGroupInf	field_60	release_pending	4	src/AnimationPostloadScheduler.cpp:13 nonzero releases the file slot then clears it; files_ready() reports false while set (src/AnimationFilePostload.cpp:162)
+SprtGroupInf	field_64	texture_bytes	3	src/AnimationFilePostload.cpp:65 accumulates byte sizes returned by texture creation
+SprtGroupInf	field_68	spawn_count	3	src/AnimationFileSpawn922.cpp:20 and src/AnimationFileSpawnChild604.cpp:11 increment it on every spawn
+NativeAnmGroupHeader	field_1c	embedded_texture_offset	3	src/AnimationEmbeddedTexture.cpp:74 header + field_1c is the EmbeddedTextureHeader; src/AnimationFilePostload.cpp:71
+NativeAnmGroupHeader	flag_20	has_embedded_texture	4	src/AnimationFilePostload.cpp:43 zero loads the named external or @ texture; nonzero decodes the embedded texture; src/AnimationFileGroupParse336.cpp:33
+NativeAnmGroupHeader	reserved_22	high_resolution	4	src/AnimationFileTextureLoad562.cpp:33 nonzero and window scale < 2 shrinks the texture by scale*0.5 with a triangle filter; same in src/AnimationEmbeddedTexture.cpp:29
+SprtCtrlInf	field_b8	script_load_count	3	src/AnimationFileScriptLoad.cpp:36 incremented per load_script; zeroed by common_init at src/RendererStageDrawReset.cpp:10
+SprtCtrlInf	field_c0	texture_state_bind_count	3	src/AnimationQuadTextureStates.cpp:145 incremented at the end of bind_native_texture_state; zeroed by common_init
+SprtCtrlInf	field_c4	draw_call_count	3	src/AnimationDrawFlush.cpp:32 incremented after each flushed DrawPrimitiveUP; also by shape draws (src/AnimationVertexLine455.cpp:38)
+SprtCtrlInf	field_c8	viewport_origin_x	3	src/GraphicsViewportClip284.cpp:18 copied from the current viewport point x; src/AnimationQuadSubmit.cpp:59 added to every quad x
+SprtCtrlInf	field_cc	viewport_origin_y	3	src/GraphicsViewportClip284.cpp:20 copied from the current viewport point y; src/AnimationQuadSubmit.cpp:60 added to every quad y
+SprtCtrlInf	field_d0	viewport_offset_x	3	src/AnimationGraphicsViewportSwitch280.cpp:18 current_viewport->offset_x; added to vertex x in src/AnimationShapeAlternateFan809.cpp:34
+SprtCtrlInf	field_d4	viewport_offset_y	3	src/AnimationGraphicsViewportSwitch280.cpp:19 current_viewport->offset_y; added to vertex y in src/AnimationVertexLine455.cpp:27
+SprtCtrlInf	field_d8	staged_draw_count	3	src/AnimationRendererStagingApply230.cpp:17 incremented per staged animation drawn
+SprtCtrlInf	resident_dc	fallback_animation	3	src/AnimationHandleFallback56.cpp:11 resolve_or_resident() returns pool+0xDC when the handle is stale
+SprtCtrlInf	field_6000e04	texture_factor_cache	3	src/AnimationDrawWorldMatrixQuad.cpp:114 compared/stored before SetRenderState(D3DRS_TEXTUREFACTOR)
+SprtCtrlInf	field_6000e0c	blend_mode_cache	4	src/AnimationQuadTextureStates.cpp:33 caches the last applied animation blend mode
+SprtCtrlInf	field_6000e0e	vertex_stream_cache	3	src/AnimationDrawWorldMatrixQuad.cpp:142 value 2 = corner vertex buffer bound; 1/3 used by strip and shape paths (src/AnimationDrawScreenStrip.cpp:40)
+SprtCtrlInf	field_6000e12	filter_mode_cache	3	src/AnimationQuadTextureStates.cpp:100 caches flags.filter_mode before setting MAG/MIN filters
+SprtCtrlInf	field_6000e13	address_u_cache	3	src/AnimationQuadTextureStates.cpp:112 caches the U address mode before setting D3DSAMP_ADDRESSU
+SprtCtrlInf	field_6000e14	address_v_cache	3	src/AnimationQuadTextureStates.cpp:129 caches the V address mode before setting D3DSAMP_ADDRESSV
+SprtCtrlInf	set_handle_scale_58	set_handle_secondary_scale	4	src/AnimationHandleScale.cpp:20 writes vector_58 of the resolved animation
+SprtCtrlInf	update_44dfb0	service_file_loads	4	src/AnimationPostloadScheduler.cpp:8 releases release-pending files and postloads staged files within a 1/65 s budget
+NativeRendererRandomPulse	random_04	engine	3	src/AnimationRendererRandomPulse92.cpp:10 GameRandomEngine invoked under lock 10
+NativeRendererRandomPulse	last_14	last_value	3	src/AnimationRendererRandomPulse92.cpp:10 stores the last engine output and returns its low byte
+EffectParameters	vector_00	position	3	every effect consumer calls animation->set_position(parameters.vector_00), e.g. src/EffectShortLine.cpp:65, src/EffectMenuWindow.cpp:59
+EffectParameters	vector_0c	size	3	src/EffectMenuWindow.cpp:60 size = vector_0c; stone menu passes (1,1,0) at src/StoneMenuUpdate.cpp:117
+EffectParameters	scalar_18	angle	3	used as direction/angle by src/EffectPyramidCommands.cpp:28, src/EffectShortLine3Setup.cpp:33, src/EffectLineStone.cpp:66
+EffectParameters	scalar_1c	angle_step	3	src/EffectShortLine3Setup.cpp:33 per-segment angle step; src/EffectLineStone.cpp:65 turn rate; callers pass pi/20 at src/WeaponStonePhaseEffect.cpp:49
+EffectParameters	scalar_24	length	3	polar length in src/EffectPyramidCommands.cpp:33 and segment length in src/EffectShortLine3Setup.cpp:34
+EffectParameters	vector_2c	displacement	3	src/EffectStoneGaugeLine.cpp:93 scaled into drift, applied over 30 frames at :43
+EffectChargePointInf	colors_08	particles	3	src/AnimationParticleGridUpdate2884.cpp:40 holds the SprtID handles of spawned particles; slot_0c stops them at src/AnimationParticleGridStop92.cpp:6
+EffectChargePointInf	positions_328	leg_end_positions	3	src/AnimationParticleGridUpdate2884.cpp:126 end point of a particle's first Bezier leg, start of the second at :142
+EffectChargePointInf	vectors_c88	leg_end_tangents	3	src/AnimationParticleGridUpdate2884.cpp:127 end tangent of the first leg, start tangent of the second at :142
+EffectChargePointInf	stages_15e8	particle_stages	3	src/AnimationParticleGridUpdate2884.cpp:101 per-particle stage 0 (unlaunched), 1 (first leg), 2 (second leg)
+EffectChargePointInf	extra_1908	waypoint_center	3	src/AnimationParticleGridUpdate2884.cpp:26 owner position + polar(rotation+angle_offset,150); first-leg end points scatter around it at :107
+EffectChargePointInf	extra_1914	emitter_center	3	src/AnimationParticleGridUpdate2884.cpp:29 owner position + polar(rotation,300); particle start points scatter around it at :102
+EffectChargePointInf	extra_1920	origin	3	src/AnimationParticleGridUpdate2884.cpp:24 owner entity position; first-leg tangent aims at it at :114
+EffectChargePointInf	timer_1930	emission_timer	4	src/AnimationParticleGridUpdate2884.cpp:34 emits 4 particles per frame while below 50; interrupt 1 adds 300 to end emission (src/AnimationParticleGridEvent51.cpp:9)
+EffectLineEffectInf	vertices_08	points	3	src/AnimationRibbonTrailGroupUpdate520.cpp:32 cumulative trail points; drawn as a vertex line at src/AnimationRibbonTrailGroupDraw165.cpp:15
+EffectLineEffectInf	colors_208	colors	3	src/AnimationRibbonTrailGroupGray340.cpp:16 per-point colors, faded by 16 alpha per frame in update
+EffectLineEffectInf	angle_308	direction	3	src/AnimationRibbonTrailGroupUpdate520.cpp:34 heading of the next point, randomly turned each frame
+EffectLineEffectInf	timer_30c	age	3	src/AnimationRibbonTrailGroupUpdate520.cpp:16 frame count = number of points (stops at 64); draw count at src/AnimationRibbonTrailGroupDraw165.cpp:14
+EffectLineEffectInf	token_31c	token	2	src/AnimationRibbonTrailGroupPink382.cpp:5 stores the configure token argument; no reader found
+EffectLineSparkInf	segments_08	segments	3	src/AnimationRibbonGroupUpdate140.cpp:9 three ribbon segments updated and drawn in turn
+EffectLineSparkInf	timer_b4c	age	3	src/AnimationRibbonGroupUpdate140.cpp:6 frame counter gating segment updates; reset in configure at src/AnimationRibbonGroupConfig252.cpp:15
+EffectLineSparkInf	resource_token_b5c	token	2	src/AnimationRibbonGroupConfig252.cpp:13 stores the configure token argument; no reader found
+EffectFanSparkInf	segments_08	segments	3	src/AnimationRibbonSoloGroupUpdate140.cpp:9 one ribbon segment updated and drawn
+EffectFanSparkInf	timer_3cc	age	3	src/AnimationRibbonSoloGroupUpdate140.cpp:5 frame counter gating segment updates; reset in configure at src/AnimationRibbonSoloGroupConfig182.cpp:19
+EffectFanSparkInf	resource_token_3dc	token	2	src/AnimationRibbonSoloGroupConfig182.cpp:17 stores the configure token argument; no reader found
+EffectLineSpark2Inf	segments_08	segments	3	src/AnimationPolygonMotionGroup233.cpp:24 three polygon segments updated and drawn
+EffectLineSpark2Inf	timer_b88	age	3	src/AnimationPolygonMotionGroup233.cpp:23 frame counter gating segment updates; reset in configure at :70
+EffectLineSpark2Inf	value_b98	token	2	src/AnimationPolygonMotionGroup233.cpp:66 stores the configure value argument; no reader found
+EffectLineSpark2Inf	saved_position_b9c	fixed_position	3	src/AnimationPolygonMotionGroup233.cpp:42 draw origin when not following the animation; set from config.position at :68
+EffectLineSpark2Inf	use_animation_position_ba8	follow_animation	3	src/AnimationPolygonMotionGroup233.cpp:39 nonzero draws at the animation's world position instead of fixed_position

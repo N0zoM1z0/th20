@@ -4,13 +4,13 @@
 #include "WindowState.hpp"
 
 namespace th20 {
-void RenderMesh::select_context(std::int32_t index) {
+void RenderMeshInf::select_context(std::int32_t index) {
     view_index=index;
     context=&session.context(view_index);
 }
-void RenderMesh::initialize(float x,float y,float width,float height) {
+void RenderMeshInf::initialize(float x,float y,float width,float height) {
     if (!columns) return;
-    Vector3 position(float(window_state.mesh_view_x(view_index))+x,
+    FVector position(float(window_state.mesh_view_x(view_index))+x,
                      float(window_state.mesh_view_y(view_index))+y,0.0f);
     float step_x=width/(float(columns)-1.0f);
     float step_y=height/(float(rows)-1.0f);
@@ -31,10 +31,10 @@ void RenderMesh::initialize(float x,float y,float width,float height) {
     }
     update_strips();
 }
-void RenderMesh::set_update_callback(std::int32_t (*callback)(Animation*)) {
-    root.set_entry_callback_forward_44f100(callback);
+void RenderMeshInf::set_update_callback(std::int32_t (*callback)(SprtInf*)) {
+    root.set_entry_callback_forward(callback);
 }
-void RenderMesh::update_strips() {
+void RenderMeshInf::update_strips() {
     if (!columns) return;
     auto* source=vertices;
     for (std::int32_t column=0;column<columns-1;++column) {
@@ -46,7 +46,7 @@ void RenderMesh::update_strips() {
         }
     }
 }
-void render_mesh_uv(Vector3 position,float& u,float& v) {
+void render_mesh_uv(FVector position,float& u,float& v) {
     u=position.x/float(window_state.mesh_width());
     v=position.y/float(window_state.mesh_height());
     if (u<0.0f) u=0.0f;

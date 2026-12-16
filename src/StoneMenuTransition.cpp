@@ -1,14 +1,16 @@
+#include "EclProtocol.hpp"
+#include "GameplayProtocol.hpp"
 #include "ItemResourceOwners.hpp"
 #include "ProgressSaveManager.hpp"
 #include "ProgressRanges.hpp"
 #include "PlayerRecord.hpp"
 #include "Session.hpp"
-#include "ParticleEffectInfoLookup26.hpp"
+#include "ParticleEffectInfoLookup.hpp"
 #include "Animation.hpp"
 
 namespace th20 {
-std::uint32_t __fastcall animation_draw_color_490(Animation* animation);
-void __fastcall cancel_animation_handle(const AnimationHandle& handle);
+std::uint32_t __fastcall animation_draw_color(SprtInf* animation);
+void __fastcall cancel_animation_handle(const SprtID& handle);
 
 } // namespace th20
 
@@ -17,19 +19,17 @@ using namespace th20;
 char* StoneMenuInf::stone_name(std::int32_t stone) { return names[stone * 4]; }
 
 void StoneMenuInf::close() {
-    cancel_animation_handle(handle_c4);
-    cancel_animation_handle(handle_cc);
-    cancel_animation_handle(handle_d0);
-    handle_c8.retire();
-    handle_d8.retire();
-    handle_e0.retire();
-    handle_e4.retire();
+    cancel_animation_handle(category_highlight);
+    cancel_animation_handle(category_banner);
+    cancel_animation_handle(description_anchor);
+    selection_backdrop.retire();
+    selection_cursor.retire();
+    stone_gauge.retire();
+    character_preview.retire();
     visible = 0;
-    state = 0;
+    state = stone_menu_state::closed;
 }
 namespace th20 {
-extern const float native_stone_effect_x_57370c, native_stone_effect_y_56f108;
-extern const float popup_half_width_56e050, native_stone_exit_x_56cdb0, native_stone_exit_y_56fa3c;
 extern const std::uint32_t stone_configuration_colors[9] = {
     0xffff0000, 0xffff0000, 0xff0000ff, 0xff0000ff, 0xffffff00,
     0xffffff00, 0xff00c000, 0xff00c000, 0xff808080
@@ -39,60 +39,60 @@ extern const std::uint32_t stone_configuration_colors[9] = {
 
 void StoneMenuInf::transition(std::int32_t mode) {
     switch (mode) {
-    case 0: {
+    case stone_menu_transition::open_loadout: {
         visible = 1;
-        if (session.mode() == 4) {
-            while (!progress_save_manager_5c6108->configuration_available(
-                    player_record(0)->field_08_value(),
-                    progress_save_manager_5c6108->configuration_choice(0, player_record(0)->field_08_value()))) {
-                progress_save_manager_5c6108->set_configuration_choice(0,
-                    player_record(0)->field_08_value(),
-                    (progress_save_manager_5c6108->configuration_choice_forward(0, player_record(0)->field_08_value()) + 1) % 8);
+        if (session.mode() == difficulty::extra) {
+            while (!progress_save_manager->configuration_available(
+                    player_record(0)->character_value(),
+                    progress_save_manager->configuration_choice(0, player_record(0)->character_value()))) {
+                progress_save_manager->set_configuration_choice(0,
+                    player_record(0)->character_value(),
+                    (progress_save_manager->configuration_choice_forward(0, player_record(0)->character_value()) + 1) % 8);
             }
         }
         for (auto component : ProgressComponents::all)
             player_record(0)->set_starting_configuration(component,
-                progress_save_manager_5c6108->configuration_choice(component, player_record(0)->field_08_value()));
+                progress_save_manager->configuration_choice(component, player_record(0)->character_value()));
         {
             for (auto choice : ProgressProfiles::all)
-                progress_save_manager_5c6108->set_used_stones(choice, 0);
-            progress_save_manager_5c6108->register_used_stone(
-                progress_save_manager_5c6108->configuration_choice(1, player_record(0)->field_08_value()));
-            progress_save_manager_5c6108->register_used_stone(
-                progress_save_manager_5c6108->configuration_choice(2, player_record(0)->field_08_value()));
-            progress_save_manager_5c6108->register_used_stone(
-                progress_save_manager_5c6108->configuration_choice(3, player_record(0)->field_08_value()));
+                progress_save_manager->set_used_stones(choice, 0);
+            progress_save_manager->register_used_stone(
+                progress_save_manager->configuration_choice(1, player_record(0)->character_value()));
+            progress_save_manager->register_used_stone(
+                progress_save_manager->configuration_choice(2, player_record(0)->character_value()));
+            progress_save_manager->register_used_stone(
+                progress_save_manager->configuration_choice(3, player_record(0)->character_value()));
         }
         EffectParameters parameters;
-        parameters.vector_00 = Vector3(native_stone_effect_x_57370c, native_stone_effect_y_56f108, 0);
-        parameters.scalar_18 = 0;
-        parameters.scalar_1c = 0;
+        parameters.position = FVector(4.5e+02f, 2.4e+02f, 0);
+        parameters.angle = 0;
+        parameters.angle_step = 0;
         parameters.color = 0xffff0000;
-        parameters.scalar_24 = popup_half_width_56e050;
-        handle_c4 = particle_effect_info_for_session_437520(0)->spawn_effect(12, parameters, nullptr);
+        parameters.length = 192.0f;
+        category_highlight = particle_effect_info_for_session(0)->spawn_effect(12, parameters, nullptr);
         age = 0;
         category.set_count(5);
-        handle_c4.interrupt(7);
+        category_highlight.interrupt(7);
         category = 0;
-        handle_c4.set_packed_color(stone_configuration_colors[
-            progress_save_manager_5c6108->configuration_choice_forward(0, player_record(0)->field_08_value())]);
-        handle_c4.resolve()->interpolate_color(20, 0,
-            animation_draw_color_490(handle_c4.resolve()),
+        category_highlight.set_packed_color(stone_configuration_colors[
+            progress_save_manager->configuration_choice_forward(0, player_record(0)->character_value())]);
+        category_highlight.resolve()->interpolate_color(20, 0,
+            animation_draw_color(category_highlight.resolve()),
             stone_configuration_colors[player_record(0)->starting_configuration(0)]);
-        handle_dc = file->spawn("stone", 27, -1, nullptr);
-        state = 1;
+        category_selector = file->spawn("stone", 27, -1, nullptr);
+        state = stone_menu_state::entering_categories;
         break;
     }
-    case 1:
+    case stone_menu_transition::show_gauge:
         age = 0;
-        state = 6;
+        state = stone_menu_state::opening_gauge;
         break;
-    case 2:
+    case stone_menu_transition::show_character_preview:
         age = 0;
-        state = 8;
-        handle_e4 = animation_file()->spawn_flag4("stone", 1,
-            Vector3(native_stone_exit_x_56cdb0, native_stone_exit_y_56fa3c, 0), nullptr);
-        handle_e4.update_descendants_event4();
+        state = stone_menu_state::character_preview;
+        character_preview = animation_file()->spawn_secondary("stone", 1,
+            FVector(1e+03f, 8e+02f, 0), nullptr);
+        character_preview.update_descendants_event4();
         break;
     }
 }

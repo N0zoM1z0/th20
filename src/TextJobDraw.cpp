@@ -1,26 +1,26 @@
+#include "AnimationProtocol.hpp"
 #include "TextJob.hpp"
+#include "WindowState.hpp"
 #include "TextLine.hpp"
 #include "DiagnosticAllocator.hpp"
-#include "AnimationDrawModeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "LockRegistry.hpp"
 
 namespace th20 {
 
-extern float native_texture_scale_5b8818;
-extern const float native_double_56c8d0;
-extern template void DiagnosticAllocator::release_referenced_object<TextJob>(TextJob* const&);
+extern template void DiagnosticAllocator::release_referenced_object<JapaneseStrInf>(JapaneseStrInf* const&);
 
-void Animation::set_anchors(std::uint32_t horizontal, std::uint32_t vertical) {
+void SprtInf::set_anchors(std::uint32_t horizontal, std::uint32_t vertical) {
     base.flags.horizontal_anchor = horizontal;
     base.flags.vertical_anchor = vertical;
 }
 
-void AsciiInf::prepare_text_job(const Vector3& position, TextJob* job) {
+void AsciiInf::prepare_text_job(const FVector& position, JapaneseStrInf* job) {
     job->frames = frames == 0 ? 1 : frames;
-    job->position.x = position.x * native_texture_scale_5b8818;
-    job->position.y = position.y * native_texture_scale_5b8818;
+    job->position.x = position.x * window_state.scale;
+    job->position.y = position.y * window_state.scale;
     job->color = color;
-    job->field_650 = field_1a1c8;
+    job->text_color = text_color;
     job->shadow_color = shadow_color;
     job->layer = layer;
     job->scale_x = scale_x;
@@ -30,8 +30,8 @@ void AsciiInf::prepare_text_job(const Vector3& position, TextJob* job) {
     job->rotation = rotation;
     job->shadow = shadow;
     job->requested_frames = frames;
-    job->spacing = field_1a1e8;
-    animation_10.base.flags.scale_mode = 6;
+    job->spacing = spacing;
+    glyph_sprite.base.flags.scale_mode = anm_scale_mode::size_half_window;
     auto& link = job->link;
     link.initialize(job);
     auto& list = jobs;
@@ -59,24 +59,24 @@ std::int32_t AsciiInf::draw_text_jobs(std::int32_t selected_layer) {
                         (link->node_access()->shared_ready && *link->node_access()->shared_ready)) {
                         {
                             link->node_access()->animation.set_scale(
-                                link->node_access()->scale_x * native_texture_scale_5b8818 / native_double_56c8d0,
-                                link->node_access()->scale_y * native_texture_scale_5b8818 / native_double_56c8d0);
+                                link->node_access()->scale_x * window_state.scale / 2.0f,
+                                link->node_access()->scale_y * window_state.scale / 2.0f);
                             link->node_access()->animation.set_anchors(
                                 link->node_access()->align_x, link->node_access()->align_y);
                             link->node_access()->animation.set_rotation(link->node_access()->rotation);
                         }
                         if (link->node_access()->shadow) {
-                            Vector3 position = link->node_access()->position;
-                            position.x = native_double_56c8d0 * native_texture_scale_5b8818 + position.x;
-                            position.y = native_double_56c8d0 * native_texture_scale_5b8818 + position.y;
+                            FVector position = link->node_access()->position;
+                            position.x = 2.0f * window_state.scale + position.x;
+                            position.y = 2.0f * window_state.scale + position.y;
                             {
                                 link->node_access()->animation.set_position(position);
                                 link->node_access()->animation.set_packed_color(0xc0000000u);
                             }
                             if (static_cast<float>(link->node_access()->rotation) == 0.0f) {
-                                static_cast<AnimationDrawModeOwner*>(current_animation_pool)->draw_quad_mode0(&link->node_access()->animation);
+                                current_animation_pool->draw_snapped_quad(&link->node_access()->animation);
                             } else {
-                                static_cast<AnimationDrawModeOwner*>(current_animation_pool)->draw_quad_mode1(&link->node_access()->animation);
+                                current_animation_pool->draw_rotated_quad(&link->node_access()->animation);
                             }
                         }
                         {
@@ -84,9 +84,9 @@ std::int32_t AsciiInf::draw_text_jobs(std::int32_t selected_layer) {
                             link->node_access()->animation.set_packed_color(link->node_access()->color);
                         }
                         if (static_cast<float>(link->node_access()->rotation) == 0.0f) {
-                            static_cast<AnimationDrawModeOwner*>(current_animation_pool)->draw_quad_mode0(&link->node_access()->animation);
+                            current_animation_pool->draw_snapped_quad(&link->node_access()->animation);
                         } else {
-                            static_cast<AnimationDrawModeOwner*>(current_animation_pool)->draw_quad_mode1(&link->node_access()->animation);
+                            current_animation_pool->draw_rotated_quad(&link->node_access()->animation);
                         }
                     }
                     --link->node_access()->frames;

@@ -1,0 +1,90 @@
+domain	value	name	evidence
+difficulty	5	overdrive	src/GameDataDefinitions.cpp:167 difficulty_names[5] "O.D." and replay_result_difficulty_names[5] "OD" (not used by a rewritten switch)
+item_type	1	power	src/ItemInfUpdateMain.cpp:141 item_award_reward_type_0 adds 1 power, or point value at full power; ItemSpawn.cpp:21 bonus drop counter
+item_type	2	point	src/ItemInfUpdateMain.cpp:134 item_award_reward_type_1 scores point value scaled by collection height and counts a point item
+item_type	3	big_power	src/ItemInfUpdateMain.cpp:144 item_award_reward_type_2 adds power_per_level (one full level), or 20000 points at full power
+item_type	4	life_piece	src/ItemInfUpdateMain.cpp:153 add_life_pieces(1); ItemLifecycle.cpp:23 life item appear sound
+item_type	5	extend	src/ItemInfUpdateMain.cpp:156 award_extend(); ItemLifecycle.cpp:23 life item appear sound
+item_type	6	bomb_piece	src/ItemInfUpdateMain.cpp:147 add_bomb_pieces(1); ItemLifecycle.cpp:24 bomb item appear sound
+item_type	7	bomb	src/ItemInfUpdateMain.cpp:150 add_bombs(1); ItemLifecycle.cpp:24 bomb item appear sound
+item_type	8	full_power	src/ItemInfUpdateMain.cpp:138 item_award_life_reward adds clamped_option_cap (maximum power)
+item_type	9	red_stone	src/ItemInfUpdateMain.cpp:159 add_red_stone_charge(10); ItemLifecycle.cpp:46 binds stone menu script 37
+item_type	10	blue_stone	src/ItemInfUpdateMain.cpp:170 add_blue_stone_charge(10); ItemLifecycle.cpp:51 stone script 38
+item_type	11	yellow_stone	src/ItemInfUpdateMain.cpp:180 add_yellow_stone_charge(10); ItemLifecycle.cpp:56 stone script 39
+item_type	12	green_stone	src/ItemInfUpdateMain.cpp:190 add_green_stone_charge(10); ItemLifecycle.cpp:61 stone script 40
+item_type	13	random_stone	src/ItemLifecycle.cpp:37 activate() rerolls type 13 into 9..12 from the loadout or at random; ItemInfUpdateMain.cpp:160 shares the red stone arm
+item_type	14	spawned_bomb_piece	src/ItemSpawn.cpp:69 spawn() stores type 14 as 6 after choosing the bomb-piece appear effect (ItemLifecycle.cpp:20)
+item_type	15	point_fragment	src/ItemSpawn.cpp:55 accumulates difficulty+1 per request and spawns a point item (2) every 10; ItemInfUpdateMain.cpp:135 shares the point arm
+stone_role	0	main	src/WeaponStoneConfiguration.cpp:48 main_stone->set_role(0); PlayerRecord component 0 reads main_stone/main_stone_choice (ItemLifecycleAccess.cpp:47, WeaponStoneConfiguration.cpp:20)
+stone_role	1	unfocused	src/WeaponStoneConfiguration.cpp:62 unfocused_stone->set_role(1); component 1 reads unfocused_stone/unfocused_stone_choice
+stone_role	2	focused	src/WeaponStoneConfiguration.cpp:76 focused_stone->set_role(2); component 2 reads focused_stone/focused_stone_choice
+stone_role	3	passive	src/WeaponStoneConfiguration.cpp:90 passive_stone->set_role(3); component 3 reads passive_stone/passive_stone_choice
+stone_choice	0	red	src/WeaponStoneConfiguration.cpp:9 weapon_factories[*][0] create_red_*_weapon; PlayerRecord.cpp:321 red charge; GameControllerLoading.cpp:179 st04b.std
+stone_choice	1	red_2	src/WeaponStoneConfiguration.cpp:9 weapon_factories[*][1] create_red_2_*_weapon; PlayerRecord.cpp:321 red charge
+stone_choice	2	blue	src/WeaponStoneConfiguration.cpp:9 weapon_factories[*][2] create_blue_*_weapon; PlayerRecord.cpp:322 blue charge; GameControllerLoading.cpp:181 st04d.std
+stone_choice	3	blue_2	src/WeaponStoneConfiguration.cpp:9 weapon_factories[*][3] create_blue_2_*_weapon; PlayerRecord.cpp:322 blue charge
+stone_choice	4	yellow	src/WeaponStoneConfiguration.cpp:9 weapon_factories[*][4] create_yellow_*_weapon; PlayerRecord.cpp:323 yellow charge; GameControllerLoading.cpp:183 st04c.std
+stone_choice	5	yellow_2	src/WeaponStoneConfiguration.cpp:9 weapon_factories[*][5] create_yellow_2_*_weapon; PlayerRecord.cpp:323 yellow charge
+stone_choice	6	green	src/WeaponStoneConfiguration.cpp:9 weapon_factories[*][6] create_green_*_weapon; PlayerRecord.cpp:324 green charge; GameControllerLoading.cpp:185 st04a.std
+stone_choice	7	green_2	src/WeaponStoneConfiguration.cpp:9 weapon_factories[*][7] create_green_2_*_weapon; PlayerRecord.cpp:324 green charge
+stone_choice	8	follow_main	src/WeaponStoneConfiguration.cpp:58 choice 8 copies the main stone choice and sets unfocused_uses_main_stone (not used by a rewritten switch)
+stone_color	0	red	src/StoneAttackInitialize.cpp:97 add_stone_red; attack_scripts[0] StoneAttackLevel_R*; particle color 0xffff0000; StoneEnemyUpdate.cpp:58 stone_level_red
+stone_color	1	blue	src/StoneAttackInitialize.cpp:98 add_stone_blue; attack_scripts[1] StoneAttackLevel_B*; particle color 0xff0000ff
+stone_color	2	yellow	src/StoneAttackInitialize.cpp:99 add_stone_yellow; attack_scripts[2] StoneAttackLevel_Y*; particle color 0xffffff00
+stone_color	3	green	src/StoneAttackInitialize.cpp:100 add_stone_green; attack_scripts[3] StoneAttackLevel_G*; particle color 0xff00ff00
+stone_menu_state	0	closed	src/StoneMenuTransition.cpp:28 close() sets visible 0 and state 0 (not used by a rewritten switch)
+stone_menu_state	1	entering_categories	src/StoneMenuUpdate.cpp:61 waits 20 frames then falls into category input; set by transition(0) and after a stone choice (StoneMenuUpdate.cpp:212)
+stone_menu_state	2	returning_to_categories	src/StoneMenuUpdate.cpp:45 waits 20 frames, respawns the category banner and description, then category input
+stone_menu_state	3	choosing_category	src/StoneMenuUpdate.cpp:70 cursor over the four loadout categories plus confirm; StoneMenuDraw.cpp:36 draws the loadout names
+stone_menu_state	4	choosing_stone	src/StoneMenuUpdate.cpp:151 cycles the stone choice of the selected category; StoneMenuDraw.cpp:141
+stone_menu_state	5	confirmed	src/StoneMenuUpdate.cpp:221 entered from confirm at category 0; sets visible 3 at 8 frames and closes at 40
+stone_menu_state	6	opening_gauge	src/StoneMenuUpdate.cpp:229 set by transition(1); after 20 frames builds the in-game stone gauge, then state 7
+stone_menu_state	7	showing_gauge	src/StoneMenuUpdate.cpp:272 per-frame in-game weapon and stone gauge update with sparks and fading
+stone_menu_state	8	character_preview	src/StoneMenuTransition.cpp:90 set by transition(2) with the character preview animation (not used by a rewritten switch)
+stone_menu_transition	0	open_loadout	src/StoneMenuTransition.cpp:40 loads the saved loadout, spawns the category selector, state 1; called from TitleInf.cpp:1716
+stone_menu_transition	1	show_gauge	src/StoneMenuTransition.cpp:84 state 6 (in-game gauge); called from FrontEnable.cpp:84 at game start
+stone_menu_transition	2	show_character_preview	src/StoneMenuTransition.cpp:88 state 8 and spawns the character preview animation
+bullet_spread_pattern	0	fan_aimed	src/BulletEmitter.cpp:68 alternating fan around the aim; pattern 0 adds the player direction (line 79)
+bullet_spread_pattern	1	fan	src/BulletEmitter.cpp:68 alternating fan around shot.angle only
+bullet_spread_pattern	2	ring_aimed	src/BulletEmitter.cpp:83 adds the player direction, then the ring
+bullet_spread_pattern	3	ring	src/BulletEmitter.cpp:84 columns evenly around a circle, rows by angle_step
+bullet_spread_pattern	4	offset_ring_aimed	src/BulletEmitter.cpp:89 adds the player direction, then the offset ring
+bullet_spread_pattern	5	offset_ring	src/BulletEmitter.cpp:90 ring rotated by half a column step
+bullet_spread_pattern	6	random_angle	src/BulletEmitter.cpp:97 heading = shot.angle + signed random angle_step
+bullet_spread_pattern	7	ring_random_speed	src/BulletEmitter.cpp:104 ring with speed = shot.speed + random speed_step
+bullet_spread_pattern	8	random_angle_and_speed	src/BulletEmitter.cpp:114 random angle and random speed
+bullet_spread_pattern	9	fan_ring_aimed	src/BulletEmitter.cpp:124 ring of columns with rows fanned and speed-graded; pattern 9 adds the player direction (line 141)
+bullet_spread_pattern	10	fan_ring	src/BulletEmitter.cpp:124 ring of columns with rows fanned and speed-graded
+bullet_spread_pattern	11	ellipse	src/BulletEmitter.cpp:144 velocity (cos*speed, sin*speed_step) gives an elliptical ring
+bullet_spread_pattern	12	pinched_offset_ring	src/BulletEmitter.cpp:159 offset ring with speed scaled by 1 - abs(sin(angle))*speed_step
+bullet_state	0	inactive	src/BulletLifecycle.cpp:18 deactivate clears state (not used by a rewritten switch)
+bullet_state	1	active	src/BulletEmitter.cpp:178 set at spawn; BulletPhysics.cpp:41 runs commands and moves; BulletStep.cpp collides
+bullet_state	2	spawning	src/BulletEmitter.cpp:260 spawn animation (bullet command 1); BulletPhysics.cpp:32 half-speed until the animation clears int_var0
+bullet_state	3	hit	src/BulletCollision.cpp:61 set after hitting the player; BulletPhysics.cpp:84 half-speed drift with unscaled clock
+bullet_state	4	cancelled	src/BulletCancel.cpp:46 set by cancel; BulletPhysics.cpp:90 no motion
+bullet_state	5	pool_end	src/BulletInitialize.cpp:34 marks pool[2000] as the end sentinel (not used by a rewritten switch)
+laser_state	1	erasing	src/LaserLineErase.cpp:43, LaserInfiniteErase.cpp:47, LaserCurveErase.cpp:26 (not used by a rewritten switch)
+laser_state	2	active	src/LaserInfiniteAdvance.cpp:63 full width until sustain_time; LaserLineInitialize.cpp:18 and LaserCurveInitialize.cpp:20 start here
+laser_state	3	warning	src/LaserInfiniteAdvance.cpp:47 waits parameters.delay; LaserInfiniteInitialize.cpp:18 starts here
+laser_state	4	growing	src/LaserInfiniteAdvance.cpp:53 width grows over grow_time
+laser_state	5	shrinking	src/LaserInfiniteAdvance.cpp:71 width shrinks over shrink_time, then the laser ends
+laser_kind	0	line	src/LaserFactory.cpp:16 allocates LaserLineInf; matches LaserCreationKind::line (BulletRunExtendedCommands.cpp:77)
+laser_kind	1	infinite	src/LaserFactory.cpp:24 allocates LaserInfiniteInf; matches LaserCreationKind::infinite
+laser_kind	2	curve	src/LaserFactory.cpp:40 allocates LaserCurveInf; LaserCurveInitialize.cpp:21 kind = 2
+laser_kind	3	beam	src/LaserFactory.cpp:32 allocates LaserBeamInf
+curve_equation	0	straight	src/LaserCurvePathEvaluate.cpp:12 origin + direction * time * initial_speed
+curve_equation	1	accelerated	src/LaserCurvePathEvaluate.cpp:17 constant acceleration along the start angle or angle_operand
+curve_equation	2	turning	src/LaserCurvePathEvaluate.cpp:39 per-frame integration adding angle_operand and speed_change each step
+enemy_horizontal_motion	-1	moving_left	src/EnemyMovementUpdate.cpp:35 motion x < -0.03
+enemy_horizontal_motion	0	stationary	src/EnemyMovementUpdate.cpp:37 abs(motion x) <= 0.03; reset by ECL animation opcodes (EnemyStateExecuteOpcode.cpp:314)
+enemy_horizontal_motion	1	moving_right	src/EnemyMovementUpdate.cpp:36 motion x > 0.03
+ecl_step_result	-1	yield_frame	src/EclRuntimeTick.cpp:229 goto interpolate ends this frame's dispatch; wait opcodes return -1 (EnemyStateExecuteOpcode.cpp:1639)
+ecl_step_result	0	continue_script	src/EclRuntimeTick.cpp:229 goto drop pops the stack and advances; default return (EnemyStateExecuteOpcode.cpp:2174)
+ecl_step_result	1	redispatch	src/EclRuntimeTick.cpp:229 goto check_time re-runs dispatch without advancing; defeat_enemy returns 1 after a script jump (EnemyStateExecuteOpcode.cpp:159)
+player_state	0	respawning	src/PlayerStateFrame.cpp:36 rises from the bottom for 60 frames clearing bullets, then normal; set after death (line 136)
+player_state	1	normal	src/PlayerStateFrame.cpp:73 bomb input and update_main_frame; PlayerShotControllerUpdate.cpp:15 shoots only here
+player_state	2	dying	src/PlayerStateFrame.cpp:101 power loss and item scatter; set by PlayerDeathProtocol.cpp:96; no draw (PlayerDraw.cpp:7)
+player_state	3	clearing_lasers	src/PlayerStateFrame.cpp:153 cancels all lasers at frame 15; collision off (PlayerCollisionCircle.cpp:50); no setter in reconstructed source
+player_state	4	deathbomb_window	src/PlayerStateFrame.cpp:85 bomb input revives until deathbomb_window, then dying; set by PlayerHit.cpp:41
+player_state	5	knockback	src/PlayerStateFrame.cpp:158 decelerating push along direction for 40 frames, then normal
+player_state	6	absent	src/PlayerStateFrame.cpp:31 parked at y=480; set by enter_special_state for an unused second view (PlayerResetInitial.cpp:73)

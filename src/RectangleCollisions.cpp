@@ -26,7 +26,7 @@ int segment_intersection_point(float& x, float& y,
     }
     return 1;
 }
-int line_rectangle_intersections(Vector3& first,Vector3& second,const Vector3& point,
+int line_rectangle_intersections(FVector& first,FVector& second,const FVector& point,
                                  float direction,float cx,float cy,float width,float height,float rectangle_direction) {
     Vector2 corners[4];
     Vector2 line[3];
@@ -41,7 +41,7 @@ int line_rectangle_intersections(Vector3& first,Vector3& second,const Vector3& p
     rotate_xy(line[2],line[1],direction);
     line[1].x=line[0].x+line[2].x; line[1].y=line[0].y+line[2].y;
     line[0].x=line[0].x-line[2].x; line[0].y=line[0].y-line[2].y;
-    Vector3 hits[2];
+    FVector hits[2];
     int found=0;
     for (int i=0;i<4;++i) {
         if (segment_intersection_point(hits[found].x,hits[found].y,line[0].x,line[0].y,line[1].x,line[1].y,
@@ -67,9 +67,9 @@ int line_rectangle_intersections(Vector3& first,Vector3& second,const Vector3& p
     }
     return 1;
 }
-float nearest_width_segment(const Vector3& center,float width,float direction,const Vector3& point,Vector3& output) {
-    Vector3 delta;
-    Vector3 closest;
+float nearest_width_segment(const FVector& center,float width,float direction,const FVector& point,FVector& output) {
+    FVector delta;
+    FVector closest;
     delta=point-center;
     rotate_xy(delta,delta,-direction);
     if (delta.x>-width/2.0f && delta.x<width/2.0f) closest.x=delta.x;
@@ -83,8 +83,8 @@ float nearest_width_segment(const Vector3& center,float width,float direction,co
     return distance;
 }
 bool segment_regular_polygon(float ax,float ay,float bx,float by,float cx,float cy,float radius,float direction,int sides) {
-    Vector3 edge[2];
-    Vector3 radial(radius,0.0f,0.0f);
+    FVector edge[2];
+    FVector radial(radius,0.0f,0.0f);
     for (int i=0;i<sides;++i) {
         rotate_xy(edge[0],radial,direction);
         direction+=pi*2.0f/sides;
@@ -96,9 +96,9 @@ bool segment_regular_polygon(float ax,float ay,float bx,float by,float cx,float 
     return false;
 }
 bool segment_star(float ax,float ay,float bx,float by,float cx,float cy,float ra,float rb,float direction,int sides) {
-    Vector3 edge[2];
-    Vector3 radial_a(ra,0.0f,0.0f);
-    Vector3 radial_b(rb,0.0f,0.0f);
+    FVector edge[2];
+    FVector radial_a(ra,0.0f,0.0f);
+    FVector radial_b(rb,0.0f,0.0f);
     for (int i=0;i<sides*2;++i) {
         rotate_xy(edge[0],*(i%2==0? &radial_a:&radial_b),direction);
         direction+=pi*2.0f/sides/2.0f;
@@ -110,7 +110,7 @@ bool segment_star(float ax,float ay,float bx,float by,float cx,float cy,float ra
     return false;
 }
 bool rectangle_circle(float x,float y,float width,float height,float direction,float cx,float cy,float radius) {
-    Vector3 delta;
+    FVector delta;
     delta.x=cx-x; delta.y=cy-y;
     rotate_xy(delta,delta,-direction);
     if (absolute(delta.x)<=width/2.0f+radius && absolute(delta.y)<=height/2.0f) return true;
@@ -129,11 +129,11 @@ bool rectangle_ellipse(float x,float y,float width,float height,float direction,
                        float cx,float cy,float axis_x,float axis_y,float ellipse_direction) {
     float maximum_axis=axis_x>axis_y?axis_x:axis_y;
     float maximum_extent=width>height?width:height;
-    Vector3 delta;
-    Vector3 sample;
+    FVector delta;
+    FVector sample;
     delta.x=x-cx; delta.y=y-cy;
     rotate_xy(delta,delta,-ellipse_direction);
-    Vector3 extents(width,height,0.0f);
+    FVector extents(width,height,0.0f);
     rotate_xy(extents,extents,normalize_angle(direction-ellipse_direction));
     if (maximum_extent>maximum_axis) {
         int count=static_cast<int>(axis_x+axis_y)/4;
@@ -162,7 +162,7 @@ bool rectangle_regular_polygon(float x,float y,float width,float height,float di
                                float cx,float cy,float radius,float shape_direction,int sides) {
     if (rectangle_point(cx,cy,x,y,width,height)) return true;
     if (regular_polygon_point(x,y,cx,cy,radius,shape_direction,sides)) return true;
-    Vector3 corners[4];
+    FVector corners[4];
     corners[0].x=-width/2.0f; corners[0].y=-height/2.0f;
     corners[1].x=-width/2.0f; corners[1].y= height/2.0f;
     corners[2].x= width/2.0f; corners[2].y= height/2.0f;
@@ -209,7 +209,7 @@ bool rectangle_star(float x,float y,float width,float height,float direction,
                     float cx,float cy,float ra,float rb,float shape_direction,int sides) {
     if (rectangle_point(cx,cy,x,y,width,height)) return true;
     if (star_point(x,y,cx,cy,ra,rb,shape_direction,sides)) return true;
-    Vector3 corners[4];
+    FVector corners[4];
     corners[0].x=-width/2.0f; corners[0].y=-height/2.0f;
     corners[1].x=-width/2.0f; corners[1].y= height/2.0f;
     corners[2].x= width/2.0f; corners[2].y= height/2.0f;
@@ -236,7 +236,7 @@ bool rectangle_contains_any_four(float x,float y,float width,float height,float 
     return false;
 }
 bool rotated_rectangle_point(float x,float y,float width,float height,float direction,float px,float py) {
-    Vector3 delta;
+    FVector delta;
     delta.x=px-x; delta.y=py-y;
     if (direction!=0.0f) rotate_xy(delta,delta,-direction);
     return absolute(delta.x)<=width/2.0f && absolute(delta.y)<=height/2.0f ? 1 : 0;

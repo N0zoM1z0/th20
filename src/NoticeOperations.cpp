@@ -17,11 +17,11 @@ std::int32_t Cursor::at_least(std::int32_t value) {
     return current >= value ? 1 : 0;
 }
 
-TextureRecord* AnimationFile::texture_record(std::int32_t index) {
+SprtGroupTexInf* SprtGroupInf::texture_record(std::int32_t index) {
     return &textures[index];
 }
 
-IDirect3DTexture9* AnimationFile::texture(std::int32_t index) {
+IDirect3DTexture9* SprtGroupInf::texture(std::int32_t index) {
     return textures[index].texture;
 }
 

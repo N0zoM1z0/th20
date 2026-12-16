@@ -11,7 +11,7 @@
 #include <cstdint>
 
 namespace th20 {
-class AnimationFile;
+class SprtGroupInf;
 
 struct EndingInstruction {
     std::uint16_t time;
@@ -22,7 +22,7 @@ struct EndingInstruction {
 
 struct EndingResource {
     struct Entry {
-        std::uint32_t field_00;
+        std::uint32_t unread_leading_word;
         std::uint32_t script_offset;
     } entries[1];
 };
@@ -35,15 +35,15 @@ class EndingMsgInf {
 public:
     std::int32_t ending_index;
     Timer age, script_time, wait;
-    std::array<AnimationHandle, 5> lines, ruby_lines;
+    std::array<SprtID, 5> lines, ruby_lines;
     const EndingInstruction* cursor;
-    Vector3 positions[2];
+    FVector positions[2];
     const char* pending_filename;
     EndingCommandFlags command_flags;
     std::int32_t line_index;
     std::uint32_t text_style, text_color;
-    std::array<AnimationFile*, 4> files;
-    std::array<AnimationHandle, 16> spawned;
+    std::array<SprtGroupInf*, 4> files;
+    std::array<SprtID, 16> spawned;
     Worker worker;
     std::int32_t pending_file_index;
 
@@ -60,10 +60,10 @@ public:
 } // namespace th20
 
 // The scheduler owner has a global RTTI name and publishes a separate message
-// interpreter at +0x18.
-class EndingInf : public th20::TaskInfo {
+// interpreter through message.
+class EndingInf : public th20::TaskInf {
 public:
-    std::uint32_t field_10;
+    std::uint32_t unread_task_word;
     th20::EndingResource* script_resource;
     th20::EndingMsgInf* message;
     std::int32_t ending_index;

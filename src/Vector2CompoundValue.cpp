@@ -1,6 +1,5 @@
-// Genuine original compound Vector2 operators (72B and 77B).
-// These modify their receiver but return a Vector2 by VALUE (native thiscall
-// hidden result pointer), unlike conventional reference-return operators.
+// Compound Vector2 operators. They modify the receiver but return a Vector2
+// by value, unlike conventional reference-returning operators.
 #include "Vector2.hpp"
 namespace th20 {
 Vector2 Vector2::operator*=(float factor) {

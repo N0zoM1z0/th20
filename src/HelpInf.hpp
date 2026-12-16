@@ -6,16 +6,16 @@
 #include "Vector3.hpp"
 
 namespace th20 {
-class AnimationFile;
-class HelpInf : public TaskInfo {
+class SprtGroupInf;
+class HelpInf : public TaskInf {
 public:
     std::int32_t state = 0;
     Timer timer;
     Cursor cursor;
-    AnimationHandle animations[14];
+    SprtID animations[14];
     std::int32_t finished_flag = 0;
     float image_x = 0.0f;
-    AnimationFile* file = nullptr;
+    SprtGroupInf* file = nullptr;
     std::uint8_t* image_bytes = nullptr;
     std::int32_t phase = 0;
     char image_name[128]{};
@@ -31,7 +31,7 @@ public:
     void interrupt_entry(std::int32_t index);
     void deselect_entry(std::int32_t index);
     void page_transition(std::int32_t index, std::int16_t event);
-    void spawn_entry(std::int32_t index, const Vector3& position);
+    void spawn_entry(std::int32_t index, const FVector& position);
     void set_image_x(float value);
     std::int32_t finished();
 };

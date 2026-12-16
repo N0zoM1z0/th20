@@ -7,9 +7,9 @@ namespace th20 {
 struct Item {
     IntrusiveLink<Item> link;
     IntrusiveList<Item>* free_list;
-    Animation animation,secondary_animation;
-    AnimationHandle attachment;
-    Vector3 position,velocity;
+    SprtInf animation,secondary_animation;
+    SprtID attachment;
+    FVector position,velocity;
     float speed,angle;
     Timer timer,secondary_timer;
     std::int32_t state,type,draw_state;
@@ -26,16 +26,16 @@ struct Item {
     void retire();
     void award_life_reward();
 };
-class ItemInf : public TaskInfo {
+class ItemInf : public TaskInf {
 public:
-    std::uint32_t field_10;
-    FunctionChainNode* second_draw_node;
+    std::uint32_t unread_task_word;
+    funcChainInf* second_draw_node;
     std::array<Item,1536> pool;
     IntrusiveList<Item> active,ordinary_free,special_free;
     float speed_scale;
     std::int32_t processed,spawn_counter,point_counter,special_count,generation,bonus_counter;
-    std::int32_t field_49c87c,field_49c880,attract;
-    Vector3 attraction_center;
+    std::int32_t unread_initial_hundred,unread_initial_zero,attract;
+    FVector attraction_center;
     std::int32_t view_index;
     Context* context;
     ItemInf() noexcept;
@@ -43,13 +43,12 @@ public:
     void enable() override;
     void select_context(std::int32_t index);
     void set_speed_scale(float value);
-    // Native whole-pool byte initialization requires fresh, resource-free
-    // Item/Animation storage. It is not a general release/reset operation.
+    // Initializes the whole pool byte by byte; only valid on fresh storage
+    // that holds no resources.
     void initialize_pool();
     std::int32_t initialize(std::int32_t index);
-    void spawn_many(const Vector3* position,std::int32_t count,std::int32_t type);
-    // Primary spawning is maintained; original frame callbacks remain open.
-    Item* spawn(std::int32_t type,const Vector3& position,std::uint32_t color,float angle,float speed,
+    void spawn_many(const FVector* position,std::int32_t count,std::int32_t type);
+    Item* spawn(std::int32_t type,const FVector& position,std::uint32_t color,float angle,float speed,
                 std::int32_t delay,std::uint32_t extra,std::int32_t sound);
     static std::int32_t update_callback(void* owner);
     std::int32_t update_main();

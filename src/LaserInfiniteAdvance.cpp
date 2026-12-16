@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserInfiniteInf.hpp"
 #include "Angle.hpp"
 #include "ClockScalar.hpp"
@@ -7,72 +8,71 @@
 
 namespace th20 {
 
-extern const float native_zero_56e0e8;
 
-std::int32_t LaserInfiniteInf::slot_18() {
-    if (((flags >> 5) & 1u) != 0)
+std::int32_t LaserInfiniteInf::advance() {
+    if (((flags >> laser_flag::advanced_this_frame_bit) & 1u) != 0)
         return 0;
-    if (runtime_state_6d8 == nullptr)
+    if (hit_data == nullptr)
         return 0;
-    flags |= 0x20;
-    flags &= ~0x40u;
-    slot_08();
+    flags |= laser_flag::advanced_this_frame;
+    flags &= ~laser_flag::hit_records_built;
+    run_commands();
     if (active_commands != 0) {
-        if (((active_command_words.low >> 30) & 1u) != 0) {
+        if (((active_command_words.low >> bullet_command_flag::timed_wait_bit) & 1u) != 0) {
             if (commands.at(5).timer.at_most(0)) {
-                active_command_words.low &= ~0x40000000u;
+                active_command_words.low &= ~bullet_command_flag::timed_wait;
             } else {
                 commands.at(5).timer--;
             }
         }
-        if (field_6cc != 0)
-            --field_6cc;
+        if (cancel_protection_frames != 0)
+            --cancel_protection_frames;
     }
-    if (parameters.length_limit > field_74) {
-        field_74 += field_7c * static_cast<float>(default_timer_clock);
-        if (field_74 > parameters.length_limit)
-            field_74 = parameters.length_limit;
+    if (parameters.length_limit > length) {
+        length += speed * static_cast<float>(default_timer_clock);
+        if (length > parameters.length_limit)
+            length = parameters.length_limit;
     }
     angle = add_angles(angle, parameters.angular_velocity * static_cast<float>(default_timer_clock));
     position = parameters.position;
-    if ((parameters.flags & 1u) != 0 && context->enemy_controller()->selected(0) != nullptr)
+    if ((parameters.flags & infinite_laser_parameter_flag::follow_selected_enemy) != 0 && context->enemy_controller()->selected(0) != nullptr)
         position = context->enemy_controller()->selected(0)->position_ref();
     position += parameters.velocity * static_cast<float>(default_timer_clock);
-    if (parameters.radial_offset != native_zero_56e0e8) {
-        Vector3 offset;
+    if (parameters.radial_offset != 0.0f) {
+        FVector offset;
         polar(offset, angle, parameters.radial_offset);
         position.x += offset.x;
         position.y += offset.y;
     }
     switch (state) {
-    case 3:
+    case laser_state::warning:
         if (age.at_least(parameters.delay)) {
             age = 0;
-            state = 4;
+            state = laser_state::growing;
         }
         break;
-    case 4:
+    case laser_state::growing:
         if (age.at_least(parameters.grow_time)) {
             age = 0;
-            state = 2;
-            speed = parameters.width;
+            state = laser_state::active;
+            width = parameters.width;
             goto sustained;
         }
-        speed = parameters.width * age.fraction() / static_cast<float>(parameters.grow_time);
+        width = parameters.width * age.fraction() / static_cast<float>(parameters.grow_time);
         break;
     sustained:
-    case 2:
+    case laser_state::active:
         if (age.at_least(parameters.sustain_time)) {
             age = 0;
-            state = 5;
+            state = laser_state::shrinking;
             goto shrinking;
         }
         break;
     shrinking:
-    case 5:
+    case laser_state::shrinking:
         if (age.at_least(parameters.shrink_time))
             return 1;
-        speed = parameters.width - parameters.width * age.fraction() / static_cast<float>(parameters.shrink_time);
+        width = parameters.width - parameters.width * age.fraction() / static_cast<float>(parameters.shrink_time);
         break;
     }
     return 0;

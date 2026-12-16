@@ -1,28 +1,28 @@
 #include "PlayerRecord.hpp"
 #include <algorithm>
 namespace th20 {
-std::int32_t PlayerRecord::clamped_field_b8() {
-    field_b8=std::clamp(field_b8,-1,7);
-    return field_b8;
+std::int32_t PlayerRecord::clamped_lives() {
+    lives=std::clamp(lives,-1,7);
+    return lives;
 }
-std::int32_t PlayerRecord::clamped_field_bc() {
-    field_bc=std::clamp(field_bc,0,7);
-    return field_bc;
+std::int32_t PlayerRecord::clamped_max_lives() {
+    max_lives=std::clamp(max_lives,0,7);
+    return max_lives;
 }
-std::int32_t PlayerRecord::clamped_field_c0() {
-    field_c0=std::clamp(field_c0,0,10);
-    return field_c0;
+std::int32_t PlayerRecord::clamped_life_pieces() {
+    life_pieces=std::clamp(life_pieces,0,10);
+    return life_pieces;
 }
-std::int32_t PlayerRecord::clamped_field_cc() {
-    field_cc=std::clamp(field_cc,0,10);
-    return field_cc;
+std::int32_t PlayerRecord::clamped_bombs() {
+    bombs=std::clamp(bombs,0,10);
+    return bombs;
 }
-std::int32_t PlayerRecord::clamped_field_d0() {
-    field_d0=std::clamp(field_d0,0,10);
-    return field_d0;
+std::int32_t PlayerRecord::clamped_bomb_pieces() {
+    bomb_pieces=std::clamp(bomb_pieces,0,10);
+    return bomb_pieces;
 }
-std::int32_t PlayerRecord::clamped_field_d8() {
-    field_d8=std::clamp(field_d8,0,7);
-    return field_d8;
+std::int32_t PlayerRecord::clamped_max_bombs() {
+    max_bombs=std::clamp(max_bombs,0,7);
+    return max_bombs;
 }
 }

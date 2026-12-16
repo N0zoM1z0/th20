@@ -1,0 +1,6 @@
+# file	switch expr	reason
+src/EnemySpawnApplication.cpp	state.main_animation_script	enemy.anm (file 2) sprite script indices mapped to defeat-effect scripts; data indices, not a protocol
+src/LaserCurveInitialize.cpp	bullet_type	bullet_styles sprite index; 1 and 2 pick special curve-laser sprites, default uses script bullet_type+0x91; no named sprite table
+src/EnemyStateExecuteOpcode.cpp	difficulty	select_int_by_difficulty_eight and select_float_by_difficulty_eight: eight argument slots selected by state.difficulty; slots 6 and 7 have no difficulty (only 0..5 exist), so the labels are slot indices
+src/StoneAttackInitialize.cpp	player_record(0)->stone_attack_variant() % 3	modulo-3 rotation choosing the drop item kind; no meaning per residue
+src/StoneAttackInitialize.cpp	level	ordinal stone attack level 0..4 (StoneAttackLevel_*1..5); graded counts and radii, the number is the meaning

@@ -35,7 +35,7 @@ CONTRIBUTION_SIZE = 40752
 COMPLETE_SHA = "14e0b47d65c39417d59f49c45e94d7487df6d7b86ef32b38b3c6a4f6c9309829"
 COPY_ASSIGN_SYMBOL = "??4Timer@th20@@QAEXABU01@@Z"
 # Zero-context patch is safe only on the attested source checkpoint.
-BASE_SOURCE_SHA = {'Animation.hpp': '75268f87bd2122724e48c791109fab56b910795b99959e8d44b9b7e9c7899cb0', 'Timer.hpp': '3d72160d925e00e555e27917af36f8780cb3b60e42e3857f411c9fc36d3fa5bc', 'Timer.cpp': '034954f472c49ce6a9c0591c3d3e13d8f1f8ffbbf99dbd283828a6a30f32812f', 'AnimationUpdate39470.cpp': '5fc5afb4a071db5de457cee7f55fa1e111e8e52592f3eeae5ae6fdbe8c6bdcae', 'EnemyPattern.hpp': 'a16086129a7e3f5c30bdc773b5210716276c1d4054e90d53cedbdf9a76ad10ff'}
+BASE_SOURCE_SHA = {'Animation.hpp': '75268f87bd2122724e48c791109fab56b910795b99959e8d44b9b7e9c7899cb0', 'Timer.hpp': '3d72160d925e00e555e27917af36f8780cb3b60e42e3857f411c9fc36d3fa5bc', 'Timer.cpp': '034954f472c49ce6a9c0591c3d3e13d8f1f8ffbbf99dbd283828a6a30f32812f', 'AnimationUpdate.cpp': '5fc5afb4a071db5de457cee7f55fa1e111e8e52592f3eeae5ae6fdbe8c6bdcae', 'EnemyPattern.hpp': 'a16086129a7e3f5c30bdc773b5210716276c1d4054e90d53cedbdf9a76ad10ff'}
 
 
 def compile_probe(source, target, profile):
@@ -57,7 +57,7 @@ def main():
     for header in (ROOT / "src").iterdir():
         if header.suffix in (".h", ".hpp"):
             shutil.copy2(header, source_dir / header.name)
-    for name in ("AnimationUpdate39470.cpp", "Timer.cpp"):
+    for name in ("AnimationUpdate.cpp", "Timer.cpp"):
         shutil.copy2(ROOT / "src" / name, source_dir / name)
     subprocess.run(["patch", "-p1", "--batch", "--forward", "-i", str(PATCH)],
                    cwd=SCRATCH, check=True)
@@ -107,7 +107,7 @@ def main():
     anchors["?native_animation_zero_tangent@th20@@3UVector3@1@B"] = {tangent}
 
     vm = OUTPUT / "AnimationUpdate39470.obj"
-    compile_probe(source_dir / "AnimationUpdate39470.cpp", vm, PROFILE)
+    compile_probe(source_dir / "AnimationUpdate.cpp", vm, PROFILE)
     code, relocations = p.cf.object_function(vm, p.SYMBOL, CONTRIBUTION_SIZE)
     native = p.pe.raw_at(image, base, sections, p.ADDRESS, CONTRIBUTION_SIZE)
     assert hashlib.sha256(native).hexdigest() == COMPLETE_SHA

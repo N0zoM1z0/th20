@@ -108,7 +108,7 @@ def stage(source):
     source = source.removeprefix("./")
     if not source.startswith(("src/", "probes/")):
         source = "src/" + source
-    if source != "src/AnimationUpdate39470.cpp" and not any(
+    if source != "src/AnimationUpdate.cpp" and not any(
             group[0][1]["source"] == source for group in scope().values()):
         raise ValueError(f"source is outside captured migration scope: {source}")
     inputs = sorted({ROOT / line[6:] for patch in PATCHES

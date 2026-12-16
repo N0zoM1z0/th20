@@ -10,20 +10,20 @@
 #include <type_traits>
 
 namespace th20 {
-class AnimationFile;
-class RenderMesh;
+class SprtGroupInf;
+class RenderMeshInf;
 struct Graphics;
-class StageResourceOwner;
+class BackGroundInf;
 
 // The instruction stream is variable length: time/opcode/size form the
-// native eight-byte instruction header and argument zero follows at +0x08.
-// The selector and the 8.5KB VM both consume the same signed size field.
+// eight-byte instruction header and argument zero follows it. The
+// selector and the stage VM both use the same signed size field.
 struct StageResourceFileHeader {
     std::int16_t object_count;
     std::int16_t animation_count;
     std::uint32_t instance_offset;
     std::uint32_t script_offset;
-    std::uint32_t field_0c;
+    std::uint32_t reserved_after_script_offset;
     char animation_name[128];
 };
 static_assert(sizeof(StageResourceFileHeader) == 0x90);
@@ -31,19 +31,19 @@ static_assert(offsetof(StageResourceFileHeader, animation_count) == 0x02);
 static_assert(offsetof(StageResourceFileHeader, instance_offset) == 0x04);
 static_assert(offsetof(StageResourceFileHeader, animation_name) == 0x10);
 
-// Typed view of the native object parameter block. The update path advances
-// rotation_y by rotation_y_velocity; the culler consumes the center and full
-// extent vectors at object offsets +0x18 and +0x24 respectively.
+// Object parameter block. The update path advances
+// rotation_y by rotation_y_velocity; the culler consumes bounds_center and the
+// full extent bounds_extent.
 struct StageResourceObjectParameters {
     std::uint32_t projected_bounds_bypass;
     float rotation_y_velocity;
     float rotation_y;
-    float field_0c;
-    float field_10;
-    Vector3 bounds_center;
-    Vector3 bounds_extent;
+    float reserved_after_rotation;
+    float reserved_before_bounds;
+    FVector bounds_center;
+    FVector bounds_extent;
 };
-static_assert(sizeof(Vector3) == 0x0c);
+static_assert(sizeof(FVector) == 0x0c);
 static_assert(sizeof(StageResourceObjectParameters) == 0x2c);
 static_assert(offsetof(StageResourceObjectParameters, projected_bounds_bypass) == 0x00);
 static_assert(offsetof(StageResourceObjectParameters, rotation_y_velocity) == 0x04);
@@ -51,7 +51,7 @@ static_assert(offsetof(StageResourceObjectParameters, rotation_y) == 0x08);
 static_assert(offsetof(StageResourceObjectParameters, bounds_center) == 0x14);
 static_assert(offsetof(StageResourceObjectParameters, bounds_extent) == 0x20);
 
-// Native resource object and its variable-length primitive table. Object
+// Resource object and its variable-length primitive table. Object
 // records are 0x30 bytes; primitive records begin immediately after the object
 // and advance by their signed byte-size field until a negative type sentinel.
 struct StageResourceObjectRecord {
@@ -63,8 +63,8 @@ struct StageResourceObjectRecord {
     std::int8_t flags;
     StageResourceObjectParameters parameters;
 
-    // Original 0x473B20 object-space distance and projected-bounds culler.
-    std::int32_t is_outside_viewport(const Vector3& instance_offset,
+    // Object-space distance and projected-bounds cull test (0x00473B20).
+    std::int32_t is_outside_viewport(const FVector& instance_offset,
                                      float max_distance_squared,
                                      const ViewportState& viewport) const;
 };
@@ -73,9 +73,8 @@ static_assert(offsetof(StageResourceObjectRecord, layer) == 0x02);
 static_assert(offsetof(StageResourceObjectRecord, flags) == 0x03);
 static_assert(offsetof(StageResourceObjectRecord, parameters) == 0x04);
 
-// A serialized object-table slot changes representation exactly once during
-// loading: file_offset is active after the resource copy, then the loader's
-// assignment starts the object pointer member lifetime. Later passes use object.
+// An object-table slot holds a file offset after loading and is then
+// replaced by the object pointer. Later passes use object.
 struct StageResourceObjectFileOffset {
     std::uint32_t value;
 };
@@ -100,26 +99,26 @@ static_assert(std::is_standard_layout_v<StageResourceObjectTableEntry>);
 static_assert(std::is_trivially_destructible_v<StageResourceObjectTableEntry>);
 static_assert(std::is_trivially_copyable_v<StageResourceObjectTableEntry>);
 
-// The instance visibility bit shares its native short with retained flags.
+// The instance visibility bit shares its short with the remaining flags.
 struct StageResourceInstanceFlagBits {
     std::uint16_t visible : 1;
-    std::uint16_t retained : 15;
+    std::uint16_t unused_bits : 15;
 };
 static_assert(sizeof(StageResourceInstanceFlagBits) == 2);
 
 // Per-instance object placement list. The signed object index is the
-// terminating sentinel; each record is exactly two shorts plus a Vector3.
+// terminating sentinel; each record is two shorts plus a FVector.
 struct StageResourceInstanceRecord {
     std::int16_t object_index;
     StageResourceInstanceFlagBits visibility;
-    Vector3 position;
+    FVector position;
 };
 static_assert(sizeof(StageResourceInstanceRecord) == 0x10);
 static_assert(offsetof(StageResourceInstanceRecord, visibility) == 0x02);
 static_assert(offsetof(StageResourceInstanceRecord, position) == 0x04);
 
-// The signed fixed underlying type also represents unclassified positive
-// record kinds and the negative end-of-stream sentinels.
+// Signed so that it also covers unknown positive record kinds and the
+// negative end-of-stream sentinels.
 enum StageResourcePrimitiveKind : std::int16_t {
     animation_transform = 0,
 };
@@ -140,16 +139,15 @@ static_assert(offsetof(StageResourcePrimitiveHeader, script_index) == 0x04);
 static_assert(offsetof(StageResourcePrimitiveHeader, animation_index) == 0x06);
 
 // Type-0 records extend the common eight-byte stream header. Unknown positive
-// record kinds remain header-only and are advanced by their signed byte size.
-// The loader copies serialized bytes into allocator storage; keeping this record
-// an aggregate preserves implicit-lifetime creation for that type-0 payload.
+// record kinds have only the header and are skipped by their signed byte size.
+// Kept an aggregate so the loader can create it by copying file bytes.
 struct StageResourcePrimitiveTransform : StageResourcePrimitiveHeader {
-    Vector3 position;
+    FVector position;
     float scale_x;
     float scale_y;
 };
 static_assert(sizeof(StageResourcePrimitiveTransform) == 0x1c);
-static_assert(alignof(StageResourcePrimitiveTransform) == alignof(Vector3));
+static_assert(alignof(StageResourcePrimitiveTransform) == alignof(FVector));
 static_assert(std::is_base_of_v<StageResourcePrimitiveHeader, StageResourcePrimitiveTransform>);
 static_assert(std::is_aggregate_v<StageResourcePrimitiveTransform>);
 static_assert(std::is_trivially_destructible_v<StageResourcePrimitiveTransform>);
@@ -168,8 +166,7 @@ static_assert(offsetof(StageResourceRenderCounts, visible_objects) == 0x00);
 static_assert(offsetof(StageResourceRenderCounts, culled_objects) == 0x04);
 static_assert(offsetof(StageResourceRenderCounts, primitive_draws) == 0x08);
 
-// Serialized instruction prefix; the following argument words belong to the
-// particular opcode, not to an array contained in the common header.
+// Instruction header; the argument words that follow depend on the opcode.
 struct StageResourceInstructionHeader {
     std::int32_t time;
     std::int16_t opcode;
@@ -180,10 +177,9 @@ static_assert(offsetof(StageResourceInstructionHeader, time) == 0);
 static_assert(offsetof(StageResourceInstructionHeader, opcode) == 4);
 static_assert(offsetof(StageResourceInstructionHeader, size) == 6);
 
-// Each opcode determines the number of operand words it consumes.
-// Model that extent rather than indexing beyond a one-element array.
-// Each four-byte operand independently carries an integer, a real value or
-// four byte lanes (for example, packed fog color).
+// Each opcode determines how many operand words it consumes. Each four-byte
+// operand is an integer, a float or four bytes (for example, a packed fog
+// color).
 union StageResourceOperand {
     std::int32_t integer;
     float real;
@@ -208,7 +204,7 @@ static_assert(offsetof(StageResourceInstruction<1>, operands) == 8);
 struct StageBackgroundScriptScalars {
     std::uint32_t inline_animation_layers[8];
     float cull_distance_squared;
-    RenderMesh* meshes[2];
+    RenderMeshInf* meshes[2];
     float mesh_half_height[2];
     float mesh_half_width[2];
     std::uint32_t mesh_color[2];
@@ -217,16 +213,15 @@ static_assert(sizeof(StageBackgroundScriptScalars) == 0x44);
 static_assert(offsetof(StageBackgroundScriptScalars, cull_distance_squared) == 0x20);
 static_assert(offsetof(StageBackgroundScriptScalars, meshes) == 0x24);
 
-// Native ScriptState is the 0x3310-byte subobject at Background+0x10.
-// Its historical class/type spelling is still unresolved; this view names
-// only fields independently anchored by the original VM and Fog routines.
+// The 0x3310-byte stage VM state (BackGroundInf::script_state). Only fields
+// used by the VM and fog routines are named.
 struct StageBackgroundFogOwner {
     StageBackgroundFogOwner() noexcept;
     ~StageBackgroundFogOwner() noexcept;
     Timer timer;
     std::uint32_t instruction_offset;
     std::uint8_t camera_motion;
-    std::byte unknown_015[3];
+    std::byte camera_motion_padding[3];
     Timer motion_timer;
     Timer secondary_motion_timer;
     VectorInterpolation direction_interpolation;
@@ -235,8 +230,8 @@ struct StageBackgroundFogOwner {
     FogInterpolation fog_interpolation;
     FloatInterpolation fov_interpolation;
     ViewportState camera;
-    StageResourceOwner* owner;
-    Animation animations[8];
+    BackGroundInf* owner;
+    SprtInf animations[8];
     StageBackgroundScriptScalars scalars;
     Timer mesh_timers[2];
     Angle mesh_phase_x[2];
@@ -252,33 +247,32 @@ struct StageBackgroundFogOwner {
 };
 using StageBackgroundScriptState = StageBackgroundFogOwner;
 
-// Process Background owner at 0x005C069C. The first subobject is the complete
-// VM state; the trailing fields are anchored by native resource/animation,
-// update, fade and frame-count consumers. Original class name remains open.
+// Process background owner (0x005C069C). The first subobject is the VM state;
+// the trailing fields hold resources, animations, fade and frame counts.
 struct StageResourceFlags {
     std::uint32_t active : 1;
     std::uint32_t hide_on_fade : 1;
     std::uint32_t fading : 1;
     std::uint32_t hidden : 1;
     std::uint32_t primary_rotation : 1;
-    std::uint32_t reserved_flags_high : 27;
+    std::uint32_t : 27;
     StageResourceFlags() noexcept;
 };
 static_assert(sizeof(StageResourceFlags) == sizeof(std::uint32_t));
 static_assert(std::is_trivially_copyable_v<StageResourceFlags>);
 
-class StageResourceOwner : public TaskInfo {
+class BackGroundInf : public TaskInf {
 public:
-    StageResourceOwner() noexcept;
-    ~StageResourceOwner() override;
+    BackGroundInf() noexcept;
+    ~BackGroundInf() override;
     void enable() override;
     StageBackgroundScriptState script_state;
-    Animation* primitive_animations;
+    SprtInf* primitive_animations;
     StageResourceFileHeader* file;
     StageResourceObjectTableEntry* objects;
     StageResourceInstanceRecord* instances;
     const StageResourceInstructionHeader* instructions;
-    AnimationFile* animation_file_value;
+    SprtGroupInf* animation_file_value;
     StageResourceRenderCounts render_counts;
     StageResourceFlags state_flags;
     Timer fade_timer;
@@ -286,10 +280,10 @@ public:
     std::uint32_t frame_count;
     std::uint8_t* original_data;
     std::int32_t data_size;
-    FunctionChainNode* additional_draw;
+    funcChainInf* additional_draw;
 
-    AnimationFile* animation_file();
-    std::uint32_t flag_3_value() const;
+    SprtGroupInf* animation_file();
+    std::uint32_t hidden_value() const;
     void begin_fade_out();
     void begin_fade_in();
     void select_record(std::int32_t identifier);
@@ -305,9 +299,11 @@ public:
     std::int32_t load_background(const char* filename);
     std::int32_t load_background_file(const char* filename);
     std::int32_t draw_background_late();
+    void deactivate();
+    void activate();
 };
 
-extern StageResourceOwner* process_stage_resource;
+extern BackGroundInf* process_stage_resource;
 
 static_assert(offsetof(StageBackgroundScriptState, timer) == 0x000);
 static_assert(offsetof(StageBackgroundScriptState, instruction_offset) == 0x010);
@@ -333,21 +329,21 @@ static_assert(offsetof(StageBackgroundScriptState, mesh_phase_y) == 0x3300);
 static_assert(offsetof(StageBackgroundScriptState, mesh_mode) == 0x3308);
 static_assert(offsetof(StageBackgroundScriptState, overlay) == 0x330c);
 static_assert(sizeof(StageBackgroundScriptState) == 0x3310);
-static_assert(offsetof(StageResourceOwner, script_state) == 0x010);
-static_assert(offsetof(StageResourceOwner, primitive_animations) == 0x3320);
-static_assert(offsetof(StageResourceOwner, file) == 0x3324);
-static_assert(offsetof(StageResourceOwner, objects) == 0x3328);
-static_assert(offsetof(StageResourceOwner, instances) == 0x332c);
-static_assert(offsetof(StageResourceOwner, instructions) == 0x3330);
-static_assert(offsetof(StageResourceOwner, animation_file_value) == 0x3334);
-static_assert(offsetof(StageResourceOwner, render_counts) == 0x3338);
-static_assert(offsetof(StageResourceOwner, state_flags) == 0x3344);
-static_assert(offsetof(StageResourceOwner, fade_timer) == 0x3348);
-static_assert(offsetof(StageResourceOwner, stage_id) == 0x3358);
-static_assert(offsetof(StageResourceOwner, frame_count) == 0x335c);
-static_assert(offsetof(StageResourceOwner, original_data) == 0x3360);
-static_assert(offsetof(StageResourceOwner, data_size) == 0x3364);
-static_assert(offsetof(StageResourceOwner, additional_draw) == 0x3368);
-static_assert(sizeof(StageResourceOwner) == 0x336c);
+static_assert(offsetof(BackGroundInf, script_state) == 0x010);
+static_assert(offsetof(BackGroundInf, primitive_animations) == 0x3320);
+static_assert(offsetof(BackGroundInf, file) == 0x3324);
+static_assert(offsetof(BackGroundInf, objects) == 0x3328);
+static_assert(offsetof(BackGroundInf, instances) == 0x332c);
+static_assert(offsetof(BackGroundInf, instructions) == 0x3330);
+static_assert(offsetof(BackGroundInf, animation_file_value) == 0x3334);
+static_assert(offsetof(BackGroundInf, render_counts) == 0x3338);
+static_assert(offsetof(BackGroundInf, state_flags) == 0x3344);
+static_assert(offsetof(BackGroundInf, fade_timer) == 0x3348);
+static_assert(offsetof(BackGroundInf, stage_id) == 0x3358);
+static_assert(offsetof(BackGroundInf, frame_count) == 0x335c);
+static_assert(offsetof(BackGroundInf, original_data) == 0x3360);
+static_assert(offsetof(BackGroundInf, data_size) == 0x3364);
+static_assert(offsetof(BackGroundInf, additional_draw) == 0x3368);
+static_assert(sizeof(BackGroundInf) == 0x336c);
 #endif
 }

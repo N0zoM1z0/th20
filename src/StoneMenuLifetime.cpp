@@ -1,8 +1,9 @@
+#include "GameplayProtocol.hpp"
 #include "ItemResourceOwners.hpp"
 #include "DiagnosticObjectFactories.hpp"
 #include "EclDiagnostic.hpp"
 #include "FunctionChainController.hpp"
-#include "NativeFileClearPoolView.hpp"
+#include "SprtCtrlInf.hpp"
 #include <cstring>
 
 using namespace th20;
@@ -10,8 +11,8 @@ using namespace th20;
 StoneMenuInf::StoneMenuInf() : file(nullptr), visible(0), saved_selection(0) {
     std::memset(names, 0, sizeof(names));
     std::memset(descriptions, 0, sizeof(descriptions));
-    state = 0;
-    field_210f8 = 0;
+    state = stone_menu_state::closed;
+    gauge_faded = 0;
     view_index = 0;
     context = nullptr;
 }
@@ -20,11 +21,11 @@ StoneMenuInf::~StoneMenuInf() {
     ecl_diagnostic_hint("shitdown StoneMenuInf\n");
     process_chain->remove(update_node);
     process_chain->remove(draw_node);
-    handle_c4.retire();
-    handle_cc.retire();
-    handle_d0.retire();
-    handle_c8.retire();
-    static_cast<NativeFileClearPoolView*>(current_animation_pool)->release_file_slot_44c430(24);
+    category_highlight.retire();
+    category_banner.retire();
+    description_anchor.retire();
+    selection_backdrop.retire();
+    current_animation_pool->release_file_slot(24);
 }
 
 th20::StoneMenuInfo* th20::process_stone_menu = nullptr;
@@ -38,7 +39,7 @@ StoneMenuInf* create_stone_menu(std::int32_t view) {
     return menu;
 failed:
     if (menu) {
-        process_allocator->release_object(static_cast<TaskInfo*>(menu));
+        process_allocator->release_object(static_cast<TaskInf*>(menu));
         menu = nullptr;
     }
     return nullptr;
@@ -46,7 +47,7 @@ failed:
 
 void release_stone_menu(int) {
     if (process_stone_menu) {
-        process_allocator->release_object(static_cast<TaskInfo*>(process_stone_menu));
+        process_allocator->release_object(static_cast<TaskInf*>(process_stone_menu));
         process_stone_menu = nullptr;
     }
 }

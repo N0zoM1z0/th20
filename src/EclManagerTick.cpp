@@ -1,7 +1,7 @@
 #include "EclRuntime.hpp"
 #include "DiagnosticAllocator.hpp"
 namespace th20 {
-int EclManager::tick(float delta) {
+int SptInf::tick(float delta) {
     int primary = 1;
     auto* link = &runtimes;
     while (link) {

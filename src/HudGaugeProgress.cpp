@@ -1,59 +1,58 @@
 #include "HudGauge.hpp"
 #include "Animation.hpp"
 namespace th20 {
-extern const float native_progress_marker_spacing_56fd48;
-extern const std::int32_t native_progress_script_frames_570780[3];
-extern const std::int32_t native_progress_script_frames_57078c[3];
-void __fastcall interrupt_animation_mode2(Animation* animation);
-void __fastcall interrupt_animation_mode3(Animation* animation);
-void __fastcall interrupt_animation_mode5(Animation* animation) {
+extern const std::int32_t life_icon_piece_interrupts[3];
+extern const std::int32_t bomb_icon_piece_interrupts[3];
+void __fastcall interrupt_sprite_label2(SprtInf* animation);
+void __fastcall interrupt_sprite_label3(SprtInf* animation);
+void __fastcall interrupt_sprite_label5(SprtInf* animation) {
     animation->interrupt(5);
 }
-void Animation::interrupt_offset_7(std::int32_t event) {
+void SprtInf::interrupt_from_label7(std::int32_t event) {
     interrupt(event+7);
 }
-void FrontInf::update_progress_handles_50(std::int32_t active_count,
+void FrontInf::update_life_icons(std::int32_t active_count,
                                           std::int32_t script_index,
                                           std::int32_t filled_count) {
-    if (*progress_handles_50.slot(0)==nullptr) return;
-    Vector3 offset(0.0f,0.0f,0.0f);
-    offset.x=static_cast<float>(7-filled_count)*native_progress_marker_spacing_56fd48;
+    if (life_icons[0]==nullptr) return;
+    FVector offset(0.0f,0.0f,0.0f);
+    offset.x=static_cast<float>(7-filled_count)*28.0f;
     std::uint32_t i=0;
     for (;i<7;++i)
-        (*progress_handles_50.slot(static_cast<std::int32_t>(i)))->set_position(offset);
+        life_icons[i]->set_position(offset);
     i=0;
     for (;static_cast<std::int32_t>(i)<active_count;++i)
-        interrupt_animation_mode2(*progress_handles_50.slot(static_cast<std::int32_t>(i)));
+        interrupt_sprite_label2(life_icons[i]);
     if (static_cast<std::int32_t>(i)<filled_count) {
-        (*progress_handles_50.slot(static_cast<std::int32_t>(i)))->interrupt_offset_7(
-            native_progress_script_frames_570780[script_index]);
+        life_icons[i]->interrupt_from_label7(
+            life_icon_piece_interrupts[script_index]);
         ++i;
     }
     for (;static_cast<std::int32_t>(i)<filled_count;++i)
-        interrupt_animation_mode3(*progress_handles_50.slot(static_cast<std::int32_t>(i)));
+        interrupt_sprite_label3(life_icons[i]);
     for (;i<7;++i)
-        interrupt_animation_mode5(*progress_handles_50.slot(static_cast<std::int32_t>(i)));
+        interrupt_sprite_label5(life_icons[i]);
 }
-void FrontInf::update_progress_handles_6c(std::int32_t active_count,
+void FrontInf::update_bomb_icons(std::int32_t active_count,
                                           std::int32_t script_index,
                                           std::int32_t filled_count) {
-    if (*progress_handles_6c.slot(0)==nullptr) return;
-    Vector3 offset(0.0f,0.0f,0.0f);
-    offset.x=static_cast<float>(7-filled_count)*native_progress_marker_spacing_56fd48;
+    if (bomb_icons[0]==nullptr) return;
+    FVector offset(0.0f,0.0f,0.0f);
+    offset.x=static_cast<float>(7-filled_count)*28.0f;
     std::uint32_t i=0;
     for (;i<7;++i)
-        (*progress_handles_6c.slot(static_cast<std::int32_t>(i)))->set_position(offset);
+        bomb_icons[i]->set_position(offset);
     i=0;
     for (;static_cast<std::int32_t>(i)<active_count;++i)
-        interrupt_animation_mode2(*progress_handles_6c.slot(static_cast<std::int32_t>(i)));
+        interrupt_sprite_label2(bomb_icons[i]);
     if (static_cast<std::int32_t>(i)<filled_count) {
-        (*progress_handles_6c.slot(static_cast<std::int32_t>(i)))->interrupt_offset_7(
-            native_progress_script_frames_57078c[script_index]);
+        bomb_icons[i]->interrupt_from_label7(
+            bomb_icon_piece_interrupts[script_index]);
         ++i;
     }
     for (;static_cast<std::int32_t>(i)<filled_count;++i)
-        interrupt_animation_mode3(*progress_handles_6c.slot(static_cast<std::int32_t>(i)));
+        interrupt_sprite_label3(bomb_icons[i]);
     for (;i<7;++i)
-        interrupt_animation_mode5(*progress_handles_6c.slot(static_cast<std::int32_t>(i)));
+        interrupt_sprite_label5(bomb_icons[i]);
 }
 }

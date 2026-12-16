@@ -6,23 +6,23 @@
 namespace th20 {
 
 
-// Each original Reimu Bomb object owns 24 independently animated orbs.
+// Each original Reimu BombBaseInf object owns 24 independently animated orbs.
 struct ReimuBombOrb {
-    AnimationHandle animation;
+    SprtID animation;
     Motion motion;
     VectorInterpolation interpolation;
     std::int32_t active;
     Timer age;
-    Vector3 displacement;
+    FVector displacement;
     EnemyHandle target;
-    Enemy* target_enemy;
+    EnemyInf* target_enemy;
     std::int32_t ordinal;
     DamageHandle damage;
     std::int32_t retired;
     float angular_step;
 
     ReimuBombOrb();
-    void initialize(std::int32_t index, const Vector3& position, std::int32_t strength);
+    void initialize(std::int32_t index, const FVector& position, std::int32_t strength);
     void update();
     void retire();
 };
@@ -33,11 +33,11 @@ struct ReimuBombOrbs {
     void retire_all();
 };
 
-class ReimuBomb : public Bomb {
+class BombReimuAInf : public BombBaseInf {
 public:
     ReimuBombOrbs orbs;
-    ReimuBomb();
-    ~ReimuBomb() override = default;
+    BombReimuAInf();
+    ~BombReimuAInf() override = default;
     std::int32_t start(std::int32_t index) override;
     std::int32_t update() override;
     std::int32_t draw() override;
@@ -50,7 +50,7 @@ static_assert(offsetof(ReimuBombOrb, motion)==4);
 static_assert(offsetof(ReimuBombOrb, interpolation)==0x4c);
 static_assert(offsetof(ReimuBombOrb, age)==0xa4);
 static_assert(offsetof(ReimuBombOrb, damage)==0xcc);
-static_assert(sizeof(ReimuBomb)==0x14f8);
+static_assert(sizeof(BombReimuAInf)==0x14f8);
 #endif
 
 } // namespace th20

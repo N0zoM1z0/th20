@@ -1,10 +1,11 @@
+#include "SystemProtocol.hpp"
 #include "Bomb.hpp"
-#include "AnimationRuntimeOwner.hpp"
+#include "SprtCtrlInf.hpp"
 #include "EnemyController.hpp"
 
 namespace th20 {
 
-std::int32_t BombController::update() {
+std::int32_t BombInf::update() {
     current_animation_pool->select_view(view_index);
     if (active_bomb != nullptr) {
         if (active())
@@ -13,7 +14,7 @@ std::int32_t BombController::update() {
             finish();
     }
     age++;
-    return 1;
+    return chain_action::continue_chain;
 }
 
 } // namespace th20

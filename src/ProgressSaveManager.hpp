@@ -6,16 +6,17 @@
 namespace th20 {
 
 // Actual owner of current/backup records, their buffers and the file Worker.
-// +0x124284 is a 16-entry value stack; +0x124280 counts its entries.
-class ProgressSaveManager {
+// continue_flag_stack is a 16-entry value stack; continue_flag_count counts
+// its entries.
+class ScoreInf {
 public:
     ProgressSnapshot current, backup;
-    std::int32_t field_124280=0;  // signed: the metadata check uses jle
-    std::array<std::uint32_t, 16> field_124284{};
+    std::int32_t continue_flag_count=0;  // signed: the metadata check uses jle
+    std::array<std::uint32_t, 16> continue_flag_stack{};
     Worker worker;
 
-    ProgressSaveManager();
-    ~ProgressSaveManager();
+    ScoreInf();
+    ~ScoreInf();
     std::int32_t commit();
     std::int32_t copy_current_to_backup();
     std::int32_t merge_current();
@@ -29,7 +30,7 @@ public:
     std::int32_t has_saved_metadata();
     // True when any of the eight configuration choices is available.
     bool any_configuration_available(std::int32_t player);
-    // Pops the most recent value from the +0x124284 stack.
+    // Pops the most recent value from continue_flag_stack.
     std::uint32_t pop_metadata();
     std::uint32_t profile_statistic(std::int32_t index, std::int32_t kind, std::int32_t profile_index);
     // Nonzero when statistic INDEX is set in all eight profiles of KIND.
@@ -63,22 +64,22 @@ public:
     std::int32_t parse(ProgressSnapshot* snapshot);
 };
 
-extern ProgressSaveManager* progress_save_manager_5c6108;
+extern ScoreInf* progress_save_manager;
 
 // The member-task specialization belongs to the Worker TU and its own profile.
-extern template void Worker::start<ProgressSaveManager,
-    void (ProgressSaveManager::*)(void*), void*>(
-    ProgressSaveManager*, void (ProgressSaveManager::*)(void*), void*&);
+extern template void Worker::start<ScoreInf,
+    void (ScoreInf::*)(void*), void*>(
+    ScoreInf*, void (ScoreInf::*)(void*), void*&);
 
 #if defined(_M_IX86)
-static_assert(offsetof(ProgressSaveManager, backup)==0x92140);
-static_assert(offsetof(ProgressSaveManager, field_124280)==0x124280);
-static_assert(offsetof(ProgressSaveManager, field_124284)==0x124284);
-static_assert(offsetof(ProgressSaveManager, worker)==0x1242c4);
-static_assert(sizeof(ProgressSaveManager)==0x1242d8);
-static_assert(sizeof(void (ProgressSaveManager::*)(void*))==4);
-static_assert(sizeof(Worker::MemberTask<ProgressSaveManager,
-    void (ProgressSaveManager::*)(void*), void*>)==12);
+static_assert(offsetof(ScoreInf, backup)==0x92140);
+static_assert(offsetof(ScoreInf, continue_flag_count)==0x124280);
+static_assert(offsetof(ScoreInf, continue_flag_stack)==0x124284);
+static_assert(offsetof(ScoreInf, worker)==0x1242c4);
+static_assert(sizeof(ScoreInf)==0x1242d8);
+static_assert(sizeof(void (ScoreInf::*)(void*))==4);
+static_assert(sizeof(Worker::MemberTask<ScoreInf,
+    void (ScoreInf::*)(void*), void*>)==12);
 #endif
 
 } // namespace th20

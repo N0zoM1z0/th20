@@ -6,28 +6,26 @@
 
 namespace th20 {
 
-// Native 50-byte global DirectInput interface teardown: release the real
-// interface at this+0x1C and clear only after the COM Release completes.
+// Releases direct_input, clearing it afterwards.
 void InputInf::release_direct_input() {
-    if (direct_input_1c != nullptr) {
-        direct_input_1c->Release();
-        direct_input_1c = nullptr;
+    if (direct_input != nullptr) {
+        direct_input->Release();
+        direct_input = nullptr;
     }
 }
-// Complete 466-byte shutdown of the 12 real input devices and four
-// DirectInput pads under the native recursive lock slot 15. COM
-// Unacquire/Release are real IDirectInputDevice8W interface methods.
+// Shuts down the 12 input devices and four DirectInput pads under lock
+// slot 15, unacquiring and releasing each device.
 std::int32_t InputInf::shutdown() {
     std::lock_guard<std::recursive_mutex> guard(process_locks.slot(15));
-    state_14 = 0;
+    num_devices = 0;
     for (std::int32_t i = 0; i < 12; ++i)
         devices[i].reset_header();
-    if (direct_device_2e10 != nullptr) {
+    if (keyboard_input_device != nullptr) {
         ecl_diagnostic_hint("DirectInput Release\n");
-        direct_device_2e10->Unacquire();
-        if (direct_device_2e10 != nullptr) {
-            direct_device_2e10->Release();
-            direct_device_2e10 = nullptr;
+        keyboard_input_device->Unacquire();
+        if (keyboard_input_device != nullptr) {
+            keyboard_input_device->Release();
+            keyboard_input_device = nullptr;
         }
     }
     for (std::int32_t i = 0; i < 4; ++i) {

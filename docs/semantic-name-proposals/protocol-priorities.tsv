@@ -1,0 +1,122 @@
+domain	value	name	evidence
+update_priority	1	graphics	src/GraphicsPasses.cpp:185 graphics_update node inserted directly with insert_update(node, 1); runs first
+update_priority	7	loading	src/LoadingInfRuntime.cpp:57 LoadingInf
+update_priority	8	ascii	src/AsciiStartup.cpp:70 AsciiInf text manager
+update_priority	10	option_menu	shared by the option screen src/OptionTaskInitialization.cpp:17 and the key configuration src/KeyConfigTask.cpp:14
+update_priority	11	title	src/TitleInf.cpp:124 TitleInf
+update_priority	14	secondary_renderers	src/AnimationRendererConstruction.cpp:117 update_secondary_renderers
+update_priority	15	pause	src/PauseLifetime.cpp:42 PauseInf
+update_priority	16	modal_screen	shared by the manual src/HelpInfResources.cpp:33 and the notice screen src/NoticeInfRuntime.cpp:34, both opened over the title or pause menu
+update_priority	17	trophy	src/TrophyTask.cpp:98 trophy popup
+update_priority	19	game_controller	src/GameControllerLoading.cpp:175 GameInf
+update_priority	21	replay	src/ReplayRecordInitialize.cpp:94 record_frame and :120 play_frame
+update_priority	22	stage_background	src/StageResourceInitialize.cpp:40 registered as index + 0x16; every caller passes index 0 (src/GameControllerLoading.cpp:194,205)
+update_priority	24	screen_effect	src/ScreenInitialize.cpp:31-66 every ScreenInf mode
+update_priority	25	item_reward_popup	src/ItemRewardPopupRuntime.cpp:133
+update_priority	27	weapon_stones	shared by the weapon stones src/WeaponStoneInitialize.cpp:41 (0x1b) and the stone menu src/StoneMenuInitialize.cpp:136
+update_priority	28	hit_controller	src/HitCtrlInf.cpp:23
+update_priority	29	player	src/PlayerInitialize.cpp:80
+update_priority	33	bomb	src/Bomb.cpp:33
+update_priority	36	enemy_controller	src/EnemyControllerStartup.cpp:65
+update_priority	37	laser	src/LaserControllerCreation.cpp:36
+update_priority	38	bullet	src/BulletInitialize.cpp:36
+update_priority	39	item	src/Item.cpp:49
+update_priority	40	card	src/CardRegisterCallbacks.cpp:12 (0x28) spell card tick
+update_priority	41	effect	src/EffectStartup.cpp:67 EffectInf
+update_priority	42	front_hud	src/FrontCreation.cpp:40 FrontInf
+update_priority	44	animation_renderer	src/AnimationRendererConstruction.cpp:116 animation_renderer_update_if_running
+update_priority	45	stage_clear	src/StageClear.cpp:96
+update_priority	46	replay_overlay	src/ReplayRecordInitialize.cpp:95,121 replay_update_overlay
+update_priority	47	ending	src/EndingSceneInitialize.cpp:50
+draw_priority	1	graphics_begin_frame	src/GraphicsPasses.cpp:188
+draw_priority	2	game_controller	src/GameControllerLoading.cpp:176 GameInf::draw
+draw_priority	3	stage_background	src/StageResourceInitialize.cpp:42 registered as index + 3 (stage_background_early_callback); index is always 0
+draw_priority	5	renderer_group_0	src/AnimationRendererConstruction.cpp:118 draw_renderer_group_0
+draw_priority	6	stage_background_late	src/StageResourceInitialize.cpp:44 registered as index + 6 (stage_background_late_callback)
+draw_priority	7	renderer_group_1	src/AnimationRendererConstruction.cpp:119
+draw_priority	9	renderer_group_2	src/AnimationRendererConstruction.cpp:120
+draw_priority	10	renderer_group_3	src/AnimationRendererConstruction.cpp:122; the background fade effects also draw here (src/StageResourceRenderPasses.cpp:122, src/GameControllerStart.cpp:124)
+draw_priority	11	renderer_group_4	src/AnimationRendererConstruction.cpp:121
+draw_priority	12	card	src/CardRegisterCallbacks.cpp:13 (0x0C)
+draw_priority	13	renderer_group_5	src/AnimationRendererConstruction.cpp:123
+draw_priority	14	graphics_draw_world	src/GraphicsPasses.cpp:189
+draw_priority	15	graphics_draw_scene	src/GraphicsPasses.cpp:190
+draw_priority	16	renderer_group_6	src/AnimationRendererConstruction.cpp:124
+draw_priority	18	renderer_group_7	src/AnimationRendererConstruction.cpp:125
+draw_priority	19	item_layer_select	src/Item.cpp:51 second_draw_callback calls draw(0), which only selects draw layer 6 (src/ItemDraw.cpp:12,20)
+draw_priority	20	renderer_group_8	src/AnimationRendererConstruction.cpp:126
+draw_priority	21	renderer_group_9	src/AnimationRendererConstruction.cpp:127
+draw_priority	22	renderer_group_10	src/AnimationRendererConstruction.cpp:128
+draw_priority	23	enemy_controller	src/EnemyControllerStartup.cpp:66
+draw_priority	24	renderer_group_11	src/AnimationRendererConstruction.cpp:129
+draw_priority	25	graphics_clear_scene_depth	src/GraphicsPasses.cpp:191
+draw_priority	26	graphics_draw_overlay	src/GraphicsPasses.cpp:192
+draw_priority	27	renderer_group_12	src/AnimationRendererConstruction.cpp:130
+draw_priority	28	renderer_group_13	src/AnimationRendererConstruction.cpp:131
+draw_priority	30	player	src/PlayerInitialize.cpp:81
+draw_priority	33	renderer_group_14	src/AnimationRendererConstruction.cpp:132
+draw_priority	34	renderer_group_15	src/AnimationRendererConstruction.cpp:133
+draw_priority	35	item	src/Item.cpp:50 draw(1)
+draw_priority	37	renderer_group_16	src/AnimationRendererConstruction.cpp:134
+draw_priority	39	laser	src/LaserControllerCreation.cpp:37
+draw_priority	40	renderer_group_17	src/AnimationRendererConstruction.cpp:135
+draw_priority	41	bullet	src/BulletInitialize.cpp:37
+draw_priority	42	effect	src/EffectStartup.cpp:68
+draw_priority	43	renderer_group_18	src/AnimationRendererConstruction.cpp:136
+draw_priority	44	bomb	src/Bomb.cpp:34
+draw_priority	46	renderer_group_19	src/AnimationRendererConstruction.cpp:137
+draw_priority	47	graphics_clear_overlay_depth	src/GraphicsPasses.cpp:193
+draw_priority	48	graphics_draw_front	src/GraphicsPasses.cpp:194
+draw_priority	49	renderer_group_20	src/AnimationRendererConstruction.cpp:138
+draw_priority	50	renderer_group_21	src/AnimationRendererConstruction.cpp:139
+draw_priority	51	item_reward_popup	src/ItemRewardPopupRuntime.cpp:134
+draw_priority	52	front_spell_timer	src/FrontCreation.cpp:42 secondary_draw_callback; FrontInf::draw_secondary draws the spell time (src/FrontDraw.cpp:23)
+draw_priority	55	weapon_stones	shared by src/WeaponStoneInitialize.cpp:42 (0x37) and the stone menu src/StoneMenuInitialize.cpp:137
+draw_priority	58	front_hud	src/FrontCreation.cpp:41
+draw_priority	60	renderer_group_22	src/AnimationRendererConstruction.cpp:140
+draw_priority	61	ascii_transition	src/AsciiStartup.cpp:72
+draw_priority	62	renderer_group_23	src/AnimationRendererConstruction.cpp:141
+draw_priority	63	renderer_group_45	src/AnimationRendererConstruction.cpp:157
+draw_priority	64	renderer_group_24	src/AnimationRendererConstruction.cpp:142
+draw_priority	65	renderer_group_25	src/AnimationRendererConstruction.cpp:143
+draw_priority	66	graphics_select_backbuffer	src/GraphicsPasses.cpp:195
+draw_priority	67	graphics_draw_frame	src/GraphicsPasses.cpp:196
+draw_priority	68	renderer_group_27	src/AnimationRendererConstruction.cpp:144
+draw_priority	69	renderer_group_28	src/AnimationRendererConstruction.cpp:145
+draw_priority	72	renderer_group_26	src/AnimationRendererConstruction.cpp:154
+draw_priority	73	renderer_group_29	src/AnimationRendererConstruction.cpp:153
+draw_priority	74	renderer_group_46	src/AnimationRendererConstruction.cpp:158
+draw_priority	75	ascii_layer3	src/AsciiStartup.cpp:74
+draw_priority	76	renderer_group_30	src/AnimationRendererConstruction.cpp:146
+draw_priority	77	renderer_group_47	src/AnimationRendererConstruction.cpp:159
+draw_priority	78	renderer_group_31	src/AnimationRendererConstruction.cpp:147
+draw_priority	79	renderer_group_48	src/AnimationRendererConstruction.cpp:160
+draw_priority	80	renderer_group_49	src/AnimationRendererConstruction.cpp:161
+draw_priority	81	renderer_group_32	src/AnimationRendererConstruction.cpp:155
+draw_priority	82	renderer_group_50	src/AnimationRendererConstruction.cpp:162
+draw_priority	83	renderer_group_33	src/AnimationRendererConstruction.cpp:156
+draw_priority	84	ascii_layer2	src/AsciiStartup.cpp:73
+draw_priority	85	ascii_layer4	src/AsciiStartup.cpp:75
+draw_priority	86	stage_clear	src/StageClear.cpp:97
+draw_priority	87	ending	src/EndingSceneInitialize.cpp:51
+draw_priority	88	loading	src/LoadingInfRuntime.cpp:58
+draw_priority	89	title	src/TitleInf.cpp:125
+draw_priority	91	replay_overlay	src/ReplayRecordInitialize.cpp:96,122
+draw_priority	92	modal_screen	shared by the manual src/HelpInfResources.cpp:34 and the notice screen src/NoticeInfRuntime.cpp:35
+draw_priority	93	trophy	src/TrophyTask.cpp:99
+draw_priority	94	option_menu	shared by src/OptionTaskInitialization.cpp:18 and src/KeyConfigTask.cpp:15
+draw_priority	95	pause	src/PauseLifetime.cpp:43
+draw_priority	96	fps	src/FPSInf.cpp:64
+draw_priority	98	renderer_group_34	src/AnimationRendererConstruction.cpp:148
+draw_priority	99	renderer_group_51	src/AnimationRendererConstruction.cpp:163
+draw_priority	100	renderer_group_35	src/AnimationRendererConstruction.cpp:149
+draw_priority	101	renderer_group_52	src/AnimationRendererConstruction.cpp:164
+draw_priority	102	ascii	src/AsciiStartup.cpp:71 ascii_draw_main_callback
+draw_priority	103	renderer_group_36	src/AnimationRendererConstruction.cpp:150; the stage-finish fade also draws here (src/GameControllerFrame.cpp:31, 0x67)
+draw_priority	104	renderer_group_53	src/AnimationRendererConstruction.cpp:165
+draw_priority	105	renderer_group_37	src/AnimationRendererConstruction.cpp:151
+draw_priority	106	renderer_group_54	src/AnimationRendererConstruction.cpp:166
+draw_priority	107	renderer_group_38	src/AnimationRendererConstruction.cpp:152
+draw_priority	108	renderer_group_55	src/AnimationRendererConstruction.cpp:167
+draw_priority	109	screen_effect	default ScreenInf layer src/ScreenEffectDefault.cpp:6 (0x6d); src/GameControllerFrame.cpp:59, src/EndingMessage.cpp:256,259
+draw_priority	110	graphics_clear_view_points	src/GraphicsPasses.cpp:197; last draw pass

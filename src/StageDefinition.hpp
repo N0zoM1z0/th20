@@ -6,7 +6,7 @@
 namespace th20 {
 
 struct StageSpellBackground {
-    std::int32_t file, script, flag9;
+    std::int32_t file, script, keep_stage_background;
 };
 struct StageAnimationReference {
     enum Word { File, Script };
@@ -14,10 +14,10 @@ struct StageAnimationReference {
 };
 struct StageScriptSet {
     StageSpellBackground spell[2];
-    StageAnimationReference optional, animation_20, animation_28;
+    StageAnimationReference optional, boss_name, dialogue_portrait;
 };
 
-// Card and Front independently index 0x34-byte groups. The profile marker
+// CardInf and Front independently index 0x34-byte groups. The profile marker
 // follows the 0x30-byte script set in each group.
 struct StageAnimationGroup {
     StageScriptSet scripts;
@@ -31,7 +31,7 @@ struct StageDefinition {
     const char* message_files[16];
     const char* logo_file;
     std::int32_t voice_ids[2];
-    std::int32_t field_60;
+    std::int32_t unread_word;
     StageAnimationGroup animation_groups[4];
 };
 
@@ -44,14 +44,14 @@ static_assert(sizeof(StageScriptSet) == 48);
 static_assert(sizeof(StageAnimationGroup) == 0x34);
 static_assert(offsetof(StageAnimationGroup, profile_marker) == 0x30);
 static_assert(offsetof(StageScriptSet, optional) == 0x18);
-static_assert(offsetof(StageScriptSet, animation_20) == 0x20);
-static_assert(offsetof(StageScriptSet, animation_28) == 0x28);
+static_assert(offsetof(StageScriptSet, boss_name) == 0x20);
+static_assert(offsetof(StageScriptSet, dialogue_portrait) == 0x28);
 #if defined(_M_IX86)
 static_assert(sizeof(StageDefinition) == 0x134);
 static_assert(offsetof(StageDefinition, message_files) == 0x14);
 static_assert(offsetof(StageDefinition, logo_file) == 0x54);
 static_assert(offsetof(StageDefinition, voice_ids) == 0x58);
-static_assert(offsetof(StageDefinition, field_60) == 0x60);
+static_assert(offsetof(StageDefinition, unread_word) == 0x60);
 static_assert(offsetof(StageDefinition, animation_groups) == 0x64);
 #endif
 

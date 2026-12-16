@@ -1,0 +1,301 @@
+domain	value	name	evidence
+ecl_opcode	0	no_op	src/EclRuntimeTick.cpp:41 no-op; break to stack drop and advance
+ecl_opcode	1	end_script	src/EclRuntimeTick.cpp:42 goto ended: marks runtime position -1 and stops it
+ecl_opcode	10	return_from_subroutine	src/EclRuntimeTick.cpp:43 leave frame; pop subroutine/offset/time/stack pointer of caller; ends if stack empty
+ecl_opcode	11	call_subroutine	src/EclRuntimeTick.cpp:85 call_into(this) synchronous call, then re-check time
+ecl_opcode	12	jump	src/EclRuntimeTick.cpp:103 set time from arg1 and add arg0 byte offset to position
+ecl_opcode	13	jump_if_zero	src/EclRuntimeTick.cpp:97 pop int; jump when zero (falls into 12)
+ecl_opcode	14	jump_if_nonzero	src/EclRuntimeTick.cpp:91 pop int; jump when nonzero
+ecl_opcode	15	call_async	src/EclRuntimeTick.cpp:60 manager->spawn(-1,0): new runtime without async id
+ecl_opcode	16	call_async_with_id	src/EclRuntimeTick.cpp:62 manager->spawn(id after script name,1): async runtime with id
+ecl_opcode	17	kill_async	src/EclRuntimeTick.cpp:65 find runtime by id and set its offset -1
+ecl_opcode	18	pause_async	src/EclRuntimeTick.cpp:70 find runtime by id and set flags bit 0
+ecl_opcode	19	resume_async	src/EclRuntimeTick.cpp:75 find runtime by id and clear flags bit 0
+ecl_opcode	20	set_async_signal	src/EclRuntimeTick.cpp:80 find runtime by id and store arg1 in its signal
+ecl_opcode	21	kill_all_async	src/EclRuntimeTick.cpp:61 invalidate_async: end every async runtime
+ecl_opcode	22	debug_no_op	src/EclRuntimeTick.cpp:90 empty release handler (break)
+ecl_opcode	23	wait_frames	src/EclRuntimeTick.cpp:109 time -= int arg0
+ecl_opcode	24	wait_frames_float	src/EclRuntimeTick.cpp:110 time -= float arg0
+ecl_opcode	30	debug_no_op_second	src/EclRuntimeTick.cpp:224 empty release handler (break)
+ecl_opcode	31	debug_no_op_third	src/EclRuntimeTick.cpp:225 empty release handler (break)
+ecl_opcode	40	enter_stack_frame	src/EclRuntimeTick.cpp:111 stack.enter_frame(int arg0)
+ecl_opcode	41	leave_stack_frame	src/EclRuntimeTick.cpp:112 stack.leave_frame()
+ecl_opcode	42	push_int	src/EclRuntimeTick.cpp:113 push consumed int arg0 with tag 'i'
+ecl_opcode	43	pop_int_to_variable	src/EclRuntimeTick.cpp:115 pop int into int variable arg0
+ecl_opcode	44	push_float	src/EclRuntimeTick.cpp:114 push consumed float arg0 with tag 'f'
+ecl_opcode	45	pop_float_to_variable	src/EclRuntimeTick.cpp:116 pop float into float variable arg0
+ecl_opcode	46	select_int_by_index	src/EclRuntimeTick.cpp:222 int var0 = int arg[2 + arg1*2]
+ecl_opcode	47	select_float_by_index	src/EclRuntimeTick.cpp:223 float var0 = float arg[2 + arg1*2]
+ecl_opcode	50	add_int	src/EclRuntimeTick.cpp:117 pop b,a; push a+b (int)
+ecl_opcode	51	add_float	src/EclRuntimeTick.cpp:122 pop b,a; push a+b (float)
+ecl_opcode	52	subtract_int	src/EclRuntimeTick.cpp:118 pop b,a; push a-b (int)
+ecl_opcode	53	subtract_float	src/EclRuntimeTick.cpp:123 pop b,a; push a-b (float)
+ecl_opcode	54	multiply_int	src/EclRuntimeTick.cpp:119 pop b,a; push a*b (int)
+ecl_opcode	55	multiply_float	src/EclRuntimeTick.cpp:124 pop b,a; push a*b (float)
+ecl_opcode	56	divide_int	src/EclRuntimeTick.cpp:120 pop b,a; push a/b (int)
+ecl_opcode	57	divide_float	src/EclRuntimeTick.cpp:125 pop b,a; push a/b (float)
+ecl_opcode	58	modulo_int	src/EclRuntimeTick.cpp:121 pop b,a; push a%b (int)
+ecl_opcode	59	equal_int	src/EclRuntimeTick.cpp:126 push int a==b
+ecl_opcode	60	equal_float	src/EclRuntimeTick.cpp:133 push float a==b as int
+ecl_opcode	61	not_equal_int	src/EclRuntimeTick.cpp:127 push int a!=b
+ecl_opcode	62	not_equal_float	src/EclRuntimeTick.cpp:134 push float a!=b as int
+ecl_opcode	63	less_int	src/EclRuntimeTick.cpp:128 push int a<b
+ecl_opcode	64	less_float	src/EclRuntimeTick.cpp:135 push float a<b as int
+ecl_opcode	65	less_equal_int	src/EclRuntimeTick.cpp:129 push int a<=b
+ecl_opcode	66	less_equal_float	src/EclRuntimeTick.cpp:136 push float a<=b as int
+ecl_opcode	67	greater_int	src/EclRuntimeTick.cpp:130 push int a>b
+ecl_opcode	68	greater_float	src/EclRuntimeTick.cpp:137 push float a>b as int
+ecl_opcode	69	greater_equal_int	src/EclRuntimeTick.cpp:131 push int a>=b
+ecl_opcode	70	greater_equal_float	src/EclRuntimeTick.cpp:138 push float a>=b as int
+ecl_opcode	71	logical_not_int	src/EclRuntimeTick.cpp:132 push int a==0
+ecl_opcode	72	logical_not_float	src/EclRuntimeTick.cpp:139 push float a==0 as int
+ecl_opcode	73	logical_or	src/EclRuntimeTick.cpp:140 push int a||b
+ecl_opcode	74	logical_and	src/EclRuntimeTick.cpp:141 push int a&&b
+ecl_opcode	75	bitwise_xor	src/EclRuntimeTick.cpp:142 push int a^b
+ecl_opcode	76	bitwise_or	src/EclRuntimeTick.cpp:143 push int a|b
+ecl_opcode	77	bitwise_and	src/EclRuntimeTick.cpp:144 push int a&b
+ecl_opcode	78	post_decrement_int	src/EclRuntimeTick.cpp:147 push int var0 then store var0-1
+ecl_opcode	79	sine_of_stack	src/EclRuntimeTick.cpp:148 pop float; push sine
+ecl_opcode	80	cosine_of_stack	src/EclRuntimeTick.cpp:150 pop float; push cosine
+ecl_opcode	81	polar_to_cartesian	src/EclRuntimeTick.cpp:151 var0,var1 = polar(normalized angle arg2, length arg3)
+ecl_opcode	82	normalize_angle_variable	src/EclRuntimeTick.cpp:154 float var0 = normalize_angle(float var0)
+ecl_opcode	83	negate_int	src/EclRuntimeTick.cpp:145 pop int; push -a
+ecl_opcode	84	negate_float	src/EclRuntimeTick.cpp:146 pop float; push -a
+ecl_opcode	85	squared_length	src/EclRuntimeTick.cpp:152 var0 = x*x + y*y
+ecl_opcode	86	vector_length	src/EclRuntimeTick.cpp:153 var0 = sqrt(x*x + y*y)
+ecl_opcode	87	angle_between_points	src/EclRuntimeTick.cpp:155 var0 = atan2(y1-y0, x1-x0)
+ecl_opcode	88	square_root_of_stack	src/EclRuntimeTick.cpp:149 pop float; push sqrt
+ecl_opcode	89	angle_difference_between	src/EclRuntimeTick.cpp:159 var0 = angle_difference(arg2, arg1)
+ecl_opcode	90	rotate_vector	src/EclRuntimeTick.cpp:163 var0,var1 = rotate (arg2,arg3) by normalized arg4
+ecl_opcode	91	interpolate_float	src/EclRuntimeTick.cpp:169 start float interpolator index arg0 into var1 with zero tangents; duration<=0 stops it
+ecl_opcode	92	interpolate_float_with_tangents	src/EclRuntimeTick.cpp:190 start float interpolator with explicit start/end tangents arg6/arg7
+ecl_opcode	93	random_polar_vector	src/EclRuntimeTick.cpp:205 var0,var1 = polar(random angle, random length from arg2..arg3)
+ecl_opcode	94	point_on_ellipse	src/EclRuntimeTick.cpp:211 var0,var1 = point on ellipse (angle arg2, radius arg3, rotation arg4, x ratio arg5)
+ecl_opcode	95	reflect_angle	src/EclRuntimeTick.cpp:219 var0 = 2*arg2 - arg1
+ecl_opcode	96	angle_above_half_pi_sign	src/EclRuntimeTick.cpp:220 var0 = 1 if angle > -pi/2 and > pi/2 else -1
+ecl_opcode	97	angle_sign	src/EclRuntimeTick.cpp:221 var0 = -1 if angle < 0 else 1
+ecl_opcode	300	spawn_enemy_relative	src/EnemyStateExecuteOpcode.cpp:98 spawn_from_opcode: position offset by own position, not mirrored
+ecl_opcode	301	spawn_enemy_absolute	src/EnemyStateExecuteOpcode.cpp:98 spawn_from_opcode: absolute position, not mirrored
+ecl_opcode	302	set_animation_file	src/EnemyStateExecuteOpcode.cpp:111 animation_file_index = int arg0
+ecl_opcode	303	create_animation	src/EnemyStateExecuteOpcode.cpp:139 spawn_animation(): animation slot arg0 from script arg1
+ecl_opcode	304	spawn_enemy_relative_mirrored	src/EnemyStateExecuteOpcode.cpp:98 spawn_from_opcode: relative position, child mirrored
+ecl_opcode	305	spawn_enemy_absolute_mirrored	src/EnemyStateExecuteOpcode.cpp:98 spawn_from_opcode: absolute position, child mirrored
+ecl_opcode	306	set_directional_animation	src/EnemyStateExecuteOpcode.cpp:290 slot arg0 from script arg1 on enemy layer; slot 0 enables left/right animation and records base script
+ecl_opcode	307	spawn_front_effect_at_enemy	src/EnemyStateExecuteOpcode.cpp:215 spawn_front_at file arg0 script arg1 at own position
+ecl_opcode	308	spawn_front_effect	src/EnemyStateExecuteOpcode.cpp:239 spawn_front file arg0 script arg1 without position
+ecl_opcode	309	spawn_enemy_relative_unless_boss	src/EnemyStateExecuteOpcode.cpp:92 skipped while boss slot 0 is selected; else relative spawn
+ecl_opcode	310	spawn_enemy_absolute_unless_boss	src/EnemyStateExecuteOpcode.cpp:92 skipped while boss slot 0 is selected; else absolute spawn
+ecl_opcode	311	spawn_enemy_relative_mirrored_unless_boss	src/EnemyStateExecuteOpcode.cpp:92 skipped while boss slot 0 is selected; else relative mirrored spawn
+ecl_opcode	312	spawn_enemy_absolute_mirrored_unless_boss	src/EnemyStateExecuteOpcode.cpp:92 skipped while boss slot 0 is selected; else absolute mirrored spawn
+ecl_opcode	313	set_animation_base_variant_default	src/EnemyStateExecuteOpcode.cpp:335 slot arg0 from base_animation_script + 5
+ecl_opcode	314	spawn_effect_at_enemy	src/EnemyStateExecuteOpcode.cpp:227 spawn (not front) file arg0 script arg1 at own position
+ecl_opcode	315	spawn_front_effect_at_enemy_rotated	src/EnemyStateExecuteOpcode.cpp:266 spawn_front_at own position then set position and rotation arg2
+ecl_opcode	316	set_animation_base_variant	src/EnemyStateExecuteOpcode.cpp:357 slot arg0 from base + 5 + arg1, or base when arg1 < 0
+ecl_opcode	317	interrupt_animation	src/EnemyStateExecuteOpcode.cpp:388 animations[arg0].handle.interrupt(arg1)
+ecl_opcode	318	reset_directional_animation	src/EnemyStateExecuteOpcode.cpp:319 respawn slot 0 from base_animation_script and disable left/right switching
+ecl_opcode	319	set_animation_rotation	src/EnemyStateExecuteOpcode.cpp:151 change_animation -> set_rotation(arg1)
+ecl_opcode	320	set_animation_offset	src/EnemyStateExecuteOpcode.cpp:142 animations[arg0].offset = (arg1, arg2, 0)
+ecl_opcode	321	spawn_enemy_relative_alias	src/EnemyStateExecuteOpcode.cpp:98 spawn_from_opcode: relative, not mirrored; same path as 300
+ecl_opcode	322	set_animation_parent	src/EnemyStateExecuteOpcode.cpp:189 animations[arg0].parent = arg1
+ecl_opcode	323	set_defeat_effect	src/EnemyStateExecuteOpcode.cpp:160 defeat_effect_file = arg0, defeat_effect_script = arg1
+ecl_opcode	324	get_enemy_position_or_self	src/EnemyStateExecuteOpcode.cpp:2114 float var0,var1 = position of enemy id arg2, or own position
+ecl_opcode	325	set_animation_color	src/EnemyStateExecuteOpcode.cpp:151 change_animation -> set_color(r,g,b)
+ecl_opcode	326	interpolate_animation_color	src/EnemyStateExecuteOpcode.cpp:151 change_animation -> interpolate_color(duration, mode, color)
+ecl_opcode	327	set_animation_alpha	src/EnemyStateExecuteOpcode.cpp:151 change_animation -> set_alpha(arg1)
+ecl_opcode	328	interpolate_animation_alpha	src/EnemyStateExecuteOpcode.cpp:151 change_animation -> interpolate_alpha(duration, mode, alpha)
+ecl_opcode	329	set_animation_scale	src/EnemyStateExecuteOpcode.cpp:151 change_animation -> set_scale(x, y)
+ecl_opcode	330	interpolate_animation_scale	src/EnemyStateExecuteOpcode.cpp:151 change_animation -> interpolate_scale(duration, mode, x, y)
+ecl_opcode	331	set_animation_secondary_alpha	src/EnemyStateExecuteOpcode.cpp:152 change_animation -> set_secondary_alpha(arg1)
+ecl_opcode	332	interpolate_animation_secondary_alpha	src/EnemyStateExecuteOpcode.cpp:152 change_animation -> interpolate_secondary_alpha_to(duration, mode, alpha)
+ecl_opcode	333	interpolate_animation_position	src/EnemyStateExecuteOpcode.cpp:152 change_animation -> interpolate_position(duration, mode, current, (x,y,0))
+ecl_opcode	334	spawn_builtin_effect	src/EnemyStateExecuteOpcode.cpp:283 effect_info->spawn_effect_at_position(kind arg0, own position)
+ecl_opcode	335	set_animation_secondary_scale	src/EnemyStateExecuteOpcode.cpp:152 change_animation -> set_secondary_scale(x, y)
+ecl_opcode	336	set_animation_draw_layer	src/EnemyStateExecuteOpcode.cpp:152 change_animation -> set_layer(arg1)
+ecl_opcode	337	set_animation_blend_mode	src/EnemyStateExecuteOpcode.cpp:152 change_animation -> set_blend_mode(arg1)
+ecl_opcode	338	spawn_effect_at_offset	src/EnemyStateExecuteOpcode.cpp:197 spawn_front_at ANM file arg0 script arg1 at own position + (arg2,arg3), rotation arg4
+ecl_opcode	339	spawn_front_effect_prerun	src/EnemyStateExecuteOpcode.cpp:250 spawn_front file arg0 script arg1 then update it arg2 times
+ecl_opcode	340	release_enemy	src/EnemyStateExecuteOpcode.cpp:2133 mark enemy id arg0 for release
+ecl_opcode	341	enable_child_parent_link	src/EnemyStateExecuteOpcode.cpp:101 set extra_state bit 2 (link_spawned_children): spawns pass this enemy as parent
+ecl_opcode	342	disable_child_parent_link	src/EnemyStateExecuteOpcode.cpp:104 clear extra_state bit 2 (link_spawned_children)
+ecl_opcode	343	set_follow_parent	src/EnemyStateExecuteOpcode.cpp:107 extra_state_bits.follow_parent = int arg0
+ecl_opcode	344	enemy_exists	src/EnemyStateExecuteOpcode.cpp:2108 int var0 = EnemyCtrlInf::find(arg1) != null
+ecl_opcode	400	set_position	src/EnemyStateExecuteOpcode.cpp:410 selected slot: set x/y unless -999999, select linear, combine movements
+ecl_opcode	401	interpolate_position	src/EnemyStateExecuteOpcode.cpp:436 selected slot: position curve to absolute (x,y) over arg0 with mode arg1
+ecl_opcode	402	set_position_secondary	src/EnemyStateExecuteOpcode.cpp:410 slot 1 variant of set_position
+ecl_opcode	403	interpolate_position_secondary	src/EnemyStateExecuteOpcode.cpp:436 slot 1 variant of interpolate_position
+ecl_opcode	404	set_velocity	src/EnemyStateExecuteOpcode.cpp:534 selected slot: set angle (mirrored when spawn_mirrored) and speed
+ecl_opcode	405	interpolate_velocity	src/EnemyStateExecuteOpcode.cpp:554 selected slot: interpolate angle (mirrored) and speed over arg0
+ecl_opcode	406	set_velocity_secondary	src/EnemyStateExecuteOpcode.cpp:534 slot 1 variant of set_velocity
+ecl_opcode	407	interpolate_velocity_secondary	src/EnemyStateExecuteOpcode.cpp:554 slot 1 variant of interpolate_velocity
+ecl_opcode	408	set_orbit	src/EnemyStateExecuteOpcode.cpp:683 selected slot: orbit angle/angular speed/radius/radial speed, select orbit
+ecl_opcode	409	interpolate_orbit	src/EnemyStateExecuteOpcode.cpp:707 selected slot: interpolate angular speed, radius, radial speed
+ecl_opcode	410	set_orbit_secondary	src/EnemyStateExecuteOpcode.cpp:683 slot 1 variant of set_orbit
+ecl_opcode	411	interpolate_orbit_secondary	src/EnemyStateExecuteOpcode.cpp:707 slot 1 variant of interpolate_orbit
+ecl_opcode	412	move_random	src/EnemyStateExecuteOpcode.cpp:865 selected slot: random heading away from movement-limit edges, speed arg2 decaying to 0 over arg0
+ecl_opcode	413	move_random_secondary	src/EnemyStateExecuteOpcode.cpp:865 slot 1 variant of move_random
+ecl_opcode	414	move_to_boss	src/EnemyStateExecuteOpcode.cpp:934 slot 0 position = boss slot 0 position
+ecl_opcode	415	move_to_boss_secondary	src/EnemyStateExecuteOpcode.cpp:942 slot 1 position = boss slot 0 position
+ecl_opcode	416	add_position	src/EnemyStateExecuteOpcode.cpp:425 selected slot: position += (arg0, arg1, arg2), combine movements
+ecl_opcode	417	add_position_secondary	src/EnemyStateExecuteOpcode.cpp:425 slot 1 variant of add_position
+ecl_opcode	418	set_orbit_center	src/EnemyStateExecuteOpcode.cpp:754 slot 0 (not movement_slot): set motion vector x/y (orbit center)
+ecl_opcode	419	set_orbit_center_secondary	src/EnemyStateExecuteOpcode.cpp:754 slot 1 variant of set_orbit_center
+ecl_opcode	420	set_ellipse	src/EnemyStateExecuteOpcode.cpp:769 selected slot: orbit parameters plus ellipse rotation and axis ratio
+ecl_opcode	421	interpolate_ellipse	src/EnemyStateExecuteOpcode.cpp:800 selected slot: interpolate orbit and ellipse parameters
+ecl_opcode	422	set_ellipse_secondary	src/EnemyStateExecuteOpcode.cpp:769 slot 1 variant of set_ellipse
+ecl_opcode	423	interpolate_ellipse_secondary	src/EnemyStateExecuteOpcode.cpp:800 slot 1 variant of interpolate_ellipse
+ecl_opcode	424	set_movement_mirrored	src/EnemyStateExecuteOpcode.cpp:115 state_bits.spawn_mirrored = int arg0 (same body as 552)
+ecl_opcode	425	interpolate_position_bezier	src/EnemyStateExecuteOpcode.cpp:505 selected slot: mode-8 curve with start tangent arg1/2 and end tangent arg5/6
+ecl_opcode	426	interpolate_position_bezier_secondary	src/EnemyStateExecuteOpcode.cpp:505 slot 1 variant of interpolate_position_bezier
+ecl_opcode	427	merge_movement_slots	src/EnemyStateExecuteOpcode.cpp:393 add slots 1..n into position, shrink to slot 0 and reset it to linear rest
+ecl_opcode	428	set_velocity_unmirrored	src/EnemyStateExecuteOpcode.cpp:534 selected slot: set angle and speed without mirroring
+ecl_opcode	429	interpolate_velocity_unmirrored	src/EnemyStateExecuteOpcode.cpp:554 selected slot: interpolate angle and speed without mirroring
+ecl_opcode	430	set_velocity_unmirrored_secondary	src/EnemyStateExecuteOpcode.cpp:534 slot 1 variant of set_velocity_unmirrored
+ecl_opcode	431	interpolate_velocity_unmirrored_secondary	src/EnemyStateExecuteOpcode.cpp:554 slot 1 variant of interpolate_velocity_unmirrored
+ecl_opcode	432	move_to_enemy	src/EnemyStateExecuteOpcode.cpp:950 slot 0 position = position of enemy id arg0
+ecl_opcode	433	move_to_enemy_secondary	src/EnemyStateExecuteOpcode.cpp:960 slot 1 position = position of enemy id arg0
+ecl_opcode	434	interpolate_position_per_axis	src/EnemyStateExecuteOpcode.cpp:470 selected slot: absolute target with separate x/y modes arg1/arg2
+ecl_opcode	435	interpolate_position_per_axis_secondary	src/EnemyStateExecuteOpcode.cpp:470 slot 1 variant of interpolate_position_per_axis
+ecl_opcode	436	interpolate_position_relative	src/EnemyStateExecuteOpcode.cpp:436 selected slot: curve to current + (x mirrored, y)
+ecl_opcode	437	interpolate_position_relative_secondary	src/EnemyStateExecuteOpcode.cpp:436 slot 1 variant of interpolate_position_relative
+ecl_opcode	438	interpolate_position_relative_per_axis	src/EnemyStateExecuteOpcode.cpp:470 selected slot: relative target with separate x/y modes
+ecl_opcode	439	interpolate_position_relative_per_axis_secondary	src/EnemyStateExecuteOpcode.cpp:470 slot 1 variant of interpolate_position_relative_per_axis
+ecl_opcode	440	set_angle	src/EnemyStateExecuteOpcode.cpp:604 selected slot: set mirrored angle arg0
+ecl_opcode	441	interpolate_angle	src/EnemyStateExecuteOpcode.cpp:618 selected slot: interpolate angle (mirrored, shortest path) over arg0
+ecl_opcode	442	set_angle_secondary	src/EnemyStateExecuteOpcode.cpp:604 slot 1 variant of set_angle
+ecl_opcode	443	interpolate_angle_secondary	src/EnemyStateExecuteOpcode.cpp:618 slot 1 variant of interpolate_angle
+ecl_opcode	444	set_speed	src/EnemyStateExecuteOpcode.cpp:650 selected slot: set speed arg0 unless -999999
+ecl_opcode	445	interpolate_speed	src/EnemyStateExecuteOpcode.cpp:661 selected slot: interpolate speed to arg2 over arg0
+ecl_opcode	446	set_speed_secondary	src/EnemyStateExecuteOpcode.cpp:650 slot 1 variant of set_speed
+ecl_opcode	447	interpolate_speed_secondary	src/EnemyStateExecuteOpcode.cpp:661 slot 1 variant of interpolate_speed
+ecl_opcode	448	select_movement_slot	src/EnemyStateExecuteOpcode.cpp:407 movement_slot = int arg0
+ecl_opcode	500	set_hurtbox_size	src/EnemyStateExecuteOpcode.cpp:1010 hurtbox_size = (arg0, arg1); first call declares a phase bonus credit
+ecl_opcode	501	set_hitbox_size	src/EnemyStateExecuteOpcode.cpp:1020 hitbox_size = (arg0, arg1)
+ecl_opcode	502	set_enemy_flags	src/EnemyStateExecuteOpcode.cpp:1057 OR mask arg0 into script_bits; intangible hides all animations
+ecl_opcode	503	clear_enemy_flags	src/EnemyStateExecuteOpcode.cpp:1079 clear script_bits selected by mask arg0; re-show animations unless intangible
+ecl_opcode	504	set_movement_limit	src/EnemyStateExecuteOpcode.cpp:970 enable movement limit (state bit 1) with rectangle arg0..arg3
+ecl_opcode	505	clear_movement_limit	src/EnemyStateExecuteOpcode.cpp:977 disable movement limit (state bit 1)
+ecl_opcode	506	clear_item_drops	src/EnemyStateExecuteOpcode.cpp:1101 pattern.clear_counts()
+ecl_opcode	507	set_item_drop_count	src/EnemyStateExecuteOpcode.cpp:1104 pattern.set_count(kind arg0, count arg1)
+ecl_opcode	508	set_item_drop_area	src/EnemyStateExecuteOpcode.cpp:1120 pattern.set_radii(arg0, arg1)
+ecl_opcode	509	drop_items_unless_spell_practice	src/EnemyStateExecuteOpcode.cpp:1127 pattern.drop at enemy position unless in spell practice
+ecl_opcode	510	set_main_item_drop	src/EnemyStateExecuteOpcode.cpp:1142 pattern.set_base_kind(arg0)
+ecl_opcode	511	set_max_health	src/EnemyStateExecuteOpcode.cpp:1147 health, initial, phase and scaled health = arg0
+ecl_opcode	512	set_boss	src/EnemyStateExecuteOpcode.cpp:1161 select enemy as boss slot arg0; negative arg0 clears boss state
+ecl_opcode	513	reset_phase_timer	src/EnemyStateExecuteOpcode.cpp:1535 phase_timer = 0
+ecl_opcode	514	configure_phase	src/EnemyStateExecuteOpcode.cpp:1538 configure phase arg0 life/time/script; spell practice substitutes boss death scripts
+ecl_opcode	515	set_invulnerable_timer	src/EnemyStateExecuteOpcode.cpp:1183 invulnerable_timer = arg0
+ecl_opcode	516	play_sound	src/EnemyStateExecuteOpcode.cpp:1611 request sound arg0 at enemy x
+ecl_opcode	517	screen_shake	src/EnemyStateExecuteOpcode.cpp:1617 screen_factory(mode 1 shake, arg0, arg1, arg2)
+ecl_opcode	518	start_dialogue	src/EnemyStateExecuteOpcode.cpp:1624 set dialogue command arg0; cancel bullets/lasers; clear enemies
+ecl_opcode	519	wait_for_dialogue	src/EnemyStateExecuteOpcode.cpp:1636 return -1 while dialogue is active and not ready
+ecl_opcode	520	wait_for_bosses	src/EnemyStateExecuteOpcode.cpp:1640 return -1 while any boss slot 0..2 is selected
+ecl_opcode	521	set_phase_timeout_script	src/EnemyStateExecuteOpcode.cpp:1593 configure_timeout(arg0, script name operand)
+ecl_opcode	522	start_spell_card	src/EnemyStateExecuteOpcode.cpp:1649 decode spell name; CardInf::Start(index arg0); enable scaled health; reset phase timer
+ecl_opcode	523	end_spell_card	src/EnemyStateExecuteOpcode.cpp:1688 CardInf::finish_spell(); disable scaled health
+ecl_opcode	524	set_chapter	src/EnemyStateExecuteOpcode.cpp:1968 game controller set_chapter(arg0); section = arg0; clear credit
+ecl_opcode	525	clear_enemies	src/EnemyStateExecuteOpcode.cpp:1189 EnemyCtrlInf::clear()
+ecl_opcode	526	set_shot_safe_distance	src/EnemyStateExecuteOpcode.cpp:980 shot_safe_distance_squared = arg0 squared
+ecl_opcode	527	set_boss_gauge_marker	src/EnemyStateExecuteOpcode.cpp:984 FrontInf::set_boss_gauge(boss, marker arg0, arg1/initial health, arg2)
+ecl_opcode	528	start_spell_card_alias	src/EnemyStateExecuteOpcode.cpp:1649 same body as 522 (index unchanged)
+ecl_opcode	529	select_int_by_difficulty	src/EnemyStateExecuteOpcode.cpp:1206 int var0 = one of four int args selected by difficulty
+ecl_opcode	530	select_float_by_difficulty	src/EnemyStateExecuteOpcode.cpp:1230 float var0 = one of four float args selected by difficulty
+ecl_opcode	531	start_spell_card_by_difficulty	src/EnemyStateExecuteOpcode.cpp:1649 spell index = arg0 + difficulty
+ecl_opcode	532	start_spell_card_by_difficulty_minus_one	src/EnemyStateExecuteOpcode.cpp:1649 spell index = arg0 + difficulty - 1
+ecl_opcode	533	start_spell_card_by_difficulty_minus_two	src/EnemyStateExecuteOpcode.cpp:1649 spell index = arg0 + difficulty - 2
+ecl_opcode	534	set_boss_icon_count	src/EnemyStateExecuteOpcode.cpp:1975 FrontInf::set_boss_icon_count(arg0)
+ecl_opcode	535	set_hitbox_disabled_timer	src/EnemyStateExecuteOpcode.cpp:1186 hitbox_disabled_timer = arg0
+ecl_opcode	536	freeze_spell_bonus	src/EnemyStateExecuteOpcode.cpp:1692 CardInf::freeze_bonus() sets spell flag bit 3
+ecl_opcode	537	remove_spell_effect	src/EnemyStateExecuteOpcode.cpp:1695 CardInf::remove_spell_effect()
+ecl_opcode	538	set_untargetable	src/EnemyStateExecuteOpcode.cpp:1704 state_bits.untargetable = arg0
+ecl_opcode	539	reset_all_lasers	src/EnemyStateExecuteOpcode.cpp:1980 LaserInf::reset_all_lasers()
+ecl_opcode	540	set_bomb_shield	src/EnemyStateExecuteOpcode.cpp:1983 bomb_shield bit = arg0, bomb animation script = arg1
+ecl_opcode	541	set_time_scale	src/EnemyStateExecuteOpcode.cpp:1997 default_timer_clock.set(arg0)
+ecl_opcode	542	wait_frames_by_difficulty	src/EnemyStateExecuteOpcode.cpp:2007 subtract one of four int args chosen by difficulty from script time
+ecl_opcode	543	set_periodic_flash	src/EnemyStateExecuteOpcode.cpp:2055 state_bits.periodic_flash = arg0
+ecl_opcode	544	set_clear_group	src/EnemyStateExecuteOpcode.cpp:2058 clear_group = arg0
+ecl_opcode	545	clear_enemies_in_group	src/EnemyStateExecuteOpcode.cpp:1192 EnemyCtrlInf::clear_matching(group arg0)
+ecl_opcode	546	set_enemy_animation_layer	src/EnemyStateExecuteOpcode.cpp:124 animation_layer = int arg0 (base layer for enemy animations)
+ecl_opcode	547	set_damage_sound	src/EnemyStateExecuteOpcode.cpp:127 damage_sound = int arg0
+ecl_opcode	548	show_stage_title	src/EnemyStateExecuteOpcode.cpp:194 current_front->show_stage_title()
+ecl_opcode	549	enemy_identifier_exists	src/EnemyStateExecuteOpcode.cpp:2061 int var0 = EnemyCtrlInf::has_identifier(arg1)
+ecl_opcode	550	set_defeat_subroutine	src/EnemyStateExecuteOpcode.cpp:1602 defeat_subroutine = subroutine index of script name operand
+ecl_opcode	551	set_fog	src/EnemyStateExecuteOpcode.cpp:2042 stage resource set_fog(arg0, arg1, color arg2, near arg3, far arg4)
+ecl_opcode	552	set_spawn_mirrored	src/EnemyStateExecuteOpcode.cpp:1646 state_bits.spawn_mirrored = arg0 (same body as 424)
+ecl_opcode	553	set_enemy_spawn_limit	src/EnemyStateExecuteOpcode.cpp:1991 EnemyCtrlInf::set_spawn_limit(arg0)
+ecl_opcode	554	set_bullet_reflection_bounds	src/EnemyStateExecuteOpcode.cpp:2126 BulletInf::set_reflection_bounds(arg0, arg1)
+ecl_opcode	555	play_defeat_effect	src/EnemyStateExecuteOpcode.cpp:164 play defeat_sound and spawn defeat effect facing away from damage source
+ecl_opcode	556	drop_items	src/EnemyStateExecuteOpcode.cpp:1135 pattern.drop at enemy position unconditionally
+ecl_opcode	557	set_rectangular_hitbox	src/EnemyStateExecuteOpcode.cpp:1048 script_bits.rectangular_hitbox = arg0
+ecl_opcode	558	set_collision_rotation	src/EnemyStateExecuteOpcode.cpp:1051 collision_rotation = arg0
+ecl_opcode	559	set_bomb_damage_scale	src/EnemyStateExecuteOpcode.cpp:1054 bomb_damage_scale = arg0
+ecl_opcode	560	defeat_enemy	src/EnemyStateExecuteOpcode.cpp:156 entity->defeat(); returns 1 (exit tick) when it requests it
+ecl_opcode	561	set_spell_info_at_bottom	src/EnemyStateExecuteOpcode.cpp:1698 CardInf::set_info_at_bottom(arg0)
+ecl_opcode	562	set_spell_health_scaling	src/EnemyStateExecuteOpcode.cpp:1685 health.set_scaled_enabled(arg0)
+ecl_opcode	563	set_phase_bonus_credit	src/EnemyStateExecuteOpcode.cpp:1024 set section_credit to arg0 and declare it to the player record
+ecl_opcode	564	award_phase_bonus	src/EnemyStateExecuteOpcode.cpp:1040 when credit is pending in the current chapter, record it earned and clear it
+ecl_opcode	565	clear_enemies_without_defeat_scripts	src/EnemyStateExecuteOpcode.cpp:1198 EnemyCtrlInf::clear_without_defeat_scripts()
+ecl_opcode	566	set_health	src/EnemyStateExecuteOpcode.cpp:1157 health and scaled health = arg0
+ecl_opcode	567	set_extra_item_drop_count	src/EnemyStateExecuteOpcode.cpp:1112 pattern.set_extra_count(kind arg0, count arg1)
+ecl_opcode	568	set_item_drop_duration	src/EnemyStateExecuteOpcode.cpp:1117 pattern.set_duration(arg0)
+ecl_opcode	569	reserved_enemy_opcode	src/EnemyStateExecuteOpcode.cpp:2169 explicit label sharing the default no-op exit
+ecl_opcode	570	select_int_by_difficulty_eight	src/EnemyStateExecuteOpcode.cpp:1254 int var0 = one of eight int args selected by difficulty
+ecl_opcode	571	select_float_by_difficulty_eight	src/EnemyStateExecuteOpcode.cpp:1298 float var0 = one of eight float args selected by difficulty
+ecl_opcode	572	set_bomb_item_drop_kind	src/EnemyStateExecuteOpcode.cpp:1109 pattern.set_bomb_kind(arg0)
+ecl_opcode	573	clear_non_stone_enemies	src/EnemyStateExecuteOpcode.cpp:1201 EnemyCtrlInf::clear_non_stone()
+ecl_opcode	574	wait_until_onscreen	src/EnemyStateExecuteOpcode.cpp:2164 subtract one frame of time while extra_state onscreen bit 6 is clear
+ecl_opcode	575	set_player_respawn_cancels_bullets	src/EnemyStateExecuteOpcode.cpp:1959 player 0 set_respawn_cancels_bullets(arg0)
+ecl_opcode	600	reset_shot	src/EnemyStateExecuteOpcode.cpp:1342 reset queued shot arg0 parameters, metadata, offset, origin and cursor
+ecl_opcode	601	fire_shot	src/EnemyStateExecuteOpcode.cpp:1373 fire queued shot arg0 from origin/offset with safe distance
+ecl_opcode	602	set_shot_sprite	src/EnemyStateExecuteOpcode.cpp:1389 shot arg0 type = arg1, color = arg2
+ecl_opcode	603	set_shot_offset	src/EnemyStateExecuteOpcode.cpp:1396 shot arg0 offset = (arg1, arg2)
+ecl_opcode	604	set_shot_angles	src/EnemyStateExecuteOpcode.cpp:1431 shot arg0 angle = arg1, angle_step = arg2
+ecl_opcode	605	set_shot_speeds	src/EnemyStateExecuteOpcode.cpp:1438 shot arg0 speed = arg1, speed_step = arg2
+ecl_opcode	606	set_shot_count	src/EnemyStateExecuteOpcode.cpp:1445 shot arg0 count = arg1, rows = arg2
+ecl_opcode	607	set_shot_spread_pattern	src/EnemyStateExecuteOpcode.cpp:1452 shot arg0 spread_pattern = arg1
+ecl_opcode	608	set_shot_sounds	src/EnemyStateExecuteOpcode.cpp:1458 shot arg0 sound = arg1, alternate_sound = arg2
+ecl_opcode	609	set_shot_transform	src/EnemyStateExecuteOpcode.cpp:1465 shot arg0 command at index arg1 with 2 ints and 2 floats
+ecl_opcode	610	set_shot_transform_extended	src/EnemyStateExecuteOpcode.cpp:1465 shot arg0 command at index arg1 with 4 ints and 4 floats
+ecl_opcode	611	append_shot_transform	src/EnemyStateExecuteOpcode.cpp:1465 shot arg0 command at cursor with 2 ints and 2 floats
+ecl_opcode	612	append_shot_transform_extended	src/EnemyStateExecuteOpcode.cpp:1465 shot arg0 command at cursor with 4 ints and 4 floats
+ecl_opcode	613	cancel_all_bullets_and_lasers	src/EnemyStateExecuteOpcode.cpp:1607 bullet cancel_all(0) and laser cancel_all(1,0)
+ecl_opcode	614	copy_shot	src/EnemyStateExecuteOpcode.cpp:1357 copy queued shot record arg1 into arg0
+ecl_opcode	615	cancel_bullets_in_radius	src/EnemyStateExecuteOpcode.cpp:1906 cancel bullets and lasers within radius arg0 of enemy
+ecl_opcode	616	cancel_bullets_in_radius_alias	src/EnemyStateExecuteOpcode.cpp:1927 same body as 615
+ecl_opcode	617	angle_to_player	src/EnemyStateExecuteOpcode.cpp:2000 float var0 = atan2 from point (arg1,arg2) to player
+ecl_opcode	618	set_shot_offset_polar	src/EnemyStateExecuteOpcode.cpp:1403 shot arg0 offset = polar(angle arg1, distance arg2)
+ecl_opcode	619	set_shot_radial_offset	src/EnemyStateExecuteOpcode.cpp:1414 shot arg0 radial_spawn_offset = arg1
+ecl_opcode	620	set_shot_origin	src/EnemyStateExecuteOpcode.cpp:1420 shot arg0 absolute origin = (arg1, arg2); x < -990 disables it
+ecl_opcode	621	create_boss_render_mesh	src/EnemyStateExecuteOpcode.cpp:2019 replace boss mesh owner with radius arg0 and color arg1; allocate 17x17 RenderMeshInf when radius > 0
+ecl_opcode	622	select_background_section	src/EnemyStateExecuteOpcode.cpp:2037 BackGroundInf::select_record(arg0) jumps stage background script
+ecl_opcode	623	set_enemy_hud_disabled	src/EnemyStateExecuteOpcode.cpp:118 EnemyCtrlInf::set_hud_disabled(int arg0)
+ecl_opcode	624	set_update_callback	src/EnemyStateExecuteOpcode.cpp:993 update_callback = enemy_clear_callbacks[arg0], mode 0
+ecl_opcode	625	set_damage_callback	src/EnemyStateExecuteOpcode.cpp:1001 damage_callback = enemy_callback_options[arg0]
+ecl_opcode	626	set_collision_callback	src/EnemyStateExecuteOpcode.cpp:1004 collision_callback = enemy_callback_options[1 + arg0]
+ecl_opcode	627	cancel_bullets_in_radius_limited	src/EnemyStateExecuteOpcode.cpp:1937 cancel_near_limited bullets (limit 99999) and lasers within radius arg0
+ecl_opcode	628	cancel_bullets_in_radius_limited_alias	src/EnemyStateExecuteOpcode.cpp:1947 same body as 627
+ecl_opcode	629	run_clear_callback	src/EnemyStateExecuteOpcode.cpp:1007 immediately call enemy_clear_callbacks[arg0]
+ecl_opcode	630	add_score_with_popup	src/EnemyStateExecuteOpcode.cpp:130 session.add_score(arg0) and enqueue reward popup at enemy position
+ecl_opcode	631	set_update_callback_mode_one	src/EnemyStateExecuteOpcode.cpp:997 update_callback = enemy_clear_callbacks[arg0], mode 1
+ecl_opcode	632	set_shot_transform_script	src/EnemyStateExecuteOpcode.cpp:1506 shot arg0 command arg1 script name pointer
+ecl_opcode	633	rewind_shot_transform	src/EnemyStateExecuteOpcode.cpp:1498 decrement shot arg0 command cursor, clamped at 0
+ecl_opcode	700	set_laser_sizes	src/EnemyStateExecuteOpcode.cpp:1516 shot arg0 laser lengths (arg1..arg3 into position xyz) and width arg4
+ecl_opcode	701	set_laser_timing	src/EnemyStateExecuteOpcode.cpp:1525 shot arg0 laser delay, grow, sustain, shrink times and flags
+ecl_opcode	702	fire_line_laser	src/EnemyStateExecuteOpcode.cpp:1707 create_laser(0) LaserLineInf from shot arg0
+ecl_opcode	703	fire_infinite_laser	src/EnemyStateExecuteOpcode.cpp:1737 create_laser(1) LaserInfiniteInf from shot arg0 with handle arg1
+ecl_opcode	704	set_laser_position	src/EnemyStateExecuteOpcode.cpp:1843 laser arg0 position = (arg1, arg2)
+ecl_opcode	705	set_laser_velocity	src/EnemyStateExecuteOpcode.cpp:1856 infinite laser arg0 velocity = (arg1, arg2)
+ecl_opcode	706	set_laser_speed	src/EnemyStateExecuteOpcode.cpp:1869 laser arg0 set_speed(arg1)
+ecl_opcode	707	set_laser_width	src/EnemyStateExecuteOpcode.cpp:1876 laser arg0 set_width(arg1)
+ecl_opcode	708	set_laser_angle	src/EnemyStateExecuteOpcode.cpp:1883 laser arg0 set_angle(arg1)
+ecl_opcode	709	set_laser_angular_velocity	src/EnemyStateExecuteOpcode.cpp:1890 infinite laser arg0 set_angular_velocity(arg1)
+ecl_opcode	710	erase_laser	src/EnemyStateExecuteOpcode.cpp:1830 erase every laser found with handle arg0
+ecl_opcode	711	fire_curve_laser	src/EnemyStateExecuteOpcode.cpp:1803 create_laser(2) laser from shot arg0 with segment count
+ecl_opcode	712	cancel_bullets_in_rectangle	src/EnemyStateExecuteOpcode.cpp:1916 cancel bullets in rectangle arg0 x arg1 rotated by main animation
+ecl_opcode	713	fire_beam_laser	src/EnemyStateExecuteOpcode.cpp:1776 create_laser(3) LaserBeamInf from shot arg0 with handle arg1
+ecl_opcode	714	set_laser_parameter_flag	src/EnemyStateExecuteOpcode.cpp:1897 laser arg0 virtual set_parameter_flag(arg1)
+ecl_opcode	800	switch_enemy_script	src/EnemyStateExecuteOpcode.cpp:2095 reset enemy id arg0 and select script name operand
+ecl_opcode	801	get_enemy_position	src/EnemyStateExecuteOpcode.cpp:2068 float var0,var1 = position of enemy id arg2 (no null check)
+ecl_opcode	802	switch_other_bosses_to_phase	src/EnemyStateExecuteOpcode.cpp:2078 reset other selected bosses to their phase arg0 script
+ecl_opcode	1001	register_stone_enemy	src/EnemyStateExecuteOpcode.cpp:2140 add enemy to stone controller for player arg0 and set stone flags
+ecl_opcode	1002	set_enemy_shared_word	src/EnemyStateExecuteOpcode.cpp:2154 EnemyCtrlInf::script_shared_word = arg0
+ecl_opcode	1003	set_defeat_reward	src/EnemyStateExecuteOpcode.cpp:2160 defeat_reward = arg0

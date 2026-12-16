@@ -1,3 +1,4 @@
+#include "SystemProtocol.hpp"
 #include "Item.hpp"
 #include "Session.hpp"
 #include "FunctionChainController.hpp"
@@ -9,7 +10,7 @@ namespace th20 {
 extern GameRandom script_random;
 Item::Item():link(this),free_list(nullptr),speed(0),angle(0),state(0),type(0),draw_state(0),attraction_speed(0),delay(0),generation(0),extra(0),sound(0),view_index(0),context(nullptr) {}
 Item::~Item() {}
-ItemInf::ItemInf() noexcept:field_10(0),second_draw_node(nullptr),speed_scale(0),processed(0),spawn_counter(0),point_counter(0),special_count(0),generation(0),bonus_counter(0),field_49c87c(0),field_49c880(0),attract(0),view_index(0),context(nullptr) {
+ItemInf::ItemInf() noexcept:unread_task_word(0),second_draw_node(nullptr),speed_scale(0),processed(0),spawn_counter(0),point_counter(0),special_count(0),generation(0),bonus_counter(0),unread_initial_hundred(0),unread_initial_zero(0),attract(0),view_index(0),context(nullptr) {
     ecl_diagnostic_hint("initialize ItemInf\n");
 }
 ItemInf::~ItemInf() {
@@ -41,26 +42,26 @@ void ItemInf::initialize_pool() {
         pool[i+512].free_list=&special_free;
         auto& list=special_free;list.append(&pool[i+512].link);
     }
-    speed_scale=1;field_49c880=0;field_49c87c=100;bonus_counter=0;
+    speed_scale=1;unread_initial_zero=0;unread_initial_hundred=100;bonus_counter=0;
 }
 std::int32_t ItemInf::initialize(std::int32_t index) {
     auto& selected=session.context(index);selected.set_item_controller(this);
     select_context(index);
-    update_node=register_update_disabled(39,update_callback,this);
-    draw_node=register_draw_disabled(35,draw_callback,this);
-    second_draw_node=register_draw_disabled(19,second_draw_callback,this);
+    update_node=register_update_disabled(update_priority::item,update_callback,this);
+    draw_node=register_draw_disabled(draw_priority::item,draw_callback,this);
+    second_draw_node=register_draw_disabled(draw_priority::item_layer_select,second_draw_callback,this);
     initialize_pool();return 0;
 }
-ItemInf* Context::item_controller() {return object_0c;}
-void Context::set_item_controller(ItemInf* owner) {object_0c=owner;}
+ItemInf* Context::item_controller() {return items;}
+void Context::set_item_controller(ItemInf* owner) {items=owner;}
 ItemInf* item_controller(std::int32_t index) {return session.context(index).item_controller();}
-void ItemInf::spawn_many(const Vector3* position,std::int32_t count,std::int32_t type) {
+void ItemInf::spawn_many(const FVector* position,std::int32_t count,std::int32_t type) {
     while(count>0) {
         spawn(type,*position,0xffffffffu,script_random.signed_range(3.1415927410125732f/180.0f*10.0f)-3.1415927410125732f/2.0f,2.0f,0,0,-1);
         --count;
     }
 }
-void OverlayCounter::add_reward(const Vector3* position,std::int32_t amount,std::int32_t type) {
+void OverlayCounter::add_reward(const FVector* position,std::int32_t amount,std::int32_t type) {
     current=static_cast<std::int32_t>(static_cast<std::uint32_t>(current)+static_cast<std::uint32_t>(amount));
     while(current>threshold) {
         auto* owner=item_controller(0);owner->spawn_many(position,1,type);

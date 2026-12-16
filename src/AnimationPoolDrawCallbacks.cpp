@@ -1,227 +1,227 @@
-// Draw-chain callbacks registered by the AnimationPoolOwner constructor at
+// Draw-chain callbacks registered by the SprtCtrlInf constructor at
 // 0x00447E00. Each one classifies one renderer group; the groups listed with
-// a view reset first clear the owner view selection at +0x6C0.
-#include "NativeAnimationRendererUpdate.hpp"
-#include "AnimationRendererStorage.hpp"
+// a view reset first clear selected_view.
+#include "AnimationRendererUpdates.hpp"
+#include "SprtCtrlInf.hpp"
 
 #include <cstdint>
 
 namespace th20 {
 
-void AnimationRendererStorage::clear_view_selection_44ee70() {
+void SprtCtrlInf::clear_view_selection() {
     selected_view = -1;
 }
 
-int __cdecl update_secondary_renderers_4508c0(AnimationPoolOwner* pool) {
-    return animation_renderer_update_secondary_449a70(pool);
+int __cdecl update_secondary_renderers(SprtCtrlInf* pool) {
+    return animation_renderer_update_secondary(pool);
 }
 
-int __cdecl draw_renderer_group_0_4508d0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(0);
+int __cdecl draw_renderer_group_0(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(0);
 }
 
-int __cdecl draw_renderer_group_1_4508e0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(1);
+int __cdecl draw_renderer_group_1(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(1);
 }
 
-int __cdecl draw_renderer_group_4_4508f0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(4);
+int __cdecl draw_renderer_group_4(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(4);
 }
 
-int __cdecl draw_renderer_group_15_450900(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(15);
+int __cdecl draw_renderer_group_15(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(15);
 }
 
-int __cdecl draw_renderer_group_2_450910(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(2);
+int __cdecl draw_renderer_group_2(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(2);
 }
 
-int __cdecl draw_renderer_group_18_450920(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(18);
+int __cdecl draw_renderer_group_18(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(18);
 }
 
-int __cdecl draw_renderer_group_7_450930(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(7);
+int __cdecl draw_renderer_group_7(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(7);
 }
 
-int __cdecl draw_renderer_group_8_450940(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(8);
+int __cdecl draw_renderer_group_8(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(8);
 }
 
-int __cdecl draw_renderer_group_9_450950(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(9);
+int __cdecl draw_renderer_group_9(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(9);
 }
 
-int __cdecl draw_renderer_group_10_450960(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(10);
+int __cdecl draw_renderer_group_10(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(10);
 }
 
-int __cdecl draw_renderer_group_16_450970(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(16);
+int __cdecl draw_renderer_group_16(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(16);
 }
 
-int __cdecl draw_renderer_group_17_450980(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(17);
+int __cdecl draw_renderer_group_17(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(17);
 }
 
-int __cdecl draw_renderer_group_32_450990(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(32);
+int __cdecl draw_renderer_group_32(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(32);
 }
 
-int __cdecl draw_renderer_group_33_4509a0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(33);
+int __cdecl draw_renderer_group_33(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(33);
 }
 
-int __cdecl draw_renderer_group_37_4509b0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(37);
+int __cdecl draw_renderer_group_37(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(37);
 }
 
-int __cdecl draw_renderer_group_38_4509c0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(38);
+int __cdecl draw_renderer_group_38(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(38);
 }
 
-int __cdecl draw_renderer_group_34_4509d0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(34);
+int __cdecl draw_renderer_group_34(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(34);
 }
 
-int __cdecl draw_renderer_group_35_4509e0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(35);
+int __cdecl draw_renderer_group_35(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(35);
 }
 
-int __cdecl draw_renderer_group_36_4509f0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(36);
+int __cdecl draw_renderer_group_36(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(36);
 }
 
-int __cdecl draw_renderer_group_29_450a00(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(29);
+int __cdecl draw_renderer_group_29(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(29);
 }
 
-int __cdecl draw_renderer_group_26_450a10(AnimationRendererStorage* owner) {
-    static_cast<AnimationRendererStorage*>(current_animation_pool)->clear_view_selection_44ee70();
-    return owner->select_renderer_group_449e40(26);
+int __cdecl draw_renderer_group_26(SprtCtrlInf* owner) {
+    current_animation_pool->clear_view_selection();
+    return owner->select_renderer_group(26);
 }
 
-int __cdecl draw_renderer_group_30_450a30(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(30);
+int __cdecl draw_renderer_group_30(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(30);
 }
 
-int __cdecl draw_renderer_group_31_450a40(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(31);
+int __cdecl draw_renderer_group_31(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(31);
 }
 
-int __cdecl draw_renderer_group_3_450a50(AnimationRendererStorage* owner) {
-    static_cast<AnimationRendererStorage*>(current_animation_pool)->clear_view_selection_44ee70();
-    return owner->select_renderer_group_449e40(3);
+int __cdecl draw_renderer_group_3(SprtCtrlInf* owner) {
+    current_animation_pool->clear_view_selection();
+    return owner->select_renderer_group(3);
 }
 
-int __cdecl draw_renderer_group_5_450a70(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(5);
+int __cdecl draw_renderer_group_5(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(5);
 }
 
-int __cdecl draw_renderer_group_11_450a80(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(11);
+int __cdecl draw_renderer_group_11(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(11);
 }
 
-int __cdecl draw_renderer_group_6_450a90(AnimationRendererStorage* owner) {
-    static_cast<AnimationRendererStorage*>(current_animation_pool)->clear_view_selection_44ee70();
-    return owner->select_renderer_group_449e40(6);
+int __cdecl draw_renderer_group_6(SprtCtrlInf* owner) {
+    current_animation_pool->clear_view_selection();
+    return owner->select_renderer_group(6);
 }
 
-int __cdecl draw_renderer_group_19_450ab0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(19);
+int __cdecl draw_renderer_group_19(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(19);
 }
 
-int __cdecl draw_renderer_group_12_450ac0(AnimationRendererStorage* owner) {
-    static_cast<AnimationRendererStorage*>(current_animation_pool)->clear_view_selection_44ee70();
-    return owner->select_renderer_group_449e40(12);
+int __cdecl draw_renderer_group_12(SprtCtrlInf* owner) {
+    current_animation_pool->clear_view_selection();
+    return owner->select_renderer_group(12);
 }
 
-int __cdecl draw_renderer_group_25_450ae0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(25);
+int __cdecl draw_renderer_group_25(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(25);
 }
 
-int __cdecl draw_renderer_group_24_450af0(AnimationRendererStorage* owner) {
-    static_cast<AnimationRendererStorage*>(current_animation_pool)->clear_view_selection_44ee70();
-    return owner->select_renderer_group_449e40(24);
+int __cdecl draw_renderer_group_24(SprtCtrlInf* owner) {
+    current_animation_pool->clear_view_selection();
+    return owner->select_renderer_group(24);
 }
 
-int __cdecl draw_renderer_group_22_450b10(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(22);
+int __cdecl draw_renderer_group_22(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(22);
 }
 
-int __cdecl draw_renderer_group_23_450b20(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(23);
+int __cdecl draw_renderer_group_23(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(23);
 }
 
-int __cdecl draw_renderer_group_21_450b30(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(21);
+int __cdecl draw_renderer_group_21(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(21);
 }
 
-int __cdecl draw_renderer_group_20_450b40(AnimationRendererStorage* owner) {
-    static_cast<AnimationRendererStorage*>(current_animation_pool)->clear_view_selection_44ee70();
-    return owner->select_renderer_group_449e40(20);
+int __cdecl draw_renderer_group_20(SprtCtrlInf* owner) {
+    current_animation_pool->clear_view_selection();
+    return owner->select_renderer_group(20);
 }
 
-int __cdecl draw_renderer_group_28_450b60(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(28);
+int __cdecl draw_renderer_group_28(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(28);
 }
 
-int __cdecl draw_renderer_group_27_450b70(AnimationRendererStorage* owner) {
-    static_cast<AnimationRendererStorage*>(current_animation_pool)->clear_view_selection_44ee70();
-    return owner->select_renderer_group_449e40(27);
+int __cdecl draw_renderer_group_27(SprtCtrlInf* owner) {
+    current_animation_pool->clear_view_selection();
+    return owner->select_renderer_group(27);
 }
 
-int __cdecl draw_renderer_group_49_450b90(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(49);
+int __cdecl draw_renderer_group_49(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(49);
 }
 
-int __cdecl draw_renderer_group_50_450ba0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(50);
+int __cdecl draw_renderer_group_50(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(50);
 }
 
-int __cdecl draw_renderer_group_54_450bb0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(54);
+int __cdecl draw_renderer_group_54(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(54);
 }
 
-int __cdecl draw_renderer_group_55_450bc0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(55);
+int __cdecl draw_renderer_group_55(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(55);
 }
 
-int __cdecl draw_renderer_group_51_450bd0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(51);
+int __cdecl draw_renderer_group_51(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(51);
 }
 
-int __cdecl draw_renderer_group_52_450be0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(52);
+int __cdecl draw_renderer_group_52(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(52);
 }
 
-int __cdecl draw_renderer_group_53_450bf0(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(53);
+int __cdecl draw_renderer_group_53(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(53);
 }
 
-int __cdecl draw_renderer_group_46_450c00(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(46);
+int __cdecl draw_renderer_group_46(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(46);
 }
 
-int __cdecl draw_renderer_group_45_450c10(AnimationRendererStorage* owner) {
-    static_cast<AnimationRendererStorage*>(current_animation_pool)->clear_view_selection_44ee70();
-    return owner->select_renderer_group_449e40(45);
+int __cdecl draw_renderer_group_45(SprtCtrlInf* owner) {
+    current_animation_pool->clear_view_selection();
+    return owner->select_renderer_group(45);
 }
 
-int __cdecl draw_renderer_group_47_450c30(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(47);
+int __cdecl draw_renderer_group_47(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(47);
 }
 
-int __cdecl draw_renderer_group_48_450c40(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(48);
+int __cdecl draw_renderer_group_48(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(48);
 }
 
-int __cdecl draw_renderer_group_14_450c50(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(14);
+int __cdecl draw_renderer_group_14(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(14);
 }
 
-int __cdecl draw_renderer_group_13_450c60(AnimationRendererStorage* owner) {
-    return owner->select_renderer_group_449e40(13);
+int __cdecl draw_renderer_group_13(SprtCtrlInf* owner) {
+    return owner->select_renderer_group(13);
 }
 
 } // namespace th20

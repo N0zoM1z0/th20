@@ -110,7 +110,7 @@ Read REFERENCE_GAMEPLAY_ECL_REVIEW.md for native ABI, ownership and CRT limits.
 All 803 Title entries have individual body-hash-bound outcomes: 66 nonexact /
 737 support, including complete production, owner/interface, lambda, fixture,
 data/tool and build-recipe reads. Sixteen parser-gap files are reconciled. See
-[the detailed Title review](REFERENCE_TITLE_REVIEW.md) for native ownership,
+[the detailed Title review](evidence/REFERENCE_TITLE_REVIEW.md) for native ownership,
 per-family differences, compiler diagnostics and independently audited reports.
 
 Two natural complete exact components add 121 bytes: four-byte TitleFlags
@@ -132,7 +132,7 @@ nine available/used counter slots; slot eight of the available array defaults
 to nine. Snapshot constructs eighteen selectable Profiles, a distinct fallback
 and Metadata with natural alignment and full EH. Historical raw reference
 bodies are not imported; saving/loading/worker and runtime remain open. See
-[the current storage-owner evidence](EXACT_PROGRESS_STORAGE_RECONSTRUCTION.md).
+[the current storage-owner evidence](evidence/EXACT_PROGRESS_STORAGE_RECONSTRUCTION.md).
 
 EXACT-084 later closes the whole reference Profile association with a natural
 typed 13,684-byte constructor and complete 13,689-byte canonical contribution.
@@ -140,7 +140,7 @@ The physical Spell array has 123 records; startup initializes 113 active
 identifiers/defaults. The shared 81-byte Score constructor moves to the actual
 Profile translation unit without duplicate credit. The REF-025 counts and
 nonexact constructor decision below describe that earlier checkpoint; see
-[the current whole-owner evidence](EXACT_PROGRESS_PROFILE_RECONSTRUCTION.md).
+[the current whole-owner evidence](evidence/EXACT_PROGRESS_PROFILE_RECONSTRUCTION.md).
 
 All 145 implementations have individual hash-bound decisions: Progress 79 and
 Replay 66, with three absorbed, 69 nonexact and 73 support. Coverage is now 1,843
@@ -488,7 +488,7 @@ CORE/EXACT-160 subsequently closes the complete AsciiInf storage, constructor,
 typed array and shared-file getter. Independent native constructor429210
 corrects the earlier ClockScalar rotation label to Angle. Resource lifecycle,
 formatting/drawing and complete RTTI data remain open; see
-[current AsciiInf evidence](ASCII_OWNER_RECONSTRUCTION.md).
+[current AsciiInf evidence](evidence/ASCII_OWNER_RECONSTRUCTION.md).
 
 Formatting keeps original checked-array, string-view and conversion boundaries:
 floating conversion4710F0, integer conversion459210 and separate pad4703C0.
@@ -662,7 +662,7 @@ Cold replay passes 86/86 units over twenty-one objects, 5,556 complete bytes;
 authored credit is 56 functions/4,056 bytes, with 26 pending-origin and four
 library units. The integer += frontier recorded here was subsequently resolved
 by the complete 33-byte `timer_add_integer` unit; see
-[the defeat-state reconstruction](ENEMY_DEFEAT_STATE_RECONSTRUCTION.md).
+[the defeat-state reconstruction](evidence/ENEMY_DEFEAT_STATE_RECONSTRUCTION.md).
 
 TrophyInf's native 0x54 owner contains its TaskInf base, animation-file pointer,
 checked 24-byte PMR deque with eight-byte proxy, three state words, Timer at
@@ -756,7 +756,7 @@ focused `Timer.cpp` cold replay passes all 21/21 configured units. Its source
 and byte identity are verified, but its original spelling and authored/shared
 origin remain pending, so it does not add authored exact coverage. Integer +=
 was subsequently accepted as the complete 33-byte `timer_add_integer` unit; see
-[the defeat-state reconstruction](ENEMY_DEFEAT_STATE_RECONSTRUCTION.md).
+[the defeat-state reconstruction](evidence/ENEMY_DEFEAT_STATE_RECONSTRUCTION.md).
 Subtraction uses defined modulo negation.
 Existing Timer/input contributions retain one body/profile per source. Complete
 cold replay passes 83/83 units across twenty objects, 5,404 bytes; authored credit
@@ -765,7 +765,7 @@ Dirty/sentinel Timer, signed conversion/remainder, four stepping operations and
 all thirty-two held indices/bit31/full-byte preservation tests pass.
 
 The subtraction core/facade roles and their authored-origin review have since
-been updated in [Curve segment cancellation](LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md).
+been updated in [Curve segment cancellation](evidence/LASER_CURVE_SEGMENT_CANCELLATION_EXACT.md).
 That correction preserves the original postfix-decrement call and leaves the
 integer `+=` frontier open.
 

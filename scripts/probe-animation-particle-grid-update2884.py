@@ -10,7 +10,7 @@ import subprocess
 from pathlib import Path
 from capstone import Cs,CS_ARCH_X86,CS_MODE_32
 ROOT=Path(__file__).resolve().parents[1]
-SOURCE=ROOT/'src/AnimationParticleGridUpdate2884.cpp'
+SOURCE=ROOT/'src/AnimationParticleGridUpdate.cpp'
 OBJECT=ROOT/'build/gptweb-particle2884-probe/ParticleUpdate2884Research.obj'
 SYMBOL='?update@NativeParticleGridGroup@th20@@UAEHXZ'
 FLAGS=['/std:c++20','/Od','/Ob0','/GS','/Gy','/Zl','/arch:SSE2','/fp:precise','/sdl','/EHsc']

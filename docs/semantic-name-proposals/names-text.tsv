@@ -1,0 +1,130 @@
+class	old	new	rung	evidence
+PlayerTable	field_1e0	difficulty	4	Session.cpp:20 mode() returns it; TitleInf.cpp:2073 loads ReplayInfo::difficulty into it; practice[mode][stage] and ending_seen bits by 1/2/3 (EndingSceneInitialize.cpp:70); 4 = Extra (GameControllerLoading.cpp:105)
+PlayerTable	field_1ec	stage_frames	3	GameControllerFrame.cpp:69-73 adds 1 per completed game frame; GameControllerLoading.cpp:79 clears it at stage load; no reader
+PlayerTable	field_1f0	music_frames	4	GameControllerFrame.cpp:21 +1 per update; reset at stage load (GameControllerLoading.cpp:80) and by boss-music msg opcode 19 (DialogueExecuteFrame.cpp:366); ReplayOverlay.cpp:32 seeks music to (frames-8)/60
+PlayerTable	field_1f4	stage	4	StageDefinition.cpp:91-98 set_stage/advance_stage store it and index stage_definitions; ReplayRecords.cpp:15 summary->stage; ==7 is Extra (GameControllerConclusion.cpp:76)
+PlayerTable	field_1f8	start_stage	4	GameControllerLoading.cpp:103 set from current_stage_definition->stage on a new game; StageDefinition.cpp:101 restore_stage copies it back; GameControllerLifetime.cpp:51 counts a continue only when stage != start stage
+PlayerTable	field_1fc	chapter	4	GameController.cpp:18 mirrors GameInf::set_field_34; ECL variable -9905 (EnemyReadInteger.cpp:161); >=41 selects the boss profile marker (FrontProfileMarker.cpp:11); enemies capture it at spawn (EnemySpawnApplication.cpp:41)
+PlayerTable	field_204	practice_spell	4	Session.cpp:35-37 set_practice_spell stores it clamped -1..9999; indexes profile spells (GameControllerLoading.cpp:110); >=0 selects spell practice on replay (ReplayRecordInitialize.cpp:116); ECL var -9907
+PlayerTable	field_208	miss_count	4	PlayerDeathProtocol.cpp:123 +1 on each player death; GameControllerLoading.cpp reset_for_load clears it (SessionLoadState.cpp:53); comment GameControllerConclusion.cpp:89 'Clamp the miss count'; ECL var -9904
+PlayerTable	field_214	bounded_value	3	SessionLoadState.cpp:80-86 stores value*100 clamped between field_218 and field_21c; only producer is set_scaled_field_214 (GameControllerLoading.cpp:133)
+PlayerTable	field_218	bounded_minimum	3	SessionLoadState.cpp:84 lower clamp for field_214; set from initial_table_218[difficulty]*100 (GameControllerLoading.cpp:131) and used as the initial value (line 133)
+PlayerTable	field_21c	bounded_maximum	3	SessionLoadState.cpp:82 upper clamp for field_214; set from initial_table_21c[difficulty]*100 (GameControllerLoading.cpp:132)
+PlayerTable	set_field_1ec	set_stage_frames	3	SessionLoadState.cpp:65 setter of field_1ec
+PlayerTable	add_field_1ec	add_stage_frames	3	GameControllerFrame.cpp:97 adder of field_1ec
+PlayerTable	set_field_1f0	set_music_frames	4	SessionLoadState.cpp:69 setter of field_1f0; DialogueExecuteFrame.cpp:366 resets it when boss music starts
+PlayerTable	add_field_1f0	add_music_frames	4	GameControllerFrame.cpp:102 adder of field_1f0
+PlayerTable	clamped_field_1f0	clamped_music_frames	4	ReplayOverlay.cpp:12 clamped getter of field_1f0 used for music seek
+PlayerTable	clamped_field_1f4	clamped_stage	4	Session.cpp:24 clamped getter of field_1f4
+PlayerTable	set_field_1f8	set_start_stage	4	SessionLoadState.cpp:73 setter of field_1f8
+PlayerTable	clamped_field_1f8	clamped_start_stage	4	Session.cpp:71 clamped getter of field_1f8
+PlayerTable	set_field_1fc	set_chapter	4	Session.cpp:31 setter of field_1fc
+PlayerTable	clamped_field_1fc	clamped_chapter	4	Session.cpp:28 clamped getter of field_1fc
+PlayerTable	clamped_field_204	clamped_practice_spell	4	Session.cpp:46 clamped getter of field_204
+PlayerTable	add_field_208_clamped	add_miss_count	4	PlayerDeathProtocol.cpp:63 clamped adder of field_208
+PlayerTable	clamped_field_208	clamped_miss_count	4	Session.cpp:49 clamped getter of field_208
+PlayerTable	set_field_218	set_bounded_minimum	3	SessionLoadState.cpp:77 setter of field_218
+PlayerTable	set_field_21c	set_bounded_maximum	3	SessionLoadState.cpp:78 setter of field_21c
+PlayerTable	field_218_value	bounded_minimum_value	3	SessionLoadState.cpp:79 getter of field_218
+PlayerTable	set_scaled_field_214	set_scaled_bounded_value	3	SessionLoadState.cpp:80 scales by 100 and clamps field_214
+Session	field_60	high_score	4	GameControllerLoading.cpp:108-118 loaded from the best spell/practice/game score; raised when the current score exceeds it (GameControllerLoading.cpp:169, PauseMenuAccess.cpp:24 snapshot_score)
+Session	field_68	high_score_continues	5	GameControllerLoading.cpp:121-122 loaded from scores[difficulty][0].continues; FrontDraw.cpp:76 draws it as saved_continues beside the high score
+Session	field_70	practice_mode	4	TitleInf.cpp:1976-2000 main menu Start/Extra=0, Practice=1, Spell Practice=2; ReplayRecordInitialize.cpp:116 sets 2 when a practice spell is recorded
+Session	field_74	practice_lives	4	TitleInf.cpp:1551-1573 number key 1..9 held when starting a practice; GameControllerLoading.cpp:145-150 sets lives (PlayerRecord field_b8) to value-1, 0 keeps default
+Session	field_78	credits	5	PauseInfDraw.cpp:45 draws 'Credit %d'; GameControllerLoading.cpp:102 initial_session_78 {5,5,5,5,0,0}; PauseInfMenu.cpp:561 decremented on continue, PauseInfMenu.cpp:110 blocks continue at 0
+Session	field_7c	title_idle_frames	4	TitleInf.cpp:2051-2054 +1 per title frame, cleared on any input, demo replay starts at 1800
+Session	field_80	demo_replay_index	4	TitleInf.cpp:2057-2059 selects title_demo_replays[index] and advances modulo 4
+Session	field_2b0	play_time_start	4	SessionLoadTime.cpp:9 captures window_state.current_seconds(); ProgressStageResult.cpp:12-17 adds elapsed time to the play-time statistics and restarts it
+Session	field_2b8	ending_index	4	EndingSceneInitialize.cpp:28-34 select_ending computes the ending number into it and returns it; EndingInf::initialize stores it as ending_index
+Session	field_2bc	saved_difficulty	4	TitleInf.cpp:2072 saves difficulty before a demo replay; TitleInf.cpp:2123 restores it afterwards
+Session	field_70_is_two	is_spell_practice	4	Session.cpp:22 tests field_70 == 2 (spell practice)
+Session	field_70_nonzero	is_practice	4	SessionLoadState.cpp:88 tests field_70 != 0 (stage or spell practice)
+Session	set_field_70	set_practice_mode	4	Session.cpp:42 setter of field_70
+Session	set_field_60	set_high_score	4	SessionLoadState.cpp:91 setter of field_60
+Session	field_60_value	high_score_value	4	SessionLoadState.cpp:92 getter of field_60
+Session	set_field_68	set_high_score_continues	5	SessionLoadState.cpp:93 setter of field_68
+Session	field_68_value	high_score_continues_value	5	FrontDrawSupport.cpp:122 getter of field_68
+Session	set_field_74	set_practice_lives	4	Session.cpp:83 setter of field_74
+Session	field_7c_value	title_idle_frames_value	4	Session.cpp:76 getter of field_7c
+Session	increment_field_7c	increment_title_idle_frames	4	Session.cpp:77
+Session	set_field_7c	set_title_idle_frames	4	Session.cpp:78
+Session	field_80_value	demo_replay_index_value	4	Session.cpp:79
+Session	set_field_80	set_demo_replay_index	4	Session.cpp:80
+Session	field_2bc_value	saved_difficulty_value	4	Session.cpp:81
+Session	set_field_2bc	set_saved_difficulty	4	Session.cpp:82
+Session	set_field_1f8	set_start_stage	4	SessionLoadState.cpp:98 forwards to PlayerTable::set_field_1f8
+Session	clamped_field_1f4	clamped_stage	4	Session.cpp:27 forwards to PlayerTable::clamped_field_1f4
+Session	clamped_field_1fc	clamped_chapter	4	Session.cpp:52 forwards to PlayerTable::clamped_field_1fc
+Session	clamped_field_204	clamped_practice_spell	4	Session.cpp:53 forwards to PlayerTable::clamped_field_204
+Session	result_counter	credits_value	5	PauseMenuAccess.cpp:9 getter of field_78 (not offset-named; optional, follows the field_78 rename)
+Session	set_result_counter	set_credits	5	PauseMenuAccess.cpp:13 setter of field_78 (not offset-named; optional)
+MsgInf	timer_04	age	3	FrontFrameSupport.cpp:62 +1 per update after execute_frame; same role as EndingMsgInf::age
+MsgInf	timer_14	script_time	3	DialogueExecuteFrame.cpp:78 runs instructions whose time <= it; +1 per frame (line 405); skip jumps it to the next time (line 76); same role as EndingMsgInf::script_time
+MsgInf	timer_24	wait	4	DialogueExecuteFrame.cpp:338-356 opcode 11 loads its argument and counts down until input or timeout; same role as EndingMsgInf::wait
+MsgInf	handle_58	first_line	5	DialogueExecuteFrame.cpp:123 WriteTextCopy for the first line of a box (field_108 == 0); spawned as text 20 (DialogueText.cpp:65), cleared with font 11
+MsgInf	handle_5c	second_line	5	DialogueExecuteFrame.cpp:154 WriteTextCopy for the second line (field_108 != 0); spawned as text 20 (DialogueText.cpp:66)
+MsgInf	handle_60	first_ruby	5	DialogueExecuteFrame.cpp:116 WriteRubyText for the first line; spawned as text 21, cleared with ruby font 18 (line 174)
+MsgInf	handle_64	second_ruby	5	DialogueExecuteFrame.cpp:147 WriteRubyText for the second line; spawned as text 21 (DialogueText.cpp:73)
+MsgInf	handle_6c	box	5	DialogueFrameAccess.cpp:40 rebuild_box spawns front script 270+style; retire_box/size_box/follow_box operate on it
+MsgInf	field_108	line_index	3	DialogueExecuteFrame.cpp:100-136 0 selects the first-line handles and is incremented after it; reset on speaker change and wait end (lines 274, 348); same role as EndingMsgInf::line_index
+MsgInf	field_110	skip_cooldown	4	DialogueExecuteFrame.cpp:66-72 while >0 counts down and blocks skip input; set to 40 when a wait times out (line 344)
+MsgInf	field_114	speaker	4	DialogueExecuteFrame.cpp:269/288/314 opcodes 7, 8, 9 set 0, 1, 2 with player/enemy/no portrait focus; opcode 32 sets it directly; selects box style and text offset (lines 120, 412-421)
+MsgInf	fields_118	speaker_colors	3	DialogueFrameTasks.hpp:84 fields_118[field_114] is the text colour passed to draw_formatted_text; four zeroed slots (DialogueText.cpp:93-96)
+MsgInf	field_13c	box_style	3	DialogueFrameAccess.cpp:50 stores the rebuild_box style; DialogueText.cpp follow_box finds child field_13c + 166
+ReplayFileHeaderInf	byte_06	reserved_06	2	ReplayRecords.cpp:4 zeroed and written to disk; never read (ReplayRecordRead.cpp:39-41 checks other fields)
+ReplayFileHeaderInf	byte_07	reserved_07	2	ReplayRecords.cpp:4 zeroed and written; never read
+ReplayFileHeaderInf	byte_08	reserved_08	2	ReplayRecords.cpp:4 zeroed and written; never read
+ReplayFileHeaderInf	field_0c	user_data_offset	4	ReplayRecordWrite.cpp:101 packed_size + sizeof(header), the file offset of the user block written after the packed data (line 113 onward)
+ReplayFileHeaderInf	field_10	reserved_10	2	ReplayRecords.cpp:5 constant 0x100 written to disk; never read
+ReplayFileHeaderInf	field_14	reserved_14	2	ReplayRecords.cpp:5 zeroed and written; never read
+ReplayFileHeaderInf	byte_18	reserved_18	2	ReplayRecords.cpp:5 zeroed and written; never read
+ReplayFileHeaderInf	byte_19	reserved_19	2	ReplayRecords.cpp:5 zeroed and written; never read
+ReplayFileHeaderInf	field_1a	reserved_1a	2	ReplayRecords.cpp:6 zeroed and written; never read
+ReplayInfo	field_09	reserved_09	2	ReplayStateConstruction.cpp:7 zeroed serialized byte after name[9]; no reader
+ReplayInfo	field_0b	reserved_0b	2	ReplayStateConstruction.cpp:7 zeroed serialized byte after flags; no reader
+ReplayStageDataHeaderInf	field_18	focus_mode	4	ReplayActivation.cpp:54 records player(0)->focused_mode() at stage start; ReplayActivation.cpp:61 restore_replay_focus on playback
+ReplayStageSlot	field_14	frame_index	3	ReplayRecordRead.cpp:20 reset to -1; ReplayFrameCallbacks.cpp:47/70 compared with button_count and incremented per played frame
+ReplayInf	field_14	fast_forwarding	4	ReplayOverlay.cpp:28-33 set while the skip buttons are held during playback; on release the music is re-seeked and it is cleared
+ReplayInf	field_24c	recorded_fps	5	ReplayFrameCallbacks.cpp:62 loads the auxiliary fps sample recorded every 30 frames (line 94-96); ReplayOverlay.cpp:46-48 draws it '%3d', red below 30
+ReplayInf	field_250	frame_count	3	ReplayFrameCallbacks.cpp:76/102 +1 per played/recorded frame; %30 drives fps sampling; ReplayActivation.cpp:55 reset; ReplayRecordInitialize.cpp:96 -1 disables recording
+ReplayInf	field_260	source_filename	4	ReplayRecordRead.cpp:28 copies the replay filename; ReplayRecordAccess.cpp:7 source_path() returns it
+ProgressFileHeader	field_1c	reserved_1c	2	ProgressFileParse.cpp:33 zeroed by memset for a new file; no reader
+ProgressFileHeader	field_20	reserved_20	2	ProgressFileParse.cpp:36 constant 0x100 written for a new file; no reader
+ProgressMetadata	field_56	reserved_56	2	ProgressStorage.hpp:28 serialized bytes between music_heard and the checksummed range; no reader
+ProgressMetadata	field_58	reserved_58	2	ProgressIntegrity.cpp:10 only used as the start address of the checksummed range; no direct reader
+ProgressMetadata	field_60	play_time	4	ProgressStageResult.cpp:24 add_play_time accumulates hundredths of a second (called from commit_elapsed_play_time, line 14)
+ProgressMetadata	field_1d0	update_counter	3	ProgressIntegrity.cpp:27 += 2 on every update_integrity; marks the end of the checksummed range (line 15)
+ProgressProfile	field_0c	character	3	ProgressFileWrite.cpp:32 written as the character index; ProgressFileParse.cpp:68-69 indexes profiles[field_0c] and 2 marks the fallback (ProgressFileWrite.cpp:41)
+ProgressProfile	field_10	profile_index	3	ProgressFileWrite.cpp:33 written as the second profile index; ProgressFileParse.cpp:69 profiles[character][field_10]
+ProgressProfile	field_76a8	play_count	5	GameControllerLoading.cpp:165-166 +1 per new game up to 9999999; TitleInf.cpp:1211 drawn in player data before play time
+ProgressStatistics	field_40	no_continue_clear	4	GameControllerConclusion.cpp:67 set after a main-game clear on Normal+ without continues; StoneMenuProgress.cpp:15 gates configuration_available; ProgressTitleQueries.cpp:62 unlock_all sets it
+ProgressStatistics	field_44	extra_no_continue_clear	4	GameControllerConclusion.cpp:98 set after an Extra clear without continues
+ProgressSpell	field_d8	practice_high_score	5	GameControllerConclusion.cpp:22 record_practice_score keeps the maximum; TitleInf.cpp:246 drawn as SCORE in spell practice; GameControllerLoading.cpp:110 loads it as the session high score
+PracticeScore	field_08	cleared	4	GameControllerConclusion.cpp:41 set when a stage practice concludes; ProgressRecords.cpp:8 available() tests it
+PracticeScore	field_09	reached	4	GameControllerLoading.cpp:238-240 set when a normal game loads the stage; ProgressTitleQueries.cpp:65 unlock_all sets it; ProgressRecords.cpp:8 available()
+PracticeScore	field_0a	reserved_0a	2	ProgressRecords.cpp:6 zeroed serialized padding; no reader
+JapaneseStrInf	field_650	text_color	3	TextJobDraw.cpp:22 copied from AsciiInf::field_1a1c8; TextJobCache.cpp:43 passed in the same draw_formatted_text slot that dialogue fills with the speaker colour (DialogueFrameTasks.hpp:84-87)
+StoneMenuInf	handle_c8	selection_backdrop	5	StoneMenuUpdate.cpp:118-132 effect 13 with colour 0x80202020 grown to 500x400/480 behind the stone choices; cancelled when the selection closes (line 210)
+StoneMenuInf	handle_d4	description_panel	5	StoneMenuDraw.cpp:72/138 positioned at the name and scaled to the description line count; spawned as stone 30 (StoneMenuUpdate.cpp:101)
+StoneMenuInf	handle_d8	selection_cursor	4	StoneMenuUpdate.cpp:137-143 spawned at the choice area and interrupted with selection+7 on each selection change (line 160)
+StoneMenuInf	handle_e0	stone_gauge	5	StoneMenuUpdate.cpp:288-297 children 34/36 are cropped by the stone gauge ratio; spawned as stone 31 (line 251)
+StoneMenuInf	field_210f8	gauge_faded	4	StoneMenuUpdate.cpp:308-315 set with fade event 5 when the player moves over the bottom-left gauge, cleared with event 4 on leaving
+WeaponStoneInf	weapon_28	main_stone	4	WeaponStoneConfiguration.cpp:43-49 configure_main_weapon creates it with role 0; WeaponStoneUpdateMain.cpp:71 CalcMain/OnStoneAttack
+WeaponStoneInf	weapon_2c	focused_stone	4	WeaponStoneConfiguration.cpp:66-77 configure_focused_weapon, role 2; WeaponStoneUpdateMain.cpp:72 update_focused
+WeaponStoneInf	weapon_30	unfocused_stone	4	WeaponStoneConfiguration.cpp:52-63 configure_unfocused_weapon, role 1; WeaponStoneUpdateMain.cpp:73 update_unfocused
+WeaponStoneInf	weapon_34	passive_stone	4	WeaponStoneConfiguration.cpp:80-91 configure_passive_weapon, role 3; WeaponStoneInfo.cpp:6 passive_weapon() returns it (name avoids the method)
+WeaponStoneInf	handle_20	aura	5	WeaponStoneUpdateMain.cpp:42 spawns 'aura' script 0x1d at the player during the stone attack phase
+WeaponStoneInf	timer_10	active_frames	3	WeaponStoneUpdateMain.cpp:75 +1 per active update; zeroed at initialize and stage reset (WeaponStoneStageReset.cpp:31); no reader
+WeaponStoneInf	timer_44	progress_mesh_timer	3	WeaponStoneProgressMesh.cpp:33-129 drives the progress mesh lifetime and fade; reset in WeaponStoneProgressEffect.cpp:32
+WeaponStoneInf	timer_64	bullet_cancel_timer	4	WeaponStoneUpdateMain.cpp:34/51 set to 60 or 4 after the attack phase; lines 64-68 cancel bullets and lasers within radius while it counts down
+WeaponStoneInf	byte_78	phase_shot_active	4	StoneTimedShotPhase.inc:4-7 set when shoot_main fires the active-phase shot group and cleared otherwise; read by beam_suppressed() (PlayerShotFollowBeam.cpp:69)
+WeaponStoneInf	clear_field_78	clear_phase_shot_active	4	WeaponStoneStageReset.cpp:9 clears byte_78
+WeaponStoneInf	set_field_78	set_phase_shot_active	4	StoneBlueFirst.cpp:15 sets byte_78
+StoneBaseInf	timer_14	phase_timer	4	StoneTimedShotPhase.inc:13 start_phase loads weapon_phase_duration(); OnStoneAttack ends at 0 and scales the gauge by it; StoneYellowFirstBehavior.inc:55 phase_timer_ref returns it
+StoneBaseInf	timer_24	shot_idle_timer	3	StoneTimedShotPhase.inc:25-30 +1 on frames without an emitted shot, 0 after a shot; throttles shooting after 30
+StageResourceFileHeader	field_0c	reserved_0c	2	StageResourceLoad.cpp:34-55 serialized header word that the loader never reads
+StageResourceObjectParameters	field_0c	reserved_0c	2	StageResourceObjectUpdate.cpp:33 and StageResourceObjectDraw.cpp:80 read only rotation and bounds; serialized float never read
+StageResourceObjectParameters	field_10	reserved_10	2	serialized float in the .std object record; no reader in StageResourceObject*.cpp
+EclInstruction	field_0d	reserved_0d	2	EclRuntime.hpp:24 serialized instruction header byte after stack_drop; no reader in src
+EclInstruction	field_0e	reserved_0e	2	EclRuntime.hpp:25 serialized instruction header word; no reader in src
+ArchiveEntry	field_0c	reserved_0c	2	ArchiveOwner.cpp:75 parsed as the fourth catalog word; never read afterwards

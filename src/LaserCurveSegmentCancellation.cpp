@@ -1,3 +1,4 @@
+#include "GameplayProtocol.hpp"
 #include "LaserCurveInf.hpp"
 #include "AnimationFile.hpp"
 #include "Bullet.hpp"
@@ -20,17 +21,17 @@ std::int32_t LaserCurveInf::cancel_segments(std::uint8_t* segment_mask,
              ++read, ++span_length) {
             segment_mask[span_length] = segment_mask[read];
         }
-        if (field_1324 != 0) {
+        if (trail_mode != laser_trail_mode::path_samples) {
             span_length = 0;
             for (std::int32_t read = cursor; read < static_cast<std::int32_t>(parameters.count);
                  ++read, ++span_length) {
                 point_data[span_length] = point_data[read];
             }
         }
-        timer_48 -= cursor;
+        path_time -= cursor;
         parameters.count -= cursor;
         if (static_cast<std::int32_t>(parameters.count) < 4) {
-            flags = (flags & 0xfffffff9u) | 2u;
+            flags = (flags & ~laser_flag::retirement_phase) | 2u;
             return 1;
         }
         cursor = 0;
@@ -49,35 +50,35 @@ std::int32_t LaserCurveInf::cancel_segments(std::uint8_t* segment_mask,
             ++cursor;
             ++span_length;
         }
-        if (field_1324 == 0 && span_length >= 4) {
-            LaserType2Parameters split_parameters(parameters);
+        if (trail_mode == laser_trail_mode::path_samples && span_length >= 4) {
+            CurveLaserParameters split_parameters(parameters);
             split_parameters.path = &path_state;
             split_parameters.count = span_length;
-            split_parameters.time = timer_48.fraction() - static_cast<float>(run_start);
+            split_parameters.time = path_time.fraction() - static_cast<float>(run_start);
             split_parameters.sound = -1;
-            split_parameters.field_50 = 999;
+            split_parameters.split_marker = 999;
             context->laser_controller()->create_laser(2, &split_parameters);
         }
     }
     if (retained_count >= 4) {
         parameters.count = retained_count;
-        field_1320 = 9999;
+        unread_split_marker = 9999;
     } else {
-        flags = (flags & 0xfffffff9u) | 2u;
+        flags = (flags & ~laser_flag::retirement_phase) | 2u;
     }
     return 0;
 }
 
 std::int32_t LaserCurveInf::cancel_ellipse(
-    const Vector3& center, float axis_x, float axis_y, float direction,
+    const FVector& center, float axis_x, float axis_y, float direction,
     std::int32_t, std::int32_t argument) {
-    if (argument != 0 && field_6cc != 0) return 0;
+    if (argument != 0 && cancel_protection_frames != 0) return 0;
 
-    LaserCurvePathPoint* current_point;
+    LaserCurveVtxInf* current_point;
     std::int32_t hit_count = 0;
     std::int32_t point_index = 0;
-    Vector3 point;
-    const Vector3 base_position_snapshot = this->position;
+    FVector point;
+    const FVector base_position_snapshot = this->position;
     std::uint8_t segment_mask[512];
     std::memset(segment_mask, 0, sizeof(segment_mask));
 
@@ -100,7 +101,7 @@ std::int32_t LaserCurveInf::cancel_ellipse(
     }
 
     if (hit_count >= static_cast<std::int32_t>(parameters.count)) {
-        flags = (flags & 0xfffffff9u) | 2u;
+        flags = (flags & ~laser_flag::retirement_phase) | 2u;
     } else if (hit_count > 0) {
         cancel_segments(segment_mask, point_index);
     }
@@ -108,16 +109,16 @@ std::int32_t LaserCurveInf::cancel_ellipse(
 }
 
 std::int32_t LaserCurveInf::cancel_star(
-    const Vector3& center, float radius_a, float radius_b, float direction,
+    const FVector& center, float radius_a, float radius_b, float direction,
     std::int32_t sides,
     std::int32_t, std::int32_t argument) {
-    if (argument != 0 && field_6cc != 0) return 0;
+    if (argument != 0 && cancel_protection_frames != 0) return 0;
 
-    LaserCurvePathPoint* current_point;
+    LaserCurveVtxInf* current_point;
     std::int32_t hit_count = 0;
     std::int32_t point_index = 0;
-    Vector3 point;
-    const Vector3 base_position_snapshot = this->position;
+    FVector point;
+    const FVector base_position_snapshot = this->position;
     std::uint8_t segment_mask[512];
     std::memset(segment_mask, 0, sizeof(segment_mask));
 
@@ -140,7 +141,7 @@ std::int32_t LaserCurveInf::cancel_star(
     }
 
     if (hit_count >= static_cast<std::int32_t>(parameters.count)) {
-        flags = (flags & 0xfffffff9u) | 2u;
+        flags = (flags & ~laser_flag::retirement_phase) | 2u;
     } else if (hit_count > 0) {
         cancel_segments(segment_mask, point_index);
     }

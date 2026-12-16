@@ -1,19 +1,20 @@
+#include "AnimationProtocol.hpp"
 #include "Animation.hpp"
 
 namespace th20 {
 
-void Animation::set_base_position_x(float x) {
-    base.vector_2c.x = x;
+void SprtInf::set_base_position_x(float x) {
+    base.position.x = x;
 }
 
-void Animation::set_base_position_y(float y) {
-    base.vector_2c.y = y;
+void SprtInf::set_base_position_y(float y) {
+    base.position.y = y;
 }
 
-void Animation::set_sprite_size(float width, float height) {
-    base.vector_70.x = width;
-    base.vector_70.y = height;
-    base.flags.word_04 |= 4u;
+void SprtInf::set_sprite_size(float width, float height) {
+    base.sprite_size.x = width;
+    base.sprite_size.y = height;
+    base.flags.state_flags |= anm_state_flag::scale_dirty;
 }
 
 } // namespace th20

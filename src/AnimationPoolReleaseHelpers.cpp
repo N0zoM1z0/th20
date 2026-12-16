@@ -1,10 +1,12 @@
-// Original full 82B geometry storage release and 90B pool-record bounds,
-// plus native 23B STL index for 0x600-byte PooledAnimation records.
-#include "NativeAnimationPoolReleaseViews.hpp"
-#include "AnimationRendererStorage.hpp"
+// SprtInf geometry storage release, pool-record bounds check, and indexing
+// of the 0x600-byte PooledAnimation records.
+#include "Animation.hpp"
+#include <array>
+#include <cstdint>
+#include "SprtCtrlInf.hpp"
 #include "DiagnosticAllocator.hpp"
 namespace th20 {
-void NativeAnimationGeometryReleaseView::release_geometry_44c5f0() {
+void SprtInf::release_geometry() {
     if (geometry != nullptr) {
         if (geometry != nullptr) {
             process_allocator->release_bytes(geometry);
@@ -13,9 +15,9 @@ void NativeAnimationGeometryReleaseView::release_geometry_44c5f0() {
         geometry_bytes=0;
     }
 }
-int NativeAnimationPoolRecordView::belongs_to_pool_44d970(Animation* animation) {
-    return animation >= &static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->pool[0].animation &&
-           animation <= &static_cast<AnimationRendererStorage*>(static_cast<AnimationPoolOwner*>(this))->pool[65535].animation;
+int SprtCtrlInf::belongs_to_pool(SprtInf* animation) {
+    return animation >= &this->pool[0].animation &&
+           animation <= &this->pool[65535].animation;
 }
 
 }

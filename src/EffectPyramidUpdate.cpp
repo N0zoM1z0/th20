@@ -5,17 +5,17 @@
 #include "WeaponStoneInfo.hpp"
 
 namespace th20 {
-bool WeaponStoneInfo::main_phase_active() {
-    return weapon_28 && weapon_28->phase_active();
+bool WeaponStoneInf::main_phase_active() {
+    return main_stone && main_stone->phase_active();
 }
-bool WeaponStoneInfo::unfocused_shooting() {
-    return weapon_30 && weapon_30->unfocused_shooting();
+bool WeaponStoneInf::unfocused_shooting() {
+    return unfocused_stone && unfocused_stone->unfocused_shooting();
 }
-bool WeaponStoneInfo::focused_shooting() {
-    return weapon_2c && weapon_2c->focused_shooting();
+bool WeaponStoneInf::focused_shooting() {
+    return focused_stone && focused_stone->focused_shooting();
 }
-bool WeaponStoneInfo::passive_active() {
-    return weapon_34 && weapon_34->passive_active();
+bool WeaponStoneInf::passive_active() {
+    return passive_stone && passive_stone->passive_active();
 }
 }
 
@@ -37,12 +37,12 @@ std::int32_t EffectPyramidInf::update() {
         if (!flash.active) {
             if (flash.frames >= 0) {
                 if (flash.frames == 0) {
-                    markers[index].update_descendants_event_44f0d0(28);
+                    markers[index].update_descendants_event(28);
                 }
                 --flash.frames;
             }
         } else if (flash.frames < 0) {
-            markers[index].update_descendants_event_44f0d0(27);
+            markers[index].update_descendants_event(27);
             flash.frames = 10;
         }
         ++index;

@@ -6,7 +6,7 @@
 #include "Vector2.hpp"
 #include <array>
 
-class EffectStoneGaugeLineInf : public th20::AnimationCallback {
+class EffectStoneGaugeLineInf : public th20::SprtFuncBaseInf {
 public:
     std::array<th20::Vector2,30> points;
     std::array<th20::PackedColor,30> colors;
@@ -16,7 +16,7 @@ public:
     std::int32_t token;
     th20::Vector2 drift, offset;
 
-    explicit EffectStoneGaugeLineInf(th20::Animation* owner);
+    explicit EffectStoneGaugeLineInf(th20::SprtInf* owner);
     std::int32_t update() override;
     std::int32_t draw() override;
     std::int32_t configure(const th20::EffectParameters& parameters, std::int32_t id);

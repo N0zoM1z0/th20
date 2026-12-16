@@ -13,16 +13,16 @@ void GREEN_SECOND_OWNER::shoot_main(int frame, int secondary_frame, int count) {
 
 void GREEN_SECOND_OWNER::initialize_passive() {
 #if defined(GREEN_FIRST_VARIANT)
-    if (player_record(0)->field_2f_value()) {
-        player_record(0)->set_field_ac(20);
+    if (player_record(0)->passive_uses_main_stone_value()) {
+        player_record(0)->set_enemy_damage_bonus(20);
     } else {
-        player_record(0)->set_field_ac(30);
+        player_record(0)->set_enemy_damage_bonus(30);
     }
 #else
-    if (player_record(0)->field_2f_value()) {
-        player_record(0)->set_field_a8(10);
+    if (player_record(0)->passive_uses_main_stone_value()) {
+        player_record(0)->set_weapon_phase_bonus(10);
     } else {
-        player_record(0)->set_field_a8(15);
+        player_record(0)->set_weapon_phase_bonus(15);
     }
 #endif
 }
@@ -33,8 +33,8 @@ int GREEN_SECOND_OWNER::end_phase() {
     return Weapon::end_phase();
 }
 int GREEN_SECOND_OWNER::cancel_phase() {
-    phase_animation.set_flag_4b4_recursively();
-    phase_animation.clear_flag0_recursively();
+    phase_animation.suspend_recursively();
+    phase_animation.disable_drawing_recursively();
     return 0;
 }
 #if !defined(GREEN_FIRST_VARIANT)

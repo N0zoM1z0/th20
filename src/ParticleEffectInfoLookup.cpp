@@ -1,0 +1,10 @@
+// Original session-indexed EffectInf selector used by particle and effect
+// creation. The returned owner is borrowed from the current game Session.
+#include "ParticleEffectInfoLookup.hpp"
+#include "Session.hpp"
+
+namespace th20 {
+EffectInf* __cdecl particle_effect_info_for_session(std::int32_t index) {
+    return session.context(index).effect_info();
+}
+}
