@@ -229,7 +229,7 @@ public:
     FVector& transform_direction(FVector& value, std::int32_t rotate, std::int32_t scale);
     SprtFuncBaseInf* set_callback(SprtFuncBaseInf* value);
     void interrupt(std::int32_t event);
-    void interrupt_offset_7(std::int32_t event);
+    void interrupt_from_label7(std::int32_t event);
     std::int32_t update();
     std::int32_t submit_draw();
     float texture_v(std::int32_t corner);
@@ -309,7 +309,7 @@ public:
     void set_red(std::uint8_t value);
     void set_green(std::uint8_t value);
     void set_blue(std::uint8_t value);
-    void interrupt_mode1();
+    void interrupt_label1();
     void set_alpha(std::uint8_t alpha);
     void interpolate_alpha(std::int32_t duration, std::int32_t mode, std::uint8_t alpha);
     void set_secondary_alpha(std::uint8_t alpha);

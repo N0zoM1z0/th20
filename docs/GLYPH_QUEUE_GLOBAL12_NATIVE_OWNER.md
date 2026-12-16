@@ -41,17 +41,17 @@ PE HIGHLOW fields from the immutable PE, not from compiled COFF:
 
 ## Correct maintained types and local exactness
 
-[`src/NativeGlyphTaskQueue.hpp`](../src/NativeGlyphTaskQueue.hpp)
+[`src/GlyphTaskQueue.hpp`](../src/GlyphTaskQueue.hpp)
 remains the one real global definition-side interface:
 `extern GlyphTaskQueue native_glyph_task_queue_5b66e0;`, where
 `GlyphTaskQueue = std::pmr::list<std::function<void()>>` and the
 original x86 object is exactly 12B.
-[`src/NativeGlyphTextQueueView.hpp`](../src/NativeGlyphTextQueueView.hpp)
+[`src/GlyphTaskListAccess.hpp`](../src/GlyphTaskListAccess.hpp)
 now contains only a nonowning borrowed 12B field view (`+0x00` PMR
 resource, `+0x04` list node, `+0x08` count) for the already exact 56B
 submission method. It no longer falsely declares an **external
 global pointer** of that view type. The 2,227B game producer source
-[`GlyphTextCore2227.cpp`](../src/GlyphTextCore2227.cpp) now takes
+[`GlyphTextCore2227.cpp`](../src/GlyphTextCore.cpp) now takes
 the actual address of `native_glyph_task_queue_5b66e0` and borrows
 that layout when calling the 56B submit method. No list object is
 copied, and the original callback is still borrowed as a true
@@ -78,8 +78,8 @@ full-project cold replay or synthetic pointer object is used.
 scripts/repo-python scripts/verify-glyph-queue-global12-native.py \
   --candidate-object build/core1059-canonical/GlyphTextCore2227.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphTextCore2227.cpp \
-  --source src/GlyphTextQueueSubmit56.cpp \
-  --source src/GlyphTextQueuePump254.cpp
+  --source src/GlyphTextCore.cpp \
+  --source src/GlyphTextQueueSubmit.cpp \
+  --source src/GlyphTextQueuePump.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

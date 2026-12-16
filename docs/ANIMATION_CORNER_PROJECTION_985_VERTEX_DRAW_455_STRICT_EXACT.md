@@ -75,7 +75,7 @@ The initial plausible source treated each mode as a scalar float
 index. It compiled to **979B/231 i386**, missing two real `SHL reg,4`
 mode operations, and would select incorrect corner geometry in game.
 The natural corrected source in
-[`src/AnimationCornerProjection985.cpp`](../src/AnimationCornerProjection985.cpp)
+[`src/AnimationCornerProjection.cpp`](../src/AnimationCornerProjection.cpp)
 uses a meaningful `float corners[3][4]` for **each of two axis
 records**, naturally emitting both original 16-byte mode strides and
 all **985B/233 native instructions**, with a genuine `0x24` frame.
@@ -95,8 +95,8 @@ established.
 
 ## Two different, complete 455B vertex submission functions
 
-[`src/AnimationVertexFan455.cpp`](../src/AnimationVertexFan455.cpp)
-and [`src/AnimationVertexLine455.cpp`](../src/AnimationVertexLine455.cpp)
+[`src/AnimationVertexFan.cpp`](../src/AnimationVertexFan.cpp)
+and [`src/AnimationVertexLine.cpp`](../src/AnimationVertexLine.cpp)
 share the real receiver-owned **65,536×20B**
 `SpriteColoredVertex` pool and original fixed array address expression.
 Both reserve `count+1` typed records with native unsigned `JB`, flush
@@ -157,9 +157,9 @@ NONEXACT main Draw parent receive no duplicate authored game code bytes.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-corner-projector-985-vertices-455-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationCornerProjection985.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationVertexFan455.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationVertexLine455.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationCornerProjection.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationVertexFan.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationVertexLine.cpp
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

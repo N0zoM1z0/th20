@@ -21,7 +21,7 @@ ViewportState	vector_00	position	4	src/GraphicsViewportSelect285.cpp:23 eye = ve
 ViewportState	vector_0c	facing	4	src/StageResourceScript.cpp:59-66 direction commands and direction_interpolation; src/StageResourceUpdate.cpp:18-19 normalized (plus vector_48) into vector_24
 ViewportState	vector_18	up	4	src/GraphicsViewportSelect285.cpp:28 up vector of D3DXMatrixLookAtLH; src/StageResourceScript.cpp:72-79 up_interpolation; src/GraphicsViewports.cpp:37 default (0,1,0)
 ViewportState	vector_24	view_direction	4	src/StageResourceUpdate.cpp:19 normalize(facing + facing_offset); src/GraphicsViewportSelect285.cpp:22-24 look-at target = eye + vector_24; src/AnimationOperands.cpp:96-98 exposed to scripts
-ViewportState	vector_30	right	3	src/GraphicsViewportSelect285.cpp:40-41 normalized cross(view_direction, up); src/AnimationDrawMode6Setup.cpp:44 billboard axis
+ViewportState	vector_30	right	3	src/GraphicsViewportSelect285.cpp:40-41 normalized cross(view_direction, up); src/AnimationBillboardSetup.cpp:44 billboard axis
 ViewportState	vector_3c	position_offset	3	src/GraphicsViewportSelect285.cpp:23 added to position for the eye; src/StageResourceScript.cpp:141,228,254 camera sway offsets
 ViewportState	vector_48	facing_offset	3	src/StageResourceUpdate.cpp:18 added to facing before normalizing; src/StageResourceScript.cpp:232,339 sway offsets; zeroed at src/StageResourceInitialize.cpp:36
 ViewportState	bounds_11c	clip_min	3	src/GraphicsViewports.cpp:26-27 adjusted_viewport x/y as floats; src/AnimationQuadSubmit.cpp:108-111 quads entirely left/above it are culled

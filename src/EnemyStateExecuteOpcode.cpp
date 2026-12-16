@@ -1708,7 +1708,7 @@ int EnemyState::execute_opcode() {
         flags.state_bits.untargetable = static_cast<std::uint32_t>(integer_argument(0));
         break;
     case ecl_opcode::fire_line_laser: {
-        LaserType0Parameters laser;
+        LineLaserParameters laser;
         const auto selector = integer_argument(0);
         auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
 
@@ -1738,7 +1738,7 @@ int EnemyState::execute_opcode() {
     }
         break;
     case ecl_opcode::fire_infinite_laser: {
-        LaserType1Parameters laser;
+        InfiniteLaserParameters laser;
         // This case leaves the optional result destination unset.
         std::int32_t* handle_destination = nullptr;
         const auto selector = integer_argument(0);
@@ -1777,7 +1777,7 @@ int EnemyState::execute_opcode() {
     }
         break;
     case ecl_opcode::fire_beam_laser: {
-        LaserType3Parameters laser;
+        BeamLaserParameters laser;
         std::int32_t* handle_destination = nullptr;
         const auto selector = integer_argument(0);
         auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
@@ -1804,7 +1804,7 @@ int EnemyState::execute_opcode() {
     }
         break;
     case ecl_opcode::fire_curve_laser: {
-        LaserType2Parameters laser;
+        CurveLaserParameters laser;
         const auto selector = integer_argument(0);
         auto [record, metadata] = writable_shot(static_cast<std::uint32_t>(selector));
 

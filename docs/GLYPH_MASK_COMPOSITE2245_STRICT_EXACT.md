@@ -7,7 +7,7 @@ Japanese TH20 Steamless target. The original `grpfont.cpp` diagnostic path,
 GDI bitmap receiver and two pixel-format branches retain the independently
 reviewed game-authored origin. This adds one authored exact function / 2,245B.
 
-The maintained implementation is in `src/GlyphMaskComposite2245.cpp` and the
+The maintained implementation is in `src/GlyphMaskComposite.cpp` and the
 canonical unit is `glyph_composite_mask_2245` in `config/match-units.toml`.
 It uses the locked MSVC 19.44.35211 C++20 profile:
 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
@@ -78,7 +78,7 @@ without granting exactness to that child.
 The source was freshly built with `build.py --unit glyph_composite_mask_2245`.
 The complete affected scope then replayed **39/39 units from that one freshly
 built object**, using `replay-exact-units.py --source
-src/GlyphMaskComposite2245.cpp --existing-objects`. All 35 prior units remain
+src/GlyphMaskComposite.cpp --existing-objects`. All 35 prior units remain
 exact. No shared header changed, and the separate C++17 allocator owner's
 seven unchanged units retain their passing evidence.
 

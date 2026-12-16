@@ -6,7 +6,7 @@ Locked Japanese TH20 v1.00a Steamless target SHA-256
 The **1,896B/512-i386 original Card::start_spell** at `0x00487C30` creates a
 Card text task and later destroys its string capture. Rather than hiding the
 operation in an unnamed `void*` callback, a natural typed **36-byte capture**
-is now recovered as [`NativeCardTextPayload`](../src/NativeCardTextPayload.hpp):
+is now recovered as [`NativeCardTextPayload`](../src/CardTextTask.hpp):
 Card* at `+0`, a real `std::pmr::string` at `+4` and a borrowed Animation*
 at `+0x20`. It is the native payload of the original Card name/animation
 closure; no fabricated vtable, inherited class or arbitrary padding is used.
@@ -15,7 +15,7 @@ The normal C++ constructor copies its PMR string member. An empty
 out-of-line destructor invokes the standard member destructor naturally.
 The compiler also instantiates the original PMR string copy constructor;
 all three complete bodies are now maintained in one file,
-[`CardTextPayloadNative.cpp`](../src/CardTextPayloadNative.cpp).
+[`CardTextPayloadNative.cpp`](../src/CardTextTask.cpp).
 
 | Original physical head | True entire body | Native call and PE role | Parent |
 | --- | ---: | --- | --- |
@@ -60,7 +60,7 @@ are committed; no all-graph cold replay is run.
 ```sh
 scripts/repo-python scripts/verify-card-text-payload-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardTextPayloadNative.cpp
+  --source src/CardTextTask.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

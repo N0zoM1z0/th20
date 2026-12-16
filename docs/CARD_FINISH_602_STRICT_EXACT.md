@@ -4,7 +4,7 @@ Original binary: immutable Japanese TH20 Steamless v1.00a, SHA-256
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
 Game-authored `th20::Card::finish_spell` at **0x004878B0..0x00487B09** is now
 **entire 602B /172-i386 strict exact** under pinned MSVC 19.44 x86 C++20.
-The canonical source is [`CardFinishSpell602.cpp`](../src/CardFinishSpell602.cpp).
+The canonical source is [`CardFinishSpell602.cpp`](../src/CardFinishSpell.cpp).
 This supersedes the NONEXACT 577B source frontier described by
 [CORE/RECON-1000](CARD_FINISH_602_TYPED_SOURCE_AND_41_23_EXACT.md); the
 restored source, not merely its 7 accepted Card/HUD children, is now exact.
@@ -97,7 +97,7 @@ scripts/repo-python scripts/verify-card-finish602-native.py \
   --helper-object build/core1000-canonical/CardFinishStatusHelpers.obj \
   --parent-object build/core1002-canonical/CardFinishSpell602.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardFinishSpell602.cpp
+  --source src/CardFinishSpell.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

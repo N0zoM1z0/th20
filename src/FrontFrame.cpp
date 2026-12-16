@@ -22,11 +22,11 @@
 #include "Angle.hpp"
 
 namespace th20 {
-void __fastcall interrupt_animation_mode5(SprtInf* animation);
-void __fastcall interrupt_animation_mode4(SprtInf* animation);
+void __fastcall interrupt_sprite_label5(SprtInf* animation);
+void __fastcall interrupt_sprite_label4(SprtInf* animation);
 void __fastcall restart_hud_animation(SprtInf* animation);
-void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
-void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
+void __fastcall interrupt_handle_label2(const SprtID& handle);
+void __fastcall interrupt_handle_label3(const SprtID& handle);
 
 
 std::int32_t FrontInf::update() {
@@ -65,16 +65,16 @@ std::int32_t FrontInf::update() {
                 (card(0)->info_at_bottom()!=0 &&
                  player(0)->position_ref().y>constants::four_hundred_forty_eight-constants::one_hundred_twenty_eight)) {
                 front_flags.fields.timer_digits_state=hud_timer_digits_state::near_player;
-                interrupt_animation_mode5(timer_digits[0]);
-                interrupt_animation_mode5(timer_digits[1]);
+                interrupt_sprite_label5(timer_digits[0]);
+                interrupt_sprite_label5(timer_digits[1]);
             }
         } else if (front_flags.fields.timer_digits_state==hud_timer_digits_state::near_player) {
             if ((card(0)->info_at_bottom()==0 &&
                  player(0)->position_ref().y<constants::one_hundred_sixty) ||
                 (card(0)->info_at_bottom()!=0 &&
                  player(0)->position_ref().y>constants::four_hundred_forty_eight-constants::one_hundred_sixty)) {
-                interrupt_animation_mode4(timer_digits[0]);
-                interrupt_animation_mode4(timer_digits[1]);
+                interrupt_sprite_label4(timer_digits[0]);
+                interrupt_sprite_label4(timer_digits[1]);
                 front_flags.fields.timer_digits_state=hud_timer_digits_state::shown;
             }
         } else {
@@ -192,7 +192,7 @@ std::int32_t FrontInf::update() {
                 const FVector& enemy_position=enemy_controller(0)->selected(i)->position_ref();
                 if (constants::ninety_six*constants::ninety_six<=
                     geometry::squared_distance_xy(enemy_position,player_position)) {
-                    for (std::int32_t j=0;j<7;++j) cancel_animation_handle_mode2(boss_panels[i].handles[j]);
+                    for (std::int32_t j=0;j<7;++j) interrupt_handle_label2(boss_panels[i].handles[j]);
                     boss_panels[i].faded_near_player=0;
                 }
             } else {
@@ -200,7 +200,7 @@ std::int32_t FrontInf::update() {
                 const FVector& enemy_position=enemy_controller(0)->selected(i)->position_ref();
                 if (constants::eighty*constants::eighty>
                     geometry::squared_distance_xy(enemy_position,player_position)) {
-                    for (std::int32_t j=0;j<7;++j) cancel_animation_handle_mode3(boss_panels[i].handles[j]);
+                    for (std::int32_t j=0;j<7;++j) interrupt_handle_label3(boss_panels[i].handles[j]);
                     boss_panels[i].faded_near_player=1;
                 }
             }

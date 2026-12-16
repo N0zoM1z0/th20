@@ -47,10 +47,10 @@ original 578B caller's physical E8.
 
 ## Source presence, compiler comparison, and open question
 
-[`src/AsciiTextSubmit294.cpp`](../src/AsciiTextSubmit294.cpp) is a
+[`src/AsciiTextSubmit.cpp`](../src/AsciiTextSubmit.cpp) is a
 single maintained natural C++20 source for the genuine two-branch
 result protocol. It implements the existing borrowed
-[`NativeTextSubmitOwner::submit_text_44fff0`](../src/NativeAsciiTextDrawView.hpp)
+[`NativeTextSubmitOwner::submit_text_44fff0`](../src/TextTypes.hpp)
 member, copies the actual by-value 40B `std::function` through the
 native C++ runtime, invokes the two correct native core argument
 variants, and preserves the packed eight-byte EDX:EAX result in a
@@ -82,7 +82,7 @@ unaccepted-only source**.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/AsciiTextSubmit294.cpp build/core1040-probes/AsciiTextSubmit294.obj \
+  src/AsciiTextSubmit.cpp build/core1040-probes/AsciiTextSubmit294.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-ascii-text-submit294-native.py \
   --candidate-object build/core1040-probes/AsciiTextSubmit294.obj

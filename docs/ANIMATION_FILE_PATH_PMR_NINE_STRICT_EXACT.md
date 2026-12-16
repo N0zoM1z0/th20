@@ -4,7 +4,7 @@ Original immutable Japanese TH20 Steamless v1.00a executable SHA-256
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
 The game-owned **1,022B AnimationFile loader `0x0044A700`** is
 independently WHOLE STRICT EXACT under CORE/RECON-1093. Its actual
-regular C++20 source `src/AnimationFileLoad1022.cpp` naturally
+regular C++20 source `src/AnimationFileLoad.cpp` naturally
 instantiates **nine more distinct complete original physical
 compiler/runtime library function heads**. The original native
 bodies are each SHA-pinned from the immutable PE and every
@@ -98,7 +98,7 @@ binary modification was performed.
 ```sh
 scripts/repo-python scripts/verify-animation-file-path-stl-nine-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationFileLoad1022.cpp
+  --source src/AnimationFileLoad.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

@@ -12,7 +12,7 @@ Both methods use the actual `AnimationBase` interpolation members and existing
 `AnimationFlags::color_mode` three-bit field at `Animation+0x4A1`. The
 native check activates that mode only when its current value is zero;
 setting the mode unconditionally would change the game. Both algorithms are
-normal C++20 in `src/AnimationColorConfig274.cpp`, borrowing an existing
+normal C++20 in `src/AnimationColorConfig.cpp`, borrowing an existing
 Animation without allocating or constructing a duplicate runtime owner.
 
 Under pinned x86 MSVC `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl
@@ -24,7 +24,7 @@ Color3-to-triple constructors. They have independent physical original heads:
 SHA-256 `4ae1afd405670ec7f64ecece8faa0efee394d7efca63729a7f374672b962ba72`
 and `9b21e541fa2a49fabb113df8414da35476b8d8d8f55ac6046229f23f5b7789d1`.
 
-A focused `replay-exact-units.py --source src/AnimationColorConfig274.cpp`
+A focused `replay-exact-units.py --source src/AnimationColorConfig.cpp`
 performs the strict whole-object comparison, including original relocation
 destinations. The two original methods add 274 disjoint game `.text` bytes;
 their already exact interpolation and constructor callees are not counted a

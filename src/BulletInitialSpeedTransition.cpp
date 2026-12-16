@@ -1,9 +1,9 @@
-// Bullet command 0: for 16 frames, add a decaying speed boost (5 to 0) to
+// Initial speed transition (command slot 0): for 16 frames, add a decaying speed boost (5 to 0) to
 // the velocity.
 #include "Bullet.hpp"
 #include "MotionMath.hpp"
 namespace th20 {
-std::int32_t Bullet::advance_command0() {
+std::int32_t Bullet::advance_initial_speed_transition() {
     if (commands.at(0).timer.at_most(16)) {
         float remaining = 5.0f - commands.at(0).timer.fraction() * 5.0f / 16.0f;
         float length = remaining + speed;

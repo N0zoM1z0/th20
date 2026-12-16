@@ -8,7 +8,7 @@ Two independent calls in the original Enemy opcode-629 callback bosses establish
 
 ## Natural C++ owner
 
-`src/BulletTimer4D8.cpp` defines `Bullet::set_timer_4d8(float)` as a direct assignment to the real `timer_4d8` member. This is a normal C++ member function, not an assembly stub or byte-padding construct. The source is included in the focused Enemy root host and its i386 COFF object is kept separate for whole-function comparison.
+`src/BulletTimeScale.cpp` defines `Bullet::set_timer_4d8(float)` as a direct assignment to the real `timer_4d8` member. This is a normal C++ member function, not an assembly stub or byte-padding construct. The source is included in the focused Enemy root host and its i386 COFF object is kept separate for whole-function comparison.
 
 ## Native extent and relocation
 

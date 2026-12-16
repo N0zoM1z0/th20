@@ -10,7 +10,7 @@
 namespace th20 {
 extern SoundInf process_sound;
 extern GameRandom script_random;
-std::int32_t ShotInf::initialize_zero_length_mode1(std::int32_t) {
+std::int32_t ShotInf::initialize_beam_hit_each_frame(std::int32_t) {
     extent.x = 0.0f;
     process_sound.request_effect_at(sound_effect::player_beam_loop, context->player()->position_ref().x);
     auto* region = damage.resolve();
@@ -21,7 +21,7 @@ std::int32_t ShotInf::initialize_zero_length_mode1(std::int32_t) {
     flags.bits &= ~1u;
     return 0;
 }
-std::int32_t ShotInf::initialize_zero_length_mode4(std::int32_t) {
+std::int32_t ShotInf::initialize_beam_hit_every_fourth_frame(std::int32_t) {
     extent.x = 0.0f;
     process_sound.request_effect_at(sound_effect::player_beam_loop, context->player()->position_ref().x);
     auto* region = damage.resolve();

@@ -17,7 +17,7 @@ not a role-matched source-present hypothesis.
 
 ## Reconstructed gameplay
 
-The new [`src/CardDrawBoss797.cpp`](../src/CardDrawBoss797.cpp) reads
+The new [`src/CardDraw.cpp`](../src/CardDraw.cpp) reads
 the actual `Card` flag word at +`0x78`, resolves the third info-animation
 handle and retrieves its packed RGBA alpha through the independently exact
 19B Animation color getter. It prepares the existing process-owned AsciiInf
@@ -47,7 +47,7 @@ HIGHLOW sites**, with no artificial local, NOP or assembly.
 
 The three separate authored AsciiInf setters, each **25/25B whole exact**
 with 10 instructions and no relocations, are reconstructed together in
-[`src/CardDrawAsciiSetters75.cpp`](../src/CardDrawAsciiSetters75.cpp):
+[`src/CardDrawAsciiSetters.cpp`](../src/CardDrawAsciiSetters.cpp):
 
 | Native head | Source method | Original field |
 | --- | --- | --- |
@@ -86,8 +86,8 @@ To reproduce without any full-graph replay:
 
 ```sh
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardDrawBoss797.cpp \
-  --source src/CardDrawAsciiSetters75.cpp
+  --source src/CardDraw.cpp \
+  --source src/CardDrawAsciiSetters.cpp
 scripts/repo-python scripts/verify-card-draw797-and-ascii-setters-native.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

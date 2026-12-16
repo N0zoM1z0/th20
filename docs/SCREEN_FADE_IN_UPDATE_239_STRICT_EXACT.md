@@ -1,6 +1,6 @@
 # ScreenInf 239B fade-in update — strict native reconstruction
 
-The original callback at `0x00424260` is the 239-byte ScreenInf fade-in update. The complete natural C++ implementation is `src/ScreenFadeInUpdate239.cpp`.
+The original callback at `0x00424260` is the 239-byte ScreenInf fade-in update. The complete natural C++ implementation is `src/ScreenFadeInUpdate.cpp`.
 
 ## Recovered behavior
 

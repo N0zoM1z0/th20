@@ -124,6 +124,6 @@ local:ArchiveOwner::find	remaining	remaining	5	keep: src/ArchiveOwner.cpp:89 ent
 local:ScoreInf::parse	remaining	remaining	5	keep: src/ProgressFileParse.cpp:60 decoded bytes left
 local:InputButtonState::update	remaining	remaining	5	keep: src/InputState.cpp:59 bits left to shift (also update_replay :102)
 local:FrontInf::report_spell_result	remaining	remaining	5	keep: src/CardHudResult.cpp:19 score left to split into digits
-local:Bullet::advance_command0	remaining	remaining	5	keep: src/BulletCommand0.cpp:8 remaining trail length
+local:Bullet::advance_command0	remaining	remaining	5	keep: src/BulletInitialSpeedTransition.cpp:8 remaining trail length
 local:HitInf::update	remaining	remaining	5	keep: src/DamageRegion.cpp:116 lifetime timer reference
 local:AsciiInf::compact_text_queue	retained	retained	5	keep: src/AsciiFrame.cpp:18 count of lines kept by compaction

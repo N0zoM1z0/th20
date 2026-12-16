@@ -32,7 +32,7 @@ E8 `+0x45 -> 0x00450CB0`**, **zero PE HIGHLOW**, all four original
 - The result is the original output-pointer argument, as confirmed by
   the final native `mov eax,[ebp+8]` and `ret 0x18`.
 
-[`src/AnimationParticleSpawnWrapper83.cpp`](../src/AnimationParticleSpawnWrapper83.cpp)
+[`src/AnimationParticleSpawnWrapper.cpp`](../src/AnimationParticleSpawnWrapper.cpp)
 keeps one non-owning `NativeParticleSpawnFileView` ABI declaration and
 uses normal `if/else` and method forwarding. The complete original
 922B callee's semantics remain a separate reconstruction target;
@@ -57,6 +57,6 @@ No global cold replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-particle-spawn83-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleSpawnWrapper83.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleSpawnWrapper.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

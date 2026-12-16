@@ -7,7 +7,7 @@ The complete function is called by the now strictly exact 884B
 Window scheduler and the already exact 164B and 385B presenters
 on successful device Reset.
 
-Maintained source src/WindowDeviceResetStatesBoss1954.cpp is a
+Maintained source src/WindowDeviceResetStates.cpp is a
 real complete C++20 D3D9 device-state initialization procedure.
 It does **not** use a loop to fake the native individual calls:
 each required state transition is an actual independent C++ D3D9
@@ -66,7 +66,7 @@ credited for this 1,954B parent.
 Only the one new nonexact source was compiled (no canonical
 exact unit, no full cold graph):
 
-    nice -n 15 scripts/compile-probe.sh src/WindowDeviceResetStatesBoss1954.cpp build/gptweb23-window1954/WindowDeviceResetStatesBoss1954.obj /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
+    nice -n 15 scripts/compile-probe.sh src/WindowDeviceResetStates.cpp build/gptweb23-window1954/WindowDeviceResetStatesBoss1954.obj /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
     scripts/repo-python scripts/verify-window-device-reset1954-native-frontier.py
     scripts/repo-python scripts/validate-tracking.py --require-target
 

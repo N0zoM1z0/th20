@@ -41,7 +41,7 @@ is a zero-new-storage, non-owning view of the existing real
 `AnimationPoolOwner`, sharing the already exact three-list
 [`NativeRendererClassificationView.hpp`](../src/NativeRendererClassificationView.hpp)
 receiver. The full natural
-[`src/AnimationRendererClassifyDispatch347.cpp`](../src/AnimationRendererClassifyDispatch347.cpp)
+[`src/AnimationRendererClassifyDispatch.cpp`](../src/AnimationRendererClassifyDispatch.cpp)
 uses the real `NativeRendererPoolSelector`, typed C++20
 `std::lock_guard<std::recursive_mutex>` and native one-slot
 `for (view=0; view<1; ++view)` control flow. It deliberately computes
@@ -71,6 +71,6 @@ No global cold replay, whole-game build/link or playability claim.
 
 ```bash
 scripts/repo-python scripts/verify-animation-renderer-classification-dispatch347-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererClassifyDispatch347.cpp --source src/AnimationRendererClassification382394.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererClassifyDispatch.cpp --source src/AnimationRendererClassification.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

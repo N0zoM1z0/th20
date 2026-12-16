@@ -23,11 +23,11 @@ physical E8 `+0x62`, not by an inferred decompiler symbol.
 
 ## Actual native owner ABI and source recovery
 
-[`src/AsciiTextRender578.cpp`](../src/AsciiTextRender578.cpp) is a full
+[`src/AsciiTextRender.cpp`](../src/AsciiTextRender.cpp) is a full
 maintained natural C++ source for the Boss. The 8-byte result and
 16-byte quartet of Animation+0x3A8/+0x3AC/+0x3B0/+0x3B4 words have their
 own non-owning typed interface in
-[`src/NativeAsciiTextDrawView.hpp`](../src/NativeAsciiTextDrawView.hpp).
+[`src/TextTypes.hpp`](../src/TextTypes.hpp).
 The *outer* formatting method is a **variadic `__cdecl` C++ member**:
 the native owner `this` is passed on the stack with its hidden 8-byte
 return buffer. Its downstream original **294B** text submit method
@@ -119,7 +119,7 @@ replay is needed for a newly authored unaccepted source.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/AsciiTextRender578.cpp build/core1035-probes/AsciiTextRender578.obj \
+  src/AsciiTextRender.cpp build/core1035-probes/AsciiTextRender578.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-ascii-text-render578-native.py \
   --candidate-object build/core1035-probes/AsciiTextRender578.obj

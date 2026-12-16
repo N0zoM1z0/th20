@@ -52,7 +52,7 @@ first 17 E8 positions have aligned.
 The independent `scripts/verify-glyph-text-core2227-native.py` checks
 the complete 2,308B contribution, all 25 call roles, all 43 data roles,
 all 22 switch pointers, and the explicit 17 native alias groups. A
-scoped one-object rebuild of only `src/GlyphTextCore2227.cpp` strictly
+scoped one-object rebuild of only `src/GlyphTextCore.cpp` strictly
 replayed **2/2** existing 132B/23B job units. The parent remains
 SOURCE-PRESENT, NONEXACT, with zero parent-byte credit. No synthetic
 call, unused local, false data, manual NOP, ASM or padding is used.
@@ -63,7 +63,7 @@ The locked Japanese TH20 Steamless v1.00a executable (SHA-256
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`)
 contains the full text rasterizer at `0x00415830`: **2,227B /470 i386 code**,
 one original NOP, and 22 real font-switch pointers. The maintained
-[`GlyphTextCore2227.cpp`](../src/GlyphTextCore2227.cpp) is SOURCE-PRESENT
+[`GlyphTextCore2227.cpp`](../src/GlyphTextCore.cpp) is SOURCE-PRESENT
 **NONEXACT**. The earlier native-sized **2,316B whole contribution** was a prior frontier
 with 15/25 physical E8 sites and 1,566/1,956 ordinary positional bytes; it is
 superseded by the current 2,308B/17-site source frontier above. The established
@@ -139,6 +139,6 @@ Next work should first reconcile the genuine input-slot/reference and
 task-constructor-return lifetimes, then inspect the actual producer
 symbol and cleanup order. Keep the independently exact 132B constructor,
 23B destructor and 56B queue bridge unchanged, and run only the two
-exact units owned by `src/GlyphTextCore2227.cpp` when its source changes.
+exact units owned by `src/GlyphTextCore.cpp` when its source changes.
 No native source, canonical unit or tracking entry was changed by this
 research note; its replay scope is zero.

@@ -35,7 +35,7 @@ argument, even though this gray mode never reads that token. Restoring
 correctly emits the original return cleanup. No machine-level patch,
 fake padding, or fabricated return path was inserted.
 
-[`src/AnimationRibbonTrailGroupGray340.cpp`](../src/AnimationRibbonTrailGroupGray340.cpp)
+[`src/AnimationRibbonTrailGroupGray.cpp`](../src/AnimationRibbonTrailGroupGray.cpp)
 uses real native layout through the shared class and ordinary C++20
 signed loop/byte-field accesses. Pinned MSVC x86 C++20 `/Od /Ob0 /GS
 /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc` and the strict original
@@ -54,6 +54,6 @@ No unfiltered graph-wide cold replay ran.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-trail-gray340-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonTrailGroupGray340.cpp --source src/AnimationRibbonTrailGroupUpdate520.cpp --source src/AnimationRibbonTrailGroupDraw165.cpp --source src/AnimationRibbonTrailGroupCtor103.cpp --source src/AnimationRibbonTrailGroupFactory156.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonTrailGroupGray.cpp --source src/AnimationRibbonTrailGroupUpdate.cpp --source src/AnimationRibbonTrailGroupDraw.cpp --source src/AnimationRibbonTrailGroupCtor.cpp --source src/AnimationRibbonTrailGroupFactory.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

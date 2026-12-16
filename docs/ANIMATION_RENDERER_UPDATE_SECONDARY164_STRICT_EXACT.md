@@ -29,11 +29,11 @@ HIGHLOW fields**, and original seven `INT3` alignment bytes:
 | E8 `+0x6C` | `0x00449B20`, separate still nonexact native **511B** secondary list update |
 | E8 `+0x9B` | `0x005429EE`, genuine native security check |
 
-[`src/AnimationRendererUpdateSecondary164.cpp`](../src/AnimationRendererUpdateSecondary164.cpp)
+[`src/AnimationRendererUpdateSecondary.cpp`](../src/AnimationRendererUpdateSecondary.cpp)
 uses the same existing `NativeRendererPoolSelector`, typed
 `NativeSpawnRendererView` and `std::lock_guard<std::recursive_mutex>` as
 the already accepted 150B Renderer update. Its declarations live in one
-[`src/NativeAnimationRendererUpdate.hpp`](../src/NativeAnimationRendererUpdate.hpp).
+[`src/AnimationRendererUpdates.hpp`](../src/AnimationRendererUpdates.hpp).
 A natural single pinned MSVC 19.44 x86 C++20 `/Od /Ob0 /GS /Gy /Zl
 /arch:SSE2 /fp:precise /sdl /EHsc` probe produced **164B/46 original
 instructions**, all **128/128 nonrelocated bytes** and all nine
@@ -56,6 +56,6 @@ again. No full cold replay and no claim of a finished linked game.
 
 ```bash
 scripts/repo-python scripts/verify-animation-renderer-update-secondary164-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererUpdateSecondary164.cpp --source src/AnimationRendererUpdate150.cpp --source src/AnimationRendererUpdateGate59.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererUpdateSecondary.cpp --source src/AnimationRendererUpdate.cpp --source src/AnimationRendererUpdateGate.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

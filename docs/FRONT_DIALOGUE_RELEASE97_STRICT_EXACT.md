@@ -8,7 +8,7 @@ original source class/owner of that receiver remains unknown.
 
 ## Natural C++ source
 
-`src/FrontDialogueRelease97.cpp` uses a narrow non-owning
+`src/FrontDialogueRelease.cpp` uses a narrow non-owning
 `NativeFrontDialogueReleaseView` receiver. Its `release_dialogue` method:
 
 1. Returns immediately for a null Dialogue pointer.

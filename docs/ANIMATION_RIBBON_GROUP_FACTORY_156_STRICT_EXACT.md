@@ -39,7 +39,7 @@ destructor and 49B deleting wrapper are unchanged by this type revision.
 [`src/AnimationRibbonGroupFactory156.cpp`](../src/AnimationRibbonGroupFactory156.cpp)
 instantiates the ordinary `DiagnosticAllocator::allocate_object<
 NativeRibbonGroup,Animation*>` C++17 template with the same typed group
-class in [`NativeRibbonPolygonGroup.hpp`](../src/NativeRibbonPolygonGroup.hpp).
+class in [`NativeRibbonPolygonGroup.hpp`](../src/RibbonPolygonGroup.hpp).
 No manually inserted memset, invented vptr or copied native bytes is
 present. Pinned x86 MSVC 19.44 C++17 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2
 /fp:precise /sdl /EHsc` generates the entire relocated original:
@@ -63,5 +63,5 @@ code credit** until authorship is independently proven.
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-group-factory156-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonGroupFactory156.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonGroupCtor89.cpp --source src/AnimationRibbonSegmentArrayEnd19.cpp --source src/AnimationRibbonGroupUpdate140.cpp --source src/AnimationRibbonGroupDraw156.cpp --source src/AnimationRibbonSegmentDraw76.cpp --source src/AnimationRibbonSegmentDynamics538.cpp --source src/AnimationRibbonSegmentCtor60.cpp --source src/AnimationRibbonSegmentArrayCtor78.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonGroupCtor89.cpp --source src/AnimationRibbonSegmentArrayEnd19.cpp --source src/AnimationRibbonGroupUpdate.cpp --source src/AnimationRibbonGroupDraw.cpp --source src/AnimationRibbonSegmentDraw.cpp --source src/AnimationRibbonSegmentDynamics.cpp --source src/AnimationRibbonSegmentCtor60.cpp --source src/AnimationRibbonSegmentArrayCtor.cpp
 ```

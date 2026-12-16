@@ -1,6 +1,6 @@
 # ScreenInf 105B fade draw — strict native reconstruction
 
-The original callback at `0x00424F30` is now restored as natural C++ in `src/ScreenDrawFade105.cpp`.
+The original callback at `0x00424F30` is now restored as natural C++ in `src/ScreenDrawFade.cpp`.
 
 It builds the native screen rectangle from `(0, 0)` to the two signed draw-extent globals at `0x005B87F8` and `0x005B87FC`, packs `NativeScreenInf::alpha_18` into the high color byte with `field_20` in the lower 24 bits, submits through the real 1407B Graphics rectangle helper at `0x00423650`, and returns `1`.
 

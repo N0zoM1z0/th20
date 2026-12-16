@@ -7,7 +7,7 @@ Two physically separate originally source-absent **game-owned** native
 functions from the 42-slot Renderer/AnimationFile spawn and handle
 refresh protocol now have genuine C++20 source and WHOLE strict exact
 canonical replay from the **same** maintained owner:
-[`src/AnimationHandleRefresh118.cpp`](../src/AnimationHandleRefresh118.cpp).
+[`src/AnimationHandleRefresh.cpp`](../src/AnimationHandleRefresh.cpp).
 
 | Original physical head | Full original native | Original whole SHA-256 | Strict result |
 | --- | --- | --- | --- |
@@ -106,7 +106,7 @@ full-repository cold replay was run.
 ```sh
 scripts/repo-python scripts/verify-animation-handle-refresh118-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationHandleRefresh118.cpp
+  --source src/AnimationHandleRefresh.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

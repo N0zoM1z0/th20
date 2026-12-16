@@ -1,6 +1,6 @@
 # ScreenInf 128B solid draw — strict native reconstruction
 
-The original draw callback at `0x00424E00` is now reconstructed as natural C++ in `src/ScreenDrawSolid128.cpp`.
+The original draw callback at `0x00424E00` is now reconstructed as natural C++ in `src/ScreenDrawSolid.cpp`.
 
 ## Recovered behavior
 

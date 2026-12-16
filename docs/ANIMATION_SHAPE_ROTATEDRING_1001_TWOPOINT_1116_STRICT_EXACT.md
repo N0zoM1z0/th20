@@ -50,7 +50,7 @@ Neither set of native sites is inferred by solving candidate code bytes.
 ## Native source behavior restored
 
 The ordinary source
-[`src/AnimationShapeRotatedRing1001.cpp`](../src/AnimationShapeRotatedRing1001.cpp)
+[`src/AnimationShapeRotatedRing.cpp`](../src/AnimationShapeRotatedRing.cpp)
 operates directly on the pre-existing **65,536×20B fixed vertex pool**
 and genuine renderer cursor. After its real unsigned buffer-end guard
 and segment-count threshold, the source flushes the draw pool and
@@ -69,7 +69,7 @@ cursor by `2*count+2` records. It is distinct from a simple circular
 ring drawn with a single `polar2` per vertex.
 
 The natural source
-[`src/AnimationShapeTwoPoint1116.cpp`](../src/AnimationShapeTwoPoint1116.cpp)
+[`src/AnimationShapeTwoPoint.cpp`](../src/AnimationShapeTwoPoint.cpp)
 also uses the original fixed 20B vertex pool, but reserves **two**
 records and reads the original x-position anchors through two
 `float[2]` arrays. Three anchor states place the two endpoints at
@@ -131,8 +131,8 @@ game linkage/playability remains an independent open task.
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-shape-rotatedring1001-native.py
 scripts/repo-python scripts/verify-animation-shape-twopoint1116-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeRotatedRing1001.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeTwoPoint1116.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeRotatedRing.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeTwoPoint.cpp
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

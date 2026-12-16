@@ -58,7 +58,7 @@ template, not manual memset, fake `std::forward` wrapper, inline assembly,
 bytes copied from the PE or compiler-shaping locals.
 
 One canonical owner declaration is now
-[`src/NativePolygonMotionGroup.hpp`](../src/NativePolygonMotionGroup.hpp),
+[`src/PolygonMotionGroup.hpp`](../src/PolygonMotionGroup.hpp),
 shared by the original group methods and the new
 [`src/AnimationPolygonMotionGroupFactory156.cpp`](../src/AnimationPolygonMotionGroupFactory156.cpp).
 It includes the genuine three `0x3D4`-byte segment objects and actual
@@ -67,7 +67,7 @@ at `+0x04`, `+0x08`, `+0xB84`, `+0xB88`, `+0xB98`, `+0xB9C`, `+0xBA8`
 and full `sizeof == 0xBAC`. No second incompatible class is invented.
 
 The original 47B wrapper in
-[`src/AnimationPolygonMotionGroup233.cpp`](../src/AnimationPolygonMotionGroup233.cpp)
+[`src/AnimationPolygonMotionGroup.cpp`](../src/AnimationPolygonMotionGroup.cpp)
 now calls the real `process_allocator->allocate_object<...>()`; its
 `extern template` prevents a conflicting C++20 instantiation, leaving
 one legitimate C++17 factory definition. Only the source relocation
@@ -110,7 +110,7 @@ providers **301**. The game is not yet globally linked or playable.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-polygon-factory156-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonMotionGroup233.cpp --source src/AnimationPolygonMotionGroupFactory156.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonMotionGroup.cpp --source src/AnimationPolygonMotionGroupFactory156.cpp
 scripts/repo-python scripts/compare-coff-function.py --unit animation_polygon_group_factory_156
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

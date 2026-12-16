@@ -12,7 +12,7 @@
 #include "ScalarMath.hpp"
 namespace th20 {
 void __fastcall cancel_animation_handle(const SprtID&);
-void __fastcall cancel_animation_handle_mode3(const SprtID&);
+void __fastcall interrupt_handle_label3(const SprtID&);
 std::int32_t ShotInf::update_phase_beam() {
     auto* record=context->player()->shot_record(record_index);
     FVector position,offset;
@@ -49,7 +49,7 @@ std::int32_t ShotInf::update_phase_beam() {
         region->set_position(position);
     }
     if (hit_this_frame==0 && state==player_shot_state::active && contact_active==1) {
-        cancel_animation_handle_mode3(animation_handle());
+        interrupt_handle_label3(animation_handle());
         contact_active=0;
     }
     if (state==player_shot_state::active) {

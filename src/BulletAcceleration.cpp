@@ -1,12 +1,12 @@
-// Bullet commands 1 and 10: accelerate the velocity and update speed and
-// direction from it. Both share the XY velocity magnitude helper.
+// Velocity delta and target speed delta (command slots 1 and 10): accelerate
+// the velocity and update speed and direction from it. Both share the XY velocity magnitude helper.
 #include "Bullet.hpp"
 #include "ClockScalar.hpp"
 #include "ScalarMath.hpp"
 #include "BulletVelocityMagnitude.hpp"
 
 namespace th20 {
-std::int32_t Bullet::advance_command1() {
+std::int32_t Bullet::advance_velocity_delta() {
     if (commands.at(1).timer.at_least(commands.at(1).duration_or_count)) {
         command_flags.words.low &= ~4u;
         return 1;
@@ -26,7 +26,7 @@ std::int32_t Bullet::advance_command1() {
     return 0;
 }
 
-std::int32_t Bullet::advance_command10() {
+std::int32_t Bullet::advance_target_speed_delta() {
     if (commands.at(10).timer.at_least(commands.at(10).duration_or_count)) {
         command_flags.words.low &= ~2097152u;
         return 1;

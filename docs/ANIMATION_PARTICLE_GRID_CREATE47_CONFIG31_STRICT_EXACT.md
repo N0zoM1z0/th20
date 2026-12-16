@@ -26,10 +26,10 @@ HIGHLOW positions/targets and the real configuration ABI:
 | 31B E8 `+0x12` | `0x00423520` original Timer assignment zero, at group `+0x1930` |
 | 31B return | Native `ret 8`, reflecting **two present but intentionally unused** configuration arguments; return value zero |
 
-The natural [`src/AnimationParticleGridCreate47.cpp`](../src/AnimationParticleGridCreate47.cpp)
+The natural [`src/AnimationParticleGridCreate.cpp`](../src/AnimationParticleGridCreate.cpp)
 uses the genuine `DiagnosticAllocator::allocate_object<...>` with
 `extern template` and one consistent class owner; the config method
-in [`src/AnimationParticleGridConfig31.cpp`](../src/AnimationParticleGridConfig31.cpp)
+in [`src/AnimationParticleGridConfig.cpp`](../src/AnimationParticleGridConfig.cpp)
 resets the real Timer and returns zero. The two stack arguments are
 preserved in the ABI without inventing gameplay semantics for them.
 No explicit x86, inserted stack manipulation, fake NOP or copied bytes.
@@ -52,6 +52,6 @@ claimed. No full cold replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-particle-grid-create47-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridCreate47.cpp --source src/AnimationParticleGridConfig31.cpp --source src/AnimationParticleGridGroupFactory156.cpp --source src/AnimationParticleGridGroupCtor172.cpp --source src/AnimationParticleGridArrays200.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridCreate.cpp --source src/AnimationParticleGridConfig.cpp --source src/AnimationParticleGridGroupFactory.cpp --source src/AnimationParticleGridGroupCtor.cpp --source src/AnimationParticleGridArrays.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

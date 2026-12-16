@@ -2,7 +2,7 @@
 
 The original `FrontInf::set_dialogue_command` at `0x004B9740` is the 626-byte
 boss reached by Enemy ECL opcode 518. Its maintained implementation is
-`src/FrontInfDialogueCommand626.cpp` and is ordinary C++ against the real
+`src/FrontInfDialogueCommand.cpp` and is ordinary C++ against the real
 `FrontInf`, `Dialogue`, `Card`, `Graphics`, and `SoundInf` owners.
 
 ## Recovered branches

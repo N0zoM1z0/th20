@@ -55,7 +55,7 @@ accepted again**; neither is the original 13B container proxy
 `0x0040EC90` that is called by the distinct 63B vector constructor.
 
 All four new methods are naturally compiled by the actual
-[`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite2245.cpp)
+[`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite.cpp)
 program, which holds two real PMR vectors of
 [`GlyphMaskOffset`](../src/NativeGlyphMaskOffsets.hpp) for the
 game-specific glyph outline algorithm. The original template bodies
@@ -94,5 +94,5 @@ checkpoint, and no project-wide cold replay ran.
 scripts/repo-python scripts/verify-glyph-pmr-vector-lifecycle-native.py
 scripts/repo-python scripts/verify-glyph-mask-composite2245-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphMaskComposite2245.cpp
+  --source src/GlyphMaskComposite.cpp
 ```

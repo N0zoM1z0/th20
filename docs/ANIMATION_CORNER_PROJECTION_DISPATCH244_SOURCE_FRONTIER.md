@@ -1,7 +1,7 @@
 # Animation corner projection dispatcher — strict exact reconstruction
 
 The original Animation corner-mode dispatcher at `0x00445770` is now restored
-as natural C++ in `src/AnimationCornerProjectionDispatch244.cpp`. Its complete
+as natural C++ in `src/AnimationCornerProjectionDispatch.cpp`. Its complete
 native body is **244B / 79 i386 instructions**, with three real E8 calls and a
 `ret 4` member-function ABI.
 

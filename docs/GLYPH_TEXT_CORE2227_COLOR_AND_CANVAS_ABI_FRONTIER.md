@@ -92,10 +92,10 @@ color argument offsets, all source relocation roles and the table alias
 partition are checked in [`verify-glyph-text-core2227-native.py`](../scripts/verify-glyph-text-core2227-native.py).
 The former switch-only 2,316B candidate is rejected by the new
 physical-site and byte-equality verifier; matching only total length and
-switch partition is insufficient. A cold build of **only** `src/GlyphTextCore2227.cpp` preserved
+switch partition is insufficient. A cold build of **only** `src/GlyphTextCore.cpp` preserved
 the original whole exact **132B glyph job constructor and 23B destructor
 (2/2 units, one object)**. The sole header consumer
-`src/AsciiTextSubmit294.cpp` was separately compiled and passed its own
+`src/AsciiTextSubmit.cpp` was separately compiled and passed its own
 native frontier checker with unchanged 292B/104 instructions and true
 original call roles. The 56B queue bridge retains its independent strict
 receipt. No broad cold replay was run.

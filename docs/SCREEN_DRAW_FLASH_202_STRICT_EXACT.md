@@ -1,6 +1,6 @@
 # ScreenInf 202B flash draw — strict native reconstruction
 
-The original callback at `0x00424FA0` is restored as natural C++ in `src/ScreenDrawFlash202.cpp`.
+The original callback at `0x00424FA0` is restored as natural C++ in `src/ScreenDrawFlash.cpp`.
 
 ## Recovered behavior
 

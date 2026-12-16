@@ -8,7 +8,7 @@ performs exactly three operations on the native 16-byte `Timer` layout:
 2. `current_fraction += delta`
 3. `current = static_cast<std::int32_t>(current_fraction)`
 
-`Timer::add_unscaled(float)` in `src/TimerUnscaledAdvance59.cpp` is the natural
+`Timer::add_unscaled(float)` in `src/TimerUnscaledAdvance.cpp` is the natural
 C++ expression of that protocol. Its pinned MSVC x86 C++20 object is exactly
 59/59 original bytes, with zero relocations. This is intentionally separate
 from `Timer::add(float)`, which also initializes flags and applies the

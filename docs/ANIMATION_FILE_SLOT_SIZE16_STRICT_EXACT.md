@@ -16,7 +16,7 @@ x86 instructions through native `ret`, the real immediate `0x2a`,
 zero PE HIGHLOW and the genuine original 209B parent E8 site/target.
 A natural C++20 instantiation of the real maintained
 `std::array<AnimationFile*,42>` from
-[`src/AnimationFileSlotSize16.cpp`](../src/AnimationFileSlotSize16.cpp)
+[`src/AnimationFileSlotSize.cpp`](../src/AnimationFileSlotSize.cpp)
 emits all 16 original bytes without padding, inline assembly or
 manual object patching. Pinned MSVC 19.44 x86 C++20 `/Od /Ob0 /GS
 /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc` original-bound replay:
@@ -36,6 +36,6 @@ No full project cold replay or playable-game claim.
 
 ```bash
 scripts/repo-python scripts/verify-animation-file-slot-size16-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationFileSlotSize16.cpp --source src/AnimationFileSlotRelease209.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationFileSlotSize.cpp --source src/AnimationFileSlotRelease.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

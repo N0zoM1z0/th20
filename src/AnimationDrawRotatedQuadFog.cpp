@@ -1,4 +1,4 @@
-// SprtInf draw mode 7 (0x00441C00): D3DX transform, vector depth, per-lane
+// Rotated 3D quad with fog (anm_draw_mode::rotated_3d_quad_fog, 0x00441C00): D3DX transform, vector depth, per-lane
 // fog color interpolation and quad submission.
 #include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
@@ -31,9 +31,9 @@ union Mode7PackedColor {
 };
 static_assert(sizeof(Mode7PackedColor)==4);
 
-std::int32_t SprtCtrlInf::draw_simple_mode7(SprtInf* animation) {
+std::int32_t SprtCtrlInf::draw_rotated_3d_quad_fog(SprtInf* animation) {
     // Member call to the mode 7 preparation at 0x00441430.
-    prepare_simple_mode7(animation);
+    prepare_rotated_3d_quad(animation);
 
     // 0x004398D0 is a four-float zero constructor, provisionally named
     // EnemyBounds. The same 16-byte value receives the four-lane D3DX

@@ -41,9 +41,9 @@ no shortened extent or guessed relocation target is accepted.
 
 The genuine segment has **60 `Vector2` points /60 four-byte colors /60
 float radii**, total `0x3C0`, as recorded in
-[`NativeRibbonPolygonGroup.hpp`](../src/NativeRibbonPolygonGroup.hpp).
+[`NativeRibbonPolygonGroup.hpp`](../src/RibbonPolygonGroup.hpp).
 The two actual 19B end helpers are [independently exact](ANIMATION_RIBBON_ARRAY_END_HELPERS_19_STRICT_EXACT.md).
-The whole new [`src/AnimationRibbonSegmentDynamics538.cpp`](../src/AnimationRibbonSegmentDynamics538.cpp)
+The whole new [`src/AnimationRibbonSegmentDynamics.cpp`](../src/AnimationRibbonSegmentDynamics.cpp)
 models the complete original control flow:
 
 1. Iterate all 60 radii, adding real signed random displacement scaled by
@@ -62,7 +62,7 @@ An additional range-for/`NativeRibbonPointIndex` source candidate emitted
 Its complete source was preserved with a SHA-256 inventory in ignored
 `.analysis/gptweb-ribbon538-probes/superseded-range-for-544.cpp`; the
 public candidate was consolidated into the already whole-exact canonical
-`src/AnimationRibbonSegmentDynamics538.cpp`, avoiding two definitions of
+`src/AnimationRibbonSegmentDynamics.cpp`, avoiding two definitions of
 one physical native function. A real lexical scope changed it to the exact 538B/149
 while preserving the natural parameter/array semantics; no explicit assembly,
 fake return, synthetic local, byte padding, or exactness-specific conditional
@@ -89,7 +89,7 @@ program are still not proven linked, playable, or exact.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-dynamics538-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSegmentDynamics538.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSegmentDynamics.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```

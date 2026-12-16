@@ -25,9 +25,9 @@ actual `ret`, three genuine E8 site/destination pairs
 circuit and fixed return 1 are independently checked, not assumed
 from earlier Ghidra pseudo-C signatures.
 
-[`src/AnimationRendererUpdateGate59.cpp`](../src/AnimationRendererUpdateGate59.cpp)
+[`src/AnimationRendererUpdateGate.cpp`](../src/AnimationRendererUpdateGate.cpp)
 uses the existing maintained `GameController` type and the same
-[`NativeAnimationRendererUpdate`](../src/NativeAnimationRendererUpdate.hpp)
+[`NativeAnimationRendererUpdate`](../src/AnimationRendererUpdates.hpp)
 return/call ABI declaration as the 150B callee. Its *first*
 ordinary C++20 probe emitted all **59B/18-i386 and 35/35
 nonrelocated original bytes**, with the actual decorated symbols and
@@ -48,6 +48,6 @@ No full project cold replay and no claim of a fully linked/playable game.
 
 ```bash
 scripts/repo-python scripts/verify-animation-renderer-update-gate59-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererUpdateGate59.cpp --source src/AnimationRendererUpdate150.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererUpdateGate.cpp --source src/AnimationRendererUpdate.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

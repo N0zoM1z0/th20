@@ -29,7 +29,7 @@ and 14B; the real integer-return callback naturally emits **13B with no
 artificial opcode**. Both bridges hold their proper E8 destination.
 
 The native code is reconstructed as the natural C++20
-[`CardRegisterCallbacks121.cpp`](../src/CardRegisterCallbacks121.cpp) and
+[`CardRegisterCallbacks121.cpp`](../src/CardRegisterCallbacks.cpp) and
 [`CardCallbackBridges13.cpp`](../src/CardCallbackBridges13.cpp), with a
 borrowed non-allocating receiver declaration in
 [`NativeCardTickViews.hpp`](../src/NativeCardTickViews.hpp). Pinned
@@ -50,9 +50,9 @@ No full graph replay was performed.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardRegisterCallbacks121.cpp \
+  --source src/CardRegisterCallbacks.cpp \
   --source src/CardCallbackBridges13.cpp \
-  --source src/CardTickBoss875.cpp \
+  --source src/CardTick.cpp \
   --source src/CardFlag8Getter23.cpp \
   --source src/CardTickUiClear32.cpp
 scripts/repo-python scripts/verify-card-registration121-bridges13-native.py

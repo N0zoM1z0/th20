@@ -14,7 +14,7 @@ which invokes this finalizer at genuine E8 `0x0044E8F0+0x1FB` after a
 successful D3DX surface upload. The 2,745B finalizer had **no
 maintained game source** before this checkpoint. It is now
 `SOURCE-PRESENT, NONEXACT` with real C++20 in
-[`src/AnimationTextureFinalize2745.cpp`](../src/AnimationTextureFinalize2745.cpp).
+[`src/AnimationTextureFinalize.cpp`](../src/AnimationTextureFinalize.cpp).
 No original code bytes are credited for the still nonexact parent.
 
 ## The whole native four-format surface and alpha-fringe behavior
@@ -131,10 +131,10 @@ was used.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/AnimationTextureFinalize2745.cpp build/core1101-probes/AnimationTextureFinalize2745.obj \
+  src/AnimationTextureFinalize.cpp build/core1101-probes/AnimationTextureFinalize2745.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-animation-texture-finalizer2745-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationFileTextureLoad562.cpp
+  --source src/AnimationFileTextureLoad.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

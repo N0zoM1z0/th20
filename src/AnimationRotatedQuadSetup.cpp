@@ -1,4 +1,5 @@
-// SprtInf mode 7 transform and quad-corner setup: D3DX XYZ rotations and
+// Rotated 3D quad transform and corner setup, shared by rotated_3d_quad and
+// rotated_3d_quad_fog: D3DX XYZ rotations and
 // multiply, rotation sum, parent/window position accumulation, four corner
 // vectors and the renderer matrix write. Always returns 0.
 #include "AnimationProtocol.hpp"
@@ -11,7 +12,7 @@
 #include <cstdint>
 
 namespace th20 {
-std::int32_t SprtCtrlInf::prepare_simple_mode7(SprtInf* animation) {
+std::int32_t SprtCtrlInf::prepare_rotated_3d_quad(SprtInf* animation) {
     // The projection value ([ebp-0x80]) is constructed before the rotation
     // matrix ([ebp-0xC0]).
     TransformMatrix transformed;

@@ -35,8 +35,8 @@ regression passed **8/8 exact units from three cold objects**.
 ```sh
 scripts/repo-python scripts/verify-card-text-callback111-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardTextPayloadNative.cpp \
-  --source src/CardStartSpell1896.cpp \
+  --source src/CardTextTask.cpp \
+  --source src/CardStartSpell.cpp \
   --source src/CardTextCallback111.cpp
 ```
 

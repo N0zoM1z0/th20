@@ -1,6 +1,6 @@
 # ScreenInf 1318B envelope update — typed C++ reconstruction frontier
 
-The original callback at `0x004244C0` is the 1318-byte ScreenInf mode-0 frame update. Its natural C++ source is `src/ScreenEnvelopeUpdate1318.cpp`. This is a substantial gameplay/update body, not a synthetic wrapper or a leaf allocator.
+The original callback at `0x004244C0` is the 1318-byte ScreenInf mode-0 frame update. Its natural C++ source is `src/ScreenEnvelopeUpdate.cpp`. This is a substantial gameplay/update body, not a synthetic wrapper or a leaf allocator.
 
 ## Recovered behavior and owners
 

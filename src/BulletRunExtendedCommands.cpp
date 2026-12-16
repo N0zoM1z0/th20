@@ -121,7 +121,7 @@ static_assert((opcode27_type1_flags_mask & opcode27_type1_command_index_mask) ==
 static_assert((opcode27_type1_flags_mask & opcode27_type1_cancel_after_create_mask) == 0);
 static_assert((opcode27_type1_command_index_mask & opcode27_type1_cancel_after_create_mask) == 0);
 // This bit is copied to child Type-0 flag bit 0 when Infinite segments split.
-constexpr std::uint32_t laser_type1_child_segment_flag = 0x2u;
+constexpr std::uint32_t infinite_laser_child_segment_flag = 0x2u;
 // Type-0 bit 0 is the destination for the Infinite Type-1 child-segment bit.
 constexpr std::uint32_t laser_line_bullet_spawned_flag = 0x1u;
 }
@@ -129,7 +129,7 @@ constexpr std::uint32_t laser_line_bullet_spawned_flag = 0x1u;
 extern GameRandom script_random;
 extern const FVector bullet_zero_vector;
 extern std::int32_t bullet_cancel_scripts_by_color[8];
-void __fastcall interrupt_animation_mode2(SprtInf* animation);
+void __fastcall interrupt_sprite_label2(SprtInf* animation);
 void __fastcall set_animation_blend_normal(SprtInf* animation);
 void __fastcall set_animation_blend_additive(SprtInf* animation);
 void __fastcall set_animation_blend_mode_two(SprtInf* animation);
@@ -257,7 +257,7 @@ void Bullet::run_extended_commands() {
                 aim_view_index, current_angle, position,
                 aim_direction_code, aim_deviation);
             // Setup modes also select the later angle update in
-            // advance_command3. Modes 0/5 add to the current heading, 1/6
+            // advance_repeated_speed_angle. Modes 0/5 add to the current heading, 1/6
             // re-aim at the player each time, and 2/3/4 use an absolute
             // angle. Mode 7 has its own randomized speed setup and no angle
             // update. The two random setup cases and the shared setup for
@@ -451,7 +451,7 @@ void Bullet::run_extended_commands() {
                     break;
                 }
                 if ((command->int_b_word & opcode9_interrupt_animation_mode2_flag) != 0)
-                    interrupt_animation_mode2(animation);
+                    interrupt_sprite_label2(animation);
             }
             ++extended_command_index;
             continue;
@@ -511,7 +511,7 @@ void Bullet::run_extended_commands() {
             switch (static_cast<LaserCreationKind>(command->int_a_word)) {
             case LaserCreationKind::line: {
                 {
-                    LaserType0Parameters line_laser_parameters;
+                    LineLaserParameters line_laser_parameters;
                     line_laser_parameters.commands = metadata.get()->commands;
                     line_laser_parameters.position = position;
                     line_laser_parameters.type = command->int_b_word;
@@ -548,12 +548,12 @@ void Bullet::run_extended_commands() {
             }
             case LaserCreationKind::infinite: {
                 {
-                    LaserType1Parameters infinite_laser_parameters;
+                    InfiniteLaserParameters infinite_laser_parameters;
                     infinite_laser_parameters.commands = metadata.get()->commands;
                     // Packed bit 0 makes the Infinite laser follow the selected enemy.
                     infinite_laser_parameters.flags = command->int_d_word & opcode27_type1_flags_mask;
                     // Bit 1 is forwarded to Type-0 bit 0 when segments split.
-                    infinite_laser_parameters.flags |= laser_type1_child_segment_flag;
+                    infinite_laser_parameters.flags |= infinite_laser_child_segment_flag;
                     infinite_laser_parameters.position = position;
                     infinite_laser_parameters.type = command->int_b_word;
                     infinite_laser_parameters.color = command->int_c_word;

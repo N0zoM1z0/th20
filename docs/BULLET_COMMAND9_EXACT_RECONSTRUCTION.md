@@ -6,7 +6,7 @@ The independently audited **entire 226-byte native function**
 `0x0047C800..0x0047C8E1` comprises **70 x86 instructions**, with full
 native SHA-256 `b56e367e56cc464c4e42d68d9b05128a486d1bf646731a6b0ebaba4f1a43db28`.
 The original C++ identifier is inferred; the native game-owned typed body
-is maintained in `src/BulletCommand9.cpp` as `Bullet::advance_command9()`.
+is maintained in `src/BulletTranslation.cpp` as `Bullet::advance_command9()`.
 This is a whole function, not an extracted switch arm.
 
 The original code accesses real Bullet `commands.at(9)` with the native

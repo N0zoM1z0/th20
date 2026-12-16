@@ -3,7 +3,7 @@
 **Status: semantic/native evidence only; parent remains SOURCE-PRESENT, NONEXACT.**
 This note pins the original decompiler's mode35/36 expression order against the
 original PE instruction stream and the current scalar-C++ compiler probes. It
-does not promote any parent bytes or change `src/AnimationDrawBoss.cpp`.
+does not promote any parent bytes or change `src/AnimationDraw.cpp`.
 
 ## Original decompiler context
 

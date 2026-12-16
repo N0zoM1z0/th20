@@ -1,4 +1,5 @@
-// SprtInf mode 6 screen projection setup, using a 2x3x4 corner offset table.
+// Billboard screen projection, shared by draw modes billboard and
+// billboard_fog, using a 2x3x4 corner offset table.
 #include "AnimationCornerProjectionOwner.hpp"
 #include "SprtCtrlInf.hpp"
 #include "AnimationProjectionMath.hpp"
@@ -13,7 +14,7 @@
 namespace th20 {
 extern const Matrix4 animation_identity_matrix;
 
-std::int32_t SprtCtrlInf::prepare_complex_mode6(SprtInf* animation) {
+std::int32_t SprtCtrlInf::prepare_billboard(SprtInf* animation) {
     const float angle=animation->rotation_sum().z;
     const float sine=scalar_math::sine(angle);
     const float cosine=scalar_math::cosine(angle);

@@ -66,24 +66,24 @@ Values no code sets say so in their evidence column
 | `achievements_state` | 4 | Menu | [protocol-ui.tsv](semantic-name-proposals/protocol-ui.tsv) | TitleAchievements.cpp, TitleInf.cpp |
 | `anm_auto_rotate` | 6 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | BulletDrawGroup.cpp, EnemyStateFrame.cpp, PlayerShotFrame.cpp and 1 more |
 | `anm_blend_mode` | 10 | Animation | [protocol-anm.tsv](semantic-name-proposals/protocol-anm.tsv) | AnimationQuadTextureStates.cpp, BulletCommandAnimationHelpers.cpp, RenderMeshLifecycle.cpp |
-| `anm_color_mode` | 5 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | AnimationColorConfig.cpp, AnimationDrawMode6.cpp, AnimationDrawMode7.cpp and 5 more |
+| `anm_color_mode` | 5 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | AnimationColorConfig.cpp, AnimationDrawBillboardFog.cpp, AnimationDrawRotatedQuadFog.cpp and 5 more |
 | `anm_draw_mode` | 49 | Animation | [protocol-anm.tsv](semantic-name-proposals/protocol-anm.tsv) | AnimationCornerProjectionDispatch.cpp, AnimationDraw.cpp, AnimationGeometry.cpp and 6 more |
 | `anm_filter_mode` | 2 | Animation | [protocol-render-fields.tsv](semantic-name-proposals/protocol-render-fields.tsv) | AsciiGlyphRender.cpp, GraphicsPasses.cpp |
-| `anm_horizontal_anchor` | 3 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | AnimationDrawMode7Setup.cpp, AnimationShapeLineStrip.cpp, AnimationShapeRect.cpp and 6 more |
+| `anm_horizontal_anchor` | 3 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | AnimationRotatedQuadSetup.cpp, AnimationShapeLineStrip.cpp, AnimationShapeRect.cpp and 6 more |
 | `anm_opcode` | 163 | Animation | [protocol-anm.tsv](semantic-name-proposals/protocol-anm.tsv) | AnimationUpdate.cpp |
 | `anm_retirement_state` | 3 | Animation | [protocol-render-fields.tsv](semantic-name-proposals/protocol-render-fields.tsv) | Animation.cpp, AnimationBinding.cpp, AnimationDraw.cpp and 6 more |
-| `anm_rotation_order` | 6 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | AnimationDrawMode8.cpp |
+| `anm_rotation_order` | 6 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | AnimationDrawWorldMatrixQuad.cpp |
 | `anm_scale_mode` | 7 | Animation | [protocol-render-fields.tsv](semantic-name-proposals/protocol-render-fields.tsv) | AnimationCornerProjection.cpp, AnimationCornerRotated.cpp, AnimationDraw.cpp and 8 more |
 | `anm_texture_address_mode` | 3 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | AnimationQuadTextureStates.cpp |
-| `anm_texture_combine_mode` | 4 | Animation | [protocol-anm.tsv](semantic-name-proposals/protocol-anm.tsv) | AnimationDrawMesh.cpp, AnimationDrawMode8.cpp, AnimationDrawStripMode9.cpp and 24 more |
+| `anm_texture_combine_mode` | 4 | Animation | [protocol-anm.tsv](semantic-name-proposals/protocol-anm.tsv) | AnimationDrawMesh.cpp, AnimationDrawWorldMatrixQuad.cpp, AnimationDrawScreenStrip.cpp and 24 more |
 | `anm_texture_kind` | 3 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | AnimationDeviceReset.cpp |
 | `anm_update_mode` | 3 | Animation | [protocol-states.tsv](semantic-name-proposals/protocol-states.tsv) | Animation.cpp, AnimationFilePostload.cpp, AnimationFileScriptLoad.cpp and 4 more |
 | `anm_variable` | 36 | Animation | [protocol-variables.tsv](semantic-name-proposals/protocol-variables.tsv) | AnimationOperands.cpp |
-| `anm_vertical_anchor` | 3 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | AnimationDrawMode7Setup.cpp, AnimationShapeLineStrip.cpp, AnimationShapeRect.cpp and 5 more |
+| `anm_vertical_anchor` | 3 | Animation | [protocol-anm-modes.tsv](semantic-name-proposals/protocol-anm-modes.tsv) | AnimationRotatedQuadSetup.cpp, AnimationShapeLineStrip.cpp, AnimationShapeRect.cpp and 5 more |
 | `anm_viewport_placement` | 3 | Animation | [protocol-render-fields.tsv](semantic-name-proposals/protocol-render-fields.tsv) | AnimationFileSpawn.cpp, AnimationGeometry.cpp, AnimationParameters.cpp and 10 more |
 | `ascii_font` | 14 | Text | [protocol-ui.tsv](semantic-name-proposals/protocol-ui.tsv) | AsciiGlyphRender.cpp, AsciiTextQueue.cpp |
 | `back_buffer_format` | 3 | System | [protocol-render-fields.tsv](semantic-name-proposals/protocol-render-fields.tsv) | GraphicsDeviceStartup.cpp |
-| `bullet_aim_mode` | 8 | Gameplay | [protocol-bullet.tsv](semantic-name-proposals/protocol-bullet.tsv) | BulletCommand3.cpp, BulletRunExtendedCommands.cpp, LaserCurveRebuildSamples.cpp and 1 more |
+| `bullet_aim_mode` | 8 | Gameplay | [protocol-bullet.tsv](semantic-name-proposals/protocol-bullet.tsv) | BulletRepeatedSpeedAngle.cpp, BulletRunExtendedCommands.cpp, LaserCurveRebuildSamples.cpp and 1 more |
 | `bullet_command` | 34 | Gameplay | [protocol-bullet.tsv](semantic-name-proposals/protocol-bullet.tsv) | BulletEmitter.cpp, BulletRunExtendedCommands.cpp, LaserCurveRunCommands.cpp and 2 more |
 | `bullet_spread_pattern` | 13 | Gameplay | [protocol-gameplay.tsv](semantic-name-proposals/protocol-gameplay.tsv) | BulletEmitter.cpp |
 | `bullet_state` | 6 | Gameplay | [protocol-gameplay.tsv](semantic-name-proposals/protocol-gameplay.tsv) | BulletActiveLoop.cpp, BulletCancel.cpp, BulletCancellation.cpp and 12 more |

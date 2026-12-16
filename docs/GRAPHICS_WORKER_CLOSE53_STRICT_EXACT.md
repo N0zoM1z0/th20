@@ -10,7 +10,7 @@ The subsequent [Game startup checkpoint](GAME_STAGE_START_EXACT.md) makes
 Its definition, four source consumers and verifier migrate together; the
 complete native code and relocation destinations remain unchanged.
 
-Maintained src/GraphicsWorkerClose53.cpp uses the authentic Graphics
+Maintained src/GraphicsWorkerClose.cpp uses the authentic Graphics
 owner. It reports the original SyncCloseSubThread diagnostic string
 from physical 0x00571E48, then operates on the real Worker at
 Graphics+0xD90 using close_and_detach and close_and_join. The source
@@ -26,7 +26,7 @@ diagnostic-string pointer, and 37/37 ordinary bytes.
 
 Only this newly changed source was cold replayed:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/GraphicsWorkerClose53.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/GraphicsWorkerClose.cpp
     scripts/repo-python scripts/verify-graphics-worker-close53-native.py
 
 One new distinct game-authored original exact head /53 bytes.

@@ -37,9 +37,9 @@ accepted* original folded 20B ordinary destructor, and E8 `+0x20 ->
 
 ## Natural source and full original-byte match
 
-[`src/NativeParticleGridGroup.hpp`](../src/NativeParticleGridGroup.hpp)
+[`src/ParticleGridGroup.hpp`](../src/ParticleGridGroup.hpp)
 holds one layout-asserted polymorphic class with real arrays and Timer.
-The natural [`src/AnimationParticleGridGroupCtor172.cpp`](../src/AnimationParticleGridGroupCtor172.cpp)
+The natural [`src/AnimationParticleGridGroupCtor.cpp`](../src/AnimationParticleGridGroupCtor.cpp)
 expresses ordinary base and member initialization, with the integer stage array
 value-initialized to zero. There is no manual memset, fake vptr, C++
 assembly or artificial byte padding. Both distinct array constructors
@@ -87,6 +87,6 @@ No unfiltered full cold replay occurred.
 
 ```bash
 scripts/repo-python scripts/verify-animation-particle-grid-group-ctor172-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridGroupCtor172.cpp --source src/AnimationParticleGridArrays200.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridGroupCtor.cpp --source src/AnimationParticleGridArrays.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

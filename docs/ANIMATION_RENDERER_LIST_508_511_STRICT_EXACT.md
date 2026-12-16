@@ -20,9 +20,9 @@ the corresponding original function and remain strict exact after migration.
 ## Genuine C++ algorithm and compiler class-key repair
 
 The maintained parent sources are
-[`src/AnimationRendererListUpdate508.cpp`](../src/AnimationRendererListUpdate508.cpp)
+[`src/AnimationRendererListUpdate.cpp`](../src/AnimationRendererListUpdate.cpp)
 and
-[`src/AnimationRendererListUpdate511.cpp`](../src/AnimationRendererListUpdate511.cpp).
+[`src/AnimationRendererListUpdateSecondary.cpp`](../src/AnimationRendererListUpdateSecondary.cpp).
 They both implement the real **two-pass deferred retirement** protocol:
 clear `Animation+0x554/+0x550` on each live element; queue animations in
 native state `+0x570==1`, or animations whose state is zero and whose VM

@@ -28,7 +28,7 @@ shared by this forwarder and the already exact 124B callee. Its
 `static_assert(offsetof(AnimationBase,interpolation_8c)==0x8C)` ties
 the original member address to the real `Animation` source layout;
 there is no second vtable or allocator. The actual natural
-[`src/AnimationParticleInterpolationForward57.cpp`](../src/AnimationParticleInterpolationForward57.cpp)
+[`src/AnimationParticleInterpolationForward.cpp`](../src/AnimationParticleInterpolationForward.cpp)
 computes this byte offset directly without introducing an unnecessary
 intermediate Animation pointer local. The first semantically similar
 source using two local owner/pointer variables emitted **64B** and was
@@ -51,6 +51,6 @@ This credits **one new original game-authored whole exact function /
 
 ```bash
 scripts/repo-python scripts/verify-animation-particle-interpolation-forward57-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleInterpolationForward57.cpp --source src/AnimationParticleInterpolationConfig124.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleInterpolationForward.cpp --source src/AnimationParticleInterpolationConfig.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

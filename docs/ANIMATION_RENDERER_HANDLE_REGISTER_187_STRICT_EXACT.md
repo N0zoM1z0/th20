@@ -37,7 +37,7 @@ invented API names.
 
 ## Source reconstruction and the essential actual C++ operator
 
-[`src/NativeRendererPoolRegister.hpp`](../src/NativeRendererPoolRegister.hpp)
+[`src/HandleGeneration.hpp`](../src/HandleGeneration.hpp)
 is a single non-owning view shared with all four Renderer spawn sources.
 It records the independently observed 0x07D40E88 counter offset with
 an explicitly **unclassified prefix** of bytes and a four-byte counter
@@ -48,7 +48,7 @@ zero-comparison and generation-bit read. These are supported by the
 original callee instructions, rather than mistaken Ghidra labels.
 
 The natural whole
-[`src/AnimationRendererHandleRegister187.cpp`](../src/AnimationRendererHandleRegister187.cpp)
+[`src/AnimationRendererHandleRegister.cpp`](../src/AnimationRendererHandleRegister.cpp)
 uses ordinary object/member operations and existing `AnimationHandle`
 assignment. The first direct `counter.intersect_mask(0xFFFF)` source
 compiled to **195B/58 i386**, introducing a surplus pointer temporary;
@@ -83,6 +83,6 @@ remain unfinished. No global cold replay was performed.
 
 ```bash
 scripts/repo-python scripts/verify-animation-renderer-handle-register187-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererHandleRegister187.cpp --source src/AnimationSpawnRendererFourModes.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererHandleRegister.cpp --source src/AnimationSpawnRendererFourModes.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

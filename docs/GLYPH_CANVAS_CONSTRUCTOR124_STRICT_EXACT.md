@@ -18,7 +18,7 @@ actual E8 `+0x89`. Both parents remain physically separate from the
 
 ## Native object layout and true source initialization
 
-The maintained [`NativeGlyphCanvasStorage`](../src/NativeGlyphCanvasStorage.hpp)
+The maintained [`NativeGlyphCanvasStorage`](../src/AflDIB.hpp)
 is a genuine **0x124-byte storage owner**, distinct from the previously
 borrowed-method-only `NativeGlyphCanvasView`. The first **0x100 bytes
 exist in the original allocation** but their full glyph/render state

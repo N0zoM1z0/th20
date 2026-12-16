@@ -33,7 +33,7 @@ extern InputButtonState* process_input_views[4];
 namespace {
 std::int32_t player_dialogue_scripts[2] = {66, 77};
 }
-void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
+void __fastcall interrupt_handle_label3(const SprtID& handle);
 StageClearInf* create_stage_clear(std::int32_t index);
 
 namespace dialogue_frame {
@@ -189,7 +189,7 @@ std::int32_t MsgInf::execute_frame() {
             const int index = DIALOGUE_ARGUMENT(std::int32_t, 0);
             if (index == 0) {
                 portraits[index] = player(0)->animation_file_ref()->spawn(nullptr, player_dialogue_scripts[session.primary_profile_kind()], -1, nullptr);
-                portraits[index].interrupt_offset_7((index + (player_record(0)->main_stone_value() / 2) * 10) + 10);
+                portraits[index].interrupt_from_label7((index + (player_record(0)->main_stone_value() / 2) * 10) + 10);
             } else {
                 portraits[index] = enemy_controller(0)->animation_file(current_stage_definition->animation_groups[index].scripts.dialogue_portrait.words[StageAnimationReference::File])->spawn(
                     nullptr, current_stage_definition->animation_groups[index].scripts.dialogue_portrait.words[StageAnimationReference::Script], -1, nullptr);
@@ -267,7 +267,7 @@ std::int32_t MsgInf::execute_frame() {
                     pause_menu_event3(portraits[i]);
                 }
             }
-            cancel_animation_handle_mode2(unspawned_speaker_handle);
+            interrupt_handle_label2(unspawned_speaker_handle);
             speaker = msg_speaker::player;
             first_line.resolve()->position_offset_ref().y = 0.0f;
             second_line.resolve()->position_offset_ref().y = 0.0f;
@@ -286,7 +286,7 @@ std::int32_t MsgInf::execute_frame() {
                     pause_menu_event3(portrait_overlays[i]);
                 }
             }
-            cancel_animation_handle_mode3(unspawned_speaker_handle);
+            interrupt_handle_label3(unspawned_speaker_handle);
             speaker = msg_speaker::enemy;
             first_line.resolve()->position_offset_ref().y = 0.0f;
             second_line.resolve()->position_offset_ref().y = 0.0f;
@@ -297,7 +297,7 @@ std::int32_t MsgInf::execute_frame() {
             flags.alternate_font = 0;
             break;
         case msg_opcode::set_speaker:
-            cancel_animation_handle_mode3(unspawned_speaker_handle);
+            interrupt_handle_label3(unspawned_speaker_handle);
             speaker = DIALOGUE_ARGUMENT(std::int32_t, 0);
             first_line.resolve()->position_offset_ref().y = 0.0f;
             second_line.resolve()->position_offset_ref().y = 0.0f;
@@ -312,7 +312,7 @@ std::int32_t MsgInf::execute_frame() {
                 pause_menu_event3(portraits[i]);
                 pause_menu_event3(portrait_overlays[i]);
             }
-            cancel_animation_handle_mode3(unspawned_speaker_handle);
+            interrupt_handle_label3(unspawned_speaker_handle);
             speaker = msg_speaker::narrator;
             first_line.resolve()->position_offset_ref().y = 0.0f;
             second_line.resolve()->position_offset_ref().y = 0.0f;
@@ -327,13 +327,13 @@ std::int32_t MsgInf::execute_frame() {
             break;
         case msg_opcode::set_player_expression:
             {
-                portraits[DIALOGUE_ARGUMENT(std::int32_t, 1)].interrupt_offset_7(
+                portraits[DIALOGUE_ARGUMENT(std::int32_t, 1)].interrupt_from_label7(
                     DIALOGUE_ARGUMENT(std::int32_t, 0) + 10 + (player_record(0)->main_stone_value() / 2) * 10);
             }
             break;
         case msg_opcode::set_enemy_expression:
             {
-                portrait_overlays[DIALOGUE_ARGUMENT(std::int32_t, 1)].interrupt_offset_7(DIALOGUE_ARGUMENT(std::int32_t, 0) + 10);
+                portrait_overlays[DIALOGUE_ARGUMENT(std::int32_t, 1)].interrupt_from_label7(DIALOGUE_ARGUMENT(std::int32_t, 0) + 10);
             }
             break;
         case msg_opcode::wait_input:

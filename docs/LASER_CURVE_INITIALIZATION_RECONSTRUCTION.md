@@ -7,7 +7,7 @@ canonical units.
 
 The native Type2 parameter assignment returns a
 `LaserType2Parameters` **by value**, not by reference. Its complete 278-byte,
-94-instruction body is reconstructed in `src/LaserType2ParametersAssign.cpp`.
+94-instruction body is reconstructed in `src/CurveLaserParametersAssign.cpp`.
 The pinned x86 MSVC C++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:strict /sdl
 /EHsc profile reproduces the whole contribution.
 

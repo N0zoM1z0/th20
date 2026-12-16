@@ -1,6 +1,6 @@
 # ScreenInf 172B hold draw — strict native reconstruction
 
-The original callback at `0x00424E80` is restored as natural C++ in `src/ScreenDrawHold172.cpp`.
+The original callback at `0x00424E80` is restored as natural C++ in `src/ScreenDrawHold.cpp`.
 
 ## Recovered behavior
 

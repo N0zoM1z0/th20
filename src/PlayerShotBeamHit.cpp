@@ -11,7 +11,7 @@
 #include "ScalarMath.hpp"
 namespace th20 {
 extern const FVector shot_origin;
-void __fastcall cancel_animation_handle_mode2(const SprtID&);
+void __fastcall interrupt_handle_label2(const SprtID&);
 void shot_hit_notification(std::int32_t value);
 namespace geometry {
 void beam_circle_intersections(float&,float&,const FVector&,float,const FVector&,float);
@@ -20,7 +20,7 @@ std::int32_t ShotInf::hit_beam(const FVector& position,const Vector2* size,float
     auto* record=context->player()->shot_record(record_index);
     hit_this_frame=1;
     if (contact_active==0) {
-        cancel_animation_handle_mode2(animation_handle());
+        interrupt_handle_label2(animation_handle());
         contact_active=1;
     }
     if (size==nullptr) {

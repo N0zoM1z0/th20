@@ -40,7 +40,7 @@ and every original relocation field before comparing a compiled object:
 | `+0x63` | DIR32 | `0x005C4D40+0xEC` presentation format member |
 
 The source is natural
-[`src/AnimationRenderTarget139.cpp`](../src/AnimationRenderTarget139.cpp),
+[`src/AnimationRenderTarget.cpp`](../src/AnimationRenderTarget.cpp),
 using the actual SDK's `IDirect3DDevice9::CreateTexture`, not a handwritten
 vtable dispatch or fabricated return. Locked MSVC 19.44 x86 C++20
 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc` produces the
@@ -64,6 +64,6 @@ link/playability. No full-graph cold replay ran.
 scripts/repo-python scripts/verify-animation-texture-creator-native.py \
   --variant target --candidate-object build/core997-canonical/AnimationRenderTarget139.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationRenderTarget139.cpp
+  --source src/AnimationRenderTarget.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

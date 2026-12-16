@@ -62,7 +62,7 @@ the original group vtable entries (49B destructor, exact 140B tick, exact
 ## Natural source and exact whole compiled contributions
 
 The canonical original class declaration
-[`src/NativePolygonSegmentSlot.hpp`](../src/NativePolygonSegmentSlot.hpp)
+[`src/PolygonSegment.hpp`](../src/PolygonSegment.hpp)
 replaces its older opaque 980B byte array with the three independently
 attested `std::array` fields. The original game 60B source is simply:
 
@@ -120,7 +120,7 @@ is not yet linked or playable.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-polygon-segment-construction-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonSegmentCtor60.cpp --source src/AnimationPolygonMotionGroup233.cpp --source src/AnimationPolygonPalette120.cpp --source src/AnimationPolygonDynamics827.cpp --source src/AnimationPolygonMotionGroupFactory156.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonSegmentCtor60.cpp --source src/AnimationPolygonMotionGroup.cpp --source src/AnimationPolygonPalette.cpp --source src/AnimationPolygonDynamics.cpp --source src/AnimationPolygonMotionGroupFactory156.cpp
 scripts/repo-python scripts/compare-coff-function.py --unit animation_polygon_segment_ctor_60
 scripts/repo-python scripts/compare-coff-function.py --unit animation_polygon_color_array_ctor_75
 scripts/repo-python scripts/validate-tracking.py --require-target

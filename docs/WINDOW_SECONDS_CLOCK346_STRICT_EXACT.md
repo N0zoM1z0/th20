@@ -5,7 +5,7 @@ a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897.
 Its complete WindowState clock function at 0x0041CB10 has original SHA-256
 0ca56b4953b8cd383b37eeab4cf3798be6abcfb7cda1b0210f694d5818598538
 and comprises **346B / 79 i386 instructions / 8 E8 / 19 PE HIGHLOW**.
-The new real source is **src/WindowSecondsClock346.cpp**.
+The new real source is **src/WindowSecondsClock.cpp**.
 
 The code locks the existing LockRegistry slot 5 and selects between two
 real timing backends. The high-precision branch samples
@@ -53,7 +53,7 @@ Only this changed source was cold rebuilt, not the entire graph:
 
 Reproduce:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowSecondsClock346.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowSecondsClock.cpp
     scripts/repo-python scripts/verify-window-seconds-clock346-native.py
     scripts/repo-python scripts/validate-tracking.py --require-target
 

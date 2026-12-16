@@ -1042,7 +1042,7 @@ this is not an exactness claim.
 ## 2026-11-24 source checkpoint: typed variable-length instruction header
 
 The 39,470B native boss is **SOURCE-PRESENT, NONEXACT** in
-`src/AnimationUpdate39470.cpp`. `src/AnmInstruction.hpp` models the native
+`src/AnimationUpdate.cpp`. `src/AnmInstruction.hpp` models the native
 fixed header: signed opcode at `+0`, unsigned byte advance at `+2`, signed
 frame at `+4`, and operand flags at `+6`. `first_operand` at `+8` anchors the
 variable-width operand stream; the byte-advance field, not `sizeof`, advances
@@ -1148,7 +1148,7 @@ Its immutable PE body SHA-256 is
 
 ## Natural C++ implementation
 
-`src/AnimationUpdate39470.cpp` defines the actual
+`src/AnimationUpdate.cpp` defines the actual
 `std::int32_t Animation::update()` member. It compiles with the locked MSVC
 19.44 x86 C++20 profile and contains no handwritten assembly, naked
 functions, NOP padding, dummy memory accesses, or fake code-size fillers.

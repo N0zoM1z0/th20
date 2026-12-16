@@ -22,7 +22,7 @@ bytes, original five-byte alignment, and all real PE relocation roles:
 | E8 `+0x33` | `0x0040BC20` | Native EH-vector constructor iterator |
 | Parent E8 `0x0045DF00` | `0x0045DE30` | Original whole-exact 103B trail group ctor invokes this body |
 
-[`src/AnimationRibbonTrailColorArrayCtor75.cpp`](../src/AnimationRibbonTrailColorArrayCtor75.cpp)
+[`src/AnimationRibbonTrailColorArrayCtor.cpp`](../src/AnimationRibbonTrailColorArrayCtor.cpp)
 uses ordinary `std::construct_at(&std::array<AnimationHandle,64>)`
 in C++20 to instantiate the compiler's actual array constructor, not
 a handcrafted ABI shim. Pinned MSVC 19.44 x86 `/Od /Ob0 /GS /Gy
@@ -45,6 +45,6 @@ were used.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-trail-color75-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonTrailColorArrayCtor75.cpp --source src/AnimationRibbonTrailGroupCtor103.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonTrailColorArrayCtor.cpp --source src/AnimationRibbonTrailGroupCtor.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

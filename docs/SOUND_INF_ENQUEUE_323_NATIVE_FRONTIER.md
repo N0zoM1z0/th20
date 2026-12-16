@@ -15,7 +15,7 @@ Boss at `0x004B9740`.
 - If all 31 usable entries are occupied, leave the queue unchanged.
 - Preserve the native trailing 5-byte no-op diagnostic hook at `0x0040C6B0`; the source reuses the existing `ecl_diagnostic_hint` symbol, without duplicating or crediting the folded helper.
 
-The maintained implementation is `src/SoundInfEnqueue323.cpp`. It uses the
+The maintained implementation is `src/SoundInfEnqueue.cpp`. It uses the
 actual `SoundInf::commands` member and a narrow
 `NativeSoundCommandArrayView` to preserve the original repeated subscript
 calls. The view's `operator[]` at `0x004260D0` is a separate 23-byte strict

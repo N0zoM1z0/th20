@@ -143,12 +143,12 @@ assertion. No full-project cold replay was run.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/GlyphMaskComposite2245.cpp build/core1080-probes/GlyphMaskComposite2245.obj \
+  src/GlyphMaskComposite.cpp build/core1080-probes/GlyphMaskComposite2245.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-glyph-mask-offset-array2-native.py \
   --candidate-object build/core1080-probes/GlyphMaskComposite2245.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphMaskComposite2245.cpp
+  --source src/GlyphMaskComposite.cpp
 ```
 
 ## CORE/RECON-1081 — nine deeper original PMR vector children now exact

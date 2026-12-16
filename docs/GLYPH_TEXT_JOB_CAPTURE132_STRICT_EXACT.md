@@ -38,7 +38,7 @@ it into the actual 40B member, and leaving the genuinely unwritten
 exact one original E8 site/target under pinned MSVC 19.44 i386 C++20
 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
 The accepted maintained body is the `NativeGlyphRenderJob` constructor
-in [`GlyphTextCore2227.cpp`](../src/GlyphTextCore2227.cpp). The compiler
+in [`GlyphTextCore2227.cpp`](../src/GlyphTextCore.cpp). The compiler
 spelling of the 0x58B closure owner is still provisional; no fake
 executable data, helper body or opcode transplant is used.
 
@@ -71,8 +71,8 @@ successful whole-game linkage.
 ```sh
 scripts/repo-python scripts/verify-glyph-text-job-capture132-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphTextCore2227.cpp \
-  --source src/AsciiTextRender578.cpp
+  --source src/GlyphTextCore.cpp \
+  --source src/AsciiTextRender.cpp
 ```
 
 ## CORE/RECON-1060 — job submission lifetime corrected without changing capture

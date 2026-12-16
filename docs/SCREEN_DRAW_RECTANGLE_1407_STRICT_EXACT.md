@@ -1,6 +1,6 @@
 # Graphics rectangle submission — 1407B strict native reconstruction
 
-The original 1407-byte Graphics rectangle routine at `0x00423650` is restored as natural C++ in `src/ScreenDrawRectangle1407.cpp`.
+The original 1407-byte Graphics rectangle routine at `0x00423650` is restored as natural C++ in `src/ScreenDrawRectangle.cpp`.
 
 ## Recovered behavior
 

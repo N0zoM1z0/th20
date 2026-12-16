@@ -20,19 +20,19 @@ ExtendedCommand& LaserExtendedCommands::at(std::int32_t index) {
     return slots[index];
 }
 
-std::int32_t LaserDataInf::advance_command1() { return 0; }
-std::int32_t LaserDataInf::advance_command10() { return 0; }
-std::int32_t LaserDataInf::advance_command2() { return 0; }
-std::int32_t LaserDataInf::advance_command3() { return 0; }
-std::int32_t LaserDataInf::advance_command0() { return 0; }
-std::int32_t LaserDataInf::advance_command3_fixed_angle() { return 0; }
-std::int32_t LaserDataInf::advance_command3_aimed() { return 0; }
+std::int32_t LaserDataInf::advance_velocity_delta() { return 0; }
+std::int32_t LaserDataInf::advance_target_speed_delta() { return 0; }
+std::int32_t LaserDataInf::advance_speed_angle_delta() { return 0; }
+std::int32_t LaserDataInf::advance_repeated_speed_angle() { return 0; }
+std::int32_t LaserDataInf::advance_initial_speed_transition() { return 0; }
+std::int32_t LaserDataInf::advance_repeated_speed_angle_fixed() { return 0; }
+std::int32_t LaserDataInf::advance_repeated_speed_angle_aimed() { return 0; }
 std::int32_t LaserDataInf::reflect_at_bounds() { return 0; }
 std::int32_t LaserDataInf::wrap_screen() { return 0; }
 std::int32_t LaserDataInf::unused_command_stepper() { return 0; }
 LaserDataInf* LaserDataInf::clone() { return nullptr; }
 
-std::int32_t LaserLineInf::advance_command1() {
+std::int32_t LaserLineInf::advance_velocity_delta() {
     if (commands.at(1).timer.at_least(commands.at(1).duration_or_count)) {
         active_command_words.low &= ~4u;
         return 1;
@@ -52,7 +52,7 @@ std::int32_t LaserLineInf::advance_command1() {
 }
 
 // The Curve body is identical and folds with the Line body at 0x004D58D0.
-std::int32_t LaserCurveInf::advance_command1() {
+std::int32_t LaserCurveInf::advance_velocity_delta() {
     if (commands.at(1).timer.at_least(commands.at(1).duration_or_count)) {
         active_command_words.low &= ~4u;
         return 1;
@@ -71,7 +71,7 @@ std::int32_t LaserCurveInf::advance_command1() {
     return 0;
 }
 
-std::int32_t LaserLineInf::advance_command10() {
+std::int32_t LaserLineInf::advance_target_speed_delta() {
     if (commands.at(10).timer.at_least(commands.at(10).duration_or_count)) {
         active_command_words.low &= ~2097152u;
         return 1;
@@ -90,7 +90,7 @@ std::int32_t LaserLineInf::advance_command10() {
     return 0;
 }
 
-std::int32_t LaserCurveInf::advance_command2() {
+std::int32_t LaserCurveInf::advance_speed_angle_delta() {
     if (commands.at(2).timer.at_least(commands.at(2).duration_or_count)) {
         active_command_words.low &= ~8u;
         return 1;
@@ -107,7 +107,7 @@ std::int32_t LaserCurveInf::advance_command2() {
     return 0;
 }
 
-std::int32_t LaserLineInf::advance_command3() {
+std::int32_t LaserLineInf::advance_repeated_speed_angle() {
     float new_speed;
     if (commands.at(3).timer.at_least(commands.at(3).duration_or_count)) {
         if (parameters.motion_sound >= 0) process_sound.request_effect(parameters.motion_sound, 0);
@@ -133,7 +133,7 @@ std::int32_t LaserLineInf::advance_command3() {
     return 0;
 }
 
-std::int32_t LaserCurveInf::advance_command3() {
+std::int32_t LaserCurveInf::advance_repeated_speed_angle() {
     float new_speed;
     if (commands.at(3).timer.at_least(commands.at(3).duration_or_count)) {
         if (parameters.motion_sound >= 0) process_sound.request_effect(parameters.motion_sound, 0);
@@ -159,7 +159,7 @@ std::int32_t LaserCurveInf::advance_command3() {
     return 0;
 }
 
-std::int32_t LaserCurveInf::advance_command7() {
+std::int32_t LaserCurveInf::advance_homing_velocity() {
     if (commands.at(7).timer.at_least(commands.at(7).duration_or_count)) {
         active_command_words.low &= ~0x80000000u;
         return 1;
@@ -179,7 +179,7 @@ std::int32_t LaserCurveInf::advance_command7() {
     return 0;
 }
 
-std::int32_t LaserCurveInf::advance_command11() {
+std::int32_t LaserCurveInf::advance_edge_lifetime() {
     commands.at(11).timer--;
     if (commands.at(11).timer.at_most(0)) {
         active_command_words.low &= ~0x100u;

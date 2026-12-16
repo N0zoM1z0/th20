@@ -5,7 +5,7 @@ Japanese Steamless TH20 v1.00a original 0x004DA1F0:
 6f96ef09b5688b5ca16322fd909a925ac579bbc15e3f7e817c0aa7fd798a0a2c.
 The original body contains **seven genuine E8 and twenty PE
 HIGHLOW fields**. Maintained game source:
-src/GraphicsCameraMatrixBoss846.cpp, using the existing
+src/GraphicsCameraMatrix.cpp, using the existing
 NativeGraphicsModeAction and real ViewportState owners.
 
 This Boss builds actual camera Vector3 eye, target and up vectors
@@ -45,7 +45,7 @@ replaying **846/846B exact**.
 
 Only the changed file was cold replayed:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/GraphicsCameraMatrixBoss846.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/GraphicsCameraMatrix.cpp
     scripts/repo-python scripts/verify-graphics-camera-matrix846-native.py
 
 The 194B D3D9 transform stage and 284B Graphics viewport

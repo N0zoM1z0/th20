@@ -8,7 +8,7 @@ The previously source-absent original Renderer ANM preload method
 game-authored function, original SHA-256
 `a802bfc6ec01c915d6c382ed0d6ed9c6098f5865507900690495871f8a50cb7d`.
 It has natural maintained C++20 source in
-[`src/AnimationFilePreload269.cpp`](../src/AnimationFilePreload269.cpp)
+[`src/AnimationFilePreload.cpp`](../src/AnimationFilePreload.cpp)
 using a non-allocating Renderer type view and all previously verified
 real `AnimationFile`, `DiagnosticAllocator`, `LockRegistry` and
 `DiagnosticLog` interfaces. It genuinely performs the allocation,
@@ -118,7 +118,7 @@ link/play, and no project-wide cold replay was run.
 ```sh
 scripts/repo-python scripts/verify-animation-file-preload269-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationFilePreload269.cpp
+  --source src/AnimationFilePreload.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

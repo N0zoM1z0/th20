@@ -37,8 +37,8 @@ extra whole-parent authored-byte credit is claimed.
 Scoped canonical replays (four independent cold objects):
 
 ```sh
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/BombPulseAnimationCallback20.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/BombPulseAnimationUpdate39.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/BombPulseAnimationPositionRelay33.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/BombPulseAnimationPoolPosition40.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/BombPulseAnimationCallback.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/BombPulseAnimationUpdate.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/BombPulseAnimationPositionRelay.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/BombPulseAnimationPoolPosition.cpp
 ```

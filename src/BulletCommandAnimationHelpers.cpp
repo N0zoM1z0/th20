@@ -17,7 +17,7 @@ void __fastcall set_animation_blend_mode_two(SprtInf* animation) {
     animation->base.flags.modes.blend_mode = anm_blend_mode::subtractive;
 }
 
-void __fastcall interrupt_animation_mode2(SprtInf* animation) {
+void __fastcall interrupt_sprite_label2(SprtInf* animation) {
     animation->interrupt(2);
 }
 

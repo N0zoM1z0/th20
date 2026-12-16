@@ -1,4 +1,5 @@
-// SprtInf mode 6 renderer. Uses the mode 6 projection setup, the depth helper
+// Billboard with fog (anm_draw_mode::billboard_fog). Uses the billboard
+// projection setup, the depth helper
 // and the shared quad submission path.
 #include "AnimationProtocol.hpp"
 #include "FloatConstants.hpp"
@@ -36,8 +37,8 @@ static_assert(sizeof(Mode6PackedColor)==4);
     (value).lanes.alpha=multiply_color_normalized((value).lanes.alpha,(other).lanes.alpha); \
 }
 
-std::int32_t SprtCtrlInf::draw_complex_mode6(SprtInf* animation) {
-    if (prepare_complex_mode6(animation)) return -1;
+std::int32_t SprtCtrlInf::draw_billboard_fog(SprtInf* animation) {
+    if (prepare_billboard(animation)) return -1;
 
     FVector camera_vector;
     const float fog_span=process_graphics.current_viewport->fog.near_distance-

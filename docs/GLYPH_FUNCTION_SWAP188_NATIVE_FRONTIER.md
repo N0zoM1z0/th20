@@ -97,7 +97,7 @@ complete units. The old `core1075-canonical` pump object/receipt are preserved.
 
 ```sh
 nice -n15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphTextQueuePump254.cpp --existing-objects
+  --source src/GlyphTextQueuePump.cpp --existing-objects
 nice -n15 scripts/repo-python scripts/replay-exact-units.py \
   --source src/GlyphTaskAllocatorConstruct.cpp --existing-objects
 nice -n15 scripts/repo-python scripts/verify-glyph-func-swap188-native.py

@@ -8,8 +8,8 @@ A null resolved animation returns without mutating the handle.
 
 ## Natural C++ source
 
-- `src/AnimationHandleSetFlag0Recursive.hpp`
-- `src/AnimationHandleSetFlag0Recursive.cpp`
+- `src/AnimationHandleEnableDrawing.hpp`
+- `src/AnimationHandleEnableDrawing.cpp`
 - Semantic entry: `th20::set_animation_handle_flag0_recursively(AnimationHandle*)`
 - ABI: one handle pointer in ECX (`TH20_FASTCALL` on MSVC i386)
 

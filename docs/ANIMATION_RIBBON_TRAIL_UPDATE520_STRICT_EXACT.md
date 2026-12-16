@@ -29,7 +29,7 @@ without trusting Ghidra semantic names or the COFF candidate.
 
 ## Natural C++ and full original-bound oracle
 
-[`src/AnimationRibbonTrailGroupUpdate520.cpp`](../src/AnimationRibbonTrailGroupUpdate520.cpp)
+[`src/AnimationRibbonTrailGroupUpdate.cpp`](../src/AnimationRibbonTrailGroupUpdate.cpp)
 reconstructs the complete original control flow in one normal C++20
 `NativeRibbonTrailGroup::update()` using actual 64 `Vector2` points,
 64 four-byte color records, Angle state and Timer. Typed alpha field
@@ -64,6 +64,6 @@ No global replay, full-game linkage or playable game is claimed.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-trail-update520-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonTrailGroupUpdate520.cpp --source src/AnimationRibbonTrailGroupCtor103.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonTrailGroupUpdate.cpp --source src/AnimationRibbonTrailGroupCtor.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

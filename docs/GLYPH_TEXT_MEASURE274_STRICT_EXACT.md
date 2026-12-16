@@ -11,7 +11,7 @@ The method receives an encoded text pointer and native font table index.
 
 ## Complete native gameplay and Win32 GDI call protocol
 
-[`src/GlyphTextMeasure274.cpp`](../src/GlyphTextMeasure274.cpp)
+[`src/GlyphTextMeasure.cpp`](../src/GlyphTextMeasure.cpp)
 maintains the full observed native text-measurement source on the same
 actual [22-entry font table](GLYPH_FONT_ARRAY22_RELEASE79_STRICT_EXACT.md)
 at original data VA `0x005B66F0`. The full sequence is:
@@ -104,6 +104,6 @@ whole-repository cold replay was used.
 ```sh
 scripts/repo-python scripts/verify-glyph-text-measure274-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphTextMeasure274.cpp
+  --source src/GlyphTextMeasure.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

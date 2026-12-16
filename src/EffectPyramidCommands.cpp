@@ -160,9 +160,9 @@ std::int32_t EffectPyramidInf::interrupt(std::int32_t event) {
         }
         for (int component : ProgressComponents::all) {
             if (!player_record(0)->component_state(component)) {
-                markers[component].interrupt_offset_7(player_record(0)->starting_configuration(component));
+                markers[component].interrupt_from_label7(player_record(0)->starting_configuration(component));
             } else {
-                markers[component].interrupt_offset_7(player_record(0)->starting_configuration(component) + 10);
+                markers[component].interrupt_from_label7(player_record(0)->starting_configuration(component) + 10);
             }
         }
         break;

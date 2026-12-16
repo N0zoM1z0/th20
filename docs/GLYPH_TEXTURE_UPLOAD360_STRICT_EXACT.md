@@ -11,8 +11,8 @@ texture stub, nor a folded standard-library function.
 
 ## True upload job fields, native Direct3D9 and pixel flow
 
-The source [`GlyphTextureUpload360.cpp`](../src/GlyphTextureUpload360.cpp)
-uses the [single canonical 0x58-byte `NativeGlyphRenderJob`](../src/NativeGlyphRenderJob.hpp) type, shared with the native-exact 132B constructor and 23B destructor. [CORE/RECON-1069](GLYPH_RENDER_JOB_58_NATIVE_UNIFIED.md) corrected the earlier parallel borrowed view without changing the uploaded native bytes:
+The source [`GlyphTextureUpload360.cpp`](../src/GlyphTextureUpload.cpp)
+uses the [single canonical 0x58-byte `NativeGlyphRenderJob`](../src/GlyphRenderJob.hpp) type, shared with the native-exact 132B constructor and 23B destructor. [CORE/RECON-1069](GLYPH_RENDER_JOB_58_NATIVE_UNIFIED.md) corrected the earlier parallel borrowed view without changing the uploaded native bytes:
 
 | Native job offset | Independently demonstrated role |
 | --- | --- |
@@ -102,7 +102,7 @@ and no full-project cold replay was run.
 ```sh
 scripts/repo-python scripts/verify-glyph-texture-upload360-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphTextureUpload360.cpp
+  --source src/GlyphTextureUpload.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

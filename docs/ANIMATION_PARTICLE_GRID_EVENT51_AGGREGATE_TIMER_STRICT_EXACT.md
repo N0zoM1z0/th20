@@ -66,9 +66,9 @@ stores a second copy of the 26B method.
 
 Pinned compiler profile: MSVC 19.44 x86 C++20 `/Od /Ob0 /GS /Gy /Zl
 /arch:SSE2 /fp:precise /sdl /EHsc`. Source:
-[`AnimationParticleGridEvent51.cpp`](../src/AnimationParticleGridEvent51.cpp),
-[`NativeParticleGridGroup.hpp`](../src/NativeParticleGridGroup.hpp),
-and [`AnimationParticleGridGroupCtor172.cpp`](../src/AnimationParticleGridGroupCtor172.cpp).
+[`AnimationParticleGridEvent51.cpp`](../src/AnimationParticleGridEvent.cpp),
+[`NativeParticleGridGroup.hpp`](../src/ParticleGridGroup.hpp),
+and [`AnimationParticleGridGroupCtor172.cpp`](../src/AnimationParticleGridGroupCtor.cpp).
 The full 51B function's original physical E8 and vtable pointer were
 independently checked by
 [`verify-animation-particle-grid-event51-native.py`](../scripts/verify-animation-particle-grid-event51-native.py)
@@ -90,12 +90,12 @@ Focused reproduction:
 
 ```sh
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationParticleGridArrays200.cpp \
-  --source src/AnimationParticleGridGroupCtor172.cpp \
-  --source src/AnimationParticleGridGroupFactory156.cpp \
-  --source src/AnimationParticleGridCreate47.cpp \
-  --source src/AnimationParticleGridConfig31.cpp \
-  --source src/AnimationParticleGridStop92.cpp \
-  --source src/AnimationParticleGridEvent51.cpp
+  --source src/AnimationParticleGridArrays.cpp \
+  --source src/AnimationParticleGridGroupCtor.cpp \
+  --source src/AnimationParticleGridGroupFactory.cpp \
+  --source src/AnimationParticleGridCreate.cpp \
+  --source src/AnimationParticleGridConfig.cpp \
+  --source src/AnimationParticleGridStop.cpp \
+  --source src/AnimationParticleGridEvent.cpp
 scripts/repo-python scripts/compare-coff-function.py --unit animation_particle_grid_event_51
 ```

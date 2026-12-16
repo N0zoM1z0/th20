@@ -45,7 +45,7 @@ without solving source relocation targets from byte equality:
 ## A real C++ argument evaluation order, not a byte patch
 
 The earlier whole semantic source
-[`AnimationDynamicTexture155.cpp`](../src/AnimationDynamicTexture155.cpp)
+[`AnimationDynamicTexture155.cpp`](../src/AnimationDynamicTexture.cpp)
 was **NONEXACT** even though it compiled to a full 155B/51 i386:
 `const auto selected_format = texture_api_formats[format]` executed before
 the `device->CreateTexture` expression. It produced only **112/127
@@ -103,6 +103,6 @@ scripts/repo-python scripts/verify-animation-texture-creator-native.py \
   --variant dynamic \
   --candidate-object build/core1032-canonical/AnimationDynamicTexture155.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationDynamicTexture155.cpp
+  --source src/AnimationDynamicTexture.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

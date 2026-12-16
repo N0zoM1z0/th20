@@ -47,10 +47,10 @@ font-size scale parameters, security/EH state and game globals.
 
 ## Maintained whole-stage C++20 source: not native exact
 
-[`src/GlyphTextCore2227.cpp`](../src/GlyphTextCore2227.cpp)
+[`src/GlyphTextCore.cpp`](../src/GlyphTextCore.cpp)
 implements a real **game-specific** font selection, GDI text drawing
 and queued render submission protocol using the shared
-[`NativeGlyphTextCore.hpp`](../src/NativeGlyphTextCore.hpp) declaration
+[`NativeGlyphTextCore.hpp`](../src/GlyphTextCore.hpp) declaration
 also consumed by the existing 294B text-submit source.
 The body preserves these independently observed original stages:
 
@@ -130,7 +130,7 @@ callee. No full graph/cold replay was run.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/GlyphTextCore2227.cpp build/core1059-probes/GlyphTextCore2227.obj \
+  src/GlyphTextCore.cpp build/core1059-probes/GlyphTextCore2227.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-glyph-text-core2227-native.py \
   --candidate-object build/core1059-canonical/GlyphTextCore2227.obj

@@ -173,8 +173,8 @@ public:
     std::int32_t initialize_option_pattern_angle(std::int32_t);
     std::int32_t initialize_local_nearest_target(std::int32_t);
     std::int32_t initialize_targeted_sweep(std::int32_t);
-    std::int32_t initialize_zero_length_mode1(std::int32_t);
-    std::int32_t initialize_zero_length_mode4(std::int32_t);
+    std::int32_t initialize_beam_hit_each_frame(std::int32_t);
+    std::int32_t initialize_beam_hit_every_fourth_frame(std::int32_t);
     std::int32_t initialize_random_five_degrees(std::int32_t);
     std::int32_t initialize_nearest_random_five_degrees(std::int32_t);
     std::int32_t initialize_random_four_degrees(std::int32_t);

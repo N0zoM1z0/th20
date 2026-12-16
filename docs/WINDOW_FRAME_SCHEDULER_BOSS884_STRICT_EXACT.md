@@ -5,7 +5,7 @@ is a game-authored **884B /239 x86-instruction Window frame scheduler**.
 Complete original SHA-256:
 615f5ad822a12bdad16238d5e88b9dc9e965eda8748a019cc4b2c7ef4f4bdeb6.
 
-The maintained src/WindowFrameSchedulerBoss884.cpp now reproduces the
+The maintained src/WindowFrameScheduler.cpp now reproduces the
 **entire original 884/884 native bytes**, not merely the destination
 roles. All **32 E8 call sites and 21 PE HIGHLOW data fields** match
 the original physical positions and target identities. The other
@@ -69,7 +69,7 @@ delegates to this accepted exact proof.
 
 Only this source had a cold compile/replay:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowFrameSchedulerBoss884.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowFrameScheduler.cpp
     scripts/repo-python scripts/verify-window-frame-scheduler884-native.py
     scripts/repo-python scripts/validate-tracking.py --require-target
 

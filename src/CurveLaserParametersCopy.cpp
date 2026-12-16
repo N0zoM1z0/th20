@@ -2,7 +2,7 @@
 
 namespace th20 {
 
-LaserType2Parameters::LaserType2Parameters(const LaserType2Parameters& other)
+CurveLaserParameters::CurveLaserParameters(const CurveLaserParameters& other)
     : position(other.position), angle(other.angle), width(other.width), speed(other.speed),
       type(other.type), color(other.color), count(other.count),
       radial_offset(other.radial_offset), flags(other.flags), commands(other.commands),

@@ -45,7 +45,7 @@ one Renderer slot (`index` from zero to below one).
 
 ## Whole natural C++ and causal compiler differences
 
-[`src/AnimationRendererFileDetach691.cpp`](../src/AnimationRendererFileDetach691.cpp)
+[`src/AnimationRendererFileDetach.cpp`](../src/AnimationRendererFileDetach.cpp)
 uses the already accepted **one shared**
 [`NativeFileClearPoolView`](../src/NativeFileClearPoolView.hpp),
 [`NativeSpawnRendererView`](../src/NativeSpawnRendererView.hpp),
@@ -93,6 +93,6 @@ independent work. No full cold replay or playable-game claim.
 
 ```bash
 scripts/repo-python scripts/verify-animation-renderer-file-detach691-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererFileDetach691.cpp --source src/AnimationFileClear284.cpp --source src/AnimationTextureRelease94.cpp --source src/AnimationFileSlotRelease209.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererFileDetach.cpp --source src/AnimationFileClear.cpp --source src/AnimationTextureRelease.cpp --source src/AnimationFileSlotRelease.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

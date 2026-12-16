@@ -112,8 +112,8 @@ compiler profile or old function extent changed. **No full cold replay**.
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-projection-math-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationProjectionMath.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawMode7.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawMode7Setup.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawRotatedQuadFog.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRotatedQuadSetup.cpp
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

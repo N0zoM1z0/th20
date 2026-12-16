@@ -27,7 +27,7 @@ entries 32–63 fade **alpha byte +3** with an independent `255-(tail<<4)`
 sequence. Animation receives native position, layer **15**, original
 flag byte one and the original style arguments `(64,0,255,0)`.
 
-[`src/AnimationRibbonTrailGroupPink382.cpp`](../src/AnimationRibbonTrailGroupPink382.cpp)
+[`src/AnimationRibbonTrailGroupPink.cpp`](../src/AnimationRibbonTrailGroupPink.cpp)
 uses the real class, two-argument native ABI, structured color-cell
 byte fields and ordinary C++ control flow. There is no manual stack
 manipulation, copied machine code or forced NOP. Pinned MSVC 19.44
@@ -49,6 +49,6 @@ still require their own independent source/PE acceptance.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-trail-pink382-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonTrailGroupPink382.cpp --source src/AnimationRibbonTrailGroupGray340.cpp --source src/AnimationRibbonTrailGroupUpdate520.cpp --source src/AnimationRibbonTrailGroupDraw165.cpp --source src/AnimationRibbonTrailGroupFactory156.cpp --source src/AnimationRibbonTrailGroupCtor103.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonTrailGroupPink.cpp --source src/AnimationRibbonTrailGroupGray.cpp --source src/AnimationRibbonTrailGroupUpdate.cpp --source src/AnimationRibbonTrailGroupDraw.cpp --source src/AnimationRibbonTrailGroupFactory.cpp --source src/AnimationRibbonTrailGroupCtor.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

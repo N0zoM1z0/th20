@@ -96,7 +96,7 @@ std::int32_t SmallScoreInf::draw() {
                 digit_animation.set_alpha(alpha);
             } else goto next_digit;
             digit_animation.set_width(digit_animation.sprite_data()->width);
-            current_animation_pool->draw_quad_mode0(&digit_animation);
+            current_animation_pool->draw_snapped_quad(&digit_animation);
         next_digit:
             digit_animation.entity_position_ref().x += spacing;
             --digit;

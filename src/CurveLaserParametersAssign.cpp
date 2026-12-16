@@ -2,7 +2,7 @@
 
 namespace th20 {
 
-LaserType2Parameters LaserType2Parameters::operator=(const LaserType2Parameters& other) {
+CurveLaserParameters CurveLaserParameters::operator=(const CurveLaserParameters& other) {
     position = other.position;
     angle = other.angle;
     width = other.width;

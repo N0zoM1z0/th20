@@ -459,14 +459,14 @@ address,name,module,confidence,evidence
 0x0047A2C0,EnemyInf::position_ref,Enemy,high,EXACT-061; docs/EXACT_ENEMY_UPDATE_RECONSTRUCTION.md
 0x0047BB90,EtamaArgInf::EtamaArgInf,ShotMetadata,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
 0x0047C450,EtamaArgInf::~EtamaArgInf,ShotMetadata,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
-0x0047C130,th20::LaserType0Parameters::LaserType0Parameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
-0x0047C4B0,th20::LaserType0Parameters::~LaserType0Parameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
-0x0047C030,th20::LaserType1Parameters::LaserType1Parameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
-0x0047C490,th20::LaserType1Parameters::~LaserType1Parameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
-0x0048B650,th20::LaserType2Parameters::LaserType2Parameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
-0x0048B8B0,th20::LaserType2Parameters::~LaserType2Parameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
-0x0048B5B0,th20::LaserType3Parameters::LaserType3Parameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
-0x0048B890,th20::LaserType3Parameters::~LaserType3Parameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
+0x0047C130,th20::LineLaserParameters::LineLaserParameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
+0x0047C4B0,th20::LineLaserParameters::~LineLaserParameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
+0x0047C030,th20::InfiniteLaserParameters::InfiniteLaserParameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
+0x0047C490,th20::InfiniteLaserParameters::~InfiniteLaserParameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
+0x0048B650,th20::CurveLaserParameters::CurveLaserParameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
+0x0048B8B0,th20::CurveLaserParameters::~CurveLaserParameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
+0x0048B5B0,th20::BeamLaserParameters::BeamLaserParameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
+0x0048B890,th20::BeamLaserParameters::~BeamLaserParameters,LaserParameters,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
 0x0048BB00,EtamaArgInf::operator=(EtamaArgInf&&),ShotMetadata,high,EXACT-063; docs/EXACT_ENEMY_TEMPORARY_RECONSTRUCTION.md
 0x004848B0,"DebugAllocator<std::_Ref_count_obj_alloc3<EtamaArgInf, DebugAllocator<EtamaArgInf>>>::allocate",DebugAllocator,high,EXACT-064; docs/EXACT_SHOT_ALLOCATION_RECONSTRUCTION.md
 0x00485240,"DebugAllocator<std::_Ref_count_obj_alloc3<EtamaArgInf, DebugAllocator<EtamaArgInf>>>::deallocate",DebugAllocator,high,EXACT-064; docs/EXACT_SHOT_ALLOCATION_RECONSTRUCTION.md
@@ -1022,9 +1022,9 @@ address,name,module,confidence,evidence
 0x004BD5A0,th20::item_reward_popup_queue,Item,high,CORE/RECON-1143
 0x0056C8CC,th20::constants::one,Constants,high,CORE/RECON-1143; original queue timestamp float 1.0 at 0x0056C8CC
 0x004C47C0,th20::item_award_life_reward,Item,high,CORE/RECON-1145
-0x004C4960,th20::item_award_reward_type_1,Item,medium,CORE/RECON-1145
-0x004C4B90,th20::item_award_reward_type_0,Item,medium,CORE/RECON-1145
-0x004C4DA0,th20::item_award_reward_type_2,Item,high,CORE/RECON-1145
+0x004C4960,th20::item_award_point,Item,medium,CORE/RECON-1145
+0x004C4B90,th20::item_award_power,Item,medium,CORE/RECON-1145
+0x004C4DA0,th20::item_award_big_power,Item,high,CORE/RECON-1145
 0x004776A0,th20::SprtCtrlInf::select_view,NativeViewIndexOwner,high,CORE/RECON-1146; docs/NATIVE_VIEW_INDEX_OWNER_EXACT.md
 0x005C0028,th20::current_animation_pool,SprtCtrlInf,high,Native main publishes and clears the shared animation pool pointer
 0x004C46F0,th20::ItemInf::update_callback,ItemInf,high,CORE/RECON-1147
@@ -1036,8 +1036,8 @@ address,name,module,confidence,evidence
 0x004B7E20,th20::PlayerRecord::clamped_max_bombs,PlayerRecord,high,CORE/RECON-1150; docs/PLAYER_RECORD_ITEM_PROGRESS_ACCESSORS_EXACT.md
 0x004B8BF0,th20::FrontInf::update_life_icons,FrontInf,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md
 0x004B8650,th20::FrontInf::update_bomb_icons,FrontInf,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md
-0x004B85A0,th20::SprtInf::interrupt_offset_7,Animation,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md
-0x004B8580,th20::interrupt_animation_mode5,Animation,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md
+0x004B85A0,th20::SprtInf::interrupt_from_label7,Animation,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md
+0x004B8580,th20::interrupt_sprite_label5,Animation,high,CORE/RECON-1151; docs/FRONT_INF_PROGRESS_HANDLES_412_EXACT.md
 0x004E10E0,th20::PlayerRecord::add_bombs,PlayerRecord,high,CORE/RECON-1152; docs/PLAYER_RECORD_ITEM_PROGRESS_EXACT.md
 0x004E11A0,th20::PlayerRecord::add_bomb_pieces,PlayerRecord,high,CORE/RECON-1152; docs/PLAYER_RECORD_ITEM_PROGRESS_EXACT.md
 0x004E1250,th20::PlayerRecord::add_lives,PlayerRecord,high,CORE/RECON-1152; docs/PLAYER_RECORD_ITEM_PROGRESS_EXACT.md
@@ -1079,10 +1079,10 @@ address,name,module,confidence,evidence
 0x004856E0,th20::bullet_style,BulletStyle,high,CORE/EXACT-1239; complete 17-byte indexed accessor and original BulletStyle BSS relocation strictly replay
 0x004C7FD0,th20::DiagnosticAllocator::allocate_object<LaserRuntimeState>,LaserRuntimeState,medium,CORE/RECON-1241; docs/LASER_RUNTIME_STATE_RECONSTRUCTION.md; native Line and Infinite callers allocate the same 0x3C state
 0x004C8240,th20::LaserHitDataInf::LaserRuntimeState,LaserRuntimeState,high,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
-0x004C8E90,th20::LaserType1Parameters::operator=,LaserParameters,high,GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md
+0x004C8E90,th20::InfiniteLaserParameters::operator=,LaserParameters,high,GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md
 0x004CF550,th20::laser_infinite_animation_script_callback,LaserInfiniteInf,high,CORE/EXACT-1238; docs/LASER_INFINITE_ANIMATION_CALLBACK_EXACT.md; original Animation::field_5E0 callback slot and two BulletStyle global relocations
 0x004D3D70,th20::LaserInfiniteInf::initialize_laser,LaserInfiniteInf,high,GPT61/EXACT-LASER-INFINITE-01; docs/LASER_INFINITE_INITIALIZE_RECONSTRUCTION.md
-0x004C8FE0,th20::LaserType0Parameters::operator=,LaserParameters,high,GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md
+0x004C8FE0,th20::LineLaserParameters::operator=,LaserParameters,high,GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md
 0x004D4150,th20::LaserLineInf::initialize_laser,LaserLineInf,high,GPT61/EXACT-LASER-LINE-01; docs/LASER_LINE_INITIALIZE_RECONSTRUCTION.md
 0x004C9580,th20::LaserInfiniteInf::erase,LaserInfiniteInf,high,CORE/EXACT-1245; docs/LASER_INFINITE_ERASE_EXACT.md; original Infinite vtable slot +0x44 and whole 683-byte strict replay
 0x004C9830,th20::LaserLineInf::erase,LaserLineInf,high,CORE/EXACT-1246; docs/LASER_LINE_ERASE_EXACT.md; original Line vtable slot +0x44 and whole 635-byte strict replay
@@ -1090,7 +1090,7 @@ address,name,module,confidence,evidence
 0x004C9F10,th20::LaserInfiniteInf::cancel_rectangle,LaserInfiniteInf,high,"CORE/EXACT-1248; docs/LASER_INFINITE_CANCEL_RECTANGLE_EXACT.md; original Infinite vtable slot +0x2C and whole 1,131-byte strict replay"
 0x004CA380,th20::LaserLineInf::cancel_rectangle,LaserLineInf,high,"CORE/EXACT-1249; docs/LASER_LINE_CANCEL_RECTANGLE_EXACT.md; original Line vtable slot +0x2C and whole 1,197-byte strict replay"
 0x004C9AB0,th20::LaserCurveInf::cancel_rectangle,LaserCurveInf,high,"CORE/EXACT-1250; docs/LASER_CURVE_CANCEL_RECTANGLE_EXACT.md; original Curve vtable slot +0x2C and whole 740-byte strict replay"
-0x004C84B0,th20::LaserType2Parameters::LaserType2Parameters(const th20::LaserType2Parameters&),LaserParameters,high,"CORE/EXACT-1251; docs/LASER_TYPE2_PARAMETERS_COPY_EXACT.md; original 256-byte Type2 copy constructor and PMR vector relocation"
+0x004C84B0,th20::CurveLaserParameters::CurveLaserParameters(const th20::CurveLaserParameters&),LaserParameters,high,"CORE/EXACT-1251; docs/LASER_TYPE2_PARAMETERS_COPY_EXACT.md; original 256-byte Type2 copy constructor and PMR vector relocation"
 0x00571B14,th20::sound_command_name,Sound,high,CORE/RECON-1207; native 0x4D9B50 passes the same six-byte "dummy" command-name literal to both SoundInf::enqueue calls
 0x00540200,th20::SptInf::select,EclManager,high,CORE/RECON-1215; docs/ENEMY_41967_800_801_SCRIPT_CONTROL_SOURCE_FRONTIER.md
 0x0056F00C,th20::constants::six,Math,high,CORE/RECON-1259; native Enemy opcode 629 Bullet-circle radius is exactly 6.0f at this original .rdata address
@@ -1124,13 +1124,13 @@ address,name,module,confidence,evidence
 0x00569C0D,th20::LaserCurveInf::run_commands::eh_handler,CxxRuntime,high,GPT61/EXACT-LASER-CURVE-01; docs/LASER_CURVE_COMMAND_DISPATCH_RECONSTRUCTION.md
 0x004D62E0,th20::CurveEquationInf::evaluate_at,LaserCurvePathState,high,GPT61/EXACT-LASER-CURVE-02; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
 0x004D6830,th20::CurveEquationInf::evaluate_step,LaserCurvePathState,high,GPT61/EXACT-LASER-CURVE-02; docs/LASER_CURVE_PATH_EQUATION_RECONSTRUCTION.md
-0x004C8D70,th20::LaserType2Parameters::operator=,LaserParameters,high,GPT61/EXACT-LASER-CURVE-03; docs/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md
+0x004C8D70,th20::CurveLaserParameters::operator=,LaserParameters,high,GPT61/EXACT-LASER-CURVE-03; docs/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md
 0x004CF5C0,th20::LaserCurveInf::animation_script_callback,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-04; docs/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md
 0x004D3230,th20::LaserCurveInf::initialize_laser,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-04; docs/LASER_CURVE_INITIALIZATION_RECONSTRUCTION.md
 0x004D6C40,th20::LaserCurveInf::advance,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-05; docs/LASER_CURVE_SAMPLE_REBUILD_RECONSTRUCTION.md
 0x004D7280,th20::LaserInfiniteInf::advance,LaserInfiniteInf,high,GPT61/EXACT-LASER-INFINITE-02; docs/LASER_INFINITE_ADVANCE_RECONSTRUCTION.md
 0x004D7750,th20::LaserLineInf::advance,LaserLineInf,high,GPT61/EXACT-LASER-LINE-02; docs/LASER_LINE_ADVANCE_RECONSTRUCTION.md
-0x004C8C90,th20::LaserType3Parameters::operator=,LaserParameters,high,GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md
+0x004C8C90,th20::BeamLaserParameters::operator=,LaserParameters,high,GPT61/EXACT-LASER-PARAMETERS-01; docs/LASER_PARAMETER_FLAG_ASSIGNMENT_EXACT.md
 0x004D5E50,th20::LaserInfiniteInf::build_hit_records,LaserInfiniteInf,high,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
 0x004D60A0,th20::LaserLineInf::build_hit_records,LaserLineInf,high,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
 0x004D5C00,th20::LaserCurveInf::build_hit_records,LaserCurveInf,high,GPT61/EXACT-LASER-HIT-01; docs/LASER_HIT_RECORD_RECONSTRUCTION.md
@@ -1171,8 +1171,8 @@ address,name,module,confidence,evidence
 0x004C8A70,th20::LaserCurveInf::~LaserCurveInf,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-LIFETIME-01; docs/LASER_CURVE_LIFETIME_RECONSTRUCTION.md
 0x004D2360,th20::LaserCurveInf::release_resources,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-LIFETIME-01; docs/LASER_CURVE_LIFETIME_RECONSTRUCTION.md
 0x004C91D0,th20::LaserCurveInf::scalar_deleting_destructor,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-LIFETIME-01; docs/LASER_CURVE_LIFETIME_RECONSTRUCTION.md
-0x004D2540,th20::LaserCurveInf::advance_command7,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-COMMAND7-01; docs/LASER_CURVE_COMMAND7_EXACT.md
-0x004D4660,th20::LaserCurveInf::advance_command11,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-WAIT-PROXIMITY-01; docs/LASER_CURVE_WAIT_PROXIMITY_EXACT.md
+0x004D2540,th20::LaserCurveInf::advance_homing_velocity,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-COMMAND7-01; docs/LASER_CURVE_COMMAND7_EXACT.md
+0x004D4660,th20::LaserCurveInf::advance_edge_lifetime,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-WAIT-PROXIMITY-01; docs/LASER_CURVE_WAIT_PROXIMITY_EXACT.md
 0x004D46E0,th20::LaserCurveInf::proximity,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-WAIT-PROXIMITY-01; docs/LASER_CURVE_WAIT_PROXIMITY_EXACT.md
 0x004CD2D0,th20::LaserCurveInf::cancel_polygon,LaserCurveInf,high,GPT61/EXACT-LASER-CURVE-POLYGON-01; docs/LASER_CURVE_POLYGON_CANCELLATION_EXACT.md
 0x0048BCE0,std::pmr::vector<th20::EnemyAnimationLink>::operator[],StdLibrary,high,GPT61/EXACT-LASER-CURVE-RECTANGLE-HITS-01; docs/LASER_CURVE_RECTANGLE_HITS_EXACT.md
@@ -1205,7 +1205,7 @@ address,name,module,confidence,evidence
 0x004CE220,th20::LaserInfiniteInf::cancel_segments,LaserInfiniteInf,high,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
 0x00569B40,th20::LaserInfiniteInf::cancel_segments::unwind,CxxRuntime,high,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
 0x00569B4D,th20::LaserInfiniteInf::cancel_segments::eh_handler,CxxRuntime,high,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
-0x004C8940,th20::LaserType0Parameters::LaserType0Parameters(copy),LaserParameters,high,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
+0x004C8940,th20::LineLaserParameters::LineLaserParameters(copy),LaserParameters,high,GPT61/EXACT-LINEAR-SEGMENT-CANCELLATION-01; docs/LASER_LINEAR_SEGMENT_CANCELLATION_EXACT.md
 0x004CBFA0,th20::LaserLineInf::count_rectangle_hits,LaserLineInf,high,GPT61/FRONTIER-LINEAR-RECTANGLE-HITS-01; docs/LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md
 0x004CB970,th20::LaserInfiniteInf::count_rectangle_hits,LaserInfiniteInf,high,GPT61/FRONTIER-LINEAR-RECTANGLE-HITS-01; docs/LASER_LINEAR_RECTANGLE_HITS_FRONTIER.md
 0x004D49E0,th20::LaserLineInf::reflect_at_bounds,LaserLineInf,high,GPT61/EXACT-LINE-BOUNDARY-REFLECTION-01; docs/LASER_LINE_BOUNDARY_REFLECTION_EXACT.md

@@ -5,7 +5,7 @@
 The immutable Japanese TH20 v1.00a Steamless original executable has
 SHA-256 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
 The original cdecl wrapper at **`0x0045FD10`** now has a natural C++
-source in [`src/AnimationPolygonMotionGroup233.cpp`](../src/AnimationPolygonMotionGroup233.cpp)
+source in [`src/AnimationPolygonMotionGroup.cpp`](../src/AnimationPolygonMotionGroup.cpp)
 that reproduces **all 47B/18 original x86 instructions**, plus all
 **two direct E8 and two PE HIGHLOW** physical relocation site/target
 identities in one pinned whole-native strict canonical match unit.
@@ -95,7 +95,7 @@ code bytes**, **1,288 source mappings /1,287 canonical strict units /
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-polygon-registry-wrapper47-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonMotionGroup233.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonMotionGroup.cpp
 scripts/repo-python scripts/compare-coff-function.py --unit animation_polygon_registry_wrapper_47
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

@@ -29,7 +29,7 @@ one jump-table reference. The original executable SHA-256 is
 
 ## Recovering original per-font semantics
 
-The previous maintained `src/GlyphTextCore2227.cpp` incorrectly grouped
+The previous maintained `src/GlyphTextCore.cpp` incorrectly grouped
 several font indices with identical *eventual* outputs, and omitted their
 actual assignments to both the radius and the text baseline. Its compiler
 selected only indices 1..21, emitted a subtract-one dispatch and a

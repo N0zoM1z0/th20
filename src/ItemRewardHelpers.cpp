@@ -23,7 +23,7 @@ void __fastcall item_award_life_reward(Item* item) {
         process_sound.request_effect_at(sound_effect::power_level_up,item->position.x);
     }
 }
-void __fastcall item_award_reward_type_1(Item* item) {
+void __fastcall item_award_point(Item* item) {
     std::int32_t popup_amount;
     const std::int32_t base_amount=player_record(0)->clamped_point_item_value()/2+
         (player_record(0)->clamped_point_value_bonus()*player_record(0)->clamped_point_item_value())/
@@ -44,7 +44,7 @@ void __fastcall item_award_reward_type_1(Item* item) {
     player_record(0)->add_score(static_cast<std::uint64_t>(popup_amount));
     player_record(0)->add_point_items_collected(1);
 }
-void __fastcall item_award_reward_type_0(Item* item) {
+void __fastcall item_award_power(Item* item) {
     const float player_y=player(0)->position_ref().y;
     std::int32_t amount;
     if (player_record(0)->clamped_option_units()>=player_record(0)->clamped_option_cap()) {
@@ -71,7 +71,7 @@ void __fastcall item_award_reward_type_0(Item* item) {
     }
     { session.add_score(static_cast<std::uint32_t>(amount)); }
 }
-void __fastcall item_award_reward_type_2(Item* item) {
+void __fastcall item_award_big_power(Item* item) {
     std::int32_t amount;
     if (item->context->player_record()->clamped_option_units()>=item->context->player_record()->clamped_option_cap()) {
         amount=20000;

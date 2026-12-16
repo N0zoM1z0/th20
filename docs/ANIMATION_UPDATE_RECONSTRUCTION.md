@@ -2,7 +2,7 @@
 
 **2026-11-24 status correction:** The original 39,470B `Animation::update`
 VM is no longer source-absent. It has a maintained C++ implementation in
-`src/AnimationUpdate39470.cpp` and is **SOURCE-PRESENT, NONEXACT**. The current
+`src/AnimationUpdate.cpp` and is **SOURCE-PRESENT, NONEXACT**. The current
 instruction-header model and targeted compiler evidence are documented in
 [`ANIMATION_UPDATE_VM_RECONSTRUCTION.md`](ANIMATION_UPDATE_VM_RECONSTRUCTION.md).
 Do not treat the historical “no production source” statements below as the

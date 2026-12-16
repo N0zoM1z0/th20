@@ -48,7 +48,7 @@ remains separately source-absent and is not accepted exact.
 
 ## Restored full 2,245B original game algorithm, source-present NONEXACT
 
-[`src/GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite2245.cpp)
+[`src/GlyphMaskComposite.cpp`](../src/GlyphMaskComposite.cpp)
 now retains both native game-specific outline paths on the existing
 borrowed [`NativeGlyphCanvasView`](../src/NativeGlyphCanvasView.hpp):
 
@@ -143,11 +143,11 @@ used no project-wide cold replay.
 ```sh
 scripts/repo-python scripts/verify-glyph-mask-composite2245-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphMaskComposite2245.cpp \
-  --source src/GlyphCanvasEnsure104.cpp \
-  --source src/GlyphCanvasCreate681.cpp \
+  --source src/GlyphMaskComposite.cpp \
+  --source src/GlyphCanvasEnsure.cpp \
+  --source src/GlyphCanvasCreate.cpp \
   --source src/GlyphCanvasFormatLookup82.cpp \
-  --source src/GlyphCanvasRelease182.cpp
+  --source src/GlyphCanvasRelease.cpp
 ```
 
 ## CORE/RECON-1053 — original packed 16-bit color local recovered

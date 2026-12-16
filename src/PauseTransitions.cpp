@@ -17,7 +17,7 @@
 #include <cstring>
 
 namespace th20 {
-void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
+void __fastcall interrupt_handle_label3(const SprtID& handle);
 
 void MsgInf::resume_animation() {
     for (std::int32_t i = 0; i < 4; ++i) {
@@ -99,7 +99,7 @@ void PauseInf::open_pause_menu() {
     } else {
         menu_animation = front_file->spawn_secondary("front", 144, nullptr);
     }
-    cancel_animation_handle_mode3(menu_animation);
+    interrupt_handle_label3(menu_animation);
     process_sound.clear_effect_requests();
     process_sound.request_effect(sound_effect::pause, 0);
     if (!session.is_spell_practice()) process_sound.queue_pause_music();

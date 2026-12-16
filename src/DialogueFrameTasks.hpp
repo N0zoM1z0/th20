@@ -11,7 +11,7 @@
 
 namespace th20 {
 
-void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
+void __fastcall interrupt_handle_label2(const SprtID& handle);
 
 namespace dialogue_frame {
 
@@ -37,7 +37,7 @@ struct NotifyTextReady {
         } else if constexpr (Immediate) {
             play_text_ready_event(dialogue->*Slot);
         } else {
-            cancel_animation_handle_mode2(dialogue->*Slot);
+            interrupt_handle_label2(dialogue->*Slot);
         }
     }
 };

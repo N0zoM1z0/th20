@@ -7,30 +7,30 @@
 
 namespace th20 {
 static_assert(sizeof(sprtVERTEXC) == 0x1C);
-std::int32_t SprtCtrlInf::draw_quad_mode0(SprtInf* animation) {
+std::int32_t SprtCtrlInf::draw_snapped_quad(SprtInf* animation) {
     project_axis_aligned_corners(animation, &screen_quad_vertices[0].position, &screen_quad_vertices[1].position,
                  &screen_quad_vertices[2].position, &screen_quad_vertices[3].position);
     return render_quad(animation, 1);
 }
 
-std::int32_t SprtCtrlInf::draw_quad_mode1(SprtInf* animation) {
+std::int32_t SprtCtrlInf::draw_rotated_quad(SprtInf* animation) {
     project_rotated_corners(animation, &screen_quad_vertices[0].position, &screen_quad_vertices[1].position,
                  &screen_quad_vertices[2].position, &screen_quad_vertices[3].position);
     return render_quad(animation, 0);
 }
 
-std::int32_t SprtCtrlInf::draw_quad_mode2(SprtInf* animation) {
+std::int32_t SprtCtrlInf::draw_unsnapped_quad(SprtInf* animation) {
     project_axis_aligned_corners(animation, &screen_quad_vertices[0].position, &screen_quad_vertices[1].position,
                  &screen_quad_vertices[2].position, &screen_quad_vertices[3].position);
     return render_quad(animation, 0);
 }
-std::int32_t SprtCtrlInf::draw_quad_mode4(SprtInf* animation) {
-    if (prepare_complex_mode6(animation)) return -1;
+std::int32_t SprtCtrlInf::draw_billboard(SprtInf* animation) {
+    if (prepare_billboard(animation)) return -1;
     return render_quad(animation, 0);
 }
 
-std::int32_t SprtCtrlInf::draw_quad_mode5(SprtInf* animation) {
-    prepare_simple_mode7(animation);
+std::int32_t SprtCtrlInf::draw_rotated_3d_quad(SprtInf* animation) {
+    prepare_rotated_3d_quad(animation);
     std::int32_t result = render_quad(animation, 0);
     screen_quad_vertices[3].reciprocal_w = 1.0f;
     screen_quad_vertices[2].reciprocal_w = 1.0f;

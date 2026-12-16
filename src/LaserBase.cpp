@@ -60,7 +60,7 @@ std::int32_t LaserDataInf::cancel_star(const FVector&, float, float, float,
 std::int32_t LaserDataInf::erase(std::int32_t, std::int32_t) { return 0; }
 std::int32_t LaserDataInf::proximity(const FVector&, float) { return 0; }
 std::int32_t LaserDataInf::check_player_collision(std::int32_t) { return 0; }
-std::int32_t LaserDataInf::advance_command7() { return 0; }
-std::int32_t LaserDataInf::advance_command11() { return 0; }
+std::int32_t LaserDataInf::advance_homing_velocity() { return 0; }
+std::int32_t LaserDataInf::advance_edge_lifetime() { return 0; }
 
 } // namespace th20

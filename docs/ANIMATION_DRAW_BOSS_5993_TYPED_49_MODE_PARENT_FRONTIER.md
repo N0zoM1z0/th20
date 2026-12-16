@@ -47,7 +47,7 @@ the same `0x0043F630` method. These distinctions are retained in the
 
 ## Maintained native C++ parent source, not an artificial opcode trampoline
 
-`src/AnimationDrawBoss.cpp` is the **entire one-method** candidate
+`src/AnimationDraw.cpp` is the **entire one-method** candidate
 `std::int32_t AnimationPoolOwner::draw(Animation*)`. It contains
 **49 distinct original mode labels** divided between the primary
 and nested native switches. Its original root logic checks
@@ -93,7 +93,7 @@ The existing five exact mode-method declarations were extracted from
 public `AnimationPoolOwner.hpp` layout/ABI modification. That sole
 pre-existing canonical source/object, containing all five exact
 97/97/97/48/142B functions, was **strict replayed 5/5** after the
-refactor. `src/AnimationDrawBoss.cpp` uses an empty ABI-compatible derived
+refactor. `src/AnimationDraw.cpp` uses an empty ABI-compatible derived
 receiver view for **locally declared, still-unimplemented original render
 backends**. These declarations are explicit provisional method names and
 parameter-type hypotheses linked to the real original E8 roles, **not**

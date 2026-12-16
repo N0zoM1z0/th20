@@ -6,7 +6,7 @@ Japanese Steamless TH20 v1.00a original 0x00419DE0: **583B /
 The original function contains **16 E8 and 20 PE HIGHLOW fields**,
 independently identified from the pinned executable.
 
-Maintained source src/WindowFrameNoWaitBoss583.cpp is real WindowState
+Maintained source src/WindowFrameNoWait.cpp is real WindowState
 frame synchronization. It obtains seconds from the already exact
 346B clock, corrects backwards time on +0x20C8/+0x20D0/+0x20D8,
 and sleeps 1ms when the true 1000.0 multiplier and original frame
@@ -41,7 +41,7 @@ and the five existing units that depend on the changed shared
 Window header — 31B, 164B, 385B, 574B, 433B — each 1/1.
 No all-graph cold replay occurred.
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowFrameNoWaitBoss583.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowFrameNoWait.cpp
     scripts/repo-python scripts/verify-window-frame-no-wait583-native.py
 
 One distinct new game-authored original whole-exact head /

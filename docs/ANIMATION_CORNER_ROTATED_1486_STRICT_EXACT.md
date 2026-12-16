@@ -12,7 +12,7 @@ virtually padded approximation. The source still shares the one legitimate
 
 ## Corrected source lowering: original +0x41 NOP is natural
 
-[`src/AnimationCornerRotated1486.cpp`](../src/AnimationCornerRotated1486.cpp)
+[`src/AnimationCornerRotated.cpp`](../src/AnimationCornerRotated.cpp)
 retains the complete meaningful original quad transformation: native
 SpriteData and rotation, Angle, sine/cosine, original anchor-mode axes,
 window/inherited scaling, four XY transforms and the original Z plane.
@@ -67,8 +67,8 @@ provider. The separate 5,993B Animation Draw parent is still NONEXACT,
 not linked/playable merely because this important child is now whole exact.
 
 ```bash
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationCornerRotated1486.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationCornerRotated.cpp
 scripts/repo-python scripts/verify-animation-corner-rotated1486-strict-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationCornerProjection985.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationCornerProjection.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

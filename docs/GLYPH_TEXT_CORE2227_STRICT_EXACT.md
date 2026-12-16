@@ -96,8 +96,8 @@ credits only its 2,227B function. Other providers retain their evidence.
 
 ```sh
 nice -n15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphTextCore2227.cpp \
-  --source src/GlyphTextQueueSubmit56.cpp --existing-objects
+  --source src/GlyphTextCore.cpp \
+  --source src/GlyphTextQueueSubmit.cpp --existing-objects
 nice -n15 scripts/repo-python scripts/verify-glyph-text-core2227-native.py \
   --candidate-object build/gpt61-glyph-text-canonical/GlyphTextCore2227.obj
 ```

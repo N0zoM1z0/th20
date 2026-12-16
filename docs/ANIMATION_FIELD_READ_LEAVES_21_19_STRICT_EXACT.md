@@ -5,7 +5,7 @@ The locked Japanese TH20 Steamless v1.00a executable (SHA-256
 contains two separate authored Animation methods that had remained
 unclassified even though their callers are part of larger draw/animation
 control flow. Both full original bodies are now reconstructed in
-[`src/AnimationFieldReadLeaves.cpp`](../src/AnimationFieldReadLeaves.cpp).
+[`src/AnimationFieldReads.cpp`](../src/AnimationFieldReads.cpp).
 
 ## Original 21B: packed color alpha
 
@@ -63,7 +63,7 @@ animation_vector_484_19: exact (19/19 bytes)
 Exact replay: 2/2 units, 1 cold objects
 ```
 
-Only `src/AnimationFieldReadLeaves.cpp` was cold compiled, not an
+Only `src/AnimationFieldReads.cpp` was cold compiled, not an
 unfiltered graph. This adds **two distinct authored original function
 heads /40 original .text bytes**; it does **not** claim exactness of
 either the 4,238B or the 9,433B original parent caller, nor duplicate
@@ -72,7 +72,7 @@ playability claim is made.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationFieldReadLeaves.cpp
+  --source src/AnimationFieldReads.cpp
 scripts/repo-python scripts/verify-animation-field-read-leaves-native.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

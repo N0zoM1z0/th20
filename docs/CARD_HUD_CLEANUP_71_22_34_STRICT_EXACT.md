@@ -31,7 +31,7 @@ real `INT3` outside the function ends, and proves the genuine original
 census; original target fields are never solved from candidate relocations.
 
 The single natural maintained C++ source
-[`src/CardHudSpellCleanup71.cpp`](../src/CardHudSpellCleanup71.cpp)
+[`src/CardHudSpellCleanup.cpp`](../src/CardHudSpellCleanup.cpp)
 uses the actual borrowed two-Animation array at HUD owner `+0x88`. It
 reads element zero and one separately and invokes the true event-3 forwarding
 bridge; the bridge forwards three to the true `Animation+0x438` event word
@@ -78,7 +78,7 @@ The 1,896B Card start Boss and whole-game linkage remain unfinished.
 scripts/repo-python scripts/verify-card-hud-cleanup-native.py \
   --candidate-object build/core1001-canonical/CardHudSpellCleanup71.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardHudSpellCleanup71.cpp
+  --source src/CardHudSpellCleanup.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

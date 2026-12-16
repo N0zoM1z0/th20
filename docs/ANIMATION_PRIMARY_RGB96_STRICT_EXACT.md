@@ -4,7 +4,7 @@ The genuine TH20 v1.00a Japanese Steamless `Animation` method at
 `0x00438D50` is a complete **96-byte** game function called from the still
 open 39,470-byte Animation VM. Its source is now maintained as natural C++20
 `NativeAnimationColorConfigView::interpolate_primary_rgb_438d50` in
-`src/AnimationRGBInterpolation96.cpp`. It uses the true existing
+`src/AnimationRGBInterpolation.cpp`. It uses the true existing
 `AnimationBase::interpolation_e0` (`Animation+0xE0`) and constructs two
 independent `IntegerTriple` values from its two `Color3` inputs before
 calling `IntegerTripleInterpolation::begin` with the original frames and
@@ -33,8 +33,8 @@ physical heads and complete matches.
 Reproduce with only the affected translation units:
 
 ```sh
-scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRGBInterpolation96.cpp
-scripts/repo-python scripts/replay-exact-units.py --source src/AnimationColorConfig274.cpp
+scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRGBInterpolation.cpp
+scripts/repo-python scripts/replay-exact-units.py --source src/AnimationColorConfig.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

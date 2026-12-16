@@ -53,7 +53,7 @@ this return `void`, which was **rejected** after checking the actual
 Vector3 magnitude**. It is naturally authored in
 `src/BulletVelocityMagnitude.hpp/.cpp`; both actual gameplay consumers
 include that maintained typed declaration from
-`src/BulletCommandVelocity.cpp` rather than private ABI placeholders.
+`src/BulletAcceleration.cpp` rather than private ABI placeholders.
 
 ## Original MSVC code and real affected-only scope
 

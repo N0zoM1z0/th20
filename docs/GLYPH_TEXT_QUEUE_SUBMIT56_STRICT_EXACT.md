@@ -36,8 +36,8 @@ independent provider and is not duplicated here. The 151B queue
 append is a separate, as-yet unaccepted original code owner.
 
 The maintained source is
-[`src/GlyphTextQueueSubmit56.cpp`](../src/GlyphTextQueueSubmit56.cpp)
-on the true nonowning [`NativeGlyphQueueView`](../src/NativeGlyphTextQueueView.hpp)
+[`src/GlyphTextQueueSubmit.cpp`](../src/GlyphTextQueueSubmit.cpp)
+on the true nonowning [`NativeGlyphQueueView`](../src/GlyphTaskListAccess.hpp)
 interface. It uses the original meaningful internal field and genuine
 `std::_Unfancy(&task)` forwarding, then calls the real unresolved
 `append_4131e0` implementation; neither call is replaced with a
@@ -79,8 +79,8 @@ No broad/unfiltered full cold replay was run.
 ```sh
 scripts/repo-python scripts/verify-glyph-text-queue-submit56-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphTextQueueSubmit56.cpp \
-  --source src/GlyphTextCore2227.cpp
+  --source src/GlyphTextQueueSubmit.cpp \
+  --source src/GlyphTextCore.cpp
 ```
 
 ## CORE/RECON-1061 — original list backend and five exact nested methods

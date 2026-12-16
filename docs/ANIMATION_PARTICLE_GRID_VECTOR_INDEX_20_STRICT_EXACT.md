@@ -13,7 +13,7 @@ no original PE HIGHLOW fields and all four parent E8 physical sites and
 target destinations. Those parent calls are independently verified; their
 presence **does not prove the parent whole source exact**.
 
-[`src/AnimationParticleGridVectorIndex20.cpp`](../src/AnimationParticleGridVectorIndex20.cpp)
+[`src/AnimationParticleGridVectorIndex.cpp`](../src/AnimationParticleGridVectorIndex.cpp)
 instantiates the genuine C++20 `std::array<Vector3,200>::operator[]`.
 A separate first probe using a nominal custom `NativeGridVectorSpan200`
 produced an indistinguishable native 20B body, but was **not selected**
@@ -35,6 +35,6 @@ cold replay was performed.
 
 ```bash
 scripts/repo-python scripts/verify-animation-particle-vector-index20-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridVectorIndex20.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridVectorIndex.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

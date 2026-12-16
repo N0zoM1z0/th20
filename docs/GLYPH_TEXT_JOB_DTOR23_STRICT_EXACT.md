@@ -19,7 +19,7 @@ or harmless-looking destructor call is present in those original
 23 machine-code bytes.
 
 That custom closure is already naturally and meaningfully maintained
-in [`src/GlyphTextCore2227.cpp`](../src/GlyphTextCore2227.cpp)
+in [`src/GlyphTextCore.cpp`](../src/GlyphTextCore.cpp)
 with the separately exact **132B glyph job constructor**. The
 compiler-generated C++ destructor naturally emits the **whole
 23B/11-i386** native function, all **19/19 nonrelocation code
@@ -53,7 +53,7 @@ replay was run.
 ```sh
 scripts/repo-python scripts/verify-glyph-text-job-dtor23-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphTextCore2227.cpp
+  --source src/GlyphTextCore.cpp
 ```
 
 ## CORE/RECON-1069 — canonical job ABI now shared with D3D upload

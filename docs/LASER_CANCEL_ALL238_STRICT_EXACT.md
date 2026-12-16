@@ -1,7 +1,7 @@
 # LaserController cancel-all — 238B strict-exact boss
 
 The original `LaserController::cancel_all` at `0x004C9490` is restored in
-`src/LaserCancelAll238.cpp` using the actual `IntrusiveList<Laser>`,
+`src/LaserCancelAll.cpp` using the actual `IntrusiveList<Laser>`,
 `IntrusiveIterator<Laser>`, `IntrusiveLink<Laser>` and `Laser` virtual
 interface. It traverses the live list, skips lasers whose state is exactly 1,
 invokes each remaining laser's native virtual `erase(mode, argument)` slot,

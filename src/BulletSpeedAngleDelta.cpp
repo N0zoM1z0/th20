@@ -1,12 +1,11 @@
-// Complete game-owned Bullet command-2 angle/speed interpolation path.
-// Both clock-gated scalar updates, Angle normalization, polar motion and
-// terminal Timer advance reproduce their original complete control flow.
+// Speed and angle delta (command slot 2): clock-gated speed and angle
+// changes, angle normalization and polar motion until the timer ends.
 #include "Bullet.hpp"
 #include "ClockScalar.hpp"
 #include "Angle.hpp"
 #include "MotionMath.hpp"
 namespace th20 {
-std::int32_t Bullet::advance_command2() {
+std::int32_t Bullet::advance_speed_angle_delta() {
     if (commands.at(2).timer.at_least(commands.at(2).duration_or_count)) {
         command_flags.words.low &= ~8u;
         return 1;

@@ -4,7 +4,7 @@ The original target is locked Japanese TH20 v1.00a Steamless,
 SHA-256 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
 The actual game-authored group configuration method at **`0x0045FB60`**
 now has a natural C++ implementation in
-[`src/AnimationPolygonMotionGroup233.cpp`](../src/AnimationPolygonMotionGroup233.cpp),
+[`src/AnimationPolygonMotionGroup.cpp`](../src/AnimationPolygonMotionGroup.cpp),
 sharing the genuine group receiver with the previously
 [whole-exact 233B draw method](ANIMATION_POLYGON_MOTION_GROUP_233_23_19_STRICT_EXACT.md).
 Its complete **296B/90 original i386 instructions**, native
@@ -123,7 +123,7 @@ provider.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-polygon-group-config296-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonMotionGroup233.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonMotionGroup.cpp
 scripts/repo-python scripts/compare-coff-function.py --unit animation_polygon_motion_config_296
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

@@ -10,7 +10,7 @@ Its complete two real E8 targets and five PE HIGHLOW fields are independently
 verified by `scripts/verify-animation-texture-creator-native.py --variant dynamic`.
 
 The complete natural maintained
-[`AnimationDynamicTexture155.cpp`](../src/AnimationDynamicTexture155.cpp)
+[`AnimationDynamicTexture155.cpp`](../src/AnimationDynamicTexture.cpp)
 uses the same actual non-owning `NativeRendererTextureOwner` as the newly
 **139/139 strict-exact** render-target creator. It preserves existing upper
 texture-record flag bits while selecting low bits `2`, obtains the native
@@ -62,7 +62,7 @@ for the 155B body at this checkpoint.
 ```bash
 scripts/repo-python scripts/verify-animation-texture-creator-native.py --variant dynamic
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/AnimationDynamicTexture155.cpp build/core998-probes/AnimationDynamicTexture155.obj \
+  src/AnimationDynamicTexture.cpp build/core998-probes/AnimationDynamicTexture155.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/compare-coff-function.py \
   build/core998-probes/AnimationDynamicTexture155.obj \

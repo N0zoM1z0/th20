@@ -5,7 +5,7 @@ Original locked Japanese TH20 Steamless v1.00a SHA-256
 
 Two originally unclassified **game-authored Windows file-I/O Bosses**
 are now reconstructed from their genuine native behavior with complete
-C++20 source in [`src/GameFileCp932Bosses.cpp`](../src/GameFileCp932Bosses.cpp):
+C++20 source in [`src/GameFileCp932.cpp`](../src/GameFileCp932.cpp):
 
 | Original physical head | Entire original function | Native SHA-256 | Exact result |
 | --- | ---: | --- | --- |
@@ -119,7 +119,7 @@ startup remain unproven. No full-project cold replay was run.
 ```sh
 scripts/repo-python scripts/verify-game-file-cp932-bosses-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GameFileCp932Bosses.cpp
+  --source src/GameFileCp932.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

@@ -19,7 +19,7 @@ physical original E8/two PE HIGHLOW** and a true `ret 0x58`.
 ## Correct original return ABI, not an extra source-copy buffer
 
 The previous maintained
-[`src/AsciiTextSubmit294.cpp`](../src/AsciiTextSubmit294.cpp)
+[`src/AsciiTextSubmit.cpp`](../src/AsciiTextSubmit.cpp)
 correctly invoked both original 2,227B GDI text core calls but
 stored each `uint64_t` in a union and then copied the pair into the
 native result struct through **two intermediate local 8B values**.
@@ -90,7 +90,7 @@ this unaccepted-only source checkpoint.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/AsciiTextSubmit294.cpp build/core1063-probes/AsciiTextSubmit294.obj \
+  src/AsciiTextSubmit.cpp build/core1063-probes/AsciiTextSubmit294.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-ascii-text-submit294-native.py \
   --candidate-object build/core1063-probes/AsciiTextSubmit294.obj

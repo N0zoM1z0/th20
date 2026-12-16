@@ -12,7 +12,7 @@ including the genuine single **NOP at `+0x41`** immediately after the
 `Angle(float)` ctor and before `Angle::operator float`. The original
 96B native two-axis quad-corner `.rdata` table remains independently exact,
 but is not code credit. Maintained
-[`src/AnimationCornerRotated1486.cpp`](../src/AnimationCornerRotated1486.cpp)
+[`src/AnimationCornerRotated.cpp`](../src/AnimationCornerRotated.cpp)
 still compiles **1,485B /371 i386**, without this native NOP. Inserting a
 byte only in a temporary in-memory diagnostic is **not** exact C++ source.
 

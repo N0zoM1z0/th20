@@ -41,7 +41,7 @@ public:
                                std::int32_t mode, std::int32_t argument) override;
     std::int32_t erase(std::int32_t mode, std::int32_t argument) override;
 
-    LaserType1Parameters parameters;
+    InfiniteLaserParameters parameters;
     std::uint32_t unread_reset_word = 0;
     SprtInf animation_0;
     SprtInf animation_1;

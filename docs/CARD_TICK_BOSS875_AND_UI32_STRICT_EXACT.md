@@ -13,7 +13,7 @@ has **875 actual bytes, 262 i386 instructions, 28 original E8 and 8
 physical PE HIGHLOW fields**. It is the real Card per-frame update; the
 original 13B callback bridge `0x004885D0` calls it at `0x004885D6`.
 
-The maintained [`CardTickBoss875.cpp`](../src/CardTickBoss875.cpp) now
+The maintained [`CardTickBoss875.cpp`](../src/CardTick.cpp) now
 implements all of the original gameplay transitions using the already
 established real `Card` layout (+`0x78` flags, +`0x7C` bonus, +`0x80`
 initial bonus, +`0x84` duration, +`0x8C` frames, +`0xAC` position,
@@ -106,7 +106,7 @@ Reproduction:
 
 ```sh
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardTickBoss875.cpp \
+  --source src/CardTick.cpp \
   --source src/CardTickUiClear32.cpp \
   --source src/CardFlag8Getter23.cpp
 scripts/repo-python scripts/verify-card-tick-boss875-and-ui32-native.py

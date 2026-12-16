@@ -9,7 +9,7 @@ mode7 E8 instruction `0x00443A5A`. The original mode7 parent itself is
 `ret 4` for its one Animation* argument.
 
 The full method is now recreated as natural typed C++
-[`src/AnimationDrawMode7.cpp`](../src/AnimationDrawMode7.cpp), not a
+[`src/AnimationDrawRotatedQuadFog.cpp`](../src/AnimationDrawRotatedQuadFog.cpp), not a
 prefix, isolated handwritten machine-code fragment, fabricated trampoline,
 manual table or dummy codegen padding. The pinned-MSVC x86 compilation
 produces **753B/178 genuine x86, full native `0x6C` frame** with all
@@ -133,8 +133,8 @@ animation_draw_mode7_753: exact (753/753 bytes)
 Exact replay: 1/1 units, 1 cold objects
 ```
 
-Only new exact source is `src/AnimationDrawMode7.cpp` with its shared
-new receiver declaration. The existing 5,993B source `src/AnimationDrawBoss.cpp`
+Only new exact source is `src/AnimationDrawRotatedQuadFog.cpp` with its shared
+new receiver declaration. The existing 5,993B source `src/AnimationDraw.cpp`
 was refactored to include that same declaration, but remains noncanonical.
 No previously accepted exact source, public shared header, compiler
 profile, target executable or old match unit was modified. Only this
@@ -155,7 +155,7 @@ full-graph cold replay.**
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-draw-mode7-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawMode7.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawRotatedQuadFog.cpp
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

@@ -28,7 +28,7 @@ has one original complete `th20::AnimationPoolOwner::draw(Animation*)` body at
 PE HIGHLOW relocated code pointers**. The complete original code+table
 comparison extent is **6,316 bytes**.
 
-The maintained natural C++ `src/AnimationDrawBoss.cpp` now builds under the
+The maintained natural C++ `src/AnimationDraw.cpp` now builds under the
 pinned MSVC x86 `/std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise
 /sdl /EHsc` to a **5,993B /1,501-x86** real candidate body with exactly
 **`sub esp,0x204`**, followed by **the same 3B alignment location and
@@ -177,7 +177,7 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 scripts/repo-python scripts/build.py --check
 ```
 
-The only changed native source is `src/AnimationDrawBoss.cpp`, which is
+The only changed native source is `src/AnimationDraw.cpp`, which is
 still absent from **all canonical exact match providers**. Only the
 **isolated one-source noncanonical MSVC probe** is compiled; no exact
 source/header/manifest/compiler/target is modified. **Affected canonical

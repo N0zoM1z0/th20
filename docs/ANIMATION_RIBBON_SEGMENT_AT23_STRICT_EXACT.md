@@ -18,7 +18,7 @@ separate original 252B ribbon group configuration Boss:
 | `0x0045EB98` | `0x0045D690` | 2 |
 
 The true `NativeRibbonSegmentArray` class shares the same
-[`NativeRibbonPolygonGroup.hpp`](../src/NativeRibbonPolygonGroup.hpp)
+[`NativeRibbonPolygonGroup.hpp`](../src/RibbonPolygonGroup.hpp)
 segment layout used in exact 60B ctor, 538B dynamics and 140B update.
 [`src/AnimationRibbonSegmentAt23.cpp`](../src/AnimationRibbonSegmentAt23.cpp)
 returns `reinterpret_cast<NativeRibbonSegment*>(this) + index` through

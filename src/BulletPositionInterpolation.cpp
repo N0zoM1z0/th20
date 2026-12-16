@@ -1,10 +1,10 @@
-// Bullet command 8: interpolate the position toward a target, then resume
+// Position interpolation (command slot 8): interpolate the position toward a target, then resume
 // moving at the configured speed.
 #include "Bullet.hpp"
 #include "MotionMath.hpp"
 #include "ScalarMath.hpp"
 namespace th20 {
-std::int32_t Bullet::advance_command8() {
+std::int32_t Bullet::advance_position_interpolation() {
     if (commands.at(8).timer.at_least(commands.at(8).duration_or_count)) {
         command_flags.words.low &= ~0x20000u;
         position = commands.at(8).velocity_or_target;

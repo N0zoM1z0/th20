@@ -15,7 +15,7 @@ extracted basic blocks of the parent.
 
 Total **255 entire original game-owned bytes**, all three original
 relocation offsets/types/targets, two new source providers: `src/BulletRayMath.cpp` for the 50B
-products and `src/BulletCommand11Geometry.cpp` for 155B normalization;
+products and `src/BulletEdgeLifetimeGeometry.cpp` for 155B normalization;
 separate narrow headers do not alter older exact source inputs. Both 50B functions return the original
 MSVC x87 `float` via ST0 after normal C++20 scalar evaluation and the
 native stack result local; they use the real existing `Vector2` x/y
@@ -114,7 +114,7 @@ stay under ignored `.analysis/core255-*` and `build/core255-probes/`.
 
 ## CORE/RECON-302 update (later checkpoint)
 
-The complete parent is now maintained at `src/BulletCommand11.cpp`, with
+The complete parent is now maintained at `src/BulletEdgeLifetime.cpp`, with
 a fresh native/control-flow audit and an isolated locked-MSVC build. Its
 original 1,404-byte function remains **nonexact**: the 1,378-byte candidate
 aligns 353/357 original instruction mnemonics, omitting only four original

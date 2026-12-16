@@ -10,7 +10,7 @@ pointer, vertex count) and native `ret 0xC`. Its larger, still-NONEXACT
 `0x00443B28`.
 
 One new natural maintained
-[`src/AnimationDrawStripMode11.cpp`](../src/AnimationDrawStripMode11.cpp)
+[`src/AnimationDrawScreenFan.cpp`](../src/AnimationDrawScreenFan.cpp)
 now strictly reproduces **534/534 bytes of the entire original function**
 under the pinned MSVC x86 C++20 profile, with all original 10 E8
 call-site/destinations and six PE HIGHLOW physical global sites exact.
@@ -81,7 +81,7 @@ replay** was performed.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-strip-mode11-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawStripMode11.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawScreenFan.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```

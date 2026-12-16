@@ -9,7 +9,7 @@ The **5,993B** main Animation Draw dispatcher calls the physical function
 at genuine original E8 `0x00443F23`, and is independently **NONEXACT**.
 
 One natural typed method in
-[`src/AnimationShapeLineStrip2169.cpp`](../src/AnimationShapeLineStrip2169.cpp)
+[`src/AnimationShapeLineStrip.cpp`](../src/AnimationShapeLineStrip.cpp)
 now compiles under pinned x86 MSVC C++20 to a **full 2,169/2,169B strict
 canonical zero-difference original native match**. This includes exactly
 **533/533 original x86 instructions**, **12/12 genuine direct E8**
@@ -124,7 +124,7 @@ Only one original whole game function is newly credited, with
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-shape-linestrip2169-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeLineStrip2169.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeLineStrip.cpp
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

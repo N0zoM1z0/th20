@@ -1,7 +1,7 @@
 # ScreenInf 264B flash update — typed C++ reconstruction frontier
 
 The original callback at `0x00424350` is the 264-byte ScreenInf flash
-update. Its natural C++ source is `src/ScreenFlashUpdate264.cpp`.
+update. Its natural C++ source is `src/ScreenFlashUpdate.cpp`.
 
 ## Recovered behavior
 

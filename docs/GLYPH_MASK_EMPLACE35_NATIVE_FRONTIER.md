@@ -28,7 +28,7 @@ This is not a guessed function name from a Ghidra label or a shortened
 COFF function prefix.
 
 The maintained
-[`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite2245.cpp)
+[`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite.cpp)
 naturally instantiates `std::pmr::vector<GlyphMaskOffset>::emplace_back`
 with an actual signed two-word glyph displacement for both real
 color-mode branches. However, under pinned MSVC 19.44 x86 C++20
@@ -106,7 +106,7 @@ Several ordinary C++ source paths were rebuilt under the pinned profile:
 The native member's `__thiscall` receiver/one-argument ABI, explicit
 `std::move<>` call and direct backend edge are still not reproduced by the
 current standard-library source. No wrapper is promoted, no original leaf is
-credited, and `src/GlyphMaskComposite2245.cpp` remains unchanged by these
+credited, and `src/GlyphMaskComposite.cpp` remains unchanged by these
 experiments. The complete 35B helper and all five PMR parents remain
 SOURCE-PRESENT/NONEXACT.
 
@@ -120,9 +120,9 @@ the 108B `0x00413370` backend. The native body is the complete 35B/15-i386
 function with `ret 4`, no PE HIGHLOW, and two direct E8 edges.
 
 The repository already demonstrates a real natural-C++ way to preserve this
-shared old-MSVC helper: `src/FrontDialogueAllocate156.cpp` explicitly
+shared old-MSVC helper: `src/FrontDialogueAllocate.cpp` explicitly
 instantiates `std::move<std::uint8_t*&>` with `__declspec(noinline)`, and its
-caller emits the original 8B out-of-line E8. `src/CardTextPayloadNative.cpp`
+caller emits the original 8B out-of-line E8. `src/CardTextTask.cpp`
 likewise preserves `std::move<std::pmr::polymorphic_allocator<char>&>` for the
 108B PMR string move. These are source precedents for the helper, not evidence
 that the glyph insertion wrapper is exact.

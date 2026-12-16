@@ -17,7 +17,7 @@ and actual call target are unchanged.
 attests every original PE byte and instruction through `ret`, genuine
 E8 `+0x14 -> 0x00439880`, actual `push 0x500`, zero in-body HIGHLOW and
 the original 417B parent E8 to this exact address. Natural C++20 source
-[`src/AnimationTextFormat30.cpp`](../src/AnimationTextFormat30.cpp)
+[`src/AnimationTextFormat.cpp`](../src/AnimationTextFormat.cpp)
 uses a shared narrow declaration and the actual SDK CRT interface. Pinned
 MSVC 19.44 x86 C++20
 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc` builds **30/30
@@ -38,6 +38,6 @@ The deeper text-submission body remains NONEXACT. No global cold replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-text-format30-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationTextFormat30.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationTextFormat.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

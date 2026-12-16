@@ -5,7 +5,7 @@ complete game frame-accounting method at 0x004ABD50. Its original
 **437B /105 i386 instructions** have SHA-256
 8df209582a9bf10136297e2ab5dd135e6911eb7eab5553ff5355d33162ca7bb7.
 
-The maintained **src/WindowFrameDeviceClock437.cpp** reconstructs
+The maintained **src/WindowFrameDeviceClock.cpp** reconstructs
 the real device/frame metrics at receiver +0x18 through +0x38, using
 a borrowed non-allocating view with a 0x18 offset to the actual known
 fields. These store last clock sample, slow-frame count, sample count,
@@ -42,7 +42,7 @@ to reflect the genuine integer return ABI, rather than leaving
 inconsistent method signatures across translation units.
 
 The common borrowed interface lives in
-**src/NativeWindowFrameClockView.hpp**; it defines no new device
+**src/FPSInf.hpp**; it defines no new device
 storage or vtable. The dedicated
 **scripts/verify-window-frame-device-clock437-native.py**
 attests the complete original SHA, all call/data source symbols and
@@ -58,7 +58,7 @@ affected 32B dispatch source, two MSVC objects:
 
 To reproduce:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowFrameDeviceClock437.cpp --source src/WindowFrameClockDispatch32.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowFrameDeviceClock.cpp --source src/WindowFrameClockDispatch32.cpp
     scripts/repo-python scripts/verify-window-frame-device-clock437-native.py
     scripts/repo-python scripts/validate-tracking.py --require-target
 

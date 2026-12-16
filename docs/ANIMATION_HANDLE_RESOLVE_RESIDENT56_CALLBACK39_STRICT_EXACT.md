@@ -40,8 +40,8 @@ and eight real `INT3` bytes after each function:
 | 39B E8 `+0x0C` | **`0x0044CF10`**, newly complete 56B fallback resolver |
 | 39B E8 `+0x1B` | `0x00438A50`, previously exact 25B Animation callback-field setter |
 
-[`src/AnimationHandleFallback56.cpp`](../src/AnimationHandleFallback56.cpp)
-and [`src/AnimationHandleEntryCallbackForward39.cpp`](../src/AnimationHandleEntryCallbackForward39.cpp)
+[`src/AnimationHandleFallback.cpp`](../src/AnimationHandleFallback.cpp)
+and [`src/AnimationHandleEntryCallbackForward.cpp`](../src/AnimationHandleEntryCallbackForward.cpp)
 share the maintained original [`AnimationHandle.hpp`](../src/AnimationHandle.hpp)
 class; the header receives **only two nonvirtual method declarations**,
 with no new storage, inheritance, virtual table or altered ABI.
@@ -74,6 +74,6 @@ fully linked/playable executable.
 
 ```bash
 scripts/repo-python scripts/verify-animation-handle-resolve-fallback56-callback39-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationHandleFallback56.cpp --source src/AnimationHandleEntryCallbackForward39.cpp --source src/BulletCollisionHandle.cpp --source src/AnimationHandle.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationHandleFallback.cpp --source src/AnimationHandleEntryCallbackForward.cpp --source src/BulletCollisionHandle.cpp --source src/AnimationHandle.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

@@ -17,7 +17,7 @@ the 37B original SHA is
 
 ## Authentic Card owner and timing behavior
 
-The maintained **src/CardClockBoss645.cpp** uses the real Card fields:
+The maintained **src/CardClock.cpp** uses the real Card fields:
 flags at +0x78, capture index +0x88, frames +0x8C, last frames +0x90,
 start time +0x98, elapsed +0xA0 and encoded time +0xA8. When the Card
 starts, it records the real WindowState clock at global 0x005B6758 and
@@ -78,7 +78,7 @@ Only the two new source translation units were cold rebuilt:
 
 Reproduce with scoped source replay only:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/CardClockBoss645.cpp --source src/CardClockCallback37.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/CardClock.cpp --source src/CardClockCallback37.cpp
     scripts/repo-python scripts/verify-card-clock645-callback37-native.py
     scripts/repo-python scripts/validate-tracking.py --require-target
 

@@ -31,10 +31,10 @@ argument, **every six E8 site and physical original target** and all
 | E8 `+0x5E` | `0x00449870`, the **separate full 508B NONEXACT update Boss** |
 | E8 `+0x8D` | `0x005429EE`, original security-cookie verifier |
 
-[`src/NativeAnimationRendererUpdate.hpp`](../src/NativeAnimationRendererUpdate.hpp)
+[`src/AnimationRendererUpdates.hpp`](../src/AnimationRendererUpdates.hpp)
 provides one shared declaration for this new exact wrapper and the
 still-under-investigation 508B loop. The natural
-[`src/AnimationRendererUpdate150.cpp`](../src/AnimationRendererUpdate150.cpp)
+[`src/AnimationRendererUpdate.cpp`](../src/AnimationRendererUpdate.cpp)
 uses the already accepted `NativeRendererPoolSelector` view and the
 actual `std::lock_guard<std::recursive_mutex>` source protocol.
 No false padded owner class, custom x86, fake NOP or target edit.
@@ -61,6 +61,6 @@ separate unfinished work. No project-wide cold replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-renderer-update150-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererUpdate150.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererUpdate.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

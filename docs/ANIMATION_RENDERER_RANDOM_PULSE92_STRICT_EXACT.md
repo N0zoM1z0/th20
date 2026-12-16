@@ -35,7 +35,7 @@ The maintained non-owning
 records the true `RandomState+0x04` and published word `+0x14` with
 bounded, explicitly unknown intermediate fields; it does not invent
 Renderer ownership or allocate a new pool object. Its natural
-[`src/AnimationRendererRandomPulse92.cpp`](../src/AnimationRendererRandomPulse92.cpp)
+[`src/AnimationRendererRandomPulse.cpp`](../src/AnimationRendererRandomPulse.cpp)
 uses `std::lock_guard<std::recursive_mutex>` and
 `last_14=random_04.next()`, with a normal byte return.
 
@@ -63,6 +63,6 @@ replay. No unfiltered full cold replay or linked-game claim.
 
 ```bash
 scripts/repo-python scripts/verify-animation-renderer-random-pulse92-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererRandomPulse92.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererRandomPulse.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

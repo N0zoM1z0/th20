@@ -33,5 +33,5 @@ objects.
 The 2,794B constructor itself has an EH frame. It constructs the Worker at
 `+4`, the resident Animation at `+0xDC`, the renderer lists at `+0x6C8`,
 the AnimationPool at `+0x710` and the final Animation at `+0x6000818`, the
-same members as the overlay in `src/AnimationPoolDestructor138.cpp`. It
+same members as the overlay in `src/AnimationPoolDestructor.cpp`. It
 needs that complete layout before it can be matched.

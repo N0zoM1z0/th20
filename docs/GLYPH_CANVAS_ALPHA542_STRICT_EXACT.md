@@ -12,7 +12,7 @@ this full original function at E8 `+0x6D6` after rendering/outlining.
 ## Exact reconstruction of three real native pixel modes
 
 The independently whole-exact maintained source is
-[`src/GlyphCanvasAlphaInvert542.cpp`](../src/GlyphCanvasAlphaInvert542.cpp)
+[`src/GlyphCanvasAlphaInvert.cpp`](../src/GlyphCanvasAlphaInvert.cpp)
 on the existing borrowed
 [`NativeGlyphCanvasView`](../src/NativeGlyphCanvasView.hpp).
 It preserves exactly three different game-owned native pixel modes:
@@ -106,5 +106,5 @@ owner**, with no project-wide cold replay.
 scripts/repo-python scripts/verify-glyph-alpha-invert542-native.py \
   --candidate-object build/core1065-canonical/GlyphCanvasAlphaInvert542.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphCanvasAlphaInvert542.cpp
+  --source src/GlyphCanvasAlphaInvert.cpp
 ```

@@ -35,7 +35,7 @@ native originals: the first attempt guessed that `this+4` was a mutex;
 that source correctly failed to emit the original final destructor
 call. Independent inspection established the true original
 `Worker::~Worker` at `0x0040B980`. The maintained
-[`src/AnimationPoolDestructor138.cpp`](../src/AnimationPoolDestructor138.cpp)
+[`src/AnimationPoolDestructor.cpp`](../src/AnimationPoolDestructor.cpp)
 uses actual `Worker`, `Animation`, `NativeRendererClassificationView`,
 and `AnimationPool` classes, with static assertions for **all five**
 native original member offsets. Unknown small gaps retain **opaque
@@ -87,6 +87,6 @@ linkage nor game playability is claimed. No full cold replay occurred.
 
 ```bash
 scripts/repo-python scripts/verify-animation-pool-destructor138-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPoolDestructor138.cpp --source src/AnimationRendererAllRetire339.cpp --source src/AnimationPoolRelease308.cpp --source src/Worker.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPoolDestructor.cpp --source src/AnimationRendererAllRetire.cpp --source src/AnimationPoolRelease.cpp --source src/Worker.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

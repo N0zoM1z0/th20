@@ -37,11 +37,11 @@ vertex **1 into 59** as the closing vertex.
 
 ## Natural source, corrected compiler temporaries, canonical proof
 
-[`src/AnimationRibbonSoloSegmentDynamics697.cpp`](../src/AnimationRibbonSoloSegmentDynamics697.cpp)
+[`src/AnimationRibbonSoloSegmentDynamics.cpp`](../src/AnimationRibbonSoloSegmentDynamics.cpp)
 uses the real single native segment storage, 60 four-byte color cells,
 60 float radii and 60 `Vector2` points. Its receiver is a non-owning
 `NativeRibbonSoloSegmentUpdateView` in
-[`NativeRibbonSoloGroup.hpp`](../src/NativeRibbonSoloGroup.hpp), not a
+[`NativeRibbonSoloGroup.hpp`](../src/RibbonSoloGroup.hpp), not a
 newly constructed or allocated parallel segment. The shared view
 inherits the accepted `NativeRibbonSegment` layout and defines only
 one method. The existing 140B original caller still uses the same
@@ -84,7 +84,7 @@ to be reviewed separately.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-solo-dynamics697-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloSegmentDynamics697.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloGroupUpdate140.cpp --source src/AnimationRibbonSoloGroupDraw156.cpp --source src/AnimationRibbonSoloSegmentFan76.cpp --source src/AnimationRibbonSoloArrayEnd19.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloSegmentDynamics.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloGroupUpdate.cpp --source src/AnimationRibbonSoloGroupDraw.cpp --source src/AnimationRibbonSoloSegmentFan.cpp --source src/AnimationRibbonSoloArrayEnd19.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

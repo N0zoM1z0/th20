@@ -40,7 +40,7 @@ const char* ending_message_paths[23] = {
     "e00b.msg", "e01b.msg", "staff1.msg", "staff2.msg", "staff3.msg",
     "staff4.msg", "staff5.msg",
 };
-void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
+void __fastcall interrupt_handle_label3(const SprtID& handle);
 int __cdecl ending_load_worker(void* argument);
 
 namespace {
@@ -114,8 +114,8 @@ int EndingMsgInf::execute_frame() {
             break;
         case ending_opcode::clear_text:
             for (int i = 0; i < 5; ++i) {
-                cancel_animation_handle_mode3(lines[i]);
-                cancel_animation_handle_mode3(ruby_lines[i]);
+                interrupt_handle_label3(lines[i]);
+                interrupt_handle_label3(ruby_lines[i]);
             }
             break;
         case ending_opcode::wait:

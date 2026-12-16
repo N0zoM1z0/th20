@@ -50,7 +50,7 @@ separate physical helper head is double-credited.
 shares the *actual* previously accepted two-list
 `NativeSpawnRendererView`, adding a non-owning third 24B list at the
 original `+0x30` offset, not a fake 96MiB pool allocation.
-[`src/AnimationRendererClassification382394.cpp`](../src/AnimationRendererClassification382394.cpp)
+[`src/AnimationRendererClassification.cpp`](../src/AnimationRendererClassification.cpp)
 reconstructs the two natural C++20 `int`-returning source functions.
 
 Their first compiler probes were **already exactly 382B/114** and
@@ -85,6 +85,6 @@ No full-graph cold replay occurred.
 
 ```bash
 scripts/repo-python scripts/verify-animation-renderer-classification382394-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererClassification382394.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererClassification.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

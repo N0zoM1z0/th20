@@ -11,7 +11,7 @@ reaches this physical original head, without making the whole enclosing
 Draw dispatcher exact.
 
 The natural C++
-[`src/AnimationShapeSimpleFan755.cpp`](../src/AnimationShapeSimpleFan755.cpp)
+[`src/AnimationShapeSimpleFan.cpp`](../src/AnimationShapeSimpleFan.cpp)
 compiles with the project pinned i386 MSVC C++20 `/Od /Ob0 /GS /Gy
 /Zl /arch:SSE2 /fp:precise /sdl /EHsc` into the **entire 755/755B
 original game function**, all **197/197 x86** and **691/691
@@ -97,7 +97,7 @@ The 5,993B enclosing Animation Draw dispatcher remains **NONEXACT**.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-shape-simplefan755-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeSimpleFan755.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeSimpleFan.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```

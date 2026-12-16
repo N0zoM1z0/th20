@@ -6,7 +6,7 @@ verified original **5,993B /1,501 actual x86 instructions**. The target's
 locked SHA-256 is
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
 This checkpoint revisits the maintained, source-present
-[`src/AnimationDrawBoss.cpp`](../src/AnimationDrawBoss.cpp) without trusting
+[`src/AnimationDraw.cpp`](../src/AnimationDraw.cpp) without trusting
 historical compiler/ABI hypotheses. The **whole parent remains NONEXACT**;
 no newly exact original game functions or bytes are claimed.
 
@@ -159,7 +159,7 @@ The whole-function compiler trial was noncanonical. Private experimental source
 variants and findings remain under `.analysis/core834-draw/`.
 
 **Affected canonical exact replay scope: zero.** The sole modified native
-source `src/AnimationDrawBoss.cpp` is not yet a canonical accepted object.
+source `src/AnimationDraw.cpp` is not yet a canonical accepted object.
 No exact caller/callee source, shared header, manifest/provider/compiler
 profile, original PE or receipt was changed. Only the single NONEXACT
 source was compiled in an isolated pinned MSVC probe, and the physical

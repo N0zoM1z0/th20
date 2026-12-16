@@ -36,7 +36,7 @@ Original memory stores owner token `+0x3DC`, control bits
 `+0x3C8` read from config `+0x24`, and resets its real Timer
 `+0x3CC`. The native packed palette argument is **`0x00FF0000`**.
 
-The natural maintained [`src/AnimationRibbonSoloGroupConfig182.cpp`](../src/AnimationRibbonSoloGroupConfig182.cpp)
+The natural maintained [`src/AnimationRibbonSoloGroupConfig.cpp`](../src/AnimationRibbonSoloGroupConfig.cpp)
 uses the **same** `NativeRibbonSoloGroup` class and typed Animation/
 Timer API as the independently exact constructor, factory, update and
 draw functions. It defines a minimal options view with a genuine
@@ -63,6 +63,6 @@ remains unlinked/unplayable. No global cold replay ran.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-solo-config182-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloGroupConfig182.cpp --source src/AnimationRibbonSoloConfigWrapper47.cpp --source src/AnimationRibbonSoloGroupFactory156.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloGroupConfig.cpp --source src/AnimationRibbonSoloConfigWrapper.cpp --source src/AnimationRibbonSoloGroupFactory.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

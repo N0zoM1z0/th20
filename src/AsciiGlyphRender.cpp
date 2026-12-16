@@ -318,17 +318,17 @@ void AsciiInf::draw_text_line(TextLine* line) {
                 else
                     glyph_sprite.base.flags.render_bits.filter_mode = anm_filter_mode::linear;
                 if (line->rotation == 0.0f)
-                    current_animation_pool->draw_quad_mode0(&glyph_sprite);
+                    current_animation_pool->draw_snapped_quad(&glyph_sprite);
                 else
-                    current_animation_pool->draw_quad_mode1(&glyph_sprite);
+                    current_animation_pool->draw_rotated_quad(&glyph_sprite);
             }
             glyph_sprite.set_base_position_x(draw_position.x);
             glyph_sprite.set_base_position_y(draw_position.y);
             glyph_sprite.set_packed_color(line->color);
             if (line->rotation == 0.0f)
-                current_animation_pool->draw_quad_mode0(&glyph_sprite);
+                current_animation_pool->draw_snapped_quad(&glyph_sprite);
             else
-                current_animation_pool->draw_quad_mode1(&glyph_sprite);
+                current_animation_pool->draw_rotated_quad(&glyph_sprite);
             offset.x += width * window_state.scale;
         }
         ++ch;

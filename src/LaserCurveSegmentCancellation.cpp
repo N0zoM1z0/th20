@@ -51,7 +51,7 @@ std::int32_t LaserCurveInf::cancel_segments(std::uint8_t* segment_mask,
             ++span_length;
         }
         if (trail_mode == laser_trail_mode::path_samples && span_length >= 4) {
-            LaserType2Parameters split_parameters(parameters);
+            CurveLaserParameters split_parameters(parameters);
             split_parameters.path = &path_state;
             split_parameters.count = span_length;
             split_parameters.time = path_time.fraction() - static_cast<float>(run_start);

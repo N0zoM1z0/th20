@@ -25,7 +25,7 @@ provisional Ghidra name.
 | `+0x23`, REL32 | `0x00544D77` | actual CRT `memcmp`, E8 opcode at `+0x22` |
 | `+0x48`, REL32 | `0x005429EE` | compiler cookie check, E8 opcode at `+0x47` |
 
-The natural source [`src/AnimationFloatZeroBits80.cpp`](../src/AnimationFloatZeroBits80.cpp)
+The natural source [`src/AnimationFloatZeroBits.cpp`](../src/AnimationFloatZeroBits.cpp)
 initializes a real local `float` to `+0.0f`, compares its **four object bytes**
 with the input via `std::memcmp`, and tests for equality. It does **not**
 replace this with numerical equality: `-0.0f` is numerically equal to
@@ -62,8 +62,8 @@ and 5,993B Animation Draw Boss remain separately NONEXACT.
 scripts/repo-python scripts/verify-animation-float-zero80-native.py \
   --candidate-object build/core996-canonical/AnimationFloatZeroBits80.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationFloatZeroBits80.cpp
+  --source src/AnimationFloatZeroBits.cpp
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationRibbonFillN123202.cpp
+  --source src/AnimationRibbonFill.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

@@ -7,7 +7,7 @@ It has **thirteen native PE HIGHLOW data fields and no E8 calls**.
 The three Release operations are genuine virtual COM calls at
 vtable +0x08 and not direct E8 calls.
 
-Maintained src/GraphicsReleaseD3DResources136.cpp reconstructs
+Maintained src/GraphicsReleaseD3DResources.cpp reconstructs
 the real Graphics owner and the native D3D9 resources. The
 original PE absolute resource pointers are process Graphics
 base 0x005C4D40 plus actual member offsets +0x19C, +0x1A0
@@ -29,7 +29,7 @@ add those offsets twice and is not allowed.
 
 Only this source was locally cold replayed:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/GraphicsReleaseD3DResources136.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/GraphicsReleaseD3DResources.cpp
     scripts/repo-python scripts/verify-graphics-d3d-resource-release136-native.py
 
 The already exact 884B Window scheduler, 164B no-wait Presenter

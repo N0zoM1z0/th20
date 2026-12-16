@@ -7,7 +7,7 @@ The game-owned original **254B/74-i386 glyph queue dispatcher**
 checks a 12B PMR list's count, copies its front `std::function`,
 erases the begin node, and invokes the callback under two game-owned
 recursive locks. The resulting meaningful
-[`GlyphTextQueuePump254.cpp`](../src/GlyphTextQueuePump254.cpp)
+[`GlyphTextQueuePump254.cpp`](../src/GlyphTextQueuePump.cpp)
 C++20 source naturally instantiates **nine further distinct whole
 original STL/PMR physical function heads**. The original parent and
 all its originally nested native E8 destinations are independently
@@ -71,7 +71,7 @@ higher-value independent compiler frontiers; child exactness does
 ```sh
 scripts/repo-python scripts/verify-glyph-queue-pump-stl-nine-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphTextQueuePump254.cpp
+  --source src/GlyphTextQueuePump.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

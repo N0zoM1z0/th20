@@ -1,4 +1,4 @@
-// SprtInf mode 8 renderer.
+// Quad drawn through the full world matrix (anm_draw_mode::world_matrix_quad).
 #include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
@@ -25,7 +25,7 @@ static_assert(sizeof(Mode8PackedColor)==4);
     } \
 }
 
-std::int32_t SprtCtrlInf::draw_simple_mode8(SprtInf* animation) {
+std::int32_t SprtCtrlInf::draw_world_matrix_quad(SprtInf* animation) {
     Matrix4 rotation;
     Matrix4 world;
     Matrix4 texture;

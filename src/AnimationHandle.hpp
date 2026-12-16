@@ -38,7 +38,7 @@ struct SprtID {
     void interrupt_plus_7(std::int32_t event);
     // Bridge to the descendant event/VM pass.
     void update_descendants_event(std::int32_t event);
-    void interrupt_offset_7(std::int32_t event);
+    void interrupt_from_label7(std::int32_t event);
     void retire();
     bool operator!=(std::uint32_t input) const;
     // Word equality, used by Player. The body is identical to the

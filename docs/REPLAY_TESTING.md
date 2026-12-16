@@ -74,6 +74,7 @@ with clock rate 64; executables from `main` at `89c9e243` (regular link map
 | Reordered link | 238,857 / 238,852 | 22,418 | 153,333 / 153,333 | equal | 7 |
 | Semantic branch, regular link (2026-12-15) | 238,857 / 238,865 | 22,418 | 153,333 / 153,333 | equal | 8 |
 | Semantic branch with protocol enums, final link (2026-12-15) | 238,857 / 238,870 | 22,418 | 153,333 / 153,333 | equal | 9 |
+| Semantic branch, numbered names replaced (2026-12-16) | 238,857 / 238,869 | 22,418 | 153,333 / 153,333 | equal | 8 |
 
 All comparisons follow every gameplay frame of the six stages to the
 end of the replay with identical score, counters, `script_random` and player

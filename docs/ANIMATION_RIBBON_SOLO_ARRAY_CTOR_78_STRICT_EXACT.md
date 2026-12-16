@@ -22,9 +22,9 @@ real parent call from the distinct 89B solo group constructor.
 The native actual element array uses the same `NativeRibbonSegment`
 class and real 60 `Vector2`/60 color-word/60 float-radius subobjects
 from previously accepted sources. Its natural C++20 method is generated
-by [`src/AnimationRibbonSoloSegmentArrayCtor78.cpp`](../src/AnimationRibbonSoloSegmentArrayCtor78.cpp)
+by [`src/AnimationRibbonSoloSegmentArrayCtor.cpp`](../src/AnimationRibbonSoloSegmentArrayCtor.cpp)
 without inline instruction bytes, compiler-padding hacks or a fake class.
-The shared [`NativeRibbonSoloGroup.hpp`](../src/NativeRibbonSoloGroup.hpp)
+The shared [`NativeRibbonSoloGroup.hpp`](../src/RibbonSoloGroup.hpp)
 now declares a normal array wrapper constructor, while its group still
 owns its original direct `std::array<NativeRibbonSegment,1>` at +8.
 
@@ -45,6 +45,6 @@ functions requiring independent canonical acceptance.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-solo-array78-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloSegmentArrayCtor78.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloSegmentArrayCtor.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

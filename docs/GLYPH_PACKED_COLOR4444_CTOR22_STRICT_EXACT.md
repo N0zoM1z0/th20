@@ -21,7 +21,7 @@ The 22B local's initialization is native meaningful state, not a
 fabricated padding write or a folded alias of the 24B constructor.
 
 The maintained
-[`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite2245.cpp)
+[`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite.cpp)
 now defines the genuine `NativeGlyphColor4444` value containing a
 `std::uint16_t packed` and naturally default constructs it with
 `packed(0)` before publishing the converted nibble pattern. This
@@ -61,5 +61,5 @@ layout or canonical owner is changed; no full cold replay was run.
 ```sh
 scripts/repo-python scripts/verify-glyph-packed-color4444-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphMaskComposite2245.cpp
+  --source src/GlyphMaskComposite.cpp
 ```

@@ -35,7 +35,7 @@ artificial vptr, target byte patch, or a second constructed object.
 This is direct evidence of the compiler's classification/ABI lowering,
 not independent proof of the historical source's exact keyword spelling.
 
-[`src/AnimationRibbonSoloGroupFactory156.cpp`](../src/AnimationRibbonSoloGroupFactory156.cpp)
+[`src/AnimationRibbonSoloGroupFactory.cpp`](../src/AnimationRibbonSoloGroupFactory.cpp)
 instantiates the existing ordinary C++17 `DiagnosticAllocator::allocate_object`
 template for the one shared native class. Pinned MSVC 19.44 x86 C++17
 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc` and the
@@ -56,6 +56,6 @@ The 156B body is likely instantiated compiler/allocator code with
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-solo-factory156-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloGroupFactory156.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloGroupFactory.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

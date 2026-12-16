@@ -26,12 +26,12 @@ The runtime image base is relocated by Wine/ASLR. Derive it from the loaded-modu
 
 ## Live compiler observations
 
-A targeted compile of `src/AnimationDrawBoss.cpp` was launched under `winedbg --gdb --no-start`, and GDB successfully caught the C2 DLL load and stopped at `InvokeCompilerPassW`. The entry used the x64 ABI and received 22 wide command-line arguments. The observed backend arguments include:
+A targeted compile of `src/AnimationDraw.cpp` was launched under `winedbg --gdb --no-start`, and GDB successfully caught the C2 DLL load and stopped at `InvokeCompilerPassW`. The entry used the x64 ABI and received 22 wide command-line arguments. The observed backend arguments include:
 
 - `-il` followed by a decimal in-process address
 - `-typedil`
 - `-in_memory_il`
-- `-f` followed by `src/AnimationDrawBoss.cpp`
+- `-f` followed by `src/AnimationDraw.cpp`
 - `/Ob0`, `/Gy`, `/Zl`, `/archSSE2`, `/GS`, `/EHs`, and the SDL mode switch
 - object and PDB output paths
 

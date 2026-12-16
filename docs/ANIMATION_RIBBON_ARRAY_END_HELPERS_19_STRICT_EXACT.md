@@ -43,7 +43,7 @@ compiler-exact proof of the enclosing 538B body.
 [`src/NativeRibbonArraySpans.hpp`](../src/NativeRibbonArraySpans.hpp)
 declares actual C++ array views of **60 floats /60 Vector2**, respectively.
 These views are composed once in the genuine
-[`NativeRibbonSegment`](../src/NativeRibbonPolygonGroup.hpp), preserving its
+[`NativeRibbonSegment`](../src/RibbonPolygonGroup.hpp), preserving its
 real 0x3C0 stride, with no duplicate nominal polygon group. The single
 [`source provider`](../src/AnimationRibbonArraySpanEnds19.cpp)
 contains only their genuine one-past-end pointer methods.
@@ -71,6 +71,6 @@ whole program still does not link or play.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-array-ends-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonArraySpanEnds19.cpp --source src/AnimationRibbonGroupUpdate140.cpp --source src/AnimationRibbonGroupDraw156.cpp --source src/AnimationRibbonSegmentArrayEnd19.cpp --source src/AnimationRibbonSegmentDraw76.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonArraySpanEnds19.cpp --source src/AnimationRibbonGroupUpdate.cpp --source src/AnimationRibbonGroupDraw.cpp --source src/AnimationRibbonSegmentArrayEnd19.cpp --source src/AnimationRibbonSegmentDraw.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

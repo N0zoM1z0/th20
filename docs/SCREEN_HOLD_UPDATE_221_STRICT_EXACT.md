@@ -1,6 +1,6 @@
 # ScreenInf 221B hold update — strict native reconstruction
 
-The original callback at `0x00424180` is the 221-byte ScreenInf hold update. The complete natural C++ implementation is `src/ScreenHoldUpdate221.cpp`.
+The original callback at `0x00424180` is the 221-byte ScreenInf hold update. The complete natural C++ implementation is `src/ScreenHoldUpdate.cpp`.
 
 ## Recovered behavior
 

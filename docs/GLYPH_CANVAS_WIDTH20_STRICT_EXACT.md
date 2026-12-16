@@ -1,4 +1,4 @@
-**CORE/RECON-1055 status correction:** The 2,245B compositor is now **SOURCE-PRESENT, NONEXACT**, with maintained [`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite2245.cpp); the historical SOURCE-ABSENT statement and older 1,961B candidate size below predate its reconstruction. Its current separate source candidate is 1,987B/538-i386. This existing 20B width getter remains whole strict exact.
+**CORE/RECON-1055 status correction:** The 2,245B compositor is now **SOURCE-PRESENT, NONEXACT**, with maintained [`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite.cpp); the historical SOURCE-ABSENT statement and older 1,961B candidate size below predate its reconstruction. Its current separate source candidate is 1,987B/538-i386. This existing 20B width getter remains whole strict exact.
 
 # CORE/RECON-1051 — native 20B glyph canvas width member, whole strict exact
 
@@ -26,7 +26,7 @@ fields and the entire 20B getter are independently SHA-attested by
 [`verify-glyph-canvas-width20-native.py`](../scripts/verify-glyph-canvas-width20-native.py).
 
 The ordinary source in
-[`GlyphCanvasEnsure104.cpp`](../src/GlyphCanvasEnsure104.cpp) now
+[`GlyphCanvasEnsure104.cpp`](../src/GlyphCanvasEnsure.cpp) now
 implements the fourth native getter on the **existing** borrowed
 [`NativeGlyphCanvasView`](../src/NativeGlyphCanvasView.hpp)
 using its true 32-bit field read, not a new owner or duplicated
@@ -57,10 +57,10 @@ whole-graph replay was performed.
 ```sh
 scripts/repo-python scripts/verify-glyph-canvas-width20-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphCanvasEnsure104.cpp \
-  --source src/GlyphCanvasCreate681.cpp \
+  --source src/GlyphCanvasEnsure.cpp \
+  --source src/GlyphCanvasCreate.cpp \
   --source src/GlyphCanvasFormatLookup82.cpp \
-  --source src/GlyphCanvasRelease182.cpp
+  --source src/GlyphCanvasRelease.cpp
 ```
 
 ## CORE/RECON-1052 — original 2,245B glyph compositor now source-present

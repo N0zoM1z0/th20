@@ -8,7 +8,7 @@ NONEXACT because its independent relocation bindings are incomplete.
 
 The target is Japanese TH20 v1.00a Steamless, SHA-256
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
-Source is [PlayerStateNativeAccessors.cpp](../src/PlayerStateNativeAccessors.cpp).
+Source is [PlayerStateNativeAccessors.cpp](../src/PlayerStateAccessors.cpp).
 The locked MSVC 19.44.35211 x86 profile is C++20, `/Od /Ob0 /GS /Gy /Zl
 /arch:SSE2 /fp:precise /sdl /EHsc`. Each unit in `config/match-units.toml`
 compares its entire code contribution and all canonical relocations.

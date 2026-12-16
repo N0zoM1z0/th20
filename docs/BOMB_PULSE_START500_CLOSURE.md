@@ -9,7 +9,7 @@ original entry callback at `0x00478380`, refreshes Card capture state,
 sets Player +0x2050 invulnerability, advances an EnemyController counter,
 creates a 0x44B scheduled helper, and marks Player flag bit 2.
 
-The natural `src/BombPulseStart500.cpp` candidate compiles with pinned
+The natural `src/BombPulseStart.cpp` candidate compiles with pinned
 MSVC 19.44 C++20 to 498B/151 instructions versus the original 500B/153.
 It has 25 real E8 roles and eight DIR32 roles, matching the original PE's
 25 E8 and eight HIGHLOW roles in order, including both callback data

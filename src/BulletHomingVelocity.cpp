@@ -1,4 +1,4 @@
-// Bullet command 7: steer the velocity toward the player each frame.
+// Homing velocity (command slot 7): steer the velocity toward the player each frame.
 #include "Bullet.hpp"
 #include "Player.hpp"
 #include "ClockScalar.hpp"
@@ -6,7 +6,7 @@
 #include "ScalarMath.hpp"
 #include "BulletVelocityMagnitude.hpp"
 namespace th20 {
-std::int32_t Bullet::advance_command7() {
+std::int32_t Bullet::advance_homing_velocity() {
     if (commands.at(7).timer.at_least(commands.at(7).duration_or_count)) {
         command_flags.words.low &= ~0x80000000u;
         return 1;

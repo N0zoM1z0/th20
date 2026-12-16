@@ -10,7 +10,7 @@ one, returning a true native one-byte `bool` via `movzx eax,byte ptr
 [ebp-4]`. The independently pinned **1,896B Card::start_spell** original
 calls this exact original head via its actual E8 at `+0x1D6`.
 
-The maintained source [`CardStartBombActive42.cpp`](../src/CardStartBombActive42.cpp)
+The maintained source [`CardStartBombActive42.cpp`](../src/CardStartBombActive.cpp)
 uses the actual existing `BombController::active_state` field (verified
 native offset `+0x18`) through a borrowed typed receiver view. This
 **does not change** `BombController`'s public data, its vtable, inheritance
@@ -36,5 +36,5 @@ whole-game linkage or gameplay completion is claimed.
 ```sh
 scripts/repo-python scripts/verify-card-bomb-active42-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardStartBombActive42.cpp
+  --source src/CardStartBombActive.cpp
 ```

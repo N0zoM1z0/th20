@@ -423,7 +423,7 @@ source fragments.
 - Native case `21` (opcode 340) resolves an Enemy by identifier operand 0 and,
   when found, sets its `EnemyState::flags.word_04` bit 9. The 35-byte
   `0x00497240` fastcall leaf is now strict exact in
-  `src/EnemyStateFlagBit9.cpp`; its source owner/origin remains provisional.
+  `src/EnemyReleaseMark.cpp`; its source owner/origin remains provisional.
 - Native switch case `10` maps opcodes `48/173/177/201/316` to a further
   indexed animation replacement path, now restored in
   `src/EnemyStateAnimationVariantOpcode.cpp`. Operand 0 selects the link; a

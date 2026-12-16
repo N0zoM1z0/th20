@@ -47,7 +47,7 @@ literal original word write and makes the authentic object **0xB60**.
 
 ## C++ source and complete canonical strict acceptance
 
-[`src/NativeRibbonPolygonGroup.hpp`](../src/NativeRibbonPolygonGroup.hpp)
+[`src/RibbonPolygonGroup.hpp`](../src/RibbonPolygonGroup.hpp)
 now contains one typed `std::array<NativeRibbonSegment,3>` subobject at
 `+0x08` and the actual named control/Timer/terminal word fields. Its
 constructor source in [`src/AnimationRibbonGroupCtor89.cpp`](../src/AnimationRibbonGroupCtor89.cpp)
@@ -101,6 +101,6 @@ still needs proper reconciliation.
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-group-ctor89-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonGroupCtor89.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSegmentArrayEnd19.cpp --source src/AnimationRibbonGroupUpdate140.cpp --source src/AnimationRibbonGroupDraw156.cpp --source src/AnimationRibbonSegmentDraw76.cpp --source src/AnimationRibbonSegmentDynamics538.cpp --source src/AnimationRibbonSegmentCtor60.cpp --source src/AnimationRibbonSegmentArrayCtor78.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSegmentArrayEnd19.cpp --source src/AnimationRibbonGroupUpdate.cpp --source src/AnimationRibbonGroupDraw.cpp --source src/AnimationRibbonSegmentDraw.cpp --source src/AnimationRibbonSegmentDynamics.cpp --source src/AnimationRibbonSegmentCtor60.cpp --source src/AnimationRibbonSegmentArrayCtor.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

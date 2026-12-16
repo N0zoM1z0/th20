@@ -37,9 +37,9 @@ separate original eight-byte indexed point accesses. It verifies
 
 The maintained [`src/NativeGraphicsModeAction.hpp`](../src/NativeGraphicsModeAction.hpp)
 consolidates **one Graphics ABI class view** shared by
-[`src/AnimationGraphicsViewportSwitch280.cpp`](../src/AnimationGraphicsViewportSwitch280.cpp)
+[`src/AnimationGraphicsViewportSwitch.cpp`](../src/AnimationGraphicsViewportSwitch.cpp)
 and the previously whole exact
-[`src/AnimationRendererClassificationAction806.cpp`](../src/AnimationRendererClassificationAction806.cpp).
+[`src/AnimationRendererClassificationAction.cpp`](../src/AnimationRendererClassificationAction.cpp).
 This is important for linking: a private first 280B prototype used
 the alternate decorated symbol `NativeGraphicsViewportSwitch`,
 which cannot be silently substituted for the 806B caller's real
@@ -74,6 +74,6 @@ a linked/playable whole game.
 
 ```bash
 scripts/repo-python scripts/verify-animation-graphics-viewport-switch280-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationGraphicsViewportSwitch280.cpp --source src/AnimationRendererClassificationAction806.cpp --source src/AnimationRendererClassifyDispatch347.cpp --source src/AnimationRendererClassification382394.cpp --source src/AnimationRendererStagingApply230.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationGraphicsViewportSwitch.cpp --source src/AnimationRendererClassificationAction.cpp --source src/AnimationRendererClassifyDispatch.cpp --source src/AnimationRendererClassification.cpp --source src/AnimationRendererStagingApply.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

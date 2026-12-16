@@ -42,7 +42,7 @@ at `0x005B8894`. These **16 exact original relocation roles**
 are pinned in the canonical match manifest; no fake transitive
 callee address or filename alias is substituted.
 
-[`src/AnimationFileClear284.cpp`](../src/AnimationFileClear284.cpp)
+[`src/AnimationFileClear.cpp`](../src/AnimationFileClear.cpp)
 uses the already existing, independently verified `AnimationFile`
 layout and genuine typed `DiagnosticAllocator` template methods.
 The provisional `NativeFileClearPoolView : AnimationPoolOwner`
@@ -67,6 +67,6 @@ playability remain unfinished. No full cold replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-file-clear284-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationFileClear284.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationFileClear.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

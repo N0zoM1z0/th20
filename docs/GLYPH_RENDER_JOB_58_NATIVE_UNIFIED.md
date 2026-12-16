@@ -14,7 +14,7 @@ this one object and are each **whole-native strict exact**:
 | `operator() const` at `0x004145D0` | **360B/128 i386** | Execute complete GDI bitmap-to-D3D9 surface upload, native canvas cleanup, completion flag and callback |
 
 The source is now unified under the actual
-[`NativeGlyphRenderJob`](../src/NativeGlyphRenderJob.hpp) type,
+[`NativeGlyphRenderJob`](../src/GlyphRenderJob.hpp) type,
 not two inconsistent constructors/views. The true original i386
 object has the following physical offsets:
 
@@ -37,7 +37,7 @@ correct pointer roles. The original native 132B constructor at
 its exact code does **not** vindicate its earlier C++ types.
 
 The user-visible producer source
-[`GlyphTextCore2227.cpp`](../src/GlyphTextCore2227.cpp) now instantiates
+[`GlyphTextCore2227.cpp`](../src/GlyphTextCore.cpp) now instantiates
 this same class, storing the genuine incoming D3D base texture
 pointer, and treats the original raw 32-bit completion argument word
 as an i386 callback pointer. **The external submit/render caller's
@@ -51,7 +51,7 @@ is made.
 
 The original `NativeGlyphRenderJob::operator() const` body is now
 compiled directly in
-[`GlyphTextureUpload360.cpp`](../src/GlyphTextureUpload360.cpp),
+[`GlyphTextureUpload360.cpp`](../src/GlyphTextureUpload.cpp),
 not forwarded to an extra generated `upload_4145d0` wrapper with an
 unobserved E8. It still calls the true D3D9 texture/surface vtables,
 uses the whole-exact GDI canvas accessors and cleanup, and executes
@@ -91,8 +91,8 @@ functions. No full-graph cold replay was run.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphTextCore2227.cpp \
-  --source src/GlyphTextureUpload360.cpp
+  --source src/GlyphTextCore.cpp \
+  --source src/GlyphTextureUpload.cpp
 scripts/repo-python scripts/verify-glyph-texture-upload360-native.py
 scripts/repo-python scripts/verify-glyph-text-job-dtor23-native.py
 scripts/repo-python scripts/validate-tracking.py --require-target

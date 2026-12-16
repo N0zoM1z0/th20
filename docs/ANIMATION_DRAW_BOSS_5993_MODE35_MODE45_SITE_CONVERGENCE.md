@@ -185,7 +185,7 @@ The previous mode45 role swap was a compiler-layout optimization that did not
 preserve the original evaluation order. It computed the width half before the
 recursive getter and recomputed the scale half after it. The native PE computes
 the scale half first, uses it after the getter, then recomputes the width half
-in the renderer arguments. Production src/AnimationDrawBoss.cpp now follows
+in the renderer arguments. Production src/AnimationDraw.cpp now follows
 that original order. The mode45/46 source-role verifier asserts the sequence,
 and the original-only native verifier pins both scale and width instruction
 windows for modes35, 36, 45 and 46.
@@ -201,7 +201,7 @@ No opcode or padding was introduced.
 
 ## 2026-11-25 fresh maintained-source residual map
 
-A new source-derived compile of the maintained `src/AnimationDrawBoss.cpp`
+A new source-derived compile of the maintained `src/AnimationDraw.cpp`
 with the locked MSVC x86 profile reconfirms **5,989B / 1,501 instructions**,
 **109/123** E8 positions, **68B** summed absolute E8 displacement,
 **26/32** body HIGHLOW site/target pairs and **4,694/5,372** ordinary bytes.
@@ -326,7 +326,7 @@ computes the later width half. MSVC consequently emits the two missing
 all renderer arguments. The four modes now share one consistent C++ pattern;
 there is no inline assembly, byte patch, or padding substitution.
 
-The maintained `src/AnimationDrawBoss.cpp` now compiles under the pinned MSVC
+The maintained `src/AnimationDraw.cpp` now compiles under the pinned MSVC
 19.44 x86 profile (`/Od /Ob1 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`)
 to the complete **5,993B / 1,501-instruction** native code body. The full COFF
 contribution is **6,316B**: 5,993 code bytes, the 3-byte native return marker,

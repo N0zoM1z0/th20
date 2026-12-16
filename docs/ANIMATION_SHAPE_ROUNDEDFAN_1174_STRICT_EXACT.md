@@ -10,7 +10,7 @@ Animation Draw dispatcher calls this exact physical head at
 original E8 `0x0044415E`, but itself remains separately **NONEXACT**.
 
 One real C++ method
-[`src/AnimationShapeRoundedFan1174.cpp`](../src/AnimationShapeRoundedFan1174.cpp)
+[`src/AnimationShapeRoundedFan.cpp`](../src/AnimationShapeRoundedFan.cpp)
 now exactly emits **1,174/1,174 entire native original bytes** and
 **303/303 complete real x86 instruction heads**, under pinned MSVC
 19.44.35211 i386 C++20. The original `0x28` frame, **9/9 E8
@@ -112,7 +112,7 @@ Draw parent, is counted again.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-shape-roundedfan1174-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeRoundedFan1174.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeRoundedFan.cpp
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

@@ -3,7 +3,7 @@
 Target: immutable Japanese TH20 Steamless v1.00a, SHA-256
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
 
-A new source owner [`CardSpellNativeLeaves.cpp`](../src/CardSpellNativeLeaves.cpp)
+A new source owner [`CardSpellNativeLeaves.cpp`](../src/CardSpell.cpp)
 contains four distinct original methods invoked by the entire native
 **602B /172-i386** Card::finish_spell Boss at `0x004878B0` (SHA-256
 `17601f659a19106028345e6ea7349827979a354946d8f728d56cd3a12b08003f`).
@@ -61,6 +61,6 @@ claimed here. No project-wide cold replay ran.
 scripts/repo-python scripts/verify-card-spell-finish-leaves-native.py \
   --candidate-object build/core999-canonical/CardSpellNativeLeaves.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardSpellNativeLeaves.cpp
+  --source src/CardSpell.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

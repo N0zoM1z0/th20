@@ -23,7 +23,7 @@ count and four-byte stride, one original E8 at `+0x33 -> 0x0040BC20`
 
 The independently strict-exact native 60B ribbon segment constructor
 physically calls this exact head at `0x0045D628` (`+0x18`). The source
-[`src/AnimationRibbonColorArrayCtor75.cpp`](../src/AnimationRibbonColorArrayCtor75.cpp)
+[`src/AnimationRibbonColorArrayCtor.cpp`](../src/AnimationRibbonColorArrayCtor.cpp)
 uses natural C++20 `std::construct_at` on the real 60-element
 `std::array<AnimationHandle,60>`, so the compiler actually generates
 the complete constructor body, not an ABI-shaped wrapper or copied bytes.
@@ -48,6 +48,6 @@ canonical source was modified and **no full-graph cold replay ran**.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-color-array75-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonColorArrayCtor75.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonColorArrayCtor.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

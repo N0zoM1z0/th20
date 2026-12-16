@@ -39,10 +39,10 @@ use remains **provisional**, not a proven gameplay/resource ownership
 claim; the union is a minimally sized source model of the verified
 original four-byte storage and compiler ABI.
 
-The maintained [`src/NativeParticleGridGroup.hpp`](../src/NativeParticleGridGroup.hpp)
+The maintained [`src/ParticleGridGroup.hpp`](../src/ParticleGridGroup.hpp)
 keeps the original class size, all validated member offsets and one
 consistent class declaration. The natural
-[`src/AnimationParticleGridGroupFactory156.cpp`](../src/AnimationParticleGridGroupFactory156.cpp)
+[`src/AnimationParticleGridGroupFactory.cpp`](../src/AnimationParticleGridGroupFactory.cpp)
 instantiates the existing ordinary diagnostic allocator C++17 template;
 no explicit fake memset or raw x86 was inserted. Pinned MSVC 19.44 x86
 C++17 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`
@@ -62,6 +62,6 @@ No unfiltered project-wide cold replay was performed.
 
 ```bash
 scripts/repo-python scripts/verify-animation-particle-grid-factory156-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridGroupFactory156.cpp --source src/AnimationParticleGridGroupCtor172.cpp --source src/AnimationParticleGridArrays200.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridGroupFactory.cpp --source src/AnimationParticleGridGroupCtor.cpp --source src/AnimationParticleGridArrays.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

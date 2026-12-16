@@ -1,5 +1,5 @@
 // Squared length of a three-coordinate vector and its square-root wrapper,
-// used by the mode 7 and mode 8 renderers.
+// used by the rotated 3D quad with fog and the world-matrix quad renderers.
 #include "AnimationDepthMath.hpp"
 #include "Vector3.hpp"
 #include "ScalarMath.hpp"

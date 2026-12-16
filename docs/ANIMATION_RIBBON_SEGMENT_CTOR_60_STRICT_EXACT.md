@@ -30,7 +30,7 @@ unaccepted until their own C++ byte and relocation proofs.
 
 ## Native C++ and exact replay
 
-The shared [`NativeRibbonPolygonGroup.hpp`](../src/NativeRibbonPolygonGroup.hpp)
+The shared [`NativeRibbonPolygonGroup.hpp`](../src/RibbonPolygonGroup.hpp)
 retains one canonical C++ segment class, now with actual 60
 `AnimationHandle`-compatible four-byte cells instead of nominal raw words.
 [`src/AnimationRibbonSegmentCtor60.cpp`](../src/AnimationRibbonSegmentCtor60.cpp)
@@ -59,6 +59,6 @@ bytes**. It does not give any code credit to the separate still-unaccepted
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-segment-ctor60-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSegmentCtor60.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSegmentArrayEnd19.cpp --source src/AnimationRibbonGroupUpdate140.cpp --source src/AnimationRibbonGroupDraw156.cpp --source src/AnimationRibbonSegmentDraw76.cpp --source src/AnimationRibbonSegmentDynamics538.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSegmentArrayEnd19.cpp --source src/AnimationRibbonGroupUpdate.cpp --source src/AnimationRibbonGroupDraw.cpp --source src/AnimationRibbonSegmentDraw.cpp --source src/AnimationRibbonSegmentDynamics.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

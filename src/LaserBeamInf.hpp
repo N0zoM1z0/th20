@@ -19,7 +19,7 @@ public:
     void set_parameter_flag(std::uint32_t value) override;
     std::int32_t initialize_laser(const void* input) override;
 
-    LaserType3Parameters parameters;
+    BeamLaserParameters parameters;
     SprtInf animation_0;
     float unread_scalar = 0.0f;
     float unread_length_samples[0x200]{};

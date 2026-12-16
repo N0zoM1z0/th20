@@ -56,7 +56,7 @@ the final statement of the loop body. It had the right effect but
 pinned `/Od` compiled the getter at E8 `+0x41A`, **after** all BGRA32
 neighbor tests in the physical instruction stream.
 
-The maintained `src/GlyphMaskComposite2245.cpp` instead expresses the
+The maintained `src/GlyphMaskComposite.cpp` instead expresses the
 native loop edge directly with a real, used `for` update expression:
 
 ```cpp
@@ -96,11 +96,11 @@ Only the affected C++ file was rebuilt under pinned MSVC 19.44 i386:
 
 ```sh
 nice -n 15 scripts/compile-probe.sh \
-  src/GlyphMaskComposite2245.cpp \
+  src/GlyphMaskComposite.cpp \
   build/gptweb-probe/GlyphMask2245_mainline.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphMaskComposite2245.cpp
+  --source src/GlyphMaskComposite.cpp
 scripts/repo-python scripts/verify-glyph-mask-offset-array2-native.py \
   --candidate-object build/gptweb-probe/GlyphMask2245_mainline.obj
 scripts/repo-python scripts/validate-tracking.py --require-target

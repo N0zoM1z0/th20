@@ -17,7 +17,7 @@ The base Laser vtable (`0x005710BC`) holds the folded `return 0` stub
 virtuals returning 0, and each family overrides only the commands it uses.
 
 The steppers follow the matched Bullet commands 1, 10, 2 and 3
-(`src/BulletCommandVelocity.cpp`, `BulletCommand2.cpp`, `BulletCommand3.cpp`)
+(`src/BulletAcceleration.cpp`, `BulletCommand2.cpp`, `BulletCommand3.cpp`)
 with the Laser fields: `field_7c` is the moving speed, `angle` (`+0x70`) is
 a plain float, and the command bits are cleared in the low word of
 `active_commands` (`+0x698`). Laser command 3 only adds the turn step,

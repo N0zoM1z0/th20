@@ -50,7 +50,7 @@ The original 37B wrapper, 81B factory and 637B initializer remain separate
 whole-exact units; this work does not double count any parent or child.
 
 ```sh
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/ScreenInfConstruction187.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/ScreenAllocate67.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/ScreenShutdown29.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/ScreenInfConstruction.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/ScreenAllocate.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/ScreenShutdown.cpp
 ```

@@ -10,7 +10,7 @@ It is called at two genuine E8 sites in the larger, independently
 `0x00444029` and `0x004440B8`.
 
 The ordinary maintained C++ source
-[`src/AnimationShapeOutline240.cpp`](../src/AnimationShapeOutline240.cpp)
+[`src/AnimationShapeOutline.cpp`](../src/AnimationShapeOutline.cpp)
 now emits **240/240 identical relocated original code bytes** under
 pinned i386 MSVC C++20, **76/76 authentic x86 instructions** and all
 **224/224 non-relocation bytes**. No copied original assembly, alternate
@@ -47,7 +47,7 @@ rectangle implementation or an inferred texture primitive.
 
 The one new canonical `animation_shape_outline_240` match unit in
 [`config/match-units.toml`](../config/match-units.toml) compiles only
-`src/AnimationShapeOutline240.cpp` with the pinned original i386
+`src/AnimationShapeOutline.cpp` with the pinned original i386
 MSVC profile `/nologo /c /std:c++20 /Od /Ob0 /GS /Gy /Zl
 /arch:SSE2 /fp:precise /sdl /EHsc`. Exactly **two actual REL32 E8
 and two genuine PE HIGHLOW/DIR32** relocation roles are independently
@@ -74,6 +74,6 @@ checkpoint; see
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-shape-outline240-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeOutline240.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeOutline.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

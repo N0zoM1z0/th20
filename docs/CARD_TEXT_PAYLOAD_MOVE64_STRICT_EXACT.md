@@ -25,14 +25,14 @@ the source capture. The move constructor calls genuine original
 no original PE HIGHLOW fields occur within the 64B body.
 
 Unlike an artificial generated copy, the natural maintained
-[`NativeCardTextPayload`](../src/NativeCardTextPayload.hpp) has an explicit
+[`NativeCardTextPayload`](../src/CardTextTask.hpp) has an explicit
 move overload taking `NativeCardTextPayload&&`, with real semantic
 member initialization `card(source.card),
 text(std::move(source.text)), animation(source.animation)`.
 This preserves original move ownership and the actual capture layout.
 The associated complete 56B capture constructor, 23B destructor,
 and 167B PMR copy constructor remain in **one existing canonical source
-owner** [`CardTextPayloadNative.cpp`](../src/CardTextPayloadNative.cpp).
+owner** [`CardTextPayloadNative.cpp`](../src/CardTextTask.cpp).
 No duplicate look-alike type, copied disassembly or fake source branch is
 introduced. The native name/callback constructor still needs reconstruction.
 
@@ -71,8 +71,8 @@ The complete original 1,896B Card start parent is likewise NONEXACT.
 ```sh
 scripts/repo-python scripts/verify-card-text-payload-move64-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardTextPayloadNative.cpp \
-  --source src/CardStartSpell1896.cpp
+  --source src/CardTextTask.cpp \
+  --source src/CardStartSpell.cpp
 ```
 
 ## CORE/RECON-1030 — copyable target ownership and unchanged move ABI

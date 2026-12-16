@@ -30,9 +30,9 @@ original task lifetime; its candidate was **1,732B/472 x86** with 60
 REL32/16 DIR32 and omitted actual std::function transfer.
 
 The updated maintained
-[`CardStartSpell1896.cpp`](../src/CardStartSpell1896.cpp) now constructs
+[`CardStartSpell1896.cpp`](../src/CardStartSpell.cpp) now constructs
 an actual `std::pmr::string` from `spell_name`, uses a genuine
-[`NativeCardTextPayload`](../src/NativeCardTextPayload.hpp) of exactly
+[`NativeCardTextPayload`](../src/CardTextTask.hpp) of exactly
 **36 bytes** (Card*, PMR string, Animation*), constructs a true
 `std::function<void()>` from its moved callable, and passes the resulting
 value **directly** to the borrowed
@@ -115,14 +115,14 @@ is represented as a strict acceptance receipt.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/CardStartSpell1896.cpp build/gptweb-cont-1030/CardStartSpell1896.obj \
+  src/CardStartSpell.cpp build/gptweb-cont-1030/CardStartSpell1896.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-card-start1896-native-frontier.py \
   --candidate-object build/gptweb-cont-1030/CardStartSpell1896.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardTextPayloadNative.cpp \
-  --source src/CardStartSpell1896.cpp \
-  --source src/CardAsciiTaskQueue153.cpp
+  --source src/CardTextTask.cpp \
+  --source src/CardStartSpell.cpp \
+  --source src/CardAsciiTaskQueue.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

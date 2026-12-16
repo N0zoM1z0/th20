@@ -74,7 +74,7 @@ Existing text-core and queue products remain unchanged.
 
 ```sh
 nice -n15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AsciiTextSubmit294.cpp --existing-objects
+  --source src/AsciiTextSubmit.cpp --existing-objects
 nice -n15 scripts/repo-python scripts/verify-ascii-text-submit294-native.py
 ```
 

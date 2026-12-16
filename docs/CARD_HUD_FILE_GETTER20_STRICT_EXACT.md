@@ -18,7 +18,7 @@ native receiver/member displacement, three immutable original 1,522B
 parent call instructions, and genuine absence of relocation fields.
 Its maintained source is the natural
 `NativeCardRendererFileView::current_file_437950` method already present
-in [`src/CardHudResult1522.cpp`](../src/CardHudResult1522.cpp). The
+in [`src/CardHudResult.cpp`](../src/CardHudResult.cpp). The
 non-owning receiver does **not** imply a new Renderer class layout,
 allocator ownership or a claim about the original C++ class spelling.
 
@@ -44,6 +44,6 @@ No shared public layout changed and no full cold replay occurred.
 ```sh
 scripts/repo-python scripts/verify-card-hud-file-getter20-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardHudResult1522.cpp
+  --source src/CardHudResult.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

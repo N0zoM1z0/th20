@@ -8,7 +8,7 @@ then copies the remaining fields from offsets +0x3C through +0x58. The vector
 copy uses the native polymorphic allocator semantics rather than copying the
 vector's internal pointers.
 
-The natural C++ copy constructor in src/LaserType2ParametersCopy.cpp strictly
+The natural C++ copy constructor in src/CurveLaserParametersCopy.cpp strictly
 replays 256/256 bytes under the pinned MSVC x86 /Od profile. All 252 ordinary
 bytes and the one original PMR vector-constructor relocation match. The PMR
 vector helper is a separately identified standard-library support function;

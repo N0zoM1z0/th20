@@ -19,7 +19,7 @@ There are **two distinct physical 35B Handle wrappers**, with
 [`AnimationHandle::interrupt`](../src/AnimationHandle.cpp)
 at **`0x0044EF90`** calls the genuine **246B ordinary pool interrupt**
 at `0x0044EE90`. The now-restored
-[`AnimationHandle::update_descendants_event_44f0d0`](../src/AnimationHandleEventDescendantsBridge35.cpp)
+[`AnimationHandle::update_descendants_event_44f0d0`](../src/AnimationHandleEventDescendantsBridge.cpp)
 at **`0x0044F0D0`** instead calls the **261B child interrupt + VM**.
 They must not be silently merged just because their machine-code
 shapes/lengths are almost identical.
@@ -73,6 +73,6 @@ link/playability claim.
 
 ```bash
 scripts/repo-python scripts/verify-animation-handle-event-descendants-bridge35-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationHandleEventDescendantsBridge35.cpp --source src/AnimationHandle.cpp --source src/AnimationPoolEventDescendants261.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationHandleEventDescendantsBridge.cpp --source src/AnimationHandle.cpp --source src/AnimationPoolEventDescendants.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

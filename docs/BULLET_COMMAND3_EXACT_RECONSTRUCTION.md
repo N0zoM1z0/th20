@@ -13,7 +13,7 @@ are included in the full **928-byte** compiler contribution, SHA-256
 The immediately following original function begins at `0x00483920`.
 
 The normal maintained C++20 `Bullet::advance_command3()` in
-`src/BulletCommand3.cpp` is a **single complete game-authored member**,
+`src/BulletRepeatedSpeedAngle.cpp` is a **single complete game-authored member**,
 not seven standalone arms, a native byte array or an assembly reproduction.
 It preserves the real `BulletExtendedCommands::at(3)` owner and
 `Timer::at_least(command.word_30)` gate. On expiry it optionally emits the

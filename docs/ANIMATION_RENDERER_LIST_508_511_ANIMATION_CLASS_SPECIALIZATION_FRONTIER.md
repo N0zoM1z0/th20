@@ -36,8 +36,8 @@ Immutable target: TH20 Japanese Steamless v1.00a, SHA-256
 The two previously reconstructed Renderer animation-list updates at **`0x00449870`
 (508B/152 i386)** and **`0x00449B20` (511B/153 i386)** have complete
 maintained C++ implementations in
-[`AnimationRendererListUpdate508.cpp`](../src/AnimationRendererListUpdate508.cpp)
-and [`AnimationRendererListUpdate511.cpp`](../src/AnimationRendererListUpdate511.cpp).
+[`AnimationRendererListUpdate508.cpp`](../src/AnimationRendererListUpdate.cpp)
+and [`AnimationRendererListUpdate511.cpp`](../src/AnimationRendererListUpdateSecondary.cpp).
 The algorithms are real two-pass update/recursive-retirement/deferred-release
 loops. They had been **498B and 501B** with the pinned MSVC 19.44 x86 C++20
 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`, each missing the same

@@ -25,6 +25,6 @@ src/EnemyMovementUpdate.cpp	switch \(horizontal_direction\)	enemy_horizontal_mot
 src/EnemyStateExecuteOpcode.cpp	(?<=_by_difficulty:\n        )switch \(difficulty\)	difficulty
 src/EclRuntimeTick.cpp	switch\(manager->execute_opcode\(\)\)	ecl_step_result
 src/PlayerStateFrame.cpp	switch \(state_value\(\)\)	player_state
-src/BulletCommand3.cpp	switch \(commands\.at\(3\)\.mode_or_edges\)	bullet_aim_mode
+src/BulletRepeatedSpeedAngle.cpp	switch \(commands\.at\(3\)\.mode_or_edges\)	bullet_aim_mode
 src/LaserCurveRebuildSamples.cpp	switch \(commands\.at\(3\)\.mode_or_edges\)	bullet_aim_mode
 src/LaserLineAdvance.cpp	switch \(commands\.at\(3\)\.mode_or_edges\)	bullet_aim_mode

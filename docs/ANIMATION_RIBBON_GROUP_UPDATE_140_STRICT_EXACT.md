@@ -47,11 +47,11 @@ superseded by this independently observed 140B/156B loop relationship.
 
 ## Natural C++ source and whole canonical proof
 
-[`src/NativeRibbonPolygonGroup.hpp`](../src/NativeRibbonPolygonGroup.hpp)
+[`src/RibbonPolygonGroup.hpp`](../src/RibbonPolygonGroup.hpp)
 declares one distinct AnimationCallback-derived class with three authentic
 0x3C0 records and a timer at +0xB4C, without inventing record fields or
 a second ownership class for the earlier 0x3D4 polygon group. The
-[`140B source`](../src/AnimationRibbonGroupUpdate140.cpp) uses genuine
+[`140B source`](../src/AnimationRibbonGroupUpdate.cpp) uses genuine
 Timer change/increment, Animation scale and a typed loop to update every
 segment. The [`19B array-end helper`](../src/AnimationRibbonSegmentArrayEnd19.cpp)
 uses true `sizeof(std::array<NativeRibbonSegment,3>)`. The 538B child body
@@ -77,6 +77,6 @@ All unrelated canonical source inputs and previous receipts are unchanged.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-group140-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonGroupUpdate140.cpp --source src/AnimationRibbonSegmentArrayEnd19.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonGroupUpdate.cpp --source src/AnimationRibbonSegmentArrayEnd19.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

@@ -49,6 +49,6 @@ Update remains SOURCE ABSENT. No global cold replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-spawn-stem-comparison-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationSpawnStemCompare77.cpp --source src/AnimationFileSpawn922.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationSpawnStemCompare77.cpp --source src/AnimationFileSpawn.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

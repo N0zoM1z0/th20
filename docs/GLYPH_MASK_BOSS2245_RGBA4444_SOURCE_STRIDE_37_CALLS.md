@@ -46,7 +46,7 @@ adds `x`, and forms a real `uint16_t*` sample address from the original
 bitmap. A separate getter in each eligible reflected-neighbor condition
 then computes that neighbor's live address and checks its alpha nibble.
 
-The maintained `src/GlyphMaskComposite2245.cpp` now uses one mutable,
+The maintained `src/GlyphMaskComposite.cpp` now uses one mutable,
 **genuinely used stencil pointer** for both the current sampled pixel
 and each guarded neighbor. Its first address reads the actual per-pixel
 stride; subsequent checked neighbor tests update the pointer and read
@@ -130,7 +130,7 @@ matching a full call-role census does **not** grant 2,245B game bytes.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphMaskComposite2245.cpp
+  --source src/GlyphMaskComposite.cpp
 scripts/repo-python scripts/verify-glyph-mask-offset-array2-native.py \
   --candidate-object build/core1052-canonical/GlyphMaskComposite2245.obj
 scripts/repo-python scripts/validate-tracking.py --require-target

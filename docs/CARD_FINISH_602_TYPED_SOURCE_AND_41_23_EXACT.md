@@ -17,7 +17,7 @@ It checks the whole body through the original `ret`, not a target-sized prefix
 of an unrelated generated object.
 
 The complete maintained algorithm in
-[`src/CardFinishSpell602.cpp`](../src/CardFinishSpell602.cpp) uses the genuine
+[`src/CardFinishSpell.cpp`](../src/CardFinishSpell.cpp) uses the genuine
 `Card` (`0xC8`) owner and typed, non-owning dependencies in
 [`src/NativeCardFinishViews.hpp`](../src/NativeCardFinishViews.hpp):
 
@@ -91,7 +91,7 @@ scripts/repo-python scripts/verify-card-finish602-native.py \
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
   --source src/CardFinishStatusHelpers.cpp
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/CardFinishSpell602.cpp build/core1000-probes/CardFinishSpell602.obj \
+  src/CardFinishSpell.cpp build/core1000-probes/CardFinishSpell602.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

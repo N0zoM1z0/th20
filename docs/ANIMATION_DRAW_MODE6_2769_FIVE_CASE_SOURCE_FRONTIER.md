@@ -18,7 +18,7 @@ case pointers** at `0x00441384`.
 
 One maintained natural C++ definition now covers the *entire original
 function*, not a collection of copied pseudocode blocks:
-[`src/AnimationDrawMode6.cpp`](../src/AnimationDrawMode6.cpp),
+[`src/AnimationDrawBillboardFog.cpp`](../src/AnimationDrawBillboardFog.cpp),
 `AnimationDrawDetailedOwner::draw_complex_mode6(Animation*)`.
 This is **SOURCE-PRESENT, NONEXACT**. The pinned MSVC compiler emits the
 original **2,769B executable extent and 3B NOP +20B five-way pointer
@@ -160,7 +160,7 @@ compiler object providers. Existing game-authored exact totals remain
 **600 original physical functions /201,103 bytes**, **1,247 strict units,
 265 canonical providers**. Source-present count becomes **1,247**. The
 only modified native C++ is previously **source-absent/noncanonical**
-`src/AnimationDrawMode6.cpp`; its single isolated MSVC probe is the only
+`src/AnimationDrawBillboardFog.cpp`; its single isolated MSVC probe is the only
 native build needed. No previously accepted shared header, exact source,
 compiler profile, manifest unit, original executable or pinned receipt was
 changed. **Affected exact replay scope: zero; no full cold replay.**

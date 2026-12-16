@@ -40,7 +40,7 @@ satisfy compiler padding. The 202B native float implementation
 additionally keeps the original constant-evaluation and all-bits-zero
 memset optimization branches.
 
-[`src/AnimationRibbonFillN123202.cpp`](../src/AnimationRibbonFillN123202.cpp)
+[`src/AnimationRibbonFill.cpp`](../src/AnimationRibbonFill.cpp)
 contains just two explicit ordinary standard-library C++20 template
 instantiations; no copied decompiler code, inline assembly, custom
 unchecked memory copy or fake source function is needed. Locked MSVC
@@ -64,7 +64,7 @@ compiler input is this one C++20 source/object provider.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-fill-n-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonFillN123202.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonFill.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

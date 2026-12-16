@@ -33,7 +33,7 @@ E8** at offsets `+0x16`, `+0x3F`, `+0x59`, all independently resolved
 to `0x00415120`. It ends in `ret 0x0C` with no PE HIGHLOW relocations.
 
 The natural source
-[`src/GlyphCanvasEnsure104.cpp`](../src/GlyphCanvasEnsure104.cpp)
+[`src/GlyphCanvasEnsure.cpp`](../src/GlyphCanvasEnsure.cpp)
 implements exactly these real branches using a borrowed
 [`NativeGlyphCanvasView`](../src/NativeGlyphCanvasView.hpp) for the
 true original receiver; the unknown 681B creation body is only a
@@ -67,7 +67,7 @@ whole-repository cold replay was run.
 ```sh
 scripts/repo-python scripts/verify-glyph-canvas-ensure104-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphCanvasEnsure104.cpp
+  --source src/GlyphCanvasEnsure.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

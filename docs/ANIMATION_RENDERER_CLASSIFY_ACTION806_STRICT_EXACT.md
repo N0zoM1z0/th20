@@ -41,7 +41,7 @@ checked against immutable PE bytes.
 
 ## Full natural C++20 source and compiler experiments
 
-[`src/AnimationRendererClassificationAction806.cpp`](../src/AnimationRendererClassificationAction806.cpp)
+[`src/AnimationRendererClassificationAction.cpp`](../src/AnimationRendererClassificationAction.cpp)
 uses the existing authentic [`Graphics`](../src/Graphics.hpp) owner,
 `process_graphics` global, the single previously accepted
 [`NativeRendererClassificationOwner`](../src/NativeRendererClassificationOwner.hpp)
@@ -88,6 +88,6 @@ cold replay, whole-game link or playability claim.
 
 ```bash
 scripts/repo-python scripts/verify-animation-renderer-classification-action806-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererClassificationAction806.cpp --source src/AnimationRendererClassifyDispatch347.cpp --source src/AnimationRendererClassification382394.cpp --source src/AnimationRendererStagingApply230.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererClassificationAction.cpp --source src/AnimationRendererClassifyDispatch.cpp --source src/AnimationRendererClassification.cpp --source src/AnimationRendererStagingApply.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

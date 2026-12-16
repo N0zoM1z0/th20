@@ -2,7 +2,7 @@
 
 The native function at `0x004F7430` is the Player state-frame owner. It
 selects seven states and then updates common timers, presentation, shots and
-feedback. [`PlayerStateFrame4043.cpp`](../src/PlayerStateFrame4043.cpp) now
+feedback. [`PlayerStateFrame4043.cpp`](../src/PlayerStateFrame.cpp) now
 matches the full 4,072-byte contribution, including 204 relocation fields.
 See [the canonical closure](#complete-ordinary-coff-resolution) for the final
 bindings; the earlier experiments below describe how the body converged.

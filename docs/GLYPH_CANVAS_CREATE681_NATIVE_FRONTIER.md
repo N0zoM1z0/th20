@@ -23,7 +23,7 @@ of Windows `BITMAPV4HEADER`, which contains four packed color masks.
 Treating it as an ordinary 40-byte `BITMAPINFOHEADER`, or as
 `BITMAPINFO` with arbitrary padding, misplaces the original mask
 and palette data. The maintained
-[`GlyphCanvasCreate681.cpp`](../src/GlyphCanvasCreate681.cpp)
+[`GlyphCanvasCreate681.cpp`](../src/GlyphCanvasCreate.cpp)
 uses the real SDK `BITMAPV4HEADER`, with
 `static_assert(sizeof(BITMAPV4HEADER)==0x6C)` under MSVC i386,
 not a fabricated local byte array.
@@ -104,12 +104,12 @@ separate unresolved work. No whole-repository cold replay ran.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/GlyphCanvasCreate681.cpp build/core1044-probes/GlyphCanvasCreate681.obj \
+  src/GlyphCanvasCreate.cpp build/core1044-probes/GlyphCanvasCreate681.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-glyph-canvas-create681-native.py \
   --candidate-object build/core1044-probes/GlyphCanvasCreate681.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphCanvasEnsure104.cpp
+  --source src/GlyphCanvasEnsure.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

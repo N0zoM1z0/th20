@@ -9,7 +9,7 @@ After the function return is the original three-byte compiler alignment
 `0x00423E70`. The complete 680B contribution's independent SHA-256 is
 `cfb1f3db1be2f16636978929be0ce9eb293aa05c2260ae89484ad032326f19d6`.
 
-`src/ScreenInitialize637.cpp` restores the actual **ten-case `switch`
+`src/ScreenInitialize.cpp` restores the actual **ten-case `switch`
 (0..9)** and typed registration of FunctionChain update callbacks at
 priority 24 and mode-dependent draw callbacks at the requested priority.
 Mode 3 writes the actual 255 intensity at `ScreenInf+0x18`. After the
@@ -19,7 +19,7 @@ shutdown callback (`0x00425070`), zero-assigns the native `Timer` at
 and retains the native mode plus four scalar inputs at offsets
 `+0x10`, `+0x1C`, `+0x20`, `+0x24`, and `+0x28`.
 
-`src/NativeScreenEffect.hpp` uses the **existing 16B TaskInfo base**,
+`src/ScreenInf.hpp` uses the **existing 16B TaskInfo base**,
 actual FunctionChain nodes at +0x08/+0x0C, the true 16B Timer and
 observed scalar/view fields. Total original ScreenInf storage is
 `0x44` bytes. No invented padding, shadow scheduler, naked function,
@@ -63,6 +63,6 @@ not credited as additional authored game *code*. The original
 callbacks are distinct boundaries and receive no credit from this Boss.
 
 ```sh
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/ScreenInitialize637.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/ScreenInitialize.cpp
 scripts/repo-python scripts/verify-screen-init637-native.py
 ```

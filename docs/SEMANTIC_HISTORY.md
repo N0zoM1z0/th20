@@ -719,3 +719,44 @@ link after the dispatcher batch and again on the final link (SHA-256
 9 load-wait runs differ in length). The later edits changed only names, but
 the relinked executable's bytes differed, so the earlier result was not
 carried over.
+
+### Numbered file, function and type names — 2026-12-16
+
+Question: which digits left in file, function and type names are protocol
+values or offsets that now have names?
+
+Observed: 58 source files and about 40 functions carried digits. The digits
+in `Vector2`, `Matrix4`, `Color3`, `Win32*`, `D3D`, `Cp932` and
+`Identifier32` are part of the meaning. `Stone*Reimu2`/`Marisa2`,
+`EffectLineStone2` and `EffectShortLine3` are ZUN's names (RTTI and the
+allocation labels `weapon<colour>2`, `efflinestone2.cpp`,
+`effshortline3.cpp`). The rest named a value that now has a name: bullet
+command slots (`command_slot`), ANM draw modes (`anm_draw_mode`), laser kinds
+(`laser_kind`), item types, an ANM interrupt label or a member offset.
+
+Names ([round6-numbered-names.tsv](semantic-name-proposals/round6-numbered-names.tsv)):
+`Bullet::advance_command0..11` are named by their slot
+(`advance_initial_speed_transition`, `advance_repeated_speed_angle`,
+`advance_homing_velocity`, `advance_edge_lifetime`, ...); the draw-mode
+methods by their mode (`draw_snapped_quad`, `draw_billboard`,
+`draw_billboard_fog`, `prepare_billboard`, `draw_rotated_3d_quad_fog`,
+`draw_world_matrix_quad`, `draw_screen_strip`, `draw_screen_fan`);
+`LaserType0..3Parameters` are `Line`, `Infinite`, `Curve` and
+`BeamLaserParameters`; the item rewards are `item_award_power`,
+`item_award_point`, `item_award_big_power`; the interrupt helpers say they
+send a label (`interrupt_sprite_label2`). Source files follow
+(`BulletRepeatedSpeedAngle.cpp`, `AnimationDrawBillboardFog.cpp`,
+`CurveLaserParametersCopy.cpp`, `BulletTimeScale.cpp` for the former
+`BulletTimer4D8.cpp`). `AnimationPolygonWidths8.cpp` was empty after its two
+constants moved into `FloatConstants.cpp`; it and its verifier are removed.
+
+Docs: 282 links in the evidence notes that still named sources renamed in
+this phase now point at the current files (the old-to-new map comes from
+Git's rename records); links to sources that were merged or deleted stay as
+written in their dated notes.
+
+Oracles: all objects rebuilt; all 3,815 units exact; PI unchanged; game
+links 1,005 objects with no view or alias; both debt scanners zero;
+tracking valid; the smoke run reaches Player Select; the Lunatic all-clear
+replay gives the original's state sequence (153,333 runs; 8 load-wait runs
+differ in length).

@@ -47,7 +47,7 @@ No original instruction bytes or IAT data are written to the repository.
 ## Compiler hypothesis corrected, whole strict acceptance
 
 The original whole method is naturally maintained in
-[`GlyphCanvasRelease182.cpp`](../src/GlyphCanvasRelease182.cpp)
+[`GlyphCanvasRelease182.cpp`](../src/GlyphCanvasRelease.cpp)
 using the same existing borrowed `NativeGlyphCanvasView` as the
 previously accepted 104B fallback, 82B format lookup, and three 20B
 getters. The first private C++ experiment made a redundant
@@ -89,7 +89,7 @@ independent and unresolved. No full-graph cold replay was performed.
 ```sh
 scripts/repo-python scripts/verify-glyph-canvas-release182-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphCanvasEnsure104.cpp \
+  --source src/GlyphCanvasEnsure.cpp \
   --source src/GlyphCanvasFormatLookup82.cpp \
-  --source src/GlyphCanvasRelease182.cpp
+  --source src/GlyphCanvasRelease.cpp
 ```

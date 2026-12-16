@@ -51,7 +51,7 @@ Neither existing folded subhelper is credited a second time.
 The maintained [`src/NativeAnimationRetirePoolView.hpp`](../src/NativeAnimationRetirePoolView.hpp)
 provides one non-owning original ABI receiver shared with prospective
 508B caller reconstruction. The real full
-[`src/AnimationQueueRetirement411.cpp`](../src/AnimationQueueRetirement411.cpp)
+[`src/AnimationQueueRetirement.cpp`](../src/AnimationQueueRetirement.cpp)
 uses the existing `Animation`, `AnimationChildLinks`,
 `IntrusiveIterator<Animation>`, and `IntrusiveList<Animation>` layouts,
 not invented storage or handwritten assembly. It was compiled under
@@ -73,6 +73,6 @@ No full cold replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-queue-retirement411-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationQueueRetirement411.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationQueueRetirement.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

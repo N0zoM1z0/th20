@@ -9,7 +9,7 @@ D3D9 sprite RECT texture transfer, physical SHA-256
 It is now **WHOLE STRICT EXACT** under ordinary pinned MSVC 19.44
 C++20 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`
 using real game C++ in
-[`AnimationSurfaceBlit439.cpp`](../src/AnimationSurfaceBlit439.cpp).
+[`AnimationSurfaceBlit439.cpp`](../src/AnimationSurfaceBlit.cpp).
 The previously documented [438B NONEXACT frontier](ANIMATION_SURFACE_BLIT439_NATIVE_FRONTIER.md)
 is historical, superseded by a recovered genuine native C++
 surface-lifetime scope.
@@ -118,7 +118,7 @@ replay or target executable modification was used.
 ```sh
 scripts/repo-python scripts/verify-animation-surface-blit439-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationSurfaceBlit439.cpp
+  --source src/AnimationSurfaceBlit.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

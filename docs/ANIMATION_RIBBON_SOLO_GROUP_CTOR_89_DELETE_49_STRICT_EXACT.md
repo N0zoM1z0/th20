@@ -31,11 +31,11 @@ The original constructor additionally initializes the true float
 control at `+0x3C8`, `Timer` at `+0x3CC`, and four-byte pointer-like
 storage at `+0x3DC`. Those fields are declared with real offsets and
 full `sizeof(NativeRibbonSoloGroup)==0x3E0` assertions in
-[`src/NativeRibbonSoloGroup.hpp`](../src/NativeRibbonSoloGroup.hpp).
+[`src/RibbonSoloGroup.hpp`](../src/RibbonSoloGroup.hpp).
 
 ## One natural C++ owner and full native replay
 
-The maintained [`src/AnimationRibbonSoloGroupCtor89.cpp`](../src/AnimationRibbonSoloGroupCtor89.cpp)
+The maintained [`src/AnimationRibbonSoloGroupCtor.cpp`](../src/AnimationRibbonSoloGroupCtor.cpp)
 uses ordinary base/member construction, including real
 `std::array<NativeRibbonSegment,1>` at `+0x08`. Pinned MSVC x86 C++20
 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl` emits both the
@@ -59,6 +59,6 @@ byte credit. Original 20B physical code is not claimed twice.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-solo-group-ctor89-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloGroupCtor89.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloGroupCtor.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

@@ -74,9 +74,9 @@ std::int32_t AsciiInf::draw_text_jobs(std::int32_t selected_layer) {
                                 link->node_access()->animation.set_packed_color(0xc0000000u);
                             }
                             if (static_cast<float>(link->node_access()->rotation) == 0.0f) {
-                                current_animation_pool->draw_quad_mode0(&link->node_access()->animation);
+                                current_animation_pool->draw_snapped_quad(&link->node_access()->animation);
                             } else {
-                                current_animation_pool->draw_quad_mode1(&link->node_access()->animation);
+                                current_animation_pool->draw_rotated_quad(&link->node_access()->animation);
                             }
                         }
                         {
@@ -84,9 +84,9 @@ std::int32_t AsciiInf::draw_text_jobs(std::int32_t selected_layer) {
                             link->node_access()->animation.set_packed_color(link->node_access()->color);
                         }
                         if (static_cast<float>(link->node_access()->rotation) == 0.0f) {
-                            current_animation_pool->draw_quad_mode0(&link->node_access()->animation);
+                            current_animation_pool->draw_snapped_quad(&link->node_access()->animation);
                         } else {
-                            current_animation_pool->draw_quad_mode1(&link->node_access()->animation);
+                            current_animation_pool->draw_rotated_quad(&link->node_access()->animation);
                         }
                     }
                     --link->node_access()->frames;

@@ -36,9 +36,9 @@ threads, extra queue races, an async scheduler or a callback lifetime
 not observed in the executable.
 
 The maintained real C++20 body in
-[`src/GlyphTextQueuePump254.cpp`](../src/GlyphTextQueuePump254.cpp)
+[`src/GlyphTextQueuePump.cpp`](../src/GlyphTextQueuePump.cpp)
 and the borrowed 12B queue declaration
-[`NativeGlyphTaskQueue.hpp`](../src/NativeGlyphTaskQueue.hpp) implement
+[`NativeGlyphTaskQueue.hpp`](../src/GlyphTaskQueue.hpp) implement
 this exact original sequence using standard `std::pmr::list` and
 `std::lock_guard<std::recursive_mutex>`. It is an actual game-owned
 nonempty queue executor, not a fake empty wrapper around the already
@@ -114,7 +114,7 @@ playability. No full-project cold replay was used.
 ```sh
 scripts/repo-python scripts/verify-glyph-text-queue-pump254-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphTextQueuePump254.cpp
+  --source src/GlyphTextQueuePump.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

@@ -6,7 +6,7 @@ The entire original native **267-byte**, **73-instruction** method
 `0x004840E0..0x004841EA`, SHA-256
 `c5cba55150fab2ec9ec6dd7bcbfa44e2ce9bed9310f4078b5d8530c5147f4a33`,
 now lives as a natural C++20 whole function `Bullet::advance_command0()`
-in `src/BulletCommand0.cpp`. The original C++ name remains inferred;
+in `src/BulletInitialSpeedTransition.cpp`. The original C++ name remains inferred;
 original data ownership, ABI, complete body and call/data relocations
 were separately confirmed against immutable native code.
 

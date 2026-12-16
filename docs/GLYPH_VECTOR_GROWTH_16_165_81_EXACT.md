@@ -19,7 +19,7 @@ strict whole-function match. Its physical extent is complete, not truncated.
 
 Three deeper native code heads called by that full original 488B Boss
 are now independently **whole strict exact** from the *same existing*
-[`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite2245.cpp)
+[`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite.cpp)
 translation unit:
 
 | Exact physical head | Complete code | Native 488B original E8 caller | Its independently native-verified calls/fields |
@@ -66,7 +66,7 @@ scripts/repo-python scripts/verify-glyph-vector-growth-leaves-native.py
 scripts/repo-python scripts/verify-glyph-vector-growth488-native.py \
   --candidate-object build/core1052-canonical/GlyphMaskComposite2245.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphMaskComposite2245.cpp
+  --source src/GlyphMaskComposite.cpp
 ```
 
 ## CORE/RECON-1064 — true nested PMR max-size helpers exact

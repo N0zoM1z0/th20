@@ -41,9 +41,9 @@ meaning of the separate zero word.
 
 ## Preserved resource protocol
 
-[`AnimationFileGroupParse336.cpp`](../src/AnimationFileGroupParse336.cpp)
+[`AnimationFileGroupParse336.cpp`](../src/AnimationFileGroupParse.cpp)
 belongs to the borrowed Renderer owner in
-[`NativeAnimationFileLoadView.hpp`](../src/NativeAnimationFileLoadView.hpp).
+[`NativeAnimationFileLoadView.hpp`](../src/AnmGroupHeader.hpp).
 The exact 1,022B AnimationFile loader at `0x0044A700` calls it at `+0x332`,
 using the real Renderer global `0x005C0028` and passing file, index and header
 as three stack arguments. It is a `__thiscall` method with `ret 0x0C`.
@@ -111,7 +111,7 @@ under `build/core1095-probes/` are unchanged.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/AnimationFileGroupParse336.cpp \
+  src/AnimationFileGroupParse.cpp \
   build/gpt61-anm-group-probe/AnimationFileGroupParse336.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-animation-file-group336-native.py

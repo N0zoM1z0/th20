@@ -6,7 +6,7 @@ a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897.
 The accepted [645B Card clock settlement Boss](CARD_CLOCK_BOSS645_CALLBACK37_STRICT_EXACT.md)
 uses two separate native record selectors to write or recover an encoded
 time. Their source is now reconstructed in
-**src/CardTimeArchiveAccessors38_41.cpp**:
+**src/ReplayStageAccess.cpp**:
 
 | Physical original | Recovered native ownership | Full native match |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ Only one affected translation unit was rebuilt, without full replay:
 
 To reproduce:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/CardTimeArchiveAccessors38_41.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/ReplayStageAccess.cpp
     scripts/repo-python scripts/verify-card-time-archive-accessors-native.py
     scripts/repo-python scripts/validate-tracking.py --require-target
 

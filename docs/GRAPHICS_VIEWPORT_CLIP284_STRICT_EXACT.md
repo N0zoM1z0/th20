@@ -7,7 +7,7 @@ It is a game-authored Graphics member used by fifteen original
 callers, including the newly exact 433B, 583B and 370B Window
 controllers.
 
-Maintained C++20 source is src/GraphicsViewportClip284.cpp,
+Maintained C++20 source is src/GraphicsViewportClip.cpp,
 a member of the existing shared NativeGraphicsModeAction receiver,
 not a new Graphics clone. It selects the real 0x16C-stride
 ViewportState at Graphics+0x278, stores current_viewport at +0xB00,
@@ -34,7 +34,7 @@ Compiler: pinned MSVC 19.44 x86 /std:c++20 /Od /Ob0 /GS /Gy
 
 Only the new source was cold replayed:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/GraphicsViewportClip284.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/GraphicsViewportClip.cpp
     scripts/repo-python scripts/verify-graphics-viewport-clip284-native.py
 
 The previously accepted 280B sibling is independently attested,

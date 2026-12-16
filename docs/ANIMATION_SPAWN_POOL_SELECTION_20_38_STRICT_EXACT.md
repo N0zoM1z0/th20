@@ -32,7 +32,7 @@ whole original 922B parent:
 contains a single **non-owning** Renderer pool ABI view: it does not
 invent the large original Renderer storage, and explicitly leaves the
 72-byte record's internal fields unresolved. The same declaration is
-included by [`src/AnimationFileSpawn922.cpp`](../src/AnimationFileSpawn922.cpp)
+included by [`src/AnimationFileSpawn.cpp`](../src/AnimationFileSpawn.cpp)
 and the natural three-method
 [`src/AnimationSpawnPoolSelection.cpp`](../src/AnimationSpawnPoolSelection.cpp).
 No external proprietary renderer headers, handwritten asm, artificial
@@ -60,6 +60,6 @@ full cold replay was performed.
 
 ```bash
 scripts/repo-python scripts/verify-animation-spawn-pool-selection-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationSpawnPoolSelection.cpp --source src/AnimationFileSpawn922.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationSpawnPoolSelection.cpp --source src/AnimationFileSpawn.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

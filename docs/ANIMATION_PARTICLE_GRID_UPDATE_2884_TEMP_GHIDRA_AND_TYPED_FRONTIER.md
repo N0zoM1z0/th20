@@ -8,7 +8,7 @@ The 2,969B/763 result immediately below is the preceding dated snapshot.
 
 **2026-11-11 continuation:** The entire large Boss now has maintained,
 source-present C++ in
-[`src/AnimationParticleGridUpdate2884.cpp`](../src/AnimationParticleGridUpdate2884.cpp),
+[`src/AnimationParticleGridUpdate.cpp`](../src/AnimationParticleGridUpdate.cpp),
 with corrected Session/EffectInfo/AnimationFile/spawn owners, actual Timer
 and Animation accessors, and real integer stages. Its complete current
 compiler output is **2,969B/763 instructions**, versus original
@@ -64,7 +64,7 @@ class and its real `AnimationCallback` base, not this spurious local.
 
 ## Compiled entire C++ function: substantial progress, still not exact
 
-[`src/AnimationParticleGridUpdate2884.cpp`](../src/AnimationParticleGridUpdate2884.cpp)
+[`src/AnimationParticleGridUpdate.cpp`](../src/AnimationParticleGridUpdate.cpp)
 contains a maintained **whole-function** natural C++20 experiment on
 one real `NativeParticleGridGroup::update()`. This is *not* a handwritten
 machine-code blob, original PE patch, compile-time fake padding or

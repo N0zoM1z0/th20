@@ -34,7 +34,7 @@ std::int32_t PlayerInf::update_option_frame(PlayerOption* option) {
             const auto script = *reinterpret_cast<const std::int32_t*>(
                 reinterpret_cast<const std::uint8_t*>(table) + displacement);
             option->full_power_animation = file->spawn(nullptr, script, -1, nullptr);
-            option->full_power_animation.interrupt_offset_7(0);
+            option->full_power_animation.interrupt_from_label7(0);
         }
         { option->body_animation.retire(); }
         auto* file = animation_file_ref();
@@ -43,7 +43,7 @@ std::int32_t PlayerInf::update_option_frame(PlayerOption* option) {
         const auto script = *reinterpret_cast<const std::int32_t*>(
             reinterpret_cast<const std::uint8_t*>(table) + displacement);
         option->body_animation = file->spawn(nullptr, script, 14, nullptr);
-        option->body_animation.interrupt_offset_7(0);
+        option->body_animation.interrupt_from_label7(0);
         option->focus_state.focused = player(0)->focused_mode();
     }
 

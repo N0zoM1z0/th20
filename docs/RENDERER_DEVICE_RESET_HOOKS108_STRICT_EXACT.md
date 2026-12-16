@@ -16,7 +16,7 @@ standalone allocations.
 | 0x0041DBC0 | 21B | byte at +0x6000E10 = 0xFF |
 
 Maintained sources are src/NativeAnimationResetHooksView.hpp
-and src/RendererDeviceResetHooks108.cpp. The borrowed view inherits
+and src/RendererDeviceResetHooks.cpp. The borrowed view inherits
 only the existing AnimationPoolOwner ABI; it allocates no storage.
 Its true byte and DWORD writes are also called in the right order
 by the now complete C++ source of the original 1,954B Window
@@ -34,7 +34,7 @@ scripts/verify-renderer-device-reset-hooks108-native.py.
 Five exact manifest units were cold replayed using only this
 single source file — **5/5 exact, one cold MSVC object**:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/RendererDeviceResetHooks108.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/RendererDeviceResetHooks.cpp
     scripts/repo-python scripts/verify-renderer-device-reset-hooks108-native.py
 
 The 1,954B reset-state parent was compiled and its source

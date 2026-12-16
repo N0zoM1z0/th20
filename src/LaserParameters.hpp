@@ -16,28 +16,28 @@ struct LaserParameterFlags { std::uint32_t word; };
 static_assert(sizeof(LaserParameterFlags) == 4);
 
 // Type-0 flag fields used by the Infinite-to-Line segment transfer.
-struct LaserType0FlagFields {
+struct LineLaserFlagFields {
     std::uint32_t bullet_spawned : 1;
     std::uint32_t remaining_bits : 31;
 };
-static_assert(sizeof(LaserType0FlagFields) == 4);
+static_assert(sizeof(LineLaserFlagFields) == 4);
 
 // Type-0 line-laser parameters. initial_length seeds the live endpoint;
 // initial_sound plays on creation and motion_sound on command/reflection events.
-struct LaserType0Parameters {
+struct LineLaserParameters {
     FVector position;
     float angle, length, initial_length, length_limit, width, speed;
     std::uint32_t type, color;
     float radial_offset;
     std::uint32_t command_index;
-    union { LaserType0FlagFields flag_fields; std::uint32_t flags; };
+    union { LineLaserFlagFields flag_fields; std::uint32_t flags; };
     std::pmr::vector<BulletCommand> commands;
     std::int32_t initial_sound, motion_sound, view_index;
-    LaserType0Parameters() noexcept;
-    ~LaserType0Parameters();
-    LaserType0Parameters& operator=(const LaserType0Parameters&);
+    LineLaserParameters() noexcept;
+    ~LineLaserParameters();
+    LineLaserParameters& operator=(const LineLaserParameters&);
 };
-struct LaserType1Parameters {
+struct InfiniteLaserParameters {
     FVector position, velocity;
     float angle, angular_velocity, length_limit, length, width, growth_speed;
     std::int32_t delay, grow_time, sustain_time, shrink_time, sound, alternate_sound;
@@ -47,19 +47,19 @@ struct LaserType1Parameters {
     union { std::uint32_t flags; LaserParameterFlags flag_word; };
     std::pmr::vector<BulletCommand> commands;
     std::int32_t view_index;
-    LaserType1Parameters() noexcept;
-    ~LaserType1Parameters();
-    LaserType1Parameters& operator=(const LaserType1Parameters&);
+    InfiniteLaserParameters() noexcept;
+    ~InfiniteLaserParameters();
+    InfiniteLaserParameters& operator=(const InfiniteLaserParameters&);
 };
 struct CurveEquationInf;
 using CurveNode = CurveEquationInf;
-struct LaserType2Flags { std::uint32_t word; };
-struct LaserType2Parameters {
+struct CurveLaserFlags { std::uint32_t word; };
+struct CurveLaserParameters {
     FVector position;
     float angle, width, speed;
     std::uint32_t type, color, count;
     float radial_offset;
-    LaserType2Flags flags;
+    CurveLaserFlags flags;
     std::pmr::vector<BulletCommand> commands;
     std::int32_t sound, motion_sound;
     std::uint32_t command_index;
@@ -67,12 +67,12 @@ struct LaserType2Parameters {
     float time;
     std::uint32_t split_marker, trail_mode;
     std::int32_t view_index;
-    LaserType2Parameters() noexcept;
-    LaserType2Parameters(const LaserType2Parameters& other);
-    LaserType2Parameters operator=(const LaserType2Parameters& other);
-    ~LaserType2Parameters();
+    CurveLaserParameters() noexcept;
+    CurveLaserParameters(const CurveLaserParameters& other);
+    CurveLaserParameters operator=(const CurveLaserParameters& other);
+    ~CurveLaserParameters();
 };
-struct LaserType3Parameters {
+struct BeamLaserParameters {
     FVector position, velocity;
     float angle, angular_velocity, length, width;
     std::uint32_t handle, color;
@@ -88,9 +88,9 @@ struct LaserType3Parameters {
     };
     std::pmr::vector<BulletCommand> commands;
     std::int32_t view_index;
-    LaserType3Parameters() noexcept;
-    ~LaserType3Parameters();
-    LaserType3Parameters& operator=(const LaserType3Parameters&);
+    BeamLaserParameters() noexcept;
+    ~BeamLaserParameters();
+    BeamLaserParameters& operator=(const BeamLaserParameters&);
 };
 
 class SprtGroupInf;
@@ -134,40 +134,40 @@ public:
 LaserInf* laser_controller(std::int32_t index);
 LaserInf* create_laser_controller(std::int32_t index);
 
-static_assert(sizeof(LaserType2Flags) == 4);
+static_assert(sizeof(CurveLaserFlags) == 4);
 #if defined(_M_IX86)
 static_assert(sizeof(LaserInf) == 0x58);
 static_assert(offsetof(LaserInf, active) == 0x10);
 static_assert(offsetof(LaserInf, cancel_position) == 0x30);
 static_assert(offsetof(LaserInf, file) == 0x48);
 static_assert(offsetof(LaserInf, context) == 0x54);
-static_assert(sizeof(LaserType0Parameters) == 0x54);
-static_assert(sizeof(LaserType1Parameters) == 0x74);
-static_assert(sizeof(LaserType2Parameters) == 0x5c);
-static_assert(sizeof(LaserType3Parameters) == 0x50);
+static_assert(sizeof(LineLaserParameters) == 0x54);
+static_assert(sizeof(InfiniteLaserParameters) == 0x74);
+static_assert(sizeof(CurveLaserParameters) == 0x5c);
+static_assert(sizeof(BeamLaserParameters) == 0x50);
 // All four parameter records map onto the three-word field at
 // LaserDataInf+0x704 and the scalar at +0x714; their meaning depends on the
 // type (velocity or vector, angle, width and so on).
-static_assert(offsetof(LaserType0Parameters, angle) == 0x0c);
-static_assert(offsetof(LaserType0Parameters, initial_length) == 0x14);
-static_assert(offsetof(LaserType1Parameters, velocity) == 0x0c);
-static_assert(offsetof(LaserType2Parameters, angle) == 0x0c);
-static_assert(offsetof(LaserType3Parameters, velocity) == 0x0c);
-static_assert(offsetof(LaserType0Parameters, width) == 0x1c);
-static_assert(offsetof(LaserType1Parameters, angular_velocity) == 0x1c);
-static_assert(offsetof(LaserType2Parameters, color) == 0x1c);
-static_assert(offsetof(LaserType3Parameters, angular_velocity) == 0x1c);
-static_assert(offsetof(LaserType0Parameters, initial_sound) == 0x48);
-static_assert(offsetof(LaserType0Parameters, motion_sound) == 0x4c);
-static_assert(offsetof(LaserType0Parameters, commands) == 0x38);
-static_assert(offsetof(LaserType1Parameters, alternate_sound) == 0x44);
-static_assert(offsetof(LaserType1Parameters, commands) == 0x60);
-static_assert(offsetof(LaserType2Parameters, flags) == 0x28);
-static_assert(offsetof(LaserType2Parameters, commands) == 0x2c);
-static_assert(offsetof(LaserType2Parameters, path) == 0x48);
-static_assert(offsetof(LaserType3Parameters, radial_offset) == 0x30);
-static_assert(offsetof(LaserType3Parameters, flags) == 0x38);
-static_assert(offsetof(LaserType3Parameters, commands) == 0x3c);
+static_assert(offsetof(LineLaserParameters, angle) == 0x0c);
+static_assert(offsetof(LineLaserParameters, initial_length) == 0x14);
+static_assert(offsetof(InfiniteLaserParameters, velocity) == 0x0c);
+static_assert(offsetof(CurveLaserParameters, angle) == 0x0c);
+static_assert(offsetof(BeamLaserParameters, velocity) == 0x0c);
+static_assert(offsetof(LineLaserParameters, width) == 0x1c);
+static_assert(offsetof(InfiniteLaserParameters, angular_velocity) == 0x1c);
+static_assert(offsetof(CurveLaserParameters, color) == 0x1c);
+static_assert(offsetof(BeamLaserParameters, angular_velocity) == 0x1c);
+static_assert(offsetof(LineLaserParameters, initial_sound) == 0x48);
+static_assert(offsetof(LineLaserParameters, motion_sound) == 0x4c);
+static_assert(offsetof(LineLaserParameters, commands) == 0x38);
+static_assert(offsetof(InfiniteLaserParameters, alternate_sound) == 0x44);
+static_assert(offsetof(InfiniteLaserParameters, commands) == 0x60);
+static_assert(offsetof(CurveLaserParameters, flags) == 0x28);
+static_assert(offsetof(CurveLaserParameters, commands) == 0x2c);
+static_assert(offsetof(CurveLaserParameters, path) == 0x48);
+static_assert(offsetof(BeamLaserParameters, radial_offset) == 0x30);
+static_assert(offsetof(BeamLaserParameters, flags) == 0x38);
+static_assert(offsetof(BeamLaserParameters, commands) == 0x3c);
 #endif
 
 // The 24 per-laser extended commands, built by the constructor at
@@ -224,18 +224,18 @@ public:
     void set_width(float value);
     void set_speed(float value);
     void set_handle(std::uint32_t value);
-    virtual std::int32_t advance_command0();
-    virtual std::int32_t advance_command1();      // slot 54; base returns 0
-    virtual std::int32_t advance_command10();     // slot 58; base returns 0
-    virtual std::int32_t advance_command2();      // slot 5C; base returns 0
-    virtual std::int32_t advance_command3();      // slot 60; base returns 0
-    virtual std::int32_t advance_command3_fixed_angle();
-    virtual std::int32_t advance_command3_aimed();
+    virtual std::int32_t advance_initial_speed_transition();
+    virtual std::int32_t advance_velocity_delta();      // slot 54; base returns 0
+    virtual std::int32_t advance_target_speed_delta();     // slot 58; base returns 0
+    virtual std::int32_t advance_speed_angle_delta();      // slot 5C; base returns 0
+    virtual std::int32_t advance_repeated_speed_angle();      // slot 60; base returns 0
+    virtual std::int32_t advance_repeated_speed_angle_fixed();
+    virtual std::int32_t advance_repeated_speed_angle_aimed();
     virtual std::int32_t reflect_at_bounds();
     virtual std::int32_t wrap_screen();
     virtual std::int32_t unused_command_stepper();
-    virtual std::int32_t advance_command7();
-    virtual std::int32_t advance_command11();
+    virtual std::int32_t advance_homing_velocity();
+    virtual std::int32_t advance_edge_lifetime();
     virtual LaserDataInf* clone();
     virtual ~LaserDataInf();                                     // slot 84
 

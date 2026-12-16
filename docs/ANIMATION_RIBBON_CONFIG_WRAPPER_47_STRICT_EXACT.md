@@ -24,7 +24,7 @@ relocation sites and destinations:
 | E8 `+0x13` | `0x0045E5D0` | Whole-exact C++17 156B ribbon factory |
 | E8 `+0x26` | `0x0045EB10` | Separate 252B ribbon-group configuration Boss |
 
-[`src/AnimationRibbonConfigWrapper47.cpp`](../src/AnimationRibbonConfigWrapper47.cpp)
+[`src/AnimationRibbonConfigWrapper.cpp`](../src/AnimationRibbonConfigWrapper.cpp)
 uses the real `DiagnosticAllocator::allocate_object<NativeRibbonGroup,
 Animation*>` and a C++20 `extern template` declaration so the 156B
 factory retains its single C++17 source owner. It forwards the
@@ -52,6 +52,6 @@ become exact merely because the 47B parent is exact.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-config-wrapper47-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonConfigWrapper47.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonConfigWrapper.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

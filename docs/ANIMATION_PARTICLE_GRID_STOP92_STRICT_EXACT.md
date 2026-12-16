@@ -32,7 +32,7 @@ after the stop call, naturally emitted by MSVC without source padding.
 The first typed expression stored a temporary `AnimationHandle*` before
 calling `resolve()`. It compiled to **96B/33 i386**, adding an
 unnecessary four-byte pointer local. The genuine expression in
-[`src/AnimationParticleGridStop92.cpp`](../src/AnimationParticleGridStop92.cpp)
+[`src/AnimationParticleGridStop.cpp`](../src/AnimationParticleGridStop.cpp)
 combines native indexed cell addressing and `resolve()` directly;
 pinned MSVC 19.44 x86 C++20 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2
 /fp:precise /sdl /EHsc` naturally emits **92B/32 i386**.
@@ -78,6 +78,6 @@ working linked game. No full cold replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-particle-grid-stop92-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridStop92.cpp --source src/AnimationParticleGridGroupCtor172.cpp --source src/AnimationParticleGridGroupFactory156.cpp --source src/AnimationParticleGridCreate47.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridStop.cpp --source src/AnimationParticleGridGroupCtor.cpp --source src/AnimationParticleGridGroupFactory.cpp --source src/AnimationParticleGridCreate.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

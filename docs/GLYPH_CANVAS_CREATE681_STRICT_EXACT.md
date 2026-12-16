@@ -10,7 +10,7 @@ format fallback at `0x004153D0`: E8 `+0x16`, `+0x3F`, `+0x59`.
 
 ## Complete source, native behavior and the corrected ABI hypothesis
 
-The maintained [`src/GlyphCanvasCreate681.cpp`](../src/GlyphCanvasCreate681.cpp)
+The maintained [`src/GlyphCanvasCreate.cpp`](../src/GlyphCanvasCreate.cpp)
 constructs a genuine **108B `BITMAPV4HEADER`** and uses the real Win32
 `CreateDIBSection`, `CreateCompatibleDC` and `SelectObject` imports.
 Before creation it calls the distinct exact 182B canvas release method
@@ -88,7 +88,7 @@ modify any shared glyph header layout; no full-graph cold replay ran.
 scripts/repo-python scripts/verify-glyph-canvas-create681-native.py \
   --candidate-object build/core1050-canonical/GlyphCanvasCreate681.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphCanvasCreate681.cpp
+  --source src/GlyphCanvasCreate.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

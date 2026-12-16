@@ -61,10 +61,10 @@ credited to authored game code pending original provenance**.
 ## Correct source lifetimes and compiler profile are not fake NOP padding
 
 The ordinary, maintained natural C++
-[`src/AnimationPolygonPalette120.cpp`](../src/AnimationPolygonPalette120.cpp)
+[`src/AnimationPolygonPalette.cpp`](../src/AnimationPolygonPalette.cpp)
 uses the same real `NativePolygonSegmentSlot` type as the accepted
 296B/233B group methods, now defined once in
-[`src/NativePolygonSegmentSlot.hpp`](../src/NativePolygonSegmentSlot.hpp).
+[`src/PolygonSegment.hpp`](../src/PolygonSegment.hpp).
 No duplicate original receiver class or new runtime object is made.
 
 The initial code compiled in the existing group translation unit with
@@ -89,6 +89,11 @@ palette source preserve all original symbol identities and allow
 actual group code to link to the newly defined palette method.
 
 ## Consecutive original 16.0f/32.0f `.rdata` is also complete
+
+Update 2026-12-15: the two constants are now `constants::sixteen` and
+`constants::thirty_two` in `src/FloatConstants.cpp`, which defines them in the
+same order; the separate data unit and its verifier were removed. The
+paragraphs below record the original check.
 
 The separate [game data translation unit](../src/AnimationPolygonWidths8.cpp)
 defines two genuine external float constants
@@ -154,8 +159,8 @@ unknown-origin leaves, prior 23B/19B native array helpers and original
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-polygon-palette120-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonPalette120.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonMotionGroup233.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonPalette.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonMotionGroup.cpp
 nice -n 15 scripts/compile-probe.sh src/AnimationPolygonWidths8.cpp build/core890-probe/AnimationPolygonWidths8.obj /nologo /c /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /EHsc
 scripts/repo-python scripts/verify-animation-polygon-widths8-data.py --object build/core890-probe/AnimationPolygonWidths8.obj
 scripts/repo-python scripts/validate-tracking.py --require-target

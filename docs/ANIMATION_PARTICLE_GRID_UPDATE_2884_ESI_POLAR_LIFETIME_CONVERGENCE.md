@@ -120,7 +120,7 @@ at **`0x0045C360`**, exactly **2,884B/768 i386**. It is SHA-pinned in
 together with its six-slot native vtable, all 99 physical E8 site/target
 pairs, 25 actual PE HIGHLOW fields and 12 trailing `INT3` bytes. The
 full maintained C++ source is
-[`AnimationParticleGridUpdate2884.cpp`](../src/AnimationParticleGridUpdate2884.cpp).
+[`AnimationParticleGridUpdate2884.cpp`](../src/AnimationParticleGridUpdate.cpp).
 The pre-RECON-1112 checkpoint compiled to **2,876B/760 i386** after the 2026-11-20
 shared-child lifetime recovery; **this parent remains SOURCE-PRESENT,
 NONEXACT**.

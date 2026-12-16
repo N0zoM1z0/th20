@@ -12,7 +12,7 @@ function through real E8 at **`0x004441EF`**, but the enclosing parent
 remains independently **SOURCE-PRESENT/NONEXACT**.
 
 The maintained ordinary C++
-[`src/AnimationShapeRoundedLine971.cpp`](../src/AnimationShapeRoundedLine971.cpp)
+[`src/AnimationShapeRoundedLine.cpp`](../src/AnimationShapeRoundedLine.cpp)
 compiles under pinned MSVC 19.44.35211 i386 C++20 flags
 `/nologo /c /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`
 into the **entire original 971/971B whole-native strict exact body**.
@@ -99,6 +99,6 @@ for the companion checkpoint.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-shape-roundedline971-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeRoundedLine971.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeRoundedLine.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

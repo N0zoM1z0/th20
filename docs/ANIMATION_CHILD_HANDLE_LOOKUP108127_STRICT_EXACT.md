@@ -39,7 +39,7 @@ The actual child/parent source graph is:
 uses two zero-added-storage views of the real maintained `Animation`
 and `AnimationHandle` classes, with original-sized class assertions,
 and a **single shared declaration** for the two methods. The complete
-[`src/AnimationChildHandleLookup108127.cpp`](../src/AnimationChildHandleLookup108127.cpp)
+[`src/AnimationChildHandleLookupBodies.cpp`](../src/AnimationChildHandleLookupBodies.cpp)
 contains ordinary typed C++20 class-value results and legitimate
 `find_child`/`resolve` calls, not synthetic hidden `void*` outputs,
 manual stack manipulation, inline assembly or copied bytes.
@@ -65,6 +65,6 @@ cold replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-child-handle-lookup108127-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationChildHandleLookup108127.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationChildHandleLookupBodies.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

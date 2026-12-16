@@ -1,7 +1,7 @@
 # 5,993B Animation Draw Boss: mode45/46 temporary and return frontier
 
 **Exact promotion (2026-12-06).** The maintained natural C++ source at
-`src/AnimationDrawBoss.cpp` now passes canonical unit
+`src/AnimationDraw.cpp` now passes canonical unit
 `animation_draw_boss_5993` under the pinned MSVC `/Od /Ob1` profile:
 5,993/5,993 function bytes, 6,316/6,316 complete COFF contribution bytes,
 and all 235 relocations. The four `static __forceinline` width adapters
@@ -516,12 +516,12 @@ back and raises the raw E8-position count to 90/123, but it is not a native
 operation and is not accepted as a reconstruction. It also leaves the full
 body four bytes too long. No current probe improves on the maintained source's
 4,840/5,376 ordinary-byte and 114/123 E8-position evidence while preserving
-all source-level semantics, so `src/AnimationDrawBoss.cpp` remains unchanged.
+all source-level semantics, so `src/AnimationDraw.cpp` remains unchanged.
 
 
 ## 2026-11-25 follow-up: native mode45 evaluation order restored in production
 
-Production src/AnimationDrawBoss.cpp now computes the mode45 scale half-height
+Production src/AnimationDraw.cpp now computes the mode45 scale half-height
 before the inherited-scale getter, uses it for adjusted scale after the getter,
 and independently recomputes the width half in the renderer argument list.
 Mode46 already used this original source order and remains unchanged. The
@@ -901,6 +901,6 @@ Fresh source proof, complete reports and case accounting are retained as
 The full-native 6,316B extent request is rejected as 6,292B, retained in
 `draw-direct-width-shared-return-full-extent.txt`; no target-sized prefix is used.
 The previous source/object remain in the restored-order private probes.
-Only `src/AnimationDrawBoss.cpp` changed native code; it has no canonical
+Only `src/AnimationDraw.cpp` changed native code; it has no canonical
 exact providers or source-including consumers. No shared header changed,
 and the affected exact replay scope is zero. Parent exact credit stays zero.

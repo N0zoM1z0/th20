@@ -17,7 +17,7 @@ byte-patch, partial-match or parent/child double-credit acceptance.
 
 ## Actual gameplay and whole-function ownership
 
-`src/BulletCommand11.cpp` maintains a genuine typed
+`src/BulletEdgeLifetime.cpp` maintains a genuine typed
 `std::int32_t Bullet::advance_command11()` implementation. The original
 1,846-byte whole-exact game `Bullet::update_physics` at `0x00485B60`
 independently calls this original Bullet command-11 at `0x00481200`.
@@ -123,7 +123,7 @@ The original 1,404-byte interval is disjoint from all previously
 credited exact game bodies.
 
 The new complete canonical unit is `bullet_command11_whole` using
-`src/BulletCommand11.cpp`, fresh real
+`src/BulletEdgeLifetime.cpp`, fresh real
 `build/core512-canonical/BulletCommand11.obj`, and pinned MSVC
 19.44.35211 i386 `/std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2
 /fp:precise /sdl /EHsc` compilation. Formal
@@ -138,7 +138,7 @@ retained privately in
 
 ## Affected-only native replay and remaining gameplay frontier
 
-The changed source files are **only** `src/BulletCommand11.cpp` and
+The changed source files are **only** `src/BulletEdgeLifetime.cpp` and
 `src/MotionMath.cpp`, with no public-header changes. The command-11
 whole boss previously had **zero canonical units** in its own source.
 The actual `MotionMath.cpp` provider had **11 complete canonical units**

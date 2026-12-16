@@ -17,7 +17,7 @@ The complete original game-owned `Bullet::advance_command11` at
 `0x00481200..0x0048177B` (1,404 bytes / 357 x86 instructions,
 SHA-256 `48a4da455a231997829ed66a57a9604d32988b2d8eb604749a935da80f94f546`)
 now has a *maintained, independently re-examined* entire C++20 source body:
-`src/BulletCommand11.cpp`. This is a source-present **nonexact**
+`src/BulletEdgeLifetime.cpp`. This is a source-present **nonexact**
 reconstruction, not a canonical strict match; no original parent bytes are
 added to `config/matches.csv` and no match unit is registered.
 
@@ -62,7 +62,7 @@ remain an explicit open item, not claimed solved by this source draft.
 
 ## Entire-function MSVC evidence, not an exactness claim
 
-Cold-compiled **only** `src/BulletCommand11.cpp` with locked MSVC x86
+Cold-compiled **only** `src/BulletEdgeLifetime.cpp` with locked MSVC x86
 19.44 `/std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl
 /EHsc`; actual single object and receipt are
 `build/core302-probes/BulletCommand11-maintained.obj` and its adjacent

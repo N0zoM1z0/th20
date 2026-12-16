@@ -1,6 +1,6 @@
 # ScreenInf 82B solid-alpha update — strict native reconstruction
 
-The original callback at `0x00424460` is the 82-byte ScreenInf solid-alpha update. Its complete natural C++ source is `src/ScreenSolidUpdate82.cpp`.
+The original callback at `0x00424460` is the 82-byte ScreenInf solid-alpha update. Its complete natural C++ source is `src/ScreenSolidUpdate.cpp`.
 
 It first writes alpha `0xFF`, then checks the actual ScreenInf Timer against the configured duration. Expiration returns `7`; otherwise the Timer's original postfix increment runs and the callback returns `1`.
 

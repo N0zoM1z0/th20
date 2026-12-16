@@ -40,7 +40,7 @@ src/GlyphCanvasRelease.cpp	format =	glyph_format
 src/GlyphCanvasFormatLookup.cpp	format =	glyph_format
 src/GlyphCanvasFormatLookup.cpp	glyph_pixel_formats[index].code =	glyph_format
 # Existing domains: values written outside their dispatchers.
-src/AnimationDrawStripMode9.cpp	render_mode =	anm_texture_combine_mode
+src/AnimationDrawScreenStrip.cpp	render_mode =	anm_texture_combine_mode
 *	this->select_render_color_mode	anm_texture_combine_mode
 src/BulletActiveLoop.cpp	link->node_access()->state =	bullet_state
 src/BulletCancellation.cpp	bullet->state =	bullet_state

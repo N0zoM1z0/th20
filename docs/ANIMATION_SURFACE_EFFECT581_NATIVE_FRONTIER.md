@@ -42,7 +42,7 @@ row advance uses **`locked.Pitch >> 2` as an unsigned number of
 32-bit pixels**, not a masked byte stride. The method ends with
 surface `UnlockRect`, `Release`, and the real compiler security
 cookie check. The observed game behavior is implemented by
-[`src/AnimationSurfaceEffect581.cpp`](../src/AnimationSurfaceEffect581.cpp)
+[`src/AnimationSurfaceEffect.cpp`](../src/AnimationSurfaceEffect.cpp)
 using genuine D3D9 SDK declarations, normal Win32 `RECT`, signed
 integer color arithmetic, existing `PackedColor` staging and
 [`NativeRendererRandomPulse`](../src/NativeRendererRandomPulse.hpp).
@@ -110,7 +110,7 @@ source-present/NONEXACT. No full-project replay was run.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/AnimationSurfaceEffect581.cpp build/core1088-probes/AnimationSurfaceEffect581.obj \
+  src/AnimationSurfaceEffect.cpp build/core1088-probes/AnimationSurfaceEffect581.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-animation-surface-effect581-native.py
 scripts/repo-python scripts/verify-animation-surface-blit439-native.py

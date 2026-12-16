@@ -32,7 +32,7 @@ original address; semantic provenance stays under review.
 The pinned MSVC 19.44 x86 C++20
 `/std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`
 compiler emits these three methods naturally from the **existing**
-[`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite2245.cpp)
+[`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite.cpp)
 that performs real glyph stencil and native PMR vector operations.
 There is no hand-written helper implementation or fabricated
 runtime pointer table. The same canonical object also emits twelve
@@ -57,5 +57,5 @@ counted again. No full-graph cold replay was run.
 ```sh
 scripts/repo-python scripts/verify-glyph-pmr-extra-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphMaskComposite2245.cpp
+  --source src/GlyphMaskComposite.cpp
 ```

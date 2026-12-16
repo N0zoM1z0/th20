@@ -31,9 +31,9 @@ packed colors at `+0x1E0` and a real Motion base at offset zero.
 
 ## Natural C++ native acceptance and independent credit
 
-[`src/AnimationRibbonSoloSegmentFan76.cpp`](../src/AnimationRibbonSoloSegmentFan76.cpp)
+[`src/AnimationRibbonSoloSegmentFan.cpp`](../src/AnimationRibbonSoloSegmentFan.cpp)
 uses one non-owning nominal receiver interface declared in
-[`src/NativeRibbonSoloGroup.hpp`](../src/NativeRibbonSoloGroup.hpp),
+[`src/RibbonSoloGroup.hpp`](../src/RibbonSoloGroup.hpp),
 without introducing a duplicate allocated segment/vtable. It invokes
 the existing whole-exact renderer through the authentic game pool
 and typed colors/geometry pointers.
@@ -57,6 +57,6 @@ called by the 140B updater remains unsourced.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-solo-fan76-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloSegmentFan76.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloSegmentFan.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

@@ -42,7 +42,7 @@ namespace th20 {
 std::int32_t EnemyHealth::initial_health_value() { return static_cast<std::int32_t>(initial_health); }
 std::int32_t EnemyHealth::phase_health_value() { return static_cast<std::int32_t>(phase_health); }
 
-void __fastcall interrupt_animation_mode4(SprtInf* animation) { animation->interrupt(4); }
+void __fastcall interrupt_sprite_label4(SprtInf* animation) { animation->interrupt(4); }
 void __fastcall restart_hud_animation(SprtInf* animation) {
     animation->activate_display(4);
 }

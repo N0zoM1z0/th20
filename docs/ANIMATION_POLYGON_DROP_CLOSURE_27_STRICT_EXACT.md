@@ -55,7 +55,7 @@ array/reference-view iterator APIs and the shared `std::min<int>`.
 
 The explicit `std::array<float,62>` and `std::array<Vector2,61>`
 instantiations emitted from the **same maintained real 827B Boss source**
-(`src/AnimationPolygonDynamics827.cpp`) supply each of the 27 functions.
+(`src/AnimationPolygonDynamics.cpp`) supply each of the 27 functions.
 For every individual body, the complete candidate COFF contribution length,
 all non-relocation bytes, each REL32 site/type and the independent original
 absolute callee target were checked before admission. The first-level
@@ -100,7 +100,7 @@ scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-polygon-drop-closure-native.py
 scripts/repo-python scripts/verify-animation-polygon-drop-ranges-native.py
 scripts/repo-python scripts/verify-animation-polygon-dynamics827-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonDynamics827.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonDynamics.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```

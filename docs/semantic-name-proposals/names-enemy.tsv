@@ -102,9 +102,9 @@ Bullet	timer_4e8	secondary_time_scale	3	src/BulletPhysics.cpp:24 second factor o
 Bullet	timer_4f8	state_timer	3	src/BulletActiveLoop.cpp:44 increments per frame, reset at emission (src/BulletEmitter.cpp:218) and cancel (src/BulletCancel.cpp:48); src/BulletStep.cpp:11 collision waits 8 frames
 Bullet	timer_508	lifetime_timer	3	src/BulletPhysics.cpp:17 incremented each physics update; reset at src/BulletEmitter.cpp:219; no reader
 Bullet	field_518	unread_518	2	src/Bullet.cpp:11 constructor-cleared; no other reference in src
-Bullet	interpolation_420	position_interpolation	4	src/BulletRunExtendedCommands.cpp:697 configured from the position-interpolation command slot; src/BulletCommand8.cpp:21 velocity follows its sample
+Bullet	interpolation_420	position_interpolation	4	src/BulletRunExtendedCommands.cpp:697 configured from the position-interpolation command slot; src/BulletPositionInterpolation.cpp:21 velocity follows its sample
 Bullet	interpolation_474	scale_interpolation	4	src/BulletRunExtendedCommands.cpp:742 configured from command operands; src/BulletPhysics.cpp:27 scale = sample()
-Bullet	set_timer_4d8()	set_time_scale	4	src/BulletTimer4D8.cpp:5 writes timer_4d8; callers src/EnemyStateBulletClearOpcode.cpp:29 and :55
+Bullet	set_timer_4d8()	set_time_scale	4	src/BulletTimeScale.cpp:5 writes timer_4d8; callers src/EnemyStateBulletClearOpcode.cpp:29 and :55
 BulletInf	field_48	safe_distance_squared	4	src/BulletEmitter.cpp:327 deactivates a new bullet whose squared distance to the player is below it; set around fire at src/EnemyStateExecuteOpcode.cpp:1391
 BulletInf	vector_4c	reflection_bounds	4	src/BulletReflection.cpp:11 positive values override the reflection rectangle; src/BulletBoundary.cpp:12; opcode 554 at src/EnemyStateExecuteOpcode.cpp:2138
 BulletInf	vector_54	unread_54	2	src/Bullet.hpp:137 declared next to vector_4c; no reference in src

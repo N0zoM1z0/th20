@@ -43,7 +43,7 @@ their independent C++ source exactness is not assumed from these callers.
 declares **one** Renderer view with two existing
 `IntrusiveList<Animation>` subobjects, no artificial padding, and
 four original member-method entrypoints. The same declaration is
-included by [the 922B Boss](../src/AnimationFileSpawn922.cpp) and
+included by [the 922B Boss](../src/AnimationFileSpawn.cpp) and
 [`src/AnimationSpawnRendererFourModes.cpp`](../src/AnimationSpawnRendererFourModes.cpp).
 The source uses actual `Animation::field_4e8`, `link_4ec` and genuine
 `IntrusiveList<Animation>` `append/prepend` typed methods. A nominal
@@ -77,6 +77,6 @@ replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-spawn-renderer-four-modes-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationSpawnRendererFourModes.cpp --source src/AnimationFileSpawn922.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationSpawnRendererFourModes.cpp --source src/AnimationFileSpawn.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

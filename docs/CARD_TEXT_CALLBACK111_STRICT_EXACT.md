@@ -133,8 +133,8 @@ cold replay ran.
 ```sh
 scripts/repo-python scripts/verify-card-text-callback111-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardTextPayloadNative.cpp \
-  --source src/CardStartSpell1896.cpp \
+  --source src/CardTextTask.cpp \
+  --source src/CardStartSpell.cpp \
   --source src/CardTextCallback111.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

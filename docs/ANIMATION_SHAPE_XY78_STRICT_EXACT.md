@@ -17,7 +17,7 @@ offset-y. Unlike the nearby original whole 86B `thiscall` projected-XY
 helper at `0x00445B20`, it has **no ECX receiver** and neither the
 same source symbol nor the same native body.
 
-The natural maintained [`src/AnimationShapeXY78.cpp`](../src/AnimationShapeXY78.cpp)
+The natural maintained [`src/AnimationShapeXY.cpp`](../src/AnimationShapeXY.cpp)
 performs precisely:
 
 ```cpp
@@ -88,7 +88,7 @@ shape Bosses are not claimed exact by this isolated helper result.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-shape-xy78-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeXY78.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeXY.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```

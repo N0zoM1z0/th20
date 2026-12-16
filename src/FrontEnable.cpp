@@ -14,7 +14,7 @@ namespace th20 {
 
 std::int32_t starting_new_game();
 void __fastcall cancel_animation_handle(const SprtID& handle);
-void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
+void __fastcall interrupt_handle_label3(const SprtID& handle);
 
 SprtID SprtGroupInf::spawn_secondary(const char* expected_stem,
         std::int32_t script, std::int32_t layer, SprtInf** output) {
@@ -80,7 +80,7 @@ void FrontInf::enable() {
     }
     if (starting_new_game() != 0) {
         start_difficulty_banner = front_file->spawn("front", session.mode() + 69, -1, nullptr);
-        cancel_animation_handle_mode3(start_difficulty_banner);
+        interrupt_handle_label3(start_difficulty_banner);
         StoneMenuInfo* menu = stone_menu_info();
         menu->transition(1);
     }

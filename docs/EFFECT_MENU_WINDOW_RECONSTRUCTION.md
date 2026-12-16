@@ -1,7 +1,7 @@
 # EffectMenuWindowInf reconstruction
 
 `EffectMenuWindowInf` (`effmenuwindow.cpp`, vtable `0x56EFA0`) is now
-reconstructed in `src/EffectMenuWindow.cpp`, `src/EffectMenuWindowFactory150.cpp`
+reconstructed in `src/EffectMenuWindow.cpp`, `src/EffectMenuWindowFactory.cpp`
 and `src/EffectMenuWindow.hpp`. It is the first complete class in the
 `SprtFuncBaseInf` effect family. Six functions replay exactly (1,081 bytes):
 

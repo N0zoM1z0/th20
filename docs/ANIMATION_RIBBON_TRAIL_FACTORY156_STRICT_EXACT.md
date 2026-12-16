@@ -25,7 +25,7 @@ the original parent E8 in both the 47B and 49B configuration wrappers:
 | DIR32 `+0x15` | `0x005B25C0` | Security cookie |
 | Wrapper E8 `0x0045E533`, `0x0045E563` | `0x0045DD90` | Both physical upper-level allocation routes |
 
-[`src/AnimationRibbonTrailGroupFactory156.cpp`](../src/AnimationRibbonTrailGroupFactory156.cpp)
+[`src/AnimationRibbonTrailGroupFactory.cpp`](../src/AnimationRibbonTrailGroupFactory.cpp)
 instantiates the genuine C++17
 `DiagnosticAllocator::allocate_object<NativeRibbonTrailGroup,Animation*>`
 without an alternate object representation, explicit fake memset or
@@ -47,6 +47,6 @@ No broad cold replay was performed.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-trail-factory156-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonTrailGroupFactory156.cpp --source src/AnimationRibbonTrailGroupCtor103.cpp --source src/AnimationRibbonTrailGroupUpdate520.cpp --source src/AnimationRibbonTrailGroupDraw165.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonTrailGroupFactory.cpp --source src/AnimationRibbonTrailGroupCtor.cpp --source src/AnimationRibbonTrailGroupUpdate.cpp --source src/AnimationRibbonTrailGroupDraw.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

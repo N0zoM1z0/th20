@@ -12,7 +12,7 @@ whole COFF/native comparison extent is **2,792B**. The surrounding original
 but that separate enclosing dispatcher remains **SOURCE-PRESENT/NONEXACT**.
 
 The maintained ordinary C++
-[`src/AnimationDrawMode6.cpp`](../src/AnimationDrawMode6.cpp) now builds under
+[`src/AnimationDrawBillboardFog.cpp`](../src/AnimationDrawBillboardFog.cpp) now builds under
 the pinned x86 MSVC 19.44.35211 profile
 `/nologo /c /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`
 with **all 2,769B /683 original executable instructions, exact native
@@ -163,7 +163,7 @@ parent exact; it is **still a separate source-present/NONEXACT big Boss**.
 
 ## Scoped verification and authored-game credit
 
-Only the changed game renderer source `src/AnimationDrawMode6.cpp` is
+Only the changed game renderer source `src/AnimationDrawBillboardFog.cpp` is
 cold-compiled and replayed as **one newly accepted canonical unit/one
 new pinned COFF object/receipt**. There are **zero affected previously
 exact C++ sources, shared headers or compiler profiles**. Unrelated
@@ -173,7 +173,7 @@ strict units are not recompiled; no whole-graph cold replay is run.
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-draw-mode6-native.py
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-mode6-source-roles.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawMode6.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawBillboardFog.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 scripts/repo-python scripts/progress.py --check

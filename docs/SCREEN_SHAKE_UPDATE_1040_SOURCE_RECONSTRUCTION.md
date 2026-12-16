@@ -1,6 +1,6 @@
 # ScreenInf 1040B mode-1 shake callback — typed C++ reconstruction frontier
 
-The original callback at `0x004249F0` is the 1040-byte ScreenInf mode-1 shake update. Its natural C++ source is `src/ScreenShakeUpdate1040.cpp`. It is separate from the 1318B mode-0 envelope callback at `0x004244C0`.
+The original callback at `0x004249F0` is the 1040-byte ScreenInf mode-1 shake update. Its natural C++ source is `src/ScreenShakeUpdate.cpp`. It is separate from the 1318B mode-0 envelope callback at `0x004244C0`.
 
 ## Recovered behavior
 

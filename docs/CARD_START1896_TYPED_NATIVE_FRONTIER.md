@@ -23,7 +23,7 @@ of this original full function. It remains **NONEXACT**.
 ## Source recovery and real owner boundaries
 
 A real maintained implementation candidate now exists as
-[`Card::start_spell`](../src/CardStartSpell1896.cpp), using the true
+[`Card::start_spell`](../src/CardStartSpell.cpp), using the true
 `Card` class (0xC8 bytes), real `Timer`, three `info_handles` and one
 `effect_handle`, actual `BombController`, `Context`, `EffectInfo`,
 `EnemyController`, `AnimationFile`, `AsciiInf`, and borrowed Card HUD and
@@ -91,7 +91,7 @@ own focused build and replay; no project-wide cold replay was run.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/CardStartSpell1896.cpp build/gptweb-nextcard/CardStartSpell1896.obj \
+  src/CardStartSpell.cpp build/gptweb-nextcard/CardStartSpell1896.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-card-start1896-native-frontier.py \
   --candidate-object build/gptweb-nextcard/CardStartSpell1896.obj

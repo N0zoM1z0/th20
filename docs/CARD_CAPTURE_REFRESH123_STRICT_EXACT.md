@@ -12,7 +12,7 @@ Otherwise it asks `Card::context` at `+0xC0` for its real
 `BombController` and sets bit 5 when the controller's original 42-byte
 `active_478130` predicate is true. The inactive Card path does nothing.
 
-`src/CardCaptureRefresh123.cpp` restores this behavior as a single
+`src/CardCaptureRefresh.cpp` restores this behavior as a single
 natural C++ member of a non-allocating receiver view. An early return
 and a saved local `Card*` initially compiled to a longer 133-byte
 function. Expressing the original positive `Card::active` branch without

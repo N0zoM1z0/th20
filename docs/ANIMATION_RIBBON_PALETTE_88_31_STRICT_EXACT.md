@@ -31,7 +31,7 @@ exact constructor and 538B segment dynamics Boss.
 
 ## Natural C++ and strict canonical acceptance
 
-[`src/AnimationRibbonPalette88.cpp`](../src/AnimationRibbonPalette88.cpp)
+[`src/AnimationRibbonPalette.cpp`](../src/AnimationRibbonPalette.cpp)
 implements all three bodies as ordinary C++20, with a real `PackedColor`
 value and two natural forwarding methods; the float radius is loaded
 from the existing original 32.0f constant, not a literal compiler-inlined
@@ -64,6 +64,6 @@ byte credit. The separately exact 252B parent receives no extra credit.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-palette88-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonPalette88.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonPalette.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

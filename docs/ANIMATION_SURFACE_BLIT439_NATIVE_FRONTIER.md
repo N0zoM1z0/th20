@@ -9,7 +9,7 @@ The game-owned Renderer method `0x0044BB10` is a complete
 original native SHA-256
 `27b31b093609d78ab184c3b2894a380b9180404e726fd64202d946651451e860`.
 The source is now maintained as the actual C++20 method
-[`NativeRendererSurfaceBlitView::blit_surface_rect_44bb10`](../src/AnimationSurfaceBlit439.cpp),
+[`NativeRendererSurfaceBlitView::blit_surface_rect_44bb10`](../src/AnimationSurfaceBlit.cpp),
 **SOURCE-PRESENT, NONEXACT**, not a fake exact target prefix.
 
 The native receiver is the same renderer whose 192B native
@@ -94,7 +94,7 @@ new source-only NONEXACT parent.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/AnimationSurfaceBlit439.cpp build/core1086-probes/AnimationSurfaceBlit439.obj \
+  src/AnimationSurfaceBlit.cpp build/core1086-probes/AnimationSurfaceBlit439.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-animation-surface-blit439-native.py
 scripts/repo-python scripts/validate-tracking.py --require-target

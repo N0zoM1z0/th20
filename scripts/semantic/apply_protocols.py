@@ -281,6 +281,7 @@ for path in sorted(Path('src').iterdir()):
         continue
     text = path.read_text()
     named = text + ''.join(Path('src', inc).read_text() for inc in re.findall(r'#include "(\w+\.inc)"', text))
+    named = re.sub(r'//[^\n]*|/\*.*?\*/', '', named, flags=re.S)  # names in comments need no header
     needed = sorted({header_of(m.group(1)) for m in DOMAIN_USE.finditer(named)})
     lines = ''.join(f'#include "{n}"\n' for n in needed)
     first = PROTOCOL_INCLUDE.search(text)

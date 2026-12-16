@@ -2,7 +2,7 @@
 #include "PlayerStorage.hpp"
 #include "EnemyController.hpp"
 namespace th20 {
-void __fastcall cancel_animation_handle_mode2(const SprtID&);
+void __fastcall interrupt_handle_label2(const SprtID&);
 std::int32_t ShotInf::update_targeted_sweep() {
     if (state==player_shot_state::expiring) return 0;
     if (flags.shot_target_view.mode==shot_sweep_mode::seeking) {
@@ -22,7 +22,7 @@ std::int32_t ShotInf::update_targeted_sweep() {
                             if (position.x<=entry->node_access()->position_ref().x-16.0f ||
                                 entry->node_access()->position_ref().x+16.0f<=position.x) {
                                 flags.shot_target_view.mode=shot_sweep_mode::aligning;
-                                cancel_animation_handle_mode2(animation_handle());
+                                interrupt_handle_label2(animation_handle());
                                 set_secondary_timer(0), motion.set_speed(0.0f),
                                     sweep_target_position=entry->node_access()->position_ref();
                                 break;

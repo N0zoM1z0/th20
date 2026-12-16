@@ -28,7 +28,7 @@ the 284B parent E8 site/target. The native method clears the actual
 TextureRecord `texture` at offset 0 and `external_bytes` at offset 4;
 the already established `TextureRecord` occupies **24B**.
 
-[`src/AnimationTextureRelease94.cpp`](../src/AnimationTextureRelease94.cpp)
+[`src/AnimationTextureRelease.cpp`](../src/AnimationTextureRelease.cpp)
 uses the existing `TextureRecord` type, real Direct3D9 header,
 `record->texture->Release()` and the actual typed
 `process_allocator->release_bytes` call. The native double guard for
@@ -58,6 +58,6 @@ No unfiltered full cold replay or claim of a linked/playable game.
 
 ```bash
 scripts/repo-python scripts/verify-animation-texture-release94-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationTextureRelease94.cpp --source src/AnimationFileClear284.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationTextureRelease.cpp --source src/AnimationFileClear.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

@@ -38,7 +38,7 @@ interpolation runtime layout or changing the shared header.
 
 ## Canonical source and strict original-byte proof
 
-[`src/AnimationParticleInterpolationConfig124.cpp`](../src/AnimationParticleInterpolationConfig124.cpp)
+[`src/AnimationParticleInterpolationConfig.cpp`](../src/AnimationParticleInterpolationConfig.cpp)
 uses six ordinary setter/member expressions, one current Vector3 copy,
 and a true Timer reset, not hand-emitted code. Pinned MSVC 19.44 x86
 C++20 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`
@@ -57,6 +57,6 @@ nonexact; this leaf does not imply its completion. No full cold replay.
 
 ```bash
 scripts/repo-python scripts/verify-animation-particle-interpolation124-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleInterpolationConfig124.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleInterpolationConfig.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

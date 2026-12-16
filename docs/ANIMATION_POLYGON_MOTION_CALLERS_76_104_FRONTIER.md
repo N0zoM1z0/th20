@@ -44,7 +44,7 @@ declares both methods without constructing a new object/vtable.
 ## Complete exact 76B filled-fan wrapper
 
 The natural source
-[`src/AnimationPolygonFanCaller76.cpp`](../src/AnimationPolygonFanCaller76.cpp)
+[`src/AnimationPolygonFanCaller.cpp`](../src/AnimationPolygonFanCaller.cpp)
 uses `Vector3[0]` from receiver `+0x1E8` as the raw packed-color
 stream and the real offset-zero Motion position as the `Vector2`
 point stream. It invokes the independently whole exact
@@ -65,7 +65,7 @@ Exact replay: 1/1 units, 1 cold objects
 ## Whole semantic 104B stroke wrapper — still NONEXACT
 
 The natural source
-[`src/AnimationPolygonMotionCall104.cpp`](../src/AnimationPolygonMotionCall104.cpp)
+[`src/AnimationPolygonMotionCall.cpp`](../src/AnimationPolygonMotionCall.cpp)
 uses `Vector3[1]` at receiver `+0x1E8` as the packed color array,
 the same genuine offset-zero Motion position with an additional **8B
 `Vector2` stream offset**, actual center pointer, count **60**, native
@@ -117,7 +117,7 @@ but not exact.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-polygon-motion-callers-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonFanCaller76.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonFanCaller.cpp
 scripts/repo-python scripts/compare-coff-function.py --unit animation_polygon_motion_fan_caller_76
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

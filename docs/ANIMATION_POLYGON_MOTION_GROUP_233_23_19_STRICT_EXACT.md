@@ -62,7 +62,7 @@ needed for accurate `offsetof` and `sizeof` assertions, not machine-
 code padding or fabricated behavior.
 
 The natural, maintained C++ source
-[`src/AnimationPolygonMotionGroup233.cpp`](../src/AnimationPolygonMotionGroup233.cpp)
+[`src/AnimationPolygonMotionGroup.cpp`](../src/AnimationPolygonMotionGroup.cpp)
 models that original object layout with explicit compile-time offset
 checks. It first binds the current Animation texture state using the
 real global `AnimationPoolOwner`, constructs a native `Vector3` local,
@@ -145,7 +145,7 @@ linked/playable.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-polygon-motion-group233-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonMotionGroup233.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonMotionGroup.cpp
 scripts/repo-python scripts/compare-coff-function.py --unit animation_polygon_motion_group_233
 scripts/repo-python scripts/compare-coff-function.py --unit animation_polygon_segment_at_23
 scripts/repo-python scripts/compare-coff-function.py --unit animation_polygon_segment_end_19

@@ -7,7 +7,7 @@ The original game-owned `0x0044E8F0` is a complete **562B/177-i386**
 Renderer texture file-memory upload method, original whole SHA-256
 `1b0d6d08d535765761f1cfaf5f9140a7e0963f0b04b00daae23cac98cb182a19`.
 Its authentic source is now
-[`src/AnimationFileTextureLoad562.cpp`](../src/AnimationFileTextureLoad562.cpp),
+[`src/AnimationFileTextureLoad.cpp`](../src/AnimationFileTextureLoad.cpp),
 which pinned MSVC19.44 C++20 x86 emits as **562/562 whole strict
 exact**, with **486/486 nonrelocated native bytes, 6 E8 and 13 genuine
 PE HIGHLOW fields** at every original physical location.
@@ -143,7 +143,7 @@ build/link/play. No full-project cold replay was run.
 ```sh
 scripts/repo-python scripts/verify-animation-texture-upload562-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationFileTextureLoad562.cpp
+  --source src/AnimationFileTextureLoad.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

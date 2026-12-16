@@ -33,7 +33,7 @@ inventory, **not asserted as original source ownership**.
 
 [`src/AnimationRendererGenerationCounter.cpp`](../src/AnimationRendererGenerationCounter.cpp)
 implements ordinary C++20 methods on the same
-[`NativeGenerationPool`](../src/NativeRendererPoolRegister.hpp) four-byte
+[`NativeGenerationPool`](../src/HandleGeneration.hpp) four-byte
 class already shared by the original 187B parent and its four Renderer
 spawn-mode callers. `++` returns the saved previous word, `&=` mutates
 the current word, and the generation-read method returns `value << bits`.
@@ -63,6 +63,6 @@ No global cold replay ran.
 
 ```bash
 scripts/repo-python scripts/verify-animation-renderer-generation-counter-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererGenerationCounter.cpp --source src/AnimationRendererHandleRegister187.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererGenerationCounter.cpp --source src/AnimationRendererHandleRegister.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

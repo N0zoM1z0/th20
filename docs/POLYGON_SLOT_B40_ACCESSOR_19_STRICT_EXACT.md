@@ -4,7 +4,7 @@
 > the one-past-end accessor of the **three genuine 0x3C0-byte ribbon
 > segments**, not a free-standing four-byte field at offset +0xB40. Its
 > actual C++ declaration/source and accepted symbol now live at
-> [`NativeRibbonPolygonGroup.hpp`](../src/NativeRibbonPolygonGroup.hpp) and
+> [`NativeRibbonPolygonGroup.hpp`](../src/RibbonPolygonGroup.hpp) and
 > [`AnimationRibbonSegmentArrayEnd19.cpp`](../src/AnimationRibbonSegmentArrayEnd19.cpp).
 > The canonical 19/19-byte exact result remains unchanged, but the historical
 > nominal `NativePolygonSlotB40` source-owner hypothesis is superseded.

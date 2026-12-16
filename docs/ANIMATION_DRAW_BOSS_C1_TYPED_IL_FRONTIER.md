@@ -9,7 +9,7 @@ unchanged at this checkpoint.
 
 At the C2 pass-driver entry, `-il` points to a small root object rather than a
 flat stream. Its first five qwords are segment pointers and the next five
-qwords are byte lengths. A capture of the current `src/AnimationDrawBoss.cpp`
+qwords are byte lengths. A capture of the current `src/AnimationDraw.cpp`
 translation unit produced these five segments:
 
 | Segment | Length | Observed contents |

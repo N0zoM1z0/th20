@@ -47,16 +47,16 @@ command_loop:
             if (state == bullet_state::spawning) goto reset_command_timers;
         }
         completed=0;
-        if (command_flags.words.low & 0x1u) completed += advance_command0();
-        if ((command_flags.words.low >> 2) & 1u) completed += advance_command1();
-        if ((command_flags.words.low >> 21) & 1u) completed += advance_command10();
-        if ((command_flags.words.low >> 3) & 1u) completed += advance_command2();
-        if ((command_flags.words.low >> 4) & 1u) completed += advance_command3();
+        if (command_flags.words.low & 0x1u) completed += advance_initial_speed_transition();
+        if ((command_flags.words.low >> 2) & 1u) completed += advance_velocity_delta();
+        if ((command_flags.words.low >> 21) & 1u) completed += advance_target_speed_delta();
+        if ((command_flags.words.low >> 3) & 1u) completed += advance_speed_angle_delta();
+        if ((command_flags.words.low >> 4) & 1u) completed += advance_repeated_speed_angle();
         if ((command_flags.words.low >> 6) & 1u) completed += handle_boundary();
-        if ((command_flags.words.low >> 31) & 1u) completed += advance_command7();
-        if ((command_flags.words.low >> 17) & 1u) completed += advance_command8();
-        if ((command_flags.words.low >> 19) & 1u) completed += advance_command9();
-        if ((command_flags.words.low >> 8) & 1u) completed += advance_command11();
+        if ((command_flags.words.low >> 31) & 1u) completed += advance_homing_velocity();
+        if ((command_flags.words.low >> 17) & 1u) completed += advance_position_interpolation();
+        if ((command_flags.words.low >> 19) & 1u) completed += advance_translation();
+        if ((command_flags.words.low >> 8) & 1u) completed += advance_edge_lifetime();
         if ((command_flags.words.low >> 30) & 1u) {
             if (commands.at(5).timer.at_most(0)) {
                 command_flags.words.low &= ~0x40000000u;

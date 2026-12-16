@@ -6,7 +6,7 @@ The immutable Japanese TH20 Steamless 1.00a target is identified by SHA-256
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
 The original 827-byte polygon dynamics Boss at `0x0045F670` is **source-present,
 NONEXACT**. Its two real C++20 `std::views::drop(1)` ranges and correct
-`std::array` sizes are recovered in `src/AnimationPolygonDynamics827.cpp`.
+`std::array` sizes are recovered in `src/AnimationPolygonDynamics.cpp`.
 Four distinct 16/93-byte helper functions are now **whole-native exact**.
 
 ## Original PE findings independently reproduced
@@ -61,7 +61,7 @@ No arbitrary machine-code padding or target bytes were inserted.
 | `animation_polygon_vertex_drop_begin_93` | `0x0045FE00` | 93/93 |
 
 `nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source
-src/AnimationPolygonDynamics827.cpp` builds **one** locked-compiler object,
+src/AnimationPolygonDynamics.cpp` builds **one** locked-compiler object,
 `build/core900-canonical/AnimationPolygonDynamics827.obj`, with its fresh
 receipt, then accepts **4/4 strict complete canonical relocated units**:
 **218B of additional exact C++20 native helper code**. Each is
@@ -86,7 +86,7 @@ The game is not globally linked or playable.
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-polygon-drop-ranges-native.py
 scripts/repo-python scripts/verify-animation-polygon-dynamics827-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonDynamics827.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonDynamics.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```

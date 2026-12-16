@@ -10,7 +10,7 @@ Animation Draw dispatcher calls this physical head at **three E8 sites**
 `0x00444E0F`, `0x00444EEE` and `0x00444FD1`; the parent is independently
 **SOURCE-PRESENT/NONEXACT** and earns no game code credit here.
 
-[`src/AnimationShapeAlternating899.cpp`](../src/AnimationShapeAlternating899.cpp)
+[`src/AnimationShapeAlternating.cpp`](../src/AnimationShapeAlternating.cpp)
 now compiles with pinned x86 MSVC 19.44.35211 C++20
 `/nologo /c /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`
 into **899/899 entire strict relocated original bytes**, with the
@@ -103,7 +103,7 @@ duplicated code credit.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-shape-alternating899-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeAlternating899.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeAlternating.cpp
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

@@ -23,7 +23,7 @@ calling positions in the SHA-pinned original 578B Boss. It does **not**
 infer physical targets from a candidate COFF field.
 
 The ordinary by-value `std::function<void()>` in
-[`src/AsciiTextRender578.cpp`](../src/AsciiTextRender578.cpp)
+[`src/AsciiTextRender.cpp`](../src/AsciiTextRender.cpp)
 naturally generates **both** full original implementations under pinned
 MSVC 19.44 x86 C++20. They share one new canonical object and fresh
 receipt; only those two independently exact function extents are
@@ -50,7 +50,7 @@ No project-wide cold replay was run.
 ```sh
 scripts/repo-python scripts/verify-ascii-function-copy-dtor-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AsciiTextRender578.cpp
+  --source src/AsciiTextRender.cpp
 ```
 
 ## CORE/RECON-1041 — nested standard-function base graph now covered

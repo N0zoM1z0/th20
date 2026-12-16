@@ -12,7 +12,7 @@ at 0x0044BB10, and its file_index becomes -1. The record is borrowed
 from the actual process Renderer, not synthesized or allocated.
 
 Maintained sources: src/NativeWindowCaptureRenderer.hpp and
-src/WindowCapturePending88.cpp. They reuse the previously strict-exact
+src/WindowCapturePending.cpp. They reuse the previously strict-exact
 NativeSurfaceBlitCommand and NativeRendererSurfaceBlitView interface.
 The dependent 574B source now includes the same borrowed Renderer
 header in place of its old declaration-only shadow. The 574B source
@@ -28,7 +28,7 @@ The actual 439B callee was accepted previously and is not credited again.
 
 Source-bounded cold replay and native SHA evidence:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowCapturePending88.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowCapturePending.cpp
     scripts/repo-python scripts/verify-window-capture-pending88-native.py
     scripts/repo-python scripts/verify-window-snapshot-scene574-native-frontier.py
 

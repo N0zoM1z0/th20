@@ -3,7 +3,7 @@
 The original `0x00438EB0` is a 95-byte/28-instruction `__cdecl` Animation
 VM helper. It normalizes a two-float vector with independent original screen
 extents, then clamps negative normalized x and y components to positive zero.
-The natural C++ source is `src/AnimationVector2CoordinateNormalize95.cpp`.
+The natural C++ source is `src/AnimationVector2CoordinateNormalize.cpp`.
 The `Vector2*` parameter spelling expresses the actual two-float value layout;
 the original i386 ABI remains two pointers and no receiver.
 
@@ -24,4 +24,4 @@ NaN behavior. The helper is called by the large Animation VM at `0x0042B5D0`.
 the immutable whole-function SHA, complete instruction boundary, return,
 absence of E8 and both physical HIGHLOW targets. The canonical one-source
 replay is `replay-exact-units.py --source
-src/AnimationVector2CoordinateNormalize95.cpp`.
+src/AnimationVector2CoordinateNormalize.cpp`.

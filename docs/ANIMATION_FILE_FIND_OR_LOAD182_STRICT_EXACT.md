@@ -8,7 +8,7 @@ The original game-owned `0x0044EB30` Renderer method is a complete
 original whole native SHA-256
 `559e1e2c9c7e103c8f856e127908eb1b10b4929f2a25ac714b1d8089b5d276fe`.
 It now has natural C++20 source
-[`AnimationFileFindOrLoad182.cpp`](../src/AnimationFileFindOrLoad182.cpp)
+[`AnimationFileFindOrLoad182.cpp`](../src/AnimationFileFindOrLoad.cpp)
 which generates **182/182 whole-native strict exact** on the pinned MSVC
 19.44 x86 C++20 profile.
 
@@ -97,7 +97,7 @@ instruction was used.
 ```sh
 scripts/repo-python scripts/verify-animation-file-find-or-load182-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationFileFindOrLoad182.cpp
+  --source src/AnimationFileFindOrLoad.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

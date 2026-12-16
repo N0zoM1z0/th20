@@ -28,13 +28,13 @@ void __fastcall clear_animation_handle_value(SprtID& handle) {
 void __fastcall cancel_animation_handle(const SprtID& handle) {
     const_cast<SprtID&>(handle).interrupt(1);
 }
-void __fastcall cancel_animation_handle_mode2(const SprtID& handle) {
+void __fastcall interrupt_handle_label2(const SprtID& handle) {
     const_cast<SprtID&>(handle).interrupt(2);
 }
-void __fastcall cancel_animation_handle_mode3(const SprtID& handle) {
+void __fastcall interrupt_handle_label3(const SprtID& handle) {
     const_cast<SprtID&>(handle).interrupt(3);
 }
-void __fastcall interrupt_animation_mode3(SprtInf* animation) {
+void __fastcall interrupt_sprite_label3(SprtInf* animation) {
     animation->interrupt(3);
 }
 } // namespace th20

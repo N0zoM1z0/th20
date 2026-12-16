@@ -38,7 +38,7 @@ split_remaining:
                 ++cursor;
                 ++span;
             }
-            LaserType0Parameters child;
+            LineLaserParameters child;
             child.length = child.initial_length = static_cast<float>(span) * constants::sixteen;
             child.position = position + step * static_cast<float>(start);
             child.speed = constants::eight;

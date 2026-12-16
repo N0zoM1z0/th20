@@ -22,7 +22,7 @@ namespace th20 {
 extern InputButtonState* process_input_views[4];
 extern const std::uint32_t stone_configuration_colors[9];
 std::uint32_t __fastcall animation_draw_color(SprtInf* animation);
-void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
+void __fastcall interrupt_handle_label2(const SprtID& handle);
 
 namespace {
 const std::uint32_t gauge_colors[9] = {
@@ -200,7 +200,7 @@ std::int32_t StoneMenuInf::update() {
                 player_record(0)->set_focused_stone_choice(progress_save_manager->configuration_choice(2, player_record(0)->character_value()));
                 player_record(0)->set_passive_stone_choice(progress_save_manager->configuration_choice(3, player_record(0)->character_value()));
                 weapon_stone_info(0)->configure_from_record(player_record(0)->character_value());
-                cancel_animation_handle_mode2(category_highlight);
+                interrupt_handle_label2(category_highlight);
             }
         finish_selection:
             // Confirmation and rollback both rebuild the component usage counts.

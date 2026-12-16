@@ -38,7 +38,7 @@ These time wrappers do not use an original GS security cookie. They
 use source-scoped compiler /GS- without /sdl, while leaving the
 pre-existing 437B and 32B providers on their own accepted /sdl mode.
 The shared NativeFrameTimePair definition in
-src/NativeWindowFrameClockView.hpp remains a trivial 8B pair so
+src/FPSInf.hpp remains a trivial 8B pair so
 the already accepted 113B parent still emits its original two-word
 copy rather than a new constructor call. Only a separate borrowed
 8B value view in the 46B helper declares the two actual native
@@ -58,7 +58,7 @@ four affected source files were cold rebuilt:
 
 Reproduce:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowFrameTimeLeaves109.cpp --source src/WindowFramePipeline113.cpp --source src/WindowFrameDeviceClock437.cpp --source src/WindowFrameClockDispatch32.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowFrameTimeLeaves109.cpp --source src/WindowFramePipeline.cpp --source src/WindowFrameDeviceClock.cpp --source src/WindowFrameClockDispatch32.cpp
     scripts/repo-python scripts/verify-window-frame-time-leaves109-native.py
     scripts/repo-python scripts/validate-tracking.py --require-target
 

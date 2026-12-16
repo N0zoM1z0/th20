@@ -220,11 +220,11 @@ public:
     void project_rotated_corners(SprtInf* animation,
                                         FVector* a, FVector* b, FVector* c, FVector* d);
     std::int32_t render_quad(SprtInf*, std::int32_t mode);
-    std::int32_t draw_quad_mode0(SprtInf* animation);
-    std::int32_t draw_quad_mode1(SprtInf* animation);
-    std::int32_t draw_quad_mode2(SprtInf* animation);
-    std::int32_t draw_quad_mode4(SprtInf* animation);
-    std::int32_t draw_quad_mode5(SprtInf* animation);
+    std::int32_t draw_snapped_quad(SprtInf* animation);
+    std::int32_t draw_rotated_quad(SprtInf* animation);
+    std::int32_t draw_unsnapped_quad(SprtInf* animation);
+    std::int32_t draw_billboard(SprtInf* animation);
+    std::int32_t draw_rotated_3d_quad(SprtInf* animation);
     IDirect3DBaseTexture9* texture_for_sprite(std::uint32_t);
     void prepare_texture_states(SprtInf*);
     void bind_native_texture_state(SprtInf*);
@@ -236,13 +236,13 @@ public:
     // two floats to output.
     void transform_projected_xy(Vector2* output, float x, float y,
                                 float sine, float cosine, float tx, float ty);
-    std::int32_t prepare_complex_mode6(SprtInf*);       // 0x00440340
-    std::int32_t draw_complex_mode6(SprtInf*);             // 0x004408B0
-    std::int32_t prepare_simple_mode7(SprtInf*);          // 0x00441430; returns 0
-    std::int32_t draw_simple_mode7(SprtInf*);              // 0x00441C00
-    std::int32_t draw_simple_mode8(SprtInf*);              // 0x00441F00
-    std::int32_t draw_strip_mode9(SprtInf*, void*, int);   // 0x00445350
-    std::int32_t draw_strip_mode11(SprtInf*, void*, int);  // 0x00445130
+    std::int32_t prepare_billboard(SprtInf*);       // 0x00440340
+    std::int32_t draw_billboard_fog(SprtInf*);             // 0x004408B0
+    std::int32_t prepare_rotated_3d_quad(SprtInf*);          // 0x00441430; returns 0
+    std::int32_t draw_rotated_3d_quad_fog(SprtInf*);              // 0x00441C00
+    std::int32_t draw_world_matrix_quad(SprtInf*);              // 0x00441F00
+    std::int32_t draw_screen_strip(SprtInf*, void*, int);   // 0x00445350
+    std::int32_t draw_screen_fan(SprtInf*, void*, int);  // 0x00445130
     std::int32_t draw_world_strip(SprtInf*, void*, int);     // 0x00443020
 
     // Primitive draws below all return 0.

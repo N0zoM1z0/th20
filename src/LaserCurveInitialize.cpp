@@ -17,7 +17,7 @@ extern const FVector curve_laser_zero_velocity;
 void __fastcall set_animation_blend_additive(SprtInf* animation);
 
 std::int32_t LaserCurveInf::initialize_laser(const void* input) {
-    parameters = *static_cast<const LaserType2Parameters*>(input);
+    parameters = *static_cast<const CurveLaserParameters*>(input);
     unread_split_marker = parameters.split_marker;
     state = laser_state::active;
     kind = laser_kind::curve;

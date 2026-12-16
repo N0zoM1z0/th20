@@ -54,7 +54,7 @@ std::int32_t LaserCurveInf::draw() {
             static_cast<float>(static_cast<std::int32_t>(parameters.count) - 1) + u;
     }
     animation_0.base.flags.state_flags |= 0x200000u;
-    current_animation_pool->draw_strip_mode9(
+    current_animation_pool->draw_screen_strip(
         &animation_0, vertices, parameters.count * 2);
     if (static_cast<std::int32_t>(parameters.count) >= static_cast<std::int32_t>(path_time)) {
         animation_1.set_base_position(point_data[parameters.count - 1].position);

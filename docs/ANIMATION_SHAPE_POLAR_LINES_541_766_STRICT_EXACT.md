@@ -50,8 +50,8 @@ visible rendering behavior are established by the physical target.
 ## Real geometry and C++ codegen recovered
 
 The maintained source functions
-[`src/AnimationShapeSimpleLine541.cpp`](../src/AnimationShapeSimpleLine541.cpp)
-and [`src/AnimationShapePolarStrip766.cpp`](../src/AnimationShapePolarStrip766.cpp)
+[`src/AnimationShapeSimpleLine.cpp`](../src/AnimationShapeSimpleLine.cpp)
+and [`src/AnimationShapePolarStrip.cpp`](../src/AnimationShapePolarStrip.cpp)
 use the existing genuine **65,536 ×20-byte `SpriteColoredVertex` fixed
 pool** and the original mutable renderer write cursor, rather than
 allocating new source-owned vertex storage. Each reserves its real
@@ -128,8 +128,8 @@ No unfiltered full-graph cold replay is required or run.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-shape-polar-lines-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeSimpleLine541.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapePolarStrip766.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeSimpleLine.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapePolarStrip.cpp
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

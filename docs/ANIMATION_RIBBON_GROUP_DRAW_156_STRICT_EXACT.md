@@ -39,7 +39,7 @@ or padding is inserted into maintained source.
 
 ## Complete natural C++ and strict native proof
 
-[`src/AnimationRibbonGroupDraw156.cpp`](../src/AnimationRibbonGroupDraw156.cpp)
+[`src/AnimationRibbonGroupDraw.cpp`](../src/AnimationRibbonGroupDraw.cpp)
 uses the shared genuinely polymorphic `NativeRibbonGroup`, the real
 Animation position output, and a natural **scoped traversal** of all three
 0x3C0 segments. Scoping the traversal after texture binding and position
@@ -67,6 +67,6 @@ The whole game is still not linked or playable.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-group-draw156-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonGroupDraw156.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonGroupDraw.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

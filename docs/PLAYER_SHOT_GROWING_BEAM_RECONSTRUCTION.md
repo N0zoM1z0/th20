@@ -60,7 +60,7 @@ control. Closed private objects, copied headers and old object preimages were
 removed after checking retained hashes. Canonical pairs are
 Frame.obj and Animation.obj under `build/gpt61-shot-growing-beam/`. The parent
 is maintained in `src/PlayerShotGrowingBeam.cpp`; the setter retains its
-existing owner in `src/AnimationObjectDrawLeaves.cpp`.
+existing owner in `src/AnimationObjectDraw.cpp`.
 
 Only PlayerStorage.hpp gains the new method declaration; shared Motion/Vector
 interfaces and existing source bodies remain unchanged. Its captured closure

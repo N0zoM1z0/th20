@@ -57,7 +57,7 @@ This is actual original game *data* recovered, **not 96 additional
 ## Whole original 1,486B game rotational-corner parent and native gap
 
 The separately maintained
-[`src/AnimationCornerRotated1486.cpp`](../src/AnimationCornerRotated1486.cpp)
+[`src/AnimationCornerRotated.cpp`](../src/AnimationCornerRotated.cpp)
 implements an entire native game-owned quad transformation under one
 provisional receiver class shared with the accepted 985B method in
 [`src/AnimationCornerProjectionOwner.hpp`](../src/AnimationCornerProjectionOwner.hpp).
@@ -143,9 +143,9 @@ not counted as an additional strict *code* provider.
 
 ```bash
 nice -n 15 scripts/compile-probe.sh src/AnimationCornerAxisTable.cpp build/core878-probe/AnimationCornerAxisTable.obj /nologo /c /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
-nice -n 15 scripts/compile-probe.sh src/AnimationCornerRotated1486.cpp build/core877-probe/AnimationCornerRotated1486-plain.obj /nologo /c /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
+nice -n 15 scripts/compile-probe.sh src/AnimationCornerRotated.cpp build/core877-probe/AnimationCornerRotated1486-plain.obj /nologo /c /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-animation-corner-axis96-rotated1486-native.py --data-object build/core878-probe/AnimationCornerAxisTable.obj --rotated-object build/core877-probe/AnimationCornerRotated1486-plain.obj
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationCornerProjection985.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationCornerProjection.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```

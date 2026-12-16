@@ -34,7 +34,7 @@ allocated `AnimationFile*` through a pointer-to-pointer object owner,
 and **sets its table entry to null twice** as the original `/Od` code
 does. The repeated store is retained, not optimized out by hand.
 
-[`src/AnimationFileSlotRelease209.cpp`](../src/AnimationFileSlotRelease209.cpp)
+[`src/AnimationFileSlotRelease.cpp`](../src/AnimationFileSlotRelease.cpp)
 uses a natural existing `std::array<AnimationFile*,42>` view and
 [`src/NativeFileClearPoolView.hpp`](../src/NativeFileClearPoolView.hpp),
 the same original-backed pool owner ABI shared with independently exact
@@ -70,6 +70,6 @@ remain separately unresolved. No global cold replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-file-slot-release209-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationFileSlotRelease209.cpp --source src/AnimationFileClear284.cpp --source src/AnimationTextureRelease94.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationFileSlotRelease.cpp --source src/AnimationFileClear.cpp --source src/AnimationTextureRelease.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

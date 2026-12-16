@@ -4,7 +4,7 @@ The locked Japanese TH20 v1.00a Steamless original PE has SHA-256
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
 A real, originally SOURCE-ABSENT large game renderer at
 **`0x0043D370`** is now implemented by one natural C++ source method:
-[`src/AnimationPolygonOutline1204.cpp`](../src/AnimationPolygonOutline1204.cpp).
+[`src/AnimationPolygonOutline.cpp`](../src/AnimationPolygonOutline.cpp).
 The **complete 1,204B /354 actual native i386 instructions** compile
 under pinned MSVC 19.44.35211 x86 C++20 into a **whole 1,204/1,204B
 strict canonical zero-difference original match**. This is a genuine
@@ -159,7 +159,7 @@ bytes**, **1,278 source-present mappings /1,278 strict canonical units /
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-polygon-outline1204-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonOutline1204.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonOutline.cpp
 scripts/repo-python scripts/compare-coff-function.py --unit animation_polygon_outline_1204
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

@@ -41,11 +41,11 @@ and the separate original 156B draw at `0x0045DA40`.
 
 ## Natural typed C++ and strict native replay
 
-[`src/NativeRibbonSoloGroup.hpp`](../src/NativeRibbonSoloGroup.hpp)
+[`src/RibbonSoloGroup.hpp`](../src/RibbonSoloGroup.hpp)
 uses the same established real `NativeRibbonSegment` element shape but
 only **one** element. It preserves the distinct group layout and virtual
 methods, without renaming or reusing the three-segment virtual table.
-[`src/AnimationRibbonSoloGroupUpdate140.cpp`](../src/AnimationRibbonSoloGroupUpdate140.cpp)
+[`src/AnimationRibbonSoloGroupUpdate.cpp`](../src/AnimationRibbonSoloGroupUpdate.cpp)
 expresses the timer-gated native loop and Animation scale update through
 the real one-segment array. Its local `NativeRibbonSoloSegmentUpdateView`
 only names the ABI to the **still-unreconstructed 697B callee**; it
@@ -73,6 +73,6 @@ these children.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-solo-tick140-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloGroupUpdate140.cpp --source src/AnimationRibbonSoloArrayEnd19.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloGroupUpdate.cpp --source src/AnimationRibbonSoloArrayEnd19.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

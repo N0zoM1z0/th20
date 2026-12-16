@@ -50,8 +50,8 @@ candidate source relocation bytes.
 ## Recovered original gameplay semantics and compiler ordering
 
 The natural C++ sources are
-[`src/AnimationShapeEllipticLine660.cpp`](../src/AnimationShapeEllipticLine660.cpp)
-and [`src/AnimationShapeEllipticFan863.cpp`](../src/AnimationShapeEllipticFan863.cpp).
+[`src/AnimationShapeEllipticLine.cpp`](../src/AnimationShapeEllipticLine.cpp)
+and [`src/AnimationShapeEllipticFan.cpp`](../src/AnimationShapeEllipticFan.cpp).
 Both operate on the real renderer-owned **65,536×20B** fixed
 `SpriteColoredVertex` pool with the original mutable write cursor,
 segment-count guard and `2*pi/count` angle step. For each outer point,
@@ -120,8 +120,8 @@ duplicate credit.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-shape-elliptic660-863-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeEllipticLine660.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeEllipticFan863.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeEllipticLine.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeEllipticFan.cpp
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

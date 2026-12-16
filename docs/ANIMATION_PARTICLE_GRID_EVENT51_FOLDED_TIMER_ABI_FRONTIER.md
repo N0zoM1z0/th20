@@ -59,9 +59,9 @@ Their full object contributions remain available at
 `build/gptweb-grid-event51-20261031/` for independent review.
 
 After the contradiction was confirmed, the authoritative
-[`src/NativeParticleGridGroup.hpp`](../src/NativeParticleGridGroup.hpp)
+[`src/ParticleGridGroup.hpp`](../src/ParticleGridGroup.hpp)
 was restored byte-for-byte from the saved pre-experiment class declaration;
-the separate unaccepted `src/AnimationParticleGridEvent51.cpp` was
+the separate unaccepted `src/AnimationParticleGridEvent.cpp` was
 preserved privately and withdrawn, rather than leaving a duplicate
 physical method or unreviewed shared header change. All **eight existing
 strict particle-grid units across six affected source providers** were
@@ -77,6 +77,6 @@ frontier record.
 
 ```bash
 scripts/repo-python scripts/verify-animation-particle-grid-event51-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridArrays200.cpp --source src/AnimationParticleGridGroupCtor172.cpp --source src/AnimationParticleGridGroupFactory156.cpp --source src/AnimationParticleGridConfig31.cpp --source src/AnimationParticleGridCreate47.cpp --source src/AnimationParticleGridStop92.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridArrays.cpp --source src/AnimationParticleGridGroupCtor.cpp --source src/AnimationParticleGridGroupFactory.cpp --source src/AnimationParticleGridConfig.cpp --source src/AnimationParticleGridCreate.cpp --source src/AnimationParticleGridStop.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

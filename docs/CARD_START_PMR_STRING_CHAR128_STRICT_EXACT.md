@@ -12,7 +12,7 @@ This direct relationship is proved from the immutable original executable,
 not inferred by decompiler display names or from candidate source symbols.
 
 The ordinary maintained C++ call `std::pmr::string display_name(spell_name)`
-in [`CardStartSpell1896.cpp`](../src/CardStartSpell1896.cpp) naturally instantiates
+in [`CardStartSpell1896.cpp`](../src/CardStartSpell.cpp) naturally instantiates
 the complete 128-byte original standard-library body with the original
 allocator and exception-handling behavior. Its true native instruction and
 relocation roles are independently attested by
@@ -57,6 +57,6 @@ No project-wide cold replay was used.
 ```sh
 scripts/repo-python scripts/verify-card-start-pmr-char128-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardStartSpell1896.cpp
+  --source src/CardStartSpell.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

@@ -71,7 +71,7 @@ truncated-prefix or adjacent-function acceptance.
 The new unit `animation_polygon_dynamics_827` in
 [`config/match-units.toml`](../config/match-units.toml) holds all 41 explicit
 physical relocations, source
-[`src/AnimationPolygonDynamics827.cpp`](../src/AnimationPolygonDynamics827.cpp),
+[`src/AnimationPolygonDynamics.cpp`](../src/AnimationPolygonDynamics.cpp),
 and compiler object
 `build/core900-canonical/AnimationPolygonDynamics827.obj`. Fresh locked
 MSVC x86 compilation plus **complete canonical relocation replay** gave:
@@ -105,7 +105,7 @@ linkage and playability are not established.
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-polygon-dynamics827-native.py
 scripts/repo-python scripts/verify-animation-polygon-drop-ranges-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonDynamics827.cpp --source src/AnimationPolygonMotionGroup233.cpp --source src/AnimationPolygonPalette120.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonDynamics.cpp --source src/AnimationPolygonMotionGroup.cpp --source src/AnimationPolygonPalette.cpp
 scripts/repo-python scripts/compare-coff-function.py --unit animation_polygon_dynamics_827
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

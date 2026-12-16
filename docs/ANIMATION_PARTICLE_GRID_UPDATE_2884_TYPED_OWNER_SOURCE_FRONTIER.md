@@ -3,7 +3,7 @@ The complete 2,884-byte particle-grid update is canonical exact as
 and 25 data relocations. The smaller and larger candidates below are historical.
 
 **2026-11-27 source and Timer ABI investigation:** The maintained
-`src/AnimationParticleGridUpdate2884.cpp` now uses the original postfix
+`src/AnimationParticleGridUpdate.cpp` now uses the original postfix
 `Timer::operator++(int)` call at `0x00423540`, including the dummy-zero stack
 argument. The distinct prefix `operator++()` targets `0x00429400`. The previous
 role checker matched the broad `??ETimer@` prefix and could not distinguish
@@ -36,7 +36,7 @@ shift are documented in the [ESI/polar lifetime frontier](ANIMATION_PARTICLE_GRI
 
 This checkpoint promotes the full game-authored 200-particle virtual Update
 at **`0x0045C360..0x0045CEA3`** into maintained
-[`src/AnimationParticleGridUpdate2884.cpp`](../src/AnimationParticleGridUpdate2884.cpp).
+[`src/AnimationParticleGridUpdate.cpp`](../src/AnimationParticleGridUpdate.cpp).
 The immutable Japanese TH20 Steamless v1.00a target has SHA-256
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`;
 its complete original Update has **2,884 bytes/768 i386 instructions**,
@@ -91,7 +91,7 @@ original instructions establish the following chain instead:
 The class ABI for the exact 83B spawn is now maintained once in
 [`NativeParticleSpawnFileView.hpp`](../src/NativeParticleSpawnFileView.hpp),
 and the 26B accessor declaration is shared through
-[`ParticleEffectInfoLookup26.hpp`](../src/ParticleEffectInfoLookup26.hpp).
+[`ParticleEffectInfoLookup26.hpp`](../src/ParticleEffectInfoLookup.hpp).
 Both independently accepted child objects were rebuilt once after the
 header extraction: **83/83** and **26/26** full relocated bytes still exact.
 The existing `NativeParticleAnimationAccess` class provides the separately
@@ -181,7 +181,7 @@ cold recompilation. This is not a bypass of original-byte matching.
 ```sh
 nice -n 15 scripts/repo-python scripts/probe-animation-particle-grid-update2884.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/ParticleEffectInfoLookup26.cpp \
-  --source src/AnimationParticleSpawnWrapper83.cpp
+  --source src/ParticleEffectInfoLookup.cpp \
+  --source src/AnimationParticleSpawnWrapper.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

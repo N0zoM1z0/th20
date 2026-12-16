@@ -31,9 +31,9 @@ member `+0x31C`. The original vtable's update slot points to the
 separate **520B native Boss `0x0045DF80`** and draw slot to the
 separate **165B native draw `0x0045E190`**, neither inferred exact here.
 
-[`src/NativeRibbonTrailGroup.hpp`](../src/NativeRibbonTrailGroup.hpp)
+[`src/RibbonTrailGroup.hpp`](../src/RibbonTrailGroup.hpp)
 implements one layout-asserted natural C++ class, and
-[`src/AnimationRibbonTrailGroupCtor103.cpp`](../src/AnimationRibbonTrailGroupCtor103.cpp)
+[`src/AnimationRibbonTrailGroupCtor.cpp`](../src/AnimationRibbonTrailGroupCtor.cpp)
 uses genuine base/member initialization rather than manually writing a
 vptr or padding. The compiler emits both original target contributions:
 
@@ -53,6 +53,6 @@ whole-game linkage or playability.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-trail-ctor103-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonTrailGroupCtor103.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonTrailGroupCtor.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

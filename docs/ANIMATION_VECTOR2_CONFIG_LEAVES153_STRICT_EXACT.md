@@ -15,11 +15,11 @@ at `+0x27 -> 0x00439640` (REL32 field `+0x28`), and no PE HIGHLOW fields.
 All 47 nonrelocated bytes match in each independent function, including the
 compiler-emitted NOP after the call and `ret 0x10`. All three are implemented
 as normal, non-inlined C++ member functions on one borrowed Animation view in
-`src/AnimationVector2ConfigLeaves153.cpp`. The state is the real existing
+`src/AnimationVector2ConfigLeaves.cpp`. The state is the real existing
 `Vector2Interpolation` member; no duplicated object layout or synthetic bytes.
 
 The pinned MSVC x86 compilation and `replay-exact-units.py --source
-src/AnimationVector2ConfigLeaves153.cpp` validate each complete native function,
+src/AnimationVector2ConfigLeaves.cpp` validate each complete native function,
 including its E8 destination. This adds three distinct physical game heads /
 153 new original `.text` bytes; the common interpolation callee is not counted
 a second time. The 39,470B Animation VM itself remains a separate, open Boss.

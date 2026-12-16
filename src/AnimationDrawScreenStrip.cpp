@@ -1,4 +1,5 @@
-// SprtInf strip renderer for mode 9.
+// Screen-space triangle strip: draw modes textured_circle, textured_strip_mesh
+// and textured_arc_even, and the curve laser body.
 #include "AnimationProtocol.hpp"
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
@@ -11,7 +12,7 @@
 namespace th20 {
 std::uint32_t __fastcall animation_draw_enabled(SprtInf*);
 
-std::int32_t SprtCtrlInf::draw_strip_mode9(SprtInf* animation,
+std::int32_t SprtCtrlInf::draw_screen_strip(SprtInf* animation,
         void* stream, std::int32_t vertex_count) {
     if (vertex_count<3) return -1;
     if (!animation_draw_enabled(animation)) return -1;

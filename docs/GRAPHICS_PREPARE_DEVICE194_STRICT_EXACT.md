@@ -5,7 +5,7 @@ Locked original Japanese Steamless TH20 v1.00a head 0x004DA120:
 47f84290a4acb9348b8c74c3de8dad80751aa344472f98d129353ba8afafa011.
 The original body contains **3 E8 and 7 physical HIGHLOW fields**.
 
-The maintained src/GraphicsPrepareDevice194.cpp implements the
+The maintained src/GraphicsPrepareDevice.cpp implements the
 actual Graphics device matrix state. It flushes real Animation
 Renderer draw commands when an owner exists, then fetches the
 global process Graphics device twice and performs the genuine
@@ -33,7 +33,7 @@ recredited.
 
 Single-source strict replay only:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/GraphicsPrepareDevice194.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/GraphicsPrepareDevice.cpp
     scripts/repo-python scripts/verify-graphics-prepare-device194-native.py
 
 One new distinct game-authored original whole-exact head, 194 bytes.

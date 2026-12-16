@@ -8,7 +8,7 @@ The entire 1,022B/219-instruction game-owned AnimationFile loader
 The real `std::filesystem::path::filename` and `stem` calls and PMR
 filename assignments generate **five additional distinct complete
 original native code heads, 415 executable bytes**, all under the
-unchanged original C++20 owner `src/AnimationFileLoad1022.cpp`:
+unchanged original C++20 owner `src/AnimationFileLoad.cpp`:
 
 | Physical original head | Entire native function | Genuine original parent E8 |
 | --- | ---: | --- |
@@ -59,6 +59,6 @@ was used.
 ```sh
 scripts/repo-python scripts/verify-animation-loader-nested-five-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationFileLoad1022.cpp
+  --source src/AnimationFileLoad.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

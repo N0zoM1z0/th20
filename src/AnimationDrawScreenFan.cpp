@@ -1,4 +1,4 @@
-// SprtInf strip renderer for mode 11: updates 28-byte vertices and sets the
+// Screen-space triangle fan (anm_draw_mode::textured_fan): updates 28-byte vertices and sets the
 // D3D FVF and texture stage state.
 #include "SprtCtrlInf.hpp"
 #include "Animation.hpp"
@@ -11,7 +11,7 @@
 namespace th20 {
 std::int32_t __fastcall graphics_disable_depth_writes(Graphics*);
 
-std::int32_t SprtCtrlInf::draw_strip_mode11(SprtInf* animation,
+std::int32_t SprtCtrlInf::draw_screen_fan(SprtInf* animation,
         void* stream, std::int32_t vertex_count) {
     if (vertex_count<3) return -1;
     if (quad_count)

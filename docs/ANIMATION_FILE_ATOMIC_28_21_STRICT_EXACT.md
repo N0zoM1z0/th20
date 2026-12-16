@@ -33,7 +33,7 @@ separate original atomic-storage target. It requires whole strict
 canonical receipts for both original code contributions. Pinned
 MSVC19.44 i386 C++20 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2
 /fp:precise /sdl /EHsc` generates these naturally from
-[`src/AnimationFileFindOrLoad182.cpp`](../src/AnimationFileFindOrLoad182.cpp):
+[`src/AnimationFileFindOrLoad.cpp`](../src/AnimationFileFindOrLoad.cpp):
 
 ```text
 animation_file_find_or_load_182: exact (182/182 bytes)
@@ -53,6 +53,6 @@ credited twice. No full-project cold replay was run.
 ```sh
 scripts/repo-python scripts/verify-animation-file-atomic-two-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationFileFindOrLoad182.cpp
+  --source src/AnimationFileFindOrLoad.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

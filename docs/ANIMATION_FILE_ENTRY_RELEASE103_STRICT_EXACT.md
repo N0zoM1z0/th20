@@ -34,7 +34,7 @@ address. Its own `NativeDiagnosticFileAllocator` view adds no storage.
 
 Original `/Od` emits an intentional empty null-pointer branch before
 the valid cleanup path. Natural
-[`src/AnimationFileEntryRelease103.cpp`](../src/AnimationFileEntryRelease103.cpp)
+[`src/AnimationFileEntryRelease.cpp`](../src/AnimationFileEntryRelease.cpp)
 faithfully preserves it, including a scoped `std::lock_guard` on
 lock slot **1** around only the final delete. A simple `if (*entry)`
 emits an incorrect 101B implementation; the empty null arm naturally
@@ -65,6 +65,6 @@ full-graph cold replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-file-entry-release103-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationFileEntryRelease103.cpp --source src/AnimationFileSlotRelease209.cpp --source src/AnimationRendererFileDetach691.cpp --source src/AnimationFileClear284.cpp --source src/AnimationTextureRelease94.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationFileEntryRelease.cpp --source src/AnimationFileSlotRelease.cpp --source src/AnimationRendererFileDetach.cpp --source src/AnimationFileClear.cpp --source src/AnimationTextureRelease.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

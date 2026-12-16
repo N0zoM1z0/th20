@@ -10,7 +10,7 @@ The target is Japanese TH20 v1.00a Steamless, SHA-256
 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`.
 The root body SHA-256 is
 `dccf63fb37fe2957514c65760010eb46e59a8c2f59f710a8c882e7edaa403410`.
-The maintained source is [CardStartSpell1896.cpp](../src/CardStartSpell1896.cpp),
+The maintained source is [CardStartSpell1896.cpp](../src/CardStartSpell.cpp),
 compiled with locked MSVC 19.44.35211 and
 `/std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc`.
 
@@ -84,7 +84,7 @@ bytes. No compared relocation field is solved to manufacture a match.
 
 ## Verification and next work
 
-Only `src/CardStartSpell1896.cpp` changed in the native graph. Its four
+Only `src/CardStartSpell.cpp` changed in the native graph. Its four
 previously accepted helpers and four new root/EH units pass **8/8 complete
 canonical comparisons** from one fresh object. No shared header changed;
 other providers retain their existing evidence. The old `core1009-canonical`
@@ -93,7 +93,7 @@ object and receipt are preserved; the current provider is
 
 ```sh
 nice -n15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardStartSpell1896.cpp --existing-objects
+  --source src/CardStartSpell.cpp --existing-objects
 nice -n15 scripts/repo-python scripts/verify-card-start1896-native-frontier.py \
   --candidate-object build/gpt61-card-start-canonical/CardStartSpell1896.obj
 ```

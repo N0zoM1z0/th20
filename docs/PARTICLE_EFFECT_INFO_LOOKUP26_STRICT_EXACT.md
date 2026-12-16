@@ -10,7 +10,7 @@ Its callers include the original 2,884B particle-grid Update at
 `0x0045C360`, which calls this selector four times during particle emission.
 
 The natural maintained source is
-[`src/ParticleEffectInfoLookup26.cpp`](../src/ParticleEffectInfoLookup26.cpp):
+[`src/ParticleEffectInfoLookup.cpp`](../src/ParticleEffectInfoLookup.cpp):
 
 ```cpp
 EffectInfo* particle_effect_info_for_session_437520(std::int32_t index) {

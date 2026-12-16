@@ -84,8 +84,8 @@ corrected table, and **no full-project cold replay** was run.
 scripts/repo-python scripts/verify-glyph-font-release79-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
   --source src/GlyphFontRelease79.cpp \
-  --source src/GlyphTextCore2227.cpp \
-  --source src/GlyphTextQueueSubmit56.cpp
+  --source src/GlyphTextCore.cpp \
+  --source src/GlyphTextQueueSubmit.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

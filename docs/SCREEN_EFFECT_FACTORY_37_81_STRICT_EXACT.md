@@ -11,9 +11,9 @@ for a null object, installs the chosen view at `ScreenInf+0x40`, then
 initializes the allocated 0x44-byte object through the **whole exact
 637B** ten-mode initializer `0x00423BF0`.
 
-Sources are `src/ScreenEffectDefault37.cpp` and
-`src/ScreenEffectFactory81.cpp` with shared typed view
-`src/NativeScreenEffect.hpp`. The allocation call uses a non-allocating
+Sources are `src/ScreenEffectDefault.cpp` and
+`src/ScreenEffectFactory.cpp` with shared typed view
+`src/ScreenInf.hpp`. The allocation call uses a non-allocating
 receiver alias for the real allocator so this source does not invent a
 second object or compiler shape. All caller operands and both original
 source-level branches are expressed as natural C++, no assembly,
@@ -28,9 +28,9 @@ retains its independent `screen_init_boss_637` strict replay including
 the real compiler-generated 40-byte table (not double-counted).
 
 ```sh
-scripts/repo-python scripts/replay-exact-units.py --source src/ScreenEffectDefault37.cpp
-scripts/repo-python scripts/replay-exact-units.py --source src/ScreenEffectFactory81.cpp
-scripts/repo-python scripts/replay-exact-units.py --source src/ScreenInitialize637.cpp
+scripts/repo-python scripts/replay-exact-units.py --source src/ScreenEffectDefault.cpp
+scripts/repo-python scripts/replay-exact-units.py --source src/ScreenEffectFactory.cpp
+scripts/repo-python scripts/replay-exact-units.py --source src/ScreenInitialize.cpp
 ```
 
 The complete owner lifetime has now been expanded beyond those wrappers:

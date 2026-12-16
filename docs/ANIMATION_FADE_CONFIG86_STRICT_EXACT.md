@@ -8,7 +8,7 @@ to signed 32-bit endpoint values, and calls the previously exact
 `Interpolation<int>::begin` at `0x00439550` with duration and curve mode.
 
 The natural C++ implementation is `NativeAnimationFadeConfig86::interpolate_channel_438c60`
-in `src/AnimationFadeConfig86.cpp`, a non-owning Animation view with no extra
+in `src/AnimationFadeConfig.cpp`, a non-owning Animation view with no extra
 storage. The actual 86-byte pinned MSVC x86 compiler output matches all
 74 nonrelocated native bytes and the **three original relocations**:
 
@@ -22,7 +22,7 @@ The original finishes with `ret 0x10`; no instruction or padding is supplied
 manually. Ghidra's actual callers include the 39,470B Animation VM at
 `0x0042B5D0` and original Polygon/Ribbon/Trail group configuration methods.
 
-A focused `replay-exact-units.py --source src/AnimationFadeConfig86.cpp` rebuild
+A focused `replay-exact-units.py --source src/AnimationFadeConfig.cpp` rebuild
 and full canonical COFF/PE relocation comparison is the acceptance gate. The
 native head is counted once, separately from its already-exact interpolation
 callee and exact caller methods. All four previously exact game caller translation units now use this single

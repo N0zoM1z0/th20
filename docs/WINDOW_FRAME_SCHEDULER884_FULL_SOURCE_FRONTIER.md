@@ -9,7 +9,7 @@ is 884B /239 i386, SHA-256
 615f5ad822a12bdad16238d5e88b9dc9e965eda8748a019cc4b2c7ef4f4bdeb6.
 Its real PE has **32 E8 calls and 21 HIGHLOW relocation sites**.
 
-The maintained src/WindowFrameSchedulerBoss884.cpp recovers the entire
+The maintained src/WindowFrameScheduler.cpp recovers the entire
 WindowState source path as typed and compilable C++20:
 
 - Calls the existing exact 346B WindowState seconds clock six times.
@@ -87,7 +87,7 @@ There is no canonical accepted exact unit for this nonexact parent.
 Compile its source alone and compare the full resulting COFF; do not
 run full-graph cold replay or claim 884B exact:
 
-    nice -n 15 scripts/compile-probe.sh src/WindowFrameSchedulerBoss884.cpp build/gptweb20-window884/WindowFrameSchedulerBoss884.obj /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
+    nice -n 15 scripts/compile-probe.sh src/WindowFrameScheduler.cpp build/gptweb20-window884/WindowFrameSchedulerBoss884.obj /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
     scripts/repo-python scripts/verify-window-frame-scheduler884-native-frontier.py
     scripts/repo-python scripts/validate-tracking.py --require-target
 

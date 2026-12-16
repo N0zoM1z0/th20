@@ -38,7 +38,7 @@ modified.
 ## Real C++ owner, no false lifetime stand-in
 
 The original canvas allocation and state owner is the existing real
-[`NativeGlyphCanvasStorage`](../src/NativeGlyphCanvasStorage.hpp):
+[`NativeGlyphCanvasStorage`](../src/AflDIB.hpp):
 a **0x124-byte native object** with the observed format, pixel, HDC,
 HGDIOBJ and bitmap fields. This class already has a whole-exact
 **124B native constructor** `0x00414200` and a separate whole-exact
@@ -110,9 +110,9 @@ scripts/repo-python scripts/verify-glyph-canvas-allocator-lifetime-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
   --source src/GlyphCanvasAllocatorLifetime.cpp \
   --source src/GlyphCanvasConstruct124.cpp \
-  --source src/GlyphCanvasRelease182.cpp \
-  --source src/GlyphTextureUpload360.cpp \
-  --source src/GlyphTextCore2227.cpp
+  --source src/GlyphCanvasRelease.cpp \
+  --source src/GlyphTextureUpload.cpp \
+  --source src/GlyphTextCore.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

@@ -31,7 +31,7 @@ the true PE-relocated virtual draw slot:
 | DIR32 `+0x07` | `0x005B25C0` | Native security cookie |
 | DIR32 `+0x1C`, `+0x8C` | `0x005C0028` | Genuine current AnimationPool pointer, both sites |
 
-[`src/AnimationRibbonTrailGroupDraw165.cpp`](../src/AnimationRibbonTrailGroupDraw165.cpp)
+[`src/AnimationRibbonTrailGroupDraw.cpp`](../src/AnimationRibbonTrailGroupDraw.cpp)
 uses the same single native polymorphic class and meaningful C++20
 render flow: bind texture state, read Animation world position, reference
 color cell 0, acquire the first Vector2 through the original Motion
@@ -60,6 +60,6 @@ remain unproven.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-trail-draw165-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonTrailGroupDraw165.cpp --source src/AnimationRibbonTrailGroupUpdate520.cpp --source src/AnimationRibbonTrailGroupCtor103.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonTrailGroupDraw.cpp --source src/AnimationRibbonTrailGroupUpdate.cpp --source src/AnimationRibbonTrailGroupCtor.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

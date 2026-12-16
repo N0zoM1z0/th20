@@ -93,7 +93,7 @@ ODR-compatible narrow declaration for the existing renderer getter.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardStartSpell1896.cpp
+  --source src/CardStartSpell.cpp
 scripts/repo-python scripts/compare-coff-function.py \
   --unit card_hud_spell_result_boss_1522
 scripts/repo-python scripts/compare-coff-function.py \

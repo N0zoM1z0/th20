@@ -4,7 +4,7 @@ Japanese Steamless TH20 v1.00a original native head 0x0041CA50:
 31 bytes, 11 i386 instructions; original complete SHA-256
 c11144f7911afde92376e350a33c7d514a79ac683cf11885551195b85e08648b.
 
-The source src/WindowActiveRepeat31.cpp implements the actual native
+The source src/WindowActiveRepeat.cpp implements the actual native
 WindowState frame period selector. It reads the real +0x2100 index and
 multiplies by the 0x0C stride of WindowState RepeatCounters starting at
 +0x2104. Its borrowed NativeWindowFrameScheduleView adds no storage or
@@ -27,7 +27,7 @@ Only this source translation unit was cold replayed:
 
 Reproduce:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowActiveRepeat31.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowActiveRepeat.cpp
     scripts/repo-python scripts/verify-window-active-repeat31-native.py
 
 One new game-authored whole original exact head, 31 native bytes.

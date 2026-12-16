@@ -30,7 +30,7 @@ inside its own 73B extent; these concepts remain separate runtime
 owners.
 
 The previously maintained
-[`NativeGlyphCanvasStorage`](../src/NativeGlyphCanvasStorage.hpp)
+[`NativeGlyphCanvasStorage`](../src/AflDIB.hpp)
 had been provisionally declared as **`struct`** with a default
 constructor that could throw. Both details were material:
 ordinary `new NativeGlyphCanvasStorage()` originally generated a
@@ -104,7 +104,7 @@ nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
   --source src/GlyphCanvasAllocate73.cpp \
   --source src/GlyphCanvasConstruct124.cpp \
   --source src/GlyphCanvasAllocatorLifetime.cpp \
-  --source src/GlyphTextCore2227.cpp \
-  --source src/GlyphTextureUpload360.cpp
+  --source src/GlyphTextCore.cpp \
+  --source src/GlyphTextureUpload.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

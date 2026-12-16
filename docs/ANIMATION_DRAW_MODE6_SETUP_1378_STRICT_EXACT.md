@@ -6,7 +6,7 @@ contains a whole game-authored mode6 projection preparation method at
 **`0x00440340`**, called by the original still-NONEXACT 2,769B mode6
 renderer at its physical E8 **`0x004408CB`**. The function was originally
 source-absent in the TH20 inventory. The maintained ordinary C++
-[`src/AnimationDrawMode6Setup.cpp`](../src/AnimationDrawMode6Setup.cpp)
+[`src/AnimationBillboardSetup.cpp`](../src/AnimationBillboardSetup.cpp)
 now reproduces the complete original **1,378B /335 genuine x86 instruction
 heads**, original **`sub esp,0xAC`**, and the natural `ret 4` screen-projection
 result protocol, *byte-for-byte*. Its one original function earns **1,378
@@ -145,7 +145,7 @@ additional authored-game function credit**.
 ## Bounded replay and progress
 
 The only newly authored compiler source is the complete
-`src/AnimationDrawMode6Setup.cpp`, one new full native match unit/one
+`src/AnimationBillboardSetup.cpp`, one new full native match unit/one
 canonical COFF provider. The natural method declaration is added to the
 shared `AnimationDrawDetailedOwner.hpp` receiver ABI without adding
 storage or virtual methods. This header is included by the previously
@@ -159,10 +159,10 @@ compiler profile changed; no unfiltered cold replay is performed.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-draw-mode6-setup-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawMode6Setup.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationBillboardSetup.cpp
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationProjectionMath.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawMode7.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawMode7Setup.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawRotatedQuadFog.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRotatedQuadSetup.cpp
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

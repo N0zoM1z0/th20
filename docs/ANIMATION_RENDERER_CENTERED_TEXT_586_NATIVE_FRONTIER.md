@@ -2,7 +2,7 @@
 
 The original Japanese TH20 Steamless v1.00a executable (SHA-256 `a274b45fe6ec53511718bb328c2ff169a74e67f95d1b0c74d97d348b955a0897`) contains a distinct **586-byte /140-instruction** Renderer text function at `0x0044ADD0..0x0044B019`. The entire native body SHA-256 is `f6f5cc2d5565eb50d13a16813098118685183bbaedbcb678eb6b766371f5f829`. A real `ret` ends at `0x0044B01A`; the following `0x0044B020` is the **different 578B ASCII renderer**. The original 586B centered function has two observed callers, at `0x004DECF0` and `0x0052DF30`.
 
-The full natural C++ source is now maintained in [`AnimationRendererCenteredText586.cpp`](../src/AnimationRendererCenteredText586.cpp). Its `__cdecl` variadic member belongs to the same borrowed [`NativeRendererFormattedTextView`](../src/NativeRendererFormattedTextView.hpp) owner as the separately whole-exact **417B** formatted-text function. Both methods pass `this` and the eight-byte hidden result pointer on the stack, rather than impersonating a nonmember caller; both delegate to the original `0x0044FFF0` submit method using the same Renderer `this`. The 417B exact unit was rebuilt and passed **417/417** after adding this sibling declaration, with no wider shared-header changes.
+The full natural C++ source is now maintained in [`AnimationRendererCenteredText586.cpp`](../src/AnimationRendererCenteredText.cpp). Its `__cdecl` variadic member belongs to the same borrowed [`NativeRendererFormattedTextView`](../src/NativeRendererFormattedTextView.hpp) owner as the separately whole-exact **417B** formatted-text function. Both methods pass `this` and the eight-byte hidden result pointer on the stack, rather than impersonating a nonmember caller; both delegate to the original `0x0044FFF0` submit method using the same Renderer `this`. The 417B exact unit was rebuilt and passed **417/417** after adding this sibling declaration, with no wider shared-header changes.
 
 The [narrow CRT ABI correction](RENDERER_TEXT_NARROW_CRT_ABI.md) resolves the
 previous wide declaration without changing this complete 586B candidate or
@@ -87,7 +87,7 @@ code and relocation fields:
 
 ```sh
 nice -n 15 scripts/compile-probe.sh \
-  src/AnimationRendererCenteredText586.cpp \
+  src/AnimationRendererCenteredText.cpp \
   build/gptweb-probe/Centered586_mainline.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python .analysis/gptweb-centered586-new/score.py \

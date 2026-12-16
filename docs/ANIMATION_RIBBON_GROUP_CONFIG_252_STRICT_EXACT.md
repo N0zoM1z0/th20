@@ -37,7 +37,7 @@ and `0xFFFFFF40` in this order, not an assumed generic palette.
 
 ## Natural source, full relocated-byte acceptance and scope
 
-[`src/AnimationRibbonGroupConfig252.cpp`](../src/AnimationRibbonGroupConfig252.cpp)
+[`src/AnimationRibbonGroupConfig.cpp`](../src/AnimationRibbonGroupConfig.cpp)
 models the real `NativeRibbonGroupOptions` at `+0x24`, uses the
 same canonical pointer-bearing token field and actual 3×0x3C0
 segment array, then calls existing Animation methods. Its natural
@@ -64,6 +64,6 @@ other cold objects. No unfiltered whole-graph cold replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-group-config252-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonGroupConfig252.cpp --source src/AnimationRibbonSegmentAt23.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonGroupConfig.cpp --source src/AnimationRibbonSegmentAt23.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

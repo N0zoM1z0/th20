@@ -16,7 +16,7 @@ std::int32_t laser_infinite_animation_script_callback(SprtInf*, std::int32_t);
 void __fastcall set_animation_blend_additive(SprtInf*);
 
 std::int32_t LaserInfiniteInf::initialize_laser(const void* input) {
-    parameters = *static_cast<const LaserType1Parameters*>(input);
+    parameters = *static_cast<const InfiniteLaserParameters*>(input);
     state = laser_state::warning;
     kind = laser_kind::infinite;
     bullet_type = static_cast<std::int32_t>(parameters.type);

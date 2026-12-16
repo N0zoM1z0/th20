@@ -19,9 +19,9 @@ namespace th20 {
 extern const FVector bullet_zero_vector;
 extern GameRandom script_random, progress_random;
 PlayerRecord* player_record(std::int32_t index);
-void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
-void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
-void __fastcall interrupt_animation_mode3(SprtInf* animation);
+void __fastcall interrupt_handle_label2(const SprtID& handle);
+void __fastcall interrupt_handle_label3(const SprtID& handle);
+void __fastcall interrupt_sprite_label3(SprtInf* animation);
 
 std::int32_t Bullet::process_collision(std::int32_t mode) {
     std::int32_t result = 0;
@@ -69,7 +69,7 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
             const std::int32_t script = cancel_script;
             SprtInf* effect_animation = file->spawn(nullptr,script,position,0.0f,-1,nullptr).resolve();
             if (((flags.bits >> 11) & 3u) == 1) {
-                interrupt_animation_mode3(effect_animation);
+                interrupt_sprite_label3(effect_animation);
             }
             FVector animation_offset = (velocity * static_cast<float>(default_timer_clock)) * 10.0f;
             effect_animation->interpolate_position(30,6,bullet_zero_vector,animation_offset);
@@ -111,7 +111,7 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
         graze_contact_timer++;
         graze_absence_timer = 0;
         if (((command_flags.words.high >> 1) & 1u) == 0) {
-            if (graze_contact_timer.at_most(1)) cancel_animation_handle_mode2(animation_handle);
+            if (graze_contact_timer.at_most(1)) interrupt_handle_label2(animation_handle);
             std::int32_t alpha = 208 - (graze_contact_timer * 2);
             if (alpha > 255) alpha = 255;
             if (alpha < 96) alpha = 96;
@@ -123,7 +123,7 @@ std::int32_t Bullet::process_collision(std::int32_t mode) {
             animation->set_base_position(random_offset);
         }
         } else {
-            if (graze_contact_timer != 0) cancel_animation_handle_mode3(animation_handle);
+            if (graze_contact_timer != 0) interrupt_handle_label3(animation_handle);
             graze_contact_timer = 0;
         }
     }

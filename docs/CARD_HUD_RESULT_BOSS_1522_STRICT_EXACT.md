@@ -7,7 +7,7 @@ The actual game-owned result HUD routine at `0x004B90E0` is now fully
 reconstructed as natural C++20, with **1,522 original bytes /416 original
 i386 instructions** strictly identical after a pinned MSVC 19.44 build.
 Its complete source is
-[`src/CardHudResult1522.cpp`](../src/CardHudResult1522.cpp), implementing
+[`src/CardHudResult.cpp`](../src/CardHudResult.cpp), implementing
 `NativeCardHudView::report_spell_result_4b90e0(mode,score)` on a genuine
 borrowed non-owning UI owner view. The entire independently accepted
 **602B `Card::finish_spell`** at `0x004878B0` calls this Boss at **two
@@ -110,7 +110,7 @@ remain independently unresolved. No project-wide cold replay was run.
 ```sh
 scripts/repo-python scripts/verify-card-hud-result1522-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardHudResult1522.cpp
+  --source src/CardHudResult.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

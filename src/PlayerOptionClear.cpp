@@ -2,8 +2,8 @@
 // instantiations share one linker-folded body.
 #include "Player.hpp"
 namespace th20 {
-void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
-void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
+void __fastcall interrupt_handle_label2(const SprtID& handle);
+void __fastcall interrupt_handle_label3(const SprtID& handle);
 
 template<class T, unsigned Count>
 T& PlayerValues<T,Count>::at(std::int32_t index) { return values[index]; }
@@ -15,12 +15,12 @@ using namespace th20;
 void PlayerInf::clear_option_animations() {
     entity_flags.bits &= ~2u;
     for (std::int32_t i = 0; i < 10; ++i) {
-        cancel_animation_handle_mode2(options.at(i).body_animation);
-        cancel_animation_handle_mode2(options.at(i).full_power_animation);
+        interrupt_handle_label2(options.at(i).body_animation);
+        interrupt_handle_label2(options.at(i).full_power_animation);
     }
     for (std::int32_t i = 0; i < 12; ++i) {
-        cancel_animation_handle_mode2(secondary_options.at(i).body_animation);
-        cancel_animation_handle_mode2(secondary_options.at(i).full_power_animation);
+        interrupt_handle_label2(secondary_options.at(i).body_animation);
+        interrupt_handle_label2(secondary_options.at(i).full_power_animation);
     }
     option_suspend_frames = 0;
 }
@@ -37,12 +37,12 @@ using namespace th20;
 void PlayerInf::suspend_option_animations() {
     entity_flags.bits |= 2u;
     for (std::int32_t i = 0; i < 10; ++i) {
-        cancel_animation_handle_mode3(options.at(i).body_animation);
-        cancel_animation_handle_mode3(options.at(i).full_power_animation);
+        interrupt_handle_label3(options.at(i).body_animation);
+        interrupt_handle_label3(options.at(i).full_power_animation);
     }
     for (std::int32_t i = 0; i < 12; ++i) {
-        cancel_animation_handle_mode3(secondary_options.at(i).body_animation);
-        cancel_animation_handle_mode3(secondary_options.at(i).full_power_animation);
+        interrupt_handle_label3(secondary_options.at(i).body_animation);
+        interrupt_handle_label3(secondary_options.at(i).full_power_animation);
     }
     option_suspend_frames = 0;
 }

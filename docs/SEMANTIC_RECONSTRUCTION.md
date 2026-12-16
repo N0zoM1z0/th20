@@ -48,8 +48,11 @@ offset-named members (including Ghidra `local_XX` and `unread_XX` names),
 other identifiers ending in an offset or size, address-named identifiers,
 `Native*View` overlays, other `Native*`/`native_*` names, constant byte
 offsets, numeric address casts and the names the game link still binds by
-address (`build/game/bindings.json`). Decimal protocol indices
-(`draw_renderer_group_10`, `DrawStripMode11`) are names, not offsets.
+address (`build/game/bindings.json`). A decimal index is not an offset
+(`draw_renderer_group_10` draws renderer group 10), but once its domain has
+names the name replaces the number (`draw_screen_fan`, not `draw_strip_mode11`).
+Digits that are part of the meaning stay: `Vector2`, `Matrix4`, `Cp932`, and
+ZUN's own `StoneYellowReimu2Inf` or `EffectShortLineEffect3Inf`.
 Baseline at the start of the phase (2026-12-15): 6,069 offset-named member
 uses, 3,350 address-named uses, 628 overlay uses, 150 constant byte offsets
 and 180 link-time bindings. Since the end of that day every category, link-time

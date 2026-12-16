@@ -41,7 +41,7 @@ instruction. No inference about exactness of one body is made from the other.
 
 ## Complete reconstructed algorithm
 
-[`src/AnimationRendererListUpdate508.cpp`](../src/AnimationRendererListUpdate508.cpp)
+[`src/AnimationRendererListUpdate.cpp`](../src/AnimationRendererListUpdate.cpp)
 retains the complete original two-pass traversal. A local 24-byte deferred
 list is initialized/reset. The active list is iterated with actual
 `IntrusiveIterator<Animation>` observer lifetime; each animation's
@@ -80,7 +80,7 @@ Reproduce the bounded investigation:
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/AnimationRendererListUpdate508.cpp build/core993-probes/AnimationRendererListUpdate508.obj \
+  src/AnimationRendererListUpdate.cpp build/core993-probes/AnimationRendererListUpdate508.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-animation-renderer-list-update-native.py \
   --variant 508 --candidate-object build/core993-probes/AnimationRendererListUpdate508.obj
@@ -98,7 +98,7 @@ missing source instructions or changing the canonical 508B function extent.
 
 The secondary wrapper at `0x00449A70` has an original physical E8 to
 `0x00449B20`. The separate source
-[`src/AnimationRendererListUpdate511.cpp`](../src/AnimationRendererListUpdate511.cpp)
+[`src/AnimationRendererListUpdateSecondary.cpp`](../src/AnimationRendererListUpdateSecondary.cpp)
 uses the same active-update/recursive-queue/deferred-release protocol, with
 one additional **`+0x18`** second-list selection. Its original entire native
 body is **511B/153 x86 instructions** (SHA-256
@@ -119,7 +119,7 @@ credit is added; all previously exact direct callers remain protected.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/AnimationRendererListUpdate511.cpp build/core993-probes/AnimationRendererListUpdate511.obj \
+  src/AnimationRendererListUpdateSecondary.cpp build/core993-probes/AnimationRendererListUpdate511.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-animation-renderer-list-update-native.py \
   --variant 511 --candidate-object build/core993-probes/AnimationRendererListUpdate511.obj

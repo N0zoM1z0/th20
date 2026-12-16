@@ -8,7 +8,7 @@
 #include <cstring>
 
 void StoneMenuInf::set_preview_character(std::int32_t character) {
-    character_preview.interrupt_offset_7(character);
+    character_preview.interrupt_from_label7(character);
 }
 
 namespace th20 {

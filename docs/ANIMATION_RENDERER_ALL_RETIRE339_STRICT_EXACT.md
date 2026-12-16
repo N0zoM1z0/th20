@@ -41,7 +41,7 @@ The native six original `nop` instructions at `+0x63/+0x9E/+0xB0` and
 expression-call boundaries; there is no source-level byte patch or
 hand-inserted NOP.
 
-[`src/AnimationRendererAllRetire339.cpp`](../src/AnimationRendererAllRetire339.cpp)
+[`src/AnimationRendererAllRetire.cpp`](../src/AnimationRendererAllRetire.cpp)
 uses maintained Renderer/Animation/Pool and STL-independent intrusive
 list types with two distinct lexical loop scopes. Its **first pinned
 MSVC 19.44 x86 C++20 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise
@@ -71,6 +71,6 @@ VM are still independently open. No global cold replay occurred.
 
 ```bash
 scripts/repo-python scripts/verify-animation-renderer-all-retire339-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererAllRetire339.cpp --source src/AnimationPoolRelease308.cpp --source src/AnimationPoolReleaseHelpers.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererAllRetire.cpp --source src/AnimationPoolRelease.cpp --source src/AnimationPoolReleaseHelpers.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

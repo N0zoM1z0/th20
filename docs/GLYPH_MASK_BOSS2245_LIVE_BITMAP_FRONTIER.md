@@ -52,7 +52,7 @@ large original Boss bodies remain SOURCE-PRESENT/NONEXACT.
 ## Rechecking the actual original code overturned the cached-row hypothesis
 
 The previous meaningful C++20 source in
-[`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite2245.cpp)
+[`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite.cpp)
 compiled to **1,987B/538 i386, 27 E8/5 DIR32**. That was
 reproduced by cold compiling the **previous Git source** as an
 independent ignored probe; it was not taken on trust from historical
@@ -127,10 +127,10 @@ comparison or source-byte padding was used.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/GlyphMaskComposite2245.cpp build/core1079-probes/GlyphMaskComposite2245.obj \
+  src/GlyphMaskComposite.cpp build/core1079-probes/GlyphMaskComposite2245.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-glyph-mask-boss-live-pixels-native.py \
   --candidate-object build/core1079-probes/GlyphMaskComposite2245.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphMaskComposite2245.cpp
+  --source src/GlyphMaskComposite.cpp
 ```

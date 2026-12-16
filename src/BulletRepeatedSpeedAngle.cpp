@@ -1,4 +1,4 @@
-// Bullet command 3: decelerate over the duration, then change angle (by
+// Repeated speed and angle change (command slot 3): decelerate over the duration, then change angle (by
 // mode) and speed, repeating up to the configured count.
 #include "GameplayProtocol.hpp"
 #include "Bullet.hpp"
@@ -6,7 +6,7 @@
 #include "SoundInf.hpp"
 #include "MotionMath.hpp"
 namespace th20 {
-std::int32_t Bullet::advance_command3() {
+std::int32_t Bullet::advance_repeated_speed_angle() {
     float new_speed;
     if (commands.at(3).timer.at_least(commands.at(3).duration_or_count)) {
         if (sound_effect_index >= 0) process_sound.request_effect(sound_effect_index, 0);

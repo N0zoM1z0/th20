@@ -1,6 +1,6 @@
 # ScreenInf 180B fade-out update — strict native reconstruction
 
-The original callback at `0x004240C0` is the 180-byte ScreenInf fade-out update. The complete natural C++ implementation is `src/ScreenFadeOutUpdate180.cpp`.
+The original callback at `0x004240C0` is the 180-byte ScreenInf fade-out update. The complete natural C++ implementation is `src/ScreenFadeOutUpdate.cpp`.
 
 ## Recovered behavior
 

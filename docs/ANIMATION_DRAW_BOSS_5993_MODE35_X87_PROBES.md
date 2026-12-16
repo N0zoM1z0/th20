@@ -14,7 +14,7 @@ The immutable Japanese TH20 Steamless 1.00a target is SHA-256
 The enclosing original game function `0x00443880` is **5,993B /1,501 i386
 instructions**, with **123 E8** and **32 in-body PE HIGHLOW**, plus its two
 **49+31 real pointer-switch tables**. It remains **SOURCE-PRESENT,
-NONEXACT** in [`src/AnimationDrawBoss.cpp`](../src/AnimationDrawBoss.cpp).
+NONEXACT** in [`src/AnimationDraw.cpp`](../src/AnimationDraw.cpp).
 All accepted rendering children are unaffected by this report.
 
 ## Original PE disassembly and constrained native comparison

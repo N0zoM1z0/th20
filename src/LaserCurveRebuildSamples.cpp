@@ -18,21 +18,21 @@ retry_commands:
     if (active_commands != 0) {
         transitions = 0;
         if ((active_command_words.low & 1u) != 0)
-            transitions += advance_command0();
+            transitions += advance_initial_speed_transition();
         if (((active_command_words.low >> 2) & 1u) != 0)
-            transitions += advance_command1();
+            transitions += advance_velocity_delta();
         if (((active_command_words.low >> 3) & 1u) != 0)
-            transitions += advance_command2();
+            transitions += advance_speed_angle_delta();
         if (((active_command_words.low >> 4) & 1u) != 0) {
             switch (commands.at(3).mode_or_edges) {
             case bullet_aim_mode::relative_to_heading:
-                transitions += advance_command3();
+                transitions += advance_repeated_speed_angle();
                 break;
             case bullet_aim_mode::absolute_selected:
-                transitions += advance_command3_fixed_angle();
+                transitions += advance_repeated_speed_angle_fixed();
                 break;
             case bullet_aim_mode::relative_to_player:
-                transitions += advance_command3_aimed();
+                transitions += advance_repeated_speed_angle_aimed();
                 break;
             }
         }
@@ -41,9 +41,9 @@ retry_commands:
         if (((active_command_words.low >> 12) & 1u) != 0)
             transitions += wrap_screen();
         if (((active_command_words.low >> 31) & 1u) != 0)
-            transitions += advance_command7();
+            transitions += advance_homing_velocity();
         if (((active_command_words.low >> 8) & 1u) != 0)
-            transitions += advance_command11();
+            transitions += advance_edge_lifetime();
         if (((active_command_words.low >> 30) & 1u) != 0) {
             if (commands.at(5).timer.at_most(0)) {
                 active_command_words.low &= ~0x40000000u;

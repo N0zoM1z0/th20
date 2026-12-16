@@ -24,8 +24,8 @@ physical HIGHLOW positions:
 Independent original E8 in the still-unaccepted **89B native group
 constructor** physically invokes this head at `0x0045E6F2`.
 The typed one-canonical-class segment array is declared in
-[`NativeRibbonPolygonGroup.hpp`](../src/NativeRibbonPolygonGroup.hpp).
-The natural [`src/AnimationRibbonSegmentArrayCtor78.cpp`](../src/AnimationRibbonSegmentArrayCtor78.cpp)
+[`NativeRibbonPolygonGroup.hpp`](../src/RibbonPolygonGroup.hpp).
+The natural [`src/AnimationRibbonSegmentArrayCtor.cpp`](../src/AnimationRibbonSegmentArrayCtor.cpp)
 instantiates its genuine `std::array<NativeRibbonSegment,3>` default
 construction, which MSVC x86 C++20 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2
 /fp:precise /sdl /EHsc` emits as the entire original contribution.
@@ -48,6 +48,6 @@ byte/relocation match. This **does not** yet establish exactness for the
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-segment-array78-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSegmentArrayCtor78.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSegmentArrayCtor.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

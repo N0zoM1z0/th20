@@ -36,7 +36,7 @@ inferred beyond the observed four-byte write.
 
 ## Ordinary source and full canonical acceptance
 
-[`src/AnimationRibbonSoloSegmentPalette123.cpp`](../src/AnimationRibbonSoloSegmentPalette123.cpp)
+[`src/AnimationRibbonSoloSegmentPalette.cpp`](../src/AnimationRibbonSoloSegmentPalette.cpp)
 uses the same nominal non-owning `NativeRibbonSoloPaletteView`
 member-function ABI as the independently exact 182B caller, actual
 `PackedColor` construction and assignment, native `Vector3::operator[](0)`
@@ -66,6 +66,6 @@ neither globally linked nor playable.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-solo-palette123-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloSegmentPalette123.cpp --source src/AnimationRibbonSoloGroupConfig182.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloSegmentPalette.cpp --source src/AnimationRibbonSoloGroupConfig.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

@@ -6,7 +6,7 @@ Original TH20 Japanese Steamless v1.00a head 0x004199A0,
 This game Window frame path has **nine original E8 calls** and
 **eight original PE HIGHLOW data pointers**.
 
-Maintained natural C++20: src/WindowPresentNoWait164.cpp, extending
+Maintained natural C++20: src/WindowPresentNoWait.cpp, extending
 the existing borrowed Window frame receiver in
 src/NativeWindowFrameScheduleView.hpp. It:
 
@@ -45,7 +45,7 @@ The already exact 32B clock dispatch is not re-credited.
 
 Source-local cold replay:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowPresentNoWait164.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowPresentNoWait.cpp
     scripts/repo-python scripts/verify-window-present-no-wait164-native.py
 
 Only the shared-header-affected 31B RepeatCounter unit additionally

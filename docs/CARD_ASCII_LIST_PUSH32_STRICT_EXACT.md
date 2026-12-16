@@ -14,7 +14,7 @@ AsciiInf::enqueue** at `0x00470180` (already source-exact under
 [CORE/RECON-1027](CARD_ASCII_TASK_QUEUE153_STRICT_EXACT.md)) calls
 this exact physical head at **E8 `+0x5D`**, as independently confirmed
 from the immutable PE. The natural `pending_tasks.push_back(std::move(task))`
-statement in [`CardAsciiTaskQueue153.cpp`](../src/CardAsciiTaskQueue153.cpp)
+statement in [`CardAsciiTaskQueue153.cpp`](../src/CardAsciiTaskQueue.cpp)
 instantiates precisely that complete native STL method. The parent retains
 the native lock-18 guard, exceptional unlock, function destruction and
 full original 153B byte extent without requiring a new source owner or ABI.
@@ -43,5 +43,5 @@ No project-wide cold replay was run.
 ```sh
 scripts/repo-python scripts/verify-card-ascii-list-push32-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardAsciiTaskQueue153.cpp
+  --source src/CardAsciiTaskQueue.cpp
 ```

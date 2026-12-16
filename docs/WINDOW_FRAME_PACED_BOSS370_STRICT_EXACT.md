@@ -6,7 +6,7 @@ Its whole 370B/97-i386 body has SHA-256
 287e51977fe5528aa1e5061d80d2306ee552ea5950090d48c95c453b86e0bfa8,
 with 15 original E8 and 15 PE HIGHLOW relocation fields.
 
-The natural C++20 source src/WindowFramePacedBoss370.cpp uses the
+The natural C++20 source src/WindowFramePaced.cpp uses the
 real WindowState receiver, Renderer queued-draw flush, FunctionChain
 update and draw callbacks, D3D9 BeginScene / SetTexture(0,nullptr) /
 EndScene, genuine 32-bit render-alpha 0xFF status, the independently
@@ -37,7 +37,7 @@ scripts/verify-window-frame-paced370-native.py.
 
 Only changed-source cold replay:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowFramePacedBoss370.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowFramePaced.cpp
 
 The six existing strict Window source units importing the modified
 shared Window view header were each also cold replayed individually

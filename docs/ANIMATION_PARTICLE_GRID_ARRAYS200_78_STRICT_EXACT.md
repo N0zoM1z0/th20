@@ -21,13 +21,13 @@ real four-field relocation tables:
 | `0x0045C190`, color words | HIGHLOW `+0x06 -> 0x00567600` EH, `+0x13 -> 0x005B25C0` cookie, `+0x27 -> 0x00425CC0` 4-byte constructor; E8 `+0x36 -> 0x0040BC20` EH vector construction |
 | `0x0045C130`, Vector3 | Same original EH/cookie fields, HIGHLOW `+0x27 -> 0x00422E10` real Vector3 constructor, E8 `+0x36 -> 0x0040BC20` |
 
-The newly typed [`src/NativeParticleGridGroup.hpp`](../src/NativeParticleGridGroup.hpp)
+The newly typed [`src/ParticleGridGroup.hpp`](../src/ParticleGridGroup.hpp)
 is a single C++ class with independently observed base/vtable and
 layout offsets from the original 172B group constructor: colors at
 `+0x08`, two Vector3 arrays at `+0x328/+0xC88`, float array at
 `+0x15E8`, three extra Vector3 values at `+0x1908/+0x1914/+0x1920`,
 float at `+0x192C` and Timer at `+0x1930`, total **0x1940 bytes**.
-The natural [`src/AnimationParticleGridArrays200.cpp`](../src/AnimationParticleGridArrays200.cpp)
+The natural [`src/AnimationParticleGridArrays.cpp`](../src/AnimationParticleGridArrays.cpp)
 instantiates both genuine 200-element array default constructors using
 `std::construct_at`; there is no fake native code, manual INT3 or
 independently conflicting class owner.
@@ -49,6 +49,6 @@ shared header was changed and no global replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-particle-grid-arrays200-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridArrays200.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridArrays.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

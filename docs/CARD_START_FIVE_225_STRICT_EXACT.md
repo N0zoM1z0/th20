@@ -31,7 +31,7 @@ code body. No new unit takes duplicate physical credit for the existing
 
 ## Natural compiler source and ABI corrections
 
-[`CardStartNativeLeaves.cpp`](../src/CardStartNativeLeaves.cpp) contains all
+[`CardStartNativeLeaves.cpp`](../src/CardStart.cpp) contains all
 five bodies. It uses the actual `Card` fields and the retained non-owning
 [`NativeCardStartFlagsView`](../src/NativeCardStartFlagsView.hpp),
 [`NativeCardFinishViews`](../src/NativeCardFinishViews.hpp),
@@ -81,11 +81,11 @@ Whole-game linkage/playability and the 39,470B Animation VM remain open.
 scripts/repo-python scripts/verify-card-start-five-native.py \
   --candidate-object build/core1003-canonical/CardStartNativeLeaves.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardSpellNativeLeaves.cpp \
+  --source src/CardSpell.cpp \
   --source src/CardFinishStatusHelpers.cpp \
-  --source src/CardHudSpellCleanup71.cpp \
-  --source src/CardFinishSpell602.cpp \
-  --source src/CardStartNativeLeaves.cpp
+  --source src/CardHudSpellCleanup.cpp \
+  --source src/CardFinishSpell.cpp \
+  --source src/CardStart.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

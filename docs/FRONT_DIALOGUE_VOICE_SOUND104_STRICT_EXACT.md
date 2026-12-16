@@ -1,7 +1,7 @@
 # Front dialogue voice helper — 104B and two 19B strict-exact views
 
 The native `0x004D9B50` helper is now reconstructed in
-`src/FrontDialogueVoiceSound104.cpp` as the caller-proven
+`src/FrontDialogueVoiceSound.cpp` as the caller-proven
 `Graphics::play_front_dialogue_voice_4d9b50` member. Its complete 104-byte
 body strictly replays, including all eleven relocation anchors and
 all five native calls:

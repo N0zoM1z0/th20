@@ -22,7 +22,7 @@ ordering. The task's contents and original complete Card start producer
 remain separately unresolved.
 
 The natural maintained implementation is
-[`src/CardAsciiTaskQueue153.cpp`](../src/CardAsciiTaskQueue153.cpp), using
+[`src/CardAsciiTaskQueue.cpp`](../src/CardAsciiTaskQueue.cpp), using
 real `std::lock_guard`, real `LockRegistry` and the existing `AsciiInf`
 member. Its `NativeCardAsciiTaskQueueView` is a **borrowed receiver**,
 not a fabricated new AsciiInf data owner or duplicate list. A previous
@@ -61,7 +61,7 @@ replay or header changes were made.
 ```sh
 scripts/repo-python scripts/verify-card-ascii-queue153-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardAsciiTaskQueue153.cpp
+  --source src/CardAsciiTaskQueue.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

@@ -22,7 +22,7 @@ positions and the one genuine PE HIGHLOW field:
 | E8 `+0x40` | `0x0043D1A0` | Independently whole exact 455B colored LINESTRIP backend |
 | Parent E8 `0x0045EAA4` | `0x0045EAC0` | Exact parent 156B ribbon draw calls this 76B body |
 
-The source [`src/AnimationRibbonSegmentDraw76.cpp`](../src/AnimationRibbonSegmentDraw76.cpp)
+The source [`src/AnimationRibbonSegmentDraw.cpp`](../src/AnimationRibbonSegmentDraw.cpp)
 uses the actual same-size ribbon segment view, a genuine typed Vector3
 color-array access, the offset-zero Motion position, original line
 primitive count 60 and the accepted 455B LINESTRIP renderer. No target
@@ -50,6 +50,6 @@ existing canonical sources and their receipts are unchanged.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-segment-draw76-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSegmentDraw76.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSegmentDraw.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

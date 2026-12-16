@@ -46,8 +46,8 @@
 namespace th20 {
 
 extern InputInf* process_input_inf;
-void __fastcall cancel_animation_handle_mode2(const SprtID& handle);
-void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
+void __fastcall interrupt_handle_label2(const SprtID& handle);
+void __fastcall interrupt_handle_label3(const SprtID& handle);
 extern const char corrupt_data_message[];
 // Five-entry spell groups, each terminated by a negative index.
 extern const std::int32_t title_spell_groups[][13][5];
@@ -143,12 +143,12 @@ std::int32_t TitleInf::select_entry(std::int32_t selected) {
     for (std::int32_t entry = 0; entry < 5; entry++) {
         if (entry == selected) {
             if (bullet_animation_handle_valid(entry_handles[entry]))
-                cancel_animation_handle_mode2(entry_handles[entry]);
+                interrupt_handle_label2(entry_handles[entry]);
             if (entry_spells[entry] >= 0)
                 send_event_2(progress_spell_defaults[entry_spells[entry]] + 0x7F);
         } else {
             if (bullet_animation_handle_valid(entry_handles[entry]))
-                cancel_animation_handle_mode3(entry_handles[entry]);
+                interrupt_handle_label3(entry_handles[entry]);
             if (entry_spells[entry] >= 0)
                 send_event_3(progress_spell_defaults[entry_spells[entry]] + 0x7F);
         }
@@ -684,8 +684,8 @@ std::int32_t TitleInf::update_character_menu() {
     case title_menu_state::fading_in:
         if (mode_timer.greater_than(6)) {
             set_substate(title_menu_state::selecting);
-            find_child(slot, 6).interrupt_offset_7(progress_save_manager->configuration_choice(0, 0) / 2 + 30);
-            find_child(slot, 7).interrupt_offset_7(progress_save_manager->configuration_choice(0, 1) / 2 + 30);
+            find_child(slot, 6).interrupt_from_label7(progress_save_manager->configuration_choice(0, 0) / 2 + 30);
+            find_child(slot, 7).interrupt_from_label7(progress_save_manager->configuration_choice(0, 1) / 2 + 30);
         }
         break;
     case title_menu_state::selecting:

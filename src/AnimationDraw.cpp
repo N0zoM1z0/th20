@@ -73,45 +73,45 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
     case anm_draw_mode::quad:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
-        return this->draw_quad_mode0(animation);
+        return this->draw_snapped_quad(animation);
     case anm_draw_mode::quad_rotated:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
-        return this->draw_quad_mode1(animation);
+        return this->draw_rotated_quad(animation);
     case anm_draw_mode::billboard:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
-        return this->draw_quad_mode4(animation);
+        return this->draw_billboard(animation);
     case anm_draw_mode::rotated_3d_quad:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
-        return this->draw_quad_mode5(animation);
+        return this->draw_rotated_3d_quad(animation);
     case anm_draw_mode::billboard_fog:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
-        return this->draw_complex_mode6(animation);
+        return this->draw_billboard_fog(animation);
     case anm_draw_mode::rotated_3d_quad_fog:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
-        return this->draw_simple_mode7(animation);
+        return this->draw_rotated_3d_quad_fog(animation);
     case anm_draw_mode::world_matrix_quad:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
-        return this->draw_simple_mode8(animation);
+        return this->draw_world_matrix_quad(animation);
     case anm_draw_mode::world_matrix_quad_fog:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
         graphics_enable_fog(&process_graphics);
-        this->draw_simple_mode8(animation);
+        this->draw_world_matrix_quad(animation);
         graphics_disable_fog(&process_graphics);
         return 0;
     case anm_draw_mode::textured_circle:
     case anm_draw_mode::textured_strip_mesh:
     case anm_draw_mode::textured_arc_even:
     case anm_draw_mode::textured_arc:
-        return this->draw_strip_mode9(animation, animation->geometry, (animation->base.variables.draw_shape_count * 2));
+        return this->draw_screen_strip(animation, animation->geometry, (animation->base.variables.draw_shape_count * 2));
     case anm_draw_mode::textured_fan:
-        return this->draw_strip_mode11(animation, animation->geometry, (animation->base.variables.draw_shape_count * 2));
+        return this->draw_screen_fan(animation, animation->geometry, (animation->base.variables.draw_shape_count * 2));
     case anm_draw_mode::textured_cylinder:
     case anm_draw_mode::textured_ring_3d:
         return this->draw_world_strip(animation, animation->geometry, (animation->base.variables.draw_shape_count * 2));
@@ -125,11 +125,11 @@ std::int32_t SprtCtrlInf::draw(SprtInf* animation) {
     case anm_draw_mode::quad_unsnapped:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
-        return this->draw_quad_mode2(animation);
+        return this->draw_unsnapped_quad(animation);
     case anm_draw_mode::quad_rotated_alt:
         if (animation->base.color_channels.alpha == 0 &&
             animation->base.secondary_color_channels.alpha == 0) return -1;
-        return this->draw_quad_mode1(animation);
+        return this->draw_rotated_quad(animation);
     // Only the 28 cases listed below enter the 31-entry nested switch;
     // 24/25 and 47/48 are separate mesh routes.
     case anm_draw_mode::rect:

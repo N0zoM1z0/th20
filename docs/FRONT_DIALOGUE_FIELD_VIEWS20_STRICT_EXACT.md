@@ -10,7 +10,7 @@ original source class name or ownership of the containing object.
 | `0x004B8270` | borrowed `AnimationFile*` at `FrontInf + 0x170` | **20/20** |
 
 Source: `src/FrontDialogueFieldViews.hpp` and
-`src/FrontDialogueFieldViews.cpp`. Both methods are ordinary field accessors,
+`src/FrontDialogueFields.cpp`. Both methods are ordinary field accessors,
 with no relocations, assembly, padding or extra data. They are cold-built in
 one canonical MSVC i386 object and replayed as two independent strict units.
 

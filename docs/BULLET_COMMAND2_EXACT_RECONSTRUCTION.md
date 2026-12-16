@@ -6,7 +6,7 @@ The entire original native function at `0x00483920..0x00483AC7` is
 **424 bytes, 117 x86 instructions**, SHA-256
 `5db4ede541395a58fbf913f2d81bf6878c374ddec9128fd2b04b96969026a1f4`.
 The complete game-specific typed body now lives as natural C++20
-`Bullet::advance_command2()` in `src/BulletCommand2.cpp` (native C++
+`Bullet::advance_command2()` in `src/BulletSpeedAngleDelta.cpp` (native C++
 spelling is inferred). It is not a partial opcode fragment or hand-authored
 assembly artifact.
 

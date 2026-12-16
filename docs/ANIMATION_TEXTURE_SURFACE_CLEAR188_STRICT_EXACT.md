@@ -28,7 +28,7 @@ call slots and both original E8/one HIGHLOW role:
 | security cookie | HIGHLOW `+0x07 -> 0x005B25C0`, E8 `+0xB3 -> 0x005429EE` |
 
 Natural C++20
-[`src/AnimationTextureSurfaceClear188.cpp`](../src/AnimationTextureSurfaceClear188.cpp)
+[`src/AnimationTextureSurfaceClear.cpp`](../src/AnimationTextureSurfaceClear.cpp)
 uses the real Windows D3D9 SDK and `std::memset` API. The first source
 omitted a native empty null-surface branch and the original
 post-Release nulling of a local pointer; the compiler emitted an
@@ -55,6 +55,6 @@ No global cold replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-texture-surface-clear188-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationTextureSurfaceClear188.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationTextureSurfaceClear.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

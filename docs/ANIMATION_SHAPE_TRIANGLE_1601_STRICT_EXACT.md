@@ -10,7 +10,7 @@ Animation main Draw dispatcher actually calls this original head at
 physical E8 `0x004445F3`. The enclosing dispatcher remains **NONEXACT**.
 
 One ordinary source function
-[`src/AnimationShapeTriangle1601.cpp`](../src/AnimationShapeTriangle1601.cpp)
+[`src/AnimationShapeTriangle.cpp`](../src/AnimationShapeTriangle.cpp)
 now compiles under the pinned C++20 i386 MSVC `/Od /Ob0 /GS /Gy /Zl
 /arch:SSE2 /fp:precise /sdl /EHsc` into the **entire 1,601B/394 real
 native instructions with zero nonrelocation differences**. All **11
@@ -120,7 +120,7 @@ compiler source-object/receipt providers**. Game linkage and the
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-shape-triangle1601-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeTriangle1601.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeTriangle.cpp
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

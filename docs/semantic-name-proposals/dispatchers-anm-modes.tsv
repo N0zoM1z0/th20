@@ -2,14 +2,14 @@
 src/EnemyAnimation.cpp	switch \(instruction->opcode\)	ecl_opcode
 src/AnimationGeometry.cpp	switch \(base\.flags\.modes\.animation_mode\)	anm_draw_mode
 src/AnimationCornerProjectionDispatch.cpp	switch \(base\.flags\.modes\.animation_mode\)	anm_draw_mode
-src/AnimationDrawMode8.cpp	switch \(animation->base\.flags\.orientation_bits\.rotation_order\)	anm_rotation_order
-src/AnimationDrawMode6.cpp	switch\(animation->base\.flags\.script_bits\.color_mode\)	anm_color_mode
+src/AnimationDrawWorldMatrixQuad.cpp	switch \(animation->base\.flags\.orientation_bits\.rotation_order\)	anm_rotation_order
+src/AnimationDrawBillboardFog.cpp	switch\(animation->base\.flags\.script_bits\.color_mode\)	anm_color_mode
 src/AnimationQuadSubmit.cpp	switch \(animation->base\.flags\.script_bits\.color_mode\)	anm_color_mode
 src/EnemyStateFrame.cpp	switch \(animation->base\.flags\.orientation_bits\.auto_rotate_mode\)	anm_auto_rotate
 src/PlayerShotFrame.cpp	switch \(animation->base\.flags\.orientation_bits\.auto_rotate_mode\)	anm_auto_rotate
 src/PlayerShotInitialize.cpp	switch \(animation->base\.flags\.orientation_bits\.auto_rotate_mode\)	anm_auto_rotate
-src/AnimationDrawMode7Setup.cpp	switch \(animation->base\.flags\.horizontal_anchor\)	anm_horizontal_anchor
-src/AnimationDrawMode7Setup.cpp	switch \(animation->base\.flags\.vertical_anchor\)	anm_vertical_anchor
+src/AnimationRotatedQuadSetup.cpp	switch \(animation->base\.flags\.horizontal_anchor\)	anm_horizontal_anchor
+src/AnimationRotatedQuadSetup.cpp	switch \(animation->base\.flags\.vertical_anchor\)	anm_vertical_anchor
 src/AnimationShapeLineStrip.cpp	switch \(horizontal_anchor\)	anm_horizontal_anchor
 src/AnimationShapeLineStrip.cpp	switch \(vertical_anchor\)	anm_vertical_anchor
 src/AnimationShapeRect.cpp	switch \(horizontal_anchor\)	anm_horizontal_anchor

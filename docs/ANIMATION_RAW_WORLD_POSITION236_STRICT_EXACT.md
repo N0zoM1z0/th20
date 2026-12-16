@@ -27,7 +27,7 @@ their physical destinations, the single original security-cookie HIGHLOW
 `+0x07 -> 0x005B25C0`, and the recursive self-call at `+0xC7`.
 
 The natural C++ member now lives on the actual `Animation` class in
-`src/AnimationWorldPositionForSpawn236.cpp`; no derived ABI view or extra
+`src/AnimationWorldPositionForSpawn.cpp`; no derived ABI view or extra
 object storage is used. Pinned MSVC 19.44 x86 C++20 emits the complete
 **236B** body: **200/200 ordinary bytes** and **36/36 relocation bytes**
 match, with zero ordinary-byte differences and all nine relocations solving
@@ -41,6 +41,6 @@ The original 39,470B Animation VM remains a separate NONEXACT parent.
 
 ```bash
 scripts/repo-python scripts/probe-animation-world-position-for-spawn236.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationWorldPositionForSpawn236.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationWorldPositionForSpawn.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

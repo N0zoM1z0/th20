@@ -10,7 +10,7 @@ The true Window scene/screenshot update function at 0x00419760 is
 Its full original code has exactly **20 native E8 calls and 12 physical
 PE HIGHLOW fields**.
 
-The maintained source src/WindowSnapshotScene574.cpp reconstructs this
+The maintained source src/WindowSnapshotScene.cpp reconstructs this
 actual game behavior as compilable C++20, not a call-count placeholder:
 
 - Invokes original Renderer/Animation preparation at 0x0041BFC0 from the
@@ -69,7 +69,7 @@ the complete current compiler COFF role sequence, and the exact
 31B active Window RepeatCounter child.
 
 The actual parent 884B Window frame scheduler at 0x004193E0
-already uses this same Window receiver; src/WindowFrameSchedulerBoss884.cpp
+already uses this same Window receiver; src/WindowFrameScheduler.cpp
 now calls update_scene_419760 directly through the shared authentic
 NativeWindowFrameScheduleView, rather than casting to an unrelated
 borrowed GraphicsState type. The 884B parent's previously pinned
@@ -84,9 +84,9 @@ was source-scoped cold replayed 1/1 and remained exact. All other
 exact children remain on protected prior receipts. No full graph
 cold replay occurred.
 
-    nice -n 15 scripts/compile-probe.sh src/WindowSnapshotScene574.cpp build/gptweb20-window574/WindowSnapshotScene574.obj /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
-    nice -n 15 scripts/compile-probe.sh src/WindowFrameSchedulerBoss884.cpp build/gptweb20-window884/WindowFrameSchedulerBoss884.obj /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowActiveRepeat31.cpp
+    nice -n 15 scripts/compile-probe.sh src/WindowSnapshotScene.cpp build/gptweb20-window574/WindowSnapshotScene574.obj /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
+    nice -n 15 scripts/compile-probe.sh src/WindowFrameScheduler.cpp build/gptweb20-window884/WindowFrameSchedulerBoss884.obj /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowActiveRepeat.cpp
     scripts/repo-python scripts/verify-window-snapshot-scene574-native-frontier.py
     scripts/repo-python scripts/verify-window-frame-scheduler884-native-frontier.py
     scripts/repo-python scripts/validate-tracking.py --require-target

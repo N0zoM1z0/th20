@@ -78,7 +78,7 @@ Original COMISS/JBE NaN branch behavior and exact range bounds still
 require further source investigation.
 
 The maintained natural C++ in
-[`src/AnimationPolygonDynamics827.cpp`](../src/AnimationPolygonDynamics827.cpp)
+[`src/AnimationPolygonDynamics.cpp`](../src/AnimationPolygonDynamics.cpp)
 **now implements the one authentic `NativePolygonSegmentSlot` owner**
 used by the already exact 233B draw, 296B initialization and 120B
 palette methods; it does not invent a second competing runtime segment
@@ -166,9 +166,9 @@ recorded separately from that credit decision.
 The exact group method was added to the same natural source file as
 previously exact 233B draw, 296B initialization, 47B registry wrapper
 and the 23B/19B container helpers:
-[`src/AnimationPolygonMotionGroup233.cpp`](../src/AnimationPolygonMotionGroup233.cpp).
+[`src/AnimationPolygonMotionGroup.cpp`](../src/AnimationPolygonMotionGroup.cpp).
 The real `NativePolygonSegmentSlot` method declaration was added to
-[`src/NativePolygonSegmentSlot.hpp`](../src/NativePolygonSegmentSlot.hpp)
+[`src/PolygonSegment.hpp`](../src/PolygonSegment.hpp)
 so that the 140B and 827B sources share one runtime receiver/ABI.
 Each previously accepted dependent strict source was cold-replayed
 only in its affected source include closure. The fresh original PE
@@ -205,9 +205,9 @@ playable.
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-polygon-group-tick140-native.py
 scripts/repo-python scripts/verify-animation-polygon-dynamics827-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonMotionGroup233.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonMotionGroup.cpp
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonIteratorLeaves.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonPalette120.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPolygonPalette.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```

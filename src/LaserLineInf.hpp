@@ -40,11 +40,11 @@ public:
     std::int32_t cancel_circle(const FVector& center, float radius,
                                std::int32_t mode, std::int32_t argument) override;
     std::int32_t erase(std::int32_t mode, std::int32_t argument) override;
-    std::int32_t advance_command1() override;
-    std::int32_t advance_command10() override;
-    std::int32_t advance_command3() override;
+    std::int32_t advance_velocity_delta() override;
+    std::int32_t advance_target_speed_delta() override;
+    std::int32_t advance_repeated_speed_angle() override;
 
-    LaserType0Parameters parameters;
+    LineLaserParameters parameters;
     SprtInf animation_0;
     SprtInf animation_1;
     SprtInf animation_2;

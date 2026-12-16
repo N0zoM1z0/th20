@@ -7,7 +7,7 @@ Boss**, whole original SHA-256
 The complete native has 12 genuine E8 and 17 physical PE HIGHLOW
 fields, including direct Win32 Sleep import at +0xBF.
 
-Maintained source: src/WindowPacedPresent385.cpp, a real member of
+Maintained source: src/WindowPacedPresent.cpp, a real member of
 the shared borrowed NativeWindowFrameScheduleView. It samples the
 already exact 346B Window seconds clock and updates the actual
 WindowState +0x20C8 current-time field. Only when process pacing
@@ -39,7 +39,7 @@ Window receiver with identical native bytes.
 
 Source-specific 1/1 cold replay:
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowPacedPresent385.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowPacedPresent.cpp
     scripts/repo-python scripts/verify-window-paced-present385-native.py
 
 The changed shared Window header required only independent 1/1

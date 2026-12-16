@@ -1,11 +1,11 @@
-// Bullet command 11: when the bullet leaves the screen, cast a ray to find
+// Edge lifetime (command slot 11): when the bullet leaves the screen, cast a ray to find
 // the edge it crossed.
 #include "FloatConstants.hpp"
 #include "Bullet.hpp"
 #include "Animation.hpp"
 #include "AnimationFile.hpp"
 #include "BulletWrapBounds.hpp"
-#include "BulletCommand11Geometry.hpp"
+#include "BulletEdgeLifetimeGeometry.hpp"
 #include "BulletRayMath.hpp"
 
 namespace th20 {
@@ -14,7 +14,7 @@ namespace th20 {
 // polar function.
 void polar2(Vector2& result, float angle, float length);
 
-std::int32_t Bullet::advance_command11() {
+std::int32_t Bullet::advance_edge_lifetime() {
     commands.at(11).timer--;
     if (commands.at(11).duration_or_count != 0) {
         const float height = animation->sprite_data()->height;

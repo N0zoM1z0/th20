@@ -14,7 +14,7 @@ The original entire **2,227B/470-i386 glyph text-rendering Boss**
 
 ## Real native game state and three pixel modes
 
-[`src/GlyphCanvasAlphaInvert542.cpp`](../src/GlyphCanvasAlphaInvert542.cpp)
+[`src/GlyphCanvasAlphaInvert.cpp`](../src/GlyphCanvasAlphaInvert.cpp)
 maintains a complete typed C++ implementation on the existing borrowed
 [`NativeGlyphCanvasView`](../src/NativeGlyphCanvasView.hpp), not a
 parallel GDI bitmap object. Native four stack arguments are preserved
@@ -69,7 +69,7 @@ previous exact results. No whole-graph replay is run.
 
 ```sh
 nice -n 15 scripts/repo-python scripts/compile-probe.py \
-  src/GlyphCanvasAlphaInvert542.cpp build/core1057-probes/GlyphCanvasAlphaInvert542.obj \
+  src/GlyphCanvasAlphaInvert.cpp build/core1057-probes/GlyphCanvasAlphaInvert542.obj \
   /std:c++20 /Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc
 scripts/repo-python scripts/verify-glyph-alpha-invert542-native.py \
   --candidate-object build/core1057-probes/GlyphCanvasAlphaInvert542.obj

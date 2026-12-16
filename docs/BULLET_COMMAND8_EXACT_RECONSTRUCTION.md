@@ -6,7 +6,7 @@ The real original 637-byte `0x004827E0..0x00482A5C` body comprises
 **189 complete x86 instructions**, original interval SHA-256
 `1944055e35bfdfcf47c9c08e70449b8d11203a56a13b674998d90ada849bcdfd`.
 It is now maintained as a complete natural C++20 member method
-`Bullet::advance_command8()` in `src/BulletCommand8.cpp`, not as an
+`Bullet::advance_command8()` in `src/BulletPositionInterpolation.cpp`, not as an
 isolated case arm, byte-embedded target output or partially matched prefix.
 Original source naming remains inferred; all native member offsets, call
 boundaries, physical code extent, branch shape and relocation destinations

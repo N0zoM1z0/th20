@@ -13,7 +13,7 @@
 namespace th20 {
 
 void __fastcall cancel_animation_handle(const SprtID& handle);
-void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
+void __fastcall interrupt_handle_label3(const SprtID& handle);
 
 std::int32_t Bullet::cancel(std::int32_t mode) {
     const std::int32_t original_view=view_index;
@@ -30,7 +30,7 @@ std::int32_t Bullet::cancel(std::int32_t mode) {
             const std::int32_t index_copy=index;
             owner->store_cancel_handle(index_copy,handle_copy);
             if (((flags.bits >> 11)&3u)==1) {
-                cancel_animation_handle_mode3(context->bullet_controller()->get_cancel_handle(index));
+                interrupt_handle_label3(context->bullet_controller()->get_cancel_handle(index));
             }
             if (((flags.bits >> 11)&3u)==2) {
                 EffectParameters parameters;

@@ -14,7 +14,7 @@
 #include "TextLine.hpp"
 
 namespace th20 {
-void __fastcall cancel_animation_handle_mode3(const SprtID& handle);
+void __fastcall interrupt_handle_label3(const SprtID& handle);
 
 void SoundInf::queue_pause_music() {
     enqueue(6, 0, "Pause");
@@ -67,7 +67,7 @@ void PauseInf::open_replay_result() {
     front_file = current_front->front_animation_file();
     { menu_animation.retire(); }
     menu_animation = front_file->spawn_secondary("front", 146, nullptr);
-    cancel_animation_handle_mode3(menu_animation);
+    interrupt_handle_label3(menu_animation);
     process_sound.clear_effect_requests();
     process_sound.queue_pause_music();
     saved_game_speed = default_timer_clock;

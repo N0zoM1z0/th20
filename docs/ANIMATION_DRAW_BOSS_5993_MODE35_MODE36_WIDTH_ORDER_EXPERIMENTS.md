@@ -1,7 +1,7 @@
 # 5,993B Animation Draw Boss: mode35/36 spill, width-order and local-reuse experiments
 
 **Status: focused source/compiler investigation; no production-source promotion.**
-The maintained `src/AnimationDrawBoss.cpp` remains the reference candidate.
+The maintained `src/AnimationDraw.cpp` remains the reference candidate.
 All probes below are ordinary C++ compiled as isolated i386 COFF with the
 repository's pinned MSVC 19.44.35211 profile (`/Od /Ob0 /GS /Gy /Zl
 /arch:SSE2 /fp:precise /sdl /EHsc`). No canonical object, target byte, match
@@ -624,7 +624,7 @@ register add is displaced, mode36 recomputes its scale half after the getter
 instead of loading the pre-getter local, and mode36 width uses multiply-by
 negative-one plus add rather than native `subss xmm1,xmm0`. Ordinary-byte
 agreement is also substantially below production. It remains a probe only;
-`src/AnimationDrawBoss.cpp` is unchanged and the production parent remains
+`src/AnimationDraw.cpp` is unchanged and the production parent remains
 5,989B/1,501 instructions, 109/123 E8 and 26/32 HIGHLOW, NONEXACT.
 
 
@@ -935,14 +935,14 @@ The maintained source remains the best semantically correct whole-parent
 candidate: **5,989B/1,501 instructions**, **109/123 E8 positions**, **68B**
 aggregate E8 offset distance, **26/32** HIGHLOW site/target pairs and
 **4,694/5,372** ordinary bytes. The native-order first-result local and all
-half/intrinsic variants remain diagnostic-only; `src/AnimationDrawBoss.cpp`
+half/intrinsic variants remain diagnostic-only; `src/AnimationDraw.cpp`
 is unchanged.
 
 
 ## 2026-11-25 follow-up: native first-result stack slots and shared-lifetime controls
 
 A fresh pinned MSVC 19.44 i386 rebuild of the maintained
-`src/AnimationDrawBoss.cpp` confirms the current baseline is **5,989B / 1,501
+`src/AnimationDraw.cpp` confirms the current baseline is **5,989B / 1,501
 instructions**, with all **123/123 original E8 target roles** in order,
 **109/123** original E8 instruction positions aligned, **68B** aggregate
 absolute E8 offset distance, and **26/32** original PE HIGHLOW site/target

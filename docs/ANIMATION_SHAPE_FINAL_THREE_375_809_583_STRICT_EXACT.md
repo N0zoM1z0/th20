@@ -47,7 +47,7 @@ substitution determines the accepted target identity.
 ## Important source-level findings, not machine-code padding
 
 The real point renderer
-[`src/AnimationShapePoint375.cpp`](../src/AnimationShapePoint375.cpp)
+[`src/AnimationShapePoint.cpp`](../src/AnimationShapePoint.cpp)
 submits **one actual 20B `SpriteColoredVertex`** and advances the
 existing renderer cursor once. Its original buffer-end guard compares
 `&cursor[0]` against the one-past-end of the genuine
@@ -64,7 +64,7 @@ writes, selects native color mode2, FVF `0x44`, and issues
 `DrawPrimitiveUP(POINTLIST,1,vertex,20)`.
 
 The alternating filled fan
-[`src/AnimationShapeAlternateFan809.cpp`](../src/AnimationShapeAlternateFan809.cpp)
+[`src/AnimationShapeAlternateFan.cpp`](../src/AnimationShapeAlternateFan.cpp)
 uses the same real pool and an actual center `vertex[0]` with independent
 center color, plus `segment_count+1` perimeter points. Each perimeter
 iteration performs the **original signed C++ `i%2`** radius selection:
@@ -76,7 +76,7 @@ preserved. It reserves/advances `segment_count+2` vertices and has
 native stack `0x28` and `ret 0x20`.
 
 The alternating perimeter line
-[`src/AnimationShapeAlternateLine583.cpp`](../src/AnimationShapeAlternateLine583.cpp)
+[`src/AnimationShapeAlternateLine.cpp`](../src/AnimationShapeAlternateLine.cpp)
 has **no center vertex**. It preserves the same signed native `i%2`
 radius selection and original input angle parameter reused as the
 `2*pi/count` step, but submits `segment_count+1` perimeter vertices
@@ -128,9 +128,9 @@ much broader exact coverage.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-shape-final-three-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapePoint375.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeAlternateFan809.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeAlternateLine583.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapePoint.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeAlternateFan.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeAlternateLine.cpp
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

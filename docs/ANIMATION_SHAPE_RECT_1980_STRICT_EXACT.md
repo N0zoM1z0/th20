@@ -9,7 +9,7 @@ return. The still-NONEXACT 5,993B Animation Draw dispatcher calls this
 complete physical head at original E8 `0x00443E7E` and `0x00443FA6`.
 
 One actual C++ method
-[`src/AnimationShapeRect1980.cpp`](../src/AnimationShapeRect1980.cpp)
+[`src/AnimationShapeRect.cpp`](../src/AnimationShapeRect.cpp)
 now compiles under the project pinned x86 MSVC 19.44.35211 C++20
 `/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc` into the
 **whole exact original 1,980B**. This restores the complete native
@@ -104,7 +104,7 @@ NOP or dummy local.
 
 ## Strict exact replay and bounded header-closure regression
 
-The one actual original source `src/AnimationShapeRect1980.cpp` has
+The one actual original source `src/AnimationShapeRect.cpp` has
 one pinned compiler object/receipt and one new canonical unit,
 `animation_shape_rect_1980` in
 [`config/match-units.toml`](../config/match-units.toml). Exactly
@@ -148,7 +148,7 @@ regardless of this exact code and its exact 78B callee.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-shape-rect1980-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeRect1980.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeRect.cpp
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

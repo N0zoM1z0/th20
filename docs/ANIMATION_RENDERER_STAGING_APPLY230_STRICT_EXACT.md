@@ -32,7 +32,7 @@ owner counter layout and both physical 347B parent calls.
 | HIGHLOW `+0x06/+0x15` | `0x0056838D / 0x005B25C0`, genuine MSVC EH handler and cookie |
 | HIGHLOW `+0x98/+0xA2/+0xB1` | **three real loads of global `0x005C0028`**, both read and write sides of original `+0xD8` pool counter increment |
 
-The source [`src/AnimationRendererStagingApply230.cpp`](../src/AnimationRendererStagingApply230.cpp)
+The source [`src/AnimationRendererStagingApply.cpp`](../src/AnimationRendererStagingApply.cpp)
 uses the maintained single
 [`NativeRendererClassificationView`](../src/NativeRendererClassificationView.hpp)
 type, two genuine already-accepted `AnimationPoolOwner`/`Animation`
@@ -65,6 +65,6 @@ No project-wide cold replay and no whole-game linking/playability claim.
 
 ```bash
 scripts/repo-python scripts/verify-animation-renderer-staging-apply230-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererStagingApply230.cpp --source src/AnimationRendererClassifyDispatch347.cpp --source src/AnimationRendererClassification382394.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRendererStagingApply.cpp --source src/AnimationRendererClassifyDispatch.cpp --source src/AnimationRendererClassification.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

@@ -10,7 +10,7 @@ SHA-256
 The entire function, including its genuine `ret 0x18` and all
 original call/data relocation fields, is now independently WHOLE
 STRICT EXACT from real C++20 in
-[`AnimationSurfaceEffect581.cpp`](../src/AnimationSurfaceEffect581.cpp).
+[`AnimationSurfaceEffect581.cpp`](../src/AnimationSurfaceEffect.cpp).
 The original [CORE/RECON-1088 580B compiler frontier](ANIMATION_SURFACE_EFFECT581_NATIVE_FRONTIER.md)
 is superseded, not a reason to shorten the original native extent.
 
@@ -129,6 +129,6 @@ No project-wide cold replay was executed.
 ```sh
 scripts/repo-python scripts/verify-animation-surface-effect581-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationSurfaceEffect581.cpp
+  --source src/AnimationSurfaceEffect.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

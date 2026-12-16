@@ -8,7 +8,7 @@ fields**, all reproduced in the source at the native offsets and with
 the original callee/data target identities. The remaining **446/446
 ordinary bytes** match as well: the entire original function is exact.
 
-The maintained src/WindowSnapshotScene574.cpp implements the actual
+The maintained src/WindowSnapshotScene.cpp implements the actual
 game's screenshot workflow. It first prepares the Renderer pending
 surface queue (previously whole-exact 88B method at 0x0041BFC0),
 queries the third screenshot InputButtonState binding through the
@@ -46,7 +46,7 @@ strictly covered, not treated as masked-byte credit.
 
 Reproduction (only the modified exact source, no full cold replay):
 
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowSnapshotScene574.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/WindowSnapshotScene.cpp
     scripts/repo-python scripts/verify-window-snapshot-scene574-native-frontier.py
 
 One distinct new game-authored exact head and **574 original bytes**.

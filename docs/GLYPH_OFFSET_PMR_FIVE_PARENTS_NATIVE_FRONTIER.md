@@ -47,7 +47,7 @@ The `std::array<int32_t,2>` type is important: its original 8B
 element size and 16B PMR-vector ABI are independently demonstrated
 inside the real 2,245B game Boss, and its native complete folded
 22B index receives four original E8 from that Boss. The C++20 source
-in [`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite2245.cpp)
+in [`GlyphMaskComposite2245.cpp`](../src/GlyphMaskComposite.cpp)
 **naturally instantiates all five** methods. The 35B helper and
 108B/200B/140B compiler functions were previously marked as
 `unclassified` with no source, a false historical status now corrected
@@ -87,7 +87,7 @@ scripts/repo-python scripts/verify-glyph-mask-emplace35-native.py
 scripts/repo-python scripts/verify-glyph-vector-growth488-native.py \
   --candidate-object build/core1052-canonical/GlyphMaskComposite2245.obj
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphMaskComposite2245.cpp
+  --source src/GlyphMaskComposite.cpp
 ```
 
 ## 2026-11-25 follow-up: decode the forwarding leaf and test explicit C++ move boundaries
@@ -131,7 +131,7 @@ Several ordinary C++ source paths were rebuilt under the pinned profile:
 The native member's `__thiscall` receiver/one-argument ABI, explicit
 `std::move<>` call and direct backend edge are still not reproduced by the
 current standard-library source. No wrapper is promoted, no original leaf is
-credited, and `src/GlyphMaskComposite2245.cpp` remains unchanged by these
+credited, and `src/GlyphMaskComposite.cpp` remains unchanged by these
 experiments. The complete 35B helper and all five PMR parents remain
 SOURCE-PRESENT/NONEXACT.
 
@@ -159,7 +159,7 @@ callee/relocation identities and the 35B wrapper NOP are not fully restored.
 The independent `verify-glyph-mask-emplace35-native.py --candidate-object`
 checks the complete 8B/34B/108B/140B/488B bodies, all call sites and both
 parent insertion edges. A targeted `replay-exact-units.py --source
-src/GlyphMaskComposite2245.cpp` rebuild retained 24/24 existing exact
+src/GlyphMaskComposite.cpp` rebuild retained 24/24 existing exact
 PMR/color descendants. The compositor remains 2,221B/584-i386 with
 37/37 E8 target roles, 3/37 aligned E8 positions, 202/2,053 ordinary bytes
 and 815 aggregate E8 offset distance. The two game-parent insertion calls
@@ -235,7 +235,7 @@ source-scoped replay; no full cold replay was run.
 Targeted checks:
 
 ```sh
-scripts/repo-python scripts/replay-exact-units.py --source src/GlyphMaskComposite2245.cpp
+scripts/repo-python scripts/replay-exact-units.py --source src/GlyphMaskComposite.cpp
 scripts/repo-python scripts/verify-glyph-pmr-five-parents-native.py
 scripts/repo-python scripts/verify-glyph-mask-emplace35-native.py --candidate-object build/core1052-canonical/GlyphMaskComposite2245.obj
 scripts/repo-python scripts/verify-glyph-vector-growth488-native.py --candidate-object build/core1052-canonical/GlyphMaskComposite2245.obj
@@ -287,7 +287,7 @@ and `glyph-allocator-lambda-body.c`. The native 78B body SHA-256 is
 `fc7708405a1134e12f616ab5893eb2b9692ab1a498048057c8fd978b2e232e20`.
 Executable anchors and full extents are in `config/match-units.toml`.
 
-Validation rebuilt only `src/GlyphMaskComposite2245.cpp` and strictly replayed
+Validation rebuilt only `src/GlyphMaskComposite.cpp` and strictly replayed
 **28/28 units from one cold object**, including the three new units and the
 previously accepted 31B bridge. The updated chain verifier passes; temporary
 opcode and callee-role corruptions are both rejected. The five-parent and
@@ -407,7 +407,7 @@ listing is instead in `glyph-move-eh-native.txt`. PE decoding and the one-state
 metadata establish the cleanup extent and association. The chain verifier
 checks all five units, full EH data, and the folded auto-initializer.
 
-Validation cold-built only `src/GlyphMaskComposite2245.cpp` and strictly
+Validation cold-built only `src/GlyphMaskComposite.cpp` and strictly
 replayed **30/30 units from one object**; the allocator owner's seven unchanged
 units retain passing evidence and are checked by the chain verifier without
 another build. The five-parent and deep-nine verifiers pass. Temporary changes
@@ -460,7 +460,7 @@ code contributions strictly replay as `glyph_growth_eh_handler_39` and
 both DIR32 fields and every ordinary byte. Bounded native handler instructions
 are retained in `glyph-growth-eh-native.txt` in the same private directory.
 
-Validation cold-built only `src/GlyphMaskComposite2245.cpp` and strictly
+Validation cold-built only `src/GlyphMaskComposite.cpp` and strictly
 replayed **35/35 units from one object**, retaining every prior match. No
 native source or shared header changed. The seven C++17 allocator-owner units
 retain passing evidence and are checked by the chain verifier without another

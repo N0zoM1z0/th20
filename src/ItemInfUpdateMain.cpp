@@ -134,16 +134,16 @@ chase_player:
                     switch (link->node_access()->type) {
                     case item_type::point:
                     case item_type::point_fragment:
-                        { item_award_reward_type_1(link->node_access()); }
+                        { item_award_point(link->node_access()); }
                         break;
                     case item_type::full_power:
                         { item_award_life_reward(link->node_access()); }
                         break;
                     case item_type::power:
-                        { item_award_reward_type_0(link->node_access()); }
+                        { item_award_power(link->node_access()); }
                         break;
                     case item_type::big_power:
-                        { item_award_reward_type_2(link->node_access()); }
+                        { item_award_big_power(link->node_access()); }
                         break;
                     case item_type::bomb_piece:
                         { player_record(0)->add_bomb_pieces(1); }

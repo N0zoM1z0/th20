@@ -40,7 +40,7 @@ the 34-entry relocation manifest for the complete source.
 
 ## Recovering native control flow instead of patching byte differences
 
-The maintained [`src/AnimationFileSpawn922.cpp`](../src/AnimationFileSpawn922.cpp)
+The maintained [`src/AnimationFileSpawn.cpp`](../src/AnimationFileSpawn.cpp)
 uses the real existing `AnimationFile`, `Animation`, `AnimationHandle`,
 `LockRegistry`, `AnimationPoolOwner`, and ordinary
 `std::lock_guard<std::recursive_mutex>` APIs and genuine original
@@ -78,7 +78,7 @@ AnimationHandle AnimationFile::spawn(const char* expected_stem,
     int32_t layer, uint32_t flags, Animation** output);
 ```
 
-[`src/AnimationParticleSpawnWrapper83.cpp`](../src/AnimationParticleSpawnWrapper83.cpp)
+[`src/AnimationParticleSpawnWrapper.cpp`](../src/AnimationParticleSpawnWrapper.cpp)
 was therefore independently rewritten to call this **same real typed
 member** and return an `AnimationHandle` by value. Its C++ method symbol
 and native 922B E8 COFF symbol were both corrected to reflect one real
@@ -102,6 +102,6 @@ No unfiltered whole-graph cold replay was performed.
 
 ```bash
 scripts/repo-python scripts/verify-animation-file-spawn922-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationFileSpawn922.cpp --source src/AnimationParticleSpawnWrapper83.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationFileSpawn.cpp --source src/AnimationParticleSpawnWrapper.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

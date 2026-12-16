@@ -6,7 +6,7 @@ The original `0x004887D0..0x004887F2` (35 bytes) reads the actual
 Its original `movzx eax, al` establishes the 32-bit zero-extension ABI;
 modeling this wrapper as `bool` erroneously produced a 32-byte body.
 
-`src/CardCaptureTimeout35.cpp` now expresses this logic as a real Timer
+`src/CardCaptureTimeout.cpp` now expresses this logic as a real Timer
 member operation and returns `std::int32_t` using a non-allocating Card
 receiver view. Pinned MSVC 19.44 x86 `/Od /Ob0 /GS /Gy /Zl /sdl`
 emits all 35 native bytes, including the genuine stack-local Timer pointer,

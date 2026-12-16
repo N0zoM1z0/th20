@@ -6,7 +6,7 @@ namespace th20 {
 void __fastcall set_animation_blend_additive(SprtInf* animation);
 
 std::int32_t LaserBeamInf::initialize_laser(const void* input) {
-    parameters=*static_cast<const LaserType3Parameters*>(input);
+    parameters=*static_cast<const BeamLaserParameters*>(input);
     state=3;
     kind=laser_kind::beam;
     position=parameters.position;

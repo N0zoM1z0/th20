@@ -36,7 +36,7 @@ original large Bosses is source/exact accepted by this proof.
 The three real C++ methods are maintained on the **same borrowed
 [`NativeGlyphCanvasView`](../src/NativeGlyphCanvasView.hpp)** as the
 previously whole-exact 104B format fallback, with all four bodies
-in [`GlyphCanvasEnsure104.cpp`](../src/GlyphCanvasEnsure104.cpp).
+in [`GlyphCanvasEnsure104.cpp`](../src/GlyphCanvasEnsure.cpp).
 No parallel look-alike glyph surface, artificial 0x100-byte prefix,
 vtable, resource allocation or altered global class layout is added.
 The code reads the actual observed field through ordinary typed C++
@@ -66,7 +66,7 @@ all-graph cold replay was used.
 ```sh
 scripts/repo-python scripts/verify-glyph-canvas-accessors-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GlyphCanvasEnsure104.cpp
+  --source src/GlyphCanvasEnsure.cpp
 ```
 
 ## CORE/RECON-1044 update — 681B GDI creation now source-present

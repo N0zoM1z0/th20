@@ -20,7 +20,7 @@ fields:
 | E8 `+0x13` | `0x0045D2C0` | [Independently exact 156B solo-ribbon C++17 factory](ANIMATION_RIBBON_SOLO_FACTORY_156_STRICT_EXACT.md) |
 | E8 `+0x26` | `0x0045DB30` | Separate **182B** original group configuration Boss, still independently open at this checkpoint |
 
-[`src/AnimationRibbonSoloConfigWrapper47.cpp`](../src/AnimationRibbonSoloConfigWrapper47.cpp)
+[`src/AnimationRibbonSoloConfigWrapper.cpp`](../src/AnimationRibbonSoloConfigWrapper.cpp)
 uses the actual `DiagnosticAllocator::allocate_object<NativeRibbonSoloGroup,
 Animation*>` template instantiation with an `extern template` declaration,
 preventing an incompatible second C++20 factory. The same canonical
@@ -42,6 +42,6 @@ the different 182B configuration method. No whole-graph cold replay ran.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-solo-wrapper47-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloConfigWrapper47.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloConfigWrapper.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

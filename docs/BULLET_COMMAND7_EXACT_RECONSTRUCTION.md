@@ -6,7 +6,7 @@ The independently audited **entire original 493-byte** function at
 `0x00480DB0..0x00480F9C` has **146 x86 instructions**, whole native SHA-256
 `afb97c18e3fc0e4ba66c998c701ab5aa36f6803685be1c2a30d514906d29475d`.
 The maintained C++20 `Bullet::advance_command7()` in
-`src/BulletCommand7.cpp` recovers the entire game-owned player-homing
+`src/BulletHomingVelocity.cpp` recovers the entire game-owned player-homing
 Bullet velocity/interpolation path, not just a switch branch or preamble.
 The original source spelling is inferred; instruction/ABI boundaries and
 all native relocation destinations are independently checked.

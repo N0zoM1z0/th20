@@ -49,7 +49,7 @@ void create_task();
 EnemyCtrlInf* create_enemy_controller(std::int32_t index, const char* filename);
 std::int32_t __cdecl game_update_callback(void* owner);
 std::int32_t __cdecl game_draw_callback(void* owner);
-void __fastcall interrupt_animation_mode2(SprtInf* animation);
+void __fastcall interrupt_sprite_label2(SprtInf* animation);
 
 std::int32_t starting_credits[6] = {5, 5, 5, 5, 0, 0};
 std::int32_t bounded_minimum_by_mode[6] = {10000, 10000, 10000, 10000, 10000, 100000};
@@ -234,10 +234,10 @@ std::int32_t GameInf::load() {
     screen_effect_cancel_frames = 0;
     graphics_scene_draw_hook = nullptr;
     graphics_overlay_draw_hook = nullptr;
-    interrupt_animation_mode2(process_graphics.surface_sprite_0);
-    interrupt_animation_mode2(process_graphics.surface_sprite_1);
-    interrupt_animation_mode2(process_graphics.surface_sprite_2);
-    interrupt_animation_mode2(process_graphics.surface_sprite_3);
+    interrupt_sprite_label2(process_graphics.surface_sprite_0);
+    interrupt_sprite_label2(process_graphics.surface_sprite_1);
+    interrupt_sprite_label2(process_graphics.surface_sprite_2);
+    interrupt_sprite_label2(process_graphics.surface_sprite_3);
     if (!current_game_controller->replay_mode_value() && !session.is_practice())
         progress_save_manager->primary_profile()
             ->practice[session.mode()][session.clamped_stage() - 1].reached = 1;

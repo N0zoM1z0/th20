@@ -27,7 +27,7 @@ also checks the complete previously exact original 93B/20B parent
 bodies and verifies actual physical E8 parent-child edges.
 
 The maintained *one* natural source
-[`AsciiTextRender578.cpp`](../src/AsciiTextRender578.cpp)
+[`AsciiTextRender578.cpp`](../src/AsciiTextRender.cpp)
 passes a real `std::function<void()>` by value and therefore
 instantiates all four genuine standard-library C++ methods with the
 pinned MSVC 19.44 i386 C++20 profile `/Od /Ob0 /GS /Gy /Zl /arch:SSE2
@@ -60,6 +60,6 @@ replay was run.
 ```sh
 scripts/repo-python scripts/verify-ascii-func-class-chain-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AsciiTextRender578.cpp
+  --source src/AsciiTextRender.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

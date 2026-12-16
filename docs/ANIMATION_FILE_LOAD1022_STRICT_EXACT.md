@@ -7,7 +7,7 @@ The original game `0x0044A700` is a **complete 1,022B /219-i386**
 AnimationFile resource-loading Boss, SHA-256
 `b750b3b8810f442dfe717b1c4b49eabad84423ed2771efa794c28c0321273021`.
 It now has ordinary C++20 source in
-[`src/AnimationFileLoad1022.cpp`](../src/AnimationFileLoad1022.cpp),
+[`src/AnimationFileLoad.cpp`](../src/AnimationFileLoad.cpp),
 using the previously established real **0x70-byte `AnimationFile`**
 layout through a *non-allocating inherited receiver view*. The
 natural pinned MSVC19.44 x86 result is **1,022/1,022 bytes strict
@@ -143,7 +143,7 @@ replay or synthetic source padding was used.
 ```sh
 scripts/repo-python scripts/verify-animation-file-load1022-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationFileLoad1022.cpp
+  --source src/AnimationFileLoad.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 

@@ -39,7 +39,7 @@ The complete native method:
    mutex guard and returns the actual owned allocation.
 
 The maintained function is
-[`read_game_input_bytes_410990`](../src/GameFileInputRead266.cpp),
+[`read_game_input_bytes_410990`](../src/GameFileInputRead.cpp),
 with true `DiagnosticAllocator`, Win32, `LockRegistry` and
 `ecl_diagnostic_hint` dependencies. It is naturally expressed by
 regular C++20, not by an opaque decompiler-translated function with
@@ -99,7 +99,7 @@ function extent was used.
 ```sh
 scripts/repo-python scripts/verify-game-file-input-read266-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/GameFileCp932Bosses.cpp \
-  --source src/GameFileInputRead266.cpp
+  --source src/GameFileCp932.cpp \
+  --source src/GameFileInputRead.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

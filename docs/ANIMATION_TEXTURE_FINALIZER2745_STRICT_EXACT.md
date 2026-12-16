@@ -7,7 +7,7 @@ The game-owned original Renderer texture-alpha finalizer `0x00451910`
 is **2,745B/759 x86 instructions**, complete original function SHA-256
 `1b4a86d1336a36cd506b27e58c8e750b26874ec42a1a8da94e8e96fadfa58924`.
 It is now **WHOLE STRICT EXACT** from ordinary C++20 in
-[`src/AnimationTextureFinalize2745.cpp`](../src/AnimationTextureFinalize2745.cpp),
+[`src/AnimationTextureFinalize.cpp`](../src/AnimationTextureFinalize.cpp),
 with independent full original PE and canonical whole native evidence.
 This supersedes [CORE/RECON-1101's historical source-present/NONEXACT
 frontier](ANIMATION_TEXTURE_FINALIZER2745_NATIVE_FRONTIER.md). The original
@@ -155,6 +155,6 @@ run.
 ```sh
 scripts/repo-python scripts/verify-animation-texture-finalizer2745-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/AnimationTextureFinalize2745.cpp
+  --source src/AnimationTextureFinalize.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

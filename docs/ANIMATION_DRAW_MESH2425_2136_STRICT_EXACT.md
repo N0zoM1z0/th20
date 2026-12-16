@@ -9,7 +9,7 @@ Its enclosing 5,993B Animation Draw Boss calls it at 0x00443B4F,
 mesh stream pointer and vertex count. No after-RET comparison data exists.
 
 The natural typed source
-[src/AnimationDrawMesh2425.cpp](../src/AnimationDrawMesh2425.cpp)
+[src/AnimationDrawMesh.cpp](../src/AnimationDrawMesh.cpp)
 compiles under pinned MSVC 19.44.35211 x86 C++20
 (/Od /Ob0 /GS /Gy /Zl /arch:SSE2 /fp:precise /sdl /EHsc)
 to a complete **2,136/2,136-byte zero-difference canonical strict match**.
@@ -83,6 +83,6 @@ canonical units or their existing source dependencies. Reproduce:
 
     scripts/repo-python scripts/verify-target.py
     scripts/repo-python scripts/verify-animation-draw-mesh2425-native.py
-    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawMesh2425.cpp
+    nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawMesh.cpp
     nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
     scripts/repo-python scripts/validate-tracking.py --require-target

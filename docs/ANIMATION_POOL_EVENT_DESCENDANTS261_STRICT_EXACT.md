@@ -35,7 +35,7 @@ The real
 [`src/NativeEventDescendantPoolView.hpp`](../src/NativeEventDescendantPoolView.hpp)
 declares a **zero-new-storage pool receiver** rather than inventing a
 new Animation owner class or allocating original pool storage. Natural
-[`src/AnimationPoolEventDescendants261.cpp`](../src/AnimationPoolEventDescendants261.cpp)
+[`src/AnimationPoolEventDescendants.cpp`](../src/AnimationPoolEventDescendants.cpp)
 uses existing `Animation`, `AnimationPoolOwner`, `AnimationChildLinks`
 and `IntrusiveIterator` source, and retains the original empty
 null-animation branch. Its **first pinned MSVC 19.44 x86 C++20
@@ -64,6 +64,6 @@ or play, and no full cold replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-pool-event-descendants261-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPoolEventDescendants261.cpp --source src/AnimationPoolHandleResolve.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationPoolEventDescendants.cpp --source src/AnimationPoolHandleResolve.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

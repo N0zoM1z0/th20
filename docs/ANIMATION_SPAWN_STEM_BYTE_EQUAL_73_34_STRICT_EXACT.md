@@ -52,6 +52,6 @@ needs its own independently whole-exact source. No global cold replay.
 
 ```bash
 scripts/repo-python scripts/verify-animation-spawn-stem-bytes-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationSpawnStemByteCompare.cpp --source src/AnimationSpawnStemCompare77.cpp --source src/AnimationFileSpawn922.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationSpawnStemByteCompare.cpp --source src/AnimationSpawnStemCompare77.cpp --source src/AnimationFileSpawn.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

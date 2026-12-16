@@ -9,7 +9,7 @@ The original enclosing 5,993B Animation Draw dispatcher invokes this
 physical head at original E8 addresses **`0x00443A8F` and `0x00443ACE`**.
 
 One maintained, natural C++ method
-[`src/AnimationDrawMode8.cpp`](../src/AnimationDrawMode8.cpp)
+[`src/AnimationDrawWorldMatrixQuad.cpp`](../src/AnimationDrawWorldMatrixQuad.cpp)
 reproduces **every original 4,347B executable instruction byte** and its
 **one genuine after-RET NOP plus six real 4-byte switch-pointer fields**.
 The full physical original comparison extent is **4,372B**. The pinned
@@ -201,7 +201,7 @@ linked or playable from its maintained source yet.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-draw-mode8-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawMode8.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawWorldMatrixQuad.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 scripts/repo-python scripts/progress.py --check

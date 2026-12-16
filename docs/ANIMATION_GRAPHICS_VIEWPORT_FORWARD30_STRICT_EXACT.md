@@ -21,7 +21,7 @@ independently verifies the entire original 30B/14 instructions, true
 source/target of all three observed original E8 sites across the two
 functions, the postcall `nop`, return convention, zero PE HIGHLOW and
 two real subsequent `INT3` alignment bytes. Natural maintained
-[`src/AnimationGraphicsViewportForward30.cpp`](../src/AnimationGraphicsViewportForward30.cpp)
+[`src/AnimationGraphicsViewportForward.cpp`](../src/AnimationGraphicsViewportForward.cpp)
 uses the same
 [`src/NativeGraphicsModeAction.hpp`](../src/NativeGraphicsModeAction.hpp)
 as the other accepted 806B/280B C++ sources. The first C++20 source
@@ -48,6 +48,6 @@ inferred exact. No global cold replay/linked or playable game claim.
 
 ```bash
 scripts/repo-python scripts/verify-animation-graphics-viewport-forward30-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationGraphicsViewportForward30.cpp --source src/AnimationGraphicsViewportSwitch280.cpp --source src/AnimationRendererClassificationAction806.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationGraphicsViewportForward.cpp --source src/AnimationGraphicsViewportSwitch.cpp --source src/AnimationRendererClassificationAction.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

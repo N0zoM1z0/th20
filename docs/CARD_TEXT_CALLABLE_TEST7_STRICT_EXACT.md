@@ -30,7 +30,7 @@ the original 65B `_Reset` and 102B constructor at `0x00486A30` and
 The 1,896B Card start remains NONEXACT; the 111B Card callback is whole exact.
 
 The already maintained natural
-[`CardStartSpell1896.cpp`](../src/CardStartSpell1896.cpp)
+[`CardStartSpell1896.cpp`](../src/CardStartSpell.cpp)
 constructs a real `std::function<void()>` with a copyable 36B
 `NativeCardTextPayload`. Pinned MSVC 19.44 x86 C++20 generates a
 concrete standard-library instantiation
@@ -54,5 +54,5 @@ was used.
 ```sh
 scripts/repo-python scripts/verify-card-text-callable7-native.py
 nice -n 15 scripts/repo-python scripts/replay-exact-units.py \
-  --source src/CardStartSpell1896.cpp
+  --source src/CardStartSpell.cpp
 ```

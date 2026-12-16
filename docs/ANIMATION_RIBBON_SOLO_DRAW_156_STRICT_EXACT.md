@@ -28,7 +28,7 @@ E8 sites/targets, and both genuine in-body HIGHLOW fields:
 | DIR32 `+0x07` | `0x005B25C0` | Original security cookie |
 | DIR32 `+0x1C` | `0x005C0028` | Current AnimationPool owner global |
 
-The natural [`src/AnimationRibbonSoloGroupDraw156.cpp`](../src/AnimationRibbonSoloGroupDraw156.cpp)
+The natural [`src/AnimationRibbonSoloGroupDraw.cpp`](../src/AnimationRibbonSoloGroupDraw.cpp)
 reconstructs original rendering preparation, Animation position and a
 separate scoped traversal of exactly one real ribbon segment. The
 `+0x42` NOP is emitted by ordinary MSVC `/Od` lexical lifetime
@@ -59,6 +59,6 @@ static data and whole-program linkability are separate outcomes.
 
 ```bash
 scripts/repo-python scripts/verify-animation-ribbon-solo-draw156-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloGroupDraw156.cpp --source src/AnimationRibbonSoloGroupUpdate140.cpp --source src/AnimationRibbonSoloArrayEnd19.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRibbonSoloGroupDraw.cpp --source src/AnimationRibbonSoloGroupUpdate.cpp --source src/AnimationRibbonSoloArrayEnd19.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

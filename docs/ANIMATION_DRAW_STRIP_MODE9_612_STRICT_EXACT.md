@@ -9,7 +9,7 @@ vertex count). The still-NONEXACT 5,993B Animation main Draw dispatcher
 calls the real physical head at E8 `0x00443B01`.
 
 The maintained natural C++ method
-[`src/AnimationDrawStripMode9.cpp`](../src/AnimationDrawStripMode9.cpp)
+[`src/AnimationDrawScreenStrip.cpp`](../src/AnimationDrawScreenStrip.cpp)
 strictly matches the **entire original 612/612B**, not an arbitrary code
 prefix or a copied native instruction block. It is **one original physical
 game-owned function** separate from the previously strict 534B strip11
@@ -100,7 +100,7 @@ or playable from the reconstructed sources.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-strip-mode9-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawStripMode9.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawScreenStrip.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary
 ```

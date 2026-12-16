@@ -36,7 +36,7 @@ math library implementation.
 
 ## Natural maintained source and native strict oracle
 
-[`src/AnimationParticleGridNormalize202.cpp`](../src/AnimationParticleGridNormalize202.cpp)
+[`src/AnimationParticleGridNormalize.cpp`](../src/AnimationParticleGridNormalize.cpp)
 uses the same original game `Vector3` class, the already accepted
 scalar square root and `geometry::absolute` functions, and the
 existing true `native_0_01` global. The entire function is natural
@@ -60,6 +60,6 @@ whole-game build/link/playability. No full-graph cold replay was run.
 
 ```bash
 scripts/repo-python scripts/verify-animation-particle-normalize202-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridNormalize202.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationParticleGridNormalize.cpp
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```

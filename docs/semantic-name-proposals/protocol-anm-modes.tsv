@@ -1,10 +1,10 @@
 domain	value	name	evidence
-anm_rotation_order	0	xyz	src/AnimationDrawMode8.cpp:53 rotate X, then Y, then Z; set by anm_opcode::set_rotation_order (src/AnimationUpdate.cpp:748)
-anm_rotation_order	1	xzy	src/AnimationDrawMode8.cpp:58 rotate X, then Z, then Y
-anm_rotation_order	2	yxz	src/AnimationDrawMode8.cpp:63 rotate Y, then X, then Z
-anm_rotation_order	3	yzx	src/AnimationDrawMode8.cpp:68 rotate Y, then Z, then X
-anm_rotation_order	4	zxy	src/AnimationDrawMode8.cpp:73 rotate Z, then X, then Y
-anm_rotation_order	5	zyx	src/AnimationDrawMode8.cpp:78 rotate Z, then Y, then X
+anm_rotation_order	0	xyz	src/AnimationDrawWorldMatrixQuad.cpp:53 rotate X, then Y, then Z; set by anm_opcode::set_rotation_order (src/AnimationUpdate.cpp:748)
+anm_rotation_order	1	xzy	src/AnimationDrawWorldMatrixQuad.cpp:58 rotate X, then Z, then Y
+anm_rotation_order	2	yxz	src/AnimationDrawWorldMatrixQuad.cpp:63 rotate Y, then X, then Z
+anm_rotation_order	3	yzx	src/AnimationDrawWorldMatrixQuad.cpp:68 rotate Y, then Z, then X
+anm_rotation_order	4	zxy	src/AnimationDrawWorldMatrixQuad.cpp:73 rotate Z, then X, then Y
+anm_rotation_order	5	zyx	src/AnimationDrawWorldMatrixQuad.cpp:78 rotate Z, then Y, then X
 anm_color_mode	0	primary	src/AnimationQuadSubmit.cpp:126 all four vertices use base.color; set by anm_opcode::set_color_mode (src/AnimationUpdate.cpp:2762)
 anm_color_mode	1	secondary	src/AnimationQuadSubmit.cpp:127 all four vertices use base.secondary_color
 anm_color_mode	2	horizontal_gradient	src/AnimationQuadSubmit.cpp:153 left vertices 0/2 get color, right vertices 1/3 get secondary_color
@@ -17,10 +17,10 @@ anm_auto_rotate	3	face_away	src/EnemyStateFrame.cpp:44 rotation = heading + pi
 anm_auto_rotate	4	heading_plus_quarter_turn	src/EnemyStateFrame.cpp:48 rotation = heading + pi/2
 anm_auto_rotate	5	heading_minus_quarter_turn	src/EnemyStateFrame.cpp:52 rotation = heading - pi/2
 anm_horizontal_anchor	0	center	src/AnimationShapeRect.cpp:35 x extends -width/2..width/2; set by anm_opcode::set_anchor (src/AnimationUpdate.cpp:836)
-anm_horizontal_anchor	1	left	src/AnimationShapeRect.cpp:31 x extends 0..width (origin on the left edge); also the default in src/AnimationDrawMode7Setup.cpp:59
+anm_horizontal_anchor	1	left	src/AnimationShapeRect.cpp:31 x extends 0..width (origin on the left edge); also the default in src/AnimationRotatedQuadSetup.cpp:59
 anm_horizontal_anchor	2	right	src/AnimationShapeRect.cpp:42 x extends -width..0 (origin on the right edge)
 anm_vertical_anchor	0	center	src/AnimationShapeRect.cpp:55 y extends -height/2..height/2; set by anm_opcode::set_anchor (src/AnimationUpdate.cpp:837)
-anm_vertical_anchor	1	top	src/AnimationShapeRect.cpp:51 y extends 0..height (origin on the top edge); also the default in src/AnimationDrawMode7Setup.cpp:74
+anm_vertical_anchor	1	top	src/AnimationShapeRect.cpp:51 y extends 0..height (origin on the top edge); also the default in src/AnimationRotatedQuadSetup.cpp:74
 anm_vertical_anchor	2	bottom	src/AnimationShapeRect.cpp:62 y extends -height..0 (origin on the bottom edge)
 anm_texture_address_mode	0	wrap	src/AnimationQuadTextureStates.cpp:100 sampler ADDRESSU/V = 1 (D3DTADDRESS_WRAP); set by anm_opcode::set_texture_address_modes (src/AnimationUpdate.cpp:2215)
 anm_texture_address_mode	1	clamp	src/AnimationQuadTextureStates.cpp:103 sampler ADDRESSU/V = 3 (D3DTADDRESS_CLAMP)

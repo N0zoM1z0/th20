@@ -14,7 +14,7 @@ credited only once**.
 The **whole 1,996B original native body /459 real x86 instruction heads**,
 with original **`sub esp,0xCC`** stack and `ret 4` with `EAX=0`, is now
 source-backed and strict native exact via ordinary
-[`src/AnimationDrawMode7Setup.cpp`](../src/AnimationDrawMode7Setup.cpp).
+[`src/AnimationRotatedQuadSetup.cpp`](../src/AnimationRotatedQuadSetup.cpp).
 The original input/return contract was recovered from physical instructions,
 not the previous provisional void-return declaration. The shared receiver
 header was updated to the proper integer-returning ABI without changing the
@@ -100,7 +100,7 @@ literal pools, copied PE bytes, or fabricated constants were used.
 The remaining 5,993B parent Animation draw dispatcher is **NONEXACT**,
 although its complete machine-code size and two real switch tables are
 already recovered. The 753B mode7 consumer remains independently strict
-exact, and `src/AnimationDrawMode7Setup.cpp` is the **single** natural
+exact, and `src/AnimationRotatedQuadSetup.cpp` is the **single** natural
 implementation for this original physical preparation function.
 
 ## Focused regression scope and current credited progress
@@ -116,8 +116,8 @@ Do not run an all-units cold replay.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-draw-mode7-setup-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawMode7Setup.cpp
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawMode7.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationRotatedQuadSetup.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationDrawRotatedQuadFog.cpp
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary

@@ -64,14 +64,14 @@ MsgInf::MsgInf(std::uint8_t* input)
     script = input;
     first_line = current_ascii->text_animation_file()->spawn("text", 20, -1, nullptr);
     second_line = current_ascii->text_animation_file()->spawn("text", 20, -1, nullptr);
-    second_line.interrupt_offset_7(0);
+    second_line.interrupt_from_label7(0);
     first_line.resolve()->unread_text_setting = 0x15;
     first_line.resolve()->unread_text_setting_pair = 0x15;
     second_line.resolve()->unread_text_setting = 0x15;
     second_line.resolve()->unread_text_setting_pair = 0x15;
     first_ruby = current_ascii->text_animation_file()->spawn("text", 21, -1, nullptr);
     second_ruby = current_ascii->text_animation_file()->spawn("text", 21, -1, nullptr);
-    second_ruby.interrupt_offset_7(0);
+    second_ruby.interrupt_from_label7(0);
     first_ruby.resolve()->unread_text_setting = 0x15;
     first_ruby.resolve()->unread_text_setting_pair = 0x15;
     second_ruby.resolve()->unread_text_setting = 0x15;

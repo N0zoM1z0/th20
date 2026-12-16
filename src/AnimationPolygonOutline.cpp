@@ -8,7 +8,7 @@
 #include "Graphics.hpp"
 #include "Vector2.hpp"
 #include "MotionMath.hpp"
-#include "BulletCommand11Geometry.hpp"
+#include "BulletEdgeLifetimeGeometry.hpp"
 #include <cstdint>
 namespace th20 {
 

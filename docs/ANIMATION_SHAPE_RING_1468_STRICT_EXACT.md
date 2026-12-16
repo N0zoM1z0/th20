@@ -9,7 +9,7 @@ Animation Draw dispatcher calls that actual head at **three independent
 E8 sites** `0x00444304`, `0x0044442C` and `0x00444558`.
 
 A single real source function
-[`src/AnimationShapeRing1468.cpp`](../src/AnimationShapeRing1468.cpp)
+[`src/AnimationShapeRing.cpp`](../src/AnimationShapeRing.cpp)
 now yields **1,468/1,468 whole-native strict exact** with ordinary pinned
 MSVC x86 C++20 compilation, **all 387 actual x86 heads**, **11/11 real
 E8 positions and original targets**, **26/26 original PE HIGHLOW physical
@@ -148,7 +148,7 @@ any shared folding of source types.
 ```bash
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/verify-animation-shape-ring-1468-native.py
-nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeRing1468.cpp
+nice -n 15 scripts/repo-python scripts/replay-exact-units.py --source src/AnimationShapeRing.cpp
 nice -n 15 scripts/repo-python scripts/verify-animation-draw-boss-source-roles.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --summary
